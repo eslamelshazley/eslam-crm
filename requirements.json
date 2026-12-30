@@ -209,7 +209,7 @@
    {
     "id": "D3",
     "title": "Source attribution",
-    "body": "A lead's source is fixed at first capture: the list, the vendor, the campaign label and the seller who first held it. It is never rewritten by a later pull, handover, reassignment, result change or return to the pool, and nobody edits the source seller afterwards: a correction to a sale corrects the closing seller only. When more than one campaign label is applied, the first one captured is the source campaign; a label added later is a tag and does not move the source. A sale keeps both the closing seller and the source seller. Reports credit the source, not whoever happened to hold the lead."
+    "body": "A lead's source is a field the person adding the lead fills, naming whoever they want or nobody: adding a lead, pulling it, handing it over, reassigning it or returning it to the pool never writes it. Once written it is fixed at that first capture and never rewritten by a later pull, handover, reassignment, result change or return to the pool, and nobody edits the source seller afterwards: a correction to a sale corrects the closing seller only. When more than one campaign label is applied, the first one captured is the source campaign; a label added later is a tag and does not move the source. A sale keeps both the closing seller and the source seller. Reports credit the source where one was recorded, not whoever happened to hold the lead."
    },
    {
     "id": "D4",
@@ -444,7 +444,7 @@
    "title": "Who owns a stale lead that is also in the pool",
    "decision": "Option B. A stale lead becomes unowned as soon as the «متاح في البول» flag appears, like a no-answer return, and the pool hands it to whoever pulls it first.",
    "decided": "30 December 2026",
-   "changed": "S-PIPE-15.R1 and S-PIPE-22.R1, R2 and R3 now hold one rule: a result decides the tab, the private pool's clock decides how long that tab holds the lead, and when the clock runs out the lead returns to the general pool unowned and flagged, keeping the seller who last held it as its source (D3), for the first seller who pulls it to take through D5. A flagged lead counts in the pool because nobody owns it."
+   "changed": "S-PIPE-15.R1 and S-PIPE-22.R1, R2 and R3 now hold one rule: a result decides the tab, the private pool's clock decides how long that tab holds the lead, and when the clock runs out the lead returns to the general pool unowned and flagged, for the first seller who pulls it to take through D5. The seller who last held it stays on the lead's history and is not written into the source field, which nobody sets automatically (D3)."
   },
   {
    "id": "Q2",
@@ -1517,7 +1517,7 @@
     "H",
     "O"
    ],
-   "desc": "Every lead a seller holds outside the general pool, whether he added it, a result kept it, or it was handed to him, sits there on a clock that runs from the later of the last activity and the lead's next scheduled date, so a booked callback or meeting holds the lead until it passes. When the clock runs out the lead returns to the general pool unowned and flagged, with the seller who last held it kept as its source. A lead a seller adds himself is sourced to him and may take a result at the moment of adding. The period is configurable by a team lead and above, per team and per seller, 14 days to start. Done = the flag shows, the lead is in the pool, and one seller at a time holds it.",
+   "desc": "Every lead a seller holds outside the general pool, whether he added it, a result kept it, or it was handed to him, sits there on a clock that runs from the later of the last activity and the lead's next scheduled date, so a booked callback or meeting holds the lead until it passes. When the clock runs out the lead returns to the general pool unowned and flagged, with the seller who last held it kept on its history rather than in its source field. A lead a seller adds himself enters his private pool the moment he sets a result on it, and its source is a field he fills as he likes rather than something adding the lead decides. The period is configurable by a team lead and above, per team and per seller, 14 days to start. Done = the flag shows, the lead is in the pool, and one seller at a time holds it.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -4052,8 +4052,8 @@
    "newlyAdded": null,
    "currentTest": "03-batch",
    "currentTestFile": "tests/03-batch.spec.ts",
-   "must": "Create a lead from the popup with name and phone required, and put it in the list at once. The lead is recorded with the seller it is created for as its source (D3), and a result may be set in the same action: meeting, follow-up or future interest, which puts it in that seller's private pool with the clock in S-PIPE-22.R1 running.",
-   "accept": "The lead appears in the list at once, carries the seller as its source, and a follow-up or meeting result set in the same action lands it in the right tab.",
+   "must": "Create a lead from the popup with name and phone required, and put it in the list at once. A result may be set in the same action: meeting, follow-up or future interest, which puts the lead in that seller's private pool with the clock in S-PIPE-22.R1 running. The source is a field the user fills as they like, naming anyone or nobody; adding a lead does not make the adder its source (D3).",
+   "accept": "The lead appears in the list at once and a result set in the same action lands it in the right tab; its source shows what the user typed, and an empty source is accepted.",
    "cites": [
     "D3",
     "S-PIPE-22.R1"
@@ -4406,7 +4406,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Give a lead a seller through the one assignment operation only (D5): the pull, manual distribution, campaign routing, reassignment and a flagged lead taken from the pool all go through it, and it sets the owner, the source, the pull count and the pool flag in one transaction. A team lead may hand leads to a seller in their own team in one action, with no batch-size limit, whether or not that seller already has a batch open. A seller at or over their load cap (O-DIST-06.R1) receives nothing from any of these paths.",
+   "must": "Give a lead a seller through the one assignment operation only (D5): the pull, manual distribution, campaign routing, reassignment and a flagged lead taken from the pool all go through it, and it sets the owner, the pull count and the pool flag in one transaction, leaving the source field alone because no path writes it (D3). A team lead may hand leads to a seller in their own team in one action, with no batch-size limit, whether or not that seller already has a batch open. A seller at or over their load cap (O-DIST-06.R1) receives nothing from any of these paths.",
    "accept": "Every path that gives a lead a seller produces the same row state: one owner, one more pull, the source written once, and no lead with two owners.",
    "cites": [
     "D5",
@@ -4471,7 +4471,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Hold the one rule for the private pool's clock. The private pool is every lead a seller holds outside the general pool: one he added himself, one a result kept with him, and one handed to him. The clock starts when the lead enters the pool and restarts on activity (D2). When the period passes with no activity the lead leaves the private pool: it returns to the general pool at once, unowned, carrying the «متاح في البول» flag, and the first seller who pulls it takes it through the one assignment operation (D5). No tab is exempt, future interest included. The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value. One lead, never a second copy, and the seller who last held it stays on the lead as its source (D3). The clock runs from the later of the last activity and the lead's next scheduled date: a lead with a callback or a meeting booked in the future is not returned before that date, and a lead with no scheduled date falls back to its last activity.",
+   "must": "Hold the one rule for the private pool's clock. The private pool is every lead a seller holds outside the general pool: one he added himself, one a result kept with him, and one handed to him. The clock starts when the lead enters the pool and restarts on activity (D2). When the period passes with no activity the lead leaves the private pool: it returns to the general pool at once, unowned, carrying the «متاح في البول» flag, and the first seller who pulls it takes it through the one assignment operation (D5). No tab is exempt, future interest included. The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value. One lead, never a second copy, and the seller who last held it stays on the lead's history: it is not written into the source field, which nobody sets automatically (D3). The clock runs from the later of the last activity and the lead's next scheduled date: a lead with a callback or a meeting booked in the future is not returned before that date, and a lead with no scheduled date falls back to its last activity.",
    "accept": "A follow-up lead with no activity and no scheduled date returns to the pool after 14 days; one with a callback booked three weeks out stays with its seller until that callback passes; the seller who had it still reads as its source.",
    "cites": [
     "D2",
@@ -4497,8 +4497,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Record a lead a seller adds himself with that seller as its source (D3), and let him set a result at the moment of adding: meeting, follow-up or future interest. The lead then enters his private pool with the clock in S-PIPE-22.R1 already running, so a self-added lead is time-limited the same way a pulled one is.",
-   "accept": "A lead added by a seller shows that seller as its source, takes a follow-up or meeting result in the same action, and appears in the private pool with the clock running.",
+   "must": "Put a lead a seller adds himself straight into his own private pool the moment he sets a result on it: meeting, follow-up or future interest. The clock in S-PIPE-22.R1 starts there. The source is not implied by who added the lead: it is a field he fills as he likes, naming whoever he wants or nobody, and D3 fixes it only once it is written.",
+   "accept": "A lead added by a seller with a follow-up result appears in his follow-up tab at once with the clock running, and its source field is whatever he typed, including empty.",
    "cites": [
     "D3",
     "S-PIPE-22.R1"
@@ -4522,8 +4522,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "When a seller pulls a flagged lead, give it to them through the one assignment operation (D5), clear the flag, and keep the previous seller recorded as its source (D3), so one lead is never worked by two sellers at once.",
-   "accept": "The pulling seller holds the lead, the flag is gone, the previous seller still shows as its source, and no other seller sees it as theirs.",
+   "must": "When a seller pulls a flagged lead, give it to them through the one assignment operation (D5), clear the flag, and keep the previous seller on the lead's history rather than in its source field, which nobody sets automatically (D3), so one lead is never worked by two sellers at once.",
+   "accept": "The pulling seller holds the lead, the flag is gone, the previous seller still shows in its history and the source field is unchanged, and no other seller sees it as theirs.",
    "cites": [
     "D5",
     "D3"

@@ -5446,7 +5446,7 @@ async function drawLeadsAdminFollow(body) {
       <div class="dwrap"><table class="dtable">
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
-      : '<p class="muted">مفيش ليدز عليها متابعة دلوقتي.</p>'}
+      : '<p class="muted">مفيش متابعات</p>'}
     ${moreRowsHtml('follow', rows.length)}
   </div>`;
   bindSearch('follow-search', '.dtable tbody tr', 'follow-search-count', body);

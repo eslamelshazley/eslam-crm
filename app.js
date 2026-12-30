@@ -138,6 +138,10 @@ const isTlRole = () => !!me && me.role_code === 'team_lead';
 /* بوس = بيشوف شغل الناس كلها: المالك والتيم ليدر وهيد أوف سيلز */
 const isBossRole = () => isOwnerRole() || isHosRole() || isTlRole();
 const isStaffRole = () => !!me && ['owner', 'head_of_sales', 'team_lead', 'seller'].indexOf(me.role_code) !== -1;
+/* 0616: نفس معنى is_company_wide على السيرفر */
+const isCompanyWide = () => !!me && ['owner', 'head_of_sales'].indexOf(me.role_code) !== -1;
+const money = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v)))
+  ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ج.م';
 let statuses = [];
 
 async function loadStatuses() {
@@ -1612,6 +1616,11 @@ function drawList() {
 </li>`).join('')}</ul>` : ''}
       </div>` : ''}
 
+      <div class="fld salebox" id="salebox-${i}">
+        <h3 class="dhead">البيعة</h3>
+        <div id="salebody-${i}"><button class="ghost small" type="button" data-saleload="${i}">اعرض أو سجّل البيعة</button></div>
+      </div>
+
       <button class="primary" id="save-${i}" data-save="${i}">سجّل</button>
 
       <button class="hist-toggle" type="button" data-hist="${i}">
@@ -1700,6 +1709,68 @@ function drawList() {
     if (!inp) return;
     inp.checked = !inp.checked;
     inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }));
+
+  /* 0616: البيعة — الأرقام الخمسة بتيجي من السيرفر، والشاشة مش بتحسب لوحدها */
+  el.querySelectorAll('[data-saleload]').forEach((b) => b.addEventListener('click', async () => {
+    const i = b.dataset.saleload;
+    const lead = sellerState.leads[Number(i)];
+    if (!lead) return;
+    const body = $('salebody-' + i);
+    body.innerHTML = '<p class="muted">لحظة…</p>';
+    const { data: sale, error } = await sb.from('sales').select('*').eq('lead_id', lead.id).maybeSingle();
+    if (error && !/does not exist|schema cache|PGRST205|42P01/i.test(error.message || '')) { body.textContent = error.message; return; }
+    if (sale) {
+      const net = Number(sale.amount) - Number(sale.commission_closing) - Number(sale.commission_source) - Number(sale.freelancer_commission || 0);
+      body.innerHTML = `<ul class="plain sale-figs">
+        <li class="item"><b>قيمة البيع</b><span>${esc(money(sale.amount))}</span></li>
+        <li class="item"><b>عمولة البائع اللي قفل</b><span>${esc(money(sale.commission_closing))} · ${esc(String(sale.split_pct_closing))}%</span></li>
+        <li class="item"><b>عمولة مصدر الليد</b><span>${esc(money(sale.commission_source))} · ${esc(String(sale.split_pct_source))}%</span></li>
+        <li class="item"><b>عمولة الفريلانسر</b><span>${esc(money(sale.freelancer_commission || 0))}</span></li>
+        <li class="item"><b>الباقي للشركة</b><span>${esc(money(net))}</span></li>
+      </ul>`;
+      return;
+    }
+    const { data: fls } = await sb.from('freelancers').select('id, name, term_kind, term_value').eq('active', true).order('name');
+    body.innerHTML = `
+      <label for="sale-amount-${i}">قيمة البيع</label>
+      <input id="sale-amount-${i}" type="number" min="1" step="0.01" inputmode="decimal">
+      ${isCompanyWide() ? `<label for="sale-split-${i}">نسبة اللي قفل (%)</label>
+      <input id="sale-split-${i}" type="number" min="0" max="100" step="0.01" value="100">` : ''}
+      ${(fls || []).length ? `<label for="sale-fl-${i}">فريلانسر (اختياري)</label>
+      <select id="sale-fl-${i}"><option value="">بدون</option>${(fls || []).map((f) => `<option value="${f.id}">${esc(f.name)} · ${f.term_kind === 'pct' ? f.term_value + '%' : money(f.term_value)}</option>`).join('')}</select>` : ''}
+      <div class="actions"><button class="primary small" type="button" data-salesave="${i}">سجّل البيعة</button></div>
+      <p class="muted" id="sale-out-${i}" hidden></p>`;
+  }));
+
+  el.querySelectorAll('[data-salesave]').forEach((b) => b.addEventListener('click', async () => {
+    const i = b.dataset.salesave;
+    const lead = sellerState.leads[Number(i)];
+    if (!lead) return;
+    const out = $('sale-out-' + i);
+    const amount = Number(($('sale-amount-' + i) || {}).value || 0);
+    const splitEl = $('sale-split-' + i);
+    const flEl = $('sale-fl-' + i);
+    if (!(amount > 0)) { out.hidden = false; out.className = 'msg err'; out.textContent = 'اكتب قيمة بيع أكبر من صفر'; return; }
+    b.disabled = true; b.textContent = 'بيسجّل…';
+    const { data, error } = await sb.rpc('crm_create_sale', {
+      p_lead_id: lead.id,
+      p_amount: amount,
+      p_split_pct_closing: splitEl ? Number(splitEl.value || 100) : 100,
+      p_freelancer_id: flEl && flEl.value ? flEl.value : null,
+    });
+    b.disabled = false; b.textContent = 'سجّل البيعة';
+    if (error) {
+      out.hidden = false; out.className = 'msg err';
+      out.textContent = /does not exist|schema cache|PGRST202|42883/i.test(error.message || '')
+        ? 'تسجيل البيعة لسه مش متاح على السيرفر' : (error.message || 'مش عارف أسجل البيعة');
+      return;
+    }
+    toast('البيعة اتسجلت');
+    out.hidden = false; out.className = 'msg ok';
+    out.textContent = 'الباقي للشركة: ' + money(data && data.net_to_company);
+    const reload = document.querySelector('[data-saleload="' + i + '"]');
+    if (reload) reload.click();
   }));
 
   el.querySelectorAll('.cb-yes').forEach((cb) => cb.addEventListener('change', () => {

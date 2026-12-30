@@ -1036,7 +1036,7 @@
         '<select data-rep-range="team">' + ranges.map(function (x) {
           return '<option value="' + x[0] + '"' + (S.teamRange === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>';
         }).join('') + '</select>' +
-        '<span class="muted">· ' + T('ليد في البول') + ': <b>' + n(k.pool) + '</b></span>' +
+        '<span class="muted" data-t="pool">· ' + T('ليد في البول') + ': <b>' + n(k.pool) + '</b></span>' +
       '</div>' +
       (rows ?
         '<div class="reptable-wrap" style="margin-top:10px"><table class="reptable"><thead><tr>' +

@@ -7,7 +7,7 @@
     "covered": 15,
     "partial": 13,
     "uncovered": 115,
-    "requirements": 245,
+    "requirements": 247,
     "areas": 25,
     "modules": 8
   },
@@ -99,7 +99,7 @@
         "O-PERF"
       ],
       "subFeatures": 32,
-      "requirements": 54,
+      "requirements": 56,
       "covered": 0,
       "partial": 1,
       "uncovered": 31
@@ -3795,9 +3795,9 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Keep a daily backup of the database and the two photo buckets, held long enough to cover a month of mistakes, and write down how a restore is done.",
-      "accept": "A restore of yesterday's copy is possible, and the runbook names who does it and how long it takes.",
-      "note": "Pending the owner's decision: a daily backup held for a month and a quarterly restore test need a paid Supabase plan."
+      "must": "Keep the project on a paid plan so it does not pause after a week without use, and rely on the daily database backup that plan gives: 7 days on Pro, 14 on Team. Write down how a restore is done and who does it.",
+      "accept": "The dashboard lists a daily backup for each of the last 7 days, the project does not pause when nobody signs in for a week, and the runbook names who restores and how long it takes.",
+      "note": "Pending the owner's decision. Supabase Pro is $25 a month with the first project included and $10 of monthly compute credits covering one Micro instance; it gives daily database backups kept 7 days and stops a project pausing after a week of inactivity, which the Free plan does. 30 days of daily backups needs Enterprise, so a dump of our own covers the rest."
     },
     {
       "id": "O-OPS-01.R2",
@@ -3814,9 +3814,47 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Test a restore on a copy at least once a quarter and record the result.",
-      "accept": "The quarter's test is written down with its date, its duration and what was checked.",
-      "note": "Pending the owner's decision: a daily backup held for a month and a quarterly restore test need a paid Supabase plan."
+      "must": "Test a restore on a copy at least once a quarter, reset any custom role password the backup does not carry, and record the result.",
+      "accept": "The quarter's test is written down with its date, its duration, what was checked and the passwords reset.",
+      "note": "Pending the owner's decision. Supabase Pro is $25 a month with the first project included and $10 of monthly compute credits covering one Micro instance; it gives daily database backups kept 7 days and stops a project pausing after a week of inactivity, which the Free plan does. 30 days of daily backups needs Enterprise, so a dump of our own covers the rest."
+    },
+    {
+      "id": "O-OPS-01.R3",
+      "feature": "O-OPS-01",
+      "featureName": "Backup and restore",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep a copy older than the plan's window: a scheduled database dump kept for a month, because 30 days of daily backups is an Enterprise feature.",
+      "accept": "A dump from 30 days ago is on hand and restores, and it is taken on a schedule rather than by hand.",
+      "note": "Pending the owner's decision. Supabase Pro is $25 a month with the first project included and $10 of monthly compute credits covering one Micro instance; it gives daily database backups kept 7 days and stops a project pausing after a week of inactivity, which the Free plan does. 30 days of daily backups needs Enterprise, so a dump of our own covers the rest."
+    },
+    {
+      "id": "O-OPS-01.R4",
+      "feature": "O-OPS-01",
+      "featureName": "Backup and restore",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Export the two photo buckets (resale and CIL) on the same schedule: the database backup carries their metadata only, so a restore does not bring back a photo deleted after the backup.",
+      "accept": "A restore into a fresh project brings the leads back and the unit photos with them, from the bucket export.",
+      "note": "Pending the owner's decision. Supabase Pro is $25 a month with the first project included and $10 of monthly compute credits covering one Micro instance; it gives daily database backups kept 7 days and stops a project pausing after a week of inactivity, which the Free plan does. 30 days of daily backups needs Enterprise, so a dump of our own covers the rest."
     },
     {
       "id": "O-OPS-02.R1",

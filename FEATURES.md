@@ -5,7 +5,7 @@ The CRM as 8 high-level features. Under each one are its sub-features, and under
 - Build: `20261230-0609` (the build the live app reports; the first pass was written against `0605`).
 - App: https://eslam-crm.vercel.app · walked live as `qa` (seller) and `hos` (head of sales).
 - Owner-only screens (overview, import, users, distribution, attendance) were read from the build source, not walked live, because no owner account was provided.
-- 8 high-level features, 143 sub-features in 25 areas, 245 requirements: 15 sub-features covered, 13 partial, 115 uncovered.
+- 8 high-level features, 143 sub-features in 25 areas, 247 requirements: 15 sub-features covered, 13 partial, 115 uncovered.
 
 The same requirements are in `requirements.json`, one object per requirement with its sub-feature code, its high-level feature and its acceptance condition, for writing cases from.
 
@@ -15,7 +15,7 @@ Roles: **S** seller, **T** team lead, **H** head of sales, **O** owner.
 
 Coverage: **covered** = a case asserts it; **partial** = a case touches it but not every condition; **uncovered** = no case yet.
 
-Revised on 30 December 2026 against build `20261230-0609`: the owner sent 41 proposed changes to these requirements and the other agent's four-role review named 11 gaps. Every proposal was checked against the deployed `app.js` and the live database before anything was written here. 72 requirements were added and 43 were reworded; the codes that existed keep their meaning, and the new codes are `S-PIPE-01.R3`, `S-PIPE-01.R4`, `S-PIPE-04.R2`, `S-PIPE-05.R3`, `S-PIPE-17.R2`, `S-PIPE-20`, `S-PIPE-21`, `S-LEAD-20`, `S-DEAL-01`, `A-AUTH-08`, `O-PIPE-05.R3`, `O-PIPE-07`, `O-DATA-06`, `O-KPI-03`, `O-KPI-05`, `O-AUDIT-01`, `O-DIST-03`, `O-DIST-04`, `O-DND-01`, `O-IMPORT-02.R3`, `O-IMPORT-03.R3`, `O-IMPORT-03.R4`, `O-IMPORT-05`, `O-USERS-03.R2`, `S-PIPE-05.R4`, `S-LEAD-05.R3`, `S-LEAD-15.R3`, `S-NOTIF-05.R2`, `S-RESALE-02.R3`, `S-REQ-02.R2`, `S-LABEL-01.R3`, and from the third batch `S-PIPE-03.R3`, `S-PIPE-11.R3`, `S-LEAD-13.R2`, `S-LEAD-21`, `S-NOTIF-03.R3`, `O-OVER-01.R3`, `O-OVER-01.R4`, `O-OVER-03`, `O-KPI-05.R2`, `O-KPI-06`, `O-PIPE-05.R4`, `O-DIST-03.R2`, `O-DIST-05`, `O-DATA-04.R4`, `O-AUDIT-02`, `O-AUDIT-03`, `O-AUDIT-04`, `O-AUDIT-05`, `O-OPS-01`, `O-OPS-02`, `O-OPS-03`, `O-PERF-01`, `O-PERF-02`, `O-PERF-03`, `O-PERF-04`, `O-PIPE-07.R3`, `A-AUTH-08.R2`, `A-SHELL-10`, `O-IMPORT-03.R5`, `O-IMPORT-05.R2`, `O-USERS-05`.
+Revised on 30 December 2026 against build `20261230-0609`: the owner sent 41 proposed changes to these requirements and the other agent's four-role review named 11 gaps. Every proposal was checked against the deployed `app.js` and the live database before anything was written here. 74 requirements were added and 45 were reworded; the codes that existed keep their meaning, and the new codes are `S-PIPE-01.R3`, `S-PIPE-01.R4`, `S-PIPE-04.R2`, `S-PIPE-05.R3`, `S-PIPE-17.R2`, `S-PIPE-20`, `S-PIPE-21`, `S-LEAD-20`, `S-DEAL-01`, `A-AUTH-08`, `O-PIPE-05.R3`, `O-PIPE-07`, `O-DATA-06`, `O-KPI-03`, `O-KPI-05`, `O-AUDIT-01`, `O-DIST-03`, `O-DIST-04`, `O-DND-01`, `O-IMPORT-02.R3`, `O-IMPORT-03.R3`, `O-IMPORT-03.R4`, `O-IMPORT-05`, `O-USERS-03.R2`, `S-PIPE-05.R4`, `S-LEAD-05.R3`, `S-LEAD-15.R3`, `S-NOTIF-05.R2`, `S-RESALE-02.R3`, `S-REQ-02.R2`, `S-LABEL-01.R3`, and from the third batch `S-PIPE-03.R3`, `S-PIPE-11.R3`, `S-LEAD-13.R2`, `S-LEAD-21`, `S-NOTIF-03.R3`, `O-OVER-01.R3`, `O-OVER-01.R4`, `O-OVER-03`, `O-KPI-05.R2`, `O-KPI-06`, `O-PIPE-05.R4`, `O-DIST-03.R2`, `O-DIST-05`, `O-DATA-04.R4`, `O-AUDIT-02`, `O-AUDIT-03`, `O-AUDIT-04`, `O-AUDIT-05`, `O-OPS-01`, `O-OPS-02`, `O-OPS-03`, `O-PERF-01`, `O-PERF-02`, `O-PERF-03`, `O-PERF-04`, `O-PIPE-07.R3`, `A-AUTH-08.R2`, `A-SHELL-10`, `O-IMPORT-03.R5`, `O-IMPORT-05.R2`, `O-USERS-05`.
 
 ## The 8 high-level features
 
@@ -26,7 +26,7 @@ Revised on 30 December 2026 against build `20261230-0609`: the owner sent 41 pro
 | **H3** | Calendar and notifications | 11 | 17 | 1 | 1 | 9 |
 | **H4** | Resale and team coordination | 12 | 18 | 0 | 0 | 12 |
 | **H5** | Labels, knowledge and tools | 7 | 12 | 0 | 1 | 6 |
-| **H6** | Management views and reporting | 32 | 54 | 0 | 1 | 31 |
+| **H6** | Management views and reporting | 32 | 56 | 0 | 1 | 31 |
 | **H7** | Lead intake and distribution | 11 | 22 | 0 | 0 | 11 |
 | **H8** | People and attendance | 9 | 15 | 0 | 0 | 9 |
 
@@ -367,7 +367,7 @@ Tagging leads, the project reference, the ROI calculator. 7 sub-features, 12 req
 
 ## H6 · Management views and reporting
 
-The pipeline, the numbers and the data table for managers. 32 sub-features, 54 requirements.
+The pipeline, the numbers and the data table for managers. 32 sub-features, 56 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -396,7 +396,7 @@ The pipeline, the numbers and the data table for managers. 32 sub-features, 54 r
 | Export log **(new)** | `O-AUDIT-03` | H, O | Every export is recorded with who ran it, when, and which filters or range it covered. | none | none | uncovered |
 | Distribution log **(new)** | `O-AUDIT-04` | T, H, O | Every handover of leads is recorded with who gave them, to whom, how many, when and why. | none | none | uncovered |
 | Settings change log **(new)** | `O-AUDIT-05` | H, O | Every change to the company settings is recorded with who, when, the old value and the new one. | none | none | uncovered |
-| Backup and restore **(new)** * | `O-OPS-01` | O | A daily backup of the database and the two photo buckets held for a month, a written runbook, and a restore tested every quarter. | none | none | uncovered |
+| Backup and restore **(new)** * | `O-OPS-01` | O | A paid plan that does not pause, the daily database backup it gives (7 days on Pro, 14 on Team), a scheduled dump kept a month, the two photo buckets exported on the same schedule, and a restore tested every quarter. | none | none | uncovered |
 | Error monitoring **(new)** | `O-OPS-02` | H, O | A failed operation or a screen error reaches the managers with what failed, for whom and when, instead of waiting for a complaint. | none | none | uncovered |
 | Company settings **(new)** | `O-OPS-03` | O | Work hours, the holiday list, the office points and the notification defaults sit in one screen the owner controls. | none | none | uncovered |
 | Speed at 10,000 leads **(new)** | `O-PERF-01` | S, T, H, O | A stated speed at 10,000 leads on a phone, and no fixed ceiling on leads, sellers or lists: every list pages. | none | none | uncovered |
@@ -441,8 +441,10 @@ The pipeline, the numbers and the data table for managers. 32 sub-features, 54 r
 | `O-AUDIT-03.R1` | `O-AUDIT-03` Export log | Record every export: who ran it, when, and which filters or range it covered. | An export by a manager appears in the log with its date and its filter summary. |
 | `O-AUDIT-04.R1` | `O-AUDIT-04` Distribution log | Record every handover of leads: who gave them, to whom, how many, when and why. | A 15-lead handover appears in the log with both names, the count and the reason. |
 | `O-AUDIT-05.R1` | `O-AUDIT-05` Settings change log | Record every change to the company settings (the batch size, the work hours, the office points) with who made it, when, the old value and the new one. | Changing the batch size from 10 to 8 writes one row holding both numbers. |
-| `O-OPS-01.R1` | `O-OPS-01` Backup and restore | Keep a daily backup of the database and the two photo buckets, held long enough to cover a month of mistakes, and write down how a restore is done. | A restore of yesterday's copy is possible, and the runbook names who does it and how long it takes. |
-| `O-OPS-01.R2` | `O-OPS-01` Backup and restore | Test a restore on a copy at least once a quarter and record the result. | The quarter's test is written down with its date, its duration and what was checked. |
+| `O-OPS-01.R1` | `O-OPS-01` Backup and restore | Keep the project on a paid plan so it does not pause after a week without use, and rely on the daily database backup that plan gives: 7 days on Pro, 14 on Team. Write down how a restore is done and who does it. | The dashboard lists a daily backup for each of the last 7 days, the project does not pause when nobody signs in for a week, and the runbook names who restores and how long it takes. |
+| `O-OPS-01.R2` | `O-OPS-01` Backup and restore | Test a restore on a copy at least once a quarter, reset any custom role password the backup does not carry, and record the result. | The quarter's test is written down with its date, its duration, what was checked and the passwords reset. |
+| `O-OPS-01.R3` | `O-OPS-01` Backup and restore | Keep a copy older than the plan's window: a scheduled database dump kept for a month, because 30 days of daily backups is an Enterprise feature. | A dump from 30 days ago is on hand and restores, and it is taken on a schedule rather than by hand. |
+| `O-OPS-01.R4` | `O-OPS-01` Backup and restore | Export the two photo buckets (resale and CIL) on the same schedule: the database backup carries their metadata only, so a restore does not bring back a photo deleted after the backup. | A restore into a fresh project brings the leads back and the unit photos with them, from the bucket export. |
 | `O-OPS-02.R1` | `O-OPS-02` Error monitoring | Report a failed operation and a screen error to the managers instead of waiting for a complaint: what failed, for whom and when. | A failed save appears in the management view with its time and its user, without the user reporting it. |
 | `O-OPS-03.R1` | `O-OPS-03` Company settings | Keep the company settings in one place the owner controls: the work hours, the holiday list, the office points and the notification defaults. | The owner changes the work hours and the holiday list from one screen, and the attendance log follows. |
 | `O-PERF-01.R1` | `O-PERF-01` Speed at 10,000 leads | Meet a stated speed at 10,000 leads on a phone: the first screen in under 3 seconds, a list page in under 2 seconds, a search in under 1 second and a lead's panel in under 1 second. | Measured on a phone network with 10,000 leads, each of those four stays inside its number. |
@@ -463,7 +465,7 @@ The pipeline, the numbers and the data table for managers. 32 sub-features, 54 r
 | `O-DATA-05.R1` | `O-DATA-05` Label a lead from the data table | Add a label to a lead from the data row and repaint the row. | The chosen label appears on the row without a reload. |
 | `O-DATA-06.R1` | `O-DATA-06` Data table for a team lead | Give a team lead the data table limited to their team: the same filters, sorting, paging, saved filters and CSV export, over their team's leads only. | A team lead's data table shows only their team's leads, and the seller filter lists only that team. |
 
-\* `O-OPS-01`: **Pending the owner's decision.** A daily backup held for a month and a quarterly restore test need a paid Supabase plan, so the cost comes first.
+\* `O-OPS-01`: **Pending the owner's decision.** Supabase Pro is $25 a month with the first project included and $10 of monthly compute credits covering one Micro instance; it gives daily database backups kept 7 days and stops a project pausing after a week of inactivity, which the Free plan does. 30 days of daily backups needs Enterprise, so a scheduled dump covers the rest, and the photo buckets have to be exported because the database backup holds their metadata only. Checked at supabase.com/pricing and supabase.com/docs/guides/platform/backups on 30 December 2026.
 
 ## H7 · Lead intake and distribution
 

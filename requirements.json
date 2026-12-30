@@ -1,20 +1,20 @@
 {
  "build": "20261230-0609",
  "generated": "2026-12-30",
- "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. That pass added no scope. One new area was added after it on 30 December 2026 with the owner's approval: A-UI, how the lead panel's boxes are laid out, 8 sub-features and 8 requirements marked newly added and uncovered, with the box inventory held once in D8. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
+ "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. That pass added no scope. Two areas were added after it on 30 December 2026 with the owner's approval: A-UI, how the lead panel's boxes are laid out, 8 sub-features and 8 requirements, with the box inventory held once in D8; and O-FREE, freelancers who bring leads, 6 sub-features and 6 requirements, with the freelancer rule held once in D9. All 14 are marked newly added and uncovered. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
  "counts": {
-  "features": 155,
-  "requirements": 266,
-  "areas": 26,
+  "features": 161,
+  "requirements": 272,
+  "areas": 27,
   "modules": 8,
   "covered": 15,
   "partial": 13,
-  "uncovered": 127,
+  "uncovered": 133,
   "reqCovered": 28,
   "reqPartial": 18,
-  "reqUncovered": 220
+  "reqUncovered": 226
  },
- "coverageNote": "The coverage summary counts SUB-FEATURES, not requirements. 155 sub-features: 15 covered, 13 partial, 127 uncovered. 266 requirements: 28 covered, 18 partial, 220 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.",
+ "coverageNote": "The coverage summary counts SUB-FEATURES, not requirements. 161 sub-features: 15 covered, 13 partial, 133 uncovered. 272 requirements: 28 covered, 18 partial, 226 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.",
  "modules": [
   {
    "code": "H1",
@@ -116,13 +116,14 @@
    "areas": [
     "O-IMPORT",
     "O-DIST",
-    "O-DND"
+    "O-DND",
+    "O-FREE"
    ],
-   "subFeatures": 12,
-   "requirements": 21,
+   "subFeatures": 18,
+   "requirements": 27,
    "covered": 0,
    "partial": 0,
-   "uncovered": 12
+   "uncovered": 18
   },
   {
    "code": "H8",
@@ -235,7 +236,12 @@
    {
     "id": "D8",
     "title": "The lead panel's boxes",
-    "body": "Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, logged by, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show."
+    "body": "Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, freelancer, logged by, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show."
+   },
+   {
+    "id": "D9",
+    "title": "The freelancer who brought a lead",
+    "body": "A freelancer is a person outside the company who brings leads. They are held in one register, each with a name, a phone and one commission term, either a percentage of the sale or a fixed amount per closed sale, set per freelancer. A freelancer is not a user account and never signs in. The freelancer is recorded on the lead at intake and carried to the sale, where the commission is computed once as its own amount beside the seller's and is not taken out of it. It is distinct from the source, which is a label the person adding the lead types (D3), and from logged by, which is the account that created the record (S-PIPE-14.R3)."
    }
   ]
  },
@@ -3070,6 +3076,104 @@
     "O"
    ],
    "desc": "An inactive seller pulls nothing, keeps their leads until a manager redistributes them, and their late follow-ups show in the exception list.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "O-FREE-01",
+   "name": "Register a freelancer",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "desc": "One register of freelancers, each with a name, a phone and one commission term, a percentage of the sale or a fixed amount per closed sale. Only the owner or the head of sales adds, changes or removes one, and every change is recorded with who made it and when (O-AUDIT-01). Done = the head of sales adds one with a percentage and one with a fixed amount, a team lead and a seller are refused, and each change leaves an audit row.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "O-FREE-02",
+   "name": "A freelancer on a lead",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "A lead records which freelancer brought it, chosen from the register, when it is added or later, and the panel shows it read-only in بيانات الليد beside the source and logged by. A seller may pick one from the register but may not create one or change its terms, and nobody edits the freelancer on a lead after a sale is recorded on it. Done = a lead added with a freelancer shows that name in بيانات الليد, the seller cannot alter it once a sale is recorded, and a name not in the register cannot be typed in.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "O-FREE-03",
+   "name": "The freelancer's commission on a sale",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "desc": "A lead carrying a freelancer that closes records on the sale the freelancer, the term that applied and the amount it produced, computed in the same place and the same transaction as the seller's commission (S-DEAL-01.R2), as its own amount that does not reduce the seller's commission or the split. The sale's own figures show the amount, the closing seller's commission, the split, the freelancer's commission and what is left to the company, and every figure that reports what a deal or a source produced counts the freelancer's commission as a cost (O-IMPORT-05.R1, O-KPI-02.R1). Done = a freelancer's sale shows the freelancer's amount beside the seller's commission, the seller's share is the same as without a freelancer, and the net left to the company is lower by exactly the freelancer's amount.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "O-FREE-04",
+   "name": "Changing a freelancer's terms",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "desc": "A changed term applies to sales recorded after the change only and never rewrites a commission already recorded, and a recorded sale's freelancer and amount are not editable. Done = changing a freelancer from 2% to a fixed amount leaves an earlier sale's recorded amount as it was.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "O-FREE-05",
+   "name": "The freelancer's payout",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "desc": "One screen per freelancer per period: the leads they brought, the sales closed, the commission owed, what has already been paid and what is left, with the owner able to mark a payout as paid and the screen recording who marked it and when. Done = a freelancer with two closed sales and one payout marked shows the remaining balance, and a team lead or a seller cannot open the screen.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "O-FREE-06",
+   "name": "A freelancer is never a user",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "desc": "The app refuses to record a freelancer who is already a user account and refuses to turn a freelancer into a user, so one person is never paid twice for the same sale. Done = adding a freelancer with the phone of an existing account is refused, and a freelancer cannot be given a role or a login.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -8457,6 +8561,144 @@
    "must": "Refuse lifting a block to a seller and keep the block until a manager lifts it.",
    "accept": "A seller has no way to lift a block, and a forced attempt is refused.",
    "cites": []
+  },
+  {
+   "id": "O-FREE-01.R1",
+   "feature": "O-FREE-01",
+   "featureName": "Register a freelancer",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
+   "area": "O-FREE",
+   "areaTitle": "Freelancers who bring leads",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Keep one register of freelancers, each with a name, a phone and one commission term: either a percentage of the sale or a fixed amount per closed sale. Only the owner or the head of sales adds, changes or removes one, and every change is recorded with who made it and when (O-AUDIT-01).",
+   "accept": "The head of sales adds a freelancer with a percentage and another with a fixed amount; a team lead and a seller are refused, and each change leaves an audit row.",
+   "cites": [
+    "O-AUDIT-01.R1"
+   ]
+  },
+  {
+   "id": "O-FREE-02.R1",
+   "feature": "O-FREE-02",
+   "featureName": "A freelancer on a lead",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
+   "area": "O-FREE",
+   "areaTitle": "Freelancers who bring leads",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record which freelancer brought a lead, chosen from the register, when the lead is added or later, and show it read-only in بيانات الليد beside the source and logged by. A seller may pick a freelancer from the register but may not create one or change its terms, and nobody edits the freelancer on a lead after a sale is recorded on it.",
+   "accept": "A lead added with a freelancer shows that name in بيانات الليد and the seller cannot alter it once a sale is recorded; a name not in the register cannot be typed in.",
+   "cites": [
+    "D8",
+    "D3",
+    "S-PIPE-14.R3"
+   ]
+  },
+  {
+   "id": "O-FREE-03.R1",
+   "feature": "O-FREE-03",
+   "featureName": "The freelancer's commission on a sale",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
+   "area": "O-FREE",
+   "areaTitle": "Freelancers who bring leads",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "When a lead carrying a freelancer closes, record on the sale the freelancer, the term that applied and the amount it produced, computed in the same place and the same transaction as the seller's commission (S-DEAL-01.R2). It is its own amount: the closing seller's commission and the split between the closing and the source seller are not reduced by it. The sale's own figures show the amount, the closing seller's commission, the split, the freelancer's commission and what is left to the company, and every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as something outside the calculation (O-IMPORT-05.R1, O-KPI-02.R1).",
+   "accept": "A sale of a lead with a freelancer on 2% shows the freelancer's amount beside the seller's commission, and the seller's own share is the same as it would be without a freelancer. A sale of a freelancer's lead shows the freelancer's amount in the deal's own figures, and the net left to the company is lower by exactly that amount.",
+   "cites": [
+    "S-DEAL-01.R2",
+    "O-IMPORT-05.R1",
+    "O-KPI-02.R1"
+   ]
+  },
+  {
+   "id": "O-FREE-04.R1",
+   "feature": "O-FREE-04",
+   "featureName": "Changing a freelancer's terms",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
+   "area": "O-FREE",
+   "areaTitle": "Freelancers who bring leads",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Apply a changed term to sales recorded after the change only, and never rewrite the commission already recorded on a sale. A recorded sale's freelancer and amount are not editable.",
+   "accept": "Changing a freelancer from 2% to a fixed amount leaves an earlier sale's recorded amount as it was.",
+   "cites": [
+    "D9"
+   ]
+  },
+  {
+   "id": "O-FREE-05.R1",
+   "feature": "O-FREE-05",
+   "featureName": "The freelancer's payout",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
+   "area": "O-FREE",
+   "areaTitle": "Freelancers who bring leads",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Give one screen per freelancer per period: the leads they brought, the sales closed, the commission owed, what has already been paid and what is left, and let the owner mark a payout as paid with who marked it and when.",
+   "accept": "A freelancer with two closed sales and one payout marked shows the remaining balance, and a team lead or a seller cannot open the screen.",
+   "cites": [
+    "D9"
+   ]
+  },
+  {
+   "id": "O-FREE-06.R1",
+   "feature": "O-FREE-06",
+   "featureName": "A freelancer is never a user",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
+   "area": "O-FREE",
+   "areaTitle": "Freelancers who bring leads",
+   "roles": [
+    "O",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse to record a freelancer who is already a user account and refuse to turn a freelancer into a user, so one person is never paid twice for the same sale.",
+   "accept": "Adding a freelancer with the phone of an existing account is refused, and a freelancer cannot be given a role or a login.",
+   "cites": [
+    "D9"
+   ]
   },
   {
    "id": "O-USERS-01.R1",

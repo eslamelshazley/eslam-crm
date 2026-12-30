@@ -4,26 +4,26 @@ The CRM as 8 high-level features. Under each one are its sub-features, and under
 
 - Build: `20261230-0609` (the build the live app reports).
 - App: https://eslam-crm.vercel.app, walked live as `qa` (seller) and `hos` (head of sales). Owner-only screens (overview, import, users, distribution, attendance) were read from the build source, not walked live, because no owner account was provided.
-- 8 high-level features, 155 sub-features in 26 areas, 266 requirements.
+- 8 high-level features, 161 sub-features in 27 areas, 272 requirements.
 
-This is the consolidated document. It replaces the 275-requirement set built earlier on 30 December 2026: every rule now has one home, duplicated rules were merged and their old codes kept as aliases, and the rules and metrics that several requirements used to restate are defined once in **Definitions** below. That consolidation pass added no scope; the one new area since, **A-UI** (how the lead panel's boxes are laid out), was added after it on 30 December 2026 with the owner's approval, and its 8 requirements are marked newly added. All 5 questions the owner had were decided on 30 December 2026 and are recorded under **Decisions taken**, each with what changed because of it. Nothing is left open.
+This is the consolidated document. It replaces the 275-requirement set built earlier on 30 December 2026: every rule now has one home, duplicated rules were merged and their old codes kept as aliases, and the rules and metrics that several requirements used to restate are defined once in **Definitions** below. That consolidation pass added no scope; the two areas added since, **A-UI** (how the lead panel's boxes are laid out) and **O-FREE** (freelancers who bring leads), were added on 30 December 2026 with the owner's approval, and their 14 requirements are marked newly added. All 5 questions the owner had were decided on 30 December 2026 and are recorded under **Decisions taken**, each with what changed because of it. Nothing is left open.
 
 Roles: **S** seller, **T** team lead, **H** head of sales, **O** owner.
 
 ## Coverage summary
 
-The coverage summary counts SUB-FEATURES, not requirements. 155 sub-features: 15 covered, 13 partial, 127 uncovered. 266 requirements: 28 covered, 18 partial, 220 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.
+The coverage summary counts SUB-FEATURES, not requirements. 161 sub-features: 15 covered, 13 partial, 133 uncovered. 272 requirements: 28 covered, 18 partial, 226 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.
 
 | | Measure | Count |
 | --- | --- | --- |
-| Sub-features | total | 155 |
+| Sub-features | total | 161 |
 | Sub-features | covered | 15 |
 | Sub-features | partial | 13 |
-| Sub-features | uncovered | 127 |
-| Requirements | total | 266 |
+| Sub-features | uncovered | 133 |
+| Requirements | total | 272 |
 | Requirements | covered | 28 |
 | Requirements | partial | 18 |
-| Requirements | uncovered | 220 |
+| Requirements | uncovered | 226 |
 
 Coverage: **covered** = a case asserts it; **partial** = a case touches it but not every condition; **uncovered** = no case yet.
 
@@ -68,7 +68,9 @@ Every metric is defined once here, with what it counts and the date it counts on
 
 **`D7` Retention per data type.** Each data type has its own period: the lead record and its contact data, notes and results are kept 36 months after the last activity and then purged (O-OPS-04.R1); attempts, meetings, meeting details and the lead's audit rows are kept with the lead they belong to and purged in the same pass; resale units and their photos are kept with the unit; an account's row, its role and settings changes, its export log and its distribution log are kept with the account, including a deleted account's marked row (O-USERS-03.R1); drafts live on the device for 30 days and are cleared at sign-out (A-SHELL-09.R1); build, language and theme stay on the device until sign-out (A-AUTH-04.R1); database backups are the plan's daily window of 7 or 14 days with a scheduled dump kept a month (O-OPS-01); a suppressed number stays suppressed while the block stands and after a deletion request permanently (O-OPS-04.R3). The document states no period for the notification log: that row is open, not invented here.
 
-**`D8` The lead panel's boxes.** Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, logged by, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show.
+**`D8` The lead panel's boxes.** Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, freelancer, logged by, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show.
+
+**`D9` The freelancer who brought a lead.** A freelancer is a person outside the company who brings leads. They are held in one register, each with a name, a phone and one commission term, either a percentage of the sale or a fixed amount per closed sale, set per freelancer. A freelancer is not a user account and never signs in. The freelancer is recorded on the lead at intake and carried to the sale, where the commission is computed once as its own amount beside the seller's and is not taken out of it. It is distinct from the source, which is a label the person adding the lead types (D3), and from logged by, which is the account that created the record (S-PIPE-14.R3).
 
 ### Permission matrix
 
@@ -147,7 +149,7 @@ The owner settled these on 30 December 2026. Each entry says what he chose and w
 | **H4** | Resale and team coordination | S-RESALE, S-REQ, S-BCAST | 12 | 17 | 0 | 0 | 12 |
 | **H5** | Labels, knowledge and tools | S-LABEL, S-KNOW, S-TOOLS | 7 | 12 | 0 | 1 | 6 |
 | **H6** | Management views and reporting | O-PIPE, O-OVER, O-KPI, O-DATA, O-AUDIT, O-OPS, O-PERF | 33 | 61 | 0 | 1 | 32 |
-| **H7** | Lead intake and distribution | O-IMPORT, O-DIST, O-DND | 12 | 21 | 0 | 0 | 12 |
+| **H7** | Lead intake and distribution | O-IMPORT, O-DIST, O-DND, O-FREE | 18 | 27 | 0 | 0 | 18 |
 | **H8** | People and attendance | O-USERS, O-ATT | 9 | 15 | 0 | 0 | 9 |
 
 ## H1 · Access and the shell
@@ -616,7 +618,7 @@ The pipeline, the numbers and the data table for managers. 33 sub-features, 61 r
 
 ## H7 · Lead intake and distribution
 
-Getting leads in and handing them to sellers. 12 sub-features, 21 requirements.
+Getting leads in and handing them to sellers. 18 sub-features, 27 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -632,6 +634,12 @@ Getting leads in and handing them to sellers. 12 sub-features, 21 requirements.
 | Workload before handing out work | `O-DIST-05` | T, H, O | Each seller's load shown before new leads are handed out, as three separate figures: owned leads (the one the load cap counts), open batches and late follow-ups. | none | none | uncovered |
 | The load cap | `O-DIST-06` | T, H, O | A load cap held per seller, 50 by default, set by a team lead for their team and by the head of sales or the owner for anyone: it counts the leads a seller owns, and a seller at or over it is handed no new lead by any path, pull, distribution, routing or reassignment. It is a separate setting from a campaign's routing caps. | none | none | uncovered |
 | Review and lift a block | `O-DND-01` | H, O | A manager sees blocked numbers with the reason, the author and the time, and can lift a block; a seller cannot. Done = a block set by mistake is found and released. | none | none | uncovered |
+| Register a freelancer | `O-FREE-01` | O, H | One register of freelancers, each with a name, a phone and one commission term, a percentage of the sale or a fixed amount per closed sale. Only the owner or the head of sales adds, changes or removes one, and every change is recorded with who made it and when (O-AUDIT-01). Done = the head of sales adds one with a percentage and one with a fixed amount, a team lead and a seller are refused, and each change leaves an audit row. | none | none | uncovered |
+| A freelancer on a lead | `O-FREE-02` | S, T, H, O | A lead records which freelancer brought it, chosen from the register, when it is added or later, and the panel shows it read-only in بيانات الليد beside the source and logged by. A seller may pick one from the register but may not create one or change its terms, and nobody edits the freelancer on a lead after a sale is recorded on it. Done = a lead added with a freelancer shows that name in بيانات الليد, the seller cannot alter it once a sale is recorded, and a name not in the register cannot be typed in. | none | none | uncovered |
+| The freelancer's commission on a sale | `O-FREE-03` | O, H | A lead carrying a freelancer that closes records on the sale the freelancer, the term that applied and the amount it produced, computed in the same place and the same transaction as the seller's commission (S-DEAL-01.R2), as its own amount that does not reduce the seller's commission or the split. The sale's own figures show the amount, the closing seller's commission, the split, the freelancer's commission and what is left to the company, and every figure that reports what a deal or a source produced counts the freelancer's commission as a cost (O-IMPORT-05.R1, O-KPI-02.R1). Done = a freelancer's sale shows the freelancer's amount beside the seller's commission, the seller's share is the same as without a freelancer, and the net left to the company is lower by exactly the freelancer's amount. | none | none | uncovered |
+| Changing a freelancer's terms | `O-FREE-04` | O, H | A changed term applies to sales recorded after the change only and never rewrites a commission already recorded, and a recorded sale's freelancer and amount are not editable. Done = changing a freelancer from 2% to a fixed amount leaves an earlier sale's recorded amount as it was. | none | none | uncovered |
+| The freelancer's payout | `O-FREE-05` | O, H | One screen per freelancer per period: the leads they brought, the sales closed, the commission owed, what has already been paid and what is left, with the owner able to mark a payout as paid and the screen recording who marked it and when. Done = a freelancer with two closed sales and one payout marked shows the remaining balance, and a team lead or a seller cannot open the screen. | none | none | uncovered |
+| A freelancer is never a user | `O-FREE-06` | O, H | The app refuses to record a freelancer who is already a user account and refuses to turn a freelancer into a user, so one person is never paid twice for the same sale. Done = adding a freelancer with the phone of an existing account is refused, and a freelancer cannot be given a role or a login. | none | none | uncovered |
 
 \* `O-DND-01`: Roles: the list is who works this screen; a seller and a team lead are refused, as the requirement in this sub-feature states.
 
@@ -660,6 +668,12 @@ Getting leads in and handing them to sellers. 12 sub-features, 21 requirements.
 | `O-DIST-06.R1` | `O-DIST-06` The load cap | Set the load cap one seller at a time: a team lead sets it for the sellers in their team, the head of sales or the owner sets it for any seller, and it is one value per seller with 50 as the default, never one company-wide number. The cap counts the leads a seller owns. A seller at or over their cap is not handed a new lead by any path: not by a pull, not by manual distribution, not by automatic routing, not by reassignment. This is a separate setting from a campaign's routing caps and the two are never merged. | A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment; a team lead raises that one seller to 60 and the next handover goes through; changing a campaign's cap changes nothing about this one. |
 | `O-DND-01.R1` | `O-DND-01` Review and lift a block | Give a manager a list of blocked numbers with the reason, who blocked them and when, and let them lift a block; lifting is the only way a blocked lead comes back (D4). | A block set by mistake is found in the list and released, and the lead can be pulled again afterwards. |
 | `O-DND-01.R2` | `O-DND-01` Review and lift a block | Refuse lifting a block to a seller and keep the block until a manager lifts it. | A seller has no way to lift a block, and a forced attempt is refused. |
+| `O-FREE-01.R1` | `O-FREE-01` Register a freelancer | Keep one register of freelancers, each with a name, a phone and one commission term: either a percentage of the sale or a fixed amount per closed sale. Only the owner or the head of sales adds, changes or removes one, and every change is recorded with who made it and when (O-AUDIT-01). | The head of sales adds a freelancer with a percentage and another with a fixed amount; a team lead and a seller are refused, and each change leaves an audit row. |
+| `O-FREE-02.R1` | `O-FREE-02` A freelancer on a lead | Record which freelancer brought a lead, chosen from the register, when the lead is added or later, and show it read-only in بيانات الليد beside the source and logged by. A seller may pick a freelancer from the register but may not create one or change its terms, and nobody edits the freelancer on a lead after a sale is recorded on it. | A lead added with a freelancer shows that name in بيانات الليد and the seller cannot alter it once a sale is recorded; a name not in the register cannot be typed in. |
+| `O-FREE-03.R1` | `O-FREE-03` The freelancer's commission on a sale | When a lead carrying a freelancer closes, record on the sale the freelancer, the term that applied and the amount it produced, computed in the same place and the same transaction as the seller's commission (S-DEAL-01.R2). It is its own amount: the closing seller's commission and the split between the closing and the source seller are not reduced by it. The sale's own figures show the amount, the closing seller's commission, the split, the freelancer's commission and what is left to the company, and every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as something outside the calculation (O-IMPORT-05.R1, O-KPI-02.R1). | A sale of a lead with a freelancer on 2% shows the freelancer's amount beside the seller's commission, and the seller's own share is the same as it would be without a freelancer. A sale of a freelancer's lead shows the freelancer's amount in the deal's own figures, and the net left to the company is lower by exactly that amount. |
+| `O-FREE-04.R1` | `O-FREE-04` Changing a freelancer's terms | Apply a changed term to sales recorded after the change only, and never rewrite the commission already recorded on a sale. A recorded sale's freelancer and amount are not editable. | Changing a freelancer from 2% to a fixed amount leaves an earlier sale's recorded amount as it was. |
+| `O-FREE-05.R1` | `O-FREE-05` The freelancer's payout | Give one screen per freelancer per period: the leads they brought, the sales closed, the commission owed, what has already been paid and what is left, and let the owner mark a payout as paid with who marked it and when. | A freelancer with two closed sales and one payout marked shows the remaining balance, and a team lead or a seller cannot open the screen. |
+| `O-FREE-06.R1` | `O-FREE-06` A freelancer is never a user | Refuse to record a freelancer who is already a user account and refuse to turn a freelancer into a user, so one person is never paid twice for the same sale. | Adding a freelancer with the phone of an existing account is refused, and a freelancer cannot be given a role or a login. |
 
 ## H8 · People and attendance
 

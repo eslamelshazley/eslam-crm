@@ -130,3 +130,24 @@ Three sub-feature descriptions that still said follow-up leads stay with the sel
 
 - **Two text corrections after his review, 30 December 2026.** `D5` no longer writes the source: the source is just a field and has nothing to do with distribution, so the assignment operation sets the owner, adds one to the pull count, clears the pool flag and claims the lead, and does nothing else. `S-PIPE-22.R1`'s acceptance now agrees with its own must: the seller who had the lead still reads in its history with the source field unchanged.
 - **"Logged by" is a second field, added 30 December 2026 at his instruction.** The source stays exactly what the person adding the lead types. A separate field records who logged the lead: the account that added it by hand, or the account that ran the import that created it, written once at creation, never editable afterwards, and kept apart from the source. `D3` states it at the end of the attribution rule, `D8` now lists it in بيانات الليد beside the source, and `S-PIPE-14.R3` is the requirement: shown read-only, nobody changes it from the panel, a manager included, and changing the source leaves it as it was. 265 requirements became **266**, all of them uncovered (28 covered, 18 partial, 220 uncovered).
+
+## 9. Freelancers who bring leads (O-FREE)
+
+**What he said.** «ممكن فريلانسر يجيبلى ليد ساعتها انا عايز احط اسمه و دا هيكون ليه عموله غير عمولة البياع»: a freelancer outside the company brings a lead, the lead records his name, and he earns a commission of his own that is not the seller's. This is new scope, added 30 December 2026.
+
+**The rule lives once.** `D9` "The freelancer who brought a lead": one register, each freelancer with a name, a phone and one commission term (a percentage of the sale or a fixed amount per closed sale), set per freelancer; a freelancer is never a user account and never signs in; the lead records him at intake and the sale carries him, where his commission is computed once as its own amount beside the seller's and never out of it; and it is kept apart from the source (D3) and from logged by (S-PIPE-14.R3).
+
+**The area.** `O-FREE` "Freelancers who bring leads", under H7, six sub-features with one requirement each:
+
+| Code | Roles | What it fixes |
+| --- | --- | --- |
+| `O-FREE-01` | O, H | One register: name, phone, one term; owner or head of sales only, and every change audited |
+| `O-FREE-02` | S, T, H, O | The freelancer on the lead, read-only in بيانات الليد beside the source and logged by, and frozen once a sale is recorded |
+| `O-FREE-03` | O, H | His commission on the sale as its own amount beside the seller's, and counted as a cost in the deal's own figures and in every figure that reports what a deal or a source produced (O-IMPORT-05.R1, O-KPI-02.R1) |
+| `O-FREE-04` | O, H | A changed term applies to later sales only and never rewrites a recorded sale |
+| `O-FREE-05` | O, H | One payout screen per freelancer per period, with the owner marking a payout as paid |
+| `O-FREE-06` | O, H | A freelancer is never a user account, and a user is never made a freelancer |
+
+**Numbers.** 155 sub-features became **161**, 266 requirements became **272**, 26 areas became **27**. H7 now carries 18 sub-features and 27 requirements. Coverage, both measures: **161 sub-features** (15 covered, 13 partial, 133 uncovered) and **272 requirements** (28 covered, 18 partial, 226 uncovered). All 6 are uncovered with no test.
+
+**D8 and the opening sentence.** بيانات الليد in `D8` now lists the freelancer between the source and logged by. The `FEATURES.md` opening and the JSON's `what` text now say two areas were added (A-UI and O-FREE), with their 14 requirements marked newly added, instead of one.

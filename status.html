@@ -9,92 +9,40 @@
      cannot drift from the printed build the way a typed ?v= did for two builds running. The
      build id itself is stamped by bump-build.sh in one place. -->
 <script>document.write('<link rel="stylesheet" href="styles.css?v=' + (window.CRM_BUILD || '') + '">');</script>
+<script src="config.js?v=20261230-0727"></script>
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
   .status-card h1 { margin: 0 0 6px; font-size: 26px; }
-  .status-card .sub { margin: 0 0 24px; opacity: .75; font-size: 14px; }
+  .status-card .sub { margin: 0 0 10px; opacity: .75; font-size: 14px; }
   .status-block { margin-bottom: 26px; }
-  .status-block:last-of-type { margin-bottom: 16px; }
+  .status-block:last-of-type { margin-bottom: 10px; }
   .status-block h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; letter-spacing: .02em; opacity: .9; }
   .status-figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .status-fig { padding: 16px 12px; border-radius: 16px; text-align: center; min-height: 92px; display: flex; flex-direction: column; justify-content: center; }
+  .status-fig { padding: 16px 12px; border-radius: 16px; text-align: center; min-height: 92px;
+                border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column;
+                justify-content: center; }
   .status-fig b { display: block; font-size: 32px; line-height: 1.1; }
   .status-fig span { display: block; margin-top: 6px; font-size: 12.5px; opacity: .8; }
   .status-fig i { display: block; margin-top: 4px; font-style: normal; font-size: 12px; opacity: .65; }
   .status-fig.missing b { font-size: 15px; line-height: 1.6; opacity: .7; }
   .status-when { font-size: 13px; opacity: .7; margin: 0; }
-  .status-build { font-size: 12px; opacity: .75; margin: 2px 0 0; letter-spacing: .02em; }
+  .status-build { font-size: 12px; opacity: .75; margin: 2px 0 22px; letter-spacing: .02em; }
   .status-build b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; opacity: 1; }
   .status-build i { font-style: normal; opacity: .55; margin-inline-start: 8px; }
   .status-err { color: #FF8A92; font-size: 14px; margin: 12px 0 0; }
   .status-err.info { color: rgba(255, 255, 255, .6); }
-  .tr-rows { display: grid; gap: 8px; margin-top: 12px; }
-  .tr-row { border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 10px 12px; display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
-  .tr-row-h { font-size: 13px; opacity: .8; min-width: 190px; }
-  .tr-pair span { font-size: 12px; opacity: .6; margin-inline-end: 6px; }
-  .tr-pair b { font-size: 18px; }
-  .tr-pair.tr-up { border-inline-start: 1px solid rgba(255,255,255,.14); padding-inline-start: 14px; }
-  .tr-pair i { font-style: normal; font-size: 12px; opacity: .65; margin-inline-start: 8px; }
-  .tr-pair u { text-decoration: none; font-size: 13px; opacity: .85; margin-inline-start: 6px; }
-  .tr-row-n { font-size: 12px; opacity: .6; flex-basis: 100%; }
-  .tr-row.rev { border-style: dashed; }
-  .tr-row.rev .tr-row-h { opacity: .7; }
-  .tr-rev h3 { margin: 14px 0 6px; }
-  .tr-verdicts { margin: 16px 0 4px; }
-  .tr-verdicts > h3 { margin: 0 0 8px; font-size: 14px; opacity: .85; }
-  .vd-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,.12); }
-  .vd-row.works { border-color: rgba(94,214,150,.6); background: rgba(94,214,150,.08); }
-  .vd-row.partial { border-color: rgba(240,190,90,.6); background: rgba(240,190,90,.08); }
-  .vd-row.nothing { border-color: rgba(255,120,130,.6); background: rgba(255,120,130,.08); }
-  .vd-row.minor { opacity: .72; padding: 7px 12px; }
-  .vd-n { font-size: 24px; font-weight: 700; min-width: 66px; }
-  .vd-row.minor .vd-n { font-size: 16px; }
-  .vd-lab { font-size: 13px; opacity: .85; min-width: 78px; }
-  .vd-bar { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
-  .vd-bar i { display: block; height: 100%; }
-  .vd-row.works .vd-bar i { background: #5ed696; }
-  .vd-row.partial .vd-bar i { background: #f0be5a; }
-  .vd-row.nothing .vd-bar i { background: #ff7882; }
-  .vd-row.minor .vd-bar { height: 4px; }
-  .vd-row.minor .vd-bar i { background: rgba(255,255,255,.35); }
-  .vd-deploy { font-size: 12.5px; opacity: .78; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.16); }
-  .tr-rev ul { margin: 0; columns: 3; column-gap: 18px; font-size: 12.5px; }
-  .tr-rev li { break-inside: avoid; margin-bottom: 3px; }
-  .tr-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
-  .tr-btn { background: transparent; border: 1px solid rgba(255,255,255,.18); color: inherit; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
-  .tr-btn.on { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
-  .tr-wrap { max-height: 420px; overflow: auto; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; }
+  #page-err { margin: 14px 0 18px; }
+  .tr-wrap { overflow: auto; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; }
   .tr-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .tr-table th, .tr-table td { text-align: start; padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
-  .tr-table th { position: sticky; top: 0; background: rgba(20,20,24,.95); font-weight: 600; }
-  .tr-st { font-weight: 600; }
-  .tr-st.covered { color: #6BE39B; }
-  .tr-st.partial { color: #F2C14E; }
-  .tr-st.missing { color: #FF8A92; }
-  .tr-st.unmapped { color: rgba(255,255,255,.45); }
-  .tr-table td:nth-child(5) { white-space: nowrap; }
-  .tr-cnf { margin: 14px 0 4px; font-size: 13px; }
-  .tr-cnf h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; opacity: .8; }
-  .tr-cnf ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; max-height: 260px; overflow: auto; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 8px 8px 8px 26px; }
-  .tr-cnf li { opacity: .85; }
-  .tr-cnf b { font-weight: 600; }
-  .tr-gaps { margin: 14px 0 4px; font-size: 12.5px; }
-  .tr-gaps h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; opacity: .8; }
-  .tr-gaprow { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
-  .tr-gaprow b { min-width: 130px; font-weight: 600; }
-  .tr-gaprow span { opacity: .9; }
-  .tr-gaprow i { font-style: normal; opacity: .55; flex-basis: 100%; }
-  .tr-repo-note { margin: 8px 0 0; font-size: 12px; opacity: .6; }
-  .tr-table td.v { white-space: nowrap; font-size: 11.5px; }
-  .tr-table td.v span { display: inline-block; margin-inline-end: 6px; }
-  .tr-table td.v span.no { color: #FF8A92; font-weight: 600; }
-  .tr-assume { color: #F2C14E; font-weight: 600; }
-  .tr-table .tid.nocode { color: #FF8A92; }
-  .tr-retired { margin-top: 12px; font-size: 12.5px; opacity: .8; }
-  .tr-retired summary { cursor: pointer; }
-  .tr-retired div { margin-top: 8px; line-height: 1.7; }
-  .tr-table .tid { white-space: nowrap; }
+  .tr-table th, .tr-table td { text-align: start; padding: 9px 10px;
+                               border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+  .tr-table th { background: rgba(20,20,24,.95); font-weight: 600; font-size: 12.5px; opacity: .9; }
+  .tr-table tr:last-child td { border-bottom: 0; }
+  .tr-table td.n { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 15px; }
+  .tr-table td.null { opacity: .45; }
+  .tr-table td.tr-note { opacity: .7; font-size: 12.5px; line-height: 1.5; }
+  .tr-repo-note { margin: 18px 0 0; font-size: 12px; opacity: .6; line-height: 1.6; }
   @media (max-width: 620px) {
     .status-figs { grid-template-columns: repeat(2, 1fr); }
   }
@@ -103,386 +51,143 @@
 <body class="status-page">
   <main class="card status-card">
     <h1>Platform status</h1>
-    <p class="sub">Read from traceability.json at load. Every figure is counted from the file, never typed.</p>
-    <p class="status-build">build <b dir="ltr" id="page-build"></b> <i>the only figure on this page that is not counted from the file</i></p>
+    <p class="sub">Every figure here is a row in the database, read when this page loads.
+      A number changes with an UPDATE on public.traceability_figures; nothing on this page
+      needs a build or a deploy.</p>
+    <p class="status-build">build <b dir="ltr" id="page-build"></b> <i>the page's own stamp, not a figure</i></p>
+    <p class="status-err" id="page-err" hidden></p>
 
-    <section class="status-block" id="trace-block">
+    <section class="status-block">
       <h2>Traceability</h2>
-      <div class="tr-rows" id="tr-rows-wrap"></div>
-      <p class="status-err info" id="tr-note" hidden></p>
-      <div class="tr-cnf" id="tr-cnf" hidden></div>
-      <div class="tr-verdicts" id="tr-verdicts" hidden></div>
-      <div class="tr-cnf tr-rev" id="tr-rev" hidden></div>
-      <div class="tr-cnf tr-tests" id="tr-tests" hidden></div>
-      <div id="tr-controls">
-        <div class="tr-filter">
-          <button type="button" class="tr-btn on" data-tr="all">All</button>
-          <button type="button" class="tr-btn" data-tr="nocode">LLD ids with no code pointer</button>
-        </div>
-        <div class="tr-wrap"><table class="tr-table"><thead><tr>
-          <th>Requirement</th><th>HLD ids</th><th>LLD ids</th><th>Status</th>
-        </tr></thead><tbody id="tr-body"></tbody></table></div>
-        <details class="tr-retired" id="tr-retired" hidden>
-          <summary id="tr-retired-sum">Retired containers</summary>
-          <div id="tr-retired-body"></div>
-        </details>
-      </div>
+      <div class="status-figs" id="figs"></div>
+      <p class="status-err" id="fig-err" hidden></p>
     </section>
+
+    <section class="status-block">
+      <h2>Layers</h2>
+      <div class="tr-wrap">
+        <table class="tr-table">
+          <thead><tr>
+            <th>Layer</th><th>Items</th><th>Carries a pointer forward</th><th>Note</th>
+          </tr></thead>
+          <tbody id="layers"></tbody>
+        </table>
+      </div>
+      <p class="status-err" id="lay-err" hidden></p>
+    </section>
+
+    <p class="status-when" id="when" hidden></p>
+    <p class="tr-repo-note">The ids behind these figures, which LLD id carries no code pointer, the code
+      verdicts and the retired containers, are still counted by the build into
+      traceability.json. This page does not read that file any more: a figure that cannot be
+      corrected without a build is the thing this page stopped showing.</p>
   </main>
 <script>
 (function () {
-  /* 0705: the printed build is window.CRM_BUILD, not a second literal — one source, so the number
-     on the page cannot drift from the number the build carries. */
-  try {
-    var pb0 = document.getElementById('page-build');
-    if (pb0) pb0.textContent = window.CRM_BUILD || '\u2014';
-  } catch (_) {}
-  /* 0683: السلسلة كاملة بالأيديهات من traceability.json: 349 متطلب، 520 HLD،
-     1310 LLD. كل رقم بيتقري من الملف وقت التحميل. مفيش أقسام ومفيش حاويات
-     ومفيش «بيان» في اللي الصفحة بتطبعه. */
-  /* 0717: the maps carry the build stamp, like every other asset, so a cached copy from an
-     older build cannot answer as if it were this one. The service worker also reads .json
-     from the network first, so the two together close the stale-figure case. */
-  var VQ = '?v=' + (window.CRM_BUILD || '');
-  var FILES = { chain: ['e2e/traceability.json' + VQ, 'traceability.json' + VQ],
-                tests: ['e2e/test_map.json' + VQ, 'test_map.json' + VQ] };
-  var D = { chain: null, tests: null };
+  'use strict';
 
-  function grab(paths) {
-    var i = 0;
-    function next() {
-      if (i >= paths.length) return Promise.resolve(null);
-      var p = paths[i++];
-      return fetch(p, { cache: 'no-store' }).then(function (r) {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json();
-      }).catch(next);
-    }
-    return next();
-  }
+  var pb = document.getElementById('page-build');
+  if (pb) pb.textContent = window.CRM_BUILD || '\u2014';
 
-  function figNum(n) { return (n === null || n === undefined) ? '\u2014' : String(n); }
-  function pctOf(a, b) {
-    if (a === null || a === undefined || b === null || b === undefined || !b) return null;
-    return Math.round((a / b) * 100) + '%';
-  }
+  var cfg = window.CRM_CONFIG || {};
+  var REST = cfg.url ? String(cfg.url).replace(/\/+$/, '') + '/rest/v1/' : '';
+  var KEY = cfg.anonKey || '';
+
   function esc(v) {
     return String(v === null || v === undefined ? '' : v).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
-  function pairHtml(label, count, total, orph) {
-    var txt = (count === null || count === undefined || total === null || total === undefined)
-      ? String(count === null || count === undefined ? '\u2014' : count)
-      : (count + '/' + total);
-    var pc = (total === null || total === undefined) ? null : pctOf(count, total);
-    return '<div class="tr-pair' + (orph !== undefined ? ' tr-up' : '') + '"><span>' + label + '</span>' +
-      '<b>' + txt + '</b>' + (pc ? '<u>' + pc + '</u>' : '') +
-      (orph ? '<i>' + orph + '</i>' : '') + '</div>';
+  function figNum(n) { return (n === null || n === undefined) ? null : String(n); }
+  function say(el, msg, cls) {
+    if (!el) return;
+    el.hidden = false;
+    el.className = 'status-err' + (cls ? ' ' + cls : '');
+    el.textContent = msg;
   }
-  function rowHtml(title, aLab, aCount, aTotal, bLab, bCount, bTotal, bOrph, note) {
-    return '<div class="tr-row"><div class="tr-row-h">' + title + '</div>' +
-      pairHtml(aLab, aCount, aTotal) +
-      pairHtml(bLab, bCount, bTotal, bOrph === undefined ? null : bOrph) +
-      (note ? '<div class="tr-row-n">' + note + '</div>' : '') + '</div>';
-  }
-
-  /* 0692: the same chain read from the other side. The keys are the ones traceability.json
-     carries in its reverse block; if a hop is absent the row does not render. */
-  function revRow(o, path, aLab, aKey, bLab, bKey, bTot, unKey) {
-    if (!o) return '';
-    var raw = unKey ? o[unKey] : 0;
-    var un = Array.isArray(raw) ? raw.length : (typeof raw === 'number' ? raw : 0);
-    return '<div class="tr-row rev"><div class="tr-row-h">\u21a9 from the other side \u00b7 ' + esc(path) + '</div>' +
-      pairHtml(aLab, o[aKey], null) +
-      pairHtml(bLab, o[bKey], bTot === null ? null : bTot, un > 0 ? (un + ' unlinked') : null) +
-      '<div class="tr-row-n">read from ' + esc(path) + ' in traceability.json' +
-        (un > 0 ? ' \u00b7 the ' + un + ' unlinked are listed below' : '') + '</div></div>';
-  }
-
-  /* 0695: the test hop, read from the other side, and the four-hop agreement */
-  function revTestRow(th) {
-    if (!th || !th.reverse_test_to_requirement) return '';
-    var r = th.reverse_test_to_requirement;
-    var other = [];
-    if (r.rows_naming_a_retired_id) other.push(figNum(r.rows_naming_a_retired_id) + ' name a retired id');
-    if (r.rows_naming_no_requirement) other.push(figNum(r.rows_naming_no_requirement) + ' name no requirement at all');
-    return '<div class="tr-row rev"><div class="tr-row-h">\u21a9 from the other side \u00b7 test_hop.reverse_test_to_requirement</div>' +
-      pairHtml('case rows', r.case_rows, null) +
-      pairHtml('naming a surviving requirement', r.rows_naming_a_surviving_requirement, r.case_rows, null) +
-      '<div class="tr-row-n">read from test_hop.reverse_test_to_requirement in traceability.json' +
-        (other.length ? (' \u00b7 ' + other.join(' \u00b7 ')) : '') + '</div></div>';
-  }
-
-  function agreeLine(ch) {
-    if (!ch) return '';
-    var a = (ch.reverse && ch.reverse.agreement) || {};
-    var t = (ch.test_hop && ch.test_hop.agreement) || {};
-    var pairs = [
-      ['code pointers \u2192 LLD', a.forward_lld_with_code_pointer, a.reverse_lld_ids_a_pointer_reaches],
-      ['LLD \u2192 HLD', a.forward_lld_with_hld, a.reverse_lld_ids_with_an_hld_id],
-      ['HLD \u2192 requirements', a.forward_hld_with_lld, a.reverse_hld_ids_with_an_implementation],
-      ['requirements \u2192 HLD', a.forward_requirements_with_hld, a.reverse_requirements_with_an_hld_id],
-      ['requirements \u2192 LLD', a.forward_requirements_with_lld, a.reverse_requirements_with_an_lld_id],
-      ['requirements with a case', t.forward_requirements_with_a_case, t.reverse_distinct_requirements_reached],
-      ['case rows', t.case_rows_total, t.reverse_rows_partition]
-    ].filter(function (x) { return x[1] !== undefined && x[2] !== undefined; });
-    if (!pairs.length) return '';
-    var allMatch = pairs.every(function (x) { return x[1] === x[2]; });
-    return '<div class="tr-row rev"><div class="tr-row-h">\u21a9 agreement \u00b7 both ends of every hop</div>' +
-      '<div class="tr-row-n">' + pairs.map(function (x) {
-        return esc(x[0]) + ' ' + figNum(x[1]) + ' \u00b7 ' + figNum(x[2]);
-      }).join('  |  ') + (allMatch ? ' \u2014 every pair matches' : ' \u2014 a pair does not match, read the file') + '</div></div>';
-  }
-
-  function renderRows() {
-    var wrap = document.getElementById('tr-rows-wrap');
-    if (!wrap) return;
-    var ch = D.chain, tm = D.tests;
-    var c = (ch && ch.counts) || {};
-    var reqs = (ch && ch.requirements) || [];
-    var lld = (ch && ch.lld) || [];
-    var withCode = lld.filter(function (x) { return !!x.code; }).length;
-    var noCode = lld.length - withCode;
-    var tmc = (tm && tm.counts) || {};
-    /* 0692: the chain read from the other side. Every figure comes from reverse.* in the file;
-       if the block is absent the three rows simply do not render. */
-    /* 0711: a superseded requirement is not a live requirement and its absence from the
-       HLD hop is not a gap. traceability.json publishes requirements_live and
-       requirements_superseded; when they are absent the row falls back to the raw count. */
-    var reqLive = (typeof c.requirements_live === 'number') ? c.requirements_live : c.requirements;
-    var reqSup = (typeof c.requirements_superseded === 'number') ? c.requirements_superseded : 0;
-    var rv = (ch && ch.reverse) || {};
-    var th0 = (ch && ch.test_hop) || {};
-    /* 0712: the testing sentence reads every figure from the map. The blocked count is the
-       sum of counts.blocked_by_reason[].requirements, so it cannot drift from the file the
-       way a typed "41 to 45" did; when the map carries no such list it falls back to the
-       partial count, which is what the earlier sentence was describing. */
-    var blockedN = 0;
-    if (tmc.blocked_by_reason && tmc.blocked_by_reason.length) {
-      blockedN = tmc.blocked_by_reason.reduce(function (a, r) { return a + (Number(r && r.requirements) || 0); }, 0);
-    } else if (typeof tmc.partial === 'number') { blockedN = tmc.partial; }
-
-    wrap.innerHTML =
-      rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', reqLive, null,
-        'served by an HLD id', c.requirements_with_hld, reqLive, null,
-        ch ? ((Math.max(0, reqLive - c.requirements_with_hld) + ' unserved \u00b7 ' +
-              figNum(reqSup) + ' superseded, not counted as live \u00b7 traceability.json')) : 'traceability.json \u2014 not published yet') +
-      revRow(rv.hop3_design_to_requirements, 'reverse.hop3_design_to_requirements', 'HLD ids', 'hld_ids', 'HLD ids serving a requirement', 'hld_ids_serving_a_requirement', rv.hop3_design_to_requirements && rv.hop3_design_to_requirements.hld_ids, 'unlinked_hld_ids') +
-      rowHtml('2 \u00b7 Design \u2192 implementation', 'HLD ids', c.hld_ids, null,
-        'implemented by an LLD id', c.hld_with_lld, c.hld_ids, null,
-        ch ? ('open ' + figNum(c.hld_open) + ' \u00b7 assumptions ' + figNum(c.hld_assumed) +
-              ' \u00b7 retired containers ' + figNum(c.retired_hld_containers) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
-      revRow(rv.hop2_implementation_to_design, 'reverse.hop2_implementation_to_design', 'LLD ids', 'lld_ids', 'LLD ids with an HLD id', 'lld_ids_with_an_hld_id', rv.hop2_implementation_to_design && rv.hop2_implementation_to_design.lld_ids, 'unlinked_lld_ids') +
-      rowHtml('3 \u00b7 Implementation \u2192 code', 'LLD ids', c.lld_ids, null,
-        'with a code pointer', withCode, c.lld_ids, (noCode + ' without'),
-        ch ? ('open ' + figNum(c.lld_open) + ' \u00b7 retired containers ' + figNum(c.retired_lld_containers) +
-              ' \u00b7 the ' + noCode + ' without a pointer are listed below') : 'traceability.json \u2014 not published yet') +
-      revRow(rv.hop1_code_to_implementation, 'reverse.hop1_code_to_implementation', 'code pointers', 'distinct_code_pointers', 'LLD ids a pointer reaches', 'lld_ids_a_pointer_reaches', c.lld_ids, 'lld_ids_no_pointer_reaches') +
-      rowHtml('4 \u00b7 Testing', 'requirements', tmc.reqs_total, null,
-        'covered by a test', tmc.covered, tmc.reqs_total, (tmc.none === undefined ? null : (tmc.none + ' with no test')),
-        tm ? ('re-cut to the ' + figNum(tmc.reqs_total) + ' \u00b7 ' + figNum(tmc.partial) + ' partial \u00b7 ' +
-              figNum(tmc.cases_total) + ' case rows \u00b7 ' +
-              figNum(tmc.cases_mapped) + ' mapped \u00b7 ' + figNum(tmc.orphan_cases) + ' orphan' +
-              ' \u00b7 covered ' + figNum(tmc.covered) + ' of ' + figNum(tmc.reqs_total) +
-              ' \u00b7 ' + figNum(blockedN) + ' blocked with a reason on the case' +
-              ' \u00b7 ' + figNum(tmc.none === undefined ? 0 : tmc.none) + ' with no case' +
-              ' \u00b7 test_map.json, generated ' + esc(tm.generated_at || ''))
-           : 'test_map.json \u2014 not published yet') +
-      revTestRow((ch && ch.test_hop) || null) +
-      agreeLine(ch);
-
-    var note = document.getElementById('tr-note');
-    if (note) {
-      var bits = [];
-      if (ch) bits.push('requirements ' + figNum(reqLive) + ' live' +
-        (reqSup ? ' \u00b7 ' + figNum(reqSup) + ' superseded' : '') +
-        ' \u00b7 HLD ids ' + figNum(c.hld_ids) + ' \u00b7 LLD ids ' + figNum(c.lld_ids));
-      if (!ch) bits.push('not published: traceability.json');
-      note.hidden = !bits.length;
-      note.textContent = bits.join(' \u00b7 ');
-    }
-
-    /* الـ551 اللي مالهمش مؤشر كود — دي الشغل الباقي */
-    var cnf = document.getElementById('tr-cnf');
-    if (cnf) {
-      var missing = lld.filter(function (x) { return !x.code; });
-      if (missing.length) {
-        cnf.innerHTML = '<h3>LLD ids with no code pointer (' + missing.length + ')</h3><ul>' +
-          missing.map(function (x) {
-            var why = x.note ? (' \u2014 ' + esc(x.note)) : '';
-            return '<li><b dir="ltr">' + x.id + '</b>' + why + '</li>';
-          }).join('') + '</ul>';
-        cnf.hidden = false;
-      } else { cnf.hidden = true; }
-    }
-
-    /* اللي مالوش ربط من الناحية التانية — نفس شكل الـ551 */
-    var revBox = document.getElementById('tr-rev');
-    if (revBox) {
-      var bits2 = [];
-      var h1 = rv.hop1_code_to_implementation;
-      var h2 = rv.hop2_implementation_to_design;
-      var h3 = rv.hop3_design_to_requirements;
-      if (h1) {
-        bits2.push('<h3>\u21a9 ' + figNum(h1.lld_ids_no_pointer_reaches) + ' LLD ids that no code pointer reaches</h3>' +
-          '<p class="tr-row-n">their ids are the list under the forward row above \u00b7 ' +
-          figNum(h1.pointers_covering_more_than_one_lld_id) + ' of the ' + figNum(h1.distinct_code_pointers) +
-          ' pointers cover more than one LLD id</p>');
-        var pmap = h1.pointers_and_the_lld_ids_they_cover || null;
-        if (pmap) {
-          var keys = Object.keys(pmap);
-          bits2.push('<details class="tr-retired"><summary>every pointer and the LLD ids it covers (' + keys.length + ')</summary>' +
-            '<div class="tr-wrap"><table class="tr-table"><thead><tr><th>pointer</th><th>LLD ids</th></tr></thead><tbody>' +
-            keys.map(function (k) {
-              var ids = pmap[k] || [];
-              return '<tr><td dir="ltr"><span class="tid">' + esc(k) + '</span></td><td dir="ltr">' +
-                ids.map(function (i) { return '<span class="tid">' + esc(i) + '</span>'; }).join(' \u00b7 ') + '</td></tr>';
-            }).join('') + '</tbody></table></div></details>');
-        }
-      }
-      if (h2) bits2.push('<h3>\u21a9 ' + figNum(h2.lld_ids_without_an_hld_id) + ' LLD ids with no HLD id</h3>');
-      if (h3) bits2.push('<h3>\u21a9 ' + figNum(h3.hld_ids_serving_none) + ' HLD ids serving no requirement</h3>');
-      var rr = rv.requirements_reached_from_above;
-      if (rr) bits2.push('<h3>\u21a9 requirements reached from above: ' + figNum(rr.with_an_hld_id) + ' of ' + figNum(rr.requirements) +
-        ' with an HLD id, ' + figNum(rr.with_an_lld_id) + ' of ' + figNum(rr.requirements) + ' with an LLD id</h3>');
-      if (bits2.length) { revBox.innerHTML = bits2.join(''); revBox.hidden = false; }
-      else { revBox.hidden = true; }
-    }
-
-    var tBox = document.getElementById('tr-tests');
-    if (tBox) {
-      var tbits = [];
-      var noneIds = (tm && tm.requirements ? tm.requirements : []).filter(function (r) { return r.status === 'none'; });
-      if (noneIds.length) {
-        tbits.push('<h3>' + noneIds.length + ' requirements with no test at all</h3><ul>' +
-          noneIds.map(function (r) { return '<li><b dir="ltr">' + esc(r.id) + '</b>' + (r.name ? (' \u2014 ' + esc(r.name)) : '') + '</li>'; }).join('') + '</ul>');
-      }
-      var byReason = (tmc && tmc.blocked_by_reason) || [];
-      if (byReason.length) {
-        tbits.push('<h3>' + figNum(tmc.partial) + ' partial, blocked by cause</h3><ul>' +
-          byReason.map(function (g) {
-            return '<li><b>' + figNum(g.requirements) + '</b> \u2014 ' + esc(g.reason || '') + '</li>';
-          }).join('') + '</ul>');
-      }
-      var th = (ch && ch.test_hop) || {};
-      var rt = th.reverse_test_to_requirement || {};
-      var retMap = rt.retired_ids_and_their_row_counts;
-      if (retMap && (Array.isArray(retMap) ? retMap.length : Object.keys(retMap).length)) {
-        var rowsR = Array.isArray(retMap) ? retMap.map(function (x) { return [x.id || x.retired_id || x, x.rows || x.count || x.case_rows || '']; })
-          : Object.keys(retMap).map(function (k) { return [k, retMap[k]]; });
-        tbits.push('<details class="tr-retired"><summary>' + rowsR.length + ' retired ids are named by ' +
-          figNum(rt.rows_naming_a_retired_id) + ' case rows</summary><div class="tr-wrap"><table class="tr-table"><thead><tr><th>retired id</th><th>rows</th></tr></thead><tbody>' +
-          rowsR.map(function (x) { return '<tr><td dir="ltr"><span class="tid">' + esc(String(x[0])) + '</span></td><td>' + esc(String(x[1])) + '</td></tr>'; }).join('') +
-          '</tbody></table></div></details>');
-      }
-      var noReq = rt.rows_naming_no_requirement_list;
-      if (noReq && noReq.length) {
-        tbits.push('<details class="tr-retired"><summary>' + noReq.length + ' case rows name no requirement at all</summary><ul>' +
-          noReq.map(function (c) {
-            var t2 = (typeof c === 'string') ? c : ((c.name || '') + (c.file ? (' \u2014 ' + c.file) : ''));
-            return '<li><b dir="ltr">' + esc(t2) + '</b></li>';
-          }).join('') + '</ul></details>');
-      }
-      if (tbits.length) { tBox.innerHTML = tbits.join(''); tBox.hidden = false; } else { tBox.hidden = true; }
-    }
-
-    var vBox = document.getElementById('tr-verdicts');
-    if (vBox) {
-      var cv = (ch && ch.code_verdicts) || null;
-      var bk = (cv && cv.buckets) || null;
-      if (bk) {
-        var totalIds = (cv.totals && Object.keys(cv.totals).reduce(function (a, k) { return a + (cv.totals[k] || 0); }, 0)) || 0;
-        var mk = function (key, cls, label) {
-          var b = bk[key]; if (!b) return '';
-          var ids = b.ids || [];
-          var pct = totalIds ? Math.round((b.count / totalIds) * 100) : 0;
-          return '<div class="vd-row ' + cls + '"><b class="vd-n">' + figNum(b.count) + '</b>' +
-            '<span class="vd-lab">' + label + '</span>' +
-            '<span class="vd-bar"><i style="width:' + pct + '%"></i></span>' +
-            '<span class="vd-lab">' + pct + '%</span>' +
-            (ids.length ? '<details class="tr-retired"><summary>' + ids.length + ' ids</summary><ul>' +
-              ids.map(function (i) { return '<li><b dir="ltr">' + esc(i) + '</b></li>'; }).join('') + '</ul></details>' : '') +
-            '</div>';
-        };
-        var dep = (cv.deployment && cv.deployment.counted_separately_from_the_verdict) || null;
-        /* 0711: the total is the sum of the rows, so every bucket in the file gets a row.
-           pending carries ids in the total and had none, which made five rows sum to one
-           less than the figure in the heading. Any bucket the file adds later renders too,
-           under its own key, rather than going missing from the sum. */
-        var known = ['works', 'partial', 'nothing', 'rule-stale', 'unverified', 'pending'];
-        var rows = known.map(function (k) { return mk(k, (k === 'works' || k === 'partial' || k === 'nothing') ? k : 'minor', k); }).join('') +
-          Object.keys(bk).filter(function (k) { return known.indexOf(k) === -1; })
-            .map(function (k) { return mk(k, 'minor', k); }).join('');
-        vBox.innerHTML = '<h3>Code hop verdicts, one bucket per verdict \u2014 ' + figNum(totalIds) + ' LLD ids carry a verdict in this file</h3>' +
-          rows +
-          (dep ? '<p class="vd-deploy">Deployment, counted separately from the verdict and not folded into it: ' +
-            figNum(dep.deployed) + ' rows deployed, ' + figNum(dep.pending) + ' pending deploy. ' +
-            'A pointer whose code is a migration not yet applied still counts as a pointer and its verdict does not change.</p>' : '');
-        vBox.hidden = false;
-      } else { vBox.hidden = true; }
-    }
-
-    var ret = document.getElementById('tr-retired');
-    var retBody = document.getElementById('tr-retired-body');
-    var retSum = document.getElementById('tr-retired-sum');
-    if (ret && retBody) {
-      var r = (ch && ch.retired) || {};
-      var hh = r.hld_containers || [];
-      var lldNote = r.lld_containers || '';
-      var lldCount = c.retired_lld_containers || 0;
-      ret.hidden = !(hh.length || lldCount);
-      if (retSum) retSum.textContent = 'Retired containers (' + hh.length + ' HLD \u00b7 ' + lldCount + ' LLD)';
-      retBody.textContent = hh.map(function (x) { return (x.id || '') + ' \u2192 ' + (x.rules || ''); }).join('  \u00b7  ') +
-        (lldNote ? ('\n' + lldNote) : '');
-    }
-
-    if (reqs.length) {
-      var byLld = {};
-      lld.forEach(function (x) { byLld[x.id] = x; });
-      window.__trRows = reqs.map(function (r) {
-        return { id: r.id, hld: (r.hld || []), lld: (r.lld || []), status: r.status || '',
-                 noCode: (r.lld || []).filter(function (i) { return byLld[i] && !byLld[i].code; }) };
-      });
-      document.getElementById('tr-controls').hidden = false;
-      paintTr('all');
-      document.querySelectorAll('[data-tr]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.querySelectorAll('[data-tr]').forEach(function (x) { x.classList.remove('on'); });
-          b.classList.add('on'); paintTr(b.getAttribute('data-tr'));
-        });
-      });
-    }
-  }
-
-  function paintTr(which) {
-    var body = document.getElementById('tr-body');
-    if (!body || !window.__trRows) return;
-    var rows = window.__trRows.filter(function (r) {
-      return which === 'all' || (which === 'nocode' && r.noCode.length);
+  function read(path) {
+    return fetch(REST + path, {
+      cache: 'no-store',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
     });
-    var cell = function (list, mark) {
-      var arr = list || [];
-      var shown = arr.slice(0, 8).map(function (x) {
-        var cls = (mark && mark.indexOf(x) >= 0) ? 'tid nocode' : 'tid';
-        return '<span class="' + cls + '">' + x + '</span>';
-      }).join(' \u00b7 ');
-      if (arr.length > 8) shown += ' <span class="tid">+' + (arr.length - 8) + '</span>';
-      return shown || '\u2014';
-    };
-    body.innerHTML = rows.length ? rows.map(function (r) {
-      return '<tr><td dir="ltr"><span class="tid">' + r.id + '</span></td>' +
-             '<td dir="ltr">' + cell(r.hld) + '</td>' +
-             '<td dir="ltr">' + cell(r.lld, r.noCode) + '</td>' +
-             '<td class="tr-st ' + (r.status || '') + '">' + (r.status || '\u2014') + '</td></tr>';
-    }).join('') : '<tr><td colspan="4">Nothing in this bucket.</td></tr>';
+  }
+  function whenOf(rows) {
+    var newest = null;
+    rows.forEach(function (r) {
+      if (!r || !r.updated_at) return;
+      var t = new Date(r.updated_at);
+      if (!isNaN(t) && (!newest || t > newest)) newest = t;
+    });
+    return newest;
   }
 
-  Promise.all([grab(FILES.chain), grab(FILES.tests)]).then(function (res) {
-    D.chain = res[0]; D.tests = res[1];
-    renderRows();
-  });
+  var FIGS = 'traceability_figures_public?select=key,label,value,note,sort_order,updated_at&order=sort_order.asc';
+  var LAYS = 'traceability_layers_public?select=layer,label,items,linked,note,sort_order,updated_at&order=sort_order.asc';
 
+  var figBox = document.getElementById('figs');
+  var layBox = document.getElementById('layers');
+  var pageErr = document.getElementById('page-err');
+  var figErr = document.getElementById('fig-err');
+  var layErr = document.getElementById('lay-err');
+  var when = document.getElementById('when');
+
+  function paintFigures(rows) {
+    if (!rows.length) {
+      say(figErr, 'public.traceability_figures_public returned no rows. Migration 0196 may not be applied on this project yet.', 'info');
+      return;
+    }
+    figBox.innerHTML = rows.map(function (r) {
+      var n = figNum(r.value);
+      var missing = (n === null);
+      return '<div class="status-fig' + (missing ? ' missing' : '') + '">' +
+        '<b dir="ltr">' + (missing ? 'not measured' : esc(n)) + '</b>' +
+        '<span>' + esc(r.label) + '</span>' +
+        (r.note ? '<i>' + esc(r.note) + '</i>' : '') + '</div>';
+    }).join('');
+  }
+
+  function paintLayers(rows) {
+    if (!rows.length) {
+      say(layErr, 'public.traceability_layers_public returned no rows. Migration 0196 may not be applied on this project yet.', 'info');
+      return;
+    }
+    layBox.innerHTML = rows.map(function (r) {
+      var items = figNum(r.items);
+      var linked = figNum(r.linked);
+      return '<tr>' +
+        '<td>' + esc(r.label || r.layer) + '</td>' +
+        '<td class="n">' + (items === null ? '<span class="null">\u2014</span>' : esc(items)) + '</td>' +
+        '<td class="n">' + (linked === null ? '<span class="null">\u2014</span>' : esc(linked)) + '</td>' +
+        '<td class="tr-note">' + esc(r.note || '') + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  if (!REST || !KEY) {
+    say(pageErr, 'config.js did not load, so this page has no database to read. Nothing is printed from a built-in copy.');
+    return;
+  }
+
+  Promise.all([read(FIGS), read(LAYS)]).then(function (res) {
+    var figs = Array.isArray(res[0]) ? res[0] : [];
+    var lays = Array.isArray(res[1]) ? res[1] : [];
+    paintFigures(figs);
+    paintLayers(lays);
+    var newest = whenOf(figs.concat(lays));
+    if (when && newest) {
+      when.hidden = false;
+      when.textContent = 'Read from the database at load. Newest row updated ' +
+        newest.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + '.';
+    }
+  }).catch(function (e) {
+    if (figErr) figErr.hidden = true;
+    if (layErr) layErr.hidden = true;
+    say(pageErr, 'The database did not answer (' + (e && e.message ? e.message : 'no response') +
+      '). No figure on this page is typed or cached; reload when it answers.');
+  });
 })();
 </script>
 </body>

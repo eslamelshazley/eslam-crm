@@ -212,8 +212,58 @@ function draftsAll() {
   try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}'); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; }
 }
 function draftsSave(d) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
-function draftGet(k) { const d = draftsAll(); return typeof d[k] === 'string' ? d[k] : ''; }
-function draftSet(k, v) { const d = draftsAll(); if (v) d[k] = v; else delete d[k]; draftsSave(d); }
+/* A-SHELL-09.R4: a draft is 30 days old at most. A-SHELL-09.R5: one whose lead is no
+   longer visible to that user is dropped at the next load. Both need the write time, so a
+   draft is {v, t}; a bare string is one written before this and is read as it is. */
+const DRAFT_TTL_MS = 30 * 86400000;
+function draftGet(k) {
+  const d = draftsAll();
+  const e = d[k];
+  if (e === undefined) return '';
+  if (typeof e === 'string') return e;
+  if (!e || !e.v) return '';
+  if (Date.now() - Number(e.t || 0) > DRAFT_TTL_MS) { delete d[k]; draftsSave(d); return ''; }
+  return String(e.v);
+}
+function draftSet(k, v) { const d = draftsAll(); if (v) d[k] = { v: String(v), t: Date.now() }; else delete d[k]; draftsSave(d); }
+/* the lead a draft belongs to, or '' when the draft is not about a lead */
+function draftLeadOf(k) {
+  const m = String(k).match(/\|note:([0-9a-fA-F-]{36})$/) || String(k).match(/\|unsaved:([0-9a-fA-F-]{36}):/);
+  return m ? m[1] : '';
+}
+/* A-SHELL-09.R4, A-SHELL-09.R5: sweep at load — the 30-day ones go by age, the rest by
+   whether the lead behind them is still in this user's scope. */
+async function draftSweep() {
+  if (!me) return;
+  const d = draftsAll();
+  const keys = Object.keys(d);
+  if (!keys.length) return;
+  let dirty = false;
+  const mine = new Set();
+  keys.forEach((k) => { if (k.indexOf('u:' + me.id + '|') !== 0) return; mine.add(k); });
+  const leadIds = new Set();
+  keys.forEach((k) => { const id = draftLeadOf(k); if (id) leadIds.add(id); });
+  let visible = null;
+  if (leadIds.size) {
+    const ids = Array.from(leadIds);
+    visible = new Set();
+    for (let i = 0; i < ids.length; i += 100) {
+      const part = ids.slice(i, i + 100);
+      const { data } = await sb.from('leads').select('id, owner_id').in('id', part);
+      (data || []).forEach((l) => {
+        if (isBossRole() || l.owner_id === me.id || (me.role_code === 'team_lead' && ownerState.sellers.some((s) => s.id === l.owner_id && s.team_lead_id === me.id))) visible.add(l.id);
+      });
+    }
+  }
+  keys.forEach((k) => {
+    const e = d[k];
+    const age = (e && typeof e === 'object' && e.t) ? (Date.now() - Number(e.t)) : 0;
+    const id = draftLeadOf(k);
+    const gone = id && visible ? !visible.has(id) : false;
+    if (age > DRAFT_TTL_MS || gone) { delete d[k]; dirty = true; }
+  });
+  if (dirty) draftsSave(d);
+}
 function draftClear(k) { draftSet(k, ''); }
 function noteDraftKey(leadId) { return 'u:' + (me ? me.id : '') + '|note:' + leadId; }
 function draftScope() { const on = document.querySelector('.rail button.on'); return on ? on.dataset.stab : 'main'; }

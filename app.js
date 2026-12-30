@@ -5305,7 +5305,7 @@ async function drawLeadsAdminDone(body) {
     </tr>`;
   }).join('');
 
-  body.innerHTML = `<div class="card">
+  body.innerHTML = `<div class="card" data-sub="held">
     <h2>ميتنج تم</h2>
     <p class="muted">الميتنجات اللي السيلز أكد إنها اتعملت، من آخر 60 يوم، الأحدث الأول.</p>
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج تم</div></div>

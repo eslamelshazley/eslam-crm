@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0716";</script>
+<script>window.CRM_BUILD="20261230-0717";</script>
 <!-- 0713: the stylesheet's cache-buster is written from window.CRM_BUILD at parse time, so it
      cannot drift from the printed build the way a typed ?v= did for two builds running. The
      build id itself is stamped by bump-build.sh in one place. -->
@@ -140,8 +140,12 @@
   /* 0683: السلسلة كاملة بالأيديهات من traceability.json: 349 متطلب، 520 HLD،
      1310 LLD. كل رقم بيتقري من الملف وقت التحميل. مفيش أقسام ومفيش حاويات
      ومفيش «بيان» في اللي الصفحة بتطبعه. */
-  var FILES = { chain: ['e2e/traceability.json','traceability.json'],
-                tests: ['e2e/test_map.json','test_map.json'] };
+  /* 0717: the maps carry the build stamp, like every other asset, so a cached copy from an
+     older build cannot answer as if it were this one. The service worker also reads .json
+     from the network first, so the two together close the stale-figure case. */
+  var VQ = '?v=' + (window.CRM_BUILD || '');
+  var FILES = { chain: ['e2e/traceability.json' + VQ, 'traceability.json' + VQ],
+                tests: ['e2e/test_map.json' + VQ, 'test_map.json' + VQ] };
   var D = { chain: null, tests: null };
 
   function grab(paths) {

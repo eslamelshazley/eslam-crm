@@ -4,7 +4,11 @@
 set -e
 B="$1"
 [ -n "$B" ] || { echo "usage: bump-build.sh <build-id>"; exit 2; }
-cd "$(dirname "$0")"
+D="$(cd "$(dirname "$0")" && pwd)"
+# the files live where index.html is: the script's own folder, or one level up when the script
+# sits in tools/. Works run as ./bump-build.sh or as tools/bump-build.sh from anywhere.
+[ -f "$D/index.html" ] || D="$(cd "$D/.." && pwd)"
+cd "$D"
 # index.html: CRM_BUILD and every ?v=
 sed -i -E "s/window\.CRM_BUILD=\"[^\"]*\"/window.CRM_BUILD=\"$B\"/; s/\?v=[0-9A-Za-z.-]+/?v=$B/g" index.html
 # sw.js: BUILD (CACHE derives from it)

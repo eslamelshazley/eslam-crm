@@ -1,7 +1,7 @@
 /* Leads CRM service worker.
    القاعدة: index.html عمره ما يتقدم من الكاش وهو فيه نت.
    الكاش متسمّى بالبيلد، وأي بيلد جديد بيمسح القديم. */
-const BUILD = '20261230-0716';
+const BUILD = '20261230-0717';
 const CACHE = 'crm-' + BUILD;
 const SHELL = [
   './index.html',
@@ -75,9 +75,31 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  /* 0717: a .json (the traceability and test maps) and anything without a ?v= stamp is read
+     from the network first. The page counts its figures from those files, so serving one from
+     an older cache shows a number that looks current and is not; the versioned assets below
+     keep the cache-first path, and every lookup is scoped to this build's own cache rather
+     than matching across all caches. */
+  const isJson = url.pathname.endsWith('.json');
+  const versioned = url.searchParams.has('v');
+  if (isJson || !versioned) {
+    e.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((r) => {
+          if (r && r.ok) {
+            const cp = r.clone();
+            caches.open(CACHE).then((c) => c.put(req, cp));
+          }
+          return r;
+        })
+        .catch(() => caches.open(CACHE).then((c) => c.match(req)).then((hit) => hit || Response.error()))
+    );
+    return;
+  }
+
   /* الملفات الثابتة متسمّاة بالبيلد في ?v=، فالكاش آمن */
   e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((r) => {
+    caches.open(CACHE).then((c) => c.match(req)).then((hit) => hit || fetch(req).then((r) => {
       if (r && r.ok) {
         const cp = r.clone();
         caches.open(CACHE).then((c) => c.put(req, cp));

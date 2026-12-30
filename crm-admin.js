@@ -905,7 +905,7 @@
     /* LLD X2: the design names this surface #screen-kpi. The id goes on the view's own root,
        which already carries admin-kpi, so the rail's KPI tab is addressable by the designed
        name without a wrapper. */
-    var html = '<div data-testid="admin-kpi" id="screen-kpi">' + rangeBar('admin-kpi') +
+    var html = '<div data-testid="admin-kpi" id="screen-kpi">' + kpiSubTabs('numbers') + rangeBar('admin-kpi') +
       '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>' +
       (S.kpiLocal ? '<p class="muted" data-t="kpi-source">' + T('الأرقام دي محسوبة في الشاشة، مش من دوال crm_kpi_* لسه') + '</p>' : '');
     /* LLD-1176: the company cell is labelled distinct, because it is not the sum

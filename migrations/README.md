@@ -38,5 +38,6 @@ Numbering: 82 starts the second run. 68 to 81 and 86 never existed as files, so 
 | 0107 | `0107_set_dnc.sql` | live | DND saves on its own through crm_set_dnc, without touching status or ownership, so a save that worked no longer comes back lead_not_found. |
 | 0108 | `0108_test_scalar_branches.sql` | live | Replaces test.test_scalar with the same eight branches plus nine read-back branches the runner calls, each reading the same source the app reads. |
 | 0110 | `0110_settings_log.sql` | live | A trigger on settings and office_points writes one audit_log row per changed field, and crm_settings_log() reads it for the settings-log screen (owner and head of sales). Renumbered from 100, which was already taken. |
+| 0111 | `0111_backup_jobs.sql` | live | The backup_jobs table behind the O-OPS screen (kind, tables, rows, checksum, file, status), with RLS and the owner read policy. Reconstructed from the live catalogue, not the original script; the header says so. |
 
 All dates are 2026-12-30 (Africa/Cairo). Source md5s are in each file's header.

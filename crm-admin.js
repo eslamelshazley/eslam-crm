@@ -344,7 +344,12 @@
     funnel: { fn: 'crm_kpi_funnel', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },
     exceptions: { fn: 'crm_exceptions', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
-    audit: { fn: 'crm_audit_page', args: function (a) { return { p_kind: a.kind, p_cursor: null, p_limit: 100 }; } },
+    /* LLD-076: crm_audit_page(p_action, p_cursor, p_limit, p_actor, p_from, p_to).
+       This sent p_kind, a parameter the function does not declare, so the call
+       answered PGRST202 and the screen silently used the local table read. */
+    audit: { fn: 'crm_audit_page', args: function (a) {
+      return { p_action: a.kind || null, p_cursor: null, p_limit: 100, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null };
+    } },
     trail: { fn: 'crm_lead_trail', args: function (a) { return { p_lead: a.lead, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null }; } },
     /* no single design function yet: crm_kpi_seller + crm_kpi_company +
        crm_kpi_funnel + crm_kpi_mix answer this key when they land */
@@ -353,16 +358,18 @@
     faults: { fn: null }
   };
   var LOCAL = {};
+  var SRC = {};   /* which path answered for a key: 'rpc' or 'local' */
   async function figure(key, a) {
     a = a || {};
     var m = RPC_MAP[key];
     if (m && m.fn && RPC_READY[key] !== false) {
       try {
         var r = await sb.rpc(m.fn, m.args(a));
-        if (!r.error) { RPC_READY[key] = true; return r.data; }
-        if (/PGRST202|Could not find the function/i.test(r.error.message || '')) RPC_READY[key] = false;
+        if (!r.error) { RPC_READY[key] = true; SRC[key] = 'rpc'; return r.data; }
+        if (/PGRST202|Could not find the function|parameter/i.test(r.error.message || '')) RPC_READY[key] = false;
       } catch (e) { RPC_READY[key] = false; }
     }
+    SRC[key] = 'local';
     return LOCAL[key](a);
   }
 
@@ -1193,6 +1200,10 @@
     html += card('سجل التصدير', '<div data-slot="exports"><p class="muted">' + T('بيقرأ') + '…</p></div>');
     html += card('سجل التوزيع', '<div data-slot="dist"><p class="muted">' + T('بيقرأ') + '…</p></div>');
     html += card('سجل الإعدادات', '<div data-slot="settings-log"><p class="muted">' + T('بيقرأ') + '…</p></div>');
+    /* 2026-12-30: which path answered. The function used to be called with a
+       parameter it does not declare, so it answered PGRST202 and the local table
+       read answered every time, invisibly. This line says which one it was. */
+    html += '<p class="muted" data-t="audit-source"></p>';
     html += '</div>';
     host.innerHTML = html;
 
@@ -1223,7 +1234,25 @@
         return r2.data || [];
       }
       var out = await figure('audit', { kind: action });
-      return out || [];
+      /* LLD-076 Returns: {rows, next_cursor, total}. This returned the object
+         itself and the callers mapped it as an array, so a successful function
+         call would have rendered nothing. The local path still answers an array,
+         so both shapes are accepted. */
+      if (out && Array.isArray(out.rows)) return out.rows;
+      return Array.isArray(out) ? out : [];
+    }
+    /* the function returns field / old_value / new_value / meta at the top of
+       the row; the local table read returns them inside `detail`. One reader for
+       both, so the same row renders the same either way. */
+    function rowDetail(r) {
+      var d = (r && r.detail) || {};
+      var o = r || {};
+      return {
+        field: d.field !== undefined && d.field !== null ? d.field : (o.field || ''),
+        old_value: d.old_value !== undefined && d.old_value !== null ? d.old_value : (o.old_value === undefined ? null : o.old_value),
+        new_value: d.new_value !== undefined && d.new_value !== null ? d.new_value : (o.new_value === undefined ? null : o.new_value),
+        meta: d.meta || o.meta || {}
+      };
     }
     function detailOf(d) {
       var o = d || {};
@@ -1232,16 +1261,17 @@
       var to = o.new_value === null || o.new_value === undefined ? '—' : String(o.new_value);
       return [f, from, to];
     }
+    function who(r) { return (r && r.actor_name) || sellerName(r && r.actor_id); }
     (async function () {
       try {
         var acc = await auditRows('account');
         host.querySelector('[data-slot="accounts"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'التغيير', 'من قيمة', 'لقيمة'],
-          acc.map(function (r2) { var d2 = detailOf(r2.detail); return [dt(r2.at), sellerName(r2.actor_id), (r2.entity || '') + ' · ' + d2[0], d2[1], d2[2]]; }), 'admin-audit-account');
+          acc.map(function (r2) { var d2 = detailOf(rowDetail(r2)); return [dt(r2.at), who(r2), (r2.entity || '') + ' · ' + d2[0], d2[1], d2[2]]; }), 'admin-audit-account');
       } catch (e) { host.querySelector('[data-slot="accounts"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
       try {
         var ex = await auditRows('export');
         host.querySelector('[data-slot="exports"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'الصفوف', 'ملف'],
-          ex.map(function (r2) { var m = (r2.detail && r2.detail.meta) || {}; return [dt(r2.at), sellerName(r2.actor_id), r2.detail && r2.detail.field || '', r2.detail && r2.detail.new_value || '', m.file || '']; }), 'admin-audit-export');
+          ex.map(function (r2) { var dd = rowDetail(r2); return [dt(r2.at), who(r2), dd.field || '', dd.new_value || '', dd.meta.file || '']; }), 'admin-audit-export');
       } catch (e) { host.querySelector('[data-slot="exports"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
       try {
         /* the design puts the handover log in audit_log kind='distribution';
@@ -1251,8 +1281,8 @@
         if (dist.length) {
           host.querySelector('[data-slot="dist"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'التفاصيل'],
             dist.map(function (r2) {
-              var m = (r2.detail && r2.detail.meta) || {};
-              return [dt(r2.at), sellerName(r2.actor_id), r2.detail && r2.detail.field || '',
+              var dd = rowDetail(r2), m = dd.meta || {};
+              return [dt(r2.at), who(r2), dd.field || '',
                 (m.from || '') + ' → ' + (m.to || '') + (m.count ? ' · ' + m.count : '') + (m.reason ? ' · ' + m.reason : '')];
             }), 'admin-audit-dist');
         } else {
@@ -1270,6 +1300,12 @@
           (log || []).map(function (r2) { return [dt(r2.at || r2.created_at), sellerName(r2.actor_id || r2.changed_by), r2.field || r2.setting, r2.old_value, r2.new_value]; }), 'admin-audit-settings');
       } catch (e) {
         host.querySelector('[data-slot="settings-log"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
+      }
+      var srcEl = host.querySelector('[data-t="audit-source"]');
+      if (srcEl) {
+        srcEl.textContent = SRC.audit === 'rpc'
+          ? T('القراءة من دالة crm_audit_page')
+          : T('القراءة من جدول audit_log مباشرة — الدالة مش متاحة على السيرفر لسه');
       }
     })();
 

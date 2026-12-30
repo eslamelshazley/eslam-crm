@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0710";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0710">
+<script>window.CRM_BUILD="20261230-0711";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0711">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -240,13 +240,19 @@
     var tmc = (tm && tm.counts) || {};
     /* 0692: the chain read from the other side. Every figure comes from reverse.* in the file;
        if the block is absent the three rows simply do not render. */
+    /* 0711: a superseded requirement is not a live requirement and its absence from the
+       HLD hop is not a gap. traceability.json publishes requirements_live and
+       requirements_superseded; when they are absent the row falls back to the raw count. */
+    var reqLive = (typeof c.requirements_live === 'number') ? c.requirements_live : c.requirements;
+    var reqSup = (typeof c.requirements_superseded === 'number') ? c.requirements_superseded : 0;
     var rv = (ch && ch.reverse) || {};
     var th0 = (ch && ch.test_hop) || {};
 
     wrap.innerHTML =
-      rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', c.requirements, null,
-        'served by an HLD id', c.requirements_with_hld, c.requirements, null,
-        ch ? ((c.requirements - c.requirements_with_hld) + ' unserved \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
+      rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', reqLive, null,
+        'served by an HLD id', c.requirements_with_hld, reqLive, null,
+        ch ? ((Math.max(0, reqLive - c.requirements_with_hld) + ' unserved \u00b7 ' +
+              figNum(reqSup) + ' superseded, not counted as live \u00b7 traceability.json')) : 'traceability.json \u2014 not published yet') +
       revRow(rv.hop3_design_to_requirements, 'reverse.hop3_design_to_requirements', 'HLD ids', 'hld_ids', 'HLD ids serving a requirement', 'hld_ids_serving_a_requirement', rv.hop3_design_to_requirements && rv.hop3_design_to_requirements.hld_ids, 'unlinked_hld_ids') +
       rowHtml('2 \u00b7 Design \u2192 implementation', 'HLD ids', c.hld_ids, null,
         'implemented by an LLD id', c.hld_with_lld, c.hld_ids, null,
@@ -276,7 +282,9 @@
     var note = document.getElementById('tr-note');
     if (note) {
       var bits = [];
-      if (ch) bits.push('requirements ' + figNum(c.requirements) + ' \u00b7 HLD ids ' + figNum(c.hld_ids) + ' \u00b7 LLD ids ' + figNum(c.lld_ids));
+      if (ch) bits.push('requirements ' + figNum(reqLive) + ' live' +
+        (reqSup ? ' \u00b7 ' + figNum(reqSup) + ' superseded' : '') +
+        ' \u00b7 HLD ids ' + figNum(c.hld_ids) + ' \u00b7 LLD ids ' + figNum(c.lld_ids));
       if (!ch) bits.push('not published: traceability.json');
       note.hidden = !bits.length;
       note.textContent = bits.join(' \u00b7 ');
@@ -385,12 +393,16 @@
             '</div>';
         };
         var dep = (cv.deployment && cv.deployment.counted_separately_from_the_verdict) || null;
+        /* 0711: the total is the sum of the rows, so every bucket in the file gets a row.
+           pending carries ids in the total and had none, which made five rows sum to one
+           less than the figure in the heading. Any bucket the file adds later renders too,
+           under its own key, rather than going missing from the sum. */
+        var known = ['works', 'partial', 'nothing', 'rule-stale', 'unverified', 'pending'];
+        var rows = known.map(function (k) { return mk(k, (k === 'works' || k === 'partial' || k === 'nothing') ? k : 'minor', k); }).join('') +
+          Object.keys(bk).filter(function (k) { return known.indexOf(k) === -1; })
+            .map(function (k) { return mk(k, 'minor', k); }).join('');
         vBox.innerHTML = '<h3>Code hop verdicts, one bucket per verdict \u2014 ' + figNum(totalIds) + ' LLD ids carry a verdict in this file</h3>' +
-          mk('works', 'works', 'works') +
-          mk('partial', 'partial', 'partial') +
-          mk('nothing', 'nothing', 'nothing') +
-          mk('rule-stale', 'minor', 'rule-stale') +
-          mk('unverified', 'minor', 'unverified') +
+          rows +
           (dep ? '<p class="vd-deploy">Deployment, counted separately from the verdict and not folded into it: ' +
             figNum(dep.deployed) + ' rows deployed, ' + figNum(dep.pending) + ' pending deploy. ' +
             'A pointer whose code is a migration not yet applied still counts as a pointer and its verdict does not change.</p>' : '');

@@ -178,17 +178,21 @@ function checkBuild() {
 async function boot() {
   checkBuild();
   show('loading');
+  /* LLD-738: the login card must be up within about seven seconds even when the session
+     read hangs. The two attempts share that budget: the guard fires at 3.5s and the retry
+     gets the other 3.5s. assumption: "about seven seconds" is the whole boot, because the
+     rule does not split it between attempts. */
   const guard = setTimeout(() => {
     if (!$('loading').hidden) {
       if (bootTries < 2) { bootTries++; boot(); }
       else { show('login'); }
     }
-  }, 7000);
+  }, 3500);
 
   try {
     const res = await Promise.race([
       sb.auth.getSession(),
-      new Promise((r) => setTimeout(() => r({ data: { session: null } }), 6000)),
+      new Promise((r) => setTimeout(() => r({ data: { session: null } }), 3000)),
     ]);
     const session = res && res.data ? res.data.session : null;
     if (!session) { show('login'); return; }
@@ -569,6 +573,9 @@ async function resolveLeadTab(leadId) {
     }
     const { data: st } = await sb.from('lead_state').select('status_code').eq('lead_id', leadId).maybeSingle();
     if (st && st.status_code === 'interested') return 'follow';
+    /* LLD-733: a future-interest lead lives on its own tab and the batch tab filters it
+       out, so resolving it to batch would open nothing. */
+    if (st && st.status_code === 'future_potential') return 'longterm';
     const { data: mt } = await sb.from('meetings').select('id, held').eq('lead_id', leadId)
       .order('scheduled_at', { ascending: false }).limit(1);
     if (mt && mt.length) return mt[0].held ? 'done' : 'meet';
@@ -581,53 +588,23 @@ async function openFromSearch(leadId, q) {
   if (box) { box.hidden = true; box.innerHTML = ''; }
   const wrap = document.querySelector('.search');
   if (wrap) wrap.classList.remove('open');
+  /* LLD-733 / LLD-979: a search result opens the lead on the tab that owns it, with that
+     tab marked, and a manager gets the same panel they get from the data table. The peek
+     card it used to open is gone: it was the only caller and the rule names the panel. */
   const boss = me && (isBossRole());
   if (boss) {
     dataState.q = q || ''; dataState.page = 0;
     ownerState.tab = 'data';
     await renderOwnerBody();
+    await openLeadPanelForBoss(leadId);
     return;
   }
-  await openLeadPeek(leadId);
-}
-
-/* كارت سريع لأي ليد من نتايج البحث — شغال في أي تاب */
-async function openLeadPeek(leadId) {
-  const { data: l } = await sb.from('leads')
-    .select('id, full_name, phone_e164, project, owner_id, entered_at, is_dnc, dnc_reason')
-    .eq('id', leadId).maybeSingle();
-  if (!l) { toast('الليد مش موجود', true); return; }
-  let owner = '';
-  try {
-    const { data: p } = await sb.from('profiles').select('full_name, username').eq('id', l.owner_id).maybeSingle();
-    owner = p ? (p.full_name || p.username || '') : '';
-  } catch (_) {}
-  let m = document.getElementById('peek-pop');
-  if (!m) {
-    m = document.createElement('div');
-    m.id = 'peek-pop';
-    m.className = 'pop';
-    document.body.appendChild(m);
-    m.addEventListener('click', (e) => { if (e.target === m) m.hidden = true; });
-  }
-  m.innerHTML = '<div class="pop-card peek-card">' +
-    '<div class="rl-top"><h2>' + esc(l.full_name || '—') + '</h2>' +
-    '<button class="ghost small" id="peek-x" type="button">قفل</button></div>' +
-    '<p class="peek-meta">' + esc(l.phone_e164 || '') + (l.project ? ' · ' + esc(l.project) : '') + '</p>' +
-    '<p class="muted">صاحب الليد: ' + esc(owner || '—') + (l.is_dnc ? ' · DND' : '') + '</p>' +
-    '<div class="actions" style="display:flex;gap:8px;margin:10px 0">' +
-      '<a class="btn" href="tel:' + esc(l.phone_e164 || '') + '" data-act="call"><button class="primary small" style="margin:0" type="button">اتصال</button></a>' +
-      '<a class="btn" href="https://wa.me/' + (l.phone_e164 || '').replace(/[^\d]/g, '') + '" target="_blank" rel="noopener" data-act="whatsapp"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>' +
-    '</div>' +
-    '<button class="ghost small" id="peek-open" type="button">افتح في البايبلاين</button>' +
-  '</div>';
-  m.hidden = false;
-  m.querySelector('#peek-x').addEventListener('click', () => { m.hidden = true; });
-  m.querySelector('#peek-open').addEventListener('click', async () => {
-    m.hidden = true;
-    const tab = await resolveLeadTab(l.id);
-    await openLead(tab, l.id);
-  });
+  const tab = await resolveLeadTab(leadId);
+  const opened = await openLead(tab, leadId, { quiet: true });
+  /* LLD-733: a lead the seller can see but whose list does not hold it (a pool lead, or one
+     handed over a moment ago) still opens, in the same panel read only, instead of the dead
+     end the toast would leave. */
+  if (!opened) await openLeadPanelForBoss(leadId);
 }
 
 async function runSearch(v) {
@@ -687,7 +664,7 @@ bindHeaderSearch();
 
 /* ============ شاشة السيلز ============ */
 
-const sellerState = { batch: null, leads: [], idx: 0, channel: 'call', names: new Map(), tab: 'batch', leadSub: 'batch', cilText: new Map(), lblsAll: null, shownKey: '' };
+const sellerState = { batch: null, leads: [], idx: 0, channel: 'call', names: new Map(), tab: 'batch', leadSub: 'batch', cilText: new Map(), lblsAll: null, shownKey: '', limit: 300, limitTab: 'batch' };
 
 /* ===== 0568: التبديل بين التابات فوري =====
    كل شاشة تاب بتتحفظ في الكاش كـ DOM nodes (مش HTML) عشان الليسنرات تفضل شغالة.
@@ -755,16 +732,21 @@ const OWNER_TABS = [['notifs', 'bell', 'الإشعارات'], ['overview', 'eye'
 /* 0602: هيد أوف سيلز — تيم ليدر بصلاحية على الشركة كلها، من غير فريق ومن غير سحبة.
    نفس تابات التيم ليدر، زايد KPI والبيانات (بيشوفهم لكل الشركة)، من غير يوزرز
    واستيراد وتوزيع وحضور وبرودكاست. */
-const HOS_TABS = ['leads', 'cal', 'sv', 'resale', 'requests', 'notifs', 'tools', 'labels', 'kpi', 'data']
+/* A-AUTH-06.R3: twelve tabs, the design's ten and the code's ten merged on the eight they
+   share. The design's set was missing sv and tools, the code's was missing overview and
+   broadcasts; both stay, and the other ten keep their order. */
+const HOS_TABS = ['overview', 'leads', 'cal', 'sv', 'resale', 'requests', 'bcast', 'notifs', 'tools', 'labels', 'kpi', 'data']
   .map((k) => TL_TABS.find((t) => t[0] === k) || OWNER_TABS.find((t) => t[0] === k))
   .filter(Boolean);
 
 /* الليدز: تاب واحد في الريل وجواه أربع تابات فرعية */
-const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign'];
-const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم']];
+/* LLD-716: the design's pipeline carries seven sub-tabs, the six the earlier rules name
+   plus «مقفولة». The key is the app's, the alias below is the design's. */
+const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign', 'closed'];
+const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['closed', 'مقفولة']];
 /* 0685: S-PIPE — the rules name the sub-tabs [data-sub="batch|campaign|future|follow|meeting|held"].
    The app's own keys stay as they are; each tab carries both. */
-const SUB_ALIAS = { batch: 'batch', campaign: 'campaign', longterm: 'future', follow: 'follow', meet: 'meeting', done: 'held' };
+const SUB_ALIAS = { batch: 'batch', campaign: 'campaign', longterm: 'future', follow: 'follow', meet: 'meeting', done: 'held', closed: 'closed' };
 function leadsNavInner(active) {
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   return `<div class="leads-strip">
@@ -858,17 +840,24 @@ async function markReqBadge() {
   try {
     const btn = document.querySelector('.rail button[data-stab="requests"]');
     const bell = document.getElementById('bell-badge');
-    const boss = isBossRole();
-    let q = sb.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null);
-    const { count, error } = await q;
-    const n = error ? 0 : (count || 0);
+    /* LLD-780: the requests tab carries the pending contact_requests for this viewer and
+       the bell carries the unread notifications. They were one number before, so the rail
+       could say 3 for three unread notices while no request was waiting.
+       assumption: pending is contact_requests.status = 'pending', the value the requests
+       screen filters on, because the rule does not name the column value. */
+    const [nq, rq] = await Promise.all([
+      sb.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null),
+      sb.from('contact_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    ]);
+    const n = nq.error ? 0 : (nq.count || 0);
+    const pendingReqs = rq.error ? 0 : (rq.count || 0);
     if (btn) {
       const old = btn.querySelector('.rail-badge');
       if (old) old.remove();
-      if (n > 0) {
+      if (pendingReqs > 0) {
         const sp = document.createElement('span');
         sp.className = 'rail-badge';
-        sp.textContent = String(n);
+        sp.textContent = String(pendingReqs);
         btn.appendChild(sp);
       }
     }
@@ -1205,6 +1194,9 @@ async function loadSellerTabInner(tab, opts) {
   if (!tab || tab === 'leads') tab = sellerState.leadSub || 'batch';
   if (isLeadKey(tab)) sellerState.leadSub = tab;
   sellerState.tab = tab || 'batch';
+  /* LLD-1286: 300 rows at a time and the load-more button raises it; changing tab starts
+     at 300 again, because the count is per tab and not a preference. */
+  if (sellerState.limitTab !== sellerState.tab) { sellerState.limitTab = sellerState.tab; sellerState.limit = 300; }
   const sEl = $('seller');
   const sForce = !!(opts && opts.force);
   const sKey = 'seller:' + sellerState.tab;
@@ -1215,6 +1207,7 @@ async function loadSellerTabInner(tab, opts) {
   sellerState.shownKey = sKey;
   if (sellerState.tab === 'cal') { await drawCalendar('seller', sRestored); return; }
   if (sellerState.tab === 'longterm') { await drawLongTermSeller(); return; }
+  if (sellerState.tab === 'closed') { await drawClosedDeals(sRestored); return; }
   if (sellerState.tab === 'resale') { await drawResale('seller'); return; }
   /* LLD-1223/1225: a team lead gets the data screen on their own rail, painted inside
      the shell like the other seller-side tabs so the rail stays reachable. */
@@ -1295,7 +1288,7 @@ async function loadSellerTabInner(tab, opts) {
        (ليد اتضاف من «إضافة عميل» أو سحبة اتقفلت) بيظهر هنا بدل ما يفضل مستخبي. */
     const { data: mine } = await sb.from('leads')
       .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at')
-      .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(300);
+      .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(sellerState.limit || 300);
     const shown = new Set(rows.map((r) => r.id));
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
 
@@ -1644,6 +1637,64 @@ function toLocalInput(iso) {
 }
 
 function canLabelLeads() { return !!me && (isBossRole()); }
+
+/* LLD-716: the closed-deals sub-tab, all four roles. A sale is one row per lead
+   (sales_lead_unique) and the read policy is can_view_lead(lead_id), so a seller sees their
+   own sales, a team lead the team's and staff every sale: the screen writes no filter of its
+   own. The figures are the amount, the three split rates and the commission total, and a
+   voided sale stays in the list marked, because its row is history.
+   assumption: the correction form the design puts on the row is not here, because that is
+   LLD-758's screen and this rule names the list only. */
+async function drawClosedDeals(restored, hostEl) {
+  /* LLD-716 names all four roles, and the manager rails paint inside #owner-body rather than
+     the seller pane, so the host is passed in when there is one. */
+  const el = hostEl || $('seller');
+  if (!el) return;
+  if (hostEl) {
+    if (!(restored && el.querySelector('#closed-card'))) {
+      el.innerHTML = '<div class="card" id="closed-card"><p class="muted">بيجيب البيعات…</p></div>';
+    }
+  } else if (!(restored && el.querySelector('#closed-card'))) {
+    el.innerHTML = shell('closed', '<div class="card" id="closed-card"><p class="muted">بيجيب البيعات…</p></div>', 'seller');
+    bindRail((k) => loadSellerTab(k));
+  }
+  const card = el.querySelector('#closed-card') || el.querySelector('.card');
+  if (!card) return;
+  const profs = await loadDirectory();
+  sellerState.names = new Map((profs || []).map((x) => [x.id, x.full_name || x.username || '']));
+  /* The lead name comes from its own read: sales carries more than one relationship to
+     leads, so an embedded select is ambiguous and PostgREST refuses it. */
+  const { data: rows, error } = await sb.from('sales')
+    .select('id, lead_id, amount, sale_date, closing_seller_id, source_seller_id, split_pct_closing, split_pct_tl, split_pct_source, commission_closing, commission_tl, commission_source, freelancer_commission, voided_at')
+    .order('sale_date', { ascending: false }).order('created_at', { ascending: false }).limit(300);
+  if (error) {
+    card.innerHTML = '<h2>مقفولة</h2><p class="msg err">' + esc(error.message || 'مش عارف أقرا البيعات') + '</p>';
+    return;
+  }
+  const list = rows || [];
+  if (!list.length) { card.innerHTML = '<h2>مقفولة</h2><p class="muted">مفيش بيعات</p>'; return; }
+  const leadIds = Array.from(new Set(list.map((x) => x.lead_id).filter(Boolean)));
+  const leadName = new Map();
+  if (leadIds.length) {
+    const { data: lds } = await sb.from('leads').select('id, full_name').in('id', leadIds);
+    (lds || []).forEach((l) => leadName.set(l.id, l.full_name || ''));
+  }
+  const who = (id) => (id ? (sellerState.names.get(id) || '—') : '—');
+  const total = (x) => Number(x.commission_closing || 0) + Number(x.commission_tl || 0)
+    + Number(x.commission_source || 0) + Number(x.freelancer_commission || 0);
+  card.innerHTML = `<h2>مقفولة</h2>
+    <div class="dtable-wrap"><table class="dtable" data-testid="closed-table"><thead><tr>
+      <th>التاريخ</th><th>العميل</th><th>المبلغ</th><th>اللي قفل</th><th>مصدر الليد</th><th>النسب</th><th>العمولة</th>
+    </tr></thead><tbody>${list.map((x) => `<tr data-sale="${esc(x.id)}" data-testid="closed-row"${x.voided_at ? ' class="voided"' : ''}>
+      <td dir="ltr">${esc(x.sale_date || '')}</td>
+      <td>${esc(leadName.get(x.lead_id) || '—')}</td>
+      <td dir="ltr">${esc(money(x.amount))}</td>
+      <td>${esc(who(x.closing_seller_id))}</td>
+      <td>${esc(who(x.source_seller_id))}</td>
+      <td data-t="split" dir="ltr">${esc(String(x.split_pct_closing) + '% / ' + String(x.split_pct_tl) + '% / ' + String(x.split_pct_source) + '%')}</td>
+      <td dir="ltr">${esc(money(total(x)))}</td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
 
 function drawList(hostEl, opts) {
   /* 0633: the same panel serves the seller's list and the boss's single lead opened from
@@ -1997,6 +2048,9 @@ function drawList(hostEl, opts) {
         <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count" data-t="owned-count">—</b></span>
         <span class="tag" data-testid="pool-count-box" title="${esc(tr('جاهز للسحب'))}">${esc(tr('في البول'))} <b id="pool-count" data-t="pool-count">—</b></span>
         <span class="tag">${tab === 'batch' ? 'سحبة ' + leads.length + ' ليد' : (tab === 'follow' ? 'متابعة · ' + leads.length : (tab === 'done' ? 'ميتنج تم · ' + leads.length : (tab === 'campaign' ? 'كامبين · ' + leads.length : 'ميتنج · ' + leads.length)))}</span>
+        ${leads.length >= (sellerState.limit || 300)
+          ? `<button type="button" class="ghost small" id="load-more" data-act="load-more" data-testid="load-more">${esc(tr('هات 300 كمان'))}</button>`
+          : ''}
       </div>
       ${tab === 'follow' ? followCountsHtml(leads) : ''}
       ${searchRowHtml('lead-search', 'lead-search-count', 'دوّر بالاسم أو التليفون أو المشروع', 'row-filter')}
@@ -2064,16 +2118,27 @@ function drawList(hostEl, opts) {
   })();
 
   function hideAll(except) {
-    el.querySelectorAll('.ldetail').forEach((d) => { if (d.id !== 'det-' + except) d.hidden = true; });
+    el.querySelectorAll('.ldetail').forEach((d) => { if ((d.dataset.det || d.id) !== 'det-' + except) d.hidden = true; });
   }
+
+  /* LLD-1286: the list is 300 rows at a time and this button asks for the next 300. The cap
+     is what the queries read, so raising it and redrawing the tab is the whole change; the
+     two figures above the list still come from the database and do not move. */
+  const lmBtn = $('load-more');
+  if (lmBtn) lmBtn.addEventListener('click', async () => {
+    sellerState.limit = (sellerState.limit || 300) + 300;
+    await loadSellerTab(sellerState.tab, { force: true });
+  });
 
   el.querySelectorAll('[data-open]').forEach((n) => n.addEventListener('click', async () => {
     const i = Number(n.dataset.open);
-    const d = $('det-' + i);
+    const d = detEl(i);
     if (!d) return;
-    if (!d.hidden) { d.hidden = true; return; }
+    if (!d.hidden) { closePanelEl(d); return; }
     hideAll(i);
-    d.hidden = false;
+    /* LLD-1057: the row click is the path the acceptance row walks, so it names the panel
+       too, not only openLead. */
+    showPanelEl(d, (sellerState.leads[i] || {}).id);
     /* 0595: أول ما البانل يتفتح، البوكسات تتبع النتيجة المحفوظة من غير ما تلمس السلِكت */
     applyResultVis(i);
     renderLeadData(i);
@@ -2200,8 +2265,7 @@ function drawList(hostEl, opts) {
     const reload = document.querySelector('[data-saleload="' + i + '"]');
     if (reload) reload.click();
     /* the sale closes the lead: the panel goes and the list is read again */
-    const det = $('det-' + i);
-    if (det) det.hidden = true;
+    closePanelEl(detEl(i));
     setTimeout(() => { try { loadSellerTab(sellerState.tab || 'batch'); } catch (e) { /* ignore */ } }, 600);
   }));
 
@@ -2297,11 +2361,9 @@ function drawList(hostEl, opts) {
       const no = el.querySelector('.cb-no[data-i="' + i + '"]');
       if (no) no.checked = false;
       hideAll(i);
-      const d = $('det-' + i);
-      if (d) d.hidden = false;
+      showPanelEl(detEl(i), (sellerState.leads[i] || {}).id);
     } else {
-      const d = $('det-' + i);
-      if (d) d.hidden = true;
+      closePanelEl(detEl(i));
     }
   }));
 
@@ -2315,8 +2377,7 @@ function drawList(hostEl, opts) {
     }
     const yes = el.querySelector('.cb-yes[data-i="' + i + '"]');
     if (yes) yes.checked = false;
-    const d = $('det-' + i);
-    if (d) d.hidden = true;
+    closePanelEl(detEl(i));
     markNoAnswer(i, cb);
   }));
 
@@ -3143,10 +3204,32 @@ function paintNoAnswerRow(i) {
   }
 }
 
+/* LLD-1057: the open panel answers to #lead-panel[data-lead]. One panel is open at a time,
+   so the id moves onto it and its own det-<i> id is parked in data-det, which is what every
+   lookup below reads; closing puts it back. */
+function detEl(i) {
+  const byId = document.getElementById('det-' + i);
+  if (byId) return byId;
+  const open = document.getElementById('lead-panel');
+  return (open && open.dataset.det === 'det-' + i) ? open : null;
+}
+function closePanelEl(d) {
+  if (!d) return;
+  if (d.dataset.det) { d.id = d.dataset.det; delete d.dataset.det; }
+  d.hidden = true;
+}
+function showPanelEl(d, leadId) {
+  if (!d) return;
+  d.dataset.det = d.dataset.det || d.id;
+  d.id = 'lead-panel';
+  if (leadId) d.dataset.lead = leadId;
+  d.hidden = false;
+}
+
 /* ===== 0585: قفل الليد بعد الحفظ، وحماية اللي لسه متحفظش ===== */
 function collapseLeadPanel(i) {
-  const d = document.getElementById('det-' + i);
-  if (d) d.hidden = true;
+  const d = detEl(i);
+  if (d) closePanelEl(d);
   const row = document.querySelector('.lrow[data-row="' + i + '"]');
   if (row) row.classList.remove('on', 'sel');
   const hist = document.getElementById('hist-' + i);
@@ -3684,7 +3767,9 @@ async function drawCalendar(which, quiet) {
   if (quiet && target.querySelector('#cal-wrap')) {
     /* الكالندر اللي على الشاشة بيفضل زي ما هو لحد ما الجديد يرسم */
   } else {
-    const pane = '<div id="cal-wrap"><div class="card"><p class="muted">بنجهز الكالندر…</p></div></div>';
+    /* LLD-1063: the calendar screen answers to #screen-calendar; #cal-wrap stays inside it,
+       because paintCal and the quiet redraw both look for it. */
+    const pane = '<div id="screen-calendar"><div id="cal-wrap"><div class="card"><p class="muted">بنجهز الكالندر…</p></div></div></div>';
     if (w === 'seller') {
       target.innerHTML = shell('cal', pane, 'seller');
       bindRail((k) => loadSellerTab(k));
@@ -3794,6 +3879,34 @@ async function paintCal() {
   let headTitle = '';
   let bodyHtml = '';
 
+  /* LLD-770: one day list, painted by the month under the grid and by the week under the
+     columns, so switching views keeps the day the user picked.
+     assumption: in the week view the day list reads calState.day as a day of the month in
+     hand, the same value the month grid selects, because the rule gives the week no
+     selected date of its own. */
+  const calDayBlock = () => {
+    const key = calState.day
+      ? `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}-${String(calState.day).padStart(2, '0')}`
+      : null;
+    const dayList = key ? (byDay.get(key) || []) : [];
+    return `<div id="cal-day">        ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
+          const openable = calState.which === 'seller' && !!e.leadId;
+          return `
+          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
+            ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
+            ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
+              e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
+              e.x.dev ? 'المطور: ' + esc(e.x.dev) : '',
+              e.x.proj ? 'المشروع: ' + esc(e.x.proj) : '',
+              e.x.pl ? 'المكان: ' + meetPlaceName(e.x.pl) : '',
+              e.x.ds ? 'الدايركت سيلز: ' + esc(e.x.ds) : '',
+              e.x.fb ? 'فيدباك: ' + esc(e.x.fb) : '',
+            ].filter(Boolean).join(' · ')}</div>` : ''}
+          </li>`; }).join('')}</ul>`
+          : '<p class="muted">مفيش أحداث اليوم ده</p>') : '<p class="muted">دوس على يوم تشوف اللي فيه</p>'}
+</div>`;
+  };
+
   if (view === 'week') {
     const ws = calWeekStart();
     const we = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + 6);
@@ -3846,7 +3959,7 @@ async function paintCal() {
         <div class="tcol-body" style="height:${totalH}px">${lines.join('')}${blocks}</div>
       </div>`);
     }
-    bodyHtml = `<div class="tgrid"><div class="tgutter"><div class="tgutter-head"></div>${hours.join('')}</div><div class="tcols">${cols.join('')}</div></div>`;
+    bodyHtml = `<div class="tgrid"><div class="tgutter"><div class="tgutter-head"></div>${hours.join('')}</div><div class="tcols">${cols.join('')}</div></div>` + calDayBlock();
   } else {
     headTitle = m.toLocaleDateString(locale(), { month: 'long', year: 'numeric' });
     const first = new Date(m.getFullYear(), m.getMonth(), 1);
@@ -3875,23 +3988,7 @@ async function paintCal() {
         <span><i class="dot meeting"></i> ميتنج</span>
         <span><i class="dot follow"></i> فولو</span>
       </div>
-      <div id="cal-day">
-        ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
-          const openable = calState.which === 'seller' && !!e.leadId;
-          return `
-          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
-            ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
-            ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
-              e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
-              e.x.dev ? 'المطور: ' + esc(e.x.dev) : '',
-              e.x.proj ? 'المشروع: ' + esc(e.x.proj) : '',
-              e.x.pl ? 'المكان: ' + meetPlaceName(e.x.pl) : '',
-              e.x.ds ? 'الدايركت سيلز: ' + esc(e.x.ds) : '',
-              e.x.fb ? 'فيدباك: ' + esc(e.x.fb) : '',
-            ].filter(Boolean).join(' · ')}</div>` : ''}
-          </li>`; }).join('')}</ul>`
-          : '<p class="muted">مفيش أحداث اليوم ده</p>') : '<p class="muted">دوس على يوم تشوف اللي فيه</p>'}
-      </div>`;
+      ${calDayBlock()}`;
   }
 
   wrap.innerHTML = `
@@ -3926,8 +4023,9 @@ async function paintCal() {
   }
 
   wrap.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+    /* LLD-770: the switch keeps the day the user picked; the two views are two renderings
+       of one selected day. */
     calState.view = b.dataset.view;
-    calState.day = null;
     paintCal();
   }));
 
@@ -5523,7 +5621,10 @@ function openResalePopup(lead) {
   const d = document.createElement('div');
   d.id = 'rl-pop';
   d.className = 'pop';
-  d.innerHTML = `<div class="pop-card rl-pop-card">
+  /* LLD-1067: the unit form answers to #dlg-unit, the name the acceptance row uses, and
+     matches the add-client dialog's own #dlg-add-lead. #rl-pop stays on the outer element,
+     which is what replaces an earlier popup. */
+  d.innerHTML = `<div class="pop-card rl-pop-card" id="dlg-unit">
     <div class="rl-top">
       <h2>حط وحدة للبيع</h2>
       <button type="button" class="rl-plus" id="rlp-x" aria-label="إلغاء">×</button>
@@ -5716,8 +5817,7 @@ async function refreshAfterResale(leadId) {
   } catch (e) { /* ignore */ }
   if (!leadId) return;
   const idx = (sellerState.leads || []).findIndex((l) => l.id === leadId);
-  const det = idx >= 0 ? document.getElementById('det-' + idx) : null;
-  if (det) { det.hidden = false; }
+  if (idx >= 0) showPanelEl(detEl(idx), leadId);
 }
 
 const resaleState = { status: 'all', open: null, form: false, photos: [], forLead: null };
@@ -7602,6 +7702,7 @@ async function renderOwnerBody(opts) {
   if (ownerState.tab === 'dist') return quietDraw(drawDist(body), body, restored);
   if (ownerState.tab === 'data') return quietDraw(drawData(body), body, restored);
   if (ownerState.tab === 'longterm') return quietDraw(drawLongTermAdmin(body), body, restored);
+  if (ownerState.tab === 'closed') return quietDraw(drawClosedDeals(restored, body), body, restored);
   if (ownerState.tab === 'batch') return quietDraw(drawLeadsAdminBatch(body), body, restored);
   if (ownerState.tab === 'follow') return quietDraw(drawLeadsAdminFollow(body), body, restored);
   if (ownerState.tab === 'meet') return quietDraw(drawLeadsAdminMeet(body), body, restored);
@@ -10385,16 +10486,20 @@ async function openMeetingAt(iso) {
   } catch (e) { /* ignore */ }
 }
 
-async function openLead(tab, leadId) {
+async function openLead(tab, leadId, opts) {
   await loadSellerTab(tab);
   const idx = (sellerState.leads || []).findIndex((l) => l.id === leadId);
-  if (idx < 0) { toast('الليد مش فى اللستة', true); return; }
-  document.querySelectorAll('.ldetail').forEach((x) => { x.hidden = true; });
-  const d = $('det-' + idx);
-  if (d) {
-    d.hidden = false;
-    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (idx < 0) {
+    if (!(opts && opts.quiet)) toast('الليد مش فى اللستة', true);
+    return false;
   }
+  document.querySelectorAll('.ldetail').forEach((x) => closePanelEl(x));
+  const d = $('det-' + idx);
+  if (!d) return false;
+  /* LLD-1057: this is the panel the acceptance row addresses. */
+  showPanelEl(d, leadId);
+  d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return true;
 }
 
 /* 0593: فتح العميل من صف في يوم الكالندر — نفس اللي بيحصل من «افتح الميتنج» في البوب أب */
@@ -10404,15 +10509,7 @@ async function openCalLead(leadId, type) {
   for (let i = 0; i < order.length; i++) {
     await loadSellerTab(order[i]);
     const idx = (sellerState.leads || []).findIndex((l) => l.id === leadId);
-    if (idx >= 0) {
-      document.querySelectorAll('.ldetail').forEach((x) => { x.hidden = true; });
-      const d = $('det-' + idx);
-      if (d) {
-        d.hidden = false;
-        d.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      return;
-    }
+    if (idx >= 0) { await openLead(order[i], leadId); return; }
   }
   toast('الليد مش فى اللستة', true);
 }

@@ -2,6 +2,12 @@
 -- 0129_audit_trail_and_close_fix.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
 -- Status: pending deploy
+-- Depends on: 0121, for the four lead_events columns the trail writes - field,
+--   old_value, new_value and reason. 0121 adds them and runs second in the apply
+--   plan, long before this file. Applied on its own this file creates cleanly and
+--   then raises 42703 on the first lead edit, because a plpgsql trigger body is not
+--   validated until it runs: a failure at create time is caught, one on first use is
+--   not. Live lead_events has none of the four columns today.
 -- What it does: three things the rules ask for and the database does not do.
 --   1. close_batch stops carrying its own opinion about which leads stay. It reads
 --      lead_status.behaviour, the way 0122 rewrote crm_lead_result_routing, so the close

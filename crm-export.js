@@ -83,6 +83,7 @@
     'مش في الملف': 'Not in this file',
     'الملف نزل': 'The file downloaded',
     'محتاج تسجيل دخول': 'Sign in first',
+    'التصدير اتوقف لأن مفيش لوج اتسجل. جرب تانى، و لو كررت قوللى.': 'The export stopped because no audit row was written. Try again, and tell me if it repeats.',
     'التصدير لصاحب الشركة بس': 'The export is for the owner only.',
     'بيقرأ الجداول': 'Reading the tables',
     'ملفات التخزين: صور CIL وصور الوحدات في Supabase Storage': 'Storage objects: CIL photos and unit photos in Supabase Storage',
@@ -216,6 +217,35 @@
     var stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
     var fileName = 'crm-export-' + stamp + '.json';
     var bytes = new Blob([fileText], { type: 'application/json' }).size;
+
+    /* O-AUDIT-03.R1 / O-AUDIT-04.R1: the export is logged before the file is
+       written, not after it has already left the browser. The call is the same
+       one crm-admin.js makes in exportCsv (crm-admin.js:1081): same kind, same
+       field, the row count in p_new and in p_meta.rows, the file name in
+       p_meta.file. p_target_table is 'all' because this dump spans every table
+       and the column takes one name; p_field is 'json' where the CSV path says
+       'csv'; p_meta.tables is the table count, which is the one fact that makes
+       the row useful a year later.
+       This path fails closed, unlike crm-admin's CSV path: a dump of every
+       table is not allowed to leave without a trace, so a refused audit row
+       stops the download and says so. */
+    var audited = true;
+    try {
+      var au = await sb.rpc('crm_audit_write', {
+        p_kind: 'export', p_target_table: 'all', p_target_id: null,
+        p_field: 'json', p_old: null, p_new: String(total),
+        p_meta: { filters: null, rows: total, tables: TABLES.length, file: fileName }
+      });
+      audited = !(au && au.error);
+    } catch (e) { audited = false; }
+    if (!audited) {
+      /* nothing is downloaded, and the previous run's table is cleared so the
+         screen cannot be read as if this export had produced it */
+      S.last = null;
+      var staleSlot = document.querySelector('[data-slot="result"]');
+      if (staleSlot) staleSlot.innerHTML = '';
+      throw new Error(T('التصدير اتوقف لأن مفيش لوج اتسجل. جرب تانى، و لو كررت قوللى.'));
+    }
 
     try {
       var url = URL.createObjectURL(new Blob([fileText], { type: 'application/json' }));

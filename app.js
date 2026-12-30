@@ -749,7 +749,7 @@ function dealsMount(host, sub) {
 /* ---------- الهيكل: تابات على الجانب ---------- */
 
 const SELLER_TABS = [['leads', 'inbox', 'بايبلاين'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['notifs', 'bell', 'الإشعارات'], ['tools', 'bars', 'أدوات']];
-const TL_TABS = SELLER_TABS.concat([['resale', 'home', 'ريسيل'], ['labels', 'tag', 'إدارة الليبلز']]);
+const TL_TABS = SELLER_TABS.concat([['resale', 'home', 'ريسيل'], ['labels', 'tag', 'إدارة الليبلز'], ['data', 'table', 'البيانات']]);
 const OWNER_TABS = [['notifs', 'bell', 'الإشعارات'], ['overview', 'eye', 'نظرة سريعة'], ['kpi', 'bars', 'KPI'], ['data', 'table', 'البيانات'], ['labels', 'tag', 'إدارة الليبلز'], ['import', 'up', 'استيراد'], ['users', 'users', 'المستخدمين'], ['dist', 'users', 'التوزيع'], ['attendance', 'clock', 'الحضور'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['leads', 'inbox', 'بايبلاين'], ['resale', 'home', 'ريسيل'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['tools', 'bars', 'أدوات']];
 
 /* 0602: هيد أوف سيلز — تيم ليدر بصلاحية على الشركة كلها، من غير فريق ومن غير سحبة.
@@ -1216,6 +1216,16 @@ async function loadSellerTabInner(tab, opts) {
   if (sellerState.tab === 'cal') { await drawCalendar('seller', sRestored); return; }
   if (sellerState.tab === 'longterm') { await drawLongTermSeller(); return; }
   if (sellerState.tab === 'resale') { await drawResale('seller'); return; }
+  /* LLD-1223/1225: a team lead gets the data screen on their own rail, painted inside
+     the shell like the other seller-side tabs so the rail stays reachable. */
+  if (sellerState.tab === 'data') {
+    if (!(sRestored && $('seller').querySelector('#data-body'))) {
+      $('seller').innerHTML = shell('data', '<div id="data-body"></div>', 'seller');
+      bindRail((k) => loadSellerTab(k));
+    }
+    await drawData($('data-body'));
+    return;
+  }
   if (sellerState.tab === 'sv') {
     if (!(sRestored && $('seller').querySelector('#sv-body'))) {
       $('seller').innerHTML = shell('sv', '<div id="sv-body"></div>', 'seller');
@@ -1616,7 +1626,12 @@ async function pullBatch() {
   const btn = $('pull');
   if (btn) { btn.disabled = true; btn.textContent = 'بيسحب…'; }
   const { error } = await sb.rpc('pull_batch');
-  if (error) { toast(error.message || 'مش عارف أسحب', true); if (btn) { btn.disabled = false; btn.textContent = 'اسحب سحبة'; } return; }
+  if (error) {
+    toast(error.message || 'مش عارف أسحب', true);
+    if (btn) { btn.disabled = false; btn.textContent = 'اسحب سحبة'; }
+    if (window.CRM_OPS) window.CRM_OPS.fault('pull', error.message, { screen: 'pipeline', code: (error.code || '') }, 'fault');
+    return;
+  }
   toast('تمام، السحبة نزلت');
   await renderSeller();
 }
@@ -2937,7 +2952,14 @@ async function saveLead(i, btn) {
     updated_by: me.id,
   };
   const { error: e1 } = await sb.from('lead_state').update(patch).eq('lead_id', lead.id);
-  if (e1) { if (btn) btn.dataset.busy = ''; toast(e1.message, true); btn.disabled = false; btn.textContent = 'سجّل'; return; }
+  if (e1) {
+    if (btn) btn.dataset.busy = '';
+    toast(e1.message, true);
+    btn.disabled = false; btn.textContent = 'سجّل';
+    /* 0699: a failed save is a fault in the design's table; guarded so a build without the module is unchanged */
+    if (window.CRM_OPS) window.CRM_OPS.fault('save', e1.message, { screen: 'lead-panel', lead: lead.id, code: (e1.code || '') }, 'fault');
+    return;
+  }
   /* 0589: كل خطوة بعد كده بيتشاف خطأها. اللي يفشل بيتقال صريح، ومفيش نجاح كدب */
   const stName = (statuses.find((x) => x.code === patch.status_code) || {}).name_ar || patch.status_code;
   /* 0593: نوت واحد — الاهتمام المستقبلي بيكتب في نفس النوت اللي التاب بيقراه */
@@ -3610,7 +3632,11 @@ async function closeBatch() {
   if (!sellerState.batch) return;
   if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
-  if (error) { toast(error.message || 'مش عارف أقفل السحبة', true); return; }
+  if (error) {
+    toast(error.message || 'مش عارف أقفل السحبة', true);
+    if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
+    return;
+  }
   toast('السحبة اتقفلت');
   sellerState.batch = null;
   sellerState.idx = 0;
@@ -3946,6 +3972,7 @@ const dataState = {
   seller: 'all', status: 'all', project: 'all', budget: 'all', pay: 'all',
   dnd: 'all', touched: 'all', q: '', from: '', to: '', lbls: [],
   sort: 'entered_at', dir: 'desc', page: 0, size: 50,
+  teamIds: null,   /* LLD-1223: the team a team lead's table is limited to; null for everyone else */
 };
 
 const BUDGETS = BUDGET_OPTS.filter(([v]) => v !== '');
@@ -4156,12 +4183,23 @@ async function openSavedFilters(onApplied) {
 async function drawData(body) {
   await loadStatuses();
   await loadLblsAll();
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  /* LLD-1223: ownerState.sellers is filled by the owner path only, so a team lead's
+     filter list is read here and kept to their own team (profiles.team_lead_id).
+     assumption: "their team" is the profiles whose team_lead_id is me.id, plus me,
+     because the rule names the team and app.js holds no such list today. */
+  let sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  dataState.teamIds = null;
+  if (me && me.role_code === 'team_lead') {
+    const { data: teamRows } = await sb.from('profiles')
+      .select('id, full_name, username, role_code').eq('team_lead_id', me.id).eq('active', true);
+    sellers = (teamRows || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+    dataState.teamIds = sellers.map((s) => s.id).concat([me.id]);
+  }
   const { data: projRows } = await sb.from('leads').select('project');
   const projects = Array.from(new Set((projRows || []).map((r) => r.project).filter(Boolean))).sort();
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
 
-  body.innerHTML = `
+  body.innerHTML = `<div id="screen-data">
     <div class="card">
       <h2>جدول البيانات</h2>
       <p class="muted">كل الليدز من الداتابيز مباشرة، والفلتر بيستعلم الداتابيز مش الشاشة.</p>
@@ -4173,7 +4211,7 @@ async function drawData(body) {
       <div id="d-frows" class="frows"></div>
     </div>
 
-    <div id="data-table"></div>`;
+    <div id="data-table"></div></div>`;
 
   const apply = () => { dataState.page = 0; loadDataRows(); };
 
@@ -4296,6 +4334,9 @@ function dataQuery(rng) {
 
   if (st.seller === 'none') q = q.is('owner_id', null);
   else if (st.seller !== 'all') q = q.eq('owner_id', st.seller);
+  /* LLD-1223: a team lead's table is their team. drawData sets this per render; the
+     leads policy is the second gate, this is the explicit one the rule asks for. */
+  if (st.teamIds && st.teamIds.length) q = q.in('owner_id', st.teamIds);
 
   if (st.status !== 'all') q = q.eq('lead_state.status_code', st.status);
   if (st.budget !== 'all') q = q.eq('lead_state.budget_band', st.budget);
@@ -4903,17 +4944,17 @@ async function drawLeadsAdminBatch(body) {
   const people = leadScopePeople();
   const ids = people.map((p) => p.id);
   const names = new Map(people.map((p) => [p.id, p.full_name || p.username || '']));
-  let open = [];
+  let rowsB = [];
   if (ids.length) {
     const { data } = await sb.from('batches')
-      .select('id, seller_id, size, opened_at, status')
-      .in('seller_id', ids).eq('status', 'open')
+      .select('id, seller_id, size, opened_at, closed_at, status')
+      .in('seller_id', ids)
       .order('opened_at', { ascending: false }).limit(200);
-    open = data || [];
+    rowsB = data || [];
   }
   const counts = new Map();
-  if (open.length) {
-    for (const part of chunkIds(open.map((b) => b.id), 100)) {
+  if (rowsB.length) {
+    for (const part of chunkIds(rowsB.map((b) => b.id), 100)) {
       const { data: links } = await sb.from('batch_leads').select('batch_id, closed_at').in('batch_id', part);
       (links || []).forEach((l) => {
         const c = counts.get(l.batch_id) || { total: 0, left: 0 };
@@ -4923,25 +4964,28 @@ async function drawLeadsAdminBatch(body) {
       });
     }
   }
-  const rowsHtml = open.map((b) => {
+  const rowsHtml = rowsB.map((b) => {
     const c = counts.get(b.id) || { total: 0, left: 0 };
-    return `<tr>
-      <td class="dname"><b>${esc(names.get(b.seller_id) || '—')}</b></td>
-      <td class="num">${b.size || 0}</td>
+    const isOpen = b.status !== 'closed';
+    return `<tr data-ref="${esc(b.id)}">
+      <td class="dname" data-t="batch-seller"><b>${esc(names.get(b.seller_id) || '—')}</b></td>
+      <td class="num" data-t="batch-size">${b.size || 0}</td>
       <td class="num">${c.total}</td>
       <td class="num">${c.left}</td>
+      <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span></td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
+      <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>
     </tr>`;
   }).join('');
 
-  body.innerHTML = `<div class="card">
+  body.innerHTML = `<div class="card" data-sub="batches">
     <h2>الباتش</h2>
-    <p class="muted">السحبات المفتوحة عند كل سيلز في نطاقك: الحجم، وعدد الليدز اللي فيها، وفاضل كام لسه مفتوح.</p>
-    ${open.length ? `<div class="dbar"><div class="tag"><b>${open.length}</b> سحبة مفتوحة</div></div>
+    <p class="muted">السحبات في نطاقك: الحجم، وعدد الليدز اللي فيها، وفاضل كام لسه مفتوح، وحالة كل سحبة.</p>
+    ${rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>السيلز</th><th>الحجم</th><th>الليدز</th><th>فاضل</th><th>اتفتحت</th></tr></thead>
+        <thead><tr><th>السيلز</th><th>الحجم</th><th>الليدز</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
-      : '<p class="muted">مفيش سحبات مفتوحة دلوقتي.</p>'}
+      : '<p class="muted">مفيش سحبات</p>'}
   </div>`;
 }
 
@@ -10426,10 +10470,19 @@ function startReminders() {
 
 
 /* ---------- 0573: حماية الشاشة (تخفي أبيض + منع النسخ) — الواترمارك اتشال في 0576 ---------- */
+/* 0702: this block is a feature the owner asked for, not leftover code, and it is now ided:
+   HLD-521 to HLD-524 for the architecture, A-UI-09.R1 and A-UI-09.R2 for the requirements,
+   and LLD-1311 to LLD-1322 for its twelve rules. A handler below carries the id it serves
+   where the design has stated the mapping; the rest are named in the report as unmapped
+   rather than guessed at. */
 const PV_INPUT = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]';
-const pvState = { out: null, rsz: null, restoreT: null, awayAt: 0, copyAt: 0, bound: false };
+const pvState = { out: null, rsz: null, restoreT: null, awayAt: 0, copyAt: 0, bound: false, raiseEv: null };
 
-/* الشاشة البيضاء: موجودة في الصفحة من الأول، فبتظهر في نفس الفريم من غير أي فلاش */
+/* LLD-1312: one full-viewport white layer, #wout (fixed, inset 0, z-index 99999 — styles.css:2565),
+   created at first paint, aria-hidden and hidden by default, shown and hidden by toggling hidden
+   so the cover lands in the same frame as the event and the page never flashes first.
+   LLD-1322: the layer stays empty — no message, no spinner, no text, no live region — so nothing
+   announces that the application hid itself. */
 function pvOutEl() {
   if (pvState.out) return pvState.out;
   const el = document.createElement('div');
@@ -10453,6 +10506,8 @@ function pvWhiteOff() {
   if (pvState.out) pvState.out.hidden = true;
 }
 
+/* LLD-1313: hide on window blur, on document.hidden, on pagehide and on beforeunload; restore on
+   focus or when the document becomes visible again. */
 function pvAway() {
   if (!me) return;
   pvState.awayAt = Date.now();
@@ -10461,12 +10516,18 @@ function pvAway() {
 
 function pvBack() {
   if (!me) return;
-  const gap = pvState.awayAt ? Date.now() - pvState.awayAt : 99999;
   pvState.awayAt = 0;
-  // رجوع سريع = غالباً أداة قص؛ نفضل أبيض لحظة، وأي كليك أو زرار بيرجّع فوراً
-  if (gap < 2000) pvWhite(1000); else pvWhiteOff();
+  /* LLD-1314: the cover clears at once on return, with no linger. It was up the whole time the
+     window was away, so an extra second buys nothing and costs a white flash on every quick
+     alt-tab. */
+  pvWhiteOff();
 }
 
+/* LLD-1318: copy and cut are suppressed only when the selection starts inside #app and outside
+   any input, textarea, select or contenteditable: the default is prevented and the clipboard is
+   written with empty text, so copy inside a field a seller is typing in still works.
+   LLD-1319: a refused copy is said once every 15 seconds at most, so attempts do not stack toasts
+   and an attempt inside that window is refused in silence. */
 function pvCopyGuard(e) {
   const sel = document.getSelection();
   const n = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode) : null;
@@ -10485,10 +10546,18 @@ function pvBind() {
   window.addEventListener('keydown', (e) => {
     if (!me) return;
     const k = e.key || '';
-    if (k === 'PrintScreen' || e.code === 'PrintScreen' || e.keyCode === 44) { pvWhite(1200); return; }
-    if ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 'P')) { e.preventDefault(); pvWhite(1500); return; }
-    if (e.metaKey && e.shiftKey && (k === 's' || k === 'S')) { pvWhite(1500); }
+    /* LLD-1315: the keystroke that raises the cover is remembered here, so the interaction
+       listener below — registered after this one, same capture phase — cannot clear the cover
+       inside the very event that raised it. Without this the cover whites and unwhites in one
+       keystroke and PrintScreen protection never lasts. */
+    if (k === 'PrintScreen' || e.code === 'PrintScreen' || e.keyCode === 44) { pvState.raiseEv = e; pvWhite(1200); return; }
+    /* LLD-1316: Ctrl/Cmd+P is prevented and covers for 1.5s so the print dialog never renders
+       lead data; Cmd+Shift+S covers for 1.5s and is not prevented. */
+    if ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 'P')) { pvState.raiseEv = e; e.preventDefault(); pvWhite(1500); return; }
+    if (e.metaKey && e.shiftKey && (k === 's' || k === 'S')) { pvState.raiseEv = e; pvWhite(1500); }
   }, true);
+  /* LLD-1315: PrintScreen raises the cover again on keyup, 1.2s, matched on key, code or the
+     deprecated keyCode 44. The keystroke is never prevented — no browser can cancel it. */
   window.addEventListener('keyup', (e) => {
     if (!me) return;
     const k = e.key || '';
@@ -10500,26 +10569,43 @@ function pvBind() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) pvAway(); else pvBack(); });
   window.addEventListener('pagehide', pvAway);
   window.addEventListener('beforeunload', pvAway);
+  /* LLD-1317: beforeprint covers for the life of the print dialog (no timer) and afterprint
+     restores it, so a print started from the browser menu is covered even with no keystroke. */
   window.addEventListener('beforeprint', () => { if (me) pvWhite(0); });
   window.addEventListener('afterprint', pvWhiteOff);
 
-  // أي تفاعل بيرجّع الشاشة فوراً
+  /* LLD-1314: any interaction clears the cover at once, with no linger.
+     LLD-1315: except the keystroke that raised it — that one cannot clear its own cover. */
   ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => {
-    window.addEventListener(ev, () => { if (pvState.out && !pvState.out.hidden) pvWhiteOff(); }, true);
+    window.addEventListener(ev, (e) => {
+      /* LLD-1315: skip the event that raised the cover; anything else clears it at once. */
+      if (e && e === pvState.raiseEv) return;
+      if (pvState.out && !pvState.out.hidden) pvWhiteOff();
+    }, true);
   });
 
   document.addEventListener('copy', pvCopyGuard);
   document.addEventListener('cut', pvCopyGuard);
+  /* LLD-1320: the context menu is suppressed inside #app except on a field. The exemption is
+     PV_INPUT (input, textarea, select, contenteditable), which is wider than the rule's «input»;
+     the code is broader on purpose so paste and spell-check survive in every field, not just an
+     <input>. */
   document.addEventListener('contextmenu', (e) => {
     const t = e.target;
     if (t && t.closest && t.closest('#app') && !t.closest(PV_INPUT)) e.preventDefault();
   }, true);
+  /* LLD-1321: a drag inside #app is refused, except from an input, a textarea or a
+     contenteditable — the same exemption pvCopyGuard and the contextmenu handler use, so a
+     seller can still drag text out of the box they are typing in. */
   document.addEventListener('dragstart', (e) => {
     const t = e.target;
-    if (t && t.closest && t.closest('#app')) e.preventDefault();
+    if (t && t.closest && t.closest('#app') && !t.closest(PV_INPUT)) e.preventDefault();
   }, true);
 }
 
+/* LLD-1311: protection runs only for a signed-in session — pvStart after the profile loads,
+   pvStop on logout and on SIGNED_OUT — so the login card and the sign-out transition are never
+   covered. */
 function pvStart() {
   if (!me) return;
   pvOutEl();

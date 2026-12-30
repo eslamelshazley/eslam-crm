@@ -1349,7 +1349,7 @@ async function renderLeadData(i) {
     if (f) fl = f.name + (f.term_kind === 'pct' ? ' · ' + f.term_value + '%' : ' · ' + money(f.term_value));
   }
   const who = (id) => (id ? (sellerState.names.get(id) || '—') : '—');
-  const row = (k, v) => `<li class="item"><b>${k}</b><span>${esc(v || '—')}</span></li>`;
+  const row = (k, v) => `<li class="item"><b style="margin-inline-end:10px">${k}</b><span>${esc(v || '—')}</span></li>`;
   box.innerHTML = `<h3 class="dhead">بيانات الليد</h3><ul class="plain ldata-list">
     ${row('الاسم', data.full_name)}
     ${row('التليفون', data.phone_e164)}

@@ -740,7 +740,7 @@ function leadsNavInner(active) {
   return `<div class="leads-strip">
     <div class="sub-tabs leads-subs">${LEAD_SUBS.map(([k, l]) =>
       `<button type="button" class="sub-tab ${k === active ? 'on' : ''}" data-leadtab="${k}" data-testid="tab-${k === 'longterm' ? 'future' : k}">${l}</button>`).join('')}</div>
-    <button type="button" class="primary lead-add" data-leadadd="1">+ ${T('إضافة عميل')}</button>
+    <button type="button" class="primary lead-add" data-leadadd="1" data-testid="add-client">+ ${T('إضافة عميل')}</button>
   </div>`;
 }
 
@@ -1518,7 +1518,7 @@ function cilBoxHtml(i) {
         <label for="cil-q-${i}">CIL</label>
         <p class="cilq-txt" id="cil-q-${i}">المشروع دا محتاج CIL؟</p>
         <div class="seg seg-wide" role="group" aria-labelledby="cil-q-${i}">
-          <button class="${need ? 'on' : ''}" type="button" data-cil-need="yes" data-i="${i}">آه</button>
+          <button class="${need ? 'on' : ''}" type="button" data-cil-need="yes" data-i="${i}" data-testid="cil-yes">آه</button>
           <button class="${c && !c.needs_cil ? 'on' : ''}" type="button" data-cil-need="no" data-i="${i}">لأ</button>
         </div>
         ${need ? `<div class="cil-send">
@@ -1658,7 +1658,7 @@ function drawList(hostEl, opts) {
       const stn = (statuses.find((x) => x.code === at.outcome) || {}).name_ar || at.outcome;
       const who = (sellerState.names.get(at.seller_id) || '');
       const when = crmDT(at.attempted_at);
-      return `<li class="item hist-row"><b>${esc(stn)}</b> <span class="tag">${esc(when)}</span><br><span class="tag">${esc(who)}${at.note ? ' · ' + esc(at.note) : ''}</span></li>`;
+      return `<li class="item hist-row" data-testid="hist-times"><b>${esc(stn)}</b> <span class="tag">${esc(when)}</span><br><span class="tag">${esc(who)}${at.note ? ' · ' + esc(at.note) : ''}</span></li>`;
     }).join('');
     const isMeet = code === 'meeting_set';
     return `
@@ -1683,7 +1683,7 @@ function drawList(hostEl, opts) {
         ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
         ${(l.past_deal && l.past_deal.has_deal) ? `<span class="chip mini deal-before" data-chip="past-deal" title="${esc(tr('عمل ديل قبل كدا'))}">${esc(tr('ديل سابق'))}${l.past_deal.deal_count > 1 ? ' ×' + l.past_deal.deal_count : ''}</span>` : ''}
         ${l.closed_at ? `<span class="chip mini closed" data-chip="closed">${esc(tr('مقفول'))}</span>` : ''}
-        ${l.is_dnc ? `<span class="chip mini dnc">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
+        ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
       </div>
       <div class="lcell lphone">${esc(l.phone_e164 || '')}</div>
       <div class="lcell lbox yes"><span class="lbox-lbl">رد</span><input type="checkbox" class="cb-yes" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome && ((l.inBatch || []).slice(-1)[0] || {}).outcome !== 'no_answer' ? 'checked' : ''}></div>
@@ -1713,13 +1713,13 @@ function drawList(hostEl, opts) {
         <legend class="pbox-t" data-box-title>${esc(tr('بيانات الليد'))}</legend>
         <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
           <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
-          ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}">+ ليبل</button>` : ''}
+          ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}" data-testid="lbl-add">+ ليبل</button>` : ''}
         </div>
         <div class="ldata" id="ldata-${i}"></div>
       </fieldset>
       <div class="actions">
-        <a class="btn" href="tel:${esc(l.phone_e164 || '')}" id="call-${i}"><button class="primary small" style="margin:0" type="button">اتصال</button></a>
-        <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
+        <a class="btn" href="tel:${esc(l.phone_e164 || '')}" id="call-${i}" data-testid="call-${i}"><button class="primary small" style="margin:0" type="button">اتصال</button></a>
+        <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" data-testid="wa-${i}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
       </div>
 
       <fieldset class="pbox" id="pbox-result-${i}" data-box="result" ${ro ? 'hidden' : ''}>
@@ -1728,14 +1728,14 @@ function drawList(hostEl, opts) {
           ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
           ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
         </select>
-        <label class="dnc-toggle"><input type="checkbox" id="dnc-${i}" data-f="dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
+        <label class="dnc-toggle"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
       </fieldset>
 
       <div class="fld" id="fnwrap-${i}" ${(code === 'future_potential' || l.future_note) ? '' : 'hidden'}>
         <label for="f-fnote-${i}">نوت الاهتمام المستقبلي</label>
         <div class="notebox">
           <textarea id="f-fnote-${i}" rows="4" placeholder="اكتب نوت عن العميل ده">${esc(l.future_note || '')}</textarea>
-          <button class="ghost small" type="button" data-fnote="${i}">حفظ النوت</button>
+          <button class="ghost small" type="button" data-fnote="${i}" data-testid="fnote-save">حفظ النوت</button>
         </div>
       </div>
 
@@ -1790,7 +1790,7 @@ function drawList(hostEl, opts) {
 
       <div class="fld" id="mtgwrap-${i}" ${isMeet ? '' : 'hidden'}>
         <label for="f-mtg-${i}"><span id="mtglbl-${i}">معاد الاجتماع</span></label>
-        <input id="f-mtg-${i}" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
+        <input id="f-mtg-${i}" data-testid="meet-field" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
       </div>
       </fieldset>
       <div class="savebar" ${ro ? 'hidden' : ''}><button class="primary" id="save-${i}" data-act="save-result" data-save="${i}">${esc(tr('سجّل'))}</button></div>
@@ -1798,10 +1798,10 @@ function drawList(hostEl, opts) {
       ${(() => {
         const x = meetExtras(l.meeting || null);
         const locked = !(l.meeting && l.meeting.held);
-        return `<fieldset class="pbox meetbox${locked ? ' locked' : ''}" id="pbox-meeting-${i}" data-box="meeting" ${(isMeet || (l.meeting && l.meeting.held)) ? '' : 'hidden'}>
+        return `<fieldset class="pbox meetbox${locked ? ' locked' : ''}" data-testid="meetbox" id="pbox-meeting-${i}" data-box="meeting" ${(isMeet || (l.meeting && l.meeting.held)) ? '' : 'hidden'}>
           <legend class="pbox-t" data-box-title>${esc(tr('تفاصيل الميتنج'))}</legend>
           <div class="fld meetbox-in${locked ? ' locked' : ''}" id="meetbox-${i}" data-held="${(l.meeting && l.meeting.held) ? '1' : '0'}">
-          <label class="dnc-toggle"><input type="checkbox" id="m-done-${i}" ${(l.meeting && l.meeting.held) ? 'checked' : ''}> الميتنج تم</label>
+          <label class="dnc-toggle"><input type="checkbox" id="m-done-${i}" data-testid="meet-save" ${(l.meeting && l.meeting.held) ? 'checked' : ''}> الميتنج تم</label>
           <p class="muted mlock" id="mlock-${i}" ${locked ? '' : 'hidden'}>تفاصيل الميتنج مقفولة لحد ما تأكد إن الميتنج تم. علّم على «الميتنج تم» الأول.</p>
           <div id="mfields-${i}" ${locked ? 'hidden' : ''}>
           <label for="m-app-${i}">الطريقة</label>
@@ -1839,7 +1839,7 @@ function drawList(hostEl, opts) {
         <label for="rp-dev-${i}">رول بلاي مع المطور</label>
         <div class="notebox">
           <textarea id="rp-dev-${i}" rows="3" placeholder="النتيجة">${esc(((l.roleplays || []).find((r) => r.kind === 'developer' && r.author_id === me.id) || {}).result || '')}</textarea>
-          <button class="ghost small" type="button" data-rpdev="${i}">حفظ رول بلاي المطور</button>
+          <button class="ghost small" type="button" data-rpdev="${i}" data-testid="rp-dev">حفظ رول بلاي المطور</button>
         </div>
         <label for="rp-with-${i}">رول بلاي مع أجنت تاني</label>
         <select id="rp-with-${i}"><option value="">اختار أجنت…</option>
@@ -1847,10 +1847,10 @@ function drawList(hostEl, opts) {
         </select>
         <div class="notebox">
           <textarea id="rp-ag-${i}" rows="3" placeholder="النتيجة"></textarea>
-          <button class="ghost small" type="button" data-rpagent="${i}">حفظ ومشاركة مع الأجنت</button>
+          <button class="ghost small" type="button" data-rpagent="${i}" data-testid="rl-add">حفظ ومشاركة مع الأجنت</button>
         </div>
         ${(l.roleplays || []).length ? `<ul class="plain rplist">${(l.roleplays || []).map((r) => `<li class="item"><b>${r.kind === 'developer' ? 'رول بلاي مع المطور' : 'رول بلاي مع أجنت'}</b>${r.with_id ? ' · ' + esc(sellerState.names.get(r.with_id) || '') : ''}<br><span class="tag">${esc(sellerState.names.get(r.author_id) || '')} · ${esc(crmDT(r.created_at))}</span><br>${esc(r.result || '')}
-  ${(r.author_id === me.id || isBossRole()) ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}">حذف الرول بلاي</button></div>` : ''}
+  ${(r.author_id === me.id || isBossRole()) ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}" data-testid="rp-del">حذف الرول بلاي</button></div>` : ''}
 </li>`).join('')}</ul>` : ''}
       </div>` : ''}
 
@@ -1873,7 +1873,7 @@ function drawList(hostEl, opts) {
       <fieldset class="pbox" id="pbox-history-${i}" data-box="history">
         <legend class="pbox-t" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>
         <button class="hist-toggle" type="button" data-hist="${i}">${esc(tr('اعرض المكالمات'))}</button>
-        <div class="hist" id="hist-${i}" hidden>
+        <div class="hist" id="hist-${i}" data-testid="hist" hidden>
           ${histRows ? `<ul class="plain">${histRows}</ul>` : '<p class="muted">مفيش مكالمات مسجلة</p>'}
         </div>
       </fieldset>
@@ -5105,7 +5105,7 @@ async function drawLeadsAdminCampaign(body) {
       <td>${esc(stName(stByLead.get(l.id) || 'new'))}</td>
     </tr>`).join('');
 
-  const autoCards = lbls.map((l) => `<label class="dnc-toggle"><input type="checkbox" data-camp-auto="${l.id}" ${l.auto ? 'checked' : ''}> ${esc(l.name)}</label>`).join('');
+  const autoCards = lbls.map((l) => `<label class="dnc-toggle"><input type="checkbox" data-camp-auto="${l.id}" data-testid="ac-save" ${l.auto ? 'checked' : ''}> ${esc(l.name)}</label>`).join('');
 
   body.innerHTML = `<div class="card">
     <h2>كامبين ليدز</h2>
@@ -6694,7 +6694,7 @@ function drawTools(which, body) {
     card.innerHTML = `<h2>عدد ليدز السحبة</h2>
       <p class="muted">السيلز بيسحب الرقم ده بالظبط، ومفيش زرار يغيّره معاه. الهيد أوف سيلز أو المالك بس اللي يعدّلوه.</p>
       <div class="att-grid"><div><label for="bs-size">عدد الليدز في السحبة</label>
-      <input id="bs-size" type="number" min="1" max="50" step="1" value="10"></div></div>
+      <input id="bs-size" data-testid="set-batch-size" type="number" min="1" max="50" step="1" value="10"></div></div>
       <div class="actions"><button class="primary small" type="button" id="bs-save">حفظ العدد</button></div>`;
     body.appendChild(card);
     const inp = card.querySelector('#bs-size');
@@ -8502,7 +8502,7 @@ function inlineConfirm(host, text, yesLabel, onYes) {
   box.className = 'iconfirm';
   box.innerHTML = `<p>${esc(text)}</p>
     <div class="actions">
-      <button type="button" class="danger small">${esc(yesLabel || 'احذف')}</button>
+      <button type="button" class="danger small" data-testid="confirm-yes">${esc(yesLabel || 'احذف')}</button>
       <button type="button" class="ghost small">إلغاء</button>
     </div>`;
   host.appendChild(box);
@@ -9561,7 +9561,7 @@ async function drawDist(body) {
   body.innerHTML = `
     ${pickerHtml}
     <div class="card">
-      ${distState.rpcOk === false ? '<p class="msg err">لازم ملف 24_distribution.sql يتشغل مرة واحدة في Supabase قبل ما الرجوع للبول والتحويل يشتغلوا. العرض والاختيار شغالين عادي.</p>' : ''}
+      ${distState.rpcOk === false ? '<p class="msg err" data-testid="dist-warn">لازم ملف 24_distribution.sql يتشغل مرة واحدة في Supabase قبل ما الرجوع للبول والتحويل يشتغلوا. العرض والاختيار شغالين عادي.</p>' : ''}
       <div class="sub-tabs dist-tabs">${tabs}</div>
       ${barHtml(false)}
       ${searchRowHtml('dist-search', 'dist-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}

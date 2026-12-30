@@ -11114,7 +11114,7 @@ async function refreshNotifBadge() {
   const nb = document.querySelector('.rail button[data-stab="notifs"]');
   if (nb && n > 0) {
     const sp = document.createElement('span');
-    sp.className = 'rail-badge';
+    sp.className = 'rail-badge badge';
     sp.textContent = String(n);
     nb.appendChild(sp);
   }

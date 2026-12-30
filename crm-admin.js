@@ -926,6 +926,7 @@
     html += '<div class="card" data-testid="admin-compare"><div data-slot="compare"><p class="muted">' + T('بيقرأ') + '…</p></div></div>';
     html += '</div>';
     host.innerHTML = html;
+    wireKpiSubTabs(host);
     wireRange(host, function () { drawKpi(host); });
     var tslot = host.querySelector('[data-slot="targets"]');
     if (tslot) targetsCard(tslot);

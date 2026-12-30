@@ -233,6 +233,14 @@
     return EN[s] || s;
   };
 
+  /* LLD-473: a refusal carries its code beside the words, so a case reads
+     data-code instead of the sentence. The code is the one the server sent as
+     refused:<code>; a message with none sets no code. */
+  var codeOf = function (msg) {
+    var m = String((msg && msg.message) || msg || '').match(/refused:([a-z_]+)/i);
+    return m ? 'err.' + m[1].toLowerCase() : '';
+  };
+
   var errText = function (msg) {
     var m = String((msg && msg.message) || msg || '');
     if (lang() !== 'en') return m;
@@ -242,9 +250,11 @@
   /* a Latin number or date inside an RTL panel keeps its own direction */
   var LTR = function () { return lang() === 'en' ? ' dir="ltr"' : ''; };
 
-  function toast(msg, bad) {
+  function toast(msg, bad, code) {
     var el = document.getElementById('toast');
     if (!el) { if (bad) console.warn(msg); return; }
+    var c = code || (bad ? codeOf(msg) : '');
+    if (c) el.setAttribute('data-code', c); else el.removeAttribute('data-code');
     el.textContent = msg;
     el.hidden = false;
     el.className = 'toast' + (bad ? ' err' : '');
@@ -455,6 +465,17 @@
       });
       btn.disabled = false; btn.textContent = T('حفظ');
       if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r.error); return; }
+      /* S-FREE / LLD-1253: the save writes its own audit row, because the
+         function does not. Best effort: the register is saved either way, and a
+         missing audit function leaves the row for the database side. */
+      try {
+        await sb.rpc('crm_audit_write', {
+          p_kind: 'account', p_target_table: 'freelancers',
+          p_target_id: (r.data && (r.data.id || r.data.freelancer_id)) || val('id') || null,
+          p_field: 'save', p_old: null, p_new: val('name') || null,
+          p_meta: { term_kind: val('term-kind'), term_value: Number(val('term-value')) || null }
+        });
+      } catch (_) {}
       toast(T('الفريلانسر اتحفظ'));
       renderFreelancers(host);
     });
@@ -572,7 +593,11 @@
       '</div>';
 
     var out = slot.querySelector('[data-out]');
-    var showErr = function (e) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(e); };
+    var showErr = function (e) {
+      out.hidden = false; out.className = 'msg err'; out.textContent = errText(e);
+      var c = codeOf(e);
+      if (c) out.setAttribute('data-code', c); else out.removeAttribute('data-code');
+    };
     slot.querySelector('[data-act="close-statement"]').addEventListener('click', function () { slot.innerHTML = ''; });
     slot.querySelector('[data-f="period"]').addEventListener('change', function (e) {
       slot.setAttribute('data-month', e.target.value || monthKey());

@@ -334,7 +334,9 @@
     bcast_empty: 'اكتب الرسالة الأول',
     bcast_no_pick: 'اختار حد على الأقل',
     cooling: 'الليد في فترة تبريد، جرّب بعدين',
-    second_sale: 'فيه بيعة متسجلة على الليد ده'
+    second_sale: 'فيه بيعة متسجلة على الليد ده',
+    meeting_required: 'حدد معاد الاجتماع الأول',
+    sale_required: 'البيعة محتاجة ميتنج اتعمل'
   };
   /* LLD-037: one place the words for a code live. i18n.js's err.<code> first,
      then the Arabic the LLD names in 4.0; another module asks for a code's words
@@ -798,6 +800,18 @@
         report.dnd = fr.blocked === undefined ? report.dnd : fr.blocked;
       }
 
+      /* O-IMPORT-01.R1 / LLD-1279: a campaign import attributes the campaign it
+         came from. leads.source_campaign_id exists (0081:376, and 0092:31 adds
+         it where it does not), and the first ticked campaign label is the
+         source. The function path leaves it null (0121:99 says so), which is the
+         database writer's side. */
+      var campId = null;
+      picked.forEach(function (id) {
+        if (campId) return;
+        var lb = (S.labels || []).filter(function (l) { return l.id === id; })[0];
+        if (lb && lb.kind === 'campaign') campId = id;
+      });
+
       var added = 0;
       if (!usedFn) {
       for (var i = 0; i < fresh.length; i += 200) {
@@ -810,6 +824,7 @@
             project: r.project || null,
             list_id: listId,
             source_text: listName,
+            source_campaign_id: campId,
             case_owner_id: S.me.id
           };
         });
@@ -1418,7 +1433,7 @@
           '<span id="ci-selcount" data-t="selected-count">' + selCount + ' ' + T('محدد') + '</span>' +
           '<label class="dist-all"><input type="checkbox" id="ci-all" data-act="select-bucket"> ' + T('اختار الكل') + '</label>' +
           sellerSelect('ci-dist-target', st.target, T('حوّل لـ…')) +
-          '<button class="ghost small" type="button" id="ci-route" data-act="assign">' + T('حوّل') + '</button>' +
+          '<button class="ghost small" type="button" id="ci-route" data-act="' + (chosen ? 'reassign' : 'assign') + '">' + T('حوّل') + '</button>' +
           '<button class="ghost small" type="button" id="ci-pool" data-act="return">' + T('رجّع للبول') + '</button>' +
         '</div>' +
         '<p class="muted">' + T('الحماية اللي هنا فحص في الشاشة: السيلز اللي على السقف مش بياخد ليدز، والليد اللي بقى مع حد تاني مش بيتحرك. المنع النهائي في الداتابيز لسه مش منزل.') + '</p>' +
@@ -1598,10 +1613,20 @@
       var g = await guardMove(ids, fromSeller);
       if (g.error) return toast(g.error, true);
       pool.disabled = true;
-      /* the design releases through crm_reassign with no target, which is the
-         per-lead crm_release_lead; the live return call is the fallback. */
-      var res = await callFn('crm_reassign', { p_from_seller: fromSeller, p_lead_ids: ids, p_to_seller: null, p_reason: why });
-      if (res.missing || res.error) {
+      /* O-DIST-02.R2 / LLD-799: the return is crm_release_lead, one call per
+         lead, which is the function that clears the owner, restarts the cooling
+         clock and keeps the source. crm_reassign with a null target cannot serve
+         it: crm_claim_leads requires a target profile. The batch return is the
+         fallback for a database without the per-lead function. */
+      var res = { data: { released: 0 } };
+      var missingLead = false;
+      for (var pi = 0; pi < ids.length; pi++) {
+        var one = await callFn('crm_release_lead', { p_lead_id: ids[pi], p_kind: 'pool', p_reason: why || null });
+        if (one.missing) { missingLead = true; break; }
+        if (one.error) { res = one; break; }
+        res.data.released += 1;
+      }
+      if (missingLead) {
         var rr = await sb.rpc('crm_return_to_pool', { p_leads: ids });
         res = rr.error ? { error: rr.error } : { data: rr.data };
       }

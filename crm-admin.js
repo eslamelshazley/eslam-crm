@@ -353,9 +353,55 @@
       return { p_action: a.kind || null, p_cursor: null, p_limit: 100, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null };
     } },
     trail: { fn: 'crm_lead_trail', args: function (a) { return { p_lead: a.lead, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null }; } },
-    /* no single design function yet: crm_kpi_seller + crm_kpi_company +
-       crm_kpi_funnel + crm_kpi_mix answer this key when they land */
-    kpi: { fn: null },
+    /* O-KPI-05.R1 / LLD-574, LLD-1302: the design's four functions answer this
+       key. Nothing here computes a figure; it only puts their answers in the
+       shape the screen already reads, and a failure falls back to LOCAL.kpi. */
+    kpi: {
+      compose: async function (a) {
+        var scope = isCompany() ? 'company' : 'team';
+        var sid = isCompany() ? null : (S.me && S.me.id);
+        var seller = await rpc('crm_kpi_seller', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
+        var fnl = await rpc('crm_kpi_funnel', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
+        var mx = await rpc('crm_kpi_mix', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
+        if (!seller || !seller.rows) throw new Error('crm_kpi_seller answered no rows');
+        var perSellerMix = {};
+        (mx && mx.rows || []).forEach(function (r) {
+          var k = r.name_ar || r.status_code || '';
+          if (!k) return;
+          perSellerMix[r.seller_id] = perSellerMix[r.seller_id] || {};
+          perSellerMix[r.seller_id][k] = (perSellerMix[r.seller_id][k] || 0) + (Number(r.count) || 0);
+        });
+        var rows = (seller.rows || []).map(function (r) {
+          return {
+            id: r.seller_id, name: r.full_name || sellerName(r.seller_id),
+            calls: r.calls || 0, batches: r.batches || 0, leads: r.leads || 0,
+            answered: r.answered || 0, qualified: r.qualified || 0, fu: r.followups || 0,
+            meetings: r.meetings || 0, held: r.held || 0, sales: r.sales || 0,
+            stopped: r.state === 'stopped' || r.state === 'inactive' || r.state === false,
+            openBatches: r.open_batch_leads || 0,
+            mix: perSellerMix[r.seller_id] || {}
+          };
+        });
+        var t = seller.totals || {};
+        var total = {
+          calls: t.calls || 0, batches: t.batches || 0, leads: t.leads || 0, answered: t.answered || 0,
+          qualified: t.qualified || 0, fu: t.followups || 0, meetings: t.meetings || 0,
+          held: t.held || 0, sales: t.sales || 0
+        };
+        var FKEY = { pulled: 'سحب', answered: 'اتجاوب عليهم', followup: 'متابعات', meeting: 'ميتنج', held: 'ميتنجز حصلت', sale: 'بيعة' };
+        var funnel = ((fnl && fnl.steps) || []).map(function (st) {
+          var rate = st.rate_from_pulled === null || st.rate_from_pulled === undefined ? '—' : (Math.round(st.rate_from_pulled * 1000) / 10) + '%';
+          return [FKEY[st.key] || st.key, st.count, rate];
+        });
+        var mixMap = {};
+        Object.keys(perSellerMix).forEach(function (k) {
+          Object.keys(perSellerMix[k]).forEach(function (n) { mixMap[n] = (mixMap[n] || 0) + perSellerMix[k][n]; });
+        });
+        var mix = Object.keys(mixMap).sort(function (x, y) { return mixMap[y] - mixMap[x]; }).map(function (k) { return [k, mixMap[k]]; });
+        S.kpiLocal = false;
+        return { rows: rows, total: total, funnel: funnel, mix: mix, pool: (seller.pool && seller.pool.size) || 0 };
+      }
+    },
     targets: { fn: null },
     faults: { fn: null }
   };
@@ -364,6 +410,12 @@
   async function figure(key, a) {
     a = a || {};
     var m = RPC_MAP[key];
+    if (m && m.compose && RPC_READY[key] !== false) {
+      try {
+        var c = await m.compose(a);
+        if (c) { RPC_READY[key] = true; SRC[key] = 'rpc'; return c; }
+      } catch (e) { RPC_READY[key] = false; }
+    }
     if (m && m.fn && RPC_READY[key] !== false) {
       try {
         var r = await sb.rpc(m.fn, m.args(a));
@@ -503,6 +555,11 @@
       poolWait: { count: poolLeads.length, oldest: Math.round(oldest * 10) / 10, neverPulled: neverPulled, neverCalled: neverCalled },
       exceptions: {
         late: lateRows, silent: silent, pastMeetings: pastMeetings.length, longOpen: longOpen.length, lockHours: lockHours,
+        /* O-OVER-03.R1: every case opens the rows behind it, the never-pulled
+           one included */
+        neverPulledRows: poolLeads.filter(function (l) { return !l.pull_count; }).slice(0, 15).map(function (l) {
+          return [l.id ? String(l.id).slice(0, 8) : '—', dt(l.pool_entered_at || l.entered_at)];
+        }),
         /* O-OVER-03.R1: five cases, each opening its rows. The two that used to
            be a count only are read here as rows, from the same query that
            already counted them. */
@@ -528,12 +585,17 @@
       tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches', '', 'open-batches') +
       tile('ليدز متوزعة', num(F.owned), 'admin-over-owned', '', 'owned') + '</div>';
 
-    html += card('أحدث 5 ليدز', tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
+    html += card('أحدث 5 ليدز', '<div data-t="newest-leads">' + tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
       return [l.full_name, l.phone_e164, l.project || (l.pool_flag ? T('البول') : '—'), dt(l.entered_at)];
-    }), 'admin-over-newest') + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
+    }), 'admin-over-newest') + '</div>' + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
 
     html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], F.rollup || [], 'admin-over-rollup'));
-    if (F.teams && F.teams.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], F.teams, 'admin-over-teams'), ' data-t="team-rollup"');
+    if (F.teams && F.teams.length) {
+      /* O-KPI-01.R3 / LLD-636: the company figure is not the sum of the team
+         rows, so it is shown beside them and labelled as distinct. */
+      var teamRows = [[T('الشركة') + ' · ' + T('مختلفة مش مجموع'), F.owned, F.calls]].concat(F.teams);
+      html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], teamRows, 'admin-over-teams'), ' data-t="team-rollup"');
+    }
 
     html += card('انتظار البول', '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       tile('ليد في البول', num(F.poolWait.count), 'admin-over-pool-count') +
@@ -557,7 +619,8 @@
         (exc.late || []).length ? tableHtml(['الليد', 'البائع', 'الوقت'], exc.late.slice(0, 15), 'admin-exceptions-late') : '') +
       caseBlock('silent', 'بائعين من غير مكالمات النهاردة', (exc.silent || []).length,
         (exc.silent || []).length ? '<ul class="xlist">' + exc.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
-      caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0, '') +
+      caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0,
+        (exc.neverPulledRows || []).length ? tableHtml(['الليد', 'دخل البول'], exc.neverPulledRows, 'admin-exceptions-never-pulled') : '') +
       caseBlock('past-meetings', 'ميتنجز فاتت من غير تسجيل', exc.pastMeetings || 0,
         (exc.pastMeetingRows || []).length ? tableHtml(['الليد', 'البائع', 'الميعاد'], exc.pastMeetingRows, 'admin-exceptions-past-meetings') : '') +
       caseBlock('long-open', 'باتشات مفتوحة أطول من ' + (exc.lockHours || 0) + 'h', exc.longOpen || 0,
@@ -649,6 +712,18 @@
       if (p.role_code === 'owner' || p.role_code === 'head_of_sales') return false;
       return teamFilter ? teamFilter.indexOf(p.id) >= 0 : true;
     });
+    /* O-KPI-03.R2 / LLD-1181: a seller's own mix, the results they burned, not
+       the company's. The lead's owner comes from the attempts already read. */
+    var leadOwner = {};
+    att.forEach(function (x) { if (x.lead_id && x.seller_id) leadOwner[x.lead_id] = x.seller_id; });
+    var perSellerMix = {};
+    states.forEach(function (x) {
+      var own = leadOwner[x.lead_id];
+      if (!own) return;
+      var n = statusNames[x.status_code] || x.status_code;
+      perSellerMix[own] = perSellerMix[own] || {};
+      perSellerMix[own][n] = (perSellerMix[own][n] || 0) + 1;
+    });
     var seen = {};
     var perSeller = scopeSellers.map(function (p) {
       seen[p.id] = true;
@@ -658,7 +733,8 @@
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales,
-        stopped: p.active === false, openBatches: openBatches[p.id] || 0
+        stopped: p.active === false, openBatches: openBatches[p.id] || 0,
+        mix: perSellerMix[p.id] || {}
       };
     }).concat(Object.keys(rows).filter(function (k) { return !seen[k] && k !== '—'; }).map(function (k) {
       var r = rows[k];
@@ -666,7 +742,8 @@
         id: k, name: sellerName(k), calls: r.calls || 0, batches: r.batches,
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
-        meetings: r.meetings, held: r.held, sales: r.sales, stopped: false, openBatches: openBatches[k] || 0
+        meetings: r.meetings, held: r.held, sales: r.sales, stopped: false, openBatches: openBatches[k] || 0,
+        mix: perSellerMix[k] || {}
       };
     })).sort(function (x, y) { return y.leads - x.leads; });
     var poolCount = 0;
@@ -802,6 +879,11 @@
       (canEdit ? '<div><label>' + T('النطاق') + '</label><select data-t="scope" data-testid="admin-targets-scope"><option value="company">' + T('الشركة كلها') + '</option>' +
         (S.sellers || []).filter(function (x) { return x.role_code === 'seller'; }).map(function (x) {
           return '<option value="' + esc(x.id) + '">' + esc(x.full_name || x.username) + '</option>';
+        }).join('') +
+        /* 2.3.13 / LLD-684: a team's target is the row whose seller is the team
+           lead, so a team is offered as that row and written with scope seller. */
+        (S.sellers || []).filter(function (x) { return x.role_code === 'team_lead'; }).map(function (x) {
+          return '<option value="' + esc(x.id) + '">' + T('تيم') + ' · ' + esc(x.full_name || x.username) + '</option>';
         }).join('') + '</select></div>' +
         '<div><label>' + T('المقياس') + '</label><select data-t="metric" data-testid="admin-targets-metric">' +
         metrics.map(function (m) { return '<option value="' + m[0] + '">' + esc(T(m[1])) + '</option>'; }).join('') + '</select></div>' +
@@ -819,7 +901,7 @@
               '<td dir="ltr" style="text-align:start">' + esc(r[3]) + '</td>' +
               '<td dir="ltr" style="text-align:start" data-t="target">' + esc(r[4]) + '</td></tr>';
           }).join('') + '</tbody></table></div>'
-        : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش بيانات') + '</p>');
+        : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش تارجت') + '</p>');
     host.innerHTML = html;
 
     var mEl = host.querySelector('[data-t="month"]');
@@ -843,17 +925,28 @@
       var value = Number(valEl.value || 0);
       if (!(value >= 0)) { toast(T('قيمة التارجت'), true); return; }
       try {
-        var found = (F.targets || []).filter(function (t) {
-          return t.scope === scope && (scope === 'company' ? true : t.seller_id === sellerId) && t.metric === metric;
-        })[0];
-        var res;
-        if (found) {
-          res = await sb.from('targets').update({ target_value: value, updated_at: new Date().toISOString() }).eq('id', found.id);
-        } else {
-          res = await sb.from('targets').insert({
-            scope: scope, seller_id: sellerId, period_month: month, metric: metric,
-            target_value: value, created_by: S.me ? S.me.id : null
+        /* O-KPI-06 / LLD-792: the write goes through the function the design
+           names, which owns the one-row-per-scope-month-metric rule. The direct
+           upsert stays as the fallback for a database that does not have it. */
+        var res = { data: null };
+        try {
+          await rpc('crm_target_upsert', {
+            p_period: month, p_scope: scope, p_seller_id: sellerId, p_metric: metric, p_value: value
           });
+        } catch (e1) {
+          if (!/PGRST202|Could not find the function|does not exist|schema cache/i.test(String((e1 && e1.message) || e1))) throw e1;
+          res = { missing: true };
+          var found = (F.targets || []).filter(function (t) {
+            return t.scope === scope && (scope === 'company' ? true : t.seller_id === sellerId) && t.metric === metric;
+          })[0];
+          if (found) {
+            res = await sb.from('targets').update({ target_value: value, updated_at: new Date().toISOString() }).eq('id', found.id);
+          } else {
+            res = await sb.from('targets').insert({
+              scope: scope, seller_id: sellerId, period_month: month, metric: metric,
+              target_value: value, created_by: S.me ? S.me.id : null
+            });
+          }
         }
         if (res.error) throw res.error;
         toast(T('حفظ'));
@@ -936,6 +1029,14 @@
   /* LLD-791 / LLD-1183: the seller rows, with the state the rule marks and the
      open-batch count the team screen carries. A custom table, not tableHtml,
      because two cells carry their own data-t hooks. */
+  /* a seller's own results, the two heaviest first, so the cell stays one line */
+  function mixText(mix) {
+    var keys = Object.keys(mix || {});
+    if (!keys.length) return '—';
+    return keys.sort(function (a, b) { return mix[b] - mix[a]; }).slice(0, 2)
+      .map(function (k) { return esc(k) + ' ' + num(mix[k]); }).join(' · ');
+  }
+
   function kpiSellerTable(rows) {
     if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
     /* O-KPI-02 / O-KPI-05: every cell carries the [data-col] key the items read,
@@ -943,7 +1044,8 @@
        read off the row rather than out of the page. */
     var COLS = [['name', 'البائع'], ['state', 'الحالة'], ['calls', 'مكالمات'], ['batches', 'الباتشات'],
       ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
-      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة']];
+      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'],
+      ['mix', 'مزيج النتائج']];
     return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-kpi-row"><thead><tr>' +
       COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) {
@@ -960,6 +1062,7 @@
           '<td dir="ltr" data-col="meetings">' + num(r.meetings) + '</td>' +
           '<td dir="ltr" data-col="held">' + num(r.held) + '</td>' +
           '<td dir="ltr" data-col="sales">' + num(r.sales) + '</td>' +
+          '<td data-col="mix" data-t="mix">' + mixText(r.mix) + '</td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>';
   }
@@ -1244,11 +1347,8 @@
       var csv = '\ufeff' + lines.join('\r\n');
       var stamp = cairoYmd(new Date());
       var name = 'crm-leads-' + stamp + '.csv';
-      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      var a = document.createElement('a');
-      a.href = url; a.download = name; document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
-      /* O-AUDIT-03.R1: the export is logged with its scope */
+      /* O-AUDIT-03.R1 / LLD-960: the export is logged with its scope before the
+         file leaves the browser, not after it has already gone. */
       try {
         await rpc('crm_audit_write', {
           p_kind: 'export', p_target_table: 'leads', p_target_id: null,
@@ -1256,6 +1356,10 @@
           p_meta: { filters: S.data.f, rows: all.length, file: name }
         });
       } catch (e) {}
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
       toast(T('تم التصدير') + ': ' + all.length);
     } catch (e) {
       toast(String(e && e.message || e), true);
@@ -1456,18 +1560,39 @@
     } catch (e) {}
     html += card('النسخ الاحتياطي', tableHtml(['الوقت', 'نوع', 'الصفوف', 'الحجم', 'البصمة', 'ملف', 'الحالة'], jobs, 'admin-ops-backup'));
 
-    var faults = [];
+    var faultRows = [];
     try {
       var fr = await figure('faults');
-      faults = (fr || []).map(function (f) {
-        var ctx = f.context ? JSON.stringify(f.context).slice(0, 90) : '';
-        return [dt(f.at), f.kind || '', f.severity || '—', f.message || '', f.build || '', sellerName(f.actor_id), ctx];
-      });
+      faultRows = fr || [];
     } catch (e) {}
+    /* O-OPS-02.R1 / LLD-1201: the severity is on the row, so it can be read and
+       sorted by, and a repeated error is named in the day's summary instead of
+       scrolling past in the list. */
+    var todayKey = cairoYmd(new Date());
+    var repeats = {};
+    faultRows.forEach(function (f) {
+      if (!f.at || String(f.at).slice(0, 10) !== todayKey) return;
+      var k = f.kind || '—';
+      repeats[k] = (repeats[k] || 0) + 1;
+    });
+    var repeatLine = Object.keys(repeats).filter(function (k) { return repeats[k] > 1; })
+      .map(function (k) { return esc(k) + ' ×' + repeats[k]; }).join(' · ');
+    var faultTable = faultRows.length
+      ? '<div class="dtable-wrap"><table class="dtable" data-testid="admin-fault-row"><thead><tr>' +
+          ['الوقت', 'النوع', 'الخطورة', 'الرسالة', 'النسخة', 'الشخص', 'البيانات'].map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + faultRows.map(function (f) {
+          var ctx = f.context ? JSON.stringify(f.context).slice(0, 90) : '';
+          return '<tr><td>' + esc(dt(f.at)) + '</td><td>' + esc(f.kind || '') + '</td>' +
+            '<td data-severity="' + esc(f.severity || '') + '">' + esc(f.severity || '—') + '</td>' +
+            '<td>' + esc(f.message || '') + '</td><td>' + esc(f.build || '') + '</td>' +
+            '<td>' + esc(sellerName(f.actor_id)) + '</td><td>' + esc(ctx) + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p class="muted" data-testid="admin-fault-row-empty">' + T('مفيش بيانات') + '</p>';
     html += card('الأخطاء',
       '<div data-faults>' +
       '<p class="muted" style="margin:0 0 6px" data-testid="admin-fault-badge">' + T('الخطأ مش بيتعدل ولا بيتمسح') + '</p>' +
-      tableHtml(['الوقت', 'النوع', 'الخطورة', 'الرسالة', 'النسخة', 'الشخص', 'البيانات'], faults, 'admin-fault-row') + '</div>');
+      (repeatLine ? '<p class="muted" data-t="fault-summary">' + T('متكرر النهاردة') + ': ' + repeatLine + '</p>' : '') +
+      faultTable + '</div>');
 
     var ret = 0, months = null;
     try {

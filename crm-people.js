@@ -1331,13 +1331,19 @@
       var v = Math.max(1, Math.min(100, Number(val('ppl-batch')) || 0));
       if (!v) return toast(T('اكتب عدد صحيح من 1 لـ 100'), true);
       bsave.disabled = true;
-      var rb = await sb.rpc('crm_set_batch_size', { p_size: v });
+      /* S-PIPE-16.R5/R6 / LLD-711: crm_settings_update is the one settings
+         writer and it takes batch_size for a company-wide role, writing the audit
+         row itself. crm_set_batch_size exists only as a recovered live object
+         (0133:550); the row names the settings function, so there is one writer
+         and no second path that can answer differently. */
+      var rb = await sb.rpc('crm_settings_update', { p_patch: { batch_size: v } });
       bsave.disabled = false;
       if (rb.error) {
         var mm = String(rb.error.message || '');
-        return toast(/policy|permission|head_of_sales|الهيد/i.test(mm) ? T('تغيير العدد للهيد أوف سيلز أو المالك بس') : mm, true);
+        if (/refused:not_yours|policy|permission/i.test(mm)) return toast(T('تغيير العدد للهيد أوف سيلز أو المالك بس'), true);
+        return toast(errText(rb.error), true);
       }
-      toast(T('عدد الليدز في السحبة بقى') + ' ' + (rb.data || v));
+      toast(T('عدد الليدز في السحبة بقى') + ' ' + v);
       await drawAttendance();
     });
     var saveHolidays = async function (list, btn) {

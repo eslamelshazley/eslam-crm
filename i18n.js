@@ -1030,6 +1030,31 @@
     "err.routing_not_yours": "Routing is the owner's and the head of sales', not yours",
     "err.attempt_cap": "This lead has reached the attempt cap",
     "err.stale_save": "Someone else changed this lead - refresh and look again",
+    "err.not_yours": "Not yours",
+    "err.not_my_team": "Outside your team",
+    "err.over_cap": "You are at your cap - close some work first",
+    "err.batch_open": "You already have an open batch - close it first",
+    "err.pull_open_batch": "You already have an open batch - close it first",
+    "err.sale_required": "A sale needs a meeting that was held",
+    "err.seller_cannot_lift": "Lifting a block is for the head of sales and the owner",
+    "err.not_authenticated": "Sign in first",
+    "err.meeting_required": "A meeting result needs a meeting time",
+    "err.dup_phone": "That number is already in the database",
+    "err.phone_taken": "That number is on another account",
+    "err.second_decision": "That request has already been answered",
+    "err.second_sale": "That lead already has a sale",
+    "err.cooling": "That lead is cooling - try later",
+    "err.import_no_phone": "Map the phone column first",
+    "err.callback_required": "Set the next call time first",
+    "err.undo_window": "The undo window has passed",
+    "err.too_late": "Too late to undo",
+    "err.login_failed": "Wrong username or password",
+    "err.short_password": "Use at least 6 characters",
+    "err.inactive": "That account is not active - ask the owner",
+    "err.label_edit": "Editing a lead's labels is for the owner and the team lead",
+    "err.location_unreadable": "Could not read your location - try again",
+    "err.outside_radius": "You are outside the office radius",
+    "err.close_open_leads": "Close the batch's leads first",
     "طباعة": "Print",
     "الملف نزل": "The file was downloaded",
     "التسويات": "Adjustments",
@@ -1221,7 +1246,43 @@
   ];
 
   window.crmLang = function () { return lang; };
-  window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : text; };
+  /* LLD-472: an err.* key is a code, not an Arabic sentence, so in Arabic it
+     used to come back as the literal key. The code's own Arabic lives here, in
+     one place, and crmTr answers it in both directions. */
+  var ERR_AR = {
+    "err.pool_blocked": "ليد محظور جه في السحبة — رجع للبول",
+    "err.split_not_yours": "التوجيه لصاحب الشركة والهيد أوف سيلز، مش ليك",
+    "err.routing_not_yours": "التوجيه لصاحب الشركة والهيد أوف سيلز، مش ليك",
+    "err.attempt_cap": "الليد وصل الحد الأقصى للمحاولات",
+    "err.stale_save": "حد تاني عدّل الليد، حدّث وشوف",
+    "err.not_yours": "مش مسموح",
+    "err.not_my_team": "خارج نطاق فريقك",
+    "err.over_cap": "وصلت للحد بتاعك، اقفل شغل الأول",
+    "err.batch_open": "فيه سحبة مفتوحة، اقفلها الأول",
+    "err.pull_open_batch": "فيه سحبة مفتوحة، اقفلها الأول",
+    "err.sale_required": "البيعة محتاجة ميتنج اتعمل",
+    "err.seller_cannot_lift": "فك الحظر للإدارة بس",
+    "err.not_authenticated": "لازم تسجل دخول الأول",
+    "err.meeting_required": "حدد معاد الاجتماع الأول",
+    "err.dup_phone": "موجود بالفعل",
+    "err.phone_taken": "الرقم ده مستخدم على حساب تاني",
+    "err.second_decision": "الريكوست ده اترد عليه خلاص",
+    "err.second_sale": "فيه بيعة متسجلة على الليد ده",
+    "err.cooling": "الليد في فترة تبريد، جرّب بعدين",
+    "err.import_no_phone": "ظبط عمود الموبايل الأول",
+    "err.callback_required": "حدد معاد المكالمة الجاية الأول",
+    "err.undo_window": "وقت الرجوع خلص",
+    "err.too_late": "فات الوقت",
+    "err.login_failed": "اسم المستخدم أو الباسورد غلط.",
+    "err.short_password": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل.",
+    "err.inactive": "الحساب ده مش مفعّل. كلم صاحب الشركة.",
+    "err.label_edit": "تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس",
+    "err.location_unreadable": "مقدرتش أجيب موقعك، جرّب تاني.",
+    "err.outside_radius": "انت بعيد عن المكتب",
+    "err.close_open_leads": "اقفل ليدز السحبة الأول"
+  };
+  window.crmErrText = function (code) { return ERR_AR[code] || ""; };
+  window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : (ERR_AR[text] || text); };
 
   var ATTRS = ["placeholder", "aria-label", "title"];
   var lang = localStorage.getItem("crm_lang") === "en" ? "en" : "ar";

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:49:09.282Z",
+  "generated_at": "2026-12-30T20:49:35.945Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -9698,42 +9698,42 @@
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=cal-dot]",
+          "skip": "named query not in the hook layer: cal_month",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=cal-dot]",
+          "skip": "the hook names no boundary value for S-CAL-01.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=cal-dot]",
+          "skip": "the hook names no refusal path for S-CAL-01.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=cal-dot]",
+          "skip": "named query not in the hook layer: cal_month",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=cal-dot]",
+          "skip": "the hook names no second role for S-CAL-01.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=cal-dot]",
+          "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R1",
           "source": "generated"
         },
         {
@@ -26289,37 +26289,37 @@
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · happy · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-dot]"
+      "skip": "named query not in the hook layer: cal_month"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · boundary · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-dot]"
+      "skip": "the hook names no boundary value for S-CAL-01.R1"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · refusal · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-dot]"
+      "skip": "the hook names no refusal path for S-CAL-01.R1"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · read-back · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-dot]"
+      "skip": "named query not in the hook layer: cal_month"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · second-role · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-dot]"
+      "skip": "the hook names no second role for S-CAL-01.R1"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · idempotence · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-dot]"
+      "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R1"
     },
     {
       "file": "req/gen/s-cal.spec.ts",

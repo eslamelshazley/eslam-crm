@@ -21,7 +21,7 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-dot]",
+  "skip": "named query not in the hook layer: cal_month",
   "setup": null
  },
  {
@@ -33,7 +33,7 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-dot]",
+  "skip": "the hook names no boundary value for S-CAL-01.R1",
   "setup": null
  },
  {
@@ -45,7 +45,7 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-dot]",
+  "skip": "the hook names no refusal path for S-CAL-01.R1",
   "setup": null
  },
  {
@@ -57,7 +57,7 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-dot]",
+  "skip": "named query not in the hook layer: cal_month",
   "setup": null
  },
  {
@@ -69,7 +69,7 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-dot]",
+  "skip": "the hook names no second role for S-CAL-01.R1",
   "setup": null
  },
  {
@@ -81,7 +81,7 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-dot]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R1",
   "setup": null
  },
  {

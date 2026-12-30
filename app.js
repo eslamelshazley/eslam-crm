@@ -451,6 +451,12 @@ async function openMyAccount() {
   }
   m.hidden = false;
   setTheme(themeNow());
+  /* LLD-845: «افتح» is the panel in read mode for a team lead and in edit mode for the
+     other two roles. */
+  const maRo = !!(me && me.role_code === 'team_lead');
+  ['#ma-phone', '#ma-email'].forEach((sel) => { const el = m.querySelector(sel); if (el) el.readOnly = maRo; });
+  const maSave = m.querySelector('#ma-save');
+  if (maSave) maSave.hidden = maRo;
   m.querySelector('#ma-name').value = me.full_name || me.username || '';
   m.querySelector('#ma-phone').value = '';
   m.querySelector('#ma-email').value = '';

@@ -5132,17 +5132,33 @@ async function drawLeadsAdminBatch(body) {
   const counts = new Map();
   if (rowsB.length) {
     for (const part of chunkIds(rowsB.map((b) => b.id), 100)) {
-      const { data: links } = await sb.from('batch_leads').select('batch_id, closed_at').in('batch_id', part);
+      const { data: links } = await sb.from('batch_leads').select('batch_id, lead_id, closed_at').in('batch_id', part);
       (links || []).forEach((l) => {
-        const c = counts.get(l.batch_id) || { total: 0, left: 0 };
+        const c = counts.get(l.batch_id) || { total: 0, left: 0, leads: new Set(), closed: new Set() };
         c.total++;
-        if (!l.closed_at) c.left++;
+        c.leads.add(l.lead_id);
+        if (!l.closed_at) c.left++; else c.closed.add(l.lead_id);
         counts.set(l.batch_id, c);
       });
     }
   }
+  /* LLD-815: worked is a lead with a result or a non-voided attempt in this batch; left is the rest */
+  const touched = new Map();
+  if (rowsB.length) {
+    for (const part of chunkIds(rowsB.map((b) => b.id), 100)) {
+      const { data: at } = await sb.from('attempts').select('batch_id, lead_id, voided_at').in('batch_id', part);
+      (at || []).forEach((a) => {
+        if (a.voided_at) return;
+        const s = touched.get(a.batch_id) || new Set();
+        s.add(a.lead_id);
+        touched.set(a.batch_id, s);
+      });
+    }
+  }
   const rowsHtml = rowsB.map((b) => {
-    const c = counts.get(b.id) || { total: 0, left: 0 };
+    const c = counts.get(b.id) || { total: 0, left: 0, leads: new Set(), closed: new Set() };
+    const hit = touched.get(b.id) || new Set();
+    const workedN = [...c.leads].filter((id) => c.closed.has(id) || hit.has(id)).length;
     const isOpen = b.status !== 'closed';
     const hoursOpen = b.opened_at ? (Date.now() - new Date(b.opened_at).getTime()) / 3600000 : 0;
     const tooOld = isOpen && hoursOpen > ageH;
@@ -5150,6 +5166,7 @@ async function drawLeadsAdminBatch(body) {
       <td class="dname" data-t="batch-seller"><b>${esc(names.get(b.seller_id) || '—')}</b></td>
       <td class="num" data-t="batch-size">${b.size || 0}</td>
       <td class="num">${c.total}</td>
+      <td class="num" data-t="batch-worked">${workedN}</td>
       <td class="num">${c.left}</td>
       <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
@@ -5162,7 +5179,7 @@ async function drawLeadsAdminBatch(body) {
     <p class="muted">السحبات في نطاقك: الحجم، وعدد الليدز اللي فيها، وفاضل كام لسه مفتوح، وحالة كل سحبة.</p>
     ${rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>السيلز</th><th>الحجم</th><th>الليدز</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
+        <thead><tr><th>السيلز</th><th>الحجم</th><th>الليدز</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش سحبات</p>'}
   </div>`;

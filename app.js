@@ -4086,7 +4086,7 @@ async function paintCal() {
               e.x.fb ? 'فيدباك: ' + esc(e.x.fb) : '',
             ].filter(Boolean).join(' · ')}</div>` : ''}
           </li>`; }).join('')}</ul>`
-          : '<p class="muted">مفيش أحداث اليوم ده</p>') : '<p class="muted">دوس على يوم تشوف اللي فيه</p>'}
+          : '<p class="muted">مفيش مواعيد</p>') : '<p class="muted">دوس على يوم تشوف اللي فيه</p>'}
 </div>`;
   };
 

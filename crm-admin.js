@@ -799,7 +799,17 @@
         '<div><label>' + T('قيمة التارجت') + '</label><input type="number" min="0" step="1" data-t="value" data-testid="admin-targets-value" style="width:120px"></div>' +
         '<button type="button" class="primary small" data-t="save" data-testid="admin-targets-save">' + T('حفظ') + '</button>' : '') +
       '</div>' +
-      tableHtml(['النطاق', 'المقياس', 'التارجت', 'الفعلي', 'النسبة'], rows, 'admin-targets-row');
+      (rows.length
+        ? '<div class="dtable-wrap"><table class="dtable" data-testid="admin-targets-row"><thead><tr>' +
+            ['النطاق', 'المقياس', 'التارجت', 'الفعلي', 'النسبة'].map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' + rows.map(function (r) {
+            /* O-KPI-06.R1: the share the item reads is [data-t="target"] */
+            return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td>' +
+              '<td dir="ltr" style="text-align:start">' + esc(r[2]) + '</td>' +
+              '<td dir="ltr" style="text-align:start">' + esc(r[3]) + '</td>' +
+              '<td dir="ltr" style="text-align:start" data-t="target">' + esc(r[4]) + '</td></tr>';
+          }).join('') + '</tbody></table></div>'
+        : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش بيانات') + '</p>');
     host.innerHTML = html;
 
     var mEl = host.querySelector('[data-t="month"]');

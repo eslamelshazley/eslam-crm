@@ -567,7 +567,8 @@
         (exc.late || []).length ? tableHtml(['الليد', 'البائع', 'الوقت'], exc.late.slice(0, 15), 'admin-exceptions-late') : '') +
       caseBlock('silent', 'بائعين من غير مكالمات النهاردة', (exc.silent || []).length,
         (exc.silent || []).length ? '<ul class="xlist">' + exc.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
-      caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0, '') +
+      caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0,
+        (exc.neverPulledRows || []).length ? tableHtml(['الليد', 'دخل البول'], exc.neverPulledRows, 'admin-exceptions-never-pulled') : '') +
       caseBlock('past-meetings', 'ميتنجز فاتت من غير تسجيل', exc.pastMeetings || 0,
         (exc.pastMeetingRows || []).length ? tableHtml(['الليد', 'البائع', 'الميعاد'], exc.pastMeetingRows, 'admin-exceptions-past-meetings') : '') +
       caseBlock('long-open', 'باتشات مفتوحة أطول من ' + (exc.lockHours || 0) + 'h', exc.longOpen || 0,

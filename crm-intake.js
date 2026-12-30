@@ -1999,6 +1999,7 @@
         '<h2>' + T('اللي اترد عليها') + ' (' + answered.length + ')</h2>' +
         (answered.length ? '<ul class="plain">' + answered.map(function (x) { return item(x, false); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات اترد عليها.') + '</p>') +
+      '</div>' +
       '</div>';
 
     var decide = async function (id, status, btn) {

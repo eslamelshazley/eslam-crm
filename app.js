@@ -89,6 +89,8 @@ function toastUndo(msg, label, onUndo, ms) {
   btn.type = 'button';
   btn.className = 'ghost small';
   btn.setAttribute('data-testid', 'toast-undo');
+  /* S-PIPE-06.R1: the undo is a named control, and it lives exactly as long as the window */
+  btn.setAttribute('data-act', 'undo');
   btn.textContent = label;
   box.appendChild(txt);
   box.appendChild(btn);
@@ -1721,15 +1723,44 @@ async function renderSeller() {
   await loadSellerTab(sellerState.tab || 'batch');
 }
 
+/* 0174: a refusal carries code=<name> and, for a close, the blocking lead names in the
+   exception's detail. The sentence is still there for anything without a detail, so both
+   are read here: the code decides what the refusal means, the names fill the list, and the
+   message is the last fallback. */
+function refusalOf(error) {
+  const message = (error && (error.message || '')) || '';
+  const detail = (error && (error.details || error.detail)) || '';
+  let code = '';
+  let names = [];
+  if (detail) {
+    let obj = null;
+    try { obj = JSON.parse(detail); } catch (_) { obj = null; }
+    if (obj && typeof obj === 'object') {
+      code = obj.code || obj.refused || '';
+      names = obj.leads || obj.names || obj.lead_names || [];
+    } else {
+      const mc = /(?:code|refused)[=:]([a-z_]+)/i.exec(detail);
+      if (mc) code = mc[1];
+    }
+  }
+  if (!code) {
+    const mm = /refused:([a-z_]+)/i.exec(message);
+    if (mm) code = mm[1];
+  }
+  return { code, names: Array.isArray(names) ? names : [], message, detail };
+}
+
 async function pullBatch() {
   const btn = $('pull');
   if (btn) { btn.disabled = true; btn.textContent = 'بيسحب…'; }
   const { error } = await sb.rpc('pull_batch');
   if (error) {
-    const raw = error.message || '';
+    const ref = refusalOf(error);
+    const raw = ref.message;
     /* S-PIPE-01.R4: an open batch is the refusal the seller can act on, so it gets its own
-       sentence and code; anything else keeps the database's text. */
-    if (/batch_open/.test(raw)) {
+       sentence and code; anything else keeps the database's text. 0174 names the token
+       refused:pull_open_batch, and the older batch_open spelling stays readable. */
+    if (ref.code === 'pull_open_batch' || /batch_open|open_batch/.test(raw)) {
       toast(tr('اقفل السحبة الأول'), true, 'err.pull_open_batch');
       /* S-PIPE-01.R4: the way out of the refusal is the close, so the button offers it. */
       if (btn) {
@@ -2432,6 +2463,11 @@ function drawList(hostEl, opts) {
     b.disabled = false; b.textContent = 'سجّل البيعة';
     if (error) {
       out.hidden = false; out.className = 'msg err';
+      /* S-DEAL-01.R1: one sale per lead, and the refusal says which rule it hit */
+      if (/second_sale|duplicate key|unique|already/i.test(error.message || '')) {
+        out.textContent = 'الليد ده عليه بيعة خلاص';
+        return toast('الليد ده عليه بيعة خلاص', true, 'err.second_sale');
+      }
       out.textContent = /does not exist|schema cache|PGRST202|42883/i.test(error.message || '')
         ? 'تسجيل البيعة لسه مش متاح على السيرفر' : (error.message || 'مش عارف أسجل البيعة');
       return;
@@ -3138,13 +3174,26 @@ async function saveLead(i, btn) {
     p_dnc_reason: (statuses.find((x) => x.code === statusVal) || {}).name_ar || statusVal,
     p_batch_id: sellerState.batch ? sellerState.batch.id : null,
     p_channel: sellerState.channel || 'call',
+    /* O-PERF-03.R1 / 0149: the stamp this screen read. A lead with no state row sends null,
+       which the function reads as no check. */
+    p_expected_updated_at: (lead.state && lead.state.updated_at) || null,
   };
   let rpcOk = false;
   let rpcNote = null;
   try {
     const { data: rpcRes, error: rpcErr } = await sb.rpc('crm_save_result', rpcPayload);
     if (!rpcErr && rpcRes && rpcRes.ok) rpcOk = true;
-    else if (rpcErr) rpcNote = rpcErr.message || 'rpc';
+    else if (rpcErr) {
+      rpcNote = rpcErr.message || 'rpc';
+      /* O-PERF-03.R1: the row changed after this screen read it. The save stops here on
+         purpose: the legacy path below would write over the other person's value, which is
+         exactly what the refusal exists to prevent. */
+      if (/stale_save/i.test(rpcNote)) {
+        if (btn) { btn.disabled = false; btn.dataset.busy = ''; btn.textContent = 'سجّل'; }
+        toast(tr('حد تاني عدّل الليد ده، افتحه تاني وشوف آخر قيمة'), true, 'err.stale_save');
+        return;
+      }
+    }
   } catch (e) { rpcNote = String(e && e.message || e); }
   if (rpcOk) {
     btn.disabled = true; btn.textContent = 'بيسجل…';
@@ -3895,7 +3944,7 @@ async function saveAttempt() {
 
 /* LLD-1039: the refusal names the untouched leads, so the screen keeps them on display
    instead of losing them with the toast. */
-function showBlockingLeads(msg) {
+function showBlockingLeads(names, fallbackMsg) {
   const host = $('seller') || $('owner-body');
   if (!host) return;
   const pane = host.querySelector('.panel') || host;
@@ -3906,7 +3955,13 @@ function showBlockingLeads(msg) {
     box.setAttribute('data-t', 'blocking');
     pane.insertBefore(box, pane.firstChild);
   }
-  box.textContent = msg;
+  /* 0174: the names come from the refusal's detail; the sentence is the fallback */
+  const list = Array.isArray(names) ? names.filter(Boolean) : [];
+  if (list.length) {
+    box.innerHTML = `<b>${esc(tr('الليدز اللي مش متأهلة'))}</b><ul class="plain">${list.map((n) => `<li class="item">${esc(n)}</li>`).join('')}</ul>`;
+  } else {
+    box.textContent = fallbackMsg || '';
+  }
 }
 
 async function closeBatch() {
@@ -3914,10 +3969,12 @@ async function closeBatch() {
   if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
   if (error) {
-    /* close_batch refuses with «لسه فيه N ليد من غير نتيجة» and names them */
-    const open = /لسه فيه/.test(error.message || '');
-    toast(error.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : undefined);
-    if (open) showBlockingLeads(error.message);
+    /* 0174: close_batch carries code=close_open_leads and the blocking names in the detail,
+       and keeps its «لسه فيه» sentence byte for byte for a server without it */
+    const ref = refusalOf(error);
+    const open = ref.code === 'close_open_leads' || /لسه فيه/.test(ref.message);
+    toast(ref.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
+    if (open) showBlockingLeads(ref.names, ref.message);
     if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
     return;
   }
@@ -4086,7 +4143,7 @@ async function paintCal() {
   const todayKey = calKey(new Date());
 
   const isOwner = calState.which === 'owner';
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  const sellers = leadScopePeople();
 
   let headTitle = '';
   let bodyHtml = '';
@@ -4719,7 +4776,9 @@ function csvCell(v) {
 function buildCsv(rows) {
   const T = (s) => (window.crmTr ? window.crmTr(s) : s);
   const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
-  const out = [['العميل', 'التليفون', 'المشروع', 'السيلز', 'الحالة', 'محاولات', 'آخر مكالمة', 'داخل من', 'DND'].map((h) => csvCell(T(h))).join(',')];
+  /* S-PIPE-19.R2: the row below writes ten values, and the pull count is the one the header
+     was missing, so every column after «محاولات» was landing one place to the left. */
+  const out = [['العميل', 'التليفون', 'المشروع', 'السيلز', 'الحالة', 'محاولات', 'مرات السحب', 'آخر مكالمة', 'داخل من', 'DND'].map((h) => csvCell(T(h))).join(',')];
   rows.forEach((l) => {
     const s = l.lead_state || {};
     const code = s.status_code || 'new';
@@ -4973,7 +5032,7 @@ function dataCell(k, l, names) {
   }
   if (k === 'phone') return `<td class="dphone">${esc(l.phone_e164 || '')}</td>`;
   if (k === 'project') return `<td>${esc(l.project || '—')}</td>`;
-  if (k === 'owner') return `<td>${esc(names.get(l.owner_id) || '—')}</td>`;
+  if (k === 'owner') return `<td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>`;
   if (k === 'status') return `<td><span class="chip mini${l.is_dnc ? ' dnc' : ''}${code === 'future_potential' ? ' future' : ''}">${esc(stt.name_ar)}</span></td>`;
   if (k === 'attempt_count') return `<td class="num">${l.attempt_count || 0}</td>`;
   if (k === 'pull_count') return `<td class="num" data-t="pull-count">${l.pull_count || 0}</td>`;
@@ -5346,6 +5405,108 @@ async function drawLongTermSeller() {
   wireLongTerm(el, rows, () => drawLongTermSeller());
 }
 
+/* LLD-1328 / LLD-1329 / LLD-1330: the field help. The dictionary lives beside the interface
+   dictionary (FIELD_HELP in i18n.js, read through fieldHelp), so a field the design does not
+   define has no entry and gets no marker. The marker is one per field, inside the field's own
+   label, carrying only the key: no tabindex, no role, no handler of its own, so it cannot take
+   focus, cannot submit and cannot change the value. */
+function fieldHelpOf(key) {
+  try { return (typeof window.fieldHelp === 'function' && window.fieldHelp(key)) || ''; } catch (_) { return ''; }
+}
+
+function fieldMarks(root) {
+  const scope = root || document;
+  scope.querySelectorAll('label[for]').forEach((lb) => {
+    if (lb.querySelector('[data-mark]')) return;
+    const ctl = document.getElementById(lb.getAttribute('for'));
+    if (!ctl || !ctl.dataset || !ctl.dataset.f) return;
+    const key = ctl.dataset.f;
+    if (!fieldHelpOf(key)) return;
+    const m = document.createElement('span');
+    m.className = 'fhelp-mark';
+    m.setAttribute('data-mark', key);
+    m.setAttribute('aria-hidden', 'true');
+    m.textContent = '؟';
+    m.style.cssText = 'display:inline-block;margin-inline-start:4px;width:14px;height:14px;line-height:14px;'
+      + 'text-align:center;border-radius:50%;border:1px solid currentColor;font-size:10px;opacity:.65;cursor:help;'
+      + 'vertical-align:middle;user-select:none';
+    lb.appendChild(m);
+  });
+}
+
+/* LLD-1329: the bubble, shown on the marker's enter and hidden on its leave, and by nothing
+   else on a pointer device. It sits beside the marker and is kept inside the viewport, so a
+   field at the right edge or the bottom still reads. */
+function fieldHelpBubble(mark) {
+  let b = mark.querySelector('.fhelp-bubble');
+  if (!b) {
+    b = document.createElement('span');
+    b.className = 'fhelp-bubble';
+    b.textContent = fieldHelpOf(mark.dataset.mark);
+    b.style.cssText = 'position:fixed;z-index:9999;max-width:260px;padding:6px 8px;border-radius:6px;'
+      + 'background:#222;color:#fff;font-size:12px;line-height:1.6;text-align:start;white-space:normal;'
+      + 'box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none';
+    mark.appendChild(b);
+  }
+  return b;
+}
+
+function fieldHelpPlace(mark) {
+  const b = fieldHelpBubble(mark);
+  const r = mark.getBoundingClientRect();
+  const w = b.offsetWidth || 220;
+  const h = b.offsetHeight || 40;
+  let left = r.left;
+  let top = r.bottom + 6;
+  if (left + w > window.innerWidth - 8) left = Math.max(8, r.right - w);
+  if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+  b.style.left = Math.round(left) + 'px';
+  b.style.top = Math.round(top) + 'px';
+}
+
+function fieldHelpHide(mark) {
+  const b = mark.querySelector('.fhelp-bubble');
+  if (b) b.remove();
+}
+
+/* LLD-1330: the tap fallback. A tap on the marker shows the bubble and is swallowed so it
+   never reaches the field; a tap anywhere else hides it. A field that is not rendered carries
+   no marker, and a read-only field keeps its marker, because its meaning matters more when it
+   cannot be edited. */
+document.addEventListener('click', (e) => {
+  const m = e.target && e.target.closest ? e.target.closest('[data-mark]') : null;
+  document.querySelectorAll('[data-mark]').forEach((mark) => { if (!m || mark !== m) fieldHelpHide(mark); });
+  if (!m) return;
+  e.preventDefault();
+  e.stopPropagation();
+  fieldHelpPlace(m);
+}, true);
+
+document.addEventListener('mouseover', (e) => {
+  const m = e.target && e.target.closest ? e.target.closest('[data-mark]') : null;
+  if (m) fieldHelpPlace(m);
+});
+document.addEventListener('mouseout', (e) => {
+  const m = e.target && e.target.closest ? e.target.closest('[data-mark]') : null;
+  if (m) fieldHelpHide(m);
+});
+
+/* LLD-873 / O-USERS-05.R2: a manager sees whose account is not active, beside the seller's
+   name, so a list of leads belonging to a stopped account is not read as live work. It is a
+   mark, not a filter and not a block: the rows stay exactly where they are. */
+function sellerStateBadge(id) {
+  if (!id) return '';
+  const s = (ownerState.sellers || []).find((x) => x.id === id);
+  if (!s || s.active !== false) return '';
+  return ` <span class="chip mini dnc" data-t="account-state" data-case="inactive">${esc(tr('حساب موقوف'))}</span>`;
+}
+
+/* every paint that adds a field gets its marker, and a field the dictionary does not know
+   gets none, so this runs on new nodes rather than at every call site */
+try {
+  new MutationObserver(() => fieldMarks(document)).observe(document.body, { childList: true, subtree: true });
+} catch (_) { /* an old browser without it still marks what the first pass saw */ }
+
 function leadScopePeople() {
   const wide = me.role_code === 'owner' || me.role_code === 'head_of_sales';
   return (ownerState.sellers || []).filter((s) =>
@@ -5469,7 +5630,7 @@ async function drawLeadsAdminFollow(body) {
     return `<tr data-lead="${esc(l.id)}">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
-      <td>${esc(names.get(l.owner_id) || '—')}</td>
+      <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
       <td>${esc(l.project || '—')}</td>
       <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(cdText(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
@@ -5719,7 +5880,7 @@ async function drawLeadsAdminCampaign(body) {
       <td class="dbox"><input type="checkbox" data-camp-lead="${l.id}" ${campState.sel.has(l.id) ? 'checked' : ''}></td>
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
-      <td>${l.owner_id ? esc(names.get(l.owner_id) || '—') : '<span class="chip mini dnc">مش موزع</span>'}</td>
+      <td>${l.owner_id ? esc(names.get(l.owner_id) || '—') + sellerStateBadge(l.owner_id) : '<span class="chip mini dnc">مش موزع</span>'}</td>
       <td>${esc(l.project || '—')}</td>
       <td><span class="chip mini">${esc(nameOfLabel.get(campOf.get(l.id)) || '—')}</span></td>
       <td>${esc(stName(stByLead.get(l.id) || 'new'))}</td>
@@ -5910,22 +6071,52 @@ async function drawLeadsAdminCampaign(body) {
       out.textContent = 'مفيش جديد: كلهم مكررين أو محظورين.';
       return;
     }
+    /* S-PIPE-14: leads.logged_by is not null, and it is the caller who imported them */
     const rows = clean.map((r) => ({
       full_name: r.name || null,
       phone_e164: r.phone_e164,
       phone_raw: r.phone,
       project: r.project || null,
       source_text: labelName,
+      logged_by: me.id,
     }));
-    let inserted = null, error = null;
-    ({ data: inserted, error } = await sb.from('leads').insert(rows).select('id, phone_e164'));
-    if (error) {
-      const plain = rows.map(({ case_owner_id, ...rest }) => rest);
-      ({ data: inserted, error } = await sb.from('leads').insert(plain).select('id, phone_e164'));
+    /* LLD-784: the import belongs to crm_import_rows, which normalises, drops what it finds
+       duplicated, writes logged_by from the session and attributes the lead to a `lists` row.
+       The campaign is that list: reuse the one carrying its name and create it only when it
+       is not there, so a second upload of the same campaign does not make a second list. */
+    let listId = null;
+    {
+      const { data: foundList } = await sb.from('lists').select('id').eq('name', labelName).limit(1);
+      listId = (foundList && foundList[0] && foundList[0].id) || null;
+      if (!listId) {
+        const { data: madeList, error: lerr } = await sb.from('lists')
+          .insert({ name: labelName, row_count: clean.length }).select('id').single();
+        if (lerr) { up.disabled = false; up.textContent = 'ارفع الليدز'; out.textContent = lerr.message; return; }
+        listId = madeList && madeList.id;
+      }
+    }
+    let inserted = null, error = null, impRep = null;
+    const viaImp = await sb.rpc('crm_import_rows', {
+      p_list_id: listId,
+      p_rows: clean.map((r) => ({ phone: r.phone_e164 || r.phone, name: r.name || null, project: r.project || null })),
+      p_labels: [labelId],
+    });
+    if (!viaImp.error && viaImp.data) {
+      impRep = viaImp.data;
+      inserted = (impRep.lead_ids || []).map((id) => ({ id }));
+    } else if (viaImp.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(viaImp.error.message || '')) {
+      ({ data: inserted, error } = await sb.from('leads').insert(rows).select('id, phone_e164'));
+      if (error) {
+        const plain = rows.map(({ case_owner_id, ...rest }) => rest);
+        ({ data: inserted, error } = await sb.from('leads').insert(plain).select('id, phone_e164'));
+      }
+    } else {
+      error = viaImp.error;
     }
     if (error) { up.disabled = false; up.textContent = 'ارفع الليدز'; out.textContent = error.message; return; }
     const newIds = (inserted || []).map((x) => x.id);
-    if (newIds.length) await sb.from('lead_labels').insert(newIds.map((id) => ({ lead_id: id, label_id: labelId, added_by: me.id })));
+    /* the function applies p_labels itself; the second write is the insert path's only */
+    if (!impRep && newIds.length) await sb.from('lead_labels').insert(newIds.map((id) => ({ lead_id: id, label_id: labelId, added_by: me.id })));
     let autoNote = '';
     if (newIds.length) {
       const dr2 = await applyLabelDist(newIds, [labelId]);
@@ -5934,7 +6125,12 @@ async function drawLeadsAdminCampaign(body) {
       if (dr2.left) autoNote += ` و${dr2.left} مستنيين في البول مفيش سيلز مؤهل خدهم`;
     }
     up.disabled = false; up.textContent = 'ارفع الليدز';
-    const dropped = [dupN ? 'مكرر ' + dupN : '', blockedN ? 'محظور ' + blockedN : '', badN ? 'رقم غلط ' + badN : ''].filter(Boolean).join(' · ');
+    /* the report is the function's own counts when it ran, the client's when it did not */
+    const dropped = (impRep
+      ? [impRep.dup_in_db ? 'مكرر ' + impRep.dup_in_db : '', impRep.dup_in_file ? 'مكرر في الملف ' + impRep.dup_in_file : '',
+         impRep.blocked ? 'محظور ' + impRep.blocked : '', impRep.bad_number ? 'رقم غلط ' + impRep.bad_number : '']
+      : [dupN ? 'مكرر ' + dupN : '', blockedN ? 'محظور ' + blockedN : '', badN ? 'رقم غلط ' + badN : ''])
+      .filter(Boolean).join(' · ');
     out.textContent = `اترفع ${newIds.length} ليد على «${labelName}»${autoNote}.` + (dropped ? ` اتشال ${dropped}.` : '');
     campState.sel = new Set();
     setTimeout(() => renderOwnerBody(), 900);
@@ -5943,7 +6139,7 @@ async function drawLeadsAdminCampaign(body) {
 
 async function drawLongTermAdmin(body) {
   await loadStatuses();
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  const sellers = leadScopePeople();
   const filter = longTermState.seller;
   const { rows, error } = await longTermRows(filter);
   const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
@@ -5970,7 +6166,7 @@ async function drawLongTermAdmin(body) {
                 <tr>
                   <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
                   <td class="dphone">${esc(l.phone_e164 || '')}</td>
-                  <td>${esc(names.get(l.owner_id) || '—')}</td>
+                  <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
                   <td>${esc(l.project || '—')}</td>
                   <td>${esc(l.state.interest_area || '—')}</td>
                   <td>${esc(BUD_TXT(l.state) || '—')}</td>
@@ -6297,6 +6493,13 @@ async function resaleLoad() {
     ]);
     owners = ow.data || [];
     reqs = rq.data || [];
+    /* crm_decide_request records the decider by id, so the name is read from profiles */
+    const dIds = [...new Set(reqs.filter((r) => r.decided_by && !r.decided_by_name).map((r) => r.decided_by))];
+    if (dIds.length) {
+      const { data: ppl } = await sb.from('profiles').select('id, full_name, username').in('id', dIds);
+      const dn = new Map((ppl || []).map((p) => [p.id, p.full_name || p.username || '']));
+      reqs.forEach((r) => { if (!r.decided_by_name && r.decided_by) r.decided_by_name = dn.get(r.decided_by) || ''; });
+    }
   }
   // الكود في كويري لوحده، عشان لو المايجريشن لسه ما اتشغّلش الشاشة تفضل شغالة
   const codes = new Map();
@@ -6746,13 +6949,13 @@ async function drawResale(which, body) {
   });
 
   const decide = async (id, status) => {
-    const { error: e } = await sb.from('contact_requests').update({
-      status,
-      decided_by: me.id,
-      decided_by_name: me.full_name || me.username || '',
-      decided_at: new Date().toISOString(),
-    }).eq('id', id);
-    if (e) return toast(e.message, true);
+    /* S-REQ-02.R2: crm_decide_request is the only path that decides a request; it refuses
+       a second decision with refused:second_decision and notifies the requester itself. */
+    const { error: e } = await sb.rpc('crm_decide_request', { p_request_id: id, p_approve: status === 'approved' });
+    if (e) {
+      if (/second_decision|refused/i.test(e.message || '')) return toast(tr('الريكوست ده اترد عليه خلاص'), true, 'err.second_decision');
+      return toast(e.message || 'مش عارف أرد على الطلب', true);
+    }
     toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');
     drawResale(which, body);
   };
@@ -6851,13 +7054,14 @@ async function maybeShowReqPopup() {
     d.querySelector('#rqp-close').addEventListener('click', close);
     const decide = async (id, status, btn) => {
       btn.disabled = true;
-      const { error: e } = await sb.from('contact_requests').update({
-        status,
-        decided_by: me.id,
-        decided_by_name: me.full_name || me.username || '',
-        decided_at: new Date().toISOString(),
-      }).eq('id', id);
-      if (e) { btn.disabled = false; toast(e.message, true); return; }
+      /* S-REQ-02.R2: the popup decides through crm_decide_request like every other path */
+      const { error: e } = await sb.rpc('crm_decide_request', { p_request_id: id, p_approve: status === 'approved' });
+      if (e) {
+        btn.disabled = false;
+        return /second_decision|refused/i.test(e.message || '')
+          ? toast(tr('الريكوست ده اترد عليه خلاص'), true, 'err.second_decision')
+          : toast(e.message, true);
+      }
       const li = d.querySelector('[data-rqp="' + id + '"]');
       if (li) li.remove();
       toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');
@@ -7936,6 +8140,14 @@ async function drawRequests(which, body) {
     .order('created_at', { ascending: false }).limit(300);
   if (error) { paint(`<div class="card"><p class="msg err">${esc(error.message)}</p></div>`); return; }
   const rows = reqs || [];
+  /* crm_decide_request records the decider by id, not by name, so the name is read here
+     instead of writing a second time into a row that is already decided. */
+  const deciderIds = [...new Set(rows.filter((r) => r.decided_by && !r.decided_by_name).map((r) => r.decided_by))];
+  if (deciderIds.length) {
+    const { data: ppl } = await sb.from('profiles').select('id, full_name, username').in('id', deciderIds);
+    const dn = new Map((ppl || []).map((p) => [p.id, p.full_name || p.username || '']));
+    rows.forEach((r) => { if (!r.decided_by_name && r.decided_by) r.decided_by_name = dn.get(r.decided_by) || ''; });
+  }
   const ids = [...new Set(rows.map((r) => r.unit_id))];
   let units = [];
   if (ids.length) {
@@ -7991,15 +8203,16 @@ async function drawRequests(which, body) {
    </div>`);
 
   const decide = async (id, status) => {
+    /* the row's own status is only the pre-check that keeps an answered row from firing;
+       the decision is crm_decide_request's (S-REQ-02.R2), which refuses a second one and
+       notifies the requester itself */
     const row = (rows || []).find((r) => String(r.id) === String(id));
     if (row && row.status !== 'pending') return toast(tr('الطلب ده اترد عليه خلاص'), true, 'err.second_decision');
-    const { error: e } = await sb.from('contact_requests').update({
-      status,
-      decided_by: me.id,
-      decided_by_name: me.full_name || me.username || '',
-      decided_at: new Date().toISOString(),
-    }).eq('id', id);
-    if (e) return toast(e.message, true);
+    const { error: e } = await sb.rpc('crm_decide_request', { p_request_id: id, p_approve: status === 'approved' });
+    if (e) {
+      if (/second_decision|refused/i.test(e.message || '')) return toast(tr('الريكوست ده اترد عليه خلاص'), true, 'err.second_decision');
+      return toast(e.message || 'مش عارف أرد على الطلب', true);
+    }
     toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');
     drawRequests(which, body);
   };
@@ -8477,7 +8690,7 @@ async function drawAttendance(body) {
   const last = day ? new Date(first) : new Date(today);
   const end = new Date(last); end.setHours(23, 59, 59, 999);
 
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  const sellers = leadScopePeople();
   const byId = new Map((ownerState.sellers || []).map((s) => [s.id, s]));
 
   const [{ data: cfg }, opRes] = await Promise.all([
@@ -8770,13 +8983,22 @@ async function drawOverview(body) {
       <div><b>${qualified.count ?? 0}</b><span>متأهل</span></div>
       <div><b>${meetings.count ?? 0}</b><span>ميتنج آخر 7 أيام</span></div>
     </div>
-    <div class="card" style="margin-top:14px">
+    <div class="card" data-t="newest-leads" style="margin-top:14px">
       <h2>آخر الليدز الداخلة</h2>
       <ul class="plain">
-        ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
+        ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span> <button class="ghost small" type="button" data-open-data="${esc(l.id)}">${esc(tr('افتح في البيانات'))}</button></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
       </ul>
     </div>
   </div>`;
+  /* O-OVER-01.R2: the row is a way into the data screen, and it lands on that lead: the
+     phone goes into the search box the data screen always shows. */
+  body.querySelectorAll('[data-open-data]').forEach((b) => b.addEventListener('click', async () => {
+    const l = (recent.data || []).find((x) => String(x.id) === String(b.dataset.openData));
+    dataState.q = l && l.phone_e164 ? l.phone_e164 : '';
+    dataState.page = 0;
+    ownerState.tab = 'data';
+    await renderOwnerBody();
+  }));
 }
 
 /* ---------- توزيع الليبل ---------- */
@@ -9501,15 +9723,17 @@ function leadAddFields(prefix) {
       const addLblEl = document.getElementById(prefix + '-label');
       const addLblId = addLblEl ? addLblEl.value : '';
       const addLblKind = addLblId ? ((ownerState.labels || []).find((x) => x.id === addLblId) || {}).kind : '';
+      /* LLD-863: the parameter names are crm_add_lead's own (0119:202). p_phone_e164,
+         p_list_id and p_owner are not parameters of it, so the call could only fail and
+         fall through to a direct insert that writes no logged_by. A boss assigns the lead
+         through p_assign_to. */
       const viaRpc = await sb.rpc('crm_add_lead', {
         p_full_name: name || phone,
-        p_phone_e164: phone,
-        p_project: leadBody.project,
-        p_source_text: leadBody.source_text,
-        p_source_seller: null,
+        p_phone: phone,
+        p_project: leadBody.project || null,
+        p_source_text: leadBody.source_text || null,
         p_source_campaign: addLblKind === 'campaign' ? addLblId : null,
-        p_list_id: null,
-        p_owner: ownerId,
+        p_assign_to: ownerId,
       });
       if (!viaRpc.error && viaRpc.data && viaRpc.data.lead_id) {
         made = { id: viaRpc.data.lead_id };
@@ -9523,6 +9747,11 @@ function leadAddFields(prefix) {
       }
       if (error) {
         out.hidden = false; out.className = 'msg err';
+        /* O-IMPORT-04.R1: the cap is the refusal a boss can act on, so it says so */
+        if (/over_cap|cap|الحد الأقصى|الحد الاقصى/i.test(error.message || '')) {
+          out.textContent = 'الموزّع وصل لحد الليدز المسموح';
+          return toast('الموزّع وصل لحد الليدز المسموح', true, 'err.over_cap');
+        }
         out.textContent = /row-level security|permission denied|42501/i.test(error.message || '')
           ? 'مش مسموح أضيف الليد ده. كلم صاحب الشركة.'
           : error.message;
@@ -10047,6 +10276,7 @@ ${leadAddFields('nl')}
     }
 
     for (let i = 0; i < fresh.length; i += 200) {
+      /* S-PIPE-14: the caller is logged_by on every imported row, and the list is the source */
       const chunk = fresh.slice(i, i + 200).map((r) => ({
         full_name: r.name || null,
         phone_e164: r.phone_e164,
@@ -10054,6 +10284,7 @@ ${leadAddFields('nl')}
         project: r.project || null,
         list_id: list.id,
         source_text: listName,
+        logged_by: me.id,
       }));
       let inserted = null;
       let error = null;

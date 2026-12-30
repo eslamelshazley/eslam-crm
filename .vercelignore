@@ -19,9 +19,16 @@ sql/
 migrations/
 tests/
 req/
-# e2e/ is NOT ignored: e2e/requirements.json, e2e/traceability.json and
-# e2e/test_map.json are published on purpose. status.html reads them from /e2e/
-# to draw the traceability rows, so they have to reach the deployment.
+# e2e/ is private except the three files status.html reads at runtime. The
+# directory is excluded with `e2e/*` rather than `e2e/`, because a negation
+# cannot re-include a file whose parent directory is excluded. The three
+# negations below are what keeps /e2e/requirements.json, /e2e/traceability.json
+# and /e2e/test_map.json in the deployment; without them status.html loses its
+# traceability rows.
+e2e/*
+!e2e/requirements.json
+!e2e/traceability.json
+!e2e/test_map.json
 
 # Rollback snapshots
 builds/

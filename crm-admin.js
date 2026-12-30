@@ -827,6 +827,11 @@
       S.targetMonth = mEl.value + '-01';
       targetsCard(host);
     });
+    var more = host.querySelector('[data-act="more-metrics"]');
+    if (more) more.addEventListener('click', function () {
+      S.targetMore = !S.targetMore;
+      targetsCard(host);
+    });
     var sv = host.querySelector('[data-t="save"]');
     if (sv) sv.addEventListener('click', async function () {
       var scopeEl = host.querySelector('[data-t="scope"]');

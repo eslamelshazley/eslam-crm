@@ -528,9 +528,9 @@
       tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches', '', 'open-batches') +
       tile('ليدز متوزعة', num(F.owned), 'admin-over-owned', '', 'owned') + '</div>';
 
-    html += card('أحدث 5 ليدز', tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
+    html += card('أحدث 5 ليدز', '<div data-t="newest-leads">' + tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
       return [l.full_name, l.phone_e164, l.project || (l.pool_flag ? T('البول') : '—'), dt(l.entered_at)];
-    }), 'admin-over-newest') + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
+    }), 'admin-over-newest') + '</div>' + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
 
     html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], F.rollup || [], 'admin-over-rollup'));
     if (F.teams && F.teams.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], F.teams, 'admin-over-teams'), ' data-t="team-rollup"');

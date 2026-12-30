@@ -9,16 +9,16 @@ Three inputs sit behind every statement here, and they are kept apart on purpose
 
 | Input | What it is | Where it comes from |
 | --- | --- | --- |
-| Requirements | What the system must do. Codes such as `S-PIPE-01.R1` are cited on every design statement. | `requirements.json` at commit `67149a2`: 266 requirements, 155 sub-features, 26 areas, 8 modules `H1`-`H8`, definitions `D1`-`D8`, the permission matrix, and decisions `Q1`-`Q5` |
+| Requirements | What the system must do. Codes such as `S-PIPE-01.R1` are cited on every design statement. | `requirements.json` at the requirements head: 272 requirements, 161 sub-features, 27 areas, 8 modules `H1`-`H8`, definitions `D1`-`D9`, the permission matrix, and decisions `Q1`-`Q5` |
 | The system as built | What exists today: schema, functions, screens. | `github.com/eslamelshazley/eslam-crm` at commit `67149a2`, the SQL in `sql/53`-`sql/59`, `app.js`, `sw.js`, `index.html`, `config.js`; the live app at https://eslam-crm.vercel.app |
 | This design | The target the LLD is written against. | Sections 3 to 9 |
 
 Conventions:
 
-- `A-AUTH-08.R1` style codes are requirement codes. `D1`-`D8` are the definitions in the requirement set. `M1`-`M9` are its metrics. `Q1`-`Q5` are its recorded decisions.
+- `A-AUTH-08.R1` style codes are requirement codes. `D1`-`D9` are the definitions in the requirement set. `M1`-`M9` are its metrics. `Q1`-`Q5` are its recorded decisions.
 - **Live** marks something that exists in the repository or the database today. **New** marks something the target adds. **Partly** marks something that exists but does not meet the requirement.
 - Requirement text is not restated here. Each statement points at the codes it serves, and the codes carry the wording.
-- The requirement count moved during 30 December as the set was consolidated. The codes are stable across that work; the counts above are the ones in the file this design was written against.
+- The set grew twice on 30 December, first with the `A-UI` area and `D8`, then with the `O-FREE` area and `D9`. Codes are stable across that work.
 
 ## 2. Purpose and scope
 
@@ -30,7 +30,7 @@ It answers three questions the LLD would otherwise answer by accident: what runs
 
 ### 2.2 In scope
 
-- The eight modules `H1`-`H8` as the requirement set defines them, covering 266 requirements in 26 areas.
+- The eight modules `H1`-`H8` as the requirement set defines them, covering 272 requirements in 27 areas.
 - The database, its access rules, its functions and its scheduled jobs.
 - The web application, its install and cache behaviour, and its device storage.
 - The operating surface: deploy, rollback, backup, retention.
@@ -113,12 +113,19 @@ Every operation below is a state change with a rule attached. Each one is a func
 | Return leads to the pool | Clear owner, reset result, clear callback, close the open batch row, notify | `O-DIST-02.R2` |
 | Route campaign or label leads | Routing mode, shares, caps, skip inactive sellers | `S-LABEL-03.R1`, `O-PIPE-05.R2` |
 | Record a sale | Create once per lead, refuse a second, compute commission from the split | `S-DEAL-01.R1`, `S-DEAL-01.R2` |
+| Record the freelancer's commission | Computed once, in the same function and transaction as the seller's, as its own amount that reduces neither the seller's commission nor the split | `O-FREE-03.R1` |
 | Decide a request | Lister or staff; refuse a second decision | `S-REQ-02.R1`, `S-REQ-02.R2` |
 | Punch attendance | Geofence, one in and one out per day, lateness stored at write time | `S-ATT-01.R1`, `S-ATT-01.R2`, `O-ATT-02.R2` |
 | Delete an account | Not self, not an owner; soft delete; return leads to the pool | `O-USERS-03.R1`, `O-USERS-03.R2` |
 | Purge retained data | 36 months from last activity, cascade to the rows that hang off the lead | `O-OPS-04.R1`, `D7` |
 
-**Live:** the first five exist as functions (`crm_save_result`, `pull_batch`, `close_batch`, `crm_lead_result_routing`, `crm_return_to_pool`, `crm_route_leads`). A request decision is a direct table update from the app, guarded by policy only. There is no assignment function that every path calls, no sale function, no purge function, and no per-seller load cap. **Target:** one assignment function behind every path (`D5`), and a function behind each row of the table above.
+**Live:** the first five exist as functions (`crm_save_result`, `pull_batch`, `close_batch`, `crm_lead_result_routing`, `crm_return_to_pool`, `crm_route_leads`). A request decision is a direct table update from the app, guarded by policy only. There is no assignment function that every path calls, no sale function, no freelancer commission, no purge function, and no per-seller load cap. **Target:** one assignment function behind every path (`D5`), and a function behind each row of the table above.
+
+### 3.5 The freelancer is not a role
+
+A freelancer brings leads from outside the company and exists in one register: a name, a phone, and one commission term, either a percentage of the sale or a fixed amount per closed sale (`O-FREE-01.R1`). They never have an account, never sign in, hold no lead and record no attempt. The register and `profiles` do not overlap: a freelancer is never a user and a user is never a freelancer, and the permission matrix does not mention them (`O-FREE-06.R1`).
+
+They are recorded on the lead at intake, shown read only in بيانات الليد beside the source and who logged it, and carried through to the sale, where the commission is computed once (`O-FREE-02.R1`, `O-FREE-03.R1`). They are therefore a fact about a lead and about a sale, not a party who acts in the system.
 
 ## 4. Architecture
 
@@ -248,6 +255,7 @@ Owned by `H2`. `leads.list_id` is the one `H7` pointer into this group.
 | `leads.pool_entered_at`, `leads.in_pool_flag` | The private pool clock's start and the «متاح في البول» flag | Read by the sweep and the pool count | New (`S-PIPE-22.R1`, `Q1`) |
 | `leads.cooling_until` | When a cooling period ends | Read by the pull selection | New (`D1`) |
 | `leads.list_id` | The import list the lead arrived on | To `lists` | New (`O-IMPORT-01.R1`) |
+| `leads.freelancer_id` | The freelancer recorded on the lead at intake, carried to the sale | To `freelancers` | New (`O-FREE-02.R1`) |
 | `lead_state` | The current result and the fields that result needs: `lead_id`, `status_code`, `callback_at`, `budget_band`, `budget_other`, `payment_type`, `down_payment_code`, `down_payment_other`, `interest_type`, `interest_area`, `note` | One row per lead | Live |
 | `lead_status` | The eight results: `code`, `name_ar`, `sort` | Referenced by `lead_state.status_code` | Live |
 | `attempts` | Every recorded call or message: `lead_id`, `seller_id`, `batch_id`, `channel`, `outcome`, `note`, `attempted_at`, voided flag | Many per lead; the batch it happened in | Live; void columns partly (`S-PIPE-06.R3`) |
@@ -258,7 +266,7 @@ Owned by `H2`. `leads.list_id` is the one `H7` pointer into this group.
 | `meetings` detail columns | `approach_code`, `developer_name`, `project_name`, `place_code`, `direct_sales_name`, `feedback` | Written with the meeting | Partly: the app writes JSON into `meetings.result` and the columns only when they exist |
 | `roleplays` | A developer or agent roleplay on a lead: `lead_id`, `author_id`, `kind`, `result`, `with_id` | Many per lead | Live |
 | `lead_cil` | The CIL answer and proof: `lead_id`, `needs_cil`, `photo_path`, `seller_name`, `sent_at` | One per lead; photo in the `cil` bucket | Live |
-| `sales` | One sale per lead (`S-DEAL-01.R1`): `lead_id` unique, `unit_id`, `amount`, `sale_date`, `closing_seller_id`, `source_seller_id`, `split_pct_closing`, `split_pct_source` | To `leads`, `resale_units`, `profiles` | New |
+| `sales` | One sale per lead (`S-DEAL-01.R1`): `lead_id` unique, `unit_id`, `amount`, `sale_date`, `closing_seller_id`, `source_seller_id`, `split_pct_closing`, `split_pct_source`, and the freelancer's `freelancer_id`, `freelancer_term_kind`, `freelancer_term_value`, `freelancer_commission` | To `leads`, `resale_units`, `profiles`, `freelancers` | New |
 | `sale_splits_history` | Every split change: who, when, old, new | To `sales` | New, or carried by the audit table (`S-DEAL-01.R2`) |
 
 Two structural decisions are settled by the requirement set and must not be re-litigated in the LLD. A lead has one `lead_state` row and one meeting, not many (`S-LEAD-05.R3`). And an attempt is per batch for history while the cap counts every attempt across batches, so the per-batch grouping is a filter on `attempts.batch_id`, not a second table (`D2`, `S-LEAD-13.R3`).
@@ -358,6 +366,25 @@ Two different operations, and the design must not let one stand for the other.
 
 The retention rule is per data type (`D7`), and the document states no period for the notification log. That row is open, not invented here, and it is on the LLD's decision list.
 
+### 5.10 Freelancers (`H7`)
+
+A person outside the company who brings leads. Not a user, not a seller: they hold nothing and sign in to nothing (`O-FREE-01.R1`, `O-FREE-06.R1`).
+
+| Entity | Purpose and key columns | Relationships | State |
+| --- | --- | --- | --- |
+| `freelancers` | The one register: `id`, `name`, `phone_e164`, `term_kind` (a percentage of the sale, or a fixed amount per closed sale), `term_value`, `active`, `created_by` | Referenced by `leads` and `sales` | New (`O-FREE-01.R1`) |
+| `leads.freelancer_id` | The freelancer recorded on the lead at intake | To `freelancers` | New (`O-FREE-02.R1`) |
+| `sales` freelancer columns | `freelancer_id`, `freelancer_term_kind`, `freelancer_term_value`, `freelancer_commission`: who, the term as it stood when the sale was recorded, and the amount computed from it | To `freelancers` | New (`O-FREE-03.R1`) |
+| `freelancer_payouts` | What is owed and what has been paid per freelancer per period: `freelancer_id`, `period`, `amount`, `paid_at`, `paid_by` | To `freelancers` | New (`O-FREE-05.R1`) |
+
+Three rules decide the shape.
+
+1. **The sale keeps the term it used.** The term is copied onto the sale when it is recorded, not read live from the register. A later change to the register applies to later sales only and never rewrites a recorded sale (`O-FREE-04.R1`, `O-FREE-03.R1`).
+2. **The freelancer's commission is its own amount.** It is computed once, in the same function and the same transaction as the seller's, and it reduces neither the seller's commission nor the split between the closing and the source seller (`O-FREE-03.R1`).
+3. **The statement is derived, not maintained.** A period's statement is the sale lines for that freelancer in that period, each with its recorded commission, plus the paid mark. Marking paid is the owner's act and records who and when (`O-FREE-05.R1`).
+
+The sale's own screen shows five figures and the arithmetic between them: the amount, the seller's commission, the split, the freelancer's commission, and the net left to the company after the seller's and the freelancer's (`O-FREE-03.R1`). Every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as a share of the seller's (`O-IMPORT-05.R1`, `O-KPI-02.R1`).
+
 ## 6. Module map
 
 Each module below is one cut for the LLD. The requirement counts are the ones in the current set. "Functions" means the database functions and jobs the module needs, whether or not they exist yet.
@@ -430,16 +457,16 @@ The cut must keep two settings apart that today share one table: a label's routi
 
 This module is where the metric definitions decide the schema. Every screen here reads `M1` to `M9` and nothing else, and the company total is distinct leads, never the sum of the seller rows (`M6`, `O-KPI-01.R3`).
 
-### H7 Lead intake and distribution (21 requirements, areas `O-IMPORT`, `O-DIST`, `O-DND`)
+### H7 Lead intake and distribution (27 requirements, areas `O-IMPORT`, `O-DIST`, `O-DND`, `O-FREE`)
 
 | | |
 | --- | --- |
-| Screens | Import form, file upload with column mapping, paste box, import report, owner add-client form, list report, distribution buckets, reassignment, seller load, blocked numbers |
-| Functions | Import, the assignment operation, return to pool, lift a block, distribution log |
-| Tables | `lists`, `leads`, `suppression`, `labels`, `lead_labels`, `routing` |
-| Codes | `O-IMPORT-01` to `O-IMPORT-05`, `O-DIST-01` to `O-DIST-06`, `O-DND-01` |
+| Screens | Import form, file upload with column mapping, paste box, import report, owner add-client form, list report, distribution buckets, reassignment, seller load, blocked numbers, freelancer register, freelancer statement |
+| Functions | Import, the assignment operation, return to pool, lift a block, distribution log, the freelancer statement and its paid mark |
+| Tables | `lists`, `leads`, `suppression`, `labels`, `lead_labels`, `routing`, `freelancers`, `freelancer_payouts` |
+| Codes | `O-IMPORT-01` to `O-IMPORT-05`, `O-DIST-01` to `O-DIST-06`, `O-DND-01`, `O-FREE-01` to `O-FREE-06` |
 
-The import report is the one screen with an arithmetic contract: the categories never overlap and always add up to the rows read (`O-IMPORT-03.R5`). The load cap is per seller, default 50, and every path into a seller checks it (`O-DIST-06.R1`, `Q3`).
+The import report is the one screen with an arithmetic contract: the categories never overlap and always add up to the rows read (`O-IMPORT-03.R5`). The load cap is per seller, default 50, and every path into a seller checks it (`O-DIST-06.R1`, `Q3`). The freelancer register is the only place a person outside the company exists: a name, a phone and one term, no account (`O-FREE-01.R1`, `O-FREE-06.R1`).
 
 ### H8 People and attendance (15 requirements, areas `O-USERS`, `O-ATT`)
 
@@ -473,7 +500,7 @@ A lead pulled in a second batch starts that batch at جديد with its own attem
 
 ### 7.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01`, `S-LEAD-02` to `S-LEAD-09`, `D4`, `D8`)
 
-1. The seller opens a row. The panel paints the eight boxes in the fixed order, showing the ones the stored result asks for (`D8`, `A-UI-02.R1`, `A-UI-03.R1`). بيانات الليد opens the panel read only: name, phone, who logged it and the source, then the labels (`S-PIPE-14.R3`, `D3`).
+1. The seller opens a row. The panel paints the eight boxes in the fixed order, showing the ones the stored result asks for (`D8`, `A-UI-02.R1`, `A-UI-03.R1`). بيانات الليد opens the panel read only: name, phone, who logged it, the source, the freelancer and the labels (`S-PIPE-14.R3`, `D3`, `O-FREE-02.R1`).
 2. «اتصال» opens a `tel:` link and «واتساب» opens `wa.me`. Neither writes anything; the channel of the last button pressed is remembered for the save (`S-LEAD-15.R1`, `S-LEAD-16.R1`, `S-LEAD-15.R3`).
 3. The seller picks a result. The result's own fields appear and the others stay hidden (`S-LEAD-02.R1` to `S-LEAD-09.R1`).
 4. «سجّل» calls `crm_save_result`. The function checks scope, calls the routing function, then writes the state, the attempt, the meeting if any, the DND flag and the suppression row in one transaction. A failure writes nothing (`S-LEAD-10.R1`, `S-PIPE-03.R3`).
@@ -492,7 +519,7 @@ A lead pulled in a second batch starts that batch at جديد with its own attem
 5. When the clock runs out, the sweep returns the lead to the general pool unowned and flagged. The first seller who pulls it takes it through the assignment operation, the previous seller stays on the lead's history, and the source is not touched (`S-PIPE-22.R1`, `S-PIPE-22.R3`, `Q1`).
 6. A lead that returns to the pool goes back at جديد, keeps its link to any resale unit, and keeps only its block (`S-PIPE-15.R3`, `D4`, `D6`).
 
-### 7.4 Meeting commitment, held, sale (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `M5`, `M8`, `Q2`)
+### 7.4 Meeting commitment, held, sale (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `M5`, `M8`, `Q2`, `D9`)
 
 1. Meeting commitment requires the meeting time and writes the meeting row in the same save (`S-LEAD-05.R1`).
 2. The meeting details stay locked until «الميتنج تم» is ticked; then they save onto the meeting and appear under the event in the calendar day list (`S-LEAD-17.R1`, `S-LEAD-17.R2`, `S-CAL-06.R1`).
@@ -502,6 +529,11 @@ A lead pulled in a second batch starts that batch at جديد with its own attem
 6. The owner or the head of sales sets the split, either one alone, before or after the save, and both may change it; every change is recorded (`S-DEAL-01.R2`, `S-DEAL-02.R2`, `Q2`).
 7. The closed-deals tab reads and corrects the sale, and never creates a second one (`S-DEAL-02.R1`).
 8. The source seller is shown and never edited; a correction corrects the closing seller only (`D3`).
+9. When the lead carries a freelancer, the sale records that freelancer and the term as it stands at that moment, and computes the freelancer's commission in the same function and the same transaction as the seller's (`O-FREE-03.R1`).
+10. The freelancer's commission is its own amount. It reduces neither the seller's commission nor the closing and source split (`O-FREE-03.R1`).
+11. The sale shows the amount, the seller's commission, the split, the freelancer's commission and the net left to the company (`O-FREE-03.R1`).
+12. The freelancer's statement for a period is derived from those sale lines, and the owner marks it paid with who and when (`O-FREE-05.R1`).
+13. A later change to the register's term applies to later sales only and never rewrites a recorded sale (`O-FREE-04.R1`).
 
 ### 7.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`)
 
@@ -543,7 +575,7 @@ A lead pulled in a second batch starts that batch at جديد with its own attem
 
 ## 8. Cross-cutting design constraints
 
-The eight definitions are not background reading. Each one is a rule the schema and the functions must make true, and each has a mechanism.
+The nine definitions are not background reading. Each one is a rule the schema and the functions must make true, and each has a mechanism.
 
 ### D1 The cooling period
 
@@ -595,7 +627,13 @@ Design: the purge is one job over a declared table of type to period, so a perio
 
 Eight titled boxes in one fixed order, each field in exactly one box, the stored result deciding which boxes show, the result box never hidden on a lead the seller owns, and the required field plus «سجّل» reachable without scrolling on a phone (`D8`, `A-UI-01` to `A-UI-08`).
 
-Design: the panel is a renderer over a box declaration, not a form written by hand. One declaration lists the eight boxes in order, the fields each owns, and the results that show it; the same declaration drives the seller panel, the manager lead view and the calendar day list, so the titles and the order cannot drift (`A-UI-06.R1`). An empty box keeps its title and shows a dash per empty field (`A-UI-07.R1`). The rule that matters most in practice: the result box and its picker are declared for every result on a lead the seller owns, in a batch or not (`A-UI-03.R1`, `S-PIPE-22.R2`).
+Design: the panel is a renderer over a box declaration, not a form written by hand. One declaration lists the eight boxes in order, the fields each owns, and the results that show it; the same declaration drives the seller panel, the manager lead view and the calendar day list, so the titles and the order cannot drift (`A-UI-06.R1`). بيانات الليد holds name, phone, source, who logged it, the freelancer and the labels, all read only, so the two attribution facts and the freelancer are seen together and edited nowhere (`S-PIPE-14.R3`, `D3`, `O-FREE-02.R1`). An empty box keeps its title and shows a dash per empty field (`A-UI-07.R1`). The rule that matters most in practice: the result box and its picker are declared for every result on a lead the seller owns, in a batch or not (`A-UI-03.R1`, `S-PIPE-22.R2`).
+
+### D9 Freelancers and their commission
+
+A freelancer is a person outside the company who brings leads. They live in one register with a name, a phone and one commission term, a percentage of the sale or a fixed amount per closed sale. They are never a user account and can never sign in. The freelancer is recorded on the lead at intake, carried to the sale, and their commission is computed once in the same place and transaction as the seller's, as its own amount that reduces neither the seller's commission nor the split. A changed term applies to later sales only. Each freelancer has one screen per period showing what is owed and what has been paid, and the owner marks it paid. A freelancer is never a user and a user is never a freelancer (`D9`, `O-FREE-01.R1` to `O-FREE-06.R1`).
+
+Design: one register table, one nullable reference on the lead, and a copy of the term plus the computed amount on the sale, which is what makes a recorded sale immune to a later change (`O-FREE-03.R1`, `O-FREE-04.R1`). The statement is a query over sale lines plus a paid mark, not a running balance somebody maintains by hand. Because the commission is its own cost, every place that reports what a deal or a source produced subtracts it there and does not treat it as part of the seller's share (`O-IMPORT-05.R1`, `O-KPI-02.R1`).
 
 ### 8.1 Time
 
@@ -710,6 +748,7 @@ Verified in the repository at commit `67149a2` and in the database functions in 
 | `D1`, `D2`, `S-PIPE-20.R1` to `S-PIPE-20.R5` | No cooling period is computed anywhere in the repository. `leads.locked_until` exists and is cleared on a return to the pool, and whatever writes it is outside the repository. No attempt cap is enforced | Cooling written on the attempt that ends it, the cap counted across sellers, both released by themselves |
 | `S-PIPE-22.R1`, `Q1`, `Q5` | No pool flag, no clock, no sweep wired to the app | A clock from the later of the last activity and the next scheduled date, a flagged return to the pool, and the first seller takes it |
 | `S-DEAL-01`, `S-DEAL-02`, `M8`, `Q2` | No sale record, no split, no commission, no closed-deals tab | One sale per lead, a split set by the owner or the head of sales, the commission computed in one place |
+| `O-FREE-01.R1`, `O-FREE-02.R1`, `O-FREE-03.R1`, `O-FREE-05.R1` | No freelancer register, no freelancer field on a lead, and no freelancer commission on a sale | A register of a name, a phone and one term; the freelancer carried from intake to the sale; its commission computed once beside the seller's; a period statement the owner marks paid |
 | `S-LABEL-03.R1`, `O-PIPE-05.R2` | `routing` holds shares, priority and a daily cap, and `crm_route_leads` hands a set of leads to one seller by hand | An automatic router by mode: fixed seller, round robin in priority order, or shares, skipping an inactive seller and one at their cap |
 | `O-DIST-03.R1`, `O-DIST-03.R2` | No reassignment screen or call | Move a seller's owned leads to another seller or to the pool, with a reason and a count |
 | `O-DIST-06.R1`, `Q3` | No per-seller load cap. The only cap is `routing.daily_cap`, per label | One cap per seller, default 50, blocking every path into that seller |
@@ -748,4 +787,5 @@ These are open on purpose. The requirement set does not settle them, and this do
 15. **The app's shape.** One `app.js` as today, or a build step that splits it. The modules in section 6 are the natural split, and the LLD should decide before sales, targets and the logs are added rather than after.
 16. **Refusal messages.** Which Arabic strings live in the server response and which in the dictionary, since some requirements name the exact wording (`S-PIPE-14.R2`, `S-LEAD-19.R2`).
 17. **`case_owner_id`.** The live app writes the adder into `leads.case_owner_id` and shows it as صاحب الكيس. Whether that column becomes the logged-by fact, or a new `logged_by` sits beside it and `case_owner_id` keeps its own meaning, is the LLD's call (`S-PIPE-14.R3`).
-18. **The result set.** Keep the eight results as rows in `lead_status` with a behaviour column, or move them to an enum plus a behaviour table. A ninth result must be a data change, not a code change in five places (`D4`).
+19. **The freelancer payout model.** Whether a payout is a row per freelancer per period with a paid mark, or a paid mark on each sale line, and how a period is keyed in Cairo months so a sale that lands after the period closed is counted once (`O-FREE-05.R1`).
+20. **The result set.** Keep the eight results as rows in `lead_status` with a behaviour column, or move them to an enum plus a behaviour table. A ninth result must be a data change, not a code change in five places (`D4`).

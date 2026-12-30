@@ -169,13 +169,19 @@ function statusBlocks(code) {
   return code === 'not_interested' || code === 'broker';
 }
 
+/* LLD-112: the table carries both names, so the picker follows the interface language */
+function statusName(s) {
+  const en = !!(window.crmLang && window.crmLang() === 'en');
+  return (en && s && s.name_en) ? s.name_en : ((s && s.name_ar) || '');
+}
+
 async function loadStatuses() {
   if (statuses.length) return statuses;
   /* D4 / S-LEAD-21.R1: one table decides what a result does, so the app reads behaviour
      with the rest of the row instead of keeping its own list of blocking codes. A server
      without the column still loads, and the callers fall back to the codes they always used. */
-  let { data, error } = await sb.from('lead_status').select('code, name_ar, sort, behaviour').order('sort');
-  if (error && /behaviour|column|PGRST204/i.test(error.message || '')) {
+  let { data, error } = await sb.from('lead_status').select('code, name_ar, name_en, sort, behaviour, active').order('sort');
+  if (error && /behaviour|active|name_en|column|PGRST204/i.test(error.message || '')) {
     ({ data } = await sb.from('lead_status').select('code, name_ar, sort').order('sort'));
   }
   // The meeting result reads as a commitment, not just "a meeting".
@@ -1978,7 +1984,10 @@ function drawList(hostEl, opts) {
      seller must not pick it (LLD-120), and the seven live codes the design does not name
      (busy, not_now, callback, qualified, meeting_held, won, lost) are excluded on purpose.
      Do not replace this list with a filter on the column: the column would offer no_answer. */
-  const SHOW = ['new', 'interested', 'has_resale', 'meeting_set', 'future_potential', 'broker', 'not_interested', 'wrong_number'];
+  /* LLD-017 / D4: the pickable results are the table's own active rows. A ninth result is an
+     insert, and it is pickable the moment it lands; the current code stays pickable even if
+     it was deactivated, so an old lead still shows the result it carries. */
+  const pickable = (st, cur) => (st.active !== false || st.code === cur);
 
   const rows = leads.map((l, i) => {
     const s = l.state || {};
@@ -2099,7 +2108,7 @@ function drawList(hostEl, opts) {
       <fieldset class="pbox" data-testid="box" id="pbox-result-${i}" data-box="result" ${ro ? 'hidden' : ''}>
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('النتيجة'))}</legend>
         <select id="f-status-${i}" data-f="result">
-          ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
+          ${statuses.filter((x) => pickable(x, code || 'new')).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(statusName(x))}</option>`).join('')}
           ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
         </select>
         <label class="dnc-toggle" for="dnc-${i}"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="is_dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>

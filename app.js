@@ -5172,7 +5172,7 @@ async function drawLeadsAdminFollow(body) {
   let rows = [];
   if (ids.length) {
     const { data: sts } = await sb.from('lead_state')
-      .select('lead_id, status_code, callback_at')
+      .select('lead_id, status_code, callback_at, note')
       .eq('status_code', 'interested')
       .order('callback_at', { ascending: true, nullsFirst: false });
     const lids = (sts || []).map((x) => x.lead_id);
@@ -5206,6 +5206,7 @@ async function drawLeadsAdminFollow(body) {
       <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(cdText(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
       <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
+      <td>${esc(String(st.note || '').slice(0, 120) || '—')}</td>
       <td>${esc(stName(st.status_code))}</td>
     </tr>`;
   }).join('');
@@ -5216,7 +5217,7 @@ async function drawLeadsAdminFollow(body) {
     ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div>${people.map((p) => `<div class="tag" data-t="late-count" data-seller="${esc(p.id)}">${esc(p.full_name || p.username || '')}: <b>${lateCount.get(p.id) || 0}</b></div>`).join('')}</div>
       ${searchRowHtml('follow-search', 'follow-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>الحالة</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ليدز عليها متابعة دلوقتي.</p>'}
   </div>`;

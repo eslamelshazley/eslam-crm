@@ -582,7 +582,11 @@
       '</div>';
 
     var out = slot.querySelector('[data-out]');
-    var showErr = function (e) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(e); };
+    var showErr = function (e) {
+      out.hidden = false; out.className = 'msg err'; out.textContent = errText(e);
+      var c = codeOf(e);
+      if (c) out.setAttribute('data-code', c); else out.removeAttribute('data-code');
+    };
     slot.querySelector('[data-act="close-statement"]').addEventListener('click', function () { slot.innerHTML = ''; });
     slot.querySelector('[data-f="period"]').addEventListener('change', function (e) {
       slot.setAttribute('data-month', e.target.value || monthKey());

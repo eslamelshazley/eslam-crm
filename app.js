@@ -2918,7 +2918,9 @@ function applyResultVis(i) {
   show('pbox-when-' + i, code === 'interested' || code === 'future_potential' || isMeet);
   show('pbox-meeting-' + i, isMeet || heldMtg);
   show('pbox-note-' + i, true);
-  show('pbox-history-' + i, true);
+  /* LLD-1058 and LLD-1068: «جديد» shows the note and the DND tick alone, and «رقم غلط»
+     shows the note box alone, so neither carries the call history box. */
+  show('pbox-history-' + i, code !== 'new' && code !== 'wrong_number');
   const wl = $('whenlbl-' + i);
   if (wl) wl.textContent = tr(isMeet ? 'الميتنج' : 'المتابعة');
 }

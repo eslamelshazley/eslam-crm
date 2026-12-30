@@ -86,6 +86,7 @@ function toastUndo(msg, label, onUndo, ms) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'ghost small';
+  btn.setAttribute('data-testid', 'toast-undo');
   btn.textContent = label;
   box.appendChild(txt);
   box.appendChild(btn);
@@ -1529,12 +1530,12 @@ function cilBoxHtml(i) {
             <label class="cillbl" for="cil-txt-${i}">تقدر تعدل النص قبل النسخ</label>
             <div class="cilwrap">
               <textarea class="cilta" id="cil-txt-${i}" data-cil-ta="${i}" rows="9" dir="ltr" spellcheck="false" autocomplete="off" placeholder="CIL details">${esc(sellerState.cilText.has(l.id) ? sellerState.cilText.get(l.id) : mail.body)}</textarea>
-              <button class="ghost small cilcopy" type="button" data-cil-copy="${i}">كوبي</button>
+              <button class="ghost small cilcopy" type="button" data-cil-copy="${i}" data-testid="cil-mail">كوبي</button>
             </div>
           </div>
-          ${c.photo_path ? `<a href="#" class="cil-thumb" data-cil-photo="${esc(c.photo_path)}"><img alt="CIL" data-cil-img="${esc(c.photo_path)}"></a>` : ''}
+          ${c.photo_path ? `<a href="#" class="cil-thumb" data-cil-photo="${esc(c.photo_path)}" data-testid="cil-photo"><img alt="CIL" data-cil-img="${esc(c.photo_path)}"></a>` : ''}
           <input type="file" accept="image/*" id="cil-file-${i}">
-          <button class="primary small" type="button" data-cil-sent="${i}">CIL اتبعت</button>
+          <button class="primary small" type="button" data-cil-sent="${i}" data-testid="cil-sent">CIL اتبعت</button>
         </div>` : ''}
       </div>`;
 }
@@ -1605,7 +1606,7 @@ function drawList(hostEl, opts) {
   if (!leads.length) {
     if (tab === 'batch') {
       if (!sellerState.batch) {
-        paint(`<div class="card empty-card">
+        paint(`<div class="card empty-card" data-testid="empty-state">
           <div class="empty">
             <div class="empty-art" aria-hidden="true">
               <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
@@ -1901,7 +1902,7 @@ function drawList(hostEl, opts) {
       ${tab === 'follow' ? followCountsHtml(leads) : ''}
       ${searchRowHtml('lead-search', 'lead-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       ${(sellerState.lblOpts || []).length ? `<div class="lblfilter"><label for="lead-search-lbl">الليبل</label>
-        <select id="lead-search-lbl"><option value="">كل الليبلز</option>
+        <select id="lead-search-lbl" data-testid="label-filter"><option value="">كل الليبلز</option>
           ${(sellerState.lblOpts || []).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}
         </select></div>` : ''}
       <div class="lhead">
@@ -8546,7 +8547,7 @@ function leadAddFields(prefix) {
   return `
 
       <div class="row">
-        <div><label for="${p}-name">الاسم</label><input id="${p}-name" placeholder="أحمد محمد"></div>
+        <div><label for="${p}-name">الاسم</label><input id="${p}-name" data-testid="box-lead" placeholder="أحمد محمد"></div>
         <div><label for="${p}-phone">الموبايل</label><input id="${p}-phone" type="tel" inputmode="tel" placeholder="01..." autocapitalize="none"></div>
       </div>
       <div class="row">

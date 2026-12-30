@@ -3969,12 +3969,14 @@ async function closeBatch() {
   if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
   if (error) {
-    /* 0174: close_batch carries code=close_open_leads and the blocking names in the detail,
-       and keeps its «لسه فيه» sentence byte for byte for a server without it */
+    /* 0174: the refusal is a code now - the Arabic sentence it used to carry is gone - and
+       the blocking lead names ride in the exception detail. Testing the code is the only
+       reading that survives, and the sentence the person sees comes from the dictionary. */
     const ref = refusalOf(error);
-    const open = ref.code === 'close_open_leads' || /لسه فيه/.test(ref.message);
-    toast(ref.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
-    if (open) showBlockingLeads(ref.names, ref.message);
+    const open = ref.code === 'close_open_leads';
+    const text = open ? tr('فيه ليدز لسه ماتعملتش:') : (ref.message || 'مش عارف أقفل السحبة');
+    toast(text, true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
+    if (open) showBlockingLeads(ref.names, text);
     if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
     return;
   }
@@ -9765,7 +9767,7 @@ function leadAddFields(prefix) {
       if (error) {
         out.hidden = false; out.className = 'msg err';
         /* O-IMPORT-04.R1: the cap is the refusal a boss can act on, so it says so */
-        if (/over_cap|cap|الحد الأقصى|الحد الاقصى/i.test(error.message || '')) {
+        if (refusalOf(error).code === 'over_cap') {
           out.textContent = 'الموزّع وصل لحد الليدز المسموح';
           return toast('الموزّع وصل لحد الليدز المسموح', true, 'err.over_cap');
         }

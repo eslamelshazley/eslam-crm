@@ -1277,9 +1277,25 @@
 
     /* ---- unassigned leads, bucketed by the list they came from ---- */
     var unR = await sb.from('leads')
-      .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count', { count: 'exact' })
+      .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count, pool_clock_at', { count: 'exact' })
       .is('owner_id', null).order('entered_at', { ascending: false }).limit(500);
+    if (unR.error) {
+      /* the clock column may not be on this database yet: the screen still works */
+      unR = await sb.from('leads')
+        .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count', { count: 'exact' })
+        .is('owner_id', null).order('entered_at', { ascending: false }).limit(500);
+    }
     var un = unR.data || [];
+    /* LLD-032 / O-DIST-01.R1: a lead still inside its cooling clock is in no
+       bucket. It is counted on its own line instead, so the buckets and that
+       line together account for every unassigned lead. */
+    var nowMs = Date.now();
+    var cooling = un.filter(function (l) {
+      return l.pool_clock_at && new Date(l.pool_clock_at).getTime() > nowMs;
+    });
+    if (cooling.length) {
+      un = un.filter(function (l) { return cooling.indexOf(l) === -1; });
+    }
     /* LLD-932 / O-DIST-01.R1: a bucket is a source, not an age. One per list
        that still holds an unassigned lead, one per campaign label that still
        holds one, one «إدخال يدوي» for a lead with neither, and one «رجع من

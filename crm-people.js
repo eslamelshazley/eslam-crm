@@ -283,6 +283,17 @@
 
   function errText(e) {
     var m = String((e && e.message) || e || '');
+    /* LLD-015 / LLD-037: 0187 and 0188 turn every server sentence into
+       refused:<code>, and the words for a code live in the dictionary
+       (i18n.js err.<code>). A code the dictionary does not know still reads as
+       a refusal, never as the raw token. */
+    var rc = m.match(/refused:([a-z_]+)/i);
+    if (rc) {
+      var c = rc[1].toLowerCase();
+      var dict = window.crmTr ? (window.crmTr('err.' + c) || '') : '';
+      if (dict && dict !== 'err.' + c) return dict;
+      return T('مش مسموح');
+    }
     if (/does not exist|schema cache|PGRST202|42883|Could not find the function/i.test(m)) {
       return T('الحاجة دي لسه مش متظبطة على السيرفر');
     }

@@ -1611,7 +1611,7 @@ function cilBoxHtml(i) {
           </div>
           ${c.photo_path ? `<a href="#" class="cil-thumb" data-cil-photo="${esc(c.photo_path)}" data-testid="cil-photo"><img alt="CIL" data-cil-img="${esc(c.photo_path)}"></a>` : ''}
           <input type="file" accept="image/*" id="cil-file-${i}">
-          <button class="primary small" type="button" data-cil-sent="${i}" data-testid="cil-sent">CIL اتبعت</button>
+          <button class="primary small" type="button" data-cil-sent="${i}" data-act="cil-sent" data-testid="cil-sent">CIL اتبعت</button>
         </div>` : ''}
       </div>`;
 }

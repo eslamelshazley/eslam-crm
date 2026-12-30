@@ -3252,6 +3252,7 @@ function showPanelEl(d, leadId) {
   if (!d) return;
   d.dataset.det = d.dataset.det || d.id;
   d.id = 'lead-panel';
+  d.setAttribute('data-testid', 'lead-panel');
   if (leadId) d.dataset.lead = leadId;
   d.hidden = false;
 }
@@ -3919,7 +3920,7 @@ async function paintCal() {
       ? `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}-${String(calState.day).padStart(2, '0')}`
       : null;
     const dayList = key ? (byDay.get(key) || []) : [];
-    return `<div id="cal-day">        ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
+    return `<div id="cal-day" data-testid="cal-day">        ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
           const openable = calState.which === 'seller' && !!e.leadId;
           return `
           <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>

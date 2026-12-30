@@ -1424,7 +1424,14 @@ async function loadSellerTabInner(tab, opts) {
     /* 0591: تاب الميتنج = الليدز اللي نتيجتها «الالتزام بالميتنج» بس */
     const { data: states } = await sb.from('lead_state').select('lead_id')
       .eq('status_code', 'meeting_set');
-    const ids = (states || []).map((x) => x.lead_id);
+    let ids = (states || []).map((x) => x.lead_id);
+    /* S-PIPE-13.R1: a meeting marked held moves its lead to the held tab, so this tab keeps
+       only the meetings that have not been held. */
+    if (ids.length) {
+      const { data: heldRows } = await sb.from('meetings').select('lead_id').in('lead_id', ids).eq('held', true);
+      const heldIds = new Set((heldRows || []).map((m) => m.lead_id));
+      ids = ids.filter((id) => !heldIds.has(id));
+    }
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
         .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids).eq('owner_id', me.id);

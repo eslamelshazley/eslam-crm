@@ -555,6 +555,8 @@
     var ids = Array.from(set);
     var out = {
       leads: ids.length, handed: 0, left: 0, attempts: 0, answered: 0, interested: 0, meetings: 0,
+      /* LLD-1163: the campaign report carries held and sales as well as meetings */
+      held: 0, sales: 0,
       capped: links.capped, attemptCapped: false, since: sinceIso
     };
     if (!ids.length) return out;
@@ -587,8 +589,22 @@
       if (!set.has(m.lead_id)) return;
       if (sinceIso && m.scheduled_at && m.scheduled_at < sinceIso) return;
       meetSet.add(m.lead_id);
+      if (m.held) out.held++;          /* LLD-1163 */
     });
     out.meetings = meetSet.size;
+
+    /* LLD-1163: the sales closed on the campaign's leads in the period. Counted
+       per sale row, voided ones out, the same rule the KPI functions use. */
+    try {
+      for (var j = 0; j < ids.length; j += 200) {
+        var sres = await sb.from('sales').select('id', { count: 'exact', head: true })
+          .in('lead_id', ids.slice(j, j + 200))
+          .is('voided_at', null)
+          .gte('sale_date', String(sinceIso).slice(0, 10));
+        if (sres.error) throw sres.error;
+        out.sales += (sres.count || 0);
+      }
+    } catch (e) { out.salesError = String((e && e.message) || e); }
     return out;
   }
 
@@ -930,7 +946,8 @@
     var headline = '<p class="muted" style="margin:6px 0 0">' +
       n(r.leads) + ' ' + T('ليد') + ' · ' + n(r.handed) + ' ' + T('اتوزعوا') + ' · ' +
       n(r.left) + ' ' + T('فاضل') + ' · ' + n(r.answered) + ' ' + T('ردود') + ' · ' +
-      n(r.meetings) + ' ' + T('ميتنجز') + '</p>';
+      n(r.meetings) + ' ' + T('ميتنجز') + ' · ' + n(r.held) + ' ' + T('ميتنجز حصلت') + ' · ' +
+      n(r.sales) + ' ' + T('بيعة') + '</p>';
 
     var detail = '<div class="reptable-wrap" style="margin-top:12px"><table class="reptable"><thead><tr>' +
       '<th>' + T('البند') + '</th><th class="num">' + T('العدد') + '</th>' +
@@ -942,6 +959,8 @@
       '<tr><td>' + T('ردود') + '</td><td class="num">' + n(r.answered) + '</td></tr>' +
       '<tr><td>' + T('مهتم') + '</td><td class="num">' + n(r.interested) + '</td></tr>' +
       '<tr><td>' + T('ميتنجز') + '</td><td class="num">' + n(r.meetings) + '</td></tr>' +
+      '<tr><td>' + T('ميتنجز حصلت') + '</td><td class="num">' + n(r.held) + '</td></tr>' +
+      '<tr><td>' + T('بيعة') + '</td><td class="num">' + n(r.sales) + '</td></tr>' +
       '</tbody></table></div>';
 
     var notes = [];

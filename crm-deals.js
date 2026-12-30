@@ -1,23 +1,18 @@
 /* ============================================================================
-   crm-deals.js  -  التواصل: the request and broadcast screens
+   crm-deals.js  -  التواصل: the broadcast screen
    ----------------------------------------------------------------------------
-   One module, two surfaces, registered with the shell through
+   One module, one surface, registered with the shell through
    CRM_REGISTER_MODULE (build 20261230-0660 and later). Everything it shows is
    designed in docs/LLD.md and read from the live database; where the two
    disagree the live database wins and the disagreement is written down here.
 
-   1. الريكوستات (requests)   LLD 5.5 (screen row #screen-requests), 6.6 steps
-                              4 and 5, 3.2.3 (RLS), 4.22 (crm_decide_request).
-                              S-REQ-01.R1, S-REQ-02.R1, S-REQ-02.R2.
-                              Three lists with their own counts and empty
-                              states; a decision records its author, its time
-                              and its reason; a second decision is refused.
-                              LLD 4.22's crm_decide_request is not on the live
-                              database, so the write is the direct row update
-                              the live app already uses, and the RPC is tried
-                              only if that update is refused. The reason lives
-                              in contact_requests.decision_note (migration 0118),
-                              never in the requester's own note.
+   1. الريكوستات (requests)   NOT HERE ANY MORE. 2026-12-30, the owner's ruling:
+                              crm-intake.js owns the request lists (renderReq),
+                              because that module's whole job is requests. This
+                              file used to paint a second copy over the same
+                              contact_requests rows; render() now hands the tab
+                              to CRM_INTAKE.renderInto. Nothing in this file
+                              reads or writes contact_requests.
 
    2. برودكاست (broadcasts)   LLD 5.5 (screen row #screen-bcast), 4.23
                               (crm_send_broadcast), 3.2.3 (RLS).
@@ -66,7 +61,6 @@
   var S = {
     me: null, role: null, ready: false, tab: 'req',
     people: {},
-    req: { loaded: false, rows: [], units: {}, busy: '' },
     bc: { loaded: false, rows: [], recipients: [], picked: {}, mode: 'all', draft: '', readers: {}, busy: false, mine: {} }
   };
 
@@ -290,200 +284,6 @@
     document.head.appendChild(st);
   }
 
-  /* ==========================================================================
-     2. الريكوستات — three lists, a decision with author and time (LLD 5.5,
-     S-REQ-01/02/03)
-     LLD is behind here in one place: it calls crm_decide_request, which is not
-     on the live database (checked 2026-12-30), so the decision is the direct
-     row update the live app already uses, with the RPC tried only if the direct
-     update is refused.
-     The reason has its own column: migration 0118 added contact_requests
-     .decision_note, and the rows written before it (with the Arabic prefix in
-     `note`) were carried across. The reason is written to decision_note only;
-     the requester's own note is never touched. A prefix left over from the old
-     rows is stripped on display.
-     ========================================================================== */
-  /* 0118: decision_note is the reason's home. Rows written before it carry the
-     text in `note` behind one of these two prefixes, so both are read. */
-  var LEGACY_DECLINE = 'سبب الرفض: ';
-  var LEGACY_APPROVE = 'ملاحظة الموافقة: ';
-
-  function cleanDecision(text) {
-    var t = String(text || '').trim();
-    if (t.indexOf(LEGACY_DECLINE) === 0) t = t.slice(LEGACY_DECLINE.length).trim();
-    if (t.indexOf(LEGACY_APPROVE) === 0) t = t.slice(LEGACY_APPROVE.length).trim();
-    return t;
-  }
-  function decisionText(r) {
-    if (!r) return '';
-    if (r.decision_note) return cleanDecision(r.decision_note);
-    var lines = String(r.note || '').split('\n');
-    for (var i = lines.length - 1; i >= 0; i--) {
-      var l = lines[i];
-      if (l.indexOf(LEGACY_DECLINE) === 0 || l.indexOf(LEGACY_APPROVE) === 0) return cleanDecision(l);
-    }
-    return '';
-  }
-
-  async function loadRequests(force) {
-    if (S.req.loaded && !force) return S.req.rows;
-    var r = await sb.from('contact_requests')
-      .select('id, unit_id, requester_id, requester_name, lister_id, status, created_at, decided_by, decided_by_name, decided_at, reminded_at, remind_count, note, decision_note')
-      .order('created_at', { ascending: false }).limit(300);
-    S.req.error = r.error || null;
-    S.req.rows = r.data || [];
-    S.req.loaded = true;
-    var ids = [];
-    S.req.rows.forEach(function (x) { if (x.unit_id && ids.indexOf(x.unit_id) < 0) ids.push(x.unit_id); });
-    if (ids.length) {
-      var u = await sb.from('resale_units').select('id, title, code, project, price, created_by, created_by_name').in('id', ids);
-      var map = {};
-      (u.data || []).forEach(function (x) { map[x.id] = x; });
-      S.req.units = map;
-    }
-    if (!Object.keys(S.people).length) await loadPeople();
-    return S.req.rows;
-  }
-
-  function unitLabel(id) {
-    var u = S.req.units[id];
-    if (!u) return '—';
-    var t = u.title || u.code || '';
-    return u.code && u.title && u.code !== u.title ? (u.code + ' · ' + u.title) : t;
-  }
-
-  function reqGroups() {
-    var me = (S.me && S.me.id) || '';
-    var rows = S.req.rows || [];
-    var mine = rows.filter(function (r) { return r.requester_id === me && r.status === 'pending'; });
-    var waiting = rows.filter(function (r) {
-      return r.status === 'pending' && r.requester_id !== me && (r.lister_id === me || isManager());
-    });
-    var answered = rows.filter(function (r) {
-      return r.status !== 'pending' && (r.requester_id === me || r.lister_id === me || isManager());
-    });
-    return { mine: mine, waiting: waiting, answered: answered };
-  }
-
-  function reqItemHtml(r, opts) {
-    var decider = r.decided_by_name || personName(r.decided_by);
-    var reason = decisionText(r);
-    var statusChip = r.status === 'pending'
-      ? '<span class="tag">' + T('مستني') + '</span>'
-      : '<span class="tag">' + esc(r.status === 'approved' ? T('اتوافق عليه') : T('اترفض')) + '</span>';
-    return '' +
-      '<li class="item req-item" data-req="' + esc(r.id) + '" data-status="' + esc(r.status) + '">' +
-        '<div class="row">' +
-          '<b>' + esc(unitLabel(r.unit_id)) + '</b>' +
-          '<span class="tag">' + T('اللي طالب') + ': ' + esc(r.requester_name || personName(r.requester_id)) + '</span>' +
-          '<span class="tag">' + esc(dateTimeText(r.created_at)) + '</span>' +
-          statusChip +
-        '</div>' +
-        (r.remind_count ? '<div class="muted" style="font-size:12px">' + T('فكّرك') + ' ' + esc(r.remind_count) + ' ' + T('مرة') + ' · ' + esc(dateTimeText(r.reminded_at)) + '</div>' : '') +
-        (r.status !== 'pending' && (decider || r.decided_at)
-          ? '<div class="muted" style="font-size:12px">' + T('الرد') + ': ' + esc(decider || '—') + ' · ' + esc(dateTimeText(r.decided_at)) + '</div>' : '') +
-        (reason ? '<div class="muted" style="font-size:13px">' + esc(reason) + '</div>' : '') +
-        (opts && opts.decidable
-          ? '<div class="req-reason" style="margin-top:6px">' +
-              '<label for="rr-' + esc(r.id) + '">' + T('سبب الرفض') + ' / ' + T('ملاحظة (اختياري)') + '</label>' +
-              '<textarea id="rr-' + esc(r.id) + '" rows="2" data-req-reason="' + esc(r.id) + '"></textarea>' +
-              '<div class="actions">' +
-                '<button class="primary small" type="button" data-act="decide" data-req-ok="' + esc(r.id) + '">' + T('وافق') + '</button>' +
-                '<button class="ghost small" type="button" data-act="decide" data-req-no="' + esc(r.id) + '">' + T('ارفض') + '</button>' +
-              '</div>' +
-            '</div>'
-          : '') +
-      '</li>';
-  }
-
-  function reqListHtml(key, title, rows, emptyText, decidable) {
-    return '<div class="card" data-list="' + key + '">' +
-      '<div class="dbar"><h2>' + esc(title) + ' <span class="count" data-t="count">' + rows.length + '</span></h2></div>' +
-      (rows.length
-        ? '<ul class="plain">' + rows.map(function (r) { return reqItemHtml(r, { decidable: decidable }); }).join('') + '</ul>'
-        : '<p class="muted">' + esc(emptyText) + '</p>') +
-    '</div>';
-  }
-
-  function paintRequests(host) {
-    var g = reqGroups();
-    host.innerHTML = '' +
-      '<div class="card" id="screen-requests" data-testid="requests-screen">' +
-        '<p class="muted">' + T('طلب رقم صاحب وحدة ريسيل. اللي حاطط الوحدة أو أي مدير يقدر يرد، والرد بيتسجل باسمه ووقته، ومينفعش يتغير بعد كده.') + '</p>' +
-      '</div>' +
-      (S.req.error
-        ? '<div class="card"><p class="msg err">' + esc(missing(S.req.error) ? T('الجدول لسه مش متاح على السيرفر') : errText(S.req.error)) + '</p></div>'
-        : '') +
-      reqListHtml('mine', T('طلباتي'), g.mine, T('مفيش طلبات ليك.'), false) +
-      reqListHtml('waiting', T('مستنية ردك'), g.waiting, T('مفيش طلبات مستنية ردك.'), true) +
-      reqListHtml('answered', T('اللي اترد عليها'), g.answered, T('مفيش طلبات اترد عليها.'), false);
-
-    host.querySelectorAll('[data-act="decide"]').forEach(function (b) {
-      b.addEventListener('click', async function () {
-        var id = b.dataset.reqOk || b.dataset.reqNo;
-        var approve = !!b.dataset.reqOk;
-        var box = host.querySelector('[data-req-reason="' + id + '"]');
-        var reason = box ? String(box.value || '').trim() : '';
-        if (!approve && !reason) {
-          toast(T('اكتب سبب الرفض الأول'), true);
-          if (box) box.focus();
-          return;
-        }
-        var row = host.querySelector('[data-req="' + id + '"]');
-        var buttons = row ? row.querySelectorAll('[data-act="decide"]') : [];
-        Array.prototype.forEach.call(buttons, function (x) { x.disabled = true; });
-        var patch = {
-          status: approve ? 'approved' : 'declined',
-          decided_by: (S.me && S.me.id) || null,
-          decided_by_name: (S.me && (S.me.full_name || S.me.username)) || '',
-          decided_at: new Date().toISOString(),
-          decision_note: reason || null
-        };
-        var r = await sb.from('contact_requests').update(patch)
-          .eq('id', id).eq('status', 'pending').select('id');
-        var err = r.error;
-        if (err && /42501|permission|policy|denied/i.test(String(err.message || '') + String(err.code || ''))) {
-          var rpc = await sb.rpc('crm_decide_request', { p_request_id: id, p_approve: approve });
-          err = rpc.error || null;
-          if (!err) { toast(approve ? T('اتوافق على الطلب') : T('اترفض الطلب')); }
-        }
-        if (err) {
-          Array.prototype.forEach.call(buttons, function (x) { x.disabled = false; });
-          toast(missing(err) ? T('الرد على الريكوست لسه مش متاح على السيرفر') : errText(err), true);
-          return;
-        }
-        if (!r.data || !r.data.length) {
-          Array.prototype.forEach.call(buttons, function (x) { x.disabled = false; });
-          toast(T('الريكوست ده اترد عليه خلاص'), true);
-          S.req.loaded = false;
-          await loadRequests(true);
-          paintRequests(host);
-          return;
-        }
-        toast(approve ? T('اتوافق على الطلب') : T('اترفض الطلب'));
-        S.req.loaded = false;
-        await loadRequests(true);
-        paintRequests(host);
-      });
-    });
-  }
-
-  async function drawRequests(host) {
-    host.innerHTML = '<div class="card"><p class="muted">' + T('لحظة…') + '</p></div>';
-    await loadMe();
-    await loadRequests();
-    paintRequests(host);
-  }
-
-  /* ==========================================================================
-     3. برودكاست — composer, recipient preview, sent list with read marks
-     (LLD 5.5, S-BCAST-01/02/03)
-     LLD is behind here too: crm_send_broadcast is not on the live database, so
-     the send is the two inserts the live app already makes, in the same order,
-     with the same audience values ('all' | 'team' | 'pick'). If the recipient
-     rows fail the broadcast row is taken back out, so a send is never half
-     recorded without saying so.
-     ========================================================================== */
   function bcastScope() {
     var me = (S.me && S.me.id) || '';
     var all = Object.keys(S.bc.people || {}).map(function (k) { return S.bc.people[k]; })
@@ -729,8 +529,10 @@
      recording requirements, and 5.6 designs the map plus a page under each
      node, which app.js already edits. They come back the day a requirement
      and a design section exist for them. */
+  /* 2026-12-30, the owner's ruling: the three request lists are crm-intake.js's
+     (renderReq). This module paints broadcasts only, and render() below hands
+     the requests tab to the module that owns it. */
   var TABS = [
-    ['req', 'الريكوستات'],
     ['bc', 'برودكاست']
   ];
 
@@ -738,7 +540,7 @@
 
   function paintTab(body) {
     var mine = ++paintToken;
-    var run = S.tab === 'req' ? drawRequests : drawBroadcasts;
+    var run = drawBroadcasts;
     var p = run(body);
     if (p && p.then) p.then(function () {
       if (mine !== paintToken) return;   /* a later tab already took the screen */
@@ -752,6 +554,20 @@
     if (!host) return;
     ensureStyle();
     S.lastHost = host;
+    /* app.js still routes the requests rail tab here (dealsMount(body,'req')).
+       2026-12-30: this module no longer paints that screen — crm-intake.js does
+       — so the tab is handed over instead of duplicated. */
+    if (S.tab === 'req') {
+      if (window.CRM_INTAKE && typeof window.CRM_INTAKE.renderInto === 'function') {
+        window.CRM_INTAKE.renderInto(host, 'req');
+        return;
+      }
+      /* assumption: without crm-intake.js loaded there is no request screen to
+         show, because a second copy is what this change removes. */
+      host.innerHTML = '<div class="card"><h1>' + T('الريكوستات') + '</h1><p class="muted">' +
+        T('شاشة الريكوستات في وحدة الاستقبال والتوزيع.') + '</p></div>';
+      return;
+    }
     /* never leave the screen on a tab that is not in TABS */
     if (!TABS.some(function (t) { return t[0] === S.tab; })) S.tab = TABS[0][0];
     host.innerHTML = '<div id="crmdeals-host">' +

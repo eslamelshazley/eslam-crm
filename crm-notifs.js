@@ -207,24 +207,12 @@
 
   window.CRM_NOTIFS = { version: '20261230-01', render: render, refresh: function () { return paint(); } };
 
-  function register() {
-    if (typeof window.CRM_REGISTER_MODULE !== 'function') return false;
-    return window.CRM_REGISTER_MODULE({
-      key: 'notifs',
-      label: T('الإشعارات'),
-      icon: 'bell',
-      scope: 'both',
-      rail: false,
-      render: render
-    });
-  }
-  var tries = 0;
-  function tryRegister() {
-    if (register()) return;
-    tries++;
-    if (tries < 60) setTimeout(tryRegister, 250);
-  }
-  function safeBoot() { try { tryRegister(); } catch (e) { window.__crmNotifsErr = String((e && e.stack) || e); } }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', safeBoot);
-  else safeBoot();
+  /* 2026-12-30: no CRM_REGISTER_MODULE entry. app.js already paints this module
+     into the notifications rail tab (window.CRM_NOTIFS.render at app.js:1244 and
+     7570), so registering it again put the same screen in أدوات as a second
+     entry. One screen, one place: the rail tab. window.CRM_NOTIFS stays the
+     contract the shell reads. */
+  /* nothing runs at boot: render() is the entry point, and the shell calls it
+     from the notifications rail tab. */
+  window.__crmNotifsErr = null;
 })();

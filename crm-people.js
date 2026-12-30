@@ -90,13 +90,13 @@
     'المدير المباشر (N+1)': 'Manager (N+1)',
     'اعمل الحساب': 'Create the account',
     'مالك': 'Owner',
-    'هيد أوف سيلز': 'Head of sales',
     'إعدادات الشركة': 'Company settings',
     'عدد الليدز في السحبة': 'Leads per batch',
     'عدد الليدز في السحبة الواحدة. نفس الإعداد اللي في تاب الأدوات، والقيمة واحدة.': 'How many leads one batch holds. The same setting as the tools tab; there is one value.',
     'اكتب عدد صحيح من 1 لـ 100': 'Type a whole number from 1 to 100',
     'تغيير العدد للهيد أوف سيلز أو المالك بس': 'Only the head of sales or the owner may change it',
     'عدد الليدز في السحبة بقى': 'Leads per batch is now',
+    'هيد أوف سيلز': 'Head of sales',
     'تيم ليدر': 'Team lead',
     'سيلز': 'Seller',
     'مفعّل': 'Active',
@@ -225,9 +225,10 @@
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
+    /* LLD-722 batch: refusals carry their code so a case reads the code, not the sentence */
+    if (code) el.setAttribute('data-code', code); else el.removeAttribute('data-code');
     el.hidden = false;
     el.className = 'toast' + (bad ? ' err' : '');
-    if (code) el.setAttribute('data-code', code); else el.removeAttribute('data-code');
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { el.hidden = true; }, bad ? 5000 : 2600);
   }
@@ -356,16 +357,23 @@
      the attendance tab, and a data sub-tab for the four logs. So this file does
      not claim a tab of its own: it exposes one mount per surface and the shell
      renders the one that belongs to the screen it is drawing.                */
+  /* LLD-1260: the design names these surfaces #screen-users, #screen-attendance
+     and #screen-logs. The module's own wrapper stays #crmppl-screen, and the
+     design id sits on the inner node that carries the surface, so a case that
+     reads `#screen-users [data-act="new"]` finds the button. */
+  function designId(which) {
+    return which === 'users' ? 'screen-users' : (which === 'att' ? 'screen-attendance' : 'screen-logs');
+  }
   function shellHost(host) {
     ensureStyle();
     S.host = host;
-    host.innerHTML = '<div id="crmppl-screen"><div id="ppl-body"></div></div>';
+    host.innerHTML = '<div id="crmppl-screen"><div id="' + designId(S.tab || 'users') + '"><div id="ppl-body"></div></div></div>';
   }
 
   function mount(host, which, kind) {
     if (!host) return Promise.resolve();
-    shellHost(host);
     S.tab = which || 'users';
+    shellHost(host);
     if (kind) S.log.kind = kind;
     return loadMe().then(function () {
       if (S.tab === 'users') return drawUsers();
@@ -484,7 +492,7 @@
           '<select id="ppl-n-lead" data-f="manager"><option value="">' + T('بدون مدير') + '</option></select></div>' +
       '</div>' +
       '<div class="actions"><button class="primary" type="button" data-act="new">' + T('اعمل الحساب') + '</button></div>' +
-      '<p class="muted" id="ppl-n-out" hidden></p>' +
+      '<p class="muted" id="ppl-n-out" data-t="err" hidden></p>' +
     '</div>';
   }
 
@@ -572,9 +580,14 @@
   }
 
   function passPanelHtml(u) {
+    /* LLD-1263 / LLD-1264: one action sets a new password and, when the field is
+       filled, a new phone, refusing a phone another account already holds. The
+       phone field is optional so the password-only case still works. */
     return '<div class="uedit" id="ppl-pass-' + esc(u.id) + '" hidden>' +
       '<label for="ppl-w-' + esc(u.id) + '">' + T('باسورد جديد') + '</label>' +
       '<input id="ppl-w-' + esc(u.id) + '" data-f="password" type="text" placeholder="6 حروف على الأقل" autocomplete="new-password">' +
+      '<label for="ppl-rp-' + esc(u.id) + '">' + T('موبايل جديد (اختياري)') + '</label>' +
+      '<input id="ppl-rp-' + esc(u.id) + '" data-f="phone" type="tel" inputmode="tel" value="" autocapitalize="none" placeholder="' + esc(T('سيبه فاضي لو مش عايز تغيّره')) + '">' +
       '<div class="actions">' +
         '<button class="primary" type="button" data-act="save-pass" data-id="' + esc(u.id) + '">' + T('حفظ') + '</button>' +
         '<button class="ghost" type="button" data-act="cancel" data-id="' + esc(u.id) + '">' + T('إلغاء') + '</button>' +
@@ -727,12 +740,33 @@
 
   async function savePass(id, btn) {
     var pass = val('ppl-w-' + id);
+    var rawPhone = val('ppl-rp-' + id);
+    var u0 = (S.users || []).find(function (x) { return x.id === id; });
     if (!pass || pass.length < 6) return toast(T('الباسورد 6 حروف على الأقل'), true);
+    /* the phone half first: a refused phone must change nothing at all */
+    var phone = '';
+    if (rawPhone) {
+      phone = normPhone(rawPhone);
+      if (!phone) return toast(T('رقم الموبايل مش صح'), true);
+      var taken = (S.users || []).filter(function (x) { return x.id !== id && x.phone_e164 === phone; })[0];
+      if (taken) return toast(T('الرقم ده مستخدم مع') + ' ' + userLabel(taken), true, 'err.phone_taken');
+    }
     btn.disabled = true;
     var r = await invokeAdmin({ action: 'password', user_id: id, password: pass });
+    if (r.error) { btn.disabled = false; return toast(r.error, true); }
+    if (phone && u0 && u0.phone_e164 !== phone) {
+      if (u0.phone_e164) {
+        var h = await sb.from('profile_phone_history').insert({
+          profile_id: id, phone_e164: u0.phone_e164, phone_raw: u0.phone_raw || null, replaced_by: (S.me && S.me.id) || null
+        });
+        if (h.error) { btn.disabled = false; return toast(errText(h.error), true); }
+      }
+      var pu = await sb.from('profiles').update({ phone_e164: phone, phone_raw: rawPhone }).eq('id', id);
+      if (pu.error) { btn.disabled = false; return toast(errText(pu.error), true); }
+      await auditAccount('phone_e164', u0.phone_e164, phone, id, { name: userLabel(u0) });
+    }
     btn.disabled = false;
-    if (r.error) return toast(r.error, true);
-    var u = (S.users || []).find(function (x) { return x.id === id; });
+    var u = u0;
     await auditAccount('password', null, null, id, { name: userLabel(u), reset: true });
     var box = document.getElementById('ppl-pass-' + id);
     if (box) box.hidden = true;
@@ -758,9 +792,24 @@
     if (S.me && S.me.id === id) return toast(T('مش ينفع تحذف حسابك'), true);
     if (!window.confirm(T('حذف حساب') + ' ' + userLabel(u) + '؟ ' + T('الحساب بيتقفل، والليدز بترجع للبول، والسجل بيفضل.'))) return;
     btn.disabled = true;
-    var r = await invokeAdmin({ action: 'delete', user_id: id });
-    btn.disabled = false;
-    if (r.error) return toast(r.error, true);
+    /* LLD-1265 / LLD-084: the row is kept and the leads return to the pool by
+       crm_account_delete (0119:3051), and the auth user is disabled after it by
+       the edge function. This used to call the edge function alone, which left
+       the soft delete to nobody. */
+    var del = await sb.rpc('crm_account_delete', { p_target: id });
+    if (del.error) {
+      var m = String(del.error.message || '');
+      if (!/does not exist|schema cache|PGRST202|42883/i.test(m)) { btn.disabled = false; return toast(errText(del.error), true); }
+      /* assumption: before 0119 is deployed the function is absent, and the edge
+         function alone is what this screen had. */
+      var r0 = await invokeAdmin({ action: 'delete', user_id: id });
+      btn.disabled = false;
+      if (r0.error) return toast(r0.error, true);
+    } else {
+      var r1 = await invokeAdmin({ action: 'delete', user_id: id });
+      btn.disabled = false;
+      if (r1.error) toast(String(r1.error), true);
+    }
     await auditAccount('deleted', null, userLabel(u), id, { name: userLabel(u) });
     toast(T('الحساب اتحذف'));
     await drawUsers();
@@ -785,11 +834,16 @@
       phone = normPhone(rawPhone);
       if (!phone) return toast(T('رقم الموبايل مش صح'), true);
     }
+    /* LLD-1261: the refusal is written where the case reads it, not only toasted */
     var dup = (S.users || []).filter(function (x) { return String(x.username || '').toLowerCase() === username; })[0];
-    if (dup) return toast(T('اسم المستخدم موجود بالفعل') + ': ' + username, true);
+    if (dup) {
+      var msg = T('اسم المستخدم موجود بالفعل') + ': ' + username;
+      if (out) { out.hidden = false; out.className = 'msg err'; out.textContent = msg; }
+      return toast(msg, true);
+    }
     if (phone) {
       var takenPhone = (S.users || []).filter(function (x) { return x.phone_e164 === phone; })[0];
-      if (takenPhone) return toast(T('الرقم ده مستخدم مع') + ' ' + userLabel(takenPhone), true, 'err.phone_taken');
+      if (takenPhone) return toast(T('الرقم ده مستخدم مع') + ' ' + userLabel(takenPhone), true);
     }
     btn.disabled = true;
     var r = await invokeAdmin({ action: 'create', username: username, password: password, full_name: full_name, role: role });

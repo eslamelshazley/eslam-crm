@@ -181,7 +181,7 @@
     host.querySelector('[data-act="close"]').addEventListener('click', function () { close(); });
   }
 
-  /* ---- mounting: the same strip above البيانات the freelancer module uses --- */
+  /* ---- mounting: a strip above البيانات, beside the freelancer module's ----- */
   function paneEl() { return document.querySelector('.pane .panel'); }
 
   function ensureStyle() {
@@ -204,15 +204,23 @@
     if (!host) return;
     var pane = paneEl();
     if (!pane) return;
+    /* 2026-12-30: #crmfree-data-strip has one owner, crm-freelancers.js. This
+       module used to recreate it when the freelancer module had not painted it
+       yet, so two modules wrote one DOM id and one of them could delete the
+       other's strip. It now borrows that strip when it is there and otherwise
+       brings its own, under its own id. */
     var box = document.getElementById('crmfree-data-strip');
-    if (!box || !document.body.contains(box) || box.parentNode !== pane) {
-      /* the freelancer module owns that strip when it is loaded; if it is not,
-         this module brings its own so the screen is still reachable. */
-      box = document.createElement('div');
-      box.id = 'crmfree-data-strip';
-      box.className = 'card leads-nav';
-      box.innerHTML = '<div class="sub-tabs crmfree-strip"></div>';
-      pane.insertBefore(box, pane.firstChild);
+    if (box && (!document.body.contains(box) || box.parentNode !== pane)) box = null;
+    if (!box) {
+      box = document.getElementById('crmlog-strip');
+      if (!box || !document.body.contains(box) || box.parentNode !== pane) {
+        if (box) box.remove();
+        box = document.createElement('div');
+        box.id = 'crmlog-strip';
+        box.className = 'card leads-nav';
+        box.innerHTML = '<div class="sub-tabs crmfree-strip"></div>';
+        pane.insertBefore(box, pane.firstChild);
+      }
     }
     var strip = box.querySelector('.sub-tabs');
     if (!strip) return;
@@ -241,7 +249,7 @@
       pane.appendChild(host);
     }
     Array.prototype.forEach.call(pane.children, function (el) {
-      var keep = el === host || el.id === 'crmfree-data-strip' || el.classList.contains('leads-nav');
+      var keep = el === host || el.id === 'crmfree-data-strip' || el.id === 'crmlog-strip' || el.classList.contains('leads-nav');
       if (!keep) el.style.display = 'none';
     });
     S.open = true;

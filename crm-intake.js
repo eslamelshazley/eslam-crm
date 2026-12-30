@@ -303,6 +303,21 @@
     await render();
   }
 
+  /* 2026-12-30: another module can hand this one a screen. crm-deals.js owns the
+     broadcasts tab and app.js still routes the requests rail tab through it, so
+     it calls renderInto(host, 'req') instead of painting a second copy of the
+     three lists over the same contact_requests rows. */
+  async function renderInto(host, view) {
+    if (!host) return;
+    HOST = host;
+    await loadMe();
+    if (!S.me) { toast(T('محتاج تسجيل دخول'), true); return; }
+    if (view) S.view = view;
+    var allowed = { import: boss(), dist: manager(), dnd: boss(), resale: true, req: true, bcast: true };
+    if (!allowed[S.view]) S.view = 'req';
+    await render();
+  }
+
   /* ------------------------------------------------------- the design's words
      Every function in the design refuses with `refused:<code>`, and i18n.js
      holds err.<code> for it. The strings below are the Arabic values the LLD
@@ -1231,7 +1246,7 @@
       var o = d.owned[s.id] || 0;
       var cap = capOf(s, d.capDefault);
       var over = o >= cap;
-      return '<tr data-ci-work="' + esc(s.id) + '">' +
+      return '<tr data-ci-work="' + esc(s.id) + '" data-t="load">' +
         '<td>' + esc(s.full_name || s.username || '') + (over ? ' <span class="chip mini dnc">' + T('على السقف') + '</span>' : '') + '</td>' +
         '<td><b>' + num(o) + '</b></td>' +
         '<td>' + num(d.openBatches[s.id] || 0) + '</td>' +
@@ -1246,18 +1261,49 @@
       .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count', { count: 'exact' })
       .is('owner_id', null).order('entered_at', { ascending: false }).limit(500);
     var un = unR.data || [];
+    /* LLD-932 / O-DIST-01.R1: a bucket is a source, not an age. One per list
+       that still holds an unassigned lead, one per campaign label that still
+       holds one, one «إدخال يدوي» for a lead with neither, and one «رجع من
+       البول» for a lead with pull_count > 0. This used to bucket by list_id
+       only, so a campaign lead and a returned lead both fell into «بدون لستة». */
+    if (!S.labels.length) { try { await loadLabels(); } catch (e) {} }
+    var campById = {};
+    (S.labels || []).forEach(function (l) { if (l.kind === 'campaign') campById[l.id] = l.name; });
+    var campOf = {};
+    if (un.length && Object.keys(campById).length) {
+      var unIds = un.map(function (l) { return l.id; });
+      for (var ci = 0; ci < unIds.length; ci += 200) {
+        try {
+          var lr = await sb.from('lead_labels').select('lead_id, label_id').in('lead_id', unIds.slice(ci, ci + 200));
+          (lr.data || []).forEach(function (x) {
+            if (!campOf[x.lead_id] && campById[x.label_id]) campOf[x.lead_id] = campById[x.label_id];
+          });
+        } catch (e) { /* the bucket falls back to list/manual, never a wrong label */ }
+      }
+    }
+    var bucketOf = function (l) {
+      if (l.list_id) return 'list:' + l.list_id;
+      if (campOf[l.id]) return 'camp:' + campOf[l.id];
+      if (Number(l.pull_count || 0) > 0) return 'returned';
+      return 'manual';
+    };
     var buckets = {};
     un.forEach(function (l) {
-      var k = l.list_id || 'none';
+      var k = bucketOf(l);
       if (!buckets[k]) buckets[k] = [];
       buckets[k].push(l);
     });
     var bucketKeys = Object.keys(buckets).sort(function (a, b) { return buckets[b].length - buckets[a].length; });
     var shown = st.bucket === 'all' ? un : (buckets[st.bucket] || []);
 
+    var bucketName = function (k) {
+      if (k.indexOf('list:') === 0) return d.listName[k.slice(5)] || k.slice(5);
+      if (k.indexOf('camp:') === 0) return k.slice(5) + ' · ' + T('حملة');
+      if (k === 'returned') return T('رجع من البول');
+      return T('إدخال يدوي');
+    };
     var bucketTabs = [['all', T('الكل') + ' (' + (unR.count === null ? un.length : unR.count) + ')']].concat(bucketKeys.map(function (k) {
-      var nm = k === 'none' ? T('بدون لستة') : (d.listName[k] || k);
-      return [k, nm + ' (' + buckets[k].length + ')'];
+      return [k, bucketName(k) + ' (' + buckets[k].length + ')'];
     }));
 
     var rowsHtml = shown.map(function (l) {
@@ -1266,7 +1312,7 @@
         '<span class="dwho"><span class="dname">' + esc(l.full_name || T('بدون اسم')) + '</span>' +
         '<span class="dphone">' + esc(l.phone_e164 || '') + (l.project ? ' · ' + esc(l.project) : '') + '</span></span>' +
         '<span class="dchips">' +
-          (l.list_id ? '<span class="chip mini">' + esc(d.listName[l.list_id] || '') + '</span>' : '<span class="chip mini">' + T('بدون لستة') + '</span>') +
+          '<span class="chip mini">' + esc(bucketName(bucketOf(l))) + '</span>' +
           (l.is_dnc ? '<span class="chip mini dnc">DND</span>' : '') +
           pullChip(l.pull_count) +
           '<span class="chip mini">' + day(l.entered_at) + '</span>' +
@@ -1305,6 +1351,7 @@
     var selCount = Object.keys(st.sel).filter(function (k) { return st.sel[k]; }).length;
 
     body.innerHTML =
+      '<div id="screen-dist">' +
       '<div class="card">' +
         '<h2>' + T('شغل السيلز قبل ما توزّع') + '</h2>' +
         '<p class="muted">' + T('تلات أرقام منفصلة لكل سيلز: ليدز معاه، باتشات مفتوحة، ومتابعات متأخرة. السقف بيتحدد لكل سيلز لوحده — الافتراضي ') + d.capDefault + '.</p>' +
@@ -1325,7 +1372,7 @@
           '<span id="ci-selcount">' + selCount + ' ' + T('محدد') + '</span>' +
           '<label class="dist-all"><input type="checkbox" id="ci-all"> ' + T('اختار الكل') + '</label>' +
           sellerSelect('ci-dist-target', st.target, T('حوّل لـ…')) +
-          '<button class="ghost small" type="button" id="ci-route">' + T('حوّل') + '</button>' +
+          '<button class="ghost small" type="button" id="ci-route" data-act="reassign">' + T('حوّل') + '</button>' +
           '<button class="ghost small" type="button" id="ci-pool">' + T('رجّع للبول') + '</button>' +
         '</div>' +
         '<p class="muted">' + T('الحماية اللي هنا فحص في الشاشة: السيلز اللي على السقف مش بياخد ليدز، والليد اللي بقى مع حد تاني مش بيتحرك. المنع النهائي في الداتابيز لسه مش منزل.') + '</p>' +
@@ -1342,7 +1389,8 @@
         mineHtml +
         '<label for="ci-dist-reason">' + T('السبب') + '</label>' +
         '<input id="ci-dist-reason" type="text" value="' + esc(st.reason || '') + '" placeholder="سيلز خرج / أجازة / ليدز قديمة">' +
-        '<p class="muted" id="ci-move-preview">' + selCount + ' ' + T('ليد هيتحرك') + '</p>' +
+        '<p class="muted" id="ci-move-preview" data-t="move-count">' + selCount + ' ' + T('ليد هيتحرك') + '</p>' +
+      '</div>' +
       '</div>';
 
     /* ---- bind ---- */
@@ -2240,6 +2288,7 @@
   window.CRM_INTAKE = {
     version: '20261230-01',
     open: function (view) { return open(view); },
+    renderInto: function (host, view) { return renderInto(host, view); },
     close: function () { if (!MOUNTED_BY_SHELL) legacyClose(); },
     refresh: function () { return loadMe(true).then(function () { if (HOST) return render(); }); },
     view: function () { return S.view; }

@@ -1,5 +1,5 @@
 /* ============================================================================
-   crm-freelancers.js  -  the freelancer module and the closed-deals tab
+   crm-freelancers.js  -  the freelancer module
    ----------------------------------------------------------------------------
    Requirements this file serves:
      O-FREE-01.R1  the register: add, change, deactivate; owner or HOS only
@@ -10,18 +10,23 @@
      O-FREE-06.R1  a freelancer is never a user
      S-DEAL-01.R1  one sale per lead, created only by crm_create_sale
      S-DEAL-01.R2  the split is the owner's or the head of sales', recorded
-     S-DEAL-02.R1  corrections to a sale; source seller and freelancer fixed
-     S-DEAL-02.R2  a team lead sees the split and cannot change it
+     S-DEAL-01/02   the closed-deals tab and its corrections USED TO LIVE HERE.
+                   2026-12-30, the owner's ruling: crm-deals-resale.js owns that
+                   screen (it registers as its own module), so this file no
+                   longer paints a second one. Nothing that is still here writes
+                   a sale: the register, the statement and the add-form hook read
+                   and write freelancers only.
 
-   It mounts itself. It does not touch app.js: it adds two sub-tabs to the
-   pipeline strip, paints its own screen into the current pane, and calls the
-   database through the functions migration 99 created. Every number it shows
+   It mounts itself. It does not touch app.js: it adds one sub-tab to the
+   pipeline strip and a strip above البيانات, paints its own screen into the
+   current pane, and calls the database through the functions migration 99
+   created. Every number it shows
    is read back from the database, never computed here except the net, which
    is the same subtraction the functions return.
 
    Public surface: window.CRM_FREE
      .refresh()                     re-check the role and re-inject the tabs
-     .open('closed'|'freelancers')  open a screen
+     .open('freelancers')           open the register screen
      .close()                       close it
      .freelancerSelectHtml(prefix)  a <select> of the register, for the add form
      .setLeadFreelancer(leadId, id) the add-form hook; returns the RPC result
@@ -238,170 +243,9 @@
     return S.me;
   }
 
-  /* ------------------------------------------------------------------------
-     Closed deals (S-DEAL-01, S-DEAL-02): a view and correction surface over
-     the sale rows crm_create_sale wrote. It never creates one.
-     --------------------------------------------------------------------- */
-  async function loadClosed() {
-    var res = await sb.from('sales').select('*')
-      .order('sale_date', { ascending: false })
-      .order('created_at', { ascending: false })
-      .limit(300);
-    if (res.error) return { error: res.error };
-    var sales = res.data || [];
-    var leadIds = [], unitIds = [];
-    sales.forEach(function (s) {
-      if (s.lead_id) leadIds.push(s.lead_id);
-      if (s.unit_id) unitIds.push(s.unit_id);
-    });
-    var leads = new Map(), units = new Map();
-    if (leadIds.length) {
-      var l = await sb.from('leads').select('id, full_name, phone_e164, owner_id').in('id', leadIds);
-      (l.data || []).forEach(function (x) { leads.set(x.id, x); });
-    }
-    if (unitIds.length) {
-      var u = await sb.from('resale_units').select('id, code, title').in('id', unitIds);
-      (u.data || []).forEach(function (x) { units.set(x.id, x); });
-    }
-    if (!S.sellers.size) {
-      var p = await sb.from('profiles').select('id, full_name, username, role_code');
-      (p.data || []).forEach(function (x) { S.sellers.set(x.id, x.full_name || x.username || ''); });
-    }
-    var fls = await sb.from('freelancers').select('id, name, term_kind, term_value');
-    var fl = new Map();
-    (fls.data || []).forEach(function (x) { fl.set(x.id, x); });
-    return { sales: sales, leads: leads, units: units, fl: fl };
-  }
-
-  function sellerName(id) { return id ? (S.sellers.get(id) || '—') : '—'; }
-
-  function closedRow(s, d) {
-    var lead = d.leads.get(s.lead_id) || {};
-    var unit = d.units.get(s.unit_id) || null;
-    var f = s.freelancer_id ? d.fl.get(s.freelancer_id) : null;
-    var net = Number(s.amount || 0) - Number(s.commission_closing || 0)
-            - Number(s.commission_source || 0) - Number(s.freelancer_commission || 0);
-    var wide = isWide();
-    var canFix = wide || s.closing_seller_id === (S.me && S.me.id) || lead.owner_id === (S.me && S.me.id);
-    return '' +
-      '<tr data-sale="' + esc(s.id) + '" data-testid="deals-row">' +
-        '<td' + LTR() + '>' + day(s.sale_date) + '</td>' +
-        '<td>' + esc(lead.full_name || '—') + '</td>' +
-        '<td>' + esc(unit ? (unit.code || unit.title || '') : '—') + '</td>' +
-        '<td data-t="amount"' + LTR() + '>' + money(s.amount) + '</td>' +
-        '<td>' + esc(sellerName(s.closing_seller_id)) + '</td>' +
-        '<td data-t="source-seller">' + esc(sellerName(s.source_seller_id)) + '</td>' +
-        '<td data-t="split"' + LTR() + '>' + pct(s.split_pct_closing) + ' / ' + pct(s.split_pct_source) + '</td>' +
-        '<td' + LTR() + '>' + money(s.commission_closing) + '</td>' +
-        '<td' + LTR() + '>' + money(s.commission_source) + '</td>' +
-        '<td>' + (f ? esc(f.name) : '—') + '</td>' +
-        '<td data-t="freelancer-commission"' + LTR() + '>' + money(s.freelancer_commission) + '</td>' +
-        '<td data-t="net-company"' + LTR() + '>' + money(net) + '</td>' +
-        '<td>' + (canFix ? '<button type="button" class="ghost small" data-act="fix" data-testid="deal-edit" data-sale="' + esc(s.id) + '">' + T('تعديل') + '</button>' : '') + '</td>' +
-      '</tr>';
-  }
-
-  function fixForm(s, d) {
-    var lead = d.leads.get(s.lead_id) || {};
-    var wide = isWide();
-    var sellers = [];
-    S.sellers.forEach(function (name, id) { sellers.push({ id: id, name: name }); });
-    sellers.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
-    return '' +
-      '<div class="card">' +
-      '<div class="row">' +
-        '<div><label>' + T('العميل') + '</label><input data-f="client" value="' + esc(lead.full_name || '') + '"></div>' +
-        '<div><label>' + T('قيمة البيع') + '</label><input data-f="amount" type="number" min="1" step="0.01" value="' + esc(s.amount) + '"></div>' +
-      '</div>' +
-      '<div class="row">' +
-        '<div><label>' + T('تاريخ البيع') + '</label><input data-f="sale-date" type="date" value="' + esc(String(s.sale_date || '').slice(0, 10)) + '"></div>' +
-        '<div><label>' + T('اللي قفل') + '</label><select data-f="closing-seller">' +
-          sellers.map(function (x) {
-            return '<option value="' + esc(x.id) + '"' + (x.id === s.closing_seller_id ? ' selected' : '') + '>' + esc(x.name) + '</option>';
-          }).join('') + '</select></div>' +
-      '</div>' +
-      (wide ? '<div class="row"><div><label>' + T('نسبة اللي قفل (%)') + '</label>' +
-        '<input data-f="split" type="number" min="0" max="100" step="0.01" value="' + esc(s.split_pct_closing) + '"></div></div>' : '') +
-      '<p class="muted">' + T('مصدر الليد والفريلانسر ثابتين') + ': ' + T('مش بيتغيروا من هنا.') + '</p>' +
-      '<div class="actions">' +
-        '<button type="button" class="primary small" data-act="save-sale" data-sale="' + esc(s.id) + '">' + T('حفظ التعديل') + '</button>' +
-        (wide ? '<button type="button" class="ghost small" data-act="save-split" data-sale="' + esc(s.id) + '">' + T('حفظ النسبة') + '</button>' : '') +
-        '<button type="button" class="ghost small" data-act="cancel-fix">' + T('إلغاء') + '</button>' +
-      '</div>' +
-      '<p class="msg" data-out hidden></p>' +
-      '</div>';
-  }
-
   function wireClose(host) {
     host.querySelectorAll('[data-act="close-screen"]').forEach(function (b) {
       b.addEventListener('click', function () { close(); });
-    });
-  }
-
-  async function renderClosed(host) {
-    host.innerHTML = '<div class="card"><p class="muted">' + T('بيجيب البيعات') + '…</p></div>';
-    var d = await loadClosed();
-    if (d.error) { host.innerHTML = '<div class="card"><p class="msg err">' + esc(errText(d.error)) + '</p></div>'; return; }
-    if (!d.sales.length) {
-      host.innerHTML = '<div class="card"><h2>' + T('البيع اتقفل') + '</h2><p class="muted">' + T('مفيش بيعات لسه.') + '</p></div>';
-      return;
-    }
-    var total = d.sales.reduce(function (a, s) { return a + Number(s.amount || 0); }, 0);
-    var flTotal = d.sales.reduce(function (a, s) { return a + Number(s.freelancer_commission || 0); }, 0);
-    host.innerHTML = '' +
-      '<div class="card">' +
-        '<h2>' + T('البيع اتقفل') + '</h2>' +
-        '<div class="dbar"><div class="tag"><b>' + d.sales.length + '</b> ' + T('بيعة') + '</div>' +
-        '<button type="button" class="ghost small" data-act="close-screen">' + T('رجوع') + '</button>' +
-        '<div class="tag">' + T('إجمالي') + ' <b>' + money(total) + '</b></div>' +
-        '<div class="tag">' + T('عمولات فريلانسرز') + ' <b>' + money(flTotal) + '</b></div></div>' +
-        '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
-          '<th>' + T('التاريخ') + '</th><th>' + T('العميل') + '</th><th>' + T('الوحدة') + '</th><th>' + T('القيمة') + '</th><th>' + T('اللي قفل') + '</th>' +
-          '<th>' + T('مصدر الليد') + '</th><th>' + T('النسبة') + '</th><th>' + T('عمولة اللي قفل') + '</th><th>' + T('عمولة المصدر') + '</th>' +
-          '<th>' + T('الفريلانسر') + '</th><th>' + T('عمولة الفريلانسر') + '</th><th>' + T('الباقي للشركة') + '</th><th></th>' +
-        '</tr></thead><tbody>' +
-        d.sales.map(function (s) { return closedRow(s, d); }).join('') +
-        '</tbody></table></div>' +
-        '<div data-slot="fix"></div>' +
-      '</div>';
-
-    wireClose(host);
-    host.querySelectorAll('[data-act="fix"]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var id = b.getAttribute('data-sale');
-        var s = d.sales.filter(function (x) { return x.id === id; })[0];
-        var slot = host.querySelector('[data-slot="fix"]');
-        if (!slot || !s) return;
-        slot.innerHTML = fixForm(s, d);
-        slot.scrollIntoView({ block: 'nearest' });
-        var tr = slot;
-        var out = tr.querySelector('[data-out]');
-        var val = function (k) { var el = tr.querySelector('[data-f="' + k + '"]'); return el ? el.value : null; };
-        tr.querySelector('[data-act="cancel-fix"]').addEventListener('click', function () { slot.innerHTML = ''; });
-        tr.querySelector('[data-act="save-sale"]').addEventListener('click', async function () {
-          var btn = this; btn.disabled = true; btn.textContent = T('بيحفظ') + '…';
-          var r = await sb.rpc('crm_update_sale', {
-            p_sale_id: id,
-            p_amount: Number(val('amount')) || null,
-            p_sale_date: val('sale-date') || null,
-            p_closing_seller: val('closing-seller') || null,
-            p_client_name: val('client') || null
-          });
-          btn.disabled = false; btn.textContent = T('حفظ التعديل');
-          if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r.error); return; }
-          toast(T('التعديل اتحفظ'));
-          renderClosed(host);
-        });
-        var splitBtn = tr.querySelector('[data-act="save-split"]');
-        if (splitBtn) splitBtn.addEventListener('click', async function () {
-          var btn = this; btn.disabled = true; btn.textContent = T('بيحفظ') + '…';
-          var r = await sb.rpc('crm_set_sale_split', { p_sale_id: id, p_split_pct_closing: Number(val('split')) });
-          btn.disabled = false; btn.textContent = T('حفظ النسبة');
-          if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r.error); return; }
-          toast(T('النسبة اتغيرت واتسجلت'));
-          renderClosed(host);
-        });
-      });
     });
   }
 
@@ -629,18 +473,12 @@
     injectDataEntry();
     var strip = tabStrip();
     if (!strip || !S.role) return;
-    /* the strip is not scrollable in the light theme, so two more tabs would
+    /* the strip is not scrollable in the light theme, so one more tab would
        push the page wider than the phone. One id-scoped rule makes it scroll. */
     strip.classList.add('crmfree-strip');
-    if (!strip.querySelector('[data-sub="closed"]')) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sub-tab';
-      b.setAttribute('data-sub', 'closed');
-      b.setAttribute('data-crmfree', 'closed');
-      b.textContent = T('البيع اتقفل');
-      strip.appendChild(b);
-    }
+    /* 2026-12-30: the closed-deals tab is crm-deals-resale.js's. This file used
+       to inject [data-sub="closed"] here as well, so the same screen had two
+       owners and two writers on `sales`. Removed on the owner's ruling. */
     if (isWide() && !strip.querySelector('[data-sub="freelancers"]')) {
       var f = document.createElement('button');
       f.type = 'button';
@@ -679,7 +517,8 @@
   function injectDataEntry() {
     var host = document.getElementById('data-table');
     var box = document.getElementById('crmfree-data-strip');
-    if (!S.role || !host) { if (box) box.remove(); return; }
+    /* the strip carries one button now, so it only exists for a wide role */
+    if (!S.role || !host || !isWide()) { if (box) box.remove(); return; }
     var pane = paneEl();
     if (!pane) return;
     if (!box || !document.body.contains(box) || box.parentNode !== pane) {
@@ -692,8 +531,7 @@
     }
     var strip = box.querySelector('.sub-tabs');
     if (!strip) return;
-    addBtn(strip, 'closed', T('البيع اتقفل'));
-    if (isWide()) addBtn(strip, 'freelancers', T('الفريلانسرز'));
+    addBtn(strip, 'freelancers', T('الفريلانسرز'));
   }
 
   var STYLE = '#crmfree-screen button.primary,#crmfree-screen button.ghost{width:auto;min-width:110px;padding-inline:14px}' +
@@ -735,10 +573,11 @@
       var keep = el === host || el.classList.contains('leads-nav') || el.id === 'crmfree-data-strip';
       if (!keep) el.style.display = 'none';
     });
+    /* the only view this module owns; 'closed' belongs to crm-deals-resale.js */
+    if (view !== 'freelancers') view = 'freelancers';
     S.view = view;
     markTab(view);
-    if (view === 'closed') await renderClosed(host);
-    else if (view === 'freelancers') await renderFreelancers(host);
+    await renderFreelancers(host);
   }
 
   function close() {
@@ -779,7 +618,7 @@
   function applyLang() {
     document.querySelectorAll('[data-crmfree]').forEach(function (b) {
       var k = b.getAttribute('data-crmfree');
-      b.textContent = T(k === 'closed' ? 'البيع اتقفل' : 'الفريلانسرز');
+      b.textContent = T('الفريلانسرز');
     });
     if (S.view && document.getElementById('crmfree-screen')) open(S.view);
   }

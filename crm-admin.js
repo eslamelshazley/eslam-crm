@@ -228,8 +228,12 @@
   function rangeBounds(key, from, to) {
     var today = cairoYmd(new Date());
     if (key === 'today') return { from: ymdStart(today), to: ymdStart(ymdAdd(today, 1)), label: T('النهاردة') };
-    if (key === '7') return { from: ymdStart(ymdAdd(today, -6)), to: ymdStart(ymdAdd(today, 1)), label: T('آخر 7 أيام') };
-    if (key === '30') return { from: ymdStart(ymdAdd(today, -29)), to: ymdStart(ymdAdd(today, 1)), label: T('آخر 30 يوم') };
+    /* LLD-954 / O-KPI-01.R1: today starts at midnight in Cairo, and the 7 and 30
+       day windows count back from NOW rather than from a calendar week or from
+       today's midnight. This used to count calendar days, which made the KPI
+       screen's "7" mean 168 hours on the team screen and up to 8 days here. */
+    if (key === '7') return { from: new Date(Date.now() - 7 * 86400000).toISOString(), to: new Date().toISOString(), label: T('آخر 7 أيام') };
+    if (key === '30') return { from: new Date(Date.now() - 30 * 86400000).toISOString(), to: new Date().toISOString(), label: T('آخر 30 يوم') };
     var f = from || ymdAdd(today, -6), t2 = to || today;
     return { from: ymdStart(f), to: ymdStart(ymdAdd(t2, 1)), label: f + ' → ' + t2, fromYmd: f, toYmd: t2 };
   }
@@ -515,12 +519,27 @@
       tile('محدش سحبهم', num(F.poolWait.neverPulled), 'admin-over-never-pulled') +
       tile('محدش كلمهم', num(F.poolWait.neverCalled), 'admin-over-never-called') + '</div>');
 
+    /* LLD-1173 / LLD-724: the five cases the design names, each a [data-case] with
+       its own count, the rows it has, and its own empty state. Three of the five
+       carry rows (late follow-ups, sellers with no calls today, leads never
+       pulled); the two that need a per-row read this screen does not make are
+       counts, and they say so instead of showing an empty list. */
+    var exc = F.exceptions || {};
+    var caseBlock = function (key, title, count, body) {
+      return '<div data-case="' + key + '" style="margin:0 0 10px">' +
+        '<p class="muted" style="margin:0 0 6px">' + esc(T(title)) + ': ' + num(count) + '</p>' +
+        (body || '<p class="muted">' + T('مفيش') + '</p>') + '</div>';
+    };
     html += card('الاستثناءات',
-      '<p class="muted" style="margin:0 0 6px">' + T('متابعات متأخرة') + ': ' + num(F.exceptions.late.length) + '</p>' +
-      tableHtml(['الليد', 'البائع', 'الوقت'], F.exceptions.late.slice(0, 15), 'admin-exceptions-late') +
-      '<p class="muted" style="margin:8px 0 6px">' + T('بائعين من غير مكالمات النهاردة') + ': ' + num(F.exceptions.silent.length) + '</p>' +
-      (F.exceptions.silent.length ? '<ul class="xlist">' + F.exceptions.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="muted">' + T('مفيش بيانات') + '</p>') +
-      '<p class="muted" style="margin:8px 0 6px">' + T('ميتنجز فاتت من غير تسجيل') + ': ' + num(F.exceptions.pastMeetings) + ' · ' + T('باتشات مفتوحة أطول من') + ' ' + F.exceptions.lockHours + 'h: ' + num(F.exceptions.longOpen) + '</p>',
+      caseBlock('late', 'متابعات متأخرة', (exc.late || []).length,
+        (exc.late || []).length ? tableHtml(['الليد', 'البائع', 'الوقت'], exc.late.slice(0, 15), 'admin-exceptions-late') : '') +
+      caseBlock('silent', 'بائعين من غير مكالمات النهاردة', (exc.silent || []).length,
+        (exc.silent || []).length ? '<ul class="xlist">' + exc.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
+      caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0, '') +
+      caseBlock('past-meetings', 'ميتنجز فاتت من غير تسجيل', exc.pastMeetings || 0,
+        '<p class="muted">' + T('العدد بس') + ' · ' + T('الشاشة مش بتقرا صفوف الحالة دي') + '</p>') +
+      caseBlock('long-open', 'باتشات مفتوحة أطول من ' + (exc.lockHours || 0) + 'h', exc.longOpen || 0,
+        '<p class="muted">' + T('العدد بس') + ' · ' + T('الشاشة مش بتقرا صفوف الحالة دي') + '</p>'),
       ' data-testid="admin-exceptions"');
 
     host.innerHTML = html;
@@ -534,7 +553,7 @@
     var opt = function (k, l) {
       return '<button type="button" class="sub-tab' + (r.key === k ? ' on' : '') + '" data-range="' + k + '" data-testid="' + idPrefix + '-range-' + k + '">' + esc(T(l)) + '</button>';
     };
-    return '<div class="sub-tabs" style="margin-bottom:6px">' + opt('today', 'النهاردة') + opt('7', 'آخر 7 أيام') + opt('30', 'آخر 30 يوم') + opt('custom', 'مخصص') + '</div>' +
+    return '<div class="sub-tabs" style="margin-bottom:6px" data-t="range">' + opt('today', 'النهاردة') + opt('7', 'آخر 7 أيام') + opt('30', 'آخر 30 يوم') + opt('custom', 'مخصص') + '</div>' +
       (r.key === 'custom'
         ? '<div class="row" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">' +
           '<div><label>' + T('من') + '</label><input type="date" data-kpi="from" data-testid="' + idPrefix + '-from" value="' + esc(r.from || '') + '"></div>' +
@@ -547,6 +566,11 @@
      untouched. */
   LOCAL.kpi = async function (a) {
     var b = a;
+    /* LLD-791 / LLD-1182: this is arithmetic in the screen, not the design's
+       crm_kpi_* functions (0119, pending deploy). drawKpi says so on the screen,
+       so a number computed here is never read as the function's answer. */
+    S.kpiLocal = true;
+    await sellers();   /* LLD-791: a seller with no activity is still a row */
     var teamFilter = isCompany() ? null : (S.teamIds || []);
     var att = await fetchAll('attempts', 'id, lead_id, seller_id, attempted_at, outcome, voided_at', function (q) {
       q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
@@ -589,15 +613,41 @@
     meet.forEach(function (m) { var r = slot(m.seller_id); r.meetings++; if (m.held) r.held++; });
     sales.forEach(function (x) { slot(x.closing_seller_id).sales++; });
 
-    var perSeller = Object.keys(rows).map(function (k) {
+    /* LLD-791 / O-KPI-05.R3: the period's numbers for a seller who was
+       deactivated mid-month stay, with a «موقوف» mark, and a seller with no
+       activity is a row of zeros rather than a missing row. The seller list is
+       the scope's list, not the keys of the rows map. */
+    var openBatches = {};
+    try {
+      var ob = await sb.from('batches').select('id, seller_id').is('closed_at', null);
+      (ob.data || []).forEach(function (x) { openBatches[x.seller_id] = (openBatches[x.seller_id] || 0) + 1; });
+    } catch (e) {}
+    var scopeSellers = (S.sellers || []).filter(function (p) {
+      if (p.role_code === 'owner' || p.role_code === 'head_of_sales') return false;
+      return teamFilter ? teamFilter.indexOf(p.id) >= 0 : true;
+    });
+    var seen = {};
+    var perSeller = scopeSellers.map(function (p) {
+      seen[p.id] = true;
+      var r = rows[p.id] || { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
+      return {
+        id: p.id, name: p.full_name || p.username || '—', batches: r.batches,
+        leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
+        qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
+        meetings: r.meetings, held: r.held, sales: r.sales,
+        stopped: p.active === false, openBatches: openBatches[p.id] || 0
+      };
+    }).concat(Object.keys(rows).filter(function (k) { return !seen[k] && k !== '—'; }).map(function (k) {
       var r = rows[k];
       return {
         id: k, name: sellerName(k), batches: r.batches,
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
-        meetings: r.meetings, held: r.held, sales: r.sales
+        meetings: r.meetings, held: r.held, sales: r.sales, stopped: false, openBatches: openBatches[k] || 0
       };
-    }).sort(function (x, y) { return y.leads - x.leads; });
+    })).sort(function (x, y) { return y.leads - x.leads; });
+    var poolCount = 0;
+    try { poolCount = (await countOf('leads', function (q) { return q.is('owner_id', null); })) || 0; } catch (e) {}
 
     var allLeads = {}, allAns = {}, allQual = {}, allFu = {};
     att.forEach(function (x) { allLeads[x.lead_id] = true; if (x.outcome && x.outcome !== 'no_answer') allAns[x.lead_id] = true; });
@@ -629,11 +679,12 @@
       mix[n] = (mix[n] || 0) + 1;
     });
     var mixRows = Object.keys(mix).sort(function (x, y) { return mix[y] - mix[x]; }).map(function (k) { return [k, mix[k]]; });
-    return { rows: perSeller, total: total, funnel: funnel, mix: mixRows };
+    return { rows: perSeller, total: total, funnel: funnel, mix: mixRows, pool: poolCount };
   };
 
   LOCAL.faults = async function () {
-    var r = await sb.from('ops_faults').select('id, at, kind, message, context, build, actor_id').order('at', { ascending: false }).limit(100);
+    /* LLD-1198: severity is part of the row the rule names */
+    var r = await sb.from('ops_faults').select('id, at, kind, message, context, build, actor_id, severity').order('at', { ascending: false }).limit(100);
     if (r.error) throw r.error;
     return r.data || [];
   };
@@ -772,12 +823,18 @@
     var F = await figure('kpi', b);
     var t = F.total, rows = F.rows || [];
     var html = '<div data-testid="admin-kpi">' + rangeBar('admin-kpi') +
-      '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>';
+      '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>' +
+      (S.kpiLocal ? '<p class="muted" data-t="kpi-source">' + T('الأرقام دي محسوبة في الشاشة، مش من دوال crm_kpi_* لسه') + '</p>' : '');
+    /* LLD-1176: the company cell is labelled distinct, because it is not the sum
+       of the seller rows — one lead held by two sellers is one here and two
+       there (O-KPI-01.R3). */
     html += card('الإجمالي', tableHtml(['', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'], [[
-      T('الشركة'), t.batches, t.leads, t.answered, t.qualified, t.fu, t.meetings, t.held, t.sales
-    ]], 'admin-kpi-total'));
-    html += card('البائع', tableHtml(['البائع', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'],
-      rows.map(function (r) { return [r.name, r.batches, r.leads, r.answered, r.qualified, r.fu, r.meetings, r.held, r.sales]; }), 'admin-kpi-row'));
+      T('الشركة') + ' · ' + T('مختلفة مش مجموع'), t.batches, t.leads, t.answered, t.qualified, t.fu, t.meetings, t.held, t.sales
+    ]], 'admin-kpi-total'), ' data-t="company-total"');
+    html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+      '<div class="card" style="min-width:150px" data-t="pool"><p class="muted" style="margin:0">' + T('البول') + '</p>' +
+      '<div style="font-size:26px;font-weight:700" dir="ltr" data-testid="admin-kpi-pool">' + num(F.pool || 0) + '</div></div></div>';
+    html += card('البائع', kpiSellerTable(rows), ' data-t="seller-rows"');
     html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'));
     html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
     html += card('الأهداف', '<div data-slot="targets"><p class="muted">' + T('بيقرأ') + '…</p></div>', ' data-testid="admin-targets"');
@@ -792,6 +849,31 @@
     var cslot = host.querySelector('[data-slot="compare"]');
     if (cslot) compareCard(cslot);
   }
+  /* LLD-791 / LLD-1183: the seller rows, with the state the rule marks and the
+     open-batch count the team screen carries. A custom table, not tableHtml,
+     because two cells carry their own data-t hooks. */
+  function kpiSellerTable(rows) {
+    if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
+    return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-kpi-row"><thead><tr>' +
+      ['البائع', 'الحالة', 'الباتشات', 'باتشات مفتوحة', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة']
+        .map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr>' +
+          '<td>' + esc(r.name) + '</td>' +
+          '<td data-t="seller-state">' + (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))) + '</td>' +
+          '<td dir="ltr">' + num(r.batches) + '</td>' +
+          '<td dir="ltr" data-t="open-batch-leads">' + num(r.openBatches || 0) + '</td>' +
+          '<td dir="ltr">' + num(r.leads) + '</td>' +
+          '<td dir="ltr">' + num(r.answered) + '</td>' +
+          '<td dir="ltr">' + num(r.qualified) + '</td>' +
+          '<td dir="ltr">' + num(r.fu) + '</td>' +
+          '<td dir="ltr">' + num(r.meetings) + '</td>' +
+          '<td dir="ltr">' + num(r.held) + '</td>' +
+          '<td dir="ltr">' + num(r.sales) + '</td>' +
+        '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
   /* ---- O-KPI-06.R2: the comparison ---------------------------------------
      LLD-806, LLD-1186, LLD-723. Two months, or one month with a different
      seller on each side, on the metric definitions the table above uses:
@@ -1260,12 +1342,13 @@
       var fr = await figure('faults');
       faults = (fr || []).map(function (f) {
         var ctx = f.context ? JSON.stringify(f.context).slice(0, 90) : '';
-        return [dt(f.at), f.kind || '', f.message || '', f.build || '', sellerName(f.actor_id), ctx];
+        return [dt(f.at), f.kind || '', f.severity || '—', f.message || '', f.build || '', sellerName(f.actor_id), ctx];
       });
     } catch (e) {}
     html += card('الأخطاء',
+      '<div data-faults>' +
       '<p class="muted" style="margin:0 0 6px" data-testid="admin-fault-badge">' + T('الخطأ مش بيتعدل ولا بيتمسح') + '</p>' +
-      tableHtml(['الوقت', 'النوع', 'الرسالة', 'النسخة', 'الشخص', 'البيانات'], faults, 'admin-fault-row'));
+      tableHtml(['الوقت', 'النوع', 'الخطورة', 'الرسالة', 'النسخة', 'الشخص', 'البيانات'], faults, 'admin-fault-row') + '</div>');
 
     var ret = 0, months = null;
     try {

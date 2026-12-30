@@ -250,10 +250,11 @@
   function boot() {
     decorate();
     var mo = new MutationObserver(schedule);
-    mo.observe(document.body, { childList: true, subtree: true });
-    /* a safety net for a paint that only changes text (the range title, the
-       count), which a childList observer does not see */
-    setInterval(decorate, 1500);
+    /* characterData as well as childList: a repaint that only changes text (the
+       range title, the count) is a characterData mutation, and observing it is
+       what the 1.5s setInterval used to cover. 2026-12-30: the interval is gone
+       — a shipped screen should not poll the whole body every second and a half. */
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   window.CRM_HOOKS = { decorate: decorate, version: '20261230-01' };

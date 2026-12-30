@@ -8999,10 +8999,13 @@ async function drawLabels(body, refresh) {
       ? T('الليبل «') + l.name + T('» مستخدم على ') + n + T(' ليد. لو مسحته هيتشال من عليهم كلهم. أكمل؟')
       : T('تمسح الليبل «') + l.name + T('»؟');
     if (!window.confirm(msg)) return;
+    /* S-LABEL-01.R3: the routing rows and the links go before the label, and the first
+       failure stops the delete rather than leaving half of it done. One transaction needs an
+       RPC in the database; this is the client's half of it. */
+    const { error: e3 } = await sb.from('routing').delete().eq('label_id', id);
+    if (e3) return toast(e3.message, true);
     const { error: e1 } = await sb.from('lead_labels').delete().eq('label_id', id);
     if (e1) return toast(e1.message, true);
-    const { error: e3 } = await sb.from('routing').delete().eq('label_id', id);
-    if (e3) { /* الأولويات مش حرجة */ }
     const { error: e2 } = await sb.from('labels').delete().eq('id', id);
     if (e2) return toast(e2.message, true);
     ownerState.labels = ownerState.labels.filter((x) => x.id !== id);

@@ -1,6 +1,21 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "سجل التغييرات": "Change log",
+    "مين": "Who",
+    "الكل": "All",
+    "من": "From",
+    "إلى": "To",
+    "مفيش تغييرات مسجلة": "No changes recorded",
+    "مش عارف أقرا السجل دلوقتي": "Could not read the log right now",
+    "sale_recorded": "Sale recorded",
+    "sale_voided": "Sale voided",
+    "lead_reopened": "Lead reopened",
+    "dnc_set": "Do not call set",
+    "dnc_cleared": "Do not call cleared",
+    "result_saved": "Result saved",
+    "released": "Returned to the pool",
+    "claimed": "Pulled",
     "بنجهز شغلك…": "Getting your work ready…",
     "بيحمّل…": "Loading…",
     "الجلسة مش جاهزة، جرّب تاني": "The session is not ready yet, try again",

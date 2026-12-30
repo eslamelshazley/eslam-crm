@@ -2863,3 +2863,7 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
 .pastdeals{margin:10px 0}
 .pastdeal-row{font-size:12.5px; line-height:1.6}
 .chip.mini.deal-before{font-weight:600}
+
+/* 0632: the change log on a lead */
+.audit-list{margin:8px 0 0; max-height:260px; overflow:auto}
+.audit-row{font-size:12.5px; line-height:1.6}

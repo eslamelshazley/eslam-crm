@@ -731,7 +731,7 @@ function leadsNavInner(active) {
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   return `<div class="leads-strip">
     <div class="sub-tabs leads-subs">${LEAD_SUBS.map(([k, l]) =>
-      `<button type="button" class="sub-tab ${k === active ? 'on' : ''}" data-leadtab="${k}">${l}</button>`).join('')}</div>
+      `<button type="button" class="sub-tab ${k === active ? 'on' : ''}" data-leadtab="${k}" data-testid="tab-${k === 'longterm' ? 'future' : k}">${l}</button>`).join('')}</div>
     <button type="button" class="primary lead-add" data-leadadd="1">+ ${T('إضافة عميل')}</button>
   </div>`;
 }
@@ -1403,6 +1403,44 @@ async function renderLeadData(i) {
 
 /* 0629: the client's past deals, read from the same rows the CRM's own sales write, so a
    deal entered by hand and a deal recorded here sit in one list. */
+/* 0632: سجل التغييرات على الليد — كل حدث مسجل في lead_events بمن عمله ووقته وإيه اللي اتغير.
+   الترتيب من الأحدث، والفلاتر بالشخص وبالتاريخ بتقرأ نفس الصفوف من السيرفر. */
+async function renderLeadAudit(i) {
+  const list = $('lead-audit-' + i);
+  const lead = (sellerState.leads || [])[i];
+  if (!list || !lead) return;
+  const personSel = $('au-person-' + i);
+  const fromEl = $('au-from-' + i);
+  const toEl = $('au-to-' + i);
+  list.innerHTML = `<li class="item muted">${esc(tr('بيحمّل…'))}</li>`;
+  let q = sb.from('lead_events')
+    .select('id, event_type, at, actor_id, from_value, to_value, note')
+    .eq('lead_id', lead.id)
+    .order('at', { ascending: false })
+    .limit(200);
+  if (personSel && personSel.value) q = q.eq('actor_id', personSel.value);
+  if (fromEl && fromEl.value) q = q.gte('at', fromEl.value + 'T00:00:00');
+  if (toEl && toEl.value) q = q.lte('at', toEl.value + 'T23:59:59');
+  const { data, error } = await q;
+  if (error) { list.innerHTML = `<li class="item muted">${esc(tr('مش عارف أقرا السجل دلوقتي'))}</li>`; return; }
+  const rows = data || [];
+  if (!rows.length) { list.innerHTML = `<li class="item muted">${esc(tr('مفيش تغييرات مسجلة'))}</li>`; return; }
+  if (personSel && !personSel.dataset.filled) {
+    const seen = new Map();
+    rows.forEach((r) => { if (r.actor_id) seen.set(r.actor_id, sellerState.names.get(r.actor_id) || '—'); });
+    personSel.innerHTML = `<option value="">${esc(tr('الكل'))}</option>`
+      + [...seen].map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
+    personSel.dataset.filled = '1';
+  }
+  list.innerHTML = rows.map((r) => `<li class="item audit-row" data-event="${esc(r.event_type)}">
+      <b>${esc(tr(r.event_type))}</b>
+      <span class="tag">${esc(crmDT(r.at))}</span>
+      <span class="tag">${esc(sellerState.names.get(r.actor_id) || '—')}</span>
+      ${(r.from_value || r.to_value) ? `<br><span class="tag" data-t="audit-change">${esc(r.from_value || '—')} → ${esc(r.to_value || '—')}</span>` : ''}
+      ${r.note ? `<br><span class="muted">${esc(r.note)}</span>` : ''}
+    </li>`).join('');
+}
+
 async function renderPastDeals(i) {
   const box = $('pastdeals-' + i);
   const list = $('pastdeals-list-' + i);
@@ -1571,7 +1609,7 @@ function drawList() {
         ${(tab === 'meet' || tab === 'done') && l.meeting ? `<span class="chip mini${l.meeting.held ? ' ok' : ''}">${l.meeting.held ? 'تم' : 'لسه'}</span>` : ''}
         ${tab === 'campaign' && l.camp ? `<span class="chip mini">${esc(l.camp)}</span>` : ''}
         ${sellerState.cilByLead.get(l.id) && sellerState.cilByLead.get(l.id).needs_cil ? `<span class="chip mini${sellerState.cilByLead.get(l.id).sent_at ? ' ok' : ''}">CIL</span>` : ''}
-        <span class="lrowlbls">${(() => {
+        <span class="lrowlbls" data-testid="row-chips">${(() => {
           const lbs = sellerState.lblsByLead.get(l.id) || [];
           const isCamp = lbs.some((x) => x.kind === 'campaign');
           /* 0592: علامة «حملة» بدل اسم ليبل الكامبين بره تاب الكامبين — نفس عدد الشرائح */
@@ -1760,6 +1798,16 @@ function drawList() {
       </div>
 
 
+      <fieldset class="pbox" id="pbox-audit-${i}" data-box="audit">
+        <legend class="pbox-t" data-box-title>${esc(tr('سجل التغييرات'))}</legend>
+        <div class="row">
+          <div><label for="au-person-${i}">${esc(tr('مين'))}</label>
+            <select id="au-person-${i}" data-testid="lead-audit-person"><option value="">${esc(tr('الكل'))}</option></select></div>
+          <div><label for="au-from-${i}">${esc(tr('من'))}</label><input id="au-from-${i}" type="date"></div>
+          <div><label for="au-to-${i}">${esc(tr('إلى'))}</label><input id="au-to-${i}" type="date"></div>
+        </div>
+        <ul class="plain audit-list" id="lead-audit-${i}" data-testid="lead-audit"></ul>
+      </fieldset>
       <fieldset class="pbox" id="pbox-history-${i}" data-box="history">
         <legend class="pbox-t" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>
         <button class="hist-toggle" type="button" data-hist="${i}">${esc(tr('اعرض المكالمات'))}</button>
@@ -1816,6 +1864,11 @@ function drawList() {
     applyResultVis(i);
     renderLeadData(i);
     renderPastDeals(i);
+    renderLeadAudit(i);
+    ['au-person-', 'au-from-', 'au-to-'].forEach((p) => {
+      const f = $(p + i);
+      if (f && !f.dataset.wired) { f.dataset.wired = '1'; f.addEventListener('change', () => renderLeadAudit(i)); }
+    });
     const lead = sellerState.leads[i];
     restoreUnsaved(i);
     if (!lead || lead.future_note !== undefined) return;
@@ -7395,7 +7448,7 @@ async function openLabelDist(labelId, after) {
         <p class="share-total" id="share-total"></p>
       </div>
 
-      <div class="actions"><button class="ghost" type="button" id="dist-cancel">${T('إلغاء')}</button><button class="primary" type="button" id="dist-save">${T('حفظ')}</button></div>
+      <div class="actions"><button class="ghost" type="button" id="dist-cancel">${T('إلغاء')}</button><button class="primary" type="button" id="dist-save" data-testid="dist-assign">${T('حفظ')}</button></div>
     </div>`;
   document.body.appendChild(ov);
   const close = () => ov.remove();
@@ -8903,7 +8956,7 @@ async function drawDist(body) {
       <div class="sub-tabs dist-tabs">${tabs}</div>
       <div class="dist-bar">
         <span id="dist-count" data-testid="dist-count">${distState.sel.size} محدد</span>
-        <button class="ghost small" type="button" id="dist-pool" ${distState.rpcOk === false ? 'disabled' : ''}>رجّع للبول</button>
+        <button class="ghost small" type="button" id="dist-pool" data-testid="pool-count" ${distState.rpcOk === false ? 'disabled' : ''}>رجّع للبول</button>
         <select id="dist-target">
           <option value="">حوّل لـ…</option>
           ${others.map((p) => `<option value="${p.id}" ${distState.target === p.id ? 'selected' : ''}>${esc(names.get(p.id))}</option>`).join('')}

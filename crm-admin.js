@@ -1467,18 +1467,39 @@
     } catch (e) {}
     html += card('النسخ الاحتياطي', tableHtml(['الوقت', 'نوع', 'الصفوف', 'الحجم', 'البصمة', 'ملف', 'الحالة'], jobs, 'admin-ops-backup'));
 
-    var faults = [];
+    var faultRows = [];
     try {
       var fr = await figure('faults');
-      faults = (fr || []).map(function (f) {
-        var ctx = f.context ? JSON.stringify(f.context).slice(0, 90) : '';
-        return [dt(f.at), f.kind || '', f.severity || '—', f.message || '', f.build || '', sellerName(f.actor_id), ctx];
-      });
+      faultRows = fr || [];
     } catch (e) {}
+    /* O-OPS-02.R1 / LLD-1201: the severity is on the row, so it can be read and
+       sorted by, and a repeated error is named in the day's summary instead of
+       scrolling past in the list. */
+    var todayKey = cairoYmd(new Date());
+    var repeats = {};
+    faultRows.forEach(function (f) {
+      if (!f.at || String(f.at).slice(0, 10) !== todayKey) return;
+      var k = f.kind || '—';
+      repeats[k] = (repeats[k] || 0) + 1;
+    });
+    var repeatLine = Object.keys(repeats).filter(function (k) { return repeats[k] > 1; })
+      .map(function (k) { return esc(k) + ' ×' + repeats[k]; }).join(' · ');
+    var faultTable = faultRows.length
+      ? '<div class="dtable-wrap"><table class="dtable" data-testid="admin-fault-row"><thead><tr>' +
+          ['الوقت', 'النوع', 'الخطورة', 'الرسالة', 'النسخة', 'الشخص', 'البيانات'].map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + faultRows.map(function (f) {
+          var ctx = f.context ? JSON.stringify(f.context).slice(0, 90) : '';
+          return '<tr><td>' + esc(dt(f.at)) + '</td><td>' + esc(f.kind || '') + '</td>' +
+            '<td data-severity="' + esc(f.severity || '') + '">' + esc(f.severity || '—') + '</td>' +
+            '<td>' + esc(f.message || '') + '</td><td>' + esc(f.build || '') + '</td>' +
+            '<td>' + esc(sellerName(f.actor_id)) + '</td><td>' + esc(ctx) + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p class="muted" data-testid="admin-fault-row-empty">' + T('مفيش بيانات') + '</p>';
     html += card('الأخطاء',
       '<div data-faults>' +
       '<p class="muted" style="margin:0 0 6px" data-testid="admin-fault-badge">' + T('الخطأ مش بيتعدل ولا بيتمسح') + '</p>' +
-      tableHtml(['الوقت', 'النوع', 'الخطورة', 'الرسالة', 'النسخة', 'الشخص', 'البيانات'], faults, 'admin-fault-row') + '</div>');
+      (repeatLine ? '<p class="muted" data-t="fault-summary">' + T('متكرر النهاردة') + ': ' + repeatLine + '</p>' : '') +
+      faultTable + '</div>');
 
     var ret = 0, months = null;
     try {

@@ -5305,6 +5305,7 @@ async function drawLeadsAdminDone(body) {
         `<div data-mrow="what"><b>${esc(tr('إيه'))}</b> ${esc(x.proj || '—')} · ${esc(meetPlaceName(x.pl) || '—')}</div>`,
         `<div data-mrow="outcome"><b>${esc(tr('النتيجة'))}</b> ${esc(x.ds || '—')} · ${esc(x.fb || '—')}</div>`,
       ].join('')}</td>
+      <td><button class="ghost small" type="button" data-open-lead="${esc(m.lead_id)}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
@@ -5314,7 +5315,7 @@ async function drawLeadsAdminDone(body) {
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج تم</div></div>
       ${searchRowHtml('done-search', 'done-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات اتعملت في الفترة دي.</p>'}
   </div>`;

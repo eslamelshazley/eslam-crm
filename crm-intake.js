@@ -1388,7 +1388,7 @@
           return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-bucket="' + esc(t[0]) + '" data-cibucket="' + esc(t[0]) + '" data-testid="dist-bucket">' + esc(t[1]) + '</button>';
         }).join('') + '</div>' +
         '<div class="dist-bar">' +
-          '<span id="ci-selcount">' + selCount + ' ' + T('محدد') + '</span>' +
+          '<span id="ci-selcount" data-t="selected-count">' + selCount + ' ' + T('محدد') + '</span>' +
           '<label class="dist-all"><input type="checkbox" id="ci-all"> ' + T('اختار الكل') + '</label>' +
           sellerSelect('ci-dist-target', st.target, T('حوّل لـ…')) +
           '<button class="ghost small" type="button" id="ci-route" data-act="assign">' + T('حوّل') + '</button>' +

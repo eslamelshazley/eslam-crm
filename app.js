@@ -384,8 +384,8 @@ async function openMyAccount() {
       <input id="ma-email" type="email" inputmode="email" autocapitalize="none" placeholder="you@company.com">
       <label>الثيم</label>
       <div class="actions" style="display:flex;gap:8px;margin-bottom:8px">
-        <button class="ghost small" id="ma-theme-light" type="button">فاتح</button>
-        <button class="ghost small" id="ma-theme-dark" type="button">غامق</button>
+        <button class="ghost small" id="ma-theme-light" data-testid="theme-toggle" type="button">فاتح</button>
+        <button class="ghost small" id="ma-theme-dark" data-testid="theme-toggle" type="button">غامق</button>
       </div>
       <p class="muted">الدور والتيم ليدر بيتغيروا من الأونر بس.</p>
       <button class="primary" id="ma-save" type="button">حفظ</button>
@@ -2001,9 +2001,17 @@ function drawList(hostEl, opts) {
       ${(() => {
         const x = meetExtras(l.meeting || null);
         const locked = !(l.meeting && l.meeting.held);
+        /* LLD-880 / LLD-996: three labelled rows under the meeting time — who, what, the
+           outcome, in that order. They carry data-mrow, not data-row: data-row is the lead
+           row's index, so a meeting row never matched that selector. */
         return `<fieldset class="pbox meetbox${locked ? ' locked' : ''}" data-testid="meetbox" id="pbox-meeting-${i}" data-box="meeting" ${(isMeet || (l.meeting && l.meeting.held)) ? '' : 'hidden'}>
           <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('تفاصيل الميتنج'))}</legend>
           <div class="fld meetbox-in${locked ? ' locked' : ''}" id="meetbox-${i}" data-held="${(l.meeting && l.meeting.held) ? '1' : '0'}">
+          <div class="mrow-wrap" data-testid="meet-rows">
+            <div class="ldata-row" data-mrow="who" data-testid="meet-who"><b>${esc(tr('مين'))}</b> <span>${esc(meetApproachName(x.a) || '—')} · ${esc(x.dev || '—')}</span></div>
+            <div class="ldata-row" data-mrow="what" data-testid="meet-what"><b>${esc(tr('إيه'))}</b> <span>${esc(x.proj || l.project || '—')} · ${esc(meetPlaceName(x.pl) || '—')}</span></div>
+            <div class="ldata-row" data-mrow="outcome" data-testid="meet-outcome"><b>${esc(tr('النتيجة'))}</b> <span>${esc(x.ds || '—')} · ${esc(x.fb || '—')}</span></div>
+          </div>
           <label class="dnc-toggle"><input type="checkbox" id="m-done-${i}" data-testid="meet-save" ${(l.meeting && l.meeting.held) ? 'checked' : ''}> الميتنج تم</label>
           <p class="muted mlock" id="mlock-${i}" ${locked ? '' : 'hidden'}>تفاصيل الميتنج مقفولة لحد ما تأكد إن الميتنج تم. علّم على «الميتنج تم» الأول.</p>
           <div id="mfields-${i}" ${locked ? 'hidden' : ''}>

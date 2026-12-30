@@ -7493,10 +7493,10 @@ async function drawAttendance(body) {
               <td class="muted">${Number(p.lat).toFixed(5)}</td>
               <td class="muted">${Number(p.lng).toFixed(5)}</td>
               <td>${p.radius_m} م</td>
-              <td><label class="op-act"><input type="checkbox" data-opact="${p.id}" ${p.active ? 'checked' : ''}> ${p.active ? 'شغال' : 'موقوف'}</label></td>
+              <td><label class="op-act"><input type="checkbox" data-testid="office-pause" data-opact="${p.id}" ${p.active ? 'checked' : ''}> ${p.active ? 'شغال' : 'موقوف'}</label></td>
               <td class="op-actions">
                 <button class="ghost small" type="button" data-opedit="${p.id}">تعديل</button>
-                <button class="ghost small" type="button" data-opdel="${p.id}">حذف</button>
+                <button class="ghost small" type="button" data-opdel="${p.id}" data-testid="office-del">حذف</button>
               </td>
             </tr>`).join('')}
           </tbody>
@@ -10127,7 +10127,7 @@ const NOTIF_PRIO_LABEL = { high: 'عالية', normal: 'متوسطة', low: 'م�
 function notifWhoText(ev) {
   return notifRolesFor(ev).map((r) => NOTIF_ROLE_LABEL[r] || r).join(' · ');
 }
-const notifState = { items: [], push: {}, loaded: false, pop: null };
+const notifState = { items: [], push: {}, defaults: null, loaded: false, pop: null };
 
 function notifRole() { return (me && me.role_code) || 'seller'; }
 function notifCat() { const r = notifRole(); return NOTIF_CAT.filter((e) => notifRolesFor(e.ev).indexOf(r) >= 0); }
@@ -10137,7 +10137,41 @@ function notifDefaults(role) {
     : ['lead_new', 'meeting_soon', 'request_waiting', 'broadcast'];
   const o = {};
   NOTIF_CAT.forEach((e) => { o[e.ev] = on.indexOf(e.ev) >= 0; });
+  /* 0647: المالك بيحدد الافتراضي لكل دور، وبيتحفظ في settings.notif_defaults.
+     لو العمود لسه مش موجود (أو القراية فشلت) بنرجع للجدول اللي في الكود. */
+  const st = notifState.defaults;
+  if (st && typeof st === 'object') {
+    NOTIF_CAT.forEach((e) => {
+      const row = st[e.ev];
+      if (row && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, role)) o[e.ev] = !!row[role];
+    });
+  }
   return o;
+}
+
+async function loadNotifDefaults() {
+  if (!me || me.role_code !== 'owner') return;
+  try {
+    const { data, error } = await sb.from('settings').select('notif_defaults').eq('id', 1).maybeSingle();
+    if (error) return;                       /* العمود لسه مش موجود — الجدول اللي في الكود */
+    notifState.defaults = (data && data.notif_defaults) || {};
+  } catch (_) { /* نفس الحكاية */ }
+}
+
+async function saveNotifDefault(ev, role, on) {
+  const prev = notifState.defaults || {};
+  const next = Object.assign({}, prev);
+  const row = Object.assign({}, next[ev] || {});
+  row[role] = !!on;
+  next[ev] = row;
+  notifState.defaults = next;
+  const { error } = await sb.from('settings').update({ notif_defaults: next }).eq('id', 1);
+  if (error) {
+    notifState.defaults = prev;
+    toast(/notif_defaults|column|PGRST204/i.test(error.message || '') ? 'لازم عمود notif_defaults يتضاف الأول' : error.message, true);
+    return false;
+  }
+  return true;
 }
 function notifPushOn(ev) {
   const v = notifState.push[ev];
@@ -10351,6 +10385,10 @@ async function drawNotifSettings(which, bodyEl) {
   const body = bodyEl || (which === 'owner' ? $('owner-body') : $('seller'));
   if (!body) return;
   await loadNotifSettings();
+  const isOwner = me && me.role_code === 'owner';
+  if (isOwner) await loadNotifDefaults();
+  const defs = isOwner ? notifDefaults('__none__') : null;
+  const ROLES = [['seller', 'سيلز'], ['team_lead', 'تيم ليدر'], ['head_of_sales', 'هيد'], ['owner', 'المالك']];
   const cat = notifCat();
   const rows = cat.map((e) => `
     <div class="setrow" data-testid="notif-row" data-nev-row="${esc(e.ev)}">
@@ -10362,7 +10400,11 @@ async function drawNotifSettings(which, bodyEl) {
           <span class="tag${e.action ? ' needact' : ''}" data-meta="action" data-action="${e.action ? '1' : '0'}">${e.action ? esc(tr('محتاج تصرف')) : esc(tr('خبر بس'))}</span>
         </span>
       </div>
-      <span class="c"><span class="always"><i></i>${esc(tr('دايماً'))}</span></span>
+      <span class="c"><span class="always"><i></i>${esc(tr('دايماً'))}</span>
+        ${isOwner ? `<span class="ndefs">${ROLES.map(([r, l]) => {
+          const on = !!(notifState.defaults && notifState.defaults[e.ev] && notifState.defaults[e.ev][r]);
+          return `<label class="sw mini" title="${esc(l)}"><input type="checkbox" data-testid="set-notif-default" data-ev="${esc(e.ev)}" data-role="${r}"${on ? ' checked' : ''}><i></i><em>${esc(l)}</em></label>`;
+        }).join('')}</span>` : ''}</span>
       <span class="c"><label class="sw"><input type="checkbox" data-nev="${esc(e.ev)}"${notifPushOn(e.ev) ? ' checked' : ''}><i></i></label></span>
     </div>`).join('');
   body.innerHTML = `
@@ -10380,6 +10422,14 @@ async function drawNotifSettings(which, bodyEl) {
       const want = cb.checked;
       const ok = await saveNotifSetting(cb.dataset.nev, want);
       if (!ok) cb.checked = !want;
+    });
+  });
+  body.querySelectorAll('[data-testid="set-notif-default"]').forEach((cb) => {
+    cb.addEventListener('change', async () => {
+      const want = cb.checked;
+      const ok = await saveNotifDefault(cb.dataset.ev, cb.dataset.role, want);
+      if (!ok) cb.checked = !want;
+      else toast(want ? 'الافتراضي اتفتح للدور ده' : 'الافتراضي اتقفل للدور ده');
     });
   });
   const pb = body.querySelector('#push-on');

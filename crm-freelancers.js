@@ -434,7 +434,7 @@
           '<option value="pct"' + (f.term_kind === 'pct' ? ' selected' : '') + '>' + T('نسبة من البيعة (%)') + '</option>' +
           '<option value="fixed"' + (f.term_kind === 'fixed' ? ' selected' : '') + '>' + T('مبلغ ثابت لكل بيعة') + '</option>' +
         '</select></div>' +
-        '<div><label>' + T('القيمة') + '</label><input data-f="term-value" type="number" min="0.01" step="0.01" value="' + esc(f.term_value) + '"></div>' +
+        '<div><label>' + T('القيمة') + '</label><input data-f="term-value" data-testid="free-term" type="number" min="0.01" step="0.01" value="' + esc(f.term_value) + '"></div>' +
       '</div>' +
       '<label class="chk"><input type="checkbox" data-f="active"' + (f.active ? ' checked' : '') + '> ' + T('نشط') + '</label>' +
       '<div class="actions">' +
@@ -469,7 +469,7 @@
               '<td>' + (f.active ? T('نشط') : T('موقوف')) + '</td>' +
               '<td>' +
                 '<button type="button" class="ghost small" data-act="edit-freelancer" data-id="' + esc(f.id) + '">' + T('تعديل') + '</button> ' +
-                '<button type="button" class="ghost small" data-act="statement" data-id="' + esc(f.id) + '">' + T('المستخلص') + '</button>' +
+                '<button type="button" class="ghost small" data-act="statement" data-testid="free-statement" data-id="' + esc(f.id) + '">' + T('المستخلص') + '</button>' +
               '</td></tr>';
           }).join('') + '</tbody></table></div>'
           : '<p class="muted">' + T('مفيش فريلانسرز لسه. زوّد واحد بالعمولة اللي بتدفعها له.') + '</p>') +
@@ -548,7 +548,7 @@
         (payouts.length ? '<ul class="plain">' + payouts.map(function (p) {
           return '<li class="item"><b>' + T('مستخلص') + ' #' + p.seq + '</b> <span>' + money(p.amount) + ' · ' +
             (p.paid_at ? T('مدفوع') + ' ' + day(p.paid_at) : T('مستني')) + '</span> ' +
-            (p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>') +
+            (p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-testid="free-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>') +
             '</li>';
         }).join('') + '</ul>' : '') +
         '<div class="actions"><button type="button" class="primary small" data-act="payout">' + T('اعمل مستخلص للشهر') + '</button></div>' +
@@ -793,7 +793,7 @@
       return '<option value="' + esc(f.id) + '">' + esc(f.name) + ' · ' + esc(termText(f)) + '</option>';
     }).join('');
     return '<label for="' + p + '-fl">' + T('الفريلانسر') + '</label>' +
-      '<select id="' + p + '-fl" data-f="freelancer"><option value="">' + T('بدون') + '</option>' + opts + '</select>';
+      '<select id="' + p + '-fl" data-f="freelancer" data-testid="free-pick"><option value="">' + T('بدون') + '</option>' + opts + '</select>';
   }
 
   async function setLeadFreelancer(leadId, freelancerId) {

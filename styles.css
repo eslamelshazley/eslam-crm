@@ -2878,3 +2878,8 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
 .setrow .nmeta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
 .setrow .nmeta .tag { font-size:11px; }
 .setrow .nmeta .tag.needact { border-color: rgba(200,150,40,.55); }
+
+/* 0647: الافتراضي لكل دور جوه صف الإشعارات — ٤ مفاتيح صغيرة تحت «دايماً» */
+.setrow .ndefs{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+.setrow .ndefs .sw.mini{display:inline-flex; align-items:center; gap:3px}
+.setrow .ndefs .sw.mini em{font-size:10px; font-style:normal; opacity:.72; white-space:nowrap}

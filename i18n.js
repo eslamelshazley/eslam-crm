@@ -1097,6 +1097,17 @@
     "err.amount_not_positive": "The sale amount has to be greater than zero",
     "err.pool_empty": "The pool is empty - no leads are available",
     "err.attempt_not_found": "That attempt does not exist",
+    "err.batch_not_yours": "You may not close this batch",
+    "err.batch_size_not_yours": "Only the head of sales or the owner changes the batch size",
+    "err.deal_not_yours": "Only the owner, the head of sales or the team lead records a past deal",
+    "err.freelancer_not_yours": "Only the owner or the head of sales registers a freelancer",
+    "err.adjustment_not_yours": "Only the owner or the head of sales signs a freelancer adjustment",
+    "err.payout_not_yours": "A payout and its reversal are for the owner or the head of sales",
+    "err.owner_or_tl_only": "This is for the owner and the team lead only",
+    "err.route_to_owner": "A lead cannot be routed to an owner",
+    "err.reopen_not_yours": "Reopening a closed lead is for the owner or the head of sales",
+    "err.settings_log_not_yours": "The settings log is for the owner or the head of sales",
+    "err.profile_fields_owner_only": "The role and the state are changed by the owner",
     "طباعة": "Print",
     "الملف نزل": "The file was downloaded",
     "التسويات": "Adjustments",
@@ -1360,6 +1371,19 @@
     "err.amount_not_positive": "قيمة البيع لازم تكون أكبر من صفر",
     "err.pool_empty": "البول فاضي، مفيش ليدز متاحة",
     "err.attempt_not_found": "المحاولة مش موجودة",
+    /* LLD-015: 0189 splits the one collapse into twelve, so a refusal says
+       which rule it broke. not_yours stays the plain "not yours". */
+    "err.batch_not_yours": "مش مسموح تقفل السحبة دي",
+    "err.batch_size_not_yours": "تغيير عدد السحبة للهيد أوف سيلز أو المالك بس",
+    "err.deal_not_yours": "تسجيل ديل قديم لصاحب الشركة أو الهيد أوف سيلز أو التيم ليدر",
+    "err.freelancer_not_yours": "تسجيل الفريلانسر لصاحب الشركة أو الهيد أوف سيلز",
+    "err.adjustment_not_yours": "تسوية الفريلانسر لصاحب الشركة أو الهيد أوف سيلز",
+    "err.payout_not_yours": "المستخلص وعكسه لصاحب الشركة أو الهيد أوف سيلز",
+    "err.owner_or_tl_only": "الحاجة دي للمالك والتيم ليدر بس",
+    "err.route_to_owner": "مينفعش تحوّل لمالك",
+    "err.reopen_not_yours": "فتح ليد مقفول لصاحب الشركة أو الهيد أوف سيلز",
+    "err.settings_log_not_yours": "سجل الإعدادات لصاحب الشركة أو الهيد أوف سيلز",
+    "err.profile_fields_owner_only": "الدور والحالة بيتغيروا من المالك",
   };
   window.crmErrText = function (code) { return ERR_AR[code] || ""; };
   window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : (ERR_AR[text] || text); };

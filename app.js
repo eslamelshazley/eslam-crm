@@ -1418,7 +1418,7 @@ async function renderPastDeals(i) {
   list.innerHTML = rows.map((d) => `<li class="item pastdeal-row" data-past-deal="${esc(d.id)}">
       <b>${esc(d.unit_no || '—')}</b> · ${esc(d.project || '—')} · ${esc(d.developer || '—')}
       <br><span class="tag" data-t="past-deal-price">${esc(money(d.price))}</span>
-      <span class="tag">${esc(d.closed_on ? fmtDate(d.closed_on) : '—')}</span>
+      <span class="tag">${esc(d.closed_on ? new Date(String(d.closed_on).slice(0, 10) + 'T00:00:00').toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo' }) : '—')}</span>
       <span class="tag">${esc(d.closed_by_name || '—')}</span>
       ${d.source === 'crm' ? `<span class="tag">${esc(tr('من الـ CRM'))}</span>` : ''}
     </li>`).join('');
@@ -4971,6 +4971,7 @@ function openResalePopup(lead) {
     <div class="row">
       <div><label for="rlp-title">الوحدة</label><input id="rlp-title" placeholder="شقة 120م - بالم هيلز"></div>
       <div><label for="rlp-project">المشروع</label><input id="rlp-project" placeholder="مثال: بالم هيلز"></div>
+      <div><label for="rlp-developer">المطور</label><input id="rlp-developer" placeholder="مثال: بالم هيلز ديفيلوبمنت"></div>
     </div>
     <div class="row">
       <div><label for="rlp-area">المنطقة</label><input id="rlp-area" placeholder="مثال: الشيخ زايد"></div>
@@ -5085,6 +5086,7 @@ function openResalePopup(lead) {
       created_by_name: me.full_name || me.username || '',
       title,
       project: val('rlp-project') || null,
+      developer: val('rlp-developer') || null,
       area: val('rlp-area') || null,
       unit_type: val('rlp-type') || null,
       size_sqm: val('rlp-size') ? Number(val('rlp-size')) : null,
@@ -5440,6 +5442,7 @@ async function drawResale(which, body) {
       <div class="row">
         <div><label for="rl-title">الوحدة</label><input id="rl-title" placeholder="شقة 120م - بالم هيلز"></div>
         <div><label for="rl-project">المشروع</label><input id="rl-project" placeholder="مثال: بالم هيلز"></div>
+        <div><label for="rl-developer">المطور</label><input id="rl-developer" placeholder="مثال: بالم هيلز ديفيلوبمنت"></div>
       </div>
       <div class="row">
         <div><label for="rl-area">المنطقة</label><input id="rl-area" placeholder="مثال: الشيخ زايد"></div>
@@ -5579,6 +5582,7 @@ async function drawResale(which, body) {
       created_by_name: me.full_name || me.username || '',
       title,
       project: $('rl-project').value.trim() || null,
+      developer: ($('rl-developer') || {}).value ? $('rl-developer').value.trim() || null : null,
       area: $('rl-area').value.trim() || null,
       unit_type: $('rl-type').value.trim() || null,
       size_sqm: $('rl-size').value ? Number($('rl-size').value) : null,

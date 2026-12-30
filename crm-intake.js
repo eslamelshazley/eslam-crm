@@ -335,6 +335,13 @@
     bcast_no_pick: 'اختار حد على الأقل',
     cooling: 'الليد في فترة تبريد، جرّب بعدين',
     second_sale: 'فيه بيعة متسجلة على الليد ده',
+    /* LLD-481, LLD-483, LLD-485, LLD-487: the payout and adjustment refusals,
+       in the design's own words, so a module that asks this file for a code
+       gets the sentence even when the dictionary is not loaded. */
+    payout_voided: 'المستخلص ده ملغي بالفعل',
+    adjustment_zero: 'قيمة التسوية مش ينفع تكون صفر',
+    nothing_due: 'مفيش مستحقات جديدة في الشهر ده',
+    sale_in_payout_month: 'البيعة دي متضمنة في مستخلص شهر سابق. اعكس المستخلص الأول وبعدين انقلها',
     meeting_required: 'حدد معاد الاجتماع الأول',
     sale_required: 'البيعة محتاجة ميتنج اتعمل'
   };

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<link rel="stylesheet" href="styles.css?v=20261230-0658">
+<script>window.CRM_BUILD="20261230-0659";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0659">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -53,9 +54,10 @@
     </section>
 
     <p class="status-when" id="when">Loading the last run&hellip;</p>
+    <p class="status-err info" id="stale" hidden></p>
     <p class="status-err" id="err" hidden></p>
   </main>
-<script src="config.js?v=20261230-0658"></script>
+<script src="config.js?v=20261230-0659"></script>
 <script>
 (function () {
   var cfg = window.CRM_CONFIG || {};
@@ -134,6 +136,21 @@
       bits.push('Last run: ' + d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }));
     }
     when.textContent = bits.join(' · ') || 'Last run: not recorded';
+    /* 0659: الرقم على الصفحة مكتوب على build معين. لو الـbuild اللي في الصفحة
+       دلوقتي مختلف، الأرقام دي مش أرقام النهارده — وبنقولها صريح بدل ما نسيبها
+       تتقرا كأنها حالية. */
+    var staleEl = document.getElementById('stale');
+    if (staleEl) {
+      var pageBuild = (window.CRM_BUILD || '');
+      if (row.build && pageBuild && String(row.build) !== String(pageBuild)) {
+        var measured = at ? new Date(at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : null;
+        staleEl.hidden = false;
+        staleEl.textContent = 'الأرقام دى من build ' + row.build + '، مش من الحالى (' + pageBuild + ')' + (measured ? ' — اتقاست ' + measured : '');
+      } else {
+        staleEl.hidden = true;
+        staleEl.textContent = '';
+      }
+    }
     /* the notice belongs to the case block only: requirement figures may well be there */
     if (csTotal === null && csExec === null && csPass === null && csFail === null) {
       err.hidden = false;

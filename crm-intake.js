@@ -1420,7 +1420,7 @@
           '<span id="ci-selcount" data-t="selected-count">' + selCount + ' ' + T('محدد') + '</span>' +
           '<label class="dist-all"><input type="checkbox" id="ci-all" data-act="select-bucket"> ' + T('اختار الكل') + '</label>' +
           sellerSelect('ci-dist-target', st.target, T('حوّل لـ…')) +
-          '<button class="ghost small" type="button" id="ci-route" data-act="assign">' + T('حوّل') + '</button>' +
+          '<button class="ghost small" type="button" id="ci-route" data-act="' + (chosen ? 'reassign' : 'assign') + '">' + T('حوّل') + '</button>' +
           '<button class="ghost small" type="button" id="ci-pool" data-act="return">' + T('رجّع للبول') + '</button>' +
         '</div>' +
         '<p class="muted">' + T('الحماية اللي هنا فحص في الشاشة: السيلز اللي على السقف مش بياخد ليدز، والليد اللي بقى مع حد تاني مش بيتحرك. المنع النهائي في الداتابيز لسه مش منزل.') + '</p>' +

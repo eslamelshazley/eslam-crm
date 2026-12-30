@@ -1056,6 +1056,7 @@
     "لما تسحب، بيجيلك عدد ليدز صغير وتشتغل عليهم وتقفلهم قبل السحبة اللي بعدها": "When you pull, you get a small set of leads to work and close before the next batch",
     "السحبة فاضية": "The batch is empty",
     "مفيش ليدز فى المتابعة": "No leads in follow-up",
+    "مفيش متابعات": "No follow-ups yet",
     "مفيش ميتنجات اتعملت لسه": "No meetings held yet",
     "مفيش ليدز جايين من كامبين": "No leads from a campaign yet",
     "مفيش ميتنجات": "No meetings",

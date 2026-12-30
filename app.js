@@ -1681,7 +1681,7 @@ function drawList(hostEl, opts) {
       $('close').addEventListener('click', closeBatch);
       return;
     }
-    paint(`<div class="card"><p>${tab === 'follow' ? 'مفيش ليدز فى المتابعة.' : (tab === 'done' ? 'مفيش ميتنجات اتعملت لسه.' : (tab === 'campaign' ? 'مفيش ليدز جايين من كامبين.' : 'مفيش ميتنجات.'))}</p></div>`);
+    paint(`<div class="card"><p>${tab === 'follow' ? 'مفيش متابعات' : (tab === 'done' ? 'مفيش ميتنجات اتعملت لسه.' : (tab === 'campaign' ? 'مفيش ليدز جايين من كامبين.' : 'مفيش ميتنجات.'))}</p></div>`);
     return;
   }
 
@@ -1728,7 +1728,7 @@ function drawList(hostEl, opts) {
     <div class="lrow${rowClass}" data-testid="lead-row" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}" data-search="${esc([l.full_name, l.phone_e164, l.project, l.camp].filter(Boolean).join(' '))}">
       <div class="lcell lname" data-open="${i}">
         <b>${esc(l.full_name || 'بدون اسم')}</b>
-        ${tab === 'follow' && s.callback_at ? `<span class="when">${esc(fmtDate(s.callback_at))}${cdHtml(s.callback_at)}</span>` : ''}
+        ${tab === 'follow' && s.callback_at ? `<span class="when">${esc(fmtDate(s.callback_at))}${new Date(s.callback_at).getTime() > Date.now() ? '' : cdHtml(s.callback_at)}</span>` : ''}
         ${tab === 'meet' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}${cdHtml(l.meeting_at)}</span>` : ''}
         ${tab === 'done' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}</span>` : ''}
         ${(tab === 'meet' || tab === 'done') && l.meeting ? `<span class="chip mini${l.meeting.held ? ' ok' : ''}">${l.meeting.held ? 'تم' : 'لسه'}</span>` : ''}
@@ -2677,7 +2677,9 @@ async function ensureMeeting(i, lead) {
 }
 
 /* 0593: الرسمة المعتمدة — كل نتيجة بتفتح بوكساتها هي بس */
-const RESULT_RICH = ['interested', 'meeting_set'];
+/* 0690: LLD-517 — the third result was added to match the rule (S-LEAD-04.R1):
+   future_potential shows the interest box with the other two. */
+const RESULT_RICH = ['interested', 'meeting_set', 'future_potential'];
 function applyResultVis(i) {
   const sel = $('f-status-' + i);
   if (!sel) return;

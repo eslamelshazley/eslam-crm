@@ -1108,6 +1108,7 @@
     "err.reopen_not_yours": "Reopening a closed lead is for the owner or the head of sales",
     "err.settings_log_not_yours": "The settings log is for the owner or the head of sales",
     "err.profile_fields_owner_only": "The role and the state are changed by the owner",
+    "err.lead_moved": "That lead was taken from this seller - refresh the screen",
     "err.batch_not_open": "This batch is closed",
     "err.deal_not_found": "That deal does not exist",
     "err.freelancer_is_user": "That number belongs to a user account, not a freelancer",
@@ -1392,6 +1393,7 @@
     "err.reopen_not_yours": "فتح ليد مقفول لصاحب الشركة أو الهيد أوف سيلز",
     "err.settings_log_not_yours": "سجل الإعدادات لصاحب الشركة أو الهيد أوف سيلز",
     "err.profile_fields_owner_only": "الدور والحالة بيتغيروا من المالك",
+    "err.lead_moved": "الليد اتسحب من البياع ده — اعمل تحديث للشاشة",
     "err.bcast_empty": "اكتب الرسالة الأول",
     "err.bcast_no_pick": "اختار حد على الأقل",
     /* LLD-015: the codes raised by 0171-0190 that had no entry, so no screen

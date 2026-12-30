@@ -1031,11 +1031,13 @@ async function loadSellerTab(tab, opts) {
   let rows = [];
   let doneMt = [];
   if (sellerState.tab === 'batch') {
+    const inBatch = new Set();
     if (batch) {
       const { data: links } = await sb.from('batch_leads')
         .select('lead_id, added_at').eq('batch_id', batch.id).is('closed_at', null)
         .order('added_at').order('lead_id');
       const ids = (links || []).map((l) => l.lead_id);
+      ids.forEach((id) => inBatch.add(id));
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
           .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id').in('id', ids);
@@ -1043,6 +1045,13 @@ async function loadSellerTab(tab, opts) {
         rows = (ls || []).slice().sort((x, y) => order.get(x.id) - order.get(y.id));
       }
     }
+    /* 0601: كل ليد ملك البياع لازم يكون له طريق — اللي مش في سحبة مفتوحة
+       (ليد اتضاف من «إضافة عميل» أو سحبة اتقفلت) بيظهر هنا بدل ما يفضل مستخبي. */
+    const { data: mine } = await sb.from('leads')
+      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id')
+      .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(300);
+    const shown = new Set(rows.map((r) => r.id));
+    (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
   } else if (sellerState.tab === 'follow') {
     const { data: states } = await sb.from('lead_state').select('lead_id, callback_at')
       .eq('status_code', 'interested').order('callback_at', { ascending: true, nullsFirst: false }).order('lead_id');
@@ -1516,7 +1525,7 @@ function drawList() {
         <div class="lcell lbox">مردش</div>
       </div>
       ${rows}
-      ${tab === 'batch' ? '<div class="actions"><button class="ghost" id="close">اقفل السحبة</button></div>' : ''}
+      ${tab === 'batch' ? `<div class="actions">${sellerState.batch ? '<button class="ghost" id="close">اقفل السحبة</button>' : '<button class="primary" id="pull">اسحب سحبة</button>'}</div>` : ''}
     </div>`);
 
   bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el);
@@ -1879,6 +1888,8 @@ function drawList() {
   }));
   const closeBtn = $('close');
   if (closeBtn) closeBtn.addEventListener('click', closeBatch);
+  const pullBtn = $('pull');
+  if (pullBtn) pullBtn.addEventListener('click', pullBatch);
 }
 
 

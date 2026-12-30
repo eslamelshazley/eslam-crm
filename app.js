@@ -7356,35 +7356,6 @@ function drawTools(which, body) {
     });
   }
 
-  /* 0609: عدد ليدز السحبة — المالك بس. تاب الأدوات بيشوفه الهيد أوف سيلز كمان، فالكارت
-     نفسه هو اللي بيتخبى عن اللي مش مالك. */
-  if ((me && me.role_code) === 'owner' && body) {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.id = 'batch-size-card';
-    card.innerHTML = `<h2>عدد ليدز السحبة</h2>
-      <p class="muted">السيلز بيسحب الرقم ده بالظبط، ومفيش زرار يغيّره معاه. المالك بس اللي يعدّله.</p>
-      <div class="att-grid"><div><label for="bs-size">عدد الليدز في السحبة</label>
-      <input id="bs-size" data-testid="set-batch-size" type="number" min="1" max="50" step="1" value="10"></div></div>
-      <div class="actions"><button class="primary small" type="button" id="bs-save">حفظ العدد</button></div>`;
-    body.appendChild(card);
-    const inp = card.querySelector('#bs-size');
-    sb.from('settings').select('batch_size').eq('id', 1).maybeSingle().then(({ data }) => {
-      if (data && inp) inp.value = String(Number(data.batch_size || 10));
-    }).catch(() => {});
-    const btn = card.querySelector('#bs-save');
-    btn.addEventListener('click', async () => {
-      const v = Number((card.querySelector('#bs-size') || {}).value || 10);
-      btn.disabled = true;
-      /* 4.27: the settings screen writes through crm_settings_update, which refuses a column
-         the caller's role may not change. crm_set_batch_size was never defined in any
-         migration, so this write could only fail. */
-      const { error } = await sb.rpc('crm_settings_update', { p_patch: { batch_size: v } });
-      btn.disabled = false;
-      if (error) return toast(/not_yours|refused|policy|permission|owner|المالك/i.test(error.message || '') ? 'تغيير العدد للمالك بس' : (error.message || 'مش عارف أحفظ'), true);
-      toast('عدد الليدز في السحبة بقى ' + v);
-    });
-  }
 }
 
 const roiState = { years: 3, rate: 10, amount: 10000000, rows: [], loaded: false };

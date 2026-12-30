@@ -784,6 +784,11 @@ function openLeadAddPopup() {
     });
   });
 }
+/* LLD-1085: the two links write nothing; they set the channel the next save records. */
+document.addEventListener('click', (e) => {
+  const ch = e.target && e.target.closest ? e.target.closest('[data-act="call"], [data-act="whatsapp"]') : null;
+  if (ch) sellerState.channel = ch.dataset.act === 'whatsapp' ? 'whatsapp' : 'call';
+});
 document.addEventListener('click', (e) => {
   const op = e.target && e.target.closest ? e.target.closest('[data-open-lead]') : null;
   if (op) { e.preventDefault(); openLeadPanelForBoss(op.dataset.openLead); return; }
@@ -3026,7 +3031,7 @@ async function saveLead(i, btn) {
     p_dnc: !!($('dnc-' + i) && $('dnc-' + i).checked) || statusVal === 'not_interested' || statusVal === 'broker',
     p_dnc_reason: (statuses.find((x) => x.code === statusVal) || {}).name_ar || statusVal,
     p_batch_id: sellerState.batch ? sellerState.batch.id : null,
-    p_channel: 'call',
+    p_channel: sellerState.channel || 'call',
   };
   let rpcOk = false;
   let rpcNote = null;
@@ -3049,6 +3054,7 @@ async function saveLead(i, btn) {
     } catch (_) { /* مسودة مش موجودة — مش مشكلة */ }
     collapseLeadPanel(i);
     toast('اتسجل');
+    sellerState.channel = 'call';
     if (statusVal === 'has_resale') { btn.disabled = false; btn.textContent = 'سجّل'; await openResaleForLead(lead); return; }
     if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
     return;

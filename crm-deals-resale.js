@@ -223,11 +223,15 @@
       '<td>' + (x.voided_at ? '<span class="chip mini dnc">' + T('ملغي') + '</span>' : '') + '</td>' +
       '<td data-t="rates">' +
         '<div class="dr-rates">' +
-          /* LLD-1327: the two rates are the fields FIELD_HELP defines as
-             split_closing and split_tl, so each input carries its own key beside
-             the hook that saves it (crm_set_sale_split, read at 355-356). */
-          '<input type="number" min="0" max="100" step="0.01" data-t="split" data-sale-split="' + esc(x.id) + '" data-side="closing" data-f="split_closing" value="' + esc(x.split_pct_closing) + '" aria-label="' + esc(T('نسبة اللي قفل (%)')) + '"' + ro + '>' +
-          '<input type="number" min="0" max="100" step="0.01" data-t="split-tl" data-sale-split="' + esc(x.id) + '" data-side="tl" data-f="split_tl" value="' + esc(x.split_pct_tl) + '" aria-label="' + esc(T('نسبة التيم ليدر (%)')) + '"' + ro + '>' +
+          /* LLD-1327 / LLD-1328: the two rates are the fields FIELD_HELP defines
+             as split_closing and split_tl, and each is a field with its own label
+             and its own id, so the explanation marker has a label to sit in and
+             the label points at the control it names. The hooks that save them
+             (data-sale-split, data-side, read at 355-356) are unchanged. */
+          '<span class="dr-rate"><label for="dr-split-c-' + esc(x.id) + '">' + T('قفل %') + '</label>' +
+          '<input id="dr-split-c-' + esc(x.id) + '" type="number" min="0" max="100" step="0.01" data-t="split" data-sale-split="' + esc(x.id) + '" data-side="closing" data-f="split_closing" value="' + esc(x.split_pct_closing) + '"' + ro + '></span>' +
+          '<span class="dr-rate"><label for="dr-split-tl-' + esc(x.id) + '">' + T('تيم ليدر %') + '</label>' +
+          '<input id="dr-split-tl-' + esc(x.id) + '" type="number" min="0" max="100" step="0.01" data-t="split-tl" data-sale-split="' + esc(x.id) + '" data-side="tl" data-f="split_tl" value="' + esc(x.split_pct_tl) + '"' + ro + '></span>' +
         '</div>' +
         '<div class="dr-acts">' +
           (wide ? '<button type="button" class="primary small" data-act="save-split" data-sale-split="' + esc(x.id) + '">' + T('حفظ') + '</button>' : '') +
@@ -250,9 +254,9 @@
         /* LLD-1327: data-f carries the design's field name, which is the key
            FIELD_HELP holds; data-cf stays the hook this form reads. Both, never
            one instead of the other. */
-        '<div><label>' + T('قيمة البيع') + '</label><input type="number" min="1" step="0.01" data-cf="amount" data-f="sale_amount" data-sale="' + esc(x.id) + '" value="' + esc(x.amount) + '"></div>' +
-        '<div><label>' + T('التاريخ') + '</label><input type="date" data-cf="date" data-f="sale_date" data-sale="' + esc(x.id) + '" value="' + esc((x.sale_date || '').slice(0, 10)) + '"></div>' +
-        '<div><label>' + T('الوحدة') + '</label><input data-cf="unit" data-f="sale_unit" data-sale="' + esc(x.id) + '" value="' + esc(x.unit_id || '') + '" placeholder="' + T('اختياري') + '"></div>' +
+        '<div><label for="dr-cf-amount-' + esc(x.id) + '">' + T('قيمة البيع') + '</label><input id="dr-cf-amount-' + esc(x.id) + '" type="number" min="1" step="0.01" data-cf="amount" data-f="sale_amount" data-sale="' + esc(x.id) + '" value="' + esc(x.amount) + '"></div>' +
+        '<div><label for="dr-cf-date-' + esc(x.id) + '">' + T('التاريخ') + '</label><input id="dr-cf-date-' + esc(x.id) + '" type="date" data-cf="date" data-f="sale_date" data-sale="' + esc(x.id) + '" value="' + esc((x.sale_date || '').slice(0, 10)) + '"></div>' +
+        '<div><label for="dr-cf-unit-' + esc(x.id) + '">' + T('الوحدة') + '</label><input id="dr-cf-unit-' + esc(x.id) + '" data-cf="unit" data-f="sale_unit" data-sale="' + esc(x.id) + '" value="' + esc(x.unit_id || '') + '" placeholder="' + T('اختياري') + '"></div>' +
       '</div>' +
       '<p class="muted">' + T('مصدر الليد') + ': ' + esc(x.source) + '</p>' +
       /* assumption-free and deliberate: the closing seller is shown, never offered.
@@ -277,7 +281,11 @@
       '#crmdr-screen .dbar h2{margin:0;flex:1 1 auto;white-space:nowrap}' +
       '#crmdr-screen .dtable th,#crmdr-screen .dtable td{white-space:nowrap}' +
       '#crmdr-screen .dtable input[type=number]{width:66px;min-width:0}' +
-      '#crmdr-screen .dr-rates,#crmdr-screen .dr-acts{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}' +
+      '#crmdr-screen .dr-rates,#crmdr-screen .dr-acts{display:flex;gap:6px;align-items:flex-end;flex-wrap:nowrap}' +
+      /* LLD-1328: a rate is a field with its own caption, small enough for the
+         cell and big enough to read the two apart */
+      '#crmdr-screen .dr-rate{display:flex;flex-direction:column;gap:2px}' +
+      '#crmdr-screen .dr-rate label{font-size:10px;line-height:14px;color:#666;white-space:nowrap}' +
       '#crmdr-screen .dr-acts{margin-top:4px}' +
       /* the correction row gets its own grid: .row's columns left the amount box
          too narrow to read a sale figure */

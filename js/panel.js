@@ -355,7 +355,9 @@
       return '<div class="ldata-row" data-f="' + escFn(df) + '"><b>' + escFn(label) + '</b> <span>' + shown + '</span></div>';
     }
     if (field.kind === 'check') {
-      return '<label class="dnc-toggle"><input type="checkbox" id="' + escFn(id) + '" data-f="' + escFn(df) + '"' + (v ? ' checked' : '') + '> ' + escFn(label) + '</label>';
+      /* LLD-1328: a wrapping label still carries for=, which is the explicit
+         shape and the one the explanation marker follows to the control. */
+      return '<label class="dnc-toggle" for="' + escFn(id) + '"><input type="checkbox" id="' + escFn(id) + '" data-f="' + escFn(df) + '"' + (v ? ' checked' : '') + '> ' + escFn(label) + '</label>';
     }
     if (field.kind === 'select') {
       var list = (opts.options || {})[field.options] || [];

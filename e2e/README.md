@@ -50,6 +50,16 @@ run the suite:
 If a runner cannot install packages, ship it a prepared `node_modules` and browser directory.
 Nothing in this folder can conjure either without a network.
 
+### Who writes the generated files
+
+`req/gen/*.spec.ts`, `test_map.json`, `coverage.md`, `coverage/coverage.json` and
+`coverage/gen-summary.json` are written by one writer: the deploy agent, which regenerates
+before every commit and pushes. A task that changes `hooks.json`, `hooks-alias.json`, the
+scripts or a hand-written spec sends those and nothing else; carrying a regenerated copy
+across at the same time makes two writers and a map that describes somebody's local tree
+instead of the live build. Reading and measuring is still every agent's job — the audit, the
+runnable row count and the covered/blocked split are reported as numbers, not as files.
+
 ### Regeneration is part of the push
 
 `req/gen/*.spec.ts`, `test_map.json` and `coverage.md` are generated:

@@ -401,7 +401,7 @@
       '<label for="ci-imp-name">' + T('اسم اللستة') + '</label>' +
       '<input id="ci-imp-name" type="text" data-testid="intake-list-name" data-f="name" placeholder="ملاك بالم هيلز — ديسمبر">' +
       '<div class="row">' +
-        '<div><label for="ci-imp-vendor">' + T('البائع') + '</label><input id="ci-imp-vendor" type="text" placeholder="اسم اللي جبتها منه"></div>' +
+        '<div><label for="ci-imp-vendor">' + T('البائع') + '</label><input id="ci-imp-vendor" type="text" data-f="vendor" placeholder="اسم اللي جبتها منه"></div>' +
         '<div><label for="ci-imp-price">' + T('السعر') + '</label><input id="ci-imp-price" type="number" min="0" placeholder="اختياري"></div>' +
       '</div>' +
       '<label for="ci-imp-kind">' + T('الداتا دي إيه؟') + '</label>' +

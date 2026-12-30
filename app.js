@@ -7487,7 +7487,7 @@ async function markBcastBadge() {
     const n = error ? 0 : (count || 0);
     if (n > 0) {
       const sp = document.createElement('span');
-      sp.className = 'rail-badge';
+      sp.className = 'rail-badge badge';
       sp.textContent = String(n);
       btn.appendChild(sp);
     }

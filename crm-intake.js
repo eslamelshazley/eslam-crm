@@ -770,19 +770,25 @@
       (HOST || document).querySelectorAll('[data-implbl]').forEach(function (cb) {
         if (cb.checked) pickedNow.push(cb.getAttribute('data-implbl'));
       });
-      var viaFn = await callFn('crm_import_rows', {
-        p_list_id: listId,
-        /* every row of the file, with the phone as it was typed: the function
-           normalises, drops the duplicates and counts the five categories. */
-        p_rows: V.imp.rows.map(function (r) {
+      /* O-IMPORT-01.R1 / the rule's shape: crm_import_rows per 500 rows, so one
+         call never carries a whole bought list. The five categories are summed
+         across the chunks; a chunk that answers nothing turns the path off and
+         the direct loop below does the import. */
+      var fr = null;
+      for (var ci3 = 0; ci3 < V.imp.rows.length; ci3 += 500) {
+        var chunkRows = V.imp.rows.slice(ci3, ci3 + 500).map(function (r) {
           return { name: val(r, 'name'), phone: val(r, 'phone'), project: val(r, 'project'),
             label: val(r, 'label'), area: val(r, 'area'), type: val(r, 'type'),
             budget: val(r, 'budget'), pay: val(r, 'pay'), note: val(r, 'note') };
-        }),
-        p_labels: pickedNow
-      });
-      if (viaFn.data && viaFn.data.read !== undefined) {
-        var fr = viaFn.data;
+        });
+        var one = await callFn('crm_import_rows', { p_list_id: listId, p_rows: chunkRows, p_labels: pickedNow });
+        if (one.missing || one.error || !one.data || one.data.read === undefined) { fr = null; break; }
+        if (!fr) fr = { read: 0, added: 0, dup_in_file: 0, dup_in_db: 0, bad_number: 0, blocked: 0 };
+        ['read', 'added', 'dup_in_file', 'dup_in_db', 'bad_number', 'blocked'].forEach(function (k) {
+          fr[k] = (fr[k] || 0) + (Number(one.data[k]) || 0);
+        });
+      }
+      if (fr) {
         usedFn = true;
         report.rows = fr.read === undefined ? report.rows : fr.read;
         report.added = fr.added || 0;

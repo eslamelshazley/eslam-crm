@@ -5924,15 +5924,43 @@ async function drawLeadsAdminCampaign(body) {
       source_text: labelName,
       logged_by: me.id,
     }));
-    let inserted = null, error = null;
-    ({ data: inserted, error } = await sb.from('leads').insert(rows).select('id, phone_e164'));
-    if (error) {
-      const plain = rows.map(({ case_owner_id, ...rest }) => rest);
-      ({ data: inserted, error } = await sb.from('leads').insert(plain).select('id, phone_e164'));
+    /* LLD-784: the import belongs to crm_import_rows, which normalises, drops what it finds
+       duplicated, writes logged_by from the session and attributes the lead to a `lists` row.
+       The campaign is that list: reuse the one carrying its name and create it only when it
+       is not there, so a second upload of the same campaign does not make a second list. */
+    let listId = null;
+    {
+      const { data: foundList } = await sb.from('lists').select('id').eq('name', labelName).limit(1);
+      listId = (foundList && foundList[0] && foundList[0].id) || null;
+      if (!listId) {
+        const { data: madeList, error: lerr } = await sb.from('lists')
+          .insert({ name: labelName, row_count: clean.length }).select('id').single();
+        if (lerr) { up.disabled = false; up.textContent = 'ارفع الليدز'; out.textContent = lerr.message; return; }
+        listId = madeList && madeList.id;
+      }
+    }
+    let inserted = null, error = null, impRep = null;
+    const viaImp = await sb.rpc('crm_import_rows', {
+      p_list_id: listId,
+      p_rows: clean.map((r) => ({ phone: r.phone_e164 || r.phone, name: r.name || null, project: r.project || null })),
+      p_labels: [labelId],
+    });
+    if (!viaImp.error && viaImp.data) {
+      impRep = viaImp.data;
+      inserted = (impRep.lead_ids || []).map((id) => ({ id }));
+    } else if (viaImp.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(viaImp.error.message || '')) {
+      ({ data: inserted, error } = await sb.from('leads').insert(rows).select('id, phone_e164'));
+      if (error) {
+        const plain = rows.map(({ case_owner_id, ...rest }) => rest);
+        ({ data: inserted, error } = await sb.from('leads').insert(plain).select('id, phone_e164'));
+      }
+    } else {
+      error = viaImp.error;
     }
     if (error) { up.disabled = false; up.textContent = 'ارفع الليدز'; out.textContent = error.message; return; }
     const newIds = (inserted || []).map((x) => x.id);
-    if (newIds.length) await sb.from('lead_labels').insert(newIds.map((id) => ({ lead_id: id, label_id: labelId, added_by: me.id })));
+    /* the function applies p_labels itself; the second write is the insert path's only */
+    if (!impRep && newIds.length) await sb.from('lead_labels').insert(newIds.map((id) => ({ lead_id: id, label_id: labelId, added_by: me.id })));
     let autoNote = '';
     if (newIds.length) {
       const dr2 = await applyLabelDist(newIds, [labelId]);
@@ -5941,7 +5969,12 @@ async function drawLeadsAdminCampaign(body) {
       if (dr2.left) autoNote += ` و${dr2.left} مستنيين في البول مفيش سيلز مؤهل خدهم`;
     }
     up.disabled = false; up.textContent = 'ارفع الليدز';
-    const dropped = [dupN ? 'مكرر ' + dupN : '', blockedN ? 'محظور ' + blockedN : '', badN ? 'رقم غلط ' + badN : ''].filter(Boolean).join(' · ');
+    /* the report is the function's own counts when it ran, the client's when it did not */
+    const dropped = (impRep
+      ? [impRep.dup_in_db ? 'مكرر ' + impRep.dup_in_db : '', impRep.dup_in_file ? 'مكرر في الملف ' + impRep.dup_in_file : '',
+         impRep.blocked ? 'محظور ' + impRep.blocked : '', impRep.bad_number ? 'رقم غلط ' + impRep.bad_number : '']
+      : [dupN ? 'مكرر ' + dupN : '', blockedN ? 'محظور ' + blockedN : '', badN ? 'رقم غلط ' + badN : ''])
+      .filter(Boolean).join(' · ');
     out.textContent = `اترفع ${newIds.length} ليد على «${labelName}»${autoNote}.` + (dropped ? ` اتشال ${dropped}.` : '');
     campState.sel = new Set();
     setTimeout(() => renderOwnerBody(), 900);

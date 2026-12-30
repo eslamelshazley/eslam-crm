@@ -1035,7 +1035,7 @@
     "err.over_cap": "You are at your cap - close some work first",
     "err.batch_open": "You already have an open batch - close it first",
     "err.pull_open_batch": "You already have an open batch - close it first",
-    "err.sale_required": "A sale needs a meeting that was held",
+    "err.sale_required": "There is no sale on this lead",
     "err.seller_cannot_lift": "Lifting a block is for the head of sales and the owner",
     "err.not_authenticated": "Sign in first",
     "err.meeting_required": "A meeting result needs a meeting time",
@@ -1108,6 +1108,14 @@
     "err.reopen_not_yours": "Reopening a closed lead is for the owner or the head of sales",
     "err.settings_log_not_yours": "The settings log is for the owner or the head of sales",
     "err.profile_fields_owner_only": "The role and the state are changed by the owner",
+    "err.batch_not_open": "This batch is closed",
+    "err.deal_not_found": "That deal does not exist",
+    "err.freelancer_is_user": "That number belongs to a user account, not a freelancer",
+    "err.net_not_positive": "The month's net is not positive - the adjustments exceed what is due",
+    "err.payout_paid": "That payout is paid - the money that went out is recorded as an adjustment next month, not reversed",
+    "err.rate_not_yours": "Commission rates are for the owner or the head of sales",
+    "err.sale_in_paid_payout": "That sale is in a paid payout - record an adjustment next month instead of voiding it",
+    "err.second_no_answer": "A no-answer is already recorded for this lead in this batch",
     "طباعة": "Print",
     "الملف نزل": "The file was downloaded",
     "التسويات": "Adjustments",
@@ -1313,7 +1321,7 @@
     "err.over_cap": "وصلت للحد بتاعك، اقفل شغل الأول",
     "err.batch_open": "فيه سحبة مفتوحة، اقفلها الأول",
     "err.pull_open_batch": "فيه سحبة مفتوحة، اقفلها الأول",
-    "err.sale_required": "البيعة محتاجة ميتنج اتعمل",
+    "err.sale_required": "مفيش بيعة على الليد ده",
     "err.seller_cannot_lift": "فك الحظر للإدارة بس",
     "err.not_authenticated": "لازم تسجل دخول الأول",
     "err.meeting_required": "حدد معاد الاجتماع الأول",
@@ -1384,6 +1392,20 @@
     "err.reopen_not_yours": "فتح ليد مقفول لصاحب الشركة أو الهيد أوف سيلز",
     "err.settings_log_not_yours": "سجل الإعدادات لصاحب الشركة أو الهيد أوف سيلز",
     "err.profile_fields_owner_only": "الدور والحالة بيتغيروا من المالك",
+    "err.bcast_empty": "اكتب الرسالة الأول",
+    "err.bcast_no_pick": "اختار حد على الأقل",
+    /* LLD-015: the codes raised by 0171-0190 that had no entry, so no screen
+       ever shows a raw token: a closed batch, a deal that is gone, a phone that
+       is a user account, a negative month, a paid payout, the rate rule, a sale
+       inside a paid payout, and the second no-answer in a batch. */
+    "err.batch_not_open": "السحبة دي مقفولة",
+    "err.deal_not_found": "الديل مش موجود",
+    "err.freelancer_is_user": "الرقم ده لحساب مستخدم، مش فريلانسر",
+    "err.net_not_positive": "صافي الشهر مش موجب، فيه تسويات أكبر من المستحقات",
+    "err.payout_paid": "المستخلص ده مدفوع للفريلانسر. الفلوس اللي خرجت بتتسجل تسوية على الشهر الجاي، مش بيتلغي",
+    "err.rate_not_yours": "نسب العمولة لصاحب الشركة أو الهيد أوف سيلز",
+    "err.sale_in_paid_payout": "البيعة دي في مستخلص مدفوع. سجل تسوية على الشهر الجاي بدل ما تلغيها",
+    "err.second_no_answer": "مردش متسجل على العميل ده خلاص في السحبة دي",
   };
   window.crmErrText = function (code) { return ERR_AR[code] || ""; };
   window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : (ERR_AR[text] || text); };

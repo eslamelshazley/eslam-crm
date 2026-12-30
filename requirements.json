@@ -3,11 +3,11 @@
   "build": "20261230-0609",
   "generated": "2026-12-30",
   "counts": {
-    "features": 143,
+    "features": 144,
     "covered": 15,
     "partial": 13,
-    "uncovered": 115,
-    "requirements": 247,
+    "uncovered": 116,
+    "requirements": 267,
     "areas": 25,
     "modules": 8
   },
@@ -21,7 +21,7 @@
         "A-SHELL"
       ],
       "subFeatures": 18,
-      "requirements": 27,
+      "requirements": 28,
       "covered": 5,
       "partial": 0,
       "uncovered": 13
@@ -36,7 +36,7 @@
         "S-DEAL"
       ],
       "subFeatures": 43,
-      "requirements": 80,
+      "requirements": 86,
       "covered": 9,
       "partial": 10,
       "uncovered": 24
@@ -50,7 +50,7 @@
         "S-NOTIF"
       ],
       "subFeatures": 11,
-      "requirements": 17,
+      "requirements": 18,
       "covered": 1,
       "partial": 1,
       "uncovered": 9
@@ -80,7 +80,7 @@
         "S-TOOLS"
       ],
       "subFeatures": 7,
-      "requirements": 12,
+      "requirements": 13,
       "covered": 0,
       "partial": 1,
       "uncovered": 6
@@ -98,11 +98,11 @@
         "O-OPS",
         "O-PERF"
       ],
-      "subFeatures": 32,
-      "requirements": 56,
+      "subFeatures": 33,
+      "requirements": 64,
       "covered": 0,
       "partial": 1,
-      "uncovered": 31
+      "uncovered": 32
     },
     {
       "code": "H7",
@@ -114,7 +114,7 @@
         "O-DND"
       ],
       "subFeatures": 11,
-      "requirements": 22,
+      "requirements": 24,
       "covered": 0,
       "partial": 0,
       "uncovered": 11
@@ -128,7 +128,7 @@
         "O-ATT"
       ],
       "subFeatures": 9,
-      "requirements": 15,
+      "requirements": 16,
       "covered": 0,
       "partial": 0,
       "uncovered": 9
@@ -426,8 +426,29 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Say for each role what it may read, add, change, delete, export, distribute and reassign, and enforce it in the database per operation.",
-      "accept": "A seller's export, distribution and delete are refused by the database, not only missing from the screen."
+      "must": "Say for each role what it may read, add, change, delete, export, distribute and reassign, per kind of data, in the matrix in this document, and enforce it in the database per operation.",
+      "accept": "A seller's export, distribution and delete are refused by the database, not only missing from the screen, and every row of the matrix holds when forced."
+    },
+    {
+      "id": "A-AUTH-08.R3",
+      "feature": "A-AUTH-08",
+      "featureName": "Access is enforced by the database, not the screen",
+      "module": "H1",
+      "moduleName": "Access and the shell",
+      "area": "A-AUTH",
+      "areaTitle": "Access and session",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Apply the permission matrix printed in this document row by row, so each operation on each kind of data has exactly one set of roles that may run it.",
+      "accept": "Forcing any cell the matrix marks «no» is refused by the database, and forcing a cell marked «own» on another seller's lead is refused too."
     },
     {
       "id": "A-SHELL-01.R1",
@@ -677,8 +698,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Store a draft per user, screen and field as it is typed, and restore it on redraw. A draft has no expiry: it lives on the device until the user signs out, and deleting the account or the lead on the server does not reach it.",
-      "accept": "A draft typed weeks ago is still there, and signing out clears it with the rest of the device copy."
+      "must": "Store a draft per user, screen and field as it is typed, and restore it on redraw. A draft lives on the device only: it is dropped when the user signs out, when the lead behind it is no longer visible to that user at the next load, and when it is older than 30 days.",
+      "accept": "A draft typed weeks ago comes back, a draft on a lead the user lost is gone at the next load, and signing out clears the rest."
     },
     {
       "id": "A-SHELL-10.R1",
@@ -1266,6 +1287,24 @@
       "accept": "After saving جديد, رقم غلط, مش مهتم, بروكر or ريسيل, the lead is no longer the seller's and can be pulled by someone else."
     },
     {
+      "id": "S-PIPE-15.R3",
+      "feature": "S-PIPE-15",
+      "featureName": "Where a lead goes after a result",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Reset a released lead's result to جديد when it goes back to the general pool, and keep the lead attached to its resale unit as an interested client, so the next seller starts from a clean result while the unit still shows who is working it.",
+      "accept": "A lead saved as ريسيل with a unit reads جديد in the pool, and the unit still lists the lead among its interested clients."
+    },
+    {
       "id": "S-PIPE-16.R1",
       "feature": "S-PIPE-16",
       "featureName": "Batch size is configurable by the head of sales",
@@ -1339,8 +1378,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Give every batch its own processing state: a lead that comes back from a no-answer and is pulled again starts the new batch at جديد with its own attempts, and the earlier batch keeps its own history.",
-      "accept": "A lead pulled twice shows the first batch's no-answer attempt and the second batch's result separately, and neither batch's state overwrites the other."
+      "must": "Give every batch its own processing state: a lead that comes back from a no-answer and is pulled again starts the new batch at جديد with its own attempts, and the earlier batch keeps its own history, readable without being mixed into the current one.",
+      "accept": "A lead pulled twice shows the first batch's attempts as their own group and the second batch's separately, and neither batch's state overwrites the other."
     },
     {
       "id": "S-PIPE-18.R1",
@@ -1357,8 +1396,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Return a no-answer lead to the general pool with its result back at جديد and no owner, and count the no-answer as a completed attempt on the batch it came from.",
-      "accept": "After «مردش» the lead is unassigned, its result reads جديد, and the batch it was in can still close."
+      "must": "Return a no-answer lead to the general pool at once with its result back at جديد and no owner, count the no-answer as a completed attempt on the batch it came from, and keep it out of every seller's pull until its cooling period ends.",
+      "accept": "After «مردش» the lead is unassigned and reads جديد, the batch it was in can still close, and no seller pulls it before the cooling period ends."
     },
     {
       "id": "S-PIPE-18.R2",
@@ -1435,8 +1474,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Cap the attempts on one lead (3 attempts inside 3 days by default) and lock the lead for the cooling period (48 hours) when it reaches the cap, so one seller cannot burn it.",
-      "accept": "A lead with three attempts inside three days is locked for 48 hours, shows «مقفول» on the distribution screen, and is handed to nobody."
+      "must": "Cap the attempts on one lead across every seller (3 attempts inside 3 days by default) and lock the lead for the cooling period (48 hours) when it reaches the cap, so one seller cannot burn it. Every attempt counts toward the cap, «مردش» included.",
+      "accept": "Three attempts inside three days, by one seller or three, lock the lead for 48 hours, it shows «مقفول» on the distribution screen, and it is handed to nobody."
     },
     {
       "id": "S-PIPE-20.R2",
@@ -1453,8 +1492,68 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Schedule the retry of a no-answer lead instead of dropping it: it still goes back to the general pool at once, but the pool does not hand it to any seller before the cooling period ends.",
-      "accept": "After «مردش» the lead is in the pool at once but in nobody's next pull until its cooling period ends, and when it comes back its earlier attempt is still in its history."
+      "must": "Schedule the retry of a no-answer lead instead of dropping it: it goes back to the general pool at once, but the pool does not hand it to any seller before the cooling period that starts at that no-answer attempt ends.",
+      "accept": "After «مردش» the lead is in the pool at once but in nobody's next pull until 48 hours after the attempt, and when it comes back its earlier attempt is still in its history."
+    },
+    {
+      "id": "S-PIPE-20.R3",
+      "feature": "S-PIPE-20",
+      "featureName": "Attempt policy for a lead",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Start the cooling period at the attempt that ended it: the 48 hours run from the moment the cap was reached, and a no-answer lead's cooling runs from that no-answer attempt.",
+      "accept": "A lead whose third attempt lands at 10:00 is locked until 10:00 two days later, and a lead marked «مردش» at 09:00 is pullable again at 09:00 two days later."
+    },
+    {
+      "id": "S-PIPE-20.R4",
+      "feature": "S-PIPE-20",
+      "featureName": "Attempt policy for a lead",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Unlock a lead when its cooling ends with nobody acting: it returns to the pool by itself, the distribution screen shows it as ready, and it never stays locked because no screen was opened or nobody remembered to free it.",
+      "accept": "A lead locked at 10:00 is in the pool at 10:00 two days later with nobody opening the app, and the distribution screen lists it as ready to hand out."
+    },
+    {
+      "id": "S-PIPE-20.R5",
+      "feature": "S-PIPE-20",
+      "featureName": "Attempt policy for a lead",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep a cooling lead out of the pool count and out of every pull, so a seller offered a batch of 10 is not handed 6 because the pool counted leads nobody may take.",
+      "accept": "With 6 ready leads and 4 still cooling, the pool reads 6 and the pull opens a batch of 6."
     },
     {
       "id": "S-PIPE-21.R1",
@@ -1471,8 +1570,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Let a team lead hand leads to a seller in their own team in one action, with no batch-size limit.",
-      "accept": "A team lead ticks leads, picks a seller in their team, and the seller has them at the next load."
+      "must": "Let a team lead hand leads to a seller in their own team in one action, with no batch-size limit, whether or not that seller already has a batch open.",
+      "accept": "A team lead ticks leads, picks a seller in their team, and the seller has them at the next load, with or without an open batch."
     },
     {
       "id": "S-PIPE-21.R2",
@@ -1489,8 +1588,26 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Put the handed leads straight into the seller's own list with no batch opened, the way a hand-added lead shows, and count each one as a pull.",
-      "accept": "15 leads handed to a seller open no batch, appear in the seller's batch tab as owned leads, and each pull count goes up by one."
+      "must": "Put the handed leads straight into the seller's own list with no batch opened, the way a hand-added lead shows; the seller works them with the same results, they do not count toward the batch's close, and each one adds a pull.",
+      "accept": "15 leads handed to a seller open no batch, appear in the batch tab as owned leads, are worked with the normal results, do not block the open batch's close, and each pull count goes up by one."
+    },
+    {
+      "id": "S-PIPE-21.R3",
+      "feature": "S-PIPE-21",
+      "featureName": "Manual distribution by a team lead",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "T"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Warn before a handover that pushes a seller far above their team's load, and do not block it.",
+      "accept": "A handover to a seller at twice the team's load shows a warning and still runs when confirmed."
     },
     {
       "id": "S-LEAD-01.R1",
@@ -1854,6 +1971,24 @@
       "currentTestFile": null,
       "must": "Show the last attempt, the last saved result and the lead's last update as three separate times, so one is never read for another.",
       "accept": "A lead whose result was saved after its last call shows two different times, and the update time is the newest of the three."
+    },
+    {
+      "id": "S-LEAD-13.R3",
+      "feature": "S-LEAD-13",
+      "featureName": "Call history",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-LEAD",
+      "areaTitle": "Lead results and the lead panel",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Group the attempt history by batch, newest batch first, and keep an earlier batch's attempts readable as their own group instead of mixing them into the current one.",
+      "accept": "A lead pulled twice shows two groups, and the current batch's group holds only its own attempts."
     },
     {
       "id": "S-LEAD-14.R1",
@@ -2403,8 +2538,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Show only the events the role can receive, with defaults per role: a seller and a team lead see the eight seller events (lead_new, lead_moved, meeting_soon, request_waiting, request_reply, reminder_due, broadcast, label_change); an owner sees request_waiting, broadcast and batch_open.",
-      "accept": "A seller sees 8 events, the owner sees the owner set."
+      "must": "Show only the events the role can receive, with defaults per role: a seller and a team lead see the eight seller events (lead_new, lead_moved, meeting_soon, request_waiting, request_reply, reminder_due, broadcast, label_change); the head of sales sees the manager set (batch_open, request_waiting, broadcast, lead_new, lead_moved, meeting_soon, reminder_due, label_change); the owner sees the manager set plus the owner-only events, so the owner never sees fewer than the head of sales.",
+      "accept": "A seller sees 8 events, the head of sales sees the manager set, and the owner's list holds every event the head of sales holds plus batch_open."
     },
     {
       "id": "S-NOTIF-03.R2",
@@ -2447,6 +2582,25 @@
       "currentTestFile": null,
       "must": "Name for each event who receives it, its priority and whether it needs an action, so a manager can tell which notice demands work and which is only news.",
       "accept": "Every event in the list carries its recipient, its priority and whether it needs an action."
+    },
+    {
+      "id": "S-NOTIF-03.R4",
+      "feature": "S-NOTIF-03",
+      "featureName": "Per-event notification settings",
+      "module": "H3",
+      "moduleName": "Calendar and notifications",
+      "area": "S-NOTIF",
+      "areaTitle": "Notifications and reminders",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Give the head of sales their own event set, and never give the owner fewer events than the head of sales: the owner holds the manager set plus the owner-only events.",
+      "accept": "A head of sales sees the manager set, and the owner's list contains every one of them plus batch_open."
     },
     {
       "id": "S-NOTIF-04.R1",
@@ -3121,8 +3275,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Save a share per seller for a label and route new leads by those shares: each lead goes to the seller furthest below their share of the running total, skipping an inactive seller and one already at their daily cap.",
-      "accept": "With 60/40, ten leads split six and four; a leftover lead goes to the seller furthest below their share."
+      "must": "Save a share per seller for a label and route new leads by those shares: each lead goes to the seller furthest below their share of the running total, skipping an inactive seller and one already at their daily cap. When no seller is eligible, the lead stays in the pool and the screen says so.",
+      "accept": "With 60/40, ten leads split six and four; with every seller at their cap the lead stays unassigned and the screen reports it."
     },
     {
       "id": "S-LABEL-03.R2",
@@ -3143,6 +3297,26 @@
       "currentTestFile": null,
       "must": "Refuse shares that do not add up to 100%, and leave an inactive seller out of the split.",
       "accept": "A 100% total is required and the screen says so; a deactivated seller gets no leads."
+    },
+    {
+      "id": "S-LABEL-03.R3",
+      "feature": "S-LABEL-03",
+      "featureName": "Label distribution to sellers",
+      "module": "H5",
+      "moduleName": "Labels, knowledge and tools",
+      "area": "S-LABEL",
+      "areaTitle": "Labels and routing",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Leave a lead in the pool when no seller is eligible for its label (nobody active, everyone at their cap) and say so on the screen and in the exception list.",
+      "accept": "With every seller at their cap an imported lead stays unassigned, the screen reports it and the exception list carries it."
     },
     {
       "id": "O-PIPE-01.R1",
@@ -3261,8 +3435,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Turn automatic routing on for a campaign and route new leads by the label's mode: one fixed seller, round robin in priority order up to each seller's cap, or the percentage shares.",
-      "accept": "With auto on, a new campaign lead is assigned to a seller without a manual step, following the label's mode."
+      "must": "Turn automatic routing on for a campaign and route new leads by the label's mode: one fixed seller, round robin in priority order up to each seller's cap, or the percentage shares. The mode, the priority and the caps belong to the head of sales and the owner.",
+      "accept": "With auto on, a new campaign lead is assigned to a seller without a manual step, following the label's mode, and a team lead has no control over the mode or the caps."
     },
     {
       "id": "O-PIPE-05.R3",
@@ -3301,6 +3475,26 @@
       "currentTestFile": null,
       "must": "Report each campaign: the leads in it, how many were handed out, how many are left, the attempts, the answers, the interested leads and the meetings.",
       "accept": "A campaign shows its lead count, its remaining count and its answered and meeting counts."
+    },
+    {
+      "id": "O-PIPE-05.R5",
+      "feature": "O-PIPE-05",
+      "featureName": "Campaign screen for managers",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PIPE",
+      "areaTitle": "Manager pipeline screens",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep the campaign's routing settings (the mode, the priority and the caps) with the head of sales and the owner; a team lead distributes campaign leads by hand to their team and does not change the routing.",
+      "accept": "A team lead has no control over the campaign's mode, priority or caps, and their handover still works."
     },
     {
       "id": "O-PIPE-06.R1",
@@ -3373,8 +3567,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Let a team lead read the team's leads and change only the labels and the requests they are asked to decide; the result, the note, the owner and the contact data stay the seller's.",
-      "accept": "A team lead has no way to save a result, delete a note or change an owner on a team lead's lead."
+      "must": "Write the team lead's permissions out one by one: they read the team's leads with their notes, callbacks, meetings and attempts, they change labels, and they decide the requests they are asked to decide. They do not change a result, a note, a callback, a meeting, DND, the owner or the contact data.",
+      "accept": "A team lead has no control that saves a result, edits a note, moves a callback, ticks DND or changes an owner on a team lead's lead, and the database refuses the same write."
     },
     {
       "id": "O-OVER-01.R1",
@@ -3506,8 +3700,27 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Count a lead once even when it was pulled more than once.",
-      "accept": "Two batches holding the same lead add one to the lead total, not two."
+      "must": "Count a lead once even when it was pulled more than once: once in the company total however many sellers held it, and once in each seller's row it passed through.",
+      "accept": "A lead worked by two sellers counts 1 in the company total and 1 in each of the two sellers' rows."
+    },
+    {
+      "id": "O-KPI-01.R3",
+      "feature": "O-KPI-01",
+      "featureName": "KPI range and seller filter",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-KPI",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Show the company total as distinct leads and the seller rows as their own column of totals, so the screen cannot be read as if the rows add up to the company figure.",
+      "accept": "The company total is labelled «ليد مميز», the seller rows carry their own total, and a lead held by two sellers shows 1 in the company total against 2 across the rows."
     },
     {
       "id": "O-KPI-02.R1",
@@ -3525,8 +3738,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Show batches, distinct leads, answered, follow-ups and meetings per seller and in total: a batch counts once when it was opened in range; a distinct lead is one in the seller's batches in range; answered is a lead with at least one non-voided attempt whose outcome is not «مردش»; a follow-up is a pulled lead with a callback time; a meeting is a pulled lead with a meeting row.",
-      "accept": "The total row equals the sum of the rows, and a lead with only a «مردش» attempt counts as called and not answered."
+      "must": "Show batches, distinct leads, answered, qualified, follow-ups and meetings per seller and in total: a batch counts once when it was opened in range; a distinct lead is one in the seller's batches in range; answered is a lead with at least one non-voided attempt whose outcome is not «مردش»; qualified is a lead that reached interested, meeting commitment or future interest; a follow-up is a pulled lead with a callback time; a meeting is a pulled lead with a meeting row.",
+      "accept": "The total row equals the sum of the rows, a lead with only a «مردش» attempt counts as called and not answered, and a lead answered with «رقم غلط» raises answered and not qualified."
     },
     {
       "id": "O-KPI-02.R2",
@@ -3546,6 +3759,26 @@
       "currentTestFile": null,
       "must": "Leave voided attempts out of every count, and count a no-answer lead as called but not answered.",
       "accept": "An undone «مردش» does not raise the answered or calls figure."
+    },
+    {
+      "id": "O-KPI-02.R3",
+      "feature": "O-KPI-02",
+      "featureName": "Per-seller KPI table",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-KPI",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep answered and qualified apart: answered is a lead with any recorded result other than «مردش», qualified is a lead that reached interested, meeting commitment or future interest.",
+      "accept": "A lead answered with «رقم غلط» raises answered and not qualified."
     },
     {
       "id": "O-KPI-03.R1",
@@ -3624,6 +3857,24 @@
       "accept": "The team screen shows the pool count and each seller's open-batch lead count."
     },
     {
+      "id": "O-KPI-05.R3",
+      "feature": "O-KPI-05",
+      "featureName": "Numbers for a team lead",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-KPI",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep the period's numbers and the seller's current state apart: an inactive or absent seller still shows the period they worked, marked with their state, and a seller with no activity shows zero rather than disappearing.",
+      "accept": "A seller deactivated mid-month still appears with that month's numbers and an «موقوف» mark."
+    },
+    {
       "id": "O-KPI-06.R1",
       "feature": "O-KPI-06",
       "featureName": "Targets against actual",
@@ -3681,8 +3932,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Record every change to a lead: who made it, when, what changed and from what to what, for the result, the DND flag, the owner and the phone.",
-      "accept": "Ticking DND, changing a result, returning a lead to the pool or editing a phone each writes one audit row."
+      "must": "Record every change to a lead: who made it, when, what changed and from what to what, for the result, the DND flag, the owner, the phone, the note, the callback time, the meeting details and the labels.",
+      "accept": "Ticking DND, changing a result, returning a lead to the pool, editing a phone, a note, a callback, a meeting detail or a label each writes one audit row."
     },
     {
       "id": "O-AUDIT-01.R2",
@@ -3814,8 +4065,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Test a restore on a copy at least once a quarter, reset any custom role password the backup does not carry, and record the result.",
-      "accept": "The quarter's test is written down with its date, its duration, what was checked and the passwords reset.",
+      "must": "Test a full restore on a separate project at least once a quarter: the database, the two photo buckets, the access rules, the roles and the permissions, then check that the relationships survived and reset any custom role password the backup does not carry.",
+      "accept": "The quarter's test is written down with its date, its duration, what was checked, the rows and photos counted after the restore, and the passwords reset.",
       "note": "Pending the owner's decision. Supabase Pro is $25 a month with the first project included and $10 of monthly compute credits covering one Micro instance; it gives daily database backups kept 7 days and stops a project pausing after a week of inactivity, which the Free plan does. 30 days of daily backups needs Enterprise, so a dump of our own covers the rest."
     },
     {
@@ -3872,8 +4123,27 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Report a failed operation and a screen error to the managers instead of waiting for a complaint: what failed, for whom and when.",
-      "accept": "A failed save appears in the management view with its time and its user, without the user reporting it."
+      "must": "Report a failed operation and a screen error to the managers instead of waiting for a complaint: what failed, for whom, when and how bad. A failed save, a refused pull and a refused close are faults; a wrong password is only a log line.",
+      "accept": "A failed save appears in the management view with its time, its user and its severity, without the user reporting it, and a wrong password does not."
+    },
+    {
+      "id": "O-OPS-02.R2",
+      "feature": "O-OPS-02",
+      "featureName": "Error monitoring",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Sort the reports by severity and name who hears about each: a fault that stops work reaches the owner and the head of sales at once, a repeated error reaches them in the day's summary, and a single refused action is only logged.",
+      "accept": "A failed batch close reaches the owner and the head of sales at once, and a single refused pull sits in the log with no alert."
     },
     {
       "id": "O-OPS-03.R1",
@@ -3892,6 +4162,65 @@
       "currentTestFile": null,
       "must": "Keep the company settings in one place the owner controls: the work hours, the holiday list, the office points and the notification defaults.",
       "accept": "The owner changes the work hours and the holiday list from one screen, and the attendance log follows."
+    },
+    {
+      "id": "O-OPS-04.R1",
+      "feature": "O-OPS-04",
+      "featureName": "Retention and privacy",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep a lead's personal data for 36 months after its last activity, and purge what is past it, matching the retention the settings already carry.",
+      "accept": "A lead untouched for 36 months is reported by the retention check, and the count matches the setting."
+    },
+    {
+      "id": "O-OPS-04.R2",
+      "feature": "O-OPS-04",
+      "featureName": "Retention and privacy",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Let a user read, export and print only the leads their role and scope allow, and record each export with its scope, so privacy follows the same rules as the screens.",
+      "accept": "A team lead's export holds their team's rows only, and the export log names the scope it covered."
+    },
+    {
+      "id": "O-OPS-04.R3",
+      "feature": "O-OPS-04",
+      "featureName": "Retention and privacy",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Answer a request to delete a customer by masking the name and the phone, keeping the record anonymised for the counts, and putting the number on the suppression list so a later import cannot bring the contact back.",
+      "accept": "A deleted customer's row keeps its dates and its results with the name and phone masked, and re-importing that number adds nothing."
     },
     {
       "id": "O-PERF-01.R1",
@@ -4313,8 +4642,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Normalise every phone to +20 form before the duplicate check, so the same client written another way is caught.",
-      "accept": "A file holding 01012345678 and +201012345678 imports one lead, not two."
+      "must": "Normalise every phone before the duplicate check: an Egyptian number in any local form becomes +20 form, an international number keeps its +country code, and a number that fails the check (too short, too long, letters only) is refused and counted as a bad number rather than imported.",
+      "accept": "01012345678, 00201012345678 and +201012345678 import as one lead, +447700900123 imports as it is, and 12345 is counted as a bad number and not imported."
     },
     {
       "id": "O-IMPORT-03.R1",
@@ -4440,8 +4769,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Report what each bought list produced against its price: leads imported, leads called, answered, meetings, held meetings and sales, with the cost per sale.",
-      "accept": "A list bought for 5,000 shows its leads, its answered count and its sales, and the cost per sale, on one screen."
+      "must": "Report what each bought list produced against its price: leads imported, called, answered, meetings, held meetings and sales, with the cost per sale. Attribute a result to the lead's list, vendor and campaign labels rather than to whichever seller held it, so a sale counts to its source after the lead moved.",
+      "accept": "A list bought for 5,000 shows its leads, its answered count and its sales, and a lead from that list sold by the third seller to hold it still counts to the list."
     },
     {
       "id": "O-IMPORT-05.R2",
@@ -4461,6 +4790,25 @@
       "currentTestFile": null,
       "must": "Measure each source (vendor, campaign or list) by what it produced: answered, interested, meetings and sales per hundred leads, not by how many rows it added.",
       "accept": "Two vendors are compared by meetings per hundred leads, not by rows imported."
+    },
+    {
+      "id": "O-IMPORT-05.R3",
+      "feature": "O-IMPORT-05",
+      "featureName": "What a bought list produced",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-IMPORT",
+      "areaTitle": "Import",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Attribute a lead's results to its list, vendor and campaign labels rather than to the seller who held it, so a sale counts to its source after the lead moved.",
+      "accept": "A lead pulled from list A and sold by the third seller to hold it still counts to list A."
     },
     {
       "id": "O-DIST-01.R1",
@@ -4531,8 +4879,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Let a manager pick a seller, tick their owned leads and move them to another seller or back to the pool in one action, so the leads of a seller who left or is away are not stranded.",
-      "accept": "A seller's 40 leads move to another seller in one action, and both sides see the change at their next load."
+      "must": "Let a manager pick a seller, tick their owned leads and move them to another seller or back to the pool in one action, so the leads of a seller who left or is away are not stranded. A team lead moves leads between sellers in their own team only, the head of sales anywhere in the company, and the owner anywhere.",
+      "accept": "A seller's 40 leads move to another seller in one action, both sides see the change at their next load, and a team lead's target list holds their team's sellers only."
     },
     {
       "id": "O-DIST-03.R2",
@@ -4553,6 +4901,26 @@
       "currentTestFile": null,
       "must": "Ask for the reason and show how many leads the move will touch before it runs, and refuse a move that would leave one lead with two owners.",
       "accept": "The move shows its count first, records the reason, and no lead ends with two owners."
+    },
+    {
+      "id": "O-DIST-03.R3",
+      "feature": "O-DIST-03",
+      "featureName": "Reassign a seller's owned leads",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-DIST",
+      "areaTitle": "Distribution",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Set the redistribution scope by role: a team lead moves leads between sellers in their own team, the head of sales anywhere in the company, and the owner anywhere.",
+      "accept": "A team lead's target list holds their team's sellers, and a move to another team is refused."
     },
     {
       "id": "O-DIST-04.R1",
@@ -4719,8 +5087,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Delete a non-owner account other than the caller's own, and refuse those two cases.",
-      "accept": "A deleted user cannot sign in; the delete button is absent on the owner's own row."
+      "must": "Delete a non-owner account other than the caller's own as a soft delete, and refuse those two cases. The account is marked deleted and inactive, its profile row stays so the batches, roleplays and audit rows keep the person's name, and its username is not handed to someone else.",
+      "accept": "A deleted user cannot sign in, their name still reads on their old batches and roleplays, the username cannot be reused, and the delete button is absent on the owner's own row."
     },
     {
       "id": "O-USERS-03.R2",
@@ -4739,6 +5107,24 @@
       "currentTestFile": null,
       "must": "When an account is deleted, return its leads to the general pool with no owner and keep its batches and roleplays as history.",
       "accept": "Deleting a seller leaves their leads unassigned and pullable, and their batches and roleplays still readable."
+    },
+    {
+      "id": "O-USERS-03.R3",
+      "feature": "O-USERS-03",
+      "featureName": "Delete an account",
+      "module": "H8",
+      "moduleName": "People and attendance",
+      "area": "O-USERS",
+      "areaTitle": "Users, roles and the org chart",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep a deleted account as a marked row rather than erasing it: the profile stays with its name for the batches, roleplays and audit trail, the sign-in stops, and the username is held so nobody takes it.",
+      "accept": "A deleted seller's name still reads on their old batches and roleplays, they cannot sign in, and a new account cannot take their username."
     },
     {
       "id": "O-USERS-04.R1",
@@ -4774,8 +5160,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Stop an inactive seller's pulls, keep their leads where they are until a manager redistributes them, and flag their follow-ups as unattended.",
-      "accept": "An inactive seller's leads stay owned, their late follow-ups show in the exception list, and no new lead lands on them."
+      "must": "Stop an inactive seller's pulls, keep their leads where they are until a manager redistributes them, and flag their follow-ups as unattended. Keep their period's numbers in the team reports, marked with the account's current state, instead of dropping them.",
+      "accept": "An inactive seller keeps their owned leads, their late follow-ups show in the exception list, no new lead lands on them, and their month still shows its numbers with an «موقوف» mark."
     },
     {
       "id": "O-ATT-01.R1",

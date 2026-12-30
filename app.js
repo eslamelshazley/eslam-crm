@@ -1211,7 +1211,7 @@ async function enrich(rows) {
   if (!ids.length) return [];
   const [{ data: states }, { data: meets }, { data: atts }] = await Promise.all([
     sb.from('lead_state').select('lead_id, status_code, callback_at, budget_band, budget_other, down_payment_code, down_payment_other, interest_type, interest_area, payment_type, note, updated_at').in('lead_id', ids),
-    sb.from('meetings').select('id, lead_id, scheduled_at, held, result').in('lead_id', ids).order('scheduled_at'),
+    sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback').in('lead_id', ids).order('scheduled_at'),
     sb.from('attempts').select('lead_id, seller_id, outcome, attempted_at, note, channel, batch_id, voided_at').in('lead_id', ids).is('voided_at', null).order('attempted_at', { ascending: false }),
   ]);
   /* 0610: عدد مرات السحب — قراءة لوحدها، فلو العمود لسه مش موجود القوايم بتشتغل عادي */
@@ -1450,7 +1450,7 @@ async function loadSellerTabInner(tab, opts) {
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
   } else if (sellerState.tab === 'done') {
-    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, result')
+    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback')
       .eq('seller_id', me.id).eq('held', true).order('scheduled_at', { ascending: false }).order('lead_id').limit(300);
     doneMt = mt || [];
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
@@ -9579,16 +9579,23 @@ const meetApproachName = (v) => ((MEET_APPROACH.find((x) => x[0] === v) || ['', 
 const meetExtras = (m) => {
   const out = { a: '', dev: '', proj: '', pl: '', ds: '', fb: '' };
   if (!m) return out;
-  try {
-    const j = JSON.parse(m.result || '{}');
-    if (j && typeof j === 'object') Object.keys(out).forEach((k) => { if (j[k] != null && j[k] !== '') out[k] = String(j[k]); });
-  } catch (_) {}
+  /* LLD-010: the six columns are the record. The blob is only what a row written before the
+     columns existed still carries, so it is read when the columns are empty. */
+  const col = { a: m.approach_code, dev: m.developer_name, proj: m.project_name, pl: m.place_code, ds: m.direct_sales_name, fb: m.feedback };
+  Object.keys(out).forEach((k) => { if (col[k] != null && col[k] !== '') out[k] = String(col[k]); });
+  if (Object.keys(out).some((k) => !out[k])) {
+    try {
+      const j = JSON.parse(m.result || '{}');
+      if (j && typeof j === 'object') Object.keys(out).forEach((k) => { if (!out[k] && j[k] != null && j[k] !== '') out[k] = String(j[k]); });
+    } catch (_) {}
+  }
   return out;
 };
 
 const saveMeetingExtras = async (mtg, patch) => {
   const next = { ...meetExtras(mtg), ...patch };
-  const body = { result: JSON.stringify(next) };
+  /* LLD-010: the six columns are written from the form. The blob is written only when the
+     server does not have the columns yet, so a new meeting never leaves them empty. */
   const cols = {
     approach_code: next.a || null,
     developer_name: next.dev || null,
@@ -9597,11 +9604,14 @@ const saveMeetingExtras = async (mtg, patch) => {
     direct_sales_name: next.ds || null,
     feedback: next.fb || null,
   };
-  let r = await sb.from('meetings').update({ ...body, ...cols }).eq('id', mtg.id);
+  let r = await sb.from('meetings').update(cols).eq('id', mtg.id);
   if (r.error && /PGRST204|column/i.test(r.error.message || '')) {
+    const body = { result: JSON.stringify(next) };
     r = await sb.from('meetings').update(body).eq('id', mtg.id);
+    if (!r.error) mtg.result = body.result;
+    return r;
   }
-  if (!r.error) { mtg.result = body.result; }
+  if (!r.error) Object.assign(mtg, cols);
   return r;
 };
 

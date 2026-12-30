@@ -310,8 +310,15 @@ $('login-form').addEventListener('submit', async (e) => {
     msg.hidden = false; msg.textContent = 'اكتب اسم المستخدم وباسورد 6 حروف على الأقل.'; return;
   }
   btn.disabled = true; btn.textContent = 'بيدخل…';
+  /* 0638: زر مقفول للأبد مش رسالة — لو الدخول علّق، الزر بيرجع ومفيش سكوت */
+  const hangGuard = setTimeout(() => {
+    btn.disabled = false; btn.textContent = 'دخول';
+    msg.hidden = false;
+    msg.textContent = 'الدخول واخد وقت أطول من المعتاد. جرّب تاني.';
+  }, 20000);
   const { data, error } = await sb.auth.signInWithPassword({ email: username + EMAIL_DOMAIN, password });
   if (error) {
+    clearTimeout(hangGuard);
     btn.disabled = false; btn.textContent = 'دخول';
     msg.hidden = false;
     msg.textContent = 'اسم المستخدم أو الباسورد غلط.';
@@ -324,6 +331,7 @@ $('login-form').addEventListener('submit', async (e) => {
     msg.hidden = false;
     msg.textContent = 'حصل خطأ: ' + (err && err.message ? err.message : err);
   } finally {
+    clearTimeout(hangGuard);
     btn.disabled = false; btn.textContent = 'دخول';
   }
 });
@@ -1997,7 +2005,7 @@ function drawList(hostEl, opts) {
   el.querySelectorAll('[data-saleload]').forEach((b) => b.addEventListener('click', async () => {
     const i = b.dataset.saleload;
     const lead = sellerState.leads[Number(i)];
-    if (!lead) return;
+    if (!lead) { if (btn) btn.dataset.busy = ''; return; }
     const body = $('salebody-' + i);
     body.innerHTML = '<p class="muted">لحظة…</p>';
     const { data: sale, error } = await sb.from('sales').select('*').eq('lead_id', lead.id).maybeSingle();
@@ -2215,7 +2223,15 @@ function drawList(hostEl, opts) {
     box.addEventListener('input', () => draftSet(k, box.value));
   });
 
-  /* 0603: DND بيتحفظ على طول، مش مستني «سجّل» */
+  /* 0638: «DND» كان بيحفظ لوحده أول ما تتعلّم، وبعدها «سجّل» بيحفظ تاني — والليد
+     بيكون خرج من إيد السيلز في الحفظة الأولى، فالتانية بترجع lead_not_found
+     والسيلز بيشوف رسالة فشل على حفظة نجحت. بقى الحفظة واحدة: «سجّل» هي اللي
+     بتحفظ الحالة و«DND» مع بعض، مرة واحدة. */
+  /* 0638: «DND» بيتحفظ على طول (S-LEAD-14.R1)، بس الحفظة دي مكانت بتمشي على
+     crm_save_result كاملة — والحفظة الكاملة بتعيد التوجيه، فليد حالته «جديد»
+     كان بيتشال من إيد السيلز لمجرد إنه علّم DND. بعدها «سجّل» بيرجع
+     lead_not_found والسيلز بيشوف فشل على حفظة نجحت. بقى للـ DND نداء لوحده
+     مابيلمسش الحالة ولا الملكية، ولو مش موجود بنرجع للطريق القديم. */
   el.querySelectorAll('input[id^="dnc-"]').forEach((box) => {
     const i = Number(box.id.split('dnc-')[1]);
     box.addEventListener('change', async () => {
@@ -2224,16 +2240,35 @@ function drawList(hostEl, opts) {
       const want = box.checked;
       const sel = $('f-status-' + i);
       const status = (sel && sel.value) || (lead.state || {}).status_code || 'new';
-      const reason = (statuses.find((x) => x.code === status) || {}).name_ar || status;
+      const reason = want ? ((statuses.find((x) => x.code === status) || {}).name_ar || status) : null;
       box.disabled = true;
       try {
-        const { data, error } = await sb.rpc('crm_save_result', {
-          p_lead_id: lead.id, p_status: status, p_dnc: want, p_dnc_reason: want ? reason : null,
-          p_batch_id: sellerState.batch ? sellerState.batch.id : null, p_channel: 'call',
-        });
-        if (error || !data || !data.ok) throw error || new Error('rpc');
+        let ok = false;
+        let err = null;
+        const r = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: want, p_reason: reason });
+        if (!r.error && r.data && r.data.ok) ok = true;
+        else if (r.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(r.error.message || '')) {
+          const r2 = await sb.rpc('crm_save_result', {
+            p_lead_id: lead.id, p_status: status, p_dnc: want, p_dnc_reason: reason,
+            p_batch_id: sellerState.batch ? sellerState.batch.id : null, p_channel: 'call',
+          });
+          if (!r2.error && r2.data && r2.data.ok) ok = true; else err = r2.error || new Error('rpc');
+        } else err = r.error || new Error('rpc');
+        if (!ok) throw err || new Error('rpc');
         lead.is_dnc = want;
-        lead.dnc_reason = want ? reason : null;
+        lead.dnc_reason = reason;
+        /* 0638: الصف لازم يورّي الشرائح الجديدة على طول — قبل كده الشريحة مكانتش
+           بتتغير غير لما القايمة تترسم من جديد */
+        try {
+          const cell = document.querySelector('.lrow[data-lead="' + lead.id + '"] .lname');
+          const chip = cell ? cell.querySelector('.chip.dnc, .chip.stchip') : null;
+          if (chip) {
+            const code = (lead.state || {}).status_code || 'new';
+            const stName = (statuses.find((x) => x.code === code) || {}).name_ar || '';
+            if (want) { chip.className = 'chip mini dnc'; chip.textContent = 'DND · ' + (reason || ''); }
+            else { chip.className = 'chip mini stchip'; chip.textContent = stName; chip.hidden = !stName; }
+          }
+        } catch (_) { /* الشريحة مش موجودة — مش مشكلة */ }
         toast(want ? 'اتسجل: DND' : 'اتسجل: شيلنا DND');
       } catch (e) {
         box.checked = !want;
@@ -2241,6 +2276,7 @@ function drawList(hostEl, opts) {
       } finally { box.disabled = false; }
     });
   });
+
 
   el.querySelectorAll('[data-rpdel]').forEach((b) => b.addEventListener('click', () => {
     const li = b.closest('.item');
@@ -2592,6 +2628,9 @@ function applyResultVis(i) {
 }
 
 async function saveLead(i, btn) {
+  /* 0638: ضغطة واحدة = حفظة واحدة، حتى لو الحدث وصل مرتين */
+  if (btn && btn.dataset.busy === '1') return;
+  if (btn) btn.dataset.busy = '1';
   const lead = sellerState.leads[i];
   /* 0587: الحفظ مش مشروط بوجود سحبة مفتوحة — كان بيرجع من غير ما يعمل حاجة */
   if (!lead) return;
@@ -2600,8 +2639,8 @@ async function saveLead(i, btn) {
   const mtgVal = $('f-mtg-' + i).value;
   const isMeetNow = statusVal === 'meeting_set';
   /* 0593: فولو وميتنج ليهم حقل إجباري واحد على الأقل */
-  if (statusVal === 'interested' && !cbVal) return toast('حدد معاد المكالمة الجاية الأول', true);
-  if (isMeetNow && !mtgVal) return toast('حدد معاد الاجتماع الأول', true);
+  if (statusVal === 'interested' && !cbVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد المكالمة الجاية الأول', true); }
+  if (isMeetNow && !mtgVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد الاجتماع الأول', true); }
   /* 0599: الحفظ كله في نداء واحد — حالة + محاولة + ميتنج في معاملة واحدة */
   const rpcPayload = {
     p_lead_id: lead.id,
@@ -2672,7 +2711,7 @@ async function saveLead(i, btn) {
     updated_by: me.id,
   };
   const { error: e1 } = await sb.from('lead_state').update(patch).eq('lead_id', lead.id);
-  if (e1) { toast(e1.message, true); btn.disabled = false; btn.textContent = 'سجّل'; return; }
+  if (e1) { if (btn) btn.dataset.busy = ''; toast(e1.message, true); btn.disabled = false; btn.textContent = 'سجّل'; return; }
   /* 0589: كل خطوة بعد كده بيتشاف خطأها. اللي يفشل بيتقال صريح، ومفيش نجاح كدب */
   const stName = (statuses.find((x) => x.code === patch.status_code) || {}).name_ar || patch.status_code;
   /* 0593: نوت واحد — الاهتمام المستقبلي بيكتب في نفس النوت اللي التاب بيقراه */

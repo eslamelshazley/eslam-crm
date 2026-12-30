@@ -4,8 +4,8 @@
  "note": "The retired ids were containers from an earlier generation of the document and share numbers with rules 001 to 082. The retired table is the bridge, and it is the only place that refers to the old generation.",
  "assumptions_note": "Six rules carry an assumed value the requirement set leaves open. Each is flagged `assumed`, keeps the wording it replaced in `was`, and names in `assumed_from` what the assumption was taken from. Overruling one means changing that rule alone.",
  "counts": {
-  "hld_ids": 520,
-  "cite_at_least_one_requirement": 520,
+  "hld_ids": 524,
+  "cite_at_least_one_requirement": 524,
   "requirements": 349,
   "requirements_served": 349,
   "fail_atomic": 0,
@@ -8857,6 +8857,62 @@
     "feasible": true,
     "testable": true
    }
+  },
+  {
+   "id": "HLD-521",
+   "rule": "The screen protection is a client-side layer in the app shell and not a database rule: it lives in `app.js` beside the session, starts and stops with the signed-in user, and enforces nothing that row-level security does not already enforce (`A-UI-09.R1`).",
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "verdicts": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   },
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "HLD-522",
+   "rule": "The protection depends on the session and on nothing else: no network call, no setting and no role, so a signed-in user is covered and a signed-out screen is not (`A-UI-09.R1`).",
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "verdicts": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   },
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "HLD-523",
+   "rule": "Every suppression rule is scoped to the application and exempts `input`, `textarea`, `select` and `contenteditable`, so typing, pasting, selecting and dragging inside a field behave as the browser does (`A-UI-09.R1`).",
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "verdicts": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   },
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "HLD-524",
+   "rule": "The protection is not a security boundary: which rows a user may read is decided by the policies, and the cover only shortens the window in which a capture is possible (`A-UI-09.R2`).",
+   "serves": [
+    "A-UI-09.R2"
+   ],
+   "verdicts": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   },
+   "origin": "written for the screen-protection feature"
   }
  ],
  "retired": [

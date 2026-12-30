@@ -1,15 +1,15 @@
 {
  "what": "The whole chain by id: requirement to HLD rule to LLD rule to code pointer. Nothing is keyed by a section number or a container.",
  "counts": {
-  "requirements": 349,
-  "requirements_with_hld": 349,
-  "requirements_with_lld": 349,
-  "requirements_with_both": 349,
-  "hld_ids": 520,
-  "hld_with_lld": 520,
-  "lld_ids": 1310,
-  "lld_with_hld": 1310,
-  "lld_with_code_pointer": 1277,
+  "requirements": 351,
+  "requirements_with_hld": 351,
+  "requirements_with_lld": 351,
+  "requirements_with_both": 351,
+  "hld_ids": 524,
+  "hld_with_lld": 524,
+  "lld_ids": 1322,
+  "lld_with_hld": 1322,
+  "lld_with_code_pointer": 1289,
   "lld_open": 0,
   "lld_one_rule_many_citations": 54,
   "hld_open": 0,
@@ -12884,6 +12884,38 @@
     "LLD-681",
     "LLD-683",
     "LLD-684"
+   ],
+   "status": "both"
+  },
+  {
+   "id": "A-UI-09.R1",
+   "hld": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "lld": [
+    "LLD-1311",
+    "LLD-1312",
+    "LLD-1313",
+    "LLD-1314",
+    "LLD-1315",
+    "LLD-1316",
+    "LLD-1317",
+    "LLD-1318",
+    "LLD-1319",
+    "LLD-1320",
+    "LLD-1321"
+   ],
+   "status": "both"
+  },
+  {
+   "id": "A-UI-09.R2",
+   "hld": [
+    "HLD-524"
+   ],
+   "lld": [
+    "LLD-1322"
    ],
    "status": "both"
   }
@@ -49269,6 +49301,86 @@
     "LLD-898",
     "LLD-1094",
     "LLD-1283"
+   ]
+  },
+  {
+   "id": "HLD-521",
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "implemented_by": [
+    "LLD-1311",
+    "LLD-1312",
+    "LLD-1313",
+    "LLD-1314",
+    "LLD-1315",
+    "LLD-1316",
+    "LLD-1317",
+    "LLD-1318",
+    "LLD-1319",
+    "LLD-1320",
+    "LLD-1321",
+    "LLD-1322"
+   ]
+  },
+  {
+   "id": "HLD-522",
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "implemented_by": [
+    "LLD-1311",
+    "LLD-1312",
+    "LLD-1313",
+    "LLD-1314",
+    "LLD-1315",
+    "LLD-1316",
+    "LLD-1317",
+    "LLD-1318",
+    "LLD-1319",
+    "LLD-1320",
+    "LLD-1321",
+    "LLD-1322"
+   ]
+  },
+  {
+   "id": "HLD-523",
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "implemented_by": [
+    "LLD-1311",
+    "LLD-1312",
+    "LLD-1313",
+    "LLD-1314",
+    "LLD-1315",
+    "LLD-1316",
+    "LLD-1317",
+    "LLD-1318",
+    "LLD-1319",
+    "LLD-1320",
+    "LLD-1321",
+    "LLD-1322"
+   ]
+  },
+  {
+   "id": "HLD-524",
+   "serves": [
+    "A-UI-09.R2"
+   ],
+   "implemented_by": [
+    "LLD-1311",
+    "LLD-1312",
+    "LLD-1313",
+    "LLD-1314",
+    "LLD-1315",
+    "LLD-1316",
+    "LLD-1317",
+    "LLD-1318",
+    "LLD-1319",
+    "LLD-1320",
+    "LLD-1321",
+    "LLD-1322"
    ]
   }
  ],
@@ -104992,6 +105104,235 @@
    "code_verdict": "nothing",
    "code_note": "a project to create, no code",
    "code_source": "map-ops-745be45-5f723aa9"
+  },
+  {
+   "id": "LLD-1311",
+   "rule": "The protection runs only for a signed-in session: it starts when a user signs in and stops when they sign out, so the login screen and the sign-out transition are never covered.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvStart / pvStop",
+    "line": "273, 480, 10392-10401"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1312",
+   "rule": "The hidden state is one full-viewport white layer, `#wout`, fixed at `inset: 0` with `z-index: 99999`, created at first paint, `aria-hidden`, hidden by default, and shown and hidden by toggling its `hidden` attribute so the cover lands in the same frame as the event.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "styles.css",
+    "symbol": "#wout",
+    "line": "2565-2566"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1313",
+   "rule": "The screen hides on window blur, when the document becomes hidden, on `pagehide` and on `beforeunload`, and restores on focus or when the document becomes visible again.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvBind (blur, focus, visibilitychange, pagehide, beforeunload)",
+    "line": "10367-10371"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1314",
+   "rule": "On return the cover clears at once with no lingering delay, and the first `pointerdown`, `keydown`, `touchstart` or `wheel` also clears it, except the keystroke that raised the cover, which keeps it for its stated time, so a quick return or a cancelled navigation never strands the user on a blank screen.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvBack",
+    "line": "10331-10337"
+   },
+   "code_verdict": "partial",
+   "code_note": "the code keeps the cover for a full second on a return under two seconds; the row clears it at once, so 10336 changes",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1315",
+   "rule": "PrintScreen hides the screen for 1.2 seconds on keydown and again on keyup, matched on `key`, `code` or the deprecated keyCode 44, the keystroke is not prevented, and the interaction rule does not clear the cover the keystroke raised.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvBind (PrintScreen)",
+    "line": "10357-10365"
+   },
+   "code_verdict": "partial",
+   "code_note": "the any-interaction listener at 10375-10378 clears the cover in the same event, so PrintScreen protection never lasts; the listener must skip the raising keystroke",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1316",
+   "rule": "Ctrl+P and Cmd+P are prevented and hide the screen for 1.5 seconds so the print dialog never renders lead data, and Cmd+Shift+S hides the screen for 1.5 seconds without preventing the keystroke.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvBind (print shortcuts)",
+    "line": "10358-10359"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1317",
+   "rule": "`beforeprint` hides the screen for the life of the print dialog and `afterprint` restores it, so a print started from the browser menu is covered even though no keystroke reached the page.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvBind (beforeprint, afterprint)",
+    "line": "10372-10373"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1318",
+   "rule": "Copy and cut are suppressed only when the selection starts inside the application and outside any `input`, `textarea`, `select` or `contenteditable`: the default is prevented and the clipboard is written with empty text, so copy inside a field a seller is typing in still works.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvCopyGuard",
+    "line": "10339-10349"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1319",
+   "rule": "A refused copy is said once every 15 seconds at most, «النسخ مقفول على بيانات الـ CRM», so repeated attempts do not stack toasts and an attempt inside the window is refused in silence.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvCopyGuard (toast throttle)",
+    "line": "10346-10349"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1320",
+   "rule": "The context menu is suppressed inside the application except on an input, so right-click in a text field still offers paste and spell-check.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvBind (contextmenu)",
+    "line": "10382-10386"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1321",
+   "rule": "A drag that starts inside the application is prevented except from an `input`, `textarea` or `contenteditable`, so text can still be dragged within a field being filled and cannot be dragged out to another application.",
+   "implements": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523"
+   ],
+   "serves": [
+    "A-UI-09.R1"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvBind (dragstart)",
+    "line": "10388-10391"
+   },
+   "code_verdict": "partial",
+   "code_note": "the handler exempts nothing, so text cannot be dragged inside a textarea; it needs the same PV_INPUT guard the copy rule has",
+   "origin": "written for the screen-protection feature"
+  },
+  {
+   "id": "LLD-1322",
+   "rule": "While hidden the user sees a plain white viewport with no message, no spinner and no text, and the state is `aria-hidden` with no live region, so nothing announces that the application hid itself.",
+   "implements": [
+    "HLD-524"
+   ],
+   "serves": [
+    "A-UI-09.R2"
+   ],
+   "code": {
+    "file": "app.js",
+    "symbol": "pvOutEl",
+    "line": "10302-10312"
+   },
+   "code_verdict": "works",
+   "origin": "written for the screen-protection feature"
   }
  ],
  "retired": {
@@ -108323,8 +108664,8 @@
  "reverse": {
   "what": "The same chain read from the code upward. Every figure is counted from the linking fields in this file, not estimated: the code pointers on each LLD id, the implements list on each LLD id, and the serves list on each HLD id.",
   "hop1_code_to_implementation": {
-   "distinct_code_pointers": 760,
-   "lld_ids_a_pointer_reaches": 1277,
+   "distinct_code_pointers": 772,
+   "lld_ids_a_pointer_reaches": 1289,
    "lld_ids_no_pointer_reaches": 33,
    "pointers_covering_more_than_one_lld_id": 176,
    "unlinked_lld_ids": [
@@ -111163,53 +111504,55 @@
    }
   },
   "hop2_implementation_to_design": {
-   "lld_ids": 1310,
-   "lld_ids_with_an_hld_id": 1310,
+   "lld_ids": 1322,
+   "lld_ids_with_an_hld_id": 1322,
    "lld_ids_without_an_hld_id": 0,
    "unlinked_lld_ids": []
   },
   "hop3_design_to_requirements": {
-   "hld_ids": 520,
-   "hld_ids_serving_a_requirement": 520,
+   "hld_ids": 524,
+   "hld_ids_serving_a_requirement": 524,
    "hld_ids_serving_none": 0,
    "unlinked_hld_ids": []
   },
   "requirements_reached_from_above": {
-   "requirements": 349,
-   "with_an_hld_id": 349,
+   "requirements": 351,
+   "with_an_hld_id": 351,
    "without_an_hld_id": 0,
-   "with_an_lld_id": 349,
+   "with_an_lld_id": 351,
    "without_an_lld_id": 0,
    "unlinked_requirement_ids": []
   },
   "agreement": {
-   "forward_lld_with_code_pointer": 1277,
-   "reverse_lld_ids_a_pointer_reaches": 1277,
-   "forward_lld_with_hld": 1310,
-   "reverse_lld_ids_with_an_hld_id": 1310,
-   "forward_hld_with_lld": 520,
-   "reverse_hld_ids_with_an_implementation": 520,
-   "forward_requirements_with_hld": 349,
-   "reverse_requirements_with_an_hld_id": 349,
-   "forward_requirements_with_lld": 349,
-   "reverse_requirements_with_an_lld_id": 349,
+   "forward_lld_with_code_pointer": 1289,
+   "reverse_lld_ids_a_pointer_reaches": 1289,
+   "forward_lld_with_hld": 1322,
+   "reverse_lld_ids_with_an_hld_id": 1322,
+   "forward_hld_with_lld": 524,
+   "reverse_hld_ids_with_an_implementation": 524,
+   "forward_requirements_with_hld": 351,
+   "reverse_requirements_with_an_hld_id": 351,
+   "forward_requirements_with_lld": 351,
+   "reverse_requirements_with_an_lld_id": 351,
    "code_hop": {
-    "ids_reached": 1277,
+    "ids_reached": 1289,
     "ids_remaining": 33,
-    "of": 1310
+    "of": 1322
    }
   }
  },
  "test_hop": {
   "what": "The test hop, read from test_map.json and counted at both ends: each requirement against the cases that name it, and each case against the requirement it names.",
   "forward_requirement_to_test": {
-   "requirements": 349,
+   "requirements": 351,
    "requirements_with_at_least_one_case": 346,
-   "requirements_with_no_case": 3,
+   "requirements_with_no_case": 5,
    "requirements_with_no_case_ids": [
     "O-DATA-07.R1",
     "S-PIPE-02.R2",
-    "S-PIPE-15.R4"
+    "S-PIPE-15.R4",
+    "A-UI-09.R1",
+    "A-UI-09.R2"
    ],
    "status_as_reported_by_the_map": {
     "covered": 45,
@@ -111434,7 +111777,7 @@
   "agreement": {
    "forward_requirements_with_a_case": 346,
    "reverse_distinct_requirements_reached": 346,
-   "forward_requirements_without_a_case": 3,
+   "forward_requirements_without_a_case": 5,
    "reverse_requirements_never_named_by_a_row": 3,
    "case_rows_total": 2537,
    "reverse_rows_partition": 2537
@@ -111445,7 +111788,7 @@
   "what": "The ten slice maps read against HEAD 745be45, one bucket per verdict, counted and listed by id. works = the code exists and does what the rule says; partial = a pointer exists and something is missing, named on the row; nothing = no code; rule-stale = the rule no longer matches the code; unverified = the map could not settle it.",
   "buckets": {
    "works": {
-    "count": 344,
+    "count": 353,
     "ids": [
      "LLD-024",
      "LLD-046",
@@ -111790,11 +112133,20 @@
      "LLD-1273",
      "LLD-1296",
      "LLD-1299",
-     "LLD-1303"
+     "LLD-1303",
+     "LLD-1311",
+     "LLD-1312",
+     "LLD-1313",
+     "LLD-1316",
+     "LLD-1317",
+     "LLD-1318",
+     "LLD-1319",
+     "LLD-1320",
+     "LLD-1322"
     ]
    },
    "partial": {
-    "count": 171,
+    "count": 174,
     "ids": [
      "LLD-003",
      "LLD-018",
@@ -111966,7 +112318,10 @@
      "LLD-1287",
      "LLD-1288",
      "LLD-1293",
-     "LLD-1302"
+     "LLD-1302",
+     "LLD-1314",
+     "LLD-1315",
+     "LLD-1321"
     ]
    },
    "nothing": {
@@ -112022,8 +112377,8 @@
    }
   },
   "totals": {
-   "works": 344,
-   "partial": 171,
+   "works": 353,
+   "partial": 174,
    "nothing": 33,
    "rule-stale": 1,
    "unverified": 2

@@ -2,11 +2,11 @@
 
 Status: build-ready, 30 December 2026, revised the same day against the live database at 0116. No app code, no migration applied by this document, no repo push, no deploy.
 Audience: the build agent, then the reviewer.
-Inputs: `requirements.json` at the requirements head (275 requirements, 163 sub-features, 27 areas, definitions D1-D9, metrics M1-M9, decisions Q1-Q5, the permission matrix), the HLD `docs/HLD.md` (sections 3 to 11), the repository `github.com/eslamelshazley/eslam-crm` at `main` (`sql/53` to `sql/59`, `app.js`, `sw.js`, `index.html`, `config.js`, `builds/20261230-0611/ROLLBACK.md`), and the live app `https://eslam-crm.vercel.app`. The repository's `index.html` carries build `20261230-0601`, its newest snapshot folder is `builds/20261230-0611`, and the repository's own notes report the live build as `20261230-0607`; this design does not depend on which of the three is live, because every change is additive and the stamps move together (`A-SHELL-07.R1`).
+Inputs: `requirements.json` at the requirements head (349 requirements, 162 sub-features, 27 areas, definitions D1-D9, metrics M1-M9, decisions Q1-Q5, the permission matrix), the HLD `docs/HLD.md` (sections 3 to 11), the repository `github.com/eslamelshazley/eslam-crm` at `main` (`sql/53` to `sql/59`, `app.js`, `sw.js`, `index.html`, `config.js`, `builds/20261230-0611/ROLLBACK.md`), and the live app `https://eslam-crm.vercel.app`. The repository's `index.html` carries build `20261230-0601`, its newest snapshot folder is `builds/20261230-0611`, and the repository's own notes report the live build as `20261230-0607`; this design does not depend on which of the three is live, because every change is additive and the stamps move together (`A-SHELL-07.R1`).
 
 The live database moved while this document was being written: 0112 to 0115 changed the commission model, the freelancer payout model, the audit table's use and the reporting tables, and 0116 added the attendance lateness columns. Sections 2 and 4 are reconciled to it, and where the live database and the first draft disagreed the database won and the difference is named where it sits.
 
-Every section carries a stable id beside its heading, `LLD-001` upward in document order, and the HLD's carry `HLD-001` upward. The id is what the traceability map and the code map link on: an id never changes once issued, even if the section is renumbered or moved, and a deleted section's id is retired rather than reused. The section number stays as human navigation only.
+Section numbers are navigation only. The design unit is the rule id in `traceability.json`: every rule there has an HLD or LLD id of its own, and the ids are what the page, the code map and the test map key on. No section number in this document is an id.
 
 How to read this document. Every statement ends with the requirement codes it serves. **Live** means it exists in the repository or the database today. **New** means the target adds it. Section 1 settles the decisions the HLD left open, including the two it numbered 19 and 20. Section 2 is the schema and the migrations. Section 3 is row-level security. Section 4 is the functions. Section 5 is the screens and the box declaration. Section 6 is the flows. Section 7 is the test hooks, one row per requirement. Section 8 is the staged build plan. Section 9 is the risks and the one-way doors. Section 10 is the short list that needs the owner's money or policy call, kept apart from the design.
 
@@ -14,12 +14,10 @@ A requirement code is the acceptance. Where this document and a requirement disa
 
 ---
 
-## 1. Decisions `LLD-001`
-
+## 1. Decisions
 The HLD left 19 decisions open in its section 11. All 19 are decided here, none is left open, and each carries the reason in one or two lines. Eight more decisions the HLD did not list were needed to make the design buildable; they are marked `X`.
 
-### 1.1 The HLD's open decisions `LLD-002`
-
+### 1.1 The HLD's open decisions
 | HLD §11 | Decision | Why |
 | --- | --- | --- |
 | 1. The assignment function's shape | One public function `crm_assign_lead(p_lead_id, p_to_seller, p_kind, p_reason)` and one internal function `crm_claim_leads(p_lead_ids, p_to_seller, p_kind, p_reason)` that only other `security definer` functions call. Bulk paths (pull, routing, distribution, reassignment) call the internal one so a batch or a handover stays one statement and one log row. Retirement order: stage 1 makes `pull_batch` and `crm_route_leads` call them, stage 1 removes every direct `update leads set owner_id` from the app, stage 3 moves distribution and reassignment onto `crm_claim_leads`. | `D5` needs one code path for the owner write, the pull count and the pool flag, and `O-PERF-02.R1` needs the claim inside one statement. A per-lead public function would make a 300-lead handover 300 round trips. |
@@ -42,8 +40,7 @@ The HLD left 19 decisions open in its section 11. All 19 are decided here, none 
 | 19. The freelancer payout model | One row per freelancer per period in `freelancer_payouts(period_month, seq, amount, paid_at, paid_by)`, plus `sales.freelancer_payout_id` nullable. A payout claims its sale lines when it is created, so a line belongs to at most one payout. A sale that lands after its period's payout was marked paid gets a supplementary payout for the same month (`seq = 2`). | A paid mark on each sale line cannot answer "what did we pay this person this month" without a sum over lines, and a single row per period cannot absorb a late sale without either editing a paid record or dropping the sale. Claiming lines answers both and keeps every figure derivable. |
 | 20. The result set | Keep `lead_status` as data with `code`, `name_ar`, `name_en`, `behaviour` in `keep`/`return`/`block`, `sort`, `active`. The routing function, the panel's box visibility, the tab filters and the pull selection all read `behaviour`. | `D4` says one table decides what a result does. An enum plus a table is two homes for one decision, and a ninth result must be an `insert` (`S-LEAD-21.R1`). |
 
-### 1.2 Decisions the HLD did not list `LLD-003`
-
+### 1.2 Decisions the HLD did not list
 | # | Decision | Why |
 | --- | --- | --- |
 | X1 | The rail is a module home, not a screen. Each role's tab count is exactly what `A-AUTH-06.R1` names (seller 7, team lead 9, head of sales 10, owner 16), and the surfaces a role needs beyond those tabs are sub-tabs inside the module that owns the data. Section 5.1 lists every surface and its home per role. | `A-AUTH-06.R1` fixes four counts and the target adds six surfaces (closed deals, distribution for a team lead, the team data table, freelancers, audit, company settings). Growing the rail past the stated counts would fail the requirement; a sub-tab is the pattern the app already uses inside the pipeline. |
@@ -71,8 +68,7 @@ The HLD left 19 decisions open in its section 11. All 19 are decided here, none 
 | 0127 dropping `case_owner_id`, `locked_until` and `meetings.result` | A dropped column and its data are gone | No code reads any of the three for one full release; `locked_until` has been null on every row for 14 consecutive days; `meetings.result` has been read-only for one release |
 | `crm_save_result` replaced in 0121 | The old definition is the live behaviour; replacing it changes what every save does | The old body is kept under `-- reverse` in the same file, and the save cases run on the restore project before the deploy |
 
-## 2. Schema `LLD-004`
-
+## 2. Schema
 - Primary keys are `uuid default gen_random_uuid()`, except `attempts.id` (`bigint generated always as identity`), `profiles.id` (the auth user id), `settings.id` (always 1) and `audit_log.id` (`bigint identity`).
 - Every table carries `created_at timestamptz not null default now()`. Rows people edit carry `updated_at timestamptz not null default now()` and `updated_by uuid references profiles(id)`.
 - Every foreign key names its delete action. `restrict` is the default; `cascade` only where `D7` purges the child with the parent.
@@ -80,8 +76,7 @@ The HLD left 19 decisions open in its section 11. All 19 are decided here, none 
 - Text columns that hold a closed set carry a `check` constraint or a foreign key to a lookup table, never a free string.
 - Enum-like columns are `text` with a `check`, so adding a value is a migration and not a type change.
 
-### 2.2 Table inventory `LLD-006`
-
+### 2.2 Table inventory
 | Table | State | Module | Migration | Serves |
 | --- | --- | --- | --- | --- |
 | `leads` | Live, attribution and pool clock added; `cooling_until` pending | H2, H7 | 0092 live, 72 pending | `S-PIPE`, `S-LEAD`, `O-DIST`, `O-IMPORT` |
@@ -115,12 +110,10 @@ The HLD left 19 decisions open in its section 11. All 19 are decided here, none 
 | `knowledge_pages`, `knowledge_files`, `map_points` | Live | H5 | none | `S-KNOW` |
 | `lead_pool` (view) | Live, redefined | H2, H7 | 73 pending | `D1`, `S-PIPE-20.R5` |
 
-### 2.3 Tables, column by column `LLD-007`
-
+### 2.3 Tables, column by column
 For a live table, only the columns this design adds or constrains are listed, and the line begins with `+`. Every other column stays as it is in the database. For a new table, every column is listed.
 
-#### 2.3.1 `leads` (live, extended) `LLD-008`
-
+#### 2.3.1 `leads` (live, extended)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `id` | uuid | no | `gen_random_uuid()` | pk | all |
@@ -158,8 +151,7 @@ Rules the columns carry, not the screens:
 - `pool_clock_at` is the later of the last recorded attempt, the last saved result, the next callback time and the next meeting time, computed at write. `private_pool_until` is `pool_clock_at + the resolved pool_days` (`D2`, `S-PIPE-22.R1`, `Q5`).
 - `pool_flag` is set by `crm_release_lead` and cleared by `crm_claim_leads` (`S-PIPE-22.R1`, `S-PIPE-22.R3`).
 
-#### 2.3.2 `lead_state` (live) `LLD-009`
-
+#### 2.3.2 `lead_state` (live)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `lead_id` | uuid | no | | pk, fk `leads(id)` on delete cascade | one row per lead, `S-LEAD-05.R3` |
@@ -173,8 +165,7 @@ Rules the columns carry, not the screens:
 | `updated_at` | timestamptz | no | `now()` | | `O-PERF-03.R1` |
 | `updated_by` | uuid | yes | | fk `profiles(id)` | `O-AUDIT-01.R1` |
 
-#### 2.3.3 `lead_status` (live, extended) `LLD-010`
-
+#### 2.3.3 `lead_status` (live, extended)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `code` | text | no | | pk | `D4` |
@@ -198,8 +189,7 @@ Seed after migration 71, matching `D4` exactly:
 
 `no_answer` is not a picker result. It exists as a value the no-answer path writes to `lead_state.status_code` today and it stays as a row with `behaviour = 'return'` and `active = false`, so the column's foreign key keeps working and the picker never offers it (`S-PIPE-06.R1`, `D4`).
 
-#### 2.3.4 `attempts` (live, extended) `LLD-011`
-
+#### 2.3.4 `attempts` (live, extended)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `id` | bigint identity | no | | pk | `M1` |
@@ -213,8 +203,7 @@ Seed after migration 71, matching `D4` exactly:
 | + `voided` | boolean | no | false | | `S-PIPE-06.R1`, `M1` |
 | + `voided_at`, `voided_by` | timestamptz, uuid | yes | | fk `profiles(id)` | `S-PIPE-06.R3` |
 
-#### 2.3.5 `batches`, `batch_leads` (live, extended) `LLD-012`
-
+#### 2.3.5 `batches`, `batch_leads` (live, extended)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `batches.id` | uuid | no | `gen_random_uuid()` | pk | `M9` |
@@ -231,8 +220,7 @@ Seed after migration 71, matching `D4` exactly:
 
 A partial unique index enforces one open batch per seller: `create unique index batches_one_open on batches(seller_id) where status = 'open'` (`S-PIPE-01.R4`).
 
-#### 2.3.6 `meetings` (live, extended) `LLD-013`
-
+#### 2.3.6 `meetings` (live, extended)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `id` | uuid | no | `gen_random_uuid()` | pk | `S-LEAD-05.R1` |
@@ -252,8 +240,7 @@ A partial unique index enforces one open batch per seller: `create unique index 
 
 The unique on `lead_id` is what makes "never a second meeting" a database fact rather than a convention (`S-LEAD-05.R3`).
 
-#### 2.3.7 `sales` (live since 0094, three commission lines since 0114) `LLD-014`
-
+#### 2.3.7 `sales` (live since 0094, three commission lines since 0114)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `id` | uuid | no | `gen_random_uuid()` | pk | `S-DEAL-01.R1` |
@@ -308,8 +295,7 @@ The five figures the sale screen shows, and the only place each comes from:
 
 One fact the row does not carry: the team lead's line has no person on it. There is no `tl_id` column, so a report attributes it through the closing seller's `profiles.team_lead_id` as that column stands at read time, and a seller who moves team moves their past team-lead lines with them. Section 9.4 names it and section 10 asks the owner whether the sale should store the team lead when the reports start paying it.
 
-#### 2.3.8 `sale_split_history` (new) `LLD-015`
-
+#### 2.3.8 `sale_split_history` (new)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `id` | bigint identity | no | | pk | `S-DEAL-01.R2` |
@@ -320,8 +306,7 @@ One fact the row does not carry: the team lead's line has no person on it. There
 | `old_commission_closing`, `new_commission_closing` | numeric(14,2) | no | | | `S-DEAL-01.R2` |
 | `old_commission_source`, `new_commission_source` | numeric(14,2) | no | | | `S-DEAL-01.R2` |
 
-#### 2.3.9 `freelancers`, `freelancer_payouts` and `freelancer_adjustments` (live since 0093 and 0113) `LLD-016`
-
+#### 2.3.9 `freelancers`, `freelancer_payouts` and `freelancer_adjustments` (live since 0093 and 0113)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `freelancers.id` | uuid | no | `gen_random_uuid()` | pk | `O-FREE-01.R1` |
@@ -358,8 +343,7 @@ Rules the three tables carry, all live since 0113:
 - A paid payout is not reversed. Voiding a sale inside it records a negative `freelancer_adjustments` row dated the following month, which the next payout absorbs, so money that left is recovered instead of rewritten.
 - A sale cannot move out of its payout's month, and a payout whose net is zero or negative is refused rather than created.
 
-#### 2.3.10 `profiles` (live, extended) `LLD-017`
-
+#### 2.3.10 `profiles` (live, extended)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `id` | uuid | no | | pk, references `auth.users(id)` | `A-AUTH-01.R1` |
@@ -375,8 +359,7 @@ Rules the three tables carry, all live since 0113:
 
 `deleted_at` is what holds the username: the unique index on `username` stays, and the delete path does not touch it (`O-USERS-03.R1`).
 
-#### 2.3.11 `settings` (live, extended, one row) `LLD-018`
-
+#### 2.3.11 `settings` (live, extended, one row)
 | Column | Type | Null | Default | Check | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `id` | integer | no | 1 | `id = 1` | one row |
@@ -396,8 +379,7 @@ Rules the three tables carry, all live since 0113:
 | + `notification_defaults` | jsonb | no | `'{}'` | keys are event codes, values are objects of role to boolean | `O-OPS-03.R1`, `S-NOTIF-03.R5` |
 | + `notification_log_months` | integer | no | 12 | `between 1 and 120` | decision 12 |
 
-#### 2.3.12 `audit_log` (live, in its own shape) and `lead_events` (live, extended) `LLD-019`
-
+#### 2.3.12 `audit_log` (live, in its own shape) and `lead_events` (live, extended)
 `audit_log` is live since 0099b and 0110 and it is **not** the shape this design first drew. It carries one row per change in four columns, and the four logs are its `action`. The design extends that table and that writer; it never creates a second one.
 
 | Column | Type | Null | Default | Check / FK | Serves |
@@ -424,8 +406,7 @@ The read side is a filter on `action`: the settings log already reads `action = 
 | + `lead_events.old_value`, `new_value` | text | yes | | | `O-AUDIT-01.R1` |
 | + `lead_events.reason` | text | yes | | | `O-AUDIT-01.R1` |
 
-#### 2.3.13 `targets`, `retention_policy` and `ops_faults` (live since 0115) `LLD-020`
-
+#### 2.3.13 `targets`, `retention_policy` and `ops_faults` (live since 0115)
 | Column | Type | Null | Default | Check / FK | Serves |
 | --- | --- | --- | --- | --- | --- |
 | `targets.id` | uuid | no | `gen_random_uuid()` | pk | `O-KPI-06.R1` |
@@ -471,8 +452,7 @@ Seed as it stands, with the rows this design adds:
 | `notifications` | 12 | true | the notification log's period, decision 12 |
 | `resale_units`, `profiles` | 36 | false | kept with the unit and with the account (`D7`) |
 
-#### 2.3.14 Reference tables that do not change `LLD-021`
-
+#### 2.3.14 Reference tables that do not change
 `labels`, `lead_labels`, `lists`, `suppression`, `resale_units`, `resale_unit_owner`, `resale_interests`, `contact_requests`, `broadcasts`, `broadcast_recipients`, `notifications`, `notification_settings`, `push_subscriptions`, `profile_phone_history`, `office_points`, `attendance`, `saved_filters`, `knowledge_pages`, `knowledge_files`, `map_points`, `roleplays`, `lead_cil` keep their live columns. The migrations add:
 
 - `routing.mode text not null default 'shares' check (mode in ('fixed','round_robin','shares'))`, `routing.is_campaign boolean not null default false` (migration 76). This is the split the HLD requires between a label's shares, changed by a team lead and above, and a campaign's mode, priority and caps, changed by the head of sales and the owner (`S-LABEL-03.R1`, `O-PIPE-05.R2`).
@@ -482,8 +462,7 @@ Seed as it stands, with the rows this design adds:
 - `lists.kind` is the design's, not live: the import form's list kind is added with the other `O-IMPORT-01.R1` columns (migration 76).
 - `suppression.reason text`, `blocked_by uuid`, `blocked_at timestamptz` (migration 71), for `O-DND-01.R1`.
 
-### 2.4 Indexes, and the query each one serves `LLD-022`
-
+### 2.4 Indexes, and the query each one serves
 | Index | Definition | Query it serves | Serves |
 | --- | --- | --- | --- |
 | `leads_owner_entered` | `(owner_id, entered_at desc, id desc)` | The batch tab and every owned list: `where owner_id = $1 order by entered_at desc, id desc` with keyset paging | `S-PIPE-04.R1`, `S-PIPE-04.R2` |
@@ -520,8 +499,7 @@ Seed as it stands, with the rows this design adds:
 
 Two indexes are deliberately absent. There is no index on `leads.updated_at` (the pool clock does not read it, `D2`), and there is no index on `attempts.outcome` alone (every query that filters by outcome also filters by seller or lead, and a single-column index would be dead weight at 25,000 leads).
 
-### 2.5 Migrations `LLD-023`
-
+### 2.5 Migrations
 The live database is at **0116**, not at 65, and it got there without this document's numbering. The first draft planned migrations 66 to 81; the build that ran used its own numbers, and five of the planned steps landed in a different shape than the plan drew. The two tables below are the reconciliation: the first says where every planned step actually landed, the second is the work that is still open, numbered from 0117 so a file number can never be reused.
 
 A migration marked **reversible** ships with its reverse SQL in the same file, commented under `-- reverse`. A migration marked **one-way** has no safe reverse and is deployed on its own, after the app stops reading the thing it removes.
@@ -575,10 +553,8 @@ Two ordering notes. 0119 belongs to stage 1 even though it is numbered after 011
 | 2 | Leads gain a pool clock at their next save; a lead with no activity for 14 days starts returning to the pool; a fourth attempt on one lead is refused; `no_answer` results written before the stage are left as they are | A seller can lose a lead to the pool that today they would keep, and a lead can refuse a fourth call. Both are the requirements, and both are visible |
 | 3 | Leads older than 36 months are deleted with their dependants; `case_owner_id`, `locked_until` and `meetings.result` are dropped in 81 | The numbers screens may change a figure that was previously computed differently. The blocked-numbers list and the audit screens appear |
 
-## 3. Row-level security `LLD-024`
-
-### 3.1 Helper predicates `LLD-025`
-
+## 3. Row-level security
+### 3.1 Helper predicates
 Every policy is built from these and from nothing else. A policy that names a role code is a defect (decision 11).
 
 | Helper | Definition | State |
@@ -600,12 +576,10 @@ Every policy is built from these and from nothing else. A policy that names a ro
 | `can_decide_request(request_id)` | The unit's lister, or `is_staff()` in scope | new, 76 |
 | `my_load_cap()` | `coalesce(profiles.load_cap, settings.load_cap)` for the caller | new, 76 |
 
-### 3.2 Policies, table by table `LLD-026`
-
+### 3.2 Policies, table by table
 `S` is seller, `T` team lead, `H` head of sales, `O` owner. Every table below is `enable` and `force row level security`, and no policy is granted to `anon`. Where a row says "all four", the predicate is written so that it also holds for a role that is added later, which is why it calls a helper.
 
-#### 3.2.1 The lead and what hangs off it `LLD-027`
-
+#### 3.2.1 The lead and what hangs off it
 | Table | Operation | Predicate | Codes |
 | --- | --- | --- | --- |
 | `leads` | select | `can_view_lead(id)` | `A-AUTH-08.R1`, `O-PIPE-07.R1` |
@@ -641,8 +615,7 @@ Every policy is built from these and from nothing else. A policy that names a ro
 | `lead_events` | insert | `false` (trigger only) | `O-AUDIT-01.R1` |
 | `lead_events` | update, delete | `false` | `O-AUDIT-01.R1` |
 
-#### 3.2.2 Intake, labels and routing `LLD-028`
-
+#### 3.2.2 Intake, labels and routing
 | Table | Operation | Predicate | Codes |
 | --- | --- | --- | --- |
 | `lists` | select, insert, update, delete | `is_owner()` | `O-IMPORT-01.R1` |
@@ -663,8 +636,7 @@ Every policy is built from these and from nothing else. A policy that names a ro
 
 Two of these need a column-level guard, because the row predicate cannot see the column: `routing` carries both settings in one table, so the campaign columns (`mode`, `priority`, `daily_cap`) are protected by a `before insert or update` trigger `trg_routing_split` that raises `refused:routing_not_yours` when a non-company-wide caller changes one of them, and by the row policy for the rest (`S-LABEL-03.R1`, `O-PIPE-05.R2`).
 
-#### 3.2.3 Resale, requests and broadcasts `LLD-029`
-
+#### 3.2.3 Resale, requests and broadcasts
 | Table | Operation | Predicate | Codes |
 | --- | --- | --- | --- |
 | `resale_units` | select | `auth.uid() is not null` | `S-RESALE-01.R1` |
@@ -683,8 +655,7 @@ Two of these need a column-level guard, because the row predicate cannot see the
 | `broadcast_recipients` | select | `user_id = auth.uid()` or the broadcast's sender or `is_company_wide()` | `S-BCAST-02.R1` |
 | `broadcast_recipients` | update | `user_id = auth.uid()` (the `read_at` mark only, guarded by a trigger) | `S-BCAST-03.R1` |
 
-#### 3.2.4 Notifications `LLD-030`
-
+#### 3.2.4 Notifications
 | Table | Operation | Predicate | Codes |
 | --- | --- | --- | --- |
 | `notifications` | select | `user_id = auth.uid()` | `S-NOTIF-01.R1` |
@@ -695,8 +666,7 @@ Two of these need a column-level guard, because the row predicate cannot see the
 | `notification_events` | insert, update, delete | `is_owner()` | `S-NOTIF-03.R1` |
 | `push_subscriptions` | select, insert, delete | `user_id = auth.uid()` | `S-NOTIF-04.R1` |
 
-#### 3.2.5 People, attendance, settings `LLD-031`
-
+#### 3.2.5 People, attendance, settings
 | Table | Operation | Predicate | Codes |
 | --- | --- | --- | --- |
 | `profiles` | select | `id = auth.uid()` or `is_company_wide()` or (`is_team_lead()` and `same_team(id)`) or (`my_role() = 'seller'` and `id in (select team_lead_id from profiles where id = auth.uid())`) | `A-AUTH-06.R1`, `O-PIPE-07.R1` |
@@ -728,8 +698,7 @@ Two of these need a column-level guard, because the row predicate cannot see the
 
 The live `audit_log` policy is the owner's; 0124 replaces it with the four below, one per `action`, and the settings log's `crm_settings_log` already reads through the same table. The four `audit_log` select policies are four permissive policies on one table. Permissive policies are OR-ed, and each one is restricted by `kind`, so a row of one kind can only be reached through its own policy. That is what lets one table carry four audiences (decision 6).
 
-### 3.3 Rules a policy cannot express, and the function that enforces each `LLD-032`
-
+### 3.3 Rules a policy cannot express, and the function that enforces each
 A policy answers "may this person touch this row". It cannot answer a question that depends on the old value, the clock, a count, or a second table read in the same statement. Each rule below is enforced in the function named, and the function re-checks it even when the policy has already passed.
 
 | Rule | Why a policy cannot hold it | Enforced by | Codes |
@@ -749,8 +718,7 @@ A policy answers "may this person touch this row". It cannot answer a question t
 | An account cannot delete itself or an owner | Two identity tests | `crm_account_delete`, called by the edge function | `O-USERS-03.R1` |
 | A freelancer is never a user | A check across two tables | `crm_freelancer_save` | `O-FREE-06.R1` |
 
-### 3.4 Adding the head-of-sales role without rewriting every policy `LLD-033`
-
+### 3.4 Adding the head-of-sales role without rewriting every policy
 Three steps, all in 0089, 0090 and 0091, and nothing after them.
 
 1. **0089 adds the code and the helpers.** `profiles.role_code` accepts `head_of_sales`. `is_company_wide()`, `my_team_lead_id()` and `same_team()` are created. `is_staff()` becomes `my_role() in ('team_lead','head_of_sales','owner')`, which makes every existing policy that already calls `is_staff()` admit the head of sales with no edit. `can_view_lead` and `crm_scope_ok` are redefined to call `is_company_wide()`, which gives the head of sales company scope on the lead, attempt, meeting and sale reads.
@@ -759,8 +727,7 @@ Three steps, all in 0089, 0090 and 0091, and nothing after them.
 
 The one place the head of sales differs from the owner is written as its own predicate rather than as an exception inside a policy: `is_company_wide()` is true for both, `is_owner()` only for the owner, and the four owner-only tables (`lists`, `office_points`, `retention_policy`'s writers, `audit_log` of kind `account`) call `is_owner()` (`O-IMPORT-01.R1`, `O-ATT-02.R1`, `O-AUDIT-02.R1`).
 
-### 3.5 The internal flag `LLD-034`
-
+### 3.5 The internal flag
 `crm.internal` stays the only bypass, and it stays exactly as `sql/57` and `sql/59` left it: a transaction-local setting, set with `set_config('crm.internal','on',true)` immediately around one write and back to `'off'` immediately after, reachable only from inside a `security definer` function.
 
 The four places it may be used, and no others:
@@ -774,8 +741,7 @@ The four places it may be used, and no others:
 
 A fifth use is a defect. Migration 74 adds a comment on the setting and a `check` in the test suite that greps the repository's `sql/` for `crm.internal` and fails on a file that sets it outside those four functions.
 
-### 3.6 Storage `LLD-035`
-
+### 3.6 Storage
 | Bucket | Read policy | Write policy | Codes |
 | --- | --- | --- | --- |
 | `cil` (private) | `bucket_id = 'cil' and can_view_lead(((storage.foldername(name))[1])::uuid)` | same, on insert | `S-LEAD-12.R2`, `sql/57` |
@@ -785,10 +751,8 @@ Nothing private goes in `resale`, and the CIL bucket is never made public. That 
 
 ---
 
-## 4. Functions `LLD-036`
-
-### 4.0 Refusal codes and the strings they render as `LLD-037`
-
+## 4. Functions
+### 4.0 Refusal codes and the strings they render as
 Every function below raises `refused:<code>` with SQLSTATE `P0001`. The app reads the code, looks up `err.<code>` in `i18n.js`, and shows the value for the current language. The Arabic column is the value of that key in Arabic, which is the string the requirement names, so a case asserts the code and the Arabic text together (decision 16, `A-SHELL-04.R1`).
 
 | Code | Arabic value | Named by |
@@ -834,8 +798,7 @@ Every function below raises `refused:<code>` with SQLSTATE `P0001`. The app read
 
 The last nine are live today as Arabic text raised by the freelancer and sale functions of 0112 to 0114, not yet as codes. Until stage 2 rewrites them, the app matches the sentence, and the code column is what it becomes (`A-SHELL-04.R1`, decision 16).
 
-### 4.1 `crm_normalize_phone(p_raw text) returns text` `LLD-038`
-
+### 4.1 `crm_normalize_phone(p_raw text) returns text`
 | | |
 | --- | --- |
 | Definer | no, `immutable`, `security invoker` |
@@ -847,8 +810,7 @@ The last nine are live today as Arabic text raised by the freelancer and sale fu
 
 Rules: strips spaces, dashes, parentheses and a leading `00`; a leading `0` with 11 digits becomes `+20` plus the last 10; 12 or 13 digits starting `20` becomes `+20` plus the rest; any other number keeps its `+` and digits when it has 8 to 15 digits after the plus. This one function is the only normaliser (`O-IMPORT-02.R3`, `A-SHELL-02.R2`, `S-PIPE-14.R1`).
 
-### 4.2 `crm_add_lead(...) returns jsonb` `LLD-039`
-
+### 4.2 `crm_add_lead(...) returns jsonb`
 Signature: `crm_add_lead(p_full_name text, p_phone text, p_project text default null, p_source_text text default null, p_source_seller uuid default null, p_source_campaign uuid default null, p_freelancer uuid default null, p_labels uuid[] default '{}', p_assign_to uuid default null, p_result text default null, p_callback_at timestamptz default null, p_meeting_at timestamptz default null) returns jsonb`
 
 | | |
@@ -862,8 +824,7 @@ Signature: `crm_add_lead(p_full_name text, p_phone text, p_project text default 
 
 Ownership rule: a seller's own add gets `owner_id = auth.uid()`; a manager's add with `p_assign_to` goes through `crm_assign_lead` and therefore adds one pull; a manager's add without `p_assign_to` leaves `owner_id` null and the lead sits in the pool. `source_text` is whatever the caller typed and may be empty. Being the adder never writes the source (`D3`, `S-PIPE-14.R1`, `S-PIPE-22.R2`).
 
-### 4.3 `crm_assign_lead(p_lead_id uuid, p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb` `LLD-040`
-
+### 4.3 `crm_assign_lead(p_lead_id uuid, p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -875,8 +836,7 @@ Ownership rule: a seller's own add gets `owner_id = auth.uid()`; a manager's add
 
 `p_kind` is one of `pull`, `distribute`, `reassign`, `route`, `pool_take`, and it is only used for the log and for the cooling check. It never writes `source_*` (`D5`, `D3`, `O-DIST-06.R1`, `O-AUDIT-04.R1`).
 
-### 4.4 `crm_claim_leads(p_lead_ids uuid[], p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb` `LLD-041`
-
+### 4.4 `crm_claim_leads(p_lead_ids uuid[], p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -886,8 +846,7 @@ Ownership rule: a seller's own add gets `owner_id = auth.uid()`; a manager's add
 | Returns | `{ok, assigned, skipped, pull_counts}` |
 | Granted to | nothing. It is called only from `pull_batch`, `crm_route_leads`, `crm_distribute` and `crm_reassign` (`D5`, `O-PERF-02.R1`) |
 
-### 4.5 `crm_release_lead(p_lead_id uuid, p_kind text, p_reason text default null) returns jsonb` `LLD-042`
-
+### 4.5 `crm_release_lead(p_lead_id uuid, p_kind text, p_reason text default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -899,8 +858,7 @@ Ownership rule: a seller's own add gets `owner_id = auth.uid()`; a manager's add
 
 The meeting is not deleted and `resale_interests` is not touched, so the history and the unit link survive (`O-DIST-02.R2`, `D6`, `S-PIPE-15.R3`). The function sets `crm.internal` around the owner write (section 3.5).
 
-### 4.6 `pull_batch() returns jsonb` `LLD-043`
-
+### 4.6 `pull_batch() returns jsonb`
 No arguments that identify the seller: the seller comes from the token (`S-PIPE-01.R1`).
 
 | | |
@@ -914,8 +872,7 @@ No arguments that identify the seller: the seller comes from the token (`S-PIPE-
 
 Selection, in one statement: `owner_id is null and is_dnc = false and (cooling_until is null or cooling_until < now()) and not exists (suppression match) and (the rolling attempt count < settings.attempt_cap)`, ordered by `entered_at`, limited to `settings.batch_size`, `for update skip locked`. Taking what is left rather than refusing is the same statement with a smaller result (`S-PIPE-01.R3`, `S-PIPE-20.R5`, `D1`, `D2`, `O-PERF-02.R1`).
 
-### 4.7 `close_batch(p_batch_id uuid) returns jsonb` `LLD-044`
-
+### 4.7 `close_batch(p_batch_id uuid) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -927,8 +884,7 @@ Selection, in one statement: `owner_id is null and is_dnc = false and (cooling_u
 
 Which leads stay and which go is `D4` applied to each lead's result, never a rule inside the close (`S-PIPE-03.R1`, `S-PIPE-15.R1`, `S-PIPE-17.R1`).
 
-### 4.8 `crm_save_result(...) returns jsonb` `LLD-045`
-
+### 4.8 `crm_save_result(...) returns jsonb`
 Signature: `crm_save_result(p_lead_id uuid, p_status text, p_callback_at timestamptz default null, p_budget text default null, p_budget_other text default null, p_pay text default null, p_dp text default null, p_dp_other text default null, p_type text default null, p_area text default null, p_note text default null, p_future_note text default null, p_mtg_at timestamptz default null, p_dnc boolean default false, p_dnc_reason text default null, p_batch_id uuid default null, p_channel text default 'call', p_expected_updated_at timestamptz default null) returns jsonb`
 
 | | |
@@ -944,8 +900,7 @@ A save that changes nothing writes nothing: `crm_save_result` compares the incom
 
 Order inside the transaction, which matters: resolve the caller, read the lead and the old state, check the clock and the cap, call `crm_lead_result_routing` (which decides keep, return or block from `lead_status.behaviour` and calls `crm_release_lead` when the result returns the lead), write the state, write the attempt, upsert the meeting, write the DND and the suppression row, write the pool clock. That order is what makes a save one transaction and one attempt (`S-LEAD-10.R1`, `S-PIPE-15.R2`, `S-PIPE-18.R1`, `D4`).
 
-### 4.9 `crm_lead_result_routing(p_lead_id uuid, p_new_status text) returns boolean` `LLD-046`
-
+### 4.9 `crm_lead_result_routing(p_lead_id uuid, p_new_status text) returns boolean`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -957,8 +912,7 @@ Order inside the transaction, which matters: resolve the caller, read the lead a
 
 The live version carries the rule as a literal list of two statuses (`sql/53`, `sql/55`, `sql/57`, `sql/59`). The target reads `lead_status.behaviour`, so a ninth result is a row (`D4`, `S-LEAD-21.R1`).
 
-### 4.10 `crm_mark_no_answer(p_lead_id uuid, p_batch_id uuid default null) returns jsonb` `LLD-047`
-
+### 4.10 `crm_mark_no_answer(p_lead_id uuid, p_batch_id uuid default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -970,8 +924,7 @@ The live version carries the rule as a literal list of two statuses (`sql/53`, `
 
 A later batch may record a fresh one, and the cap still counts every no-answer across batches (`S-PIPE-06.R2`, `S-PIPE-18.R1`, `D1`, `D2`).
 
-### 4.11 `crm_void_attempt(p_attempt_id bigint) returns jsonb` `LLD-048`
-
+### 4.11 `crm_void_attempt(p_attempt_id bigint) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -983,12 +936,10 @@ A later batch may record a fresh one, and the cap still counts every no-answer a
 
 The eight seconds is only how long the button shows; the server's window is two minutes (`S-PIPE-06.R1`, `S-PIPE-06.R3`).
 
-### 4.12 `crm_sale_commission(p_amount numeric, p_pct numeric) returns numeric` `LLD-049`
-
+### 4.12 `crm_sale_commission(p_amount numeric, p_pct numeric) returns numeric`
 `immutable`, invoker, no reads, no writes, `round(p_amount * p_pct / 100, 2)`. It is the only place a commission percentage becomes money, and every function that needs a commission calls it (`S-DEAL-01.R2`).
 
-### 4.13 `crm_create_sale(p_lead_id uuid, p_amount numeric, p_split_pct_closing numeric default null, p_unit_id uuid default null, p_freelancer_id uuid default null, p_sale_date date default null, p_split_pct_tl numeric default null) returns jsonb` `LLD-050`
-
+### 4.13 `crm_create_sale(p_lead_id uuid, p_amount numeric, p_split_pct_closing numeric default null, p_unit_id uuid default null, p_freelancer_id uuid default null, p_sale_date date default null, p_split_pct_tl numeric default null) returns jsonb`
 Live since 0094, rewritten by 0112 and 0114. The six-argument version is dropped, so PostgREST has one candidate for the name.
 
 | | |
@@ -1002,8 +953,7 @@ Live since 0094, rewritten by 0112 and 0114. The six-argument version is dropped
 
 The freelancer falls back to the lead's own: a sale recorded with the picker empty pays the freelancer the lead carries (`O-FREE-03.R1`). `net_to_company = amount - commission_closing - commission_tl - freelancer_commission`, computed in the function so the screen paints five figures without a second query (`S-DEAL-01.R1`, `O-FREE-03.R1`).
 
-### 4.14 `crm_update_sale(p_sale_id uuid, p_amount numeric default null, p_unit_id uuid default null, p_sale_date date default null, p_closing_seller uuid default null, p_client_name text default null) returns jsonb` `LLD-051`
-
+### 4.14 `crm_update_sale(p_sale_id uuid, p_amount numeric default null, p_unit_id uuid default null, p_sale_date date default null, p_closing_seller uuid default null, p_client_name text default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1015,8 +965,7 @@ The freelancer falls back to the lead's own: a sale recorded with the picker emp
 
 `p_closing_seller` is the only party column it can change. `source_seller_id` and `freelancer_id` are not parameters, so no correction can move them (`D3`, `S-DEAL-02.R1`, `O-FREE-04.R1`).
 
-### 4.15 `crm_set_sale_split(p_sale_id uuid, p_split_pct_closing numeric default null, p_split_pct_tl numeric default null) returns jsonb` `LLD-052`
-
+### 4.15 `crm_set_sale_split(p_sale_id uuid, p_split_pct_closing numeric default null, p_split_pct_tl numeric default null) returns jsonb`
 Live since 0094, rewritten by 0114 for the three lines. The two-argument version is dropped.
 
 | | |
@@ -1030,8 +979,7 @@ Live since 0094, rewritten by 0114 for the three lines. The two-argument version
 
 The team lead's line is set beside the seller's, so a split change is one call for both rates, and the history row keeps the old pair (`S-DEAL-01.R2`, `Q2`). The three rates together may not exceed 100 (`sales_pct_total`).
 
-### 4.16 `crm_freelancer_save(p_id uuid default null, p_name text default null, p_phone text default null, p_term_kind text default null, p_term_value numeric default null, p_active boolean default null) returns jsonb` `LLD-053`
-
+### 4.16 `crm_freelancer_save(p_id uuid default null, p_name text default null, p_phone text default null, p_term_kind text default null, p_term_value numeric default null, p_active boolean default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1043,8 +991,7 @@ The team lead's line is set beside the seller's, so a split change is one call f
 
 A term change never touches a recorded sale, because the sale carries its own copy (`O-FREE-01.R1`, `O-FREE-04.R1`, `O-FREE-06.R1`).
 
-### 4.17 `crm_freelancer_statement(p_freelancer_id uuid, p_period date default null) returns jsonb` `LLD-054`
-
+### 4.17 `crm_freelancer_statement(p_freelancer_id uuid, p_period date default null) returns jsonb`
 Live since 0093, rewritten by 0112 and 0113. Owner or head of sales only.
 
 | | |
@@ -1068,8 +1015,7 @@ The five figures the screen shows, each with one definition:
 
 It is derived every time and stored nowhere (`O-FREE-05.R1`, decision 19).
 
-### 4.18 `crm_freelancer_payout(p_freelancer_id uuid, p_period date default null) returns jsonb` `LLD-055`
-
+### 4.18 `crm_freelancer_payout(p_freelancer_id uuid, p_period date default null) returns jsonb`
 Live since 0093, rewritten by 0112 and 0113. Owner or head of sales only.
 
 | | |
@@ -1083,12 +1029,10 @@ Live since 0093, rewritten by 0112 and 0113. Owner or head of sales only.
 
 A sale that lands after the month's payout was marked paid creates `seq = 2` for the same month and claims only the new line, so a line is counted in one payout and the month's total still adds up (`O-FREE-05.R1`).
 
-### 4.19 `crm_freelancer_payout_paid(p_payout_id uuid) returns jsonb` `LLD-056`
-
+### 4.19 `crm_freelancer_payout_paid(p_payout_id uuid) returns jsonb`
 Live since 0093. Owner or head of sales. Writes `paid_at = now()`, `paid_by = auth.uid()`, and one `audit_log` row of `action = 'account'`. Refuses `refused:not_yours` for anyone else, `refused:payout_voided` when the payout is voided, and `refused:second_decision` when it is already paid (`O-FREE-05.R1`).
 
-### 4.19a `crm_freelancer_payout_reverse(p_payout_id uuid, p_reason text default null) returns jsonb` `LLD-057`
-
+### 4.19a `crm_freelancer_payout_reverse(p_payout_id uuid, p_reason text default null) returns jsonb`
 Live since 0113. Owner or head of sales. The only way out of an unpaid payout.
 
 | | |
@@ -1102,14 +1046,12 @@ Live since 0113. Owner or head of sales. The only way out of an unpaid payout.
 
 The row is never deleted, so the month keeps its trace and `seq` stays honest (`O-FREE-05.R1`).
 
-### 4.19b `crm_freelancer_adjustment_add(p_freelancer_id uuid, p_amount numeric, p_reason text default null, p_period date default null) returns jsonb` `LLD-058`
-
+### 4.19b `crm_freelancer_adjustment_add(p_freelancer_id uuid, p_amount numeric, p_reason text default null, p_period date default null) returns jsonb`
 Live since 0113. Owner or head of sales. Writes one signed `freelancer_adjustments` row dated the month given or the current Cairo month, and one `audit_log` row of `action = 'account'`. Refuses `refused:adjustment_zero` on a zero amount and `refused:not_yours` for anyone else. A negative amount is a clawback, and the next payout of that freelancer absorbs it (`O-FREE-05.R1`).
 
 The automatic clawback is not this function: `crm_void_sale` writes one itself, dated the month after the paid payout, when a sale inside a paid payout is voided (`S-DEAL-01.R1`, `O-FREE-05.R1`).
 
-### 4.20 `crm_pool_sweep(p_limit integer default 500) returns jsonb` `LLD-059`
-
+### 4.20 `crm_pool_sweep(p_limit integer default 500) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, called by `pg_cron`, with no `auth.uid()` |
@@ -1121,8 +1063,7 @@ The automatic clawback is not this function: `crm_void_sale` writes one itself, 
 
 Idempotent because the predicate it selects on is false after its own write, and safe to run twice because the second run finds nothing (`S-PIPE-22.R1`, `S-PIPE-20.R4`, HLD 4.7).
 
-### 4.21 `crm_import_rows(p_list_id uuid, p_rows jsonb, p_labels uuid[] default '{}') returns jsonb` `LLD-060`
-
+### 4.21 `crm_import_rows(p_list_id uuid, p_rows jsonb, p_labels uuid[] default '{}') returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1134,8 +1075,7 @@ Idempotent because the predicate it selects on is false after its own write, and
 
 A row that is both a duplicate and a bad number counts once, as the duplicate (`O-IMPORT-03.R5`).
 
-### 4.22 `crm_decide_request(p_request_id uuid, p_approve boolean) returns jsonb` `LLD-061`
-
+### 4.22 `crm_decide_request(p_request_id uuid, p_approve boolean) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1147,8 +1087,7 @@ A row that is both a duplicate and a bad number counts once, as the duplicate (`
 
 The owner's number is released only through the `resale_unit_owner` policy after `status = 'approved'` (`S-REQ-02.R1`, `S-REQ-02.R2`).
 
-### 4.23 `crm_send_broadcast(p_audience text, p_body text, p_user_ids uuid[] default null) returns jsonb` `LLD-062`
-
+### 4.23 `crm_send_broadcast(p_audience text, p_body text, p_user_ids uuid[] default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1158,12 +1097,10 @@ The owner's number is released only through the `resale_unit_owner` policy after
 | Refuses | `refused:bcast_empty` (اكتب الرسالة الأول); `refused:bcast_no_pick` (اختار حد على الأقل); `refused:not_yours` for a seller; `refused:not_my_team` when a team lead names a seller outside the team |
 | Returns | `{ok, broadcast_id, recipients}` |
 
-### 4.24 `crm_distribute(p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb` and `crm_reassign(p_from_seller uuid, p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb` `LLD-063`
-
+### 4.24 `crm_distribute(p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb` and `crm_reassign(p_from_seller uuid, p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb`
 Both are thin: scope check, then `crm_claim_leads` (or `crm_release_lead` per lead when `p_to_seller` is null), then one `audit_log` row of kind `distribution` carrying `from`, `to`, the count and the reason. `crm_reassign` refuses `refused:not_my_team` outside a team lead's team and `refused:over_cap` at the target's cap. Neither opens its own transaction beyond the one it is in (`O-DIST-02.R1`, `O-DIST-03.R1`, `O-DIST-03.R2`, `O-DIST-04.R1`, `O-AUDIT-04.R1`).
 
-### 4.25 `crm_route_leads(p_lead_ids uuid[], p_label_id uuid) returns jsonb` `LLD-064`
-
+### 4.25 `crm_route_leads(p_lead_ids uuid[], p_label_id uuid) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1175,12 +1112,10 @@ Both are thin: scope check, then `crm_claim_leads` (or `crm_release_lead` per le
 
 A lead that finds nobody eligible stays in the pool, and the screen and the exception list both say why (`S-LABEL-03.R1`, `S-LABEL-03.R2`, `O-PIPE-05.R2`, `O-PIPE-05.R3`).
 
-### 4.26 `crm_set_load_cap(p_seller uuid, p_cap integer) returns jsonb`, `crm_set_pool_days(p_scope text, p_id uuid, p_days integer) returns jsonb` `LLD-065`
-
+### 4.26 `crm_set_load_cap(p_seller uuid, p_cap integer) returns jsonb`, `crm_set_pool_days(p_scope text, p_id uuid, p_days integer) returns jsonb`
 Both check the caller: a team lead may set a value for a seller in their team, the head of sales and the owner for anyone. Both write one `audit_log` row of kind `settings` with the old and new value, and both refuse `refused:not_my_team` and `refused:not_yours` (`O-DIST-06.R1`, `S-PIPE-22.R1`, `O-AUDIT-05.R1`).
 
-### 4.27 `crm_settings_update(p_patch jsonb) returns jsonb` `LLD-066`
-
+### 4.27 `crm_settings_update(p_patch jsonb) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1192,16 +1127,13 @@ Both check the caller: a team lead may set a value for a seller in their team, t
 
 `S-PIPE-16.R2` names the batch size as the head of sales' and the owner's, and `O-OPS-03.R1` names the settings as the owner's; the split above is the resolution, and it is recorded as decided (`S-PIPE-16.R2`, `O-OPS-03.R1`, `O-AUDIT-05.R1`).
 
-### 4.28 `crm_lift_block(p_suppression_id uuid) returns jsonb` `LLD-067`
-
+### 4.28 `crm_lift_block(p_suppression_id uuid) returns jsonb`
 Manager only. Deletes the `suppression` row, clears `leads.is_dnc` and `dnc_reason` on the matching phone, writes one `lead_events` row per affected lead. Refuses `refused:seller_cannot_lift` (فك الحظر للإدارة بس) for a seller and a team lead (`O-DND-01.R1`, `O-DND-01.R2`).
 
-### 4.29 The read functions the reports and the lists call `LLD-068`
-
+### 4.29 The read functions the reports and the lists call
 Fourteen functions: the twelve the reports, the two lists, the trail and the fault log call, plus `crm_lead_page` and `crm_target_upsert`. Each figure a screen paints comes from one of them, and each is the only place its own arithmetic exists, so the KPI screen, the overview and the data table cannot disagree about a number (`O-KPI-05.R1`, `M7`). Twelve of them are `stable` and write nothing; `crm_fault` writes one fault row and `crm_target_upsert` writes one target row. The database is where a figure is computed, not the screen (`O-KPI-05.R1`, `O-DATA-01.R1`).
 
-### 4.29.0 The rules all twelve share `LLD-069`
-
+### 4.29.0 The rules all twelve share
 | # | Rule | Why |
 | --- | --- | --- |
 | R1 | The range is two Cairo dates, both inclusive: `p_from` becomes `(p_from::timestamp at time zone 'Africa/Cairo')` and `p_to` becomes `((p_to + 1)::timestamp at time zone 'Africa/Cairo')`. A null bound is open on that side. | `A-SHELL-10.R1` and `O-KPI-01.R1` fix the range on the Cairo calendar; a timestamptz bound would drop or add a day |
@@ -1230,8 +1162,7 @@ Fourteen functions: the twelve the reports, the two lists, the trail and the fau
 | `crm_fault` | `(p_kind text, p_message text default null, p_context jsonb default '{}', p_build text default null, p_severity text default 'info')` | the row it wrote | any signed-in user | `O-OPS-02.R1`, `O-OPS-02.R2` |
 | `crm_target_upsert` | `(p_period date, p_scope text, p_seller_id uuid, p_metric text, p_value numeric)` | the row, plus one settings audit entry | T, H, O | `O-KPI-06.R1` |
 
-### 4.29.1 `crm_lead_page(...) returns jsonb`: the one reader behind every pipeline tab `LLD-070`
-
+### 4.29.1 `crm_lead_page(...) returns jsonb`: the one reader behind every pipeline tab
 | | |
 | --- | --- |
 | Definer | no; the policy on `leads` is the scope, so a team lead cannot page another team by asking |
@@ -1255,8 +1186,7 @@ The tab argument is the whole of the difference between the seller's tabs and th
 
 `p_scope` is `mine` for a seller's own tabs, `team` for a team lead (resolved to the team's sellers through `profiles.team_lead_id`), and `company` for the head of sales and the owner; `p_scope_id` narrows a company or team scope to one seller. `late_seconds` is `greatest(extract(epoch from (now() - callback_at)), 0)`, so the follow-up screen never computes a delay on the device and two phones agree (`O-PIPE-02.R1`).
 
-### 4.29.2 `crm_kpi_seller(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-071`
-
+### 4.29.2 `crm_kpi_seller(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, because it must read every seller's attempts and sales to aggregate them, including a seller whose rows the caller may not open |
@@ -1286,8 +1216,7 @@ One row per seller in scope, and a seller with no activity in the range is a row
 
 `pool.size` is the company's general pool at the moment of the call, the same number `crm_overview` returns, so a team lead's screen can show it beside the rows without a second call (`O-KPI-05.R2`). `totals` repeats the same fields at scope level, with `leads` distinct across the scope and never the sum of the rows (`M6`).
 
-### 4.29.3 `crm_kpi_company(p_from date, p_to date) returns jsonb` `LLD-072`
-
+### 4.29.3 `crm_kpi_company(p_from date, p_to date) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, with `is_company_wide()` in its first block |
@@ -1298,8 +1227,7 @@ One row per seller in scope, and a seller with no activity in the range is a row
 
 `company` carries the same field names as a 4.29.2 row and is distinct across the company (`M6`); `teams` repeats it per team with the team's team lead as the key. The company figure is not the sum of `teams` and the screen labels it that way (`O-KPI-01.R3`).
 
-### 4.29.4 `crm_kpi_funnel(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-073`
-
+### 4.29.4 `crm_kpi_funnel(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, scope check as 4.29.2 |
@@ -1319,8 +1247,7 @@ One row per seller in scope, and a seller with no activity in the range is a row
 
 Every `rate_from_previous` is the step's count divided by the previous step's count, and `rate_from_pulled` is the step's count divided by `pulled`; both are `null` when the denominator is 0, and both come from one range (`M7`, `O-KPI-03.R1`). Changing the range moves every count and every rate in the same call.
 
-### 4.29.5 `crm_kpi_mix(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-074`
-
+### 4.29.5 `crm_kpi_mix(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, scope check as 4.29.2 |
@@ -1331,8 +1258,7 @@ Every `rate_from_previous` is the step's count divided by the previous step's co
 
 The mix counts attempts, not leads: one non-voided attempt in the range adds one to its seller's row for the outcome it recorded, so a lead called four times with three different results contributes three, and a seller burning leads on «مش مهتم» and «رقم غلط» is visible without opening a lead (`O-KPI-03.R2`). Rows are ordered by `lead_status.sort`.
 
-### 4.29.6 `crm_data_page(p_filters jsonb default '{}', p_sort text default 'entered_at', p_dir text default 'desc', p_cursor jsonb default null, p_limit int default 50) returns jsonb` `LLD-075`
-
+### 4.29.6 `crm_data_page(p_filters jsonb default '{}', p_sort text default 'entered_at', p_dir text default 'desc', p_cursor jsonb default null, p_limit int default 50) returns jsonb`
 | | |
 | --- | --- |
 | Definer | no; the policy on `leads` is the scope, and `total` is a `count(*)` over the same predicate so a team lead's total is their team's |
@@ -1345,8 +1271,7 @@ The filter keys, every one applied in the query and never on the page: `q` (name
 
 Sorting is keyset: the allowed columns are `entered_at`, `full_name`, `phone_e164`, `last_attempt_at`, `attempt_count` and `pull_count`; the cursor carries `[sort value, id]`, the query orders by the pair, and `next_cursor` is the last row's pair, so a page never drifts when a row is written during the walk (`O-DATA-03.R1`, `O-PERF-01.R2`).
 
-### 4.29.7 `crm_audit_page(p_action text, p_cursor jsonb default null, p_limit int default 50, p_actor uuid default null, p_from date default null, p_to date default null) returns jsonb` `LLD-076`
-
+### 4.29.7 `crm_audit_page(p_action text, p_cursor jsonb default null, p_limit int default 50, p_actor uuid default null, p_from date default null, p_to date default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, because it joins `profiles` for the actor's name and a team lead may not read every profile |
@@ -1358,8 +1283,7 @@ Sorting is keyset: the allowed columns are `entered_at`, `full_name`, `phone_e16
 
 The four logs are four values of `action` on one table, and `field`, `old_value` and `new_value` are read out of `detail`, which is where the live writer puts them (2.3.12, 4.32).
 
-### 4.29.8 `crm_lead_trail(p_lead uuid, p_actor uuid default null, p_from date default null, p_to date default null, p_limit int default 200) returns jsonb` `LLD-077`
-
+### 4.29.8 `crm_lead_trail(p_lead uuid, p_actor uuid default null, p_from date default null, p_to date default null, p_limit int default 200) returns jsonb`
 | | |
 | --- | --- |
 | Definer | no; `can_view_lead` is the scope and it is the same predicate the lead itself obeys |
@@ -1370,8 +1294,7 @@ The four logs are four values of `action` on one table, and `field`, `old_value`
 
 `p_actor` narrows to one person and the two dates narrow to a range, both inclusive of the Cairo day (`O-AUDIT-01.R2`).
 
-### 4.29.9 `crm_exceptions(p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-078`
-
+### 4.29.9 `crm_exceptions(p_scope text default 'company', p_id uuid default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, scope check as 4.29.2 |
@@ -1390,8 +1313,7 @@ The four logs are four values of `action` on one table, and `field`, `old_value`
 
 Each case carries the count and the filter that opens its rows, so the screen never re-derives a case in JavaScript (`O-OVER-03.R1`).
 
-### 4.29.10 `crm_campaign_report(p_label uuid, p_from date default null, p_to date default null) returns jsonb` `LLD-079`
-
+### 4.29.10 `crm_campaign_report(p_label uuid, p_from date default null, p_to date default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, `is_staff()` in its first block; a team lead reads a campaign but changes nothing |
@@ -1412,8 +1334,7 @@ Each case carries the count and the filter that opens its rows, so the screen ne
 
 Every figure is attributed by the lead's source, not by whoever holds it now, so a campaign's numbers do not move when a lead is handed over (`D3`, `O-PIPE-05.R4`).
 
-### 4.29.11 `crm_list_report(p_list uuid, p_from date default null, p_to date default null) returns jsonb` `LLD-080`
-
+### 4.29.11 `crm_list_report(p_list uuid, p_from date default null, p_to date default null) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, `is_company_wide()` in its first block |
@@ -1430,8 +1351,7 @@ Every figure is attributed by the lead's source, not by whoever holds it now, so
 | `cost_per_sale` | `lists.price / sales`, `null` when there is no sale or no price |
 | `per_hundred` | each count divided by `leads` and multiplied by 100, `null` when the list is empty, so two lists of the same size rank by what they produced and not by how many rows they added (`O-IMPORT-05.R2`) |
 
-### 4.29.12 `crm_fault(p_kind text, p_message text default null, p_context jsonb default '{}', p_build text default null, p_severity text default 'info') returns jsonb` `LLD-081`
-
+### 4.29.12 `crm_fault(p_kind text, p_message text default null, p_context jsonb default '{}', p_build text default null, p_severity text default 'info') returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes, so a signed-in user can report their own failure without a policy that would let them write any row they like |
@@ -1449,8 +1369,7 @@ Every figure is attributed by the lead's source, not by whoever holds it now, so
 
 `p_kind` is one of `save`, `pull`, `close`, `export`, `import`, `job`, `screen`, and `p_context` carries the facts: the screen, the lead id and the refusal code. A wrong password is `info` and never a `fault` (`O-OPS-02.R1`, `O-OPS-02.R2`).
 
-### 4.29.13 `crm_target_upsert(p_period date, p_scope text, p_seller_id uuid, p_metric text, p_value numeric) returns jsonb` `LLD-082`
-
+### 4.29.13 `crm_target_upsert(p_period date, p_scope text, p_seller_id uuid, p_metric text, p_value numeric) returns jsonb`
 | | |
 | --- | --- |
 | Definer | yes |
@@ -1462,8 +1381,7 @@ Every figure is attributed by the lead's source, not by whoever holds it now, so
 
 `p_scope` is `company` or `seller`; a team's target is the row whose seller is the team lead (2.3.13). `p_metric` is one of the seven the live check allows, and the screen shows the three `O-KPI-06.R1` names by default.
 
-### 4.30 `crm_purge_retention(p_dry_run boolean default false) returns jsonb`, `crm_anonymize_lead(p_lead_id uuid) returns jsonb` `LLD-083`
-
+### 4.30 `crm_purge_retention(p_dry_run boolean default false) returns jsonb`, `crm_anonymize_lead(p_lead_id uuid) returns jsonb`
 | Function | What it does | Refuses | Serves |
 | --- | --- | --- | --- |
 | `crm_purge_retention` | Reads `retention_policy` where `enabled`, and for each row deletes what is past `keep_months`: `leads` older than their period with the child tables that carry `enabled = false` (attempts, meetings, `lead_cil`, roleplays, sales, `sale_split_history`, `freelancer_adjustments`) in one statement per table and one transaction per batch of 200; then `audit_log`, `lead_events`, `ops_faults` and `backup_jobs` on their own periods; `notifications` at 12 months. A dry run counts instead of deleting and writes nothing. | nothing; it runs as a job and as the owner | `O-OPS-04.R1`, `D7` |
@@ -1471,8 +1389,7 @@ Every figure is attributed by the lead's source, not by whoever holds it now, so
 
 The policy is keyed by table name and not by data type, so a period is one row and a table purged only with its parent is `enabled = false` (2.3.13, decision X12). The fault writer is `crm_fault` of 4.29.12, which writes `ops_faults` and notifies at `severity = 'fault'` (`O-OPS-02.R1`, `O-OPS-02.R2`).
 
-### 4.31 `crm_account_delete(p_target uuid) returns jsonb` `LLD-084`
-
+### 4.31 `crm_account_delete(p_target uuid) returns jsonb`
 Called by the `admin-users` edge function with the caller's own token, never with the service key, so the checks below run as the caller.
 
 | | |
@@ -1486,8 +1403,7 @@ Called by the `admin-users` edge function with the caller's own token, never wit
 
 The profile row stays so batches, roleplays and audit keep the name (`O-USERS-03.R1`, `O-USERS-03.R2`).
 
-### 4.32 The four audit logs and the writer behind each `LLD-085`
-
+### 4.32 The four audit logs and the writer behind each
 One internal writer, `crm_audit_write(p_kind text, p_target_table text, p_target_id uuid, p_field text default null, p_old text default null, p_new text default null, p_meta jsonb default '{}') returns bigint`, `security definer`, granted to nobody, called only from the functions below and from the two triggers. It is live since 0099b and it writes the live table: `action = p_kind`, `entity = p_target_table`, `entity_id = p_target_id::text`, and `detail = {field, old_value, new_value, meta}`. It never updates and never deletes (`O-AUDIT-02.R1` to `O-AUDIT-05.R1`, decision 6, decision X9).
 
 | Log (`action`) | Writer | When it writes | The row it leaves | Codes |
@@ -1501,8 +1417,7 @@ The settings log already reads its own rows through `crm_settings_log(p_from dat
 
 The lead trail is separate and is written by four triggers, not by these functions: `trg_audit_lead` on `leads` (owner, phone, DND, name), `trg_audit_state` on `lead_state` (result, note, callback), `trg_audit_meeting` on `meetings` (time, held, the six detail fields) and `trg_audit_sale` on `sales` (amount, closing seller, the three rates). Each writes one `lead_events` row per changed field with the old and the new value, so `O-AUDIT-01.R1` holds for a change made by any path, including one the app does not offer (`O-AUDIT-01.R1`, `O-AUDIT-01.R2`).
 
-### 4.33 The cooling clock `LLD-086`
-
+### 4.33 The cooling clock
 Three functions, all `immutable` or `stable`, invoker, and each used in more than one place so the rule exists once.
 
 | Function | Signature | What it answers | Codes |
@@ -1513,8 +1428,7 @@ Three functions, all `immutable` or `stable`, invoker, and each used in more tha
 
 `crm_save_result`, `crm_mark_no_answer` and `crm_claim_leads` call them and store their answers in the columns of 2.3.1, so a read never recomputes a clock and a job never clears one (decision 3).
 
-### 4.34 Functions kept as they are, and the live ones the first draft never named `LLD-087`
-
+### 4.34 Functions kept as they are, and the live ones the first draft never named
 `crm_directory`, `crm_update_my_contact`, `crm_attendance_punch` (extended in 0126 to write `late_minutes`, `early_minutes` and `distance_m` at punch time), `notif_write`, `notif_pending_push`, `remind_contact_request`, `crm_is_owner`, `crm_is_bcast_recipient`, `crm_bcast_sender`. Their signatures and behaviour are unchanged, and `sql/56`'s revoke-then-grant pattern is repeated at the end of every migration that adds a function: `revoke all on function ... from public, anon` then `grant execute ... to authenticated`, and `crm_claim_leads` and `crm_audit_write` granted to nobody.
 
 Seven functions are live and were never in this document. They keep their signatures, and a change to any of them is a change to a screen that works today:
@@ -1533,10 +1447,8 @@ Seven functions are live and were never in this document. They keep their signat
 
 ---
 
-## 5. Screens `LLD-088`
-
-### 5.1 The rail and where every surface lives `LLD-089`
-
+## 5. Screens
+### 5.1 The rail and where every surface lives
 The rail is a module home (decision X1). A role's tab count is exactly what `A-AUTH-06.R1` names, and a surface that role needs beyond those tabs is a sub-tab inside the module that owns the data.
 
 | Role | Tabs | Count |
@@ -1567,8 +1479,7 @@ Every surface and its home, so nothing is unreachable:
 | The ROI calculator | the `tools` tab for S, T and O; a «حاسبة» sub-tab of `kpi` for H, who has no `tools` tab inside the ten `A-AUTH-06.R1` fixes | S, T, H, O | `S-TOOLS-01.R1`, `S-TOOLS-01.R2` |
 | Label routing shares | labels sub-tab | T, H, O | `S-LABEL-03.R1` |
 
-### 5.2 H1 Access and the shell `LLD-090`
-
+### 5.2 H1 Access and the shell
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
 | Login card (`#screen-login`) | card > form > username, password + eye, submit, message | nothing before submit | submit calls Supabase Auth with `username@crm.local`; then reads `profiles`; `active = false` signs out | n/a | `#login-msg[data-code="err.login_failed"]` shows اسم المستخدم أو الباسورد غلط. and the card stays (`A-AUTH-02.R1`); `err.short_password` refuses before any request (`A-AUTH-02.R2`) |
@@ -1580,8 +1491,7 @@ Every surface and its home, so nothing is unreachable:
 
 At boot the app restores an existing session and skips the login card, and when it cannot read the session it falls back to the card within about seven seconds rather than hanging on a blank screen (`A-AUTH-07.R1`, `A-AUTH-07.R2`). The avatar menu's «خروج» is the control that ends the session, and the only one (`A-AUTH-03.R1`). The landing tab is the one saved for the user and the role home is only the fallback, so a reload returns to the last tab and a first sign-in opens the pipeline (`A-AUTH-06.R2`). Theme and language are read from device storage before the first paint, so a reload in dark shows dark from the first frame and a reload in Arabic opens in Arabic and RTL (`A-SHELL-03.R1`, `A-SHELL-04.R2`), and the dictionary covers the management screens as well as the seller ones, table headers and empty states included (`A-SHELL-05.R1`). A draft is written per user, screen and field as it is typed and restored on redraw; it lives on the device only and is dropped on sign-out, when the lead behind it is no longer visible to that user at the next load, and at 30 days (`A-SHELL-09.R1`).
 
-### 5.3 H2 Working the pipeline `LLD-091`
-
+### 5.3 H2 Working the pipeline
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
 | Pipeline (`#screen-pipeline`) | tabs `[data-sub]` > toolbar (count, filter, label picker) > `table#lead-table` > `tr[data-lead]` > panel `#lead-panel` | `crm_lead_page` for the tab, `lead_status`, `labels` | «اسحب سحبة» calls `pull_batch`; «اقفل السحبة» calls `close_batch`; row filter is client-side on name, phone, project (`S-PIPE-07.R1`); label filter reads `labels` only when labels exist (`S-PIPE-08.R1`) | each tab has its own message and never an error card (`S-PIPE-10.R1`, `S-PIPE-11.R2`) | `err.pull_open_batch` replaces «اسحب سحبة» with «اقفل السحبة» (`S-PIPE-01.R4`); `err.close_open_leads` lists the blocking lead names (`S-PIPE-17.R1`); a refused pull leaves the list as it was (`S-PIPE-01.R2`) |
@@ -1600,8 +1510,7 @@ The pull count is a column on every list of leads, not only the seller's tabs: t
 
 The row's CIL chip has two states, not sent and sent, and «CIL اتبعت» is what moves it to the second (`S-PIPE-05.R2`). A row is read from the database when the list loads and is never patched from a live stream: another user's change, a manager setting DND for instance, shows at the next load of that tab (`S-PIPE-05.R4`).
 
-### 5.4 H3 Calendar and notifications `LLD-092`
-
+### 5.4 H3 Calendar and notifications
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
 | Calendar (`#screen-calendar`) | month/week switch, title, grid, day list `#cal-day` | `meetings` and `lead_state.callback_at` inside the visible range only | a press on a day or an event opens the panel on its tab (`S-CAL-03.R1`) | «مفيش مواعيد» | n/a (`S-CAL-01.R2`) |
@@ -1609,38 +1518,35 @@ The row's CIL chip has two states, not sent and sent, and «CIL اتبعت» is 
 | Seller picker | select | `profiles` by scope | reloads the range | n/a | a team lead sees their team and themselves only (`S-CAL-05.R1`) |
 | Notifications (`#screen-notifs`) | list newest first, «علّم الكل مقروء» | `notifications` | mark all read is a direct update of `read_at` | «مفيش إشعارات» | n/a (`S-NOTIF-02.R1`) |
 | Switches (`#notif-settings`) | one row per event in the role's list, each a switch | `notification_events`, `notification_settings`, `settings.notification_defaults` | save is a direct `notification_settings` write, reverted on failure | n/a | a failed save reverts and says so (`S-NOTIF-03.R2`) |
+| Reminder popup | `#reminder` | device state | snooze and dismiss write device state | absent | n/a (`S-NOTIF-05.R2`) |
 
 Month and week are two renderings of one selected day: the switch keeps the day the user picked, and «التالي» and «السابق» step one month or one week to match the view in hand (`S-CAL-02.R1`, `S-CAL-04.R1`).
-| Reminder popup | `#reminder` | device state | snooze and dismiss write device state | absent | n/a (`S-NOTIF-05.R2`) |
 
 Every notice carries the screen it belongs to: a request opens the requests screen, a broadcast the broadcasts screen, a meeting the calendar, and everything else the notifications list (`S-NOTIF-01.R2`).
 
-### 5.5 H4 Resale and team coordination `LLD-093`
-
+### 5.5 H4 Resale and team coordination
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
 | Units (`#screen-resale`) | filter > list > card > photos > interested clients | `resale_units`, `resale_unit_owner`, `resale_interests` | status change is a direct `resale_units` update | «مفيش وحدات» | n/a (`S-RESALE-01.R1`, `S-RESALE-05.R1`) |
 | Unit form (`#dlg-unit`) | fields, photos, save | nothing | `resale_units` insert; the code comes back from the server | n/a | n/a (`S-RESALE-02.R3`) |
-
-The units filter narrows the list and leaves the count where it was, so a filtered view never reads as a smaller inventory (`S-RESALE-01.R2`). The requests tab carries a badge equal to the pending count for that viewer, and the pending popup appears once per session (`S-REQ-03.R1`).
 | Unit card | code, price, remaining, owner block | `resale_units`, `resale_unit_owner` | «اطلب رقم المالك» inserts a `contact_requests` row | owner block hidden | the number stays hidden until a decision (`S-REQ-02.R1`) |
 | Requests (`#screen-requests`) | three lists with counts, decide buttons | `contact_requests` | decide calls `crm_decide_request`; remind calls `remind_contact_request` | each list says it is empty (`S-REQ-01.R1`) | `err.second_decision` (`S-REQ-02.R2`) |
 | Broadcasts (`#screen-bcast`) | composer, sent list with read marks | `broadcasts`, `broadcast_recipients` | send calls `crm_send_broadcast` | «مفيش برودكاست» | `err.bcast_empty`, `err.bcast_no_pick` (`S-BCAST-01.R1`) |
 
-### 5.6 H5 Labels, knowledge and tools `LLD-094`
+The units filter narrows the list and leaves the count where it was, so a filtered view never reads as a smaller inventory (`S-RESALE-01.R2`). The requests tab carries a badge equal to the pending count for that viewer, and the pending popup appears once per session (`S-REQ-03.R1`).
 
+### 5.6 H5 Labels, knowledge and tools
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
-
-Pressing a name in the pin list centres the map on that pin (`S-KNOW-01.R2`). Labels are added to chosen leads and removed from them on the labels screen, and the row's chips repaint from the write (`S-LABEL-02.R1`).
 | Labels (`#screen-labels`) | list with counts, create, rename, delete, shares | `labels`, `lead_labels`, `routing` | create, rename, delete are direct writes; the delete is one transaction (a `before delete` trigger removes the links and the routing rows); shares save to `routing` with `is_campaign = false` | «مفيش ليبلز» | shares that do not sum to 100 are refused before the write (`S-LABEL-03.R2`) |
 | Campaign routing | mode, priority, caps | `routing` with `is_campaign = true` | `crm_settings_update`-style write guarded by the trigger of 3.2.2 | n/a | `err.split_not_yours` for a team lead (`O-PIPE-05.R2`) |
 | Campaign upload | file or paste, mapping, report | `labels`, `lists` | `crm_import_rows` | n/a | `err.import_no_phone` (`O-IMPORT-02.R2`) |
 | Knowledge map | map, pin list, sections | `map_points`, `knowledge_pages`, `knowledge_files` | add pin is a direct insert for staff | «مفيش» per node (`S-KNOW-02.R1`) | no add control for a seller (`S-KNOW-03.R1`) |
 | ROI (`#screen-tools`) | inputs, year table with a rate per year, results; the same component on the `tools` tab for S, T and O and on the `kpi` sub-tab for H | device storage only, one sheet per user | none | zeros | n/a (`S-TOOLS-01.R1`, `S-TOOLS-01.R2`, decision X10) |
 
-### 5.7 H6 Management views and reporting `LLD-095`
+Pressing a name in the pin list centres the map on that pin (`S-KNOW-01.R2`). Labels are added to chosen leads and removed from them on the labels screen, and the row's chips repaint from the write (`S-LABEL-02.R1`).
 
+### 5.7 H6 Management views and reporting
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
 | Overview (`#screen-overview`) | four figures, open batches and owned leads as two figures, team roll-up, five newest leads, pool age | `crm_overview` | none | a zero figure, never a blank (`O-KPI-05.R3`) | n/a (`O-OVER-01.R1`) |
@@ -1666,8 +1572,7 @@ The comparison puts two periods, two teams or two sellers side by side on the sa
 
 The twelve `O-PIPE` requirements are the six manager screens that follow, and they are sub-tabs of the pipeline module rather than of this one (`X1`). Each has its own subsection because each has its own fields, its own actions and its own refusals, and every one of them reads through `crm_lead_page` so a manager's list and a seller's list are the same query with a different scope (4.29.1).
 
-### 5.7.1 Manager batches (`[data-sub="batches"]`) `LLD-096`
-
+### 5.7.1 Manager batches (`[data-sub="batches"]`)
 | | |
 | --- | --- |
 | Purpose | A manager sees every batch in their scope with its size and its state, and can open the leads inside one |
@@ -1696,8 +1601,7 @@ States: no batch in scope shows «مفيش سحبات» in the body, never an er
 
 Test hooks: `[data-sub="batches"] tr[data-ref]` with `[data-t="batch-size"]`, `[data-t="batch-state"]` and `[data-t="batch-seller"]`; the case opens the same row as a team lead and as the head of sales and asserts the scope changes from team to company.
 
-### 5.7.2 Manager follow-ups (`[data-sub="follow"]`) `LLD-097`
-
+### 5.7.2 Manager follow-ups (`[data-sub="follow"]`)
 | | |
 | --- | --- |
 | Purpose | Every interested lead in scope, most overdue first, with its callback time, its seller, a late flag with the delay, and the late count per seller |
@@ -1723,8 +1627,7 @@ States: no follow-up shows «مفيش متابعات»; a seller with nothing la
 
 Test hooks: `[data-sub="follow"] tr[data-lead]`, `[data-t="late-count"][data-seller]`, `[data-chip="late"]`; the case sets a callback two hours back and asserts the delay text and that the per-seller count equals the number of late rows.
 
-### 5.7.3 Manager meetings (`[data-sub="meeting"]`) `LLD-098`
-
+### 5.7.3 Manager meetings (`[data-sub="meeting"]`)
 | | |
 | --- | --- |
 | Purpose | Meetings in scope with their time, seller, held state and the lead's saved result, and a late flag on a meeting whose time passed unheld |
@@ -1746,8 +1649,7 @@ States: no meeting shows «مفيش ميتنجز»; a future meeting carries no 
 
 Test hooks: `[data-sub="meeting"] tr[data-lead]`, `[data-chip="held"]`, `[data-chip="late"]`; the case holds one meeting and leaves one past and unheld, and asserts one carries the result and the other the late chip.
 
-### 5.7.4 Held meetings (`[data-sub="held"]`) `LLD-099`
-
+### 5.7.4 Held meetings (`[data-sub="held"]`)
 | | |
 | --- | --- |
 | Purpose | The held meetings in scope, newest first, with the seller and the details that were saved on the meeting |
@@ -1771,8 +1673,7 @@ States: nothing held shows «مفيش ميتنجز اتعملت»; a held meetin
 
 Test hooks: `[data-sub="held"] tr[data-lead]`; the case marks a meeting held and asserts the new row is first, with the seller and the three labelled rows.
 
-### 5.7.5 Campaign (`[data-sub="campaign"]`) `LLD-100`
-
+### 5.7.5 Campaign (`[data-sub="campaign"]`)
 | | |
 | --- | --- |
 | Purpose | One campaign's leads, what it produced, the upload that fills it, and the routing that hands it out |
@@ -1793,8 +1694,7 @@ States: no campaign shows «مفيش كامبينات»; a campaign with no lead
 
 Test hooks: `[data-t="campaign-report"]`, `[data-f="route-mode"]`, `[data-act="distribute"]`; the cases are the four `O-PIPE-05` rows of 7.11.
 
-### 5.7.6 Future interest (`[data-sub="future"]`) `LLD-101`
-
+### 5.7.6 Future interest (`[data-sub="future"]`)
 | | |
 | --- | --- |
 | Purpose | The future-interest leads in scope, and the only manager screen where a result is edited |
@@ -1820,8 +1720,7 @@ States: nothing in the tab shows «مفيش اهتمام مستقبلي»; a tea
 
 Test hooks: `[data-sub="future"] [data-f="status"]`, `[data-f="when"]`, `[data-f="note"]`, `[data-chip="passed"]`; the case saves as the head of sales and reads the row back, then tries the same as a team lead and asserts `err.not_yours`.
 
-### 5.7.7 What a team lead may and may not do `LLD-102`
-
+### 5.7.7 What a team lead may and may not do
 `O-PIPE-07.R3` is one requirement with nine rights and seven refusals, and this table is the design for it. Every row is enforced twice: the rail does not paint the control, and the database refuses the call if it is forced.
 
 | The team lead | Where it is enforced | Codes |
@@ -1838,8 +1737,7 @@ Test hooks: `[data-sub="future"] [data-f="status"]`, `[data-f="when"]`, `[data-f
 
 A lead a team lead wants moved they move by reassignment, never by editing it (`O-DIST-03.R1`, `O-PIPE-07.R3`). The matrix-forcing case `A-AUTH-08.R2` walks this table cell by cell and is what keeps it true after the next change.
 
-### 5.8 H7 intake, H8 people `LLD-103`
-
+### 5.8 H7 intake, H8 people
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
 | List report | per list: leads, called, answered, meetings, held, sales, cost per sale (price over sales, zero when a list has no sale yet) | `crm_list_report` | none | zeros | n/a (`O-IMPORT-05.R1`) |
@@ -1850,8 +1748,7 @@ A lead a team lead wants moved they move by reassignment, never by editing it (`
 
 A new label is created from inside the import form and reaches the pickers without leaving it (`O-IMPORT-01.R2`). The upload reads xlsx, xls and csv, offers the workbook's sheets, and requires every column to be mapped to a field or to Ignore before the import runs (`O-IMPORT-02.R1`); pasted lines follow the same rules as a file, one lead per line with its fields comma-separated (`O-IMPORT-03.R1`). A user's password and phone are set from the users screen, and a phone already on another account is refused (`O-USERS-02.R2`). The org chart draws every user under their manager and saves a manager change made on the chart (`O-USERS-04.R1`). An inactive seller pulls nothing, keeps their leads until a manager redistributes them, and has their follow-ups flagged unattended in the manager lists, while their period's numbers stay in the team reports marked with the account's state (`O-USERS-05.R1`).
 
-### 5.9 The box declaration `LLD-104`
-
+### 5.9 The box declaration
 `js/panel.js` exports one array. The seller panel renders it in `edit` mode, the manager lead view and the calendar day list render it in `read` mode, and the order is the array order (`A-UI-01.R1`, `A-UI-02.R1`, `A-UI-06.R1`, decision 14).
 
 | # | Box id | Title (ar) | Fields | `showsFor` | Codes |
@@ -1871,12 +1768,10 @@ The panel is a renderer, not a form: adding a field to a box is one line in the 
 
 ---
 
-## 6. The flows `LLD-105`
-
+## 6. The flows
 Each step names the function or the read. The codes are the acceptance.
 
-### 6.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`) `LLD-106`
-
+### 6.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`)
 1. The seller presses «اسحب سحبة». The app calls `pull_batch()` with no seller argument (`S-PIPE-01.R1`).
 2. `pull_batch` reads `auth.uid()`, the caller's `profiles` row and any open `batches` row. An open batch raises `refused:pull_open_batch` (`S-PIPE-01.R4`).
 3. It counts the caller's owned leads against `coalesce(profiles.load_cap, settings.load_cap)` and raises `refused:over_cap` at the cap (`O-DIST-06.R1`).
@@ -1889,8 +1784,7 @@ Each step names the function or the read. The codes are the acceptance.
 
 The batch tab is never called empty while the batch still holds leads: when every lead in it has moved to follow-up, meeting commitment or future interest, the tab says no lead is waiting and names how many moved on instead of painting the empty-batch card, and `[data-t="batch-count"]` counts the batch's own leads, not only those still waiting (`S-PIPE-02.R2`). A refused pull leaves the tab as it was and shows the server's message; the app never clears the list before the call returns (`S-PIPE-01.R2`).
 
-### 6.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01` to `S-LEAD-09`, `D4`, `D8`) `LLD-107`
-
+### 6.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01` to `S-LEAD-09`, `D4`, `D8`)
 «رقم غلط» blocks the number the way «مش مهتم» and «بروكر» do, so a wrong number is never handed out again (`S-LEAD-20.R1`, `D4`).
 
 1. The seller opens a row. `renderPanel` paints the eight boxes in the declared order and hides the ones `showsFor` excludes (`A-UI-01.R1`, `A-UI-02.R1`, `A-UI-03.R1`).
@@ -1904,8 +1798,7 @@ The batch tab is never called empty while the batch still holds leads: when ever
 9. «مردش» from the row calls `crm_mark_no_answer`, which writes the attempt, releases the lead and sets the cooling, and offers the 8 second undo; the undo calls `crm_void_attempt`, which is open for two minutes and for the caller only (`S-PIPE-06.R1`, `S-PIPE-06.R2`, `S-PIPE-06.R3`, `S-PIPE-18.R1`).
 10. A lead the seller added by hand has no batch and still shows the result box and its picker (`A-UI-03.R1`, `S-PIPE-22.R2`).
 
-### 6.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`) `LLD-108`
-
+### 6.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`)
 1. Saving follow-up with no next-call time raises `refused:callback_required` and writes nothing (`S-LEAD-04.R2`).
 2. The follow-up tab reads `lead_state` where `status_code = 'interested'` ordered by `callback_at`, most overdue first, and shows the due today, late and coming counts above the list (`S-PIPE-11.R1`, `S-PIPE-11.R3`).
 3. The reminder pops inside its window while the app is open, once per event, with snooze and dismiss; a window that passed while the app was closed is not replayed (`S-NOTIF-05.R1`, `S-NOTIF-05.R2`).
@@ -1914,8 +1807,7 @@ The batch tab is never called empty while the batch still holds leads: when ever
 6. The first seller who pulls it takes it through `crm_claim_leads`, the previous seller stays in `lead_events`, and `source_*` is untouched (`S-PIPE-22.R1`, `S-PIPE-22.R3`, `D3`).
 7. A lead that returns to the pool goes back at جديد, keeps its unit link, and keeps only its block (`S-PIPE-15.R3`, `D4`, `D6`).
 
-### 6.4 Meeting, held, sale, and the freelancer's five figures (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `O-FREE-04.R1`, `M5`, `M8`, `Q2`, `D9`) `LLD-109`
-
+### 6.4 Meeting, held, sale, and the freelancer's five figures (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `O-FREE-04.R1`, `M5`, `M8`, `Q2`, `D9`)
 1. Meeting commitment requires the time and upserts the meeting in the same save (`S-LEAD-05.R1`).
 2. The detail fields stay locked until «الميتنج تم» is ticked; then they save onto the meeting columns and appear in the calendar day list under the event (`S-LEAD-17.R1`, `S-LEAD-17.R2`, `S-CAL-06.R1`).
 3. Marking it held moves the lead into the held-meetings tab, one row per lead (`S-PIPE-13.R1`, `M5`).
@@ -1928,8 +1820,7 @@ The batch tab is never called empty while the batch still holds leads: when ever
 10. The closed-deals tab corrects the sale through `crm_update_sale`, which cannot move the source seller or the freelancer (`S-DEAL-02.R1`, `O-FREE-04.R1`).
 11. `crm_freelancer_statement` derives the period's lines, its adjustments and the paid marks; `crm_freelancer_payout` claims the unpaid lines and the unabsorbed adjustments into a payout row; `crm_freelancer_payout_paid` marks it paid with who and when; `crm_freelancer_payout_reverse` voids an unpaid payout and releases its lines; a void of a sale inside a paid payout writes a clawback dated the next month (`O-FREE-05.R1`, 0113).
 
-### 6.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`) `LLD-110`
-
+### 6.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`)
 1. The distribution screen reads its buckets from `crm_lead_page`, and a bucket is a source, not an age (decision X11). In this order: one bucket per `lists` row that still holds an unassigned lead, labelled with the list's name; one bucket per campaign label that still holds an unassigned lead; one «إدخال يدوي» bucket for an unassigned lead with neither a list nor a campaign; and one «رجع من البول» bucket for an unassigned lead with `pull_count > 0`, which is every lead a seller held and gave back. A cooling lead is in no bucket: `cooling_until > now()` is counted on its own «مستنية التبريد» line, because D1 keeps a cooling lead out of the pool count and out of every pull. Each bucket carries its count, «اختار الكل» ticks the bucket on screen, and the selected count is the ticks (`O-DIST-01.R1`). Beside the buckets the screen shows each seller's load as three figures: owned leads, open batches, late follow-ups (`O-DIST-05.R1`).
 2. Handing selected leads calls `crm_distribute`, which checks scope and the cap, then `crm_claim_leads`, then writes one `distribution` audit row (`O-DIST-02.R1`, `D5`, `O-AUDIT-04.R1`).
 3. A seller at or over the cap receives nothing from any path; the refusal names the cap (`O-DIST-06.R1`, `Q3`).
@@ -1938,8 +1829,7 @@ The batch tab is never called empty while the batch still holds leads: when ever
 6. A team lead's move outside their team is refused with `refused:not_my_team`; the head of sales and the owner move anywhere (`O-DIST-04.R1`, `S-PIPE-21.R1`).
 7. A handover that pushes a seller far above their team's load warns and still runs when confirmed (`S-PIPE-21.R3`).
 
-### 6.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`) `LLD-111`
-
+### 6.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`)
 1. The seller picks «ريسيل» in the panel and saves the unit from the form inside the lead, with no review step (`S-LEAD-07.R1`, `S-RESALE-02.R1`).
 2. The code comes back from the server, so two simultaneous saves get two codes (`S-RESALE-02.R3`).
 
@@ -1948,8 +1838,7 @@ The batch tab is never called empty while the batch still holds leads: when ever
 5. The lister decides, whatever their role, or any staff member in scope, through `crm_decide_request`, which records the author and the time and refuses a second decision (`S-REQ-02.R1`, `S-REQ-02.R2`).
 6. The link survives a change of owner, a reset to جديد and a return to the pool, and the card names whoever holds the lead now (`D6`).
 
-### 6.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`) `LLD-112`
-
+### 6.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`)
 1. `trg_notif_lead` writes a notice when a lead is assigned outside a pull and one when a lead is taken away, and writes nothing for a pull (`S-NOTIF-01.R1`, `sql/54`).
 2. A request, a broadcast, a label change and a meeting soon write through `notif_write` (`S-NOTIF-01.R1`).
 3. The bell and the rail badge read the unread count; «علّم الكل مقروء» writes `read_at` (`S-NOTIF-01.R1`, `S-NOTIF-02.R1`).
@@ -1959,8 +1848,7 @@ The batch tab is never called empty while the batch still holds leads: when ever
 
 7. Every event names who receives it, its priority and whether it needs an action, and those three are owner-set settings rather than values fixed here, so a manager can tell a notice that demands work from one that is only news (`S-NOTIF-03.R3`).
 
-### 6.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`) `LLD-113`
-
+### 6.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`)
 1. The range is Cairo time, inclusive of both days; today starts at midnight and the 7 and 30 day windows count back from now (`O-KPI-01.R1`).
 2. Each figure is computed by the function that owns its definition, on the date `M1` to `M9` gives it: `crm_kpi_seller`, `crm_kpi_company`, `crm_kpi_funnel`, `crm_kpi_mix` (`M1` to `M9`).
 3. Voided attempts are excluded by the `voided = false` predicate in every one of those functions (`M1`, `O-KPI-02.R2`).
@@ -1971,8 +1859,7 @@ The batch tab is never called empty while the batch still holds leads: when ever
 
 ---
 
-## 7. Test hooks `LLD-114`
-
+## 7. Test hooks
 Every requirement gets one case, named after its code, in the spec file for its area. The suite is Playwright, as `README-BUILD.txt` records. Three helpers carry every case:
 
 - `db(table, match)` reads a row back with the service client, which is the only way a case proves a write landed.
@@ -1983,8 +1870,7 @@ The selector column uses the declared ids of decision X2: `data-t` on an element
 
 Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26-cal`, `27-notif`, `28-resale`, `29-req`, `30-bcast`, `31-tools`, `32-know`, `33-label`, `34-opipe`, `35-over`, `36-kpi`, `37-audit`, `38-ops`, `39-data`, `40-import`, `41-dist`, `42-dnd`, `43-free`, `44-users`, `45-att`, `46-stress`.
 
-### 7.1 A-AUTH (`e2e/20-auth.spec.ts`) `LLD-115`
-
+### 7.1 A-AUTH (`e2e/20-auth.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `A-AUTH-01.R1` | `#username`, `#password`, `#login-form` | submit with a valid pair | `#login` hidden, `#screen-pipeline` visible |
@@ -2002,8 +1888,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `A-AUTH-08.R1` | none | `as(sellerA)` select `leads`, `attempts`, `meetings` for a lead of sellerB | 0 rows from each |
 | `A-AUTH-08.R2` | none | `as(role)` write every matrix cell marked no, and every own cell on another seller's row | each refused with `42501` or `P0001`; the yes cells succeed |
 
-### 7.2 A-SHELL (`e2e/21-shell.spec.ts`) `LLD-116`
-
+### 7.2 A-SHELL (`e2e/21-shell.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `A-SHELL-01.R1` | `#q`, `#q-res [data-lead]` | type 2 characters of a lead's name | the lead listed with its phone; `as(seller)` never returns another seller's lead |
@@ -2020,8 +1905,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `A-SHELL-09.R1` | `[data-box="note"] [data-f="note"]` | type, leave, return | value restored; after sign-out absent; a lead the user lost at next load absent; a 31 day old draft absent (clock) |
 | `A-SHELL-10.R1` | `[data-t="time"]`, `#cal-day` | save at 23:30 Cairo with the device in UTC | the same Cairo day and time on the panel, the row and the day list |
 
-### 7.3 A-UI (`e2e/22-ui.spec.ts`) `LLD-117`
-
+### 7.3 A-UI (`e2e/22-ui.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `A-UI-01.R1` | `#lead-panel [data-box]`, `[data-f]` | open a follow-up lead | every field inside exactly one box, no field outside except name, chips and «سجّل» |
@@ -2033,8 +1917,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `A-UI-07.R1` | `[data-box="interest"]` | open a follow-up lead with no budget | box present with a dash per empty field, panel height unchanged |
 | `A-UI-08.R1` | `tr[data-lead] [data-chip]` | open a lead with a result, DND and two labels | four chips in one cell, one line of text on the row |
 
-### 7.4 S-PIPE (`e2e/23-pipe.spec.ts`) `LLD-118`
-
+### 7.4 S-PIPE (`e2e/23-pipe.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `S-PIPE-01.R1` | `[data-act="pull"]` | click as a seller | `db.batches` one open row for that seller, `db.batch_leads` count = size, `db.leads.owner_id` = the seller, `pull_count` +1 each; no blocked, cooling or over-cap lead among them |
@@ -2088,8 +1971,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-PIPE-22.R2` | `[data-sub="follow"]` | seller adds a lead with follow-up | in the tab at once, `private_pool_until` set, `source_text` as typed including empty |
 | `S-PIPE-22.R3` | `[data-act="pull"]` | pull a flagged lead | owner is the puller, flag cleared, previous seller in `lead_events`, source unchanged |
 
-### 7.5 S-LEAD (`e2e/24-lead.spec.ts`) `LLD-119`
-
+### 7.5 S-LEAD (`e2e/24-lead.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `S-LEAD-01.R1` | `#lead-panel[data-lead]` | open two leads | the first closed, the second with its own boxes |
@@ -2127,8 +2009,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-LEAD-20.R1` | `db.suppression` | save «رقم غلط» | row present, lead never handed out again |
 | `S-LEAD-21.R1` | none | save each of the eight results | the state `D4` names for each, and a blocked lead not handed out until lifted |
 
-### 7.6 S-DEAL (`e2e/25-deal.spec.ts`) `LLD-120`
-
+### 7.6 S-DEAL (`e2e/25-deal.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `S-DEAL-01.R1` | `#dlg-sale`, `[data-act="save-sale"]` | save a sale, then a second on the same lead | one `db.sales` row; second refused `err.second_sale`; the closed-deals tab shows the same row |
@@ -2136,8 +2017,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-DEAL-02.R1` | `[data-sub="closed"]` | correct the closing seller | the same row changes, `source_seller_id` unchanged and not an input |
 | `S-DEAL-02.R2` | `[data-t="split"]` | as a team lead, then as the head of sales | read only for the team lead, editable for the head of sales, each change recorded |
 
-### 7.7 S-CAL (`e2e/26-cal.spec.ts`) `LLD-121`
-
+### 7.7 S-CAL (`e2e/26-cal.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `S-CAL-01.R1` | `#screen-calendar .dot`, `[data-t="legend"]` | a 23:30 Cairo meeting with the device in UTC | the dot on its own Cairo day, legend present |
@@ -2148,8 +2028,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-CAL-05.R1` | `[data-t="seller-picker"]` | a team lead, then the head of sales | the team plus self; any seller for the head of sales |
 | `S-CAL-06.R1` | `#cal-day [data-box="meeting"]`, `[data-chip="held"]` | a held meeting with feedback | the feedback line under the event with its chip; an empty one shows no summary |
 
-### 7.8 S-NOTIF (`e2e/27-notif.spec.ts`) `LLD-122`
-
+### 7.8 S-NOTIF (`e2e/27-notif.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `S-NOTIF-01.R1` | `#screen-notifs li`, `#bell-badge`, `nav.rail [data-tab="notifications"] .badge` | three notices, one read | newest first, the badge equals the unread count on both, and drops as they are read |
@@ -2164,8 +2043,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-NOTIF-05.R1` | `#reminder` | an event due, snooze, dismiss | pops once, returns at the snooze time, a dismissed one does not |
 | `S-NOTIF-05.R2` | `#reminder` | a window that passed while closed | no reminder on reopen; the reminded mark on the device |
 
-### 7.9 S-RESALE and S-REQ and S-BCAST (`e2e/28-resale`, `29-req`, `30-bcast`) `LLD-123`
-
+### 7.9 S-RESALE and S-REQ and S-BCAST (`e2e/28-resale`, `29-req`, `30-bcast`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `S-RESALE-01.R1` | `#screen-resale [data-t="count"]`, `.unit-card` | open the list | the count equals the rows, newest first |
@@ -2186,8 +2064,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-BCAST-02.R1` | `[data-list="sent"]` | a recipient opens it | marked read for the sender |
 | `S-BCAST-03.R1` | `[data-tab="broadcasts"] .badge` | read the message | badge drops |
 
-### 7.10 S-TOOLS, S-KNOW, S-LABEL (`e2e/31-tools`, `32-know`, `33-label`) `LLD-124`
-
+### 7.10 S-TOOLS, S-KNOW, S-LABEL (`e2e/31-tools`, `32-know`, `33-label`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `S-TOOLS-01.R1` | `[data-t="roi-end"]`, `[data-t="roi-cum"]` | 3 years, 10%, 10,000,000 | 13,310,000 and 33.1% |
@@ -2203,8 +2080,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-LABEL-03.R1` | `[data-f="share"]` | 60/40 over ten leads | six and four; a seller at their cap and an inactive one skipped; nobody eligible leaves the lead in the pool with the reason on screen and in the exception list |
 | `S-LABEL-03.R2` | `[data-f="share"]` | shares summing to 90% | refused, nothing saved; an inactive seller out of the split |
 
-### 7.11 O-PIPE (`e2e/34-opipe.spec.ts`) `LLD-125`
-
+### 7.11 O-PIPE (`e2e/34-opipe.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-PIPE-01.R1` | `[data-sub="batches"] tr` | a new pull, as a team lead and as the head of sales | the batch with its size, seller and state; scope team then company |
@@ -2222,8 +2098,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 
 The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one name: `[data-sub="batches"]` with `[data-t="batch-size"]`, `[data-t="batch-state"]` and `[data-t="batch-seller"]` on a `tr[data-ref]`; `[data-sub="follow"]` with `[data-t="late-count"][data-seller]` and `[data-chip="late"]`; `[data-sub="meeting"]` with `[data-chip="held"]`; `[data-sub="held"]`; `[data-sub="campaign"]` with `[data-t="campaign-report"]`, `[data-f="route-mode"]`, `[data-f="route-priority"]` and `[data-f="route-cap"]`; `[data-sub="future"]` with `[data-f="status"]`, `[data-f="when"]`, `[data-f="note"]` and `[data-chip="passed"]`.
 
-### 7.12 O-OVER and O-KPI (`e2e/35-over`, `36-kpi`) `LLD-126`
-
+### 7.12 O-OVER and O-KPI (`e2e/35-over`, `36-kpi`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-OVER-01.R1` | `[data-t="pool"]`, `[data-t="week-calls"]`, `[data-t="qualified"]`, `[data-t="week-meetings"]`, `[data-t="open-batches"]`, `[data-t="owned"]` | open the overview | the four figures equal the KPI screen for the same week; open batches and owned leads as two figures |
@@ -2243,8 +2118,7 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `O-KPI-06.R1` | `[data-t="target"]` | target 40 meetings against 32 | 80% |
 | `O-KPI-06.R2` | `[data-act="compare"]` | two months | side by side with the change, the same figure reading the same in both |
 
-### 7.13 O-AUDIT (`e2e/37-audit.spec.ts`) `LLD-127`
-
+### 7.13 O-AUDIT (`e2e/37-audit.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-AUDIT-01.R1` | `db.lead_events` | change the result, DND, owner, phone, note, callback, meeting details, labels and the split | one row per change with actor, time, field, old and new; rows survive until the lead is purged |
@@ -2254,8 +2128,7 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `O-AUDIT-04.R1` | `[data-kind="distribution"]` | hand over 15 leads | one row with both names, the count and the reason |
 | `O-AUDIT-05.R1` | `[data-kind="settings"]` | batch size 10 to 8 | one row holding both numbers |
 
-### 7.14 O-OPS and O-PERF (`e2e/38-ops`, `46-stress`) `LLD-128`
-
+### 7.14 O-OPS and O-PERF (`e2e/38-ops`, `46-stress`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-OPS-01.R1` | none | read the runbook and the plan | a daily backup for each of the last 7 days recorded; the runbook names who restores and how long |
@@ -2274,8 +2147,7 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `O-PERF-03.R1` | `[data-act="save-result"]` | save with a stale `p_expected_updated_at` | `err.stale_save`, the other user's value kept |
 | `O-PERF-04.R1` | `[data-box="note"]` | drop the connection, then retry | the panel and the note kept, nothing written half way, the retry lands once |
 
-### 7.15 O-DATA (`e2e/39-data.spec.ts`) `LLD-129`
-
+### 7.15 O-DATA (`e2e/39-data.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-DATA-01.R1` | `[data-t="result-count"]` | two filters including a date | the count equals the rows, the date filter selecting on the date it names |
@@ -2292,8 +2164,7 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `O-DATA-06.R1` | `#screen-data` as a team lead | open with every control | team rows only, the seller filter listing only that team |
 | `O-DATA-07.R1` | `[data-f="q"]` | a profile that never saved a filter; then a phone fragment; then a term carried in from the global search | the search row is on screen at every step, the rows and the count narrow to the fragment, and the carried term is visible in the box |
 
-### 7.16 O-IMPORT (`e2e/40-import.spec.ts`) `LLD-130`
-
+### 7.16 O-IMPORT (`e2e/40-import.spec.ts`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-IMPORT-01.R1` | `#screen-import [data-f]` | save a list with name, vendor, price, kind and labels | `db.lists` row, imported leads carry the labels |
@@ -2308,8 +2179,7 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `O-IMPORT-05.R1` | `[data-t="list-report"]` | a list with sales after a change of seller | the sale counts to its source list, the same definitions as KPI, cost per sale = price / sales |
 | `O-IMPORT-05.R2` | `[data-t="source-rank"]` | two lists of the same size | ranked by answers, not by rows |
 
-### 7.17 O-DIST, O-DND, O-FREE (`e2e/41-dist`, `42-dnd`, `43-free`) `LLD-131`
-
+### 7.17 O-DIST, O-DND, O-FREE (`e2e/41-dist`, `42-dnd`, `43-free`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-DIST-01.R1` | `[data-bucket]`, `[data-t="selected-count"]` | tick some and «اختار الكل» | the selected count equals the ticks, the bucket's leads all ticked |
@@ -2329,8 +2199,7 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `O-FREE-05.R1` | `[data-t="statement"]` | two sales, one payout marked | owed, paid, remaining; a team lead and a seller cannot open it |
 | `O-FREE-06.R1` | `[data-sub="freelancers"]` | add with an existing account's phone | refused `err.freelancer_is_user`; no role or login can be given to a freelancer |
 
-### 7.18 O-USERS, O-ATT, S-ATT (`e2e/44-users`, `45-att`) `LLD-132`
-
+### 7.18 O-USERS, O-ATT, S-ATT (`e2e/44-users`, `45-att`)
 | Code | Selector | Call | Read back |
 | --- | --- | --- | --- |
 | `O-USERS-01.R1` | `#screen-users [data-act="new"]` | create with a unique username, 6+ password and a role | the new user signs in and sees the role's screens |
@@ -2349,16 +2218,14 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `S-ATT-01.R1` | `[data-act="punch"]` | check in, then out | «تسجيل حضور», then «تسجيل انصراف», then the time and disabled |
 | `S-ATT-01.R2` | `[data-act="punch"]` | a second check-in, an out without an in, an unreadable location | each refused, nothing written, the location message `err.location_unreadable` |
 
-Counting the rows above gives 275 requirements, which is the whole set. A case is one flow: sign in as the role the requirement names, reach the selector, act, read the row back. No case drives a helper that owns the element, because that is what lost the element in the current suite.
+Counting the rows above gives 349 requirements, which is the whole set. A case is one flow: sign in as the role the requirement names, reach the selector, act, read the row back. No case drives a helper that owns the element, because that is what lost the element in the current suite.
 
 ---
 
-## 8. The staged build plan `LLD-133`
-
+## 8. The staged build plan
 Three stages, in this order. Each is shippable on its own: its own migrations, its own cases, its own deploy, and a live app that works while the next stage is being built. A stage is done when its migrations are applied in order, its cases pass, the matrix-forcing case (`A-AUTH-08.R2`) passes, and the previous build's snapshot still rolls back cleanly.
 
-### 8.1 Stage 1: the foundations `LLD-134`
-
+### 8.1 Stage 1: the foundations
 **What is in it**
 
 | Item | Detail | Codes |
@@ -2387,10 +2254,9 @@ A fourth role exists and the owner can create one; the rail for each role is the
 
 The eight boxes, so the panel is still the current long form; the result behaviour table, so routing still carries the literal status list; the cooling period, the attempt cap and the pool clock; the void and the no-answer rewrite; distribution and reassignment; the reports and the KPIs; the four audit logs; the notification settings; the retention and the fault log. The sale is recorded, corrected and split, and no report reads it yet.
 
-Build in stage order, and inside a stage in migration-number order (`LLD-023`).
+Build in stage order, and inside a stage in migration-number order (2.5).
 
-### 8.2 Stage 2: the panel and the result behaviour `LLD-135`
-
+### 8.2 Stage 2: the panel and the result behaviour
 **What is in it**
 
 | Item | Detail | Codes |
@@ -2420,8 +2286,7 @@ The panel is rebuilt from one declaration, so a box cannot move between two lead
 
 Distribution and reassignment, so a team lead still cannot move leads; the reports and the KPIs, so nothing reads the sale yet; the four audit logs, so `lead_events` still carries only the actor and the time; the notification settings, so the nine hardcoded events stay; the retention and the fault log; the drop of `case_owner_id`, `locked_until` and `meetings.result`, which waits for 81.
 
-### 8.3 Stage 3: distribution, reports, the logs and the settings `LLD-136`
-
+### 8.3 Stage 3: distribution, reports, the logs and the settings
 **What is in it**
 
 | Item | Detail | Codes |
@@ -2454,10 +2319,8 @@ Nothing the requirement set asks for, except the four items in section 10 that n
 
 ---
 
-## 9. Risks and the one-way doors `LLD-137`
-
-### 9.2 Data that must be backfilled `LLD-139`
-
+## 9. Risks and the one-way doors
+### 9.2 Data that must be backfilled
 | Data | Where it is now | What the backfill does | The risk if it is wrong |
 | --- | --- | --- | --- |
 | Existing leads with no source | `leads.source_text` holds a system string: «إدخال يدوي» for a hand add, the list name for an import, the label name for a campaign add (`app.js` writes all three) | A campaign or list string moves into `source_campaign_id` / `list_id`; a hand add keeps «إدخال يدوي» as its text; the column then accepts only what a person types | A wrong move credits a campaign that did not bring the lead, and the source report (`O-IMPORT-05.R1`) reports the wrong thing |
@@ -2466,8 +2329,7 @@ Nothing the requirement set asks for, except the four items in section 10 that n
 | `leads.locked_until` written outside this repository | Nothing in the repo writes it; the HLD records that whatever does is outside | Nothing. It is read by nothing after stage 2 and dropped in 81 | Dropping it could break a job nobody in the repository can see, which is why the 14-day null check is a gate and not a formality |
 | `lead_state.status_code = 'no_answer'` on existing rows | The live no-answer path writes it | Kept as an inactive `lead_status` row so the foreign key holds | Removing it would break the existing rows, so it stays and the picker hides it |
 
-### 9.4 The risks worth naming `LLD-141`
-
+### 9.4 The risks worth naming
 | Risk | Why it is real here | The mitigation |
 | --- | --- | --- |
 | The assignment rewrite strands leads | `pull_batch` is the operation every seller runs several times a day, and it now goes through two new functions | 74 keeps the signature and the row state, is rehearsed on a 25,000-lead copy, and the gate compares `count(leads where owner_id is not null)` before and after a 50-pull run |
@@ -2484,8 +2346,7 @@ Nothing the requirement set asks for, except the four items in section 10 that n
 
 ---
 
-## 10. The short list that needs the owner `LLD-142`
-
+## 10. The short list that needs the owner
 Five items, and nothing else in this document waits on him. The design above is buildable as written; these four change a cost or a period, not the shape of the build.
 
 1. **The database plan's cost.** `O-OPS-01.R1` requires a paid plan so the project does not pause and so the daily backup exists: 7 days of backup on Pro, 14 on Team. The change note records this as the one pending cost decision, at about 25 dollars a month for Pro. Stages 1 to 3 run on whatever plan the project is on today; this decision only fixes which backup window the runbook promises.

@@ -41,7 +41,9 @@ begin
   end if;
 
   select p.role_code into v_role from profiles p where p.id = v_uid;
-  if v_owner <> v_uid and coalesce(v_role, '') not in ('owner', 'team_lead') then
+  if v_owner <> v_uid
+     and coalesce(v_role, '') <> 'owner'
+     and not (v_role = 'team_lead' and public.in_my_team(p_lead_id)) then
     raise exception 'not_allowed';
   end if;
 

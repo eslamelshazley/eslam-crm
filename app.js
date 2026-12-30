@@ -2030,9 +2030,21 @@ async function saveLead(i, btn) {
     else { lead.is_dnc = true; lead.dnc_reason = stName; }
   } else if (!wantDnc && lead.is_dnc) {
     const { error: ed } = await sb.from('leads').update({ is_dnc: false, dnc_reason: null }).eq('id', lead.id);
-    const { error: es } = await sb.from('suppression').delete().eq('phone_e164', lead.phone_e164).eq('source', 'lead');
-    if (ed || es) warn.push('شيل الحظر (DND)');
+    if (ed) warn.push('شيل الحظر (DND)');
     else { lead.is_dnc = false; lead.dnc_reason = null; }
+    /* 0600: مسح الرقم من قائمة الحظر بقى من حق صاحب الشركة بس. الطريق الصح هو
+       crm_save_result (اللي بيمسحه جوه المعاملة). هنا — لو الدالة نفسها وقعت —
+       بنحاول ونشوف الرقم لسه محظور ولا لأ، ولو لسه بنقولها للبياع صريح. */
+    let blockedStill = false;
+    try {
+      const { error: es } = await sb.from('suppression').delete().eq('phone_e164', lead.phone_e164).eq('source', 'lead');
+      if (es) blockedStill = true;
+      else {
+        const { data: left, error: eq } = await sb.from('suppression').select('phone_e164').eq('phone_e164', lead.phone_e164).eq('source', 'lead').limit(1);
+        blockedStill = !eq && Array.isArray(left) && left.length > 0;
+      }
+    } catch (_) { blockedStill = true; }
+    if (blockedStill && !ed) warn.push('شيل الرقم من قائمة الحظر');
   }
 
   if (statusVal === 'meeting_set' && mtgVal) {
@@ -3341,7 +3353,10 @@ async function fetchAllDataRows() {
 }
 
 function csvCell(v) {
-  const s = v === null || v === undefined ? '' : String(v);
+  let s = v === null || v === undefined ? '' : String(v);
+  /* 0600: أي خلية بتبدأ بـ = + - @ أو تاب أو رجوع لازم تتقفل كنص، عشان Excel
+     ماينفذهاش كمعادلة لما الملف يتفتح. الأرقام العادية بتفضل زي ما هي. */
+  if (/^[=+\-@\t\r]/.test(s) && !/^[+-]?\d+(\.\d+)?$/.test(s)) s = "'" + s;
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 

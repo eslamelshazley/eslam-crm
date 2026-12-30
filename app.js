@@ -63,8 +63,10 @@ const TT = (s) => (window.crmTr ? window.crmTr(s) : s);
 const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString();
 
 let toastTimer;
-function toast(msg, isErr = false) {
+function toast(msg, isErr = false, code) {
   const t = $('toast');
+  /* 0688: a refusal carries the code the rules name, and the next toast clears it */
+  if (code) t.dataset.code = code; else { delete t.dataset.code; }
   t.textContent = msg;
   t.classList.toggle('err', !!isErr);
   t.hidden = false;
@@ -127,7 +129,9 @@ function clearSessionChrome() {
 }
 
 function show(which) {
-  ['login', 'seller', 'owner', 'loading'].forEach((s) => { $(s).hidden = s !== which; });
+  /* 0684: A-AUTH-01/A-SHELL — the login card answers to #screen-login */
+  const screenIds = { login: 'screen-login', seller: 'seller', owner: 'owner', loading: 'loading' };
+  ['login', 'seller', 'owner', 'loading'].forEach((s) => { const el = $(screenIds[s]); if (el) el.hidden = s !== which; });
   if (which === 'login') clearSessionChrome();
   else if (which === 'owner' || which === 'seller') document.body.classList.add('authed');
 }
@@ -246,6 +250,7 @@ async function afterLogin(uid) {
     await sb.auth.signOut();
     show('login');
     $('login-msg').hidden = false;
+    $('login-msg').dataset.code = 'err.inactive';
     $('login-msg').textContent = 'الحساب ده مش مفعّل. كلم صاحب الشركة.';
     return;
   }
@@ -307,8 +312,9 @@ $('login-form').addEventListener('submit', async (e) => {
   const password = $('password').value;
   const msg = $('login-msg');
   msg.hidden = true;
+  delete msg.dataset.code;
   if (!username || password.length < 6) {
-    msg.hidden = false; msg.textContent = 'اكتب اسم المستخدم وباسورد 6 حروف على الأقل.'; return;
+    msg.hidden = false; msg.dataset.code = 'err.short_password'; msg.textContent = 'اكتب اسم المستخدم وباسورد 6 حروف على الأقل.'; return;
   }
   btn.disabled = true; btn.textContent = 'بيدخل…';
   /* 0638: زر مقفول للأبد مش رسالة — لو الدخول علّق، الزر بيرجع ومفيش سكوت */
@@ -322,6 +328,7 @@ $('login-form').addEventListener('submit', async (e) => {
     clearTimeout(hangGuard);
     btn.disabled = false; btn.textContent = 'دخول';
     msg.hidden = false;
+    msg.dataset.code = 'err.login_failed';
     msg.textContent = 'اسم المستخدم أو الباسورد غلط.';
     return;
   }
@@ -468,7 +475,7 @@ function clearUserCache(userId) {
   });
   const np = document.getElementById('notif-pop');
   if (np) np.remove();
-  const mp = document.getElementById('mtg-pop');
+  const mp = document.getElementById('reminder');
   if (mp) mp.remove();
   const q = document.getElementById('q');
   if (q) q.value = '';
@@ -484,8 +491,14 @@ $('logout').addEventListener('click', async () => {
   if ($('myacct')) $('myacct').hidden = true;
   const mp = document.getElementById('ma-pop');
   if (mp) mp.hidden = true;
+  /* 0684: A-SHELL/A-AUTH — sign-out clears every crm* key except build, lang and theme,
+     so nothing typed on this device survives the session (drafts included). */
+  try {
+    Object.keys(localStorage).filter((k) => /^crm/i.test(k) && !/build|lang|theme/i.test(k))
+      .forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+  } catch (_) {}
   show('login');
-  /* 0608: شاشة ممكن تكون لسه بترسم وقت الخروج، فبنمسح تاني بعد ما الدخول يبان */
+  /* 0608: شاشة ممكن تكون لسه بترسم وقت الخروج، فبتمسح تاني بعد ما الدخول يبان */
   setTimeout(() => { try { clearUserCache(null); } catch (_) {} }, 0);
 });
 
@@ -603,8 +616,8 @@ async function openLeadPeek(leadId) {
     '<p class="peek-meta">' + esc(l.phone_e164 || '') + (l.project ? ' · ' + esc(l.project) : '') + '</p>' +
     '<p class="muted">صاحب الليد: ' + esc(owner || '—') + (l.is_dnc ? ' · DND' : '') + '</p>' +
     '<div class="actions" style="display:flex;gap:8px;margin:10px 0">' +
-      '<a class="btn" href="tel:' + esc(l.phone_e164 || '') + '"><button class="primary small" style="margin:0" type="button">اتصال</button></a>' +
-      '<a class="btn" href="https://wa.me/' + (l.phone_e164 || '').replace(/[^\d]/g, '') + '" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>' +
+      '<a class="btn" href="tel:' + esc(l.phone_e164 || '') + '" data-act="call"><button class="primary small" style="margin:0" type="button">اتصال</button></a>' +
+      '<a class="btn" href="https://wa.me/' + (l.phone_e164 || '').replace(/[^\d]/g, '') + '" target="_blank" rel="noopener" data-act="whatsapp"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>' +
     '</div>' +
     '<button class="ghost small" id="peek-open" type="button">افتح في البايبلاين</button>' +
   '</div>';
@@ -749,11 +762,14 @@ const HOS_TABS = ['leads', 'cal', 'sv', 'resale', 'requests', 'notifs', 'tools',
 /* الليدز: تاب واحد في الريل وجواه أربع تابات فرعية */
 const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign'];
 const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم']];
+/* 0685: S-PIPE — the rules name the sub-tabs [data-sub="batch|campaign|future|follow|meeting|held"].
+   The app's own keys stay as they are; each tab carries both. */
+const SUB_ALIAS = { batch: 'batch', campaign: 'campaign', longterm: 'future', follow: 'follow', meet: 'meeting', done: 'held' };
 function leadsNavInner(active) {
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   return `<div class="leads-strip">
     <div class="sub-tabs leads-subs">${LEAD_SUBS.map(([k, l]) =>
-      `<button type="button" class="sub-tab ${k === active ? 'on' : ''}" data-leadtab="${k}" data-testid="tab-${k === 'longterm' ? 'future' : k}">${l}</button>`).join('')}</div>
+      `<button type="button" class="sub-tab ${k === active ? 'on' : ''}" data-leadtab="${k}" data-sub="${SUB_ALIAS[k] || k}" data-testid="tab-${k === 'longterm' ? 'future' : k}">${l}</button>`).join('')}</div>
     <button type="button" class="primary lead-add" data-leadadd="1" data-testid="add-client">+ ${T('إضافة عميل')}</button>
   </div>`;
 }
@@ -765,8 +781,9 @@ function openLeadAddPopup() {
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   const d = document.createElement('div');
   d.id = 'lead-add-pop';
+  d.setAttribute('data-dlg', 'add-lead');
   d.className = 'pop';
-  d.innerHTML = `<div class="pop-card lead-add-card">
+  d.innerHTML = `<div class="pop-card lead-add-card" id="dlg-add-lead">
     <div class="rl-top"><h2>${T('إضافة عميل')}</h2><button type="button" class="rl-plus" id="la-x" aria-label="${T('إلغاء')}">×</button></div>
     <div id="la-body">${leadAddFields('la')}</div>
   </div>`;
@@ -1017,9 +1034,9 @@ function bindSearch(inputId, rowSel, countId, scopeEl) {
   run();
 }
 
-function searchRowHtml(id, countId, ph) {
+function searchRowHtml(id, countId, ph, dataT) {
   return `<div class="searchrow">
-    <input id="${id}" type="search" autocomplete="off" placeholder="${esc(ph)}">
+    <input id="${id}" type="search" autocomplete="off"${dataT ? ` data-t="${dataT}"` : ''} placeholder="${esc(ph)}">
     <span id="${countId}" class="muted"></span>
   </div>`;
 }
@@ -1042,9 +1059,9 @@ function followCountsHtml(leads) {
     else coming++;
   });
   return `<div class="fbar fcounts" data-testid="follow-counts">
-    <span class="tag">${esc(tr('متأخر'))} <b data-testid="follow-late">${late}</b></span>
-    <span class="tag">${esc(tr('مستحق النهاردة'))} <b data-testid="follow-due">${due}</b></span>
-    <span class="tag">${esc(tr('جاي'))} <b data-testid="follow-coming">${coming}</b></span>
+    <span class="tag">${esc(tr('متأخر'))} <b data-testid="follow-late" data-t="late">${late}</b></span>
+    <span class="tag">${esc(tr('مستحق النهاردة'))} <b data-testid="follow-due" data-t="due-today">${due}</b></span>
+    <span class="tag">${esc(tr('جاي'))} <b data-testid="follow-coming" data-t="coming">${coming}</b></span>
     ${none ? `<span class="tag">${esc(tr('بدون ميعاد'))} <b data-testid="follow-none">${none}</b></span>` : ''}
   </div>`;
 }
@@ -1118,7 +1135,7 @@ async function enrich(rows) {
   const ids = rows.map((r) => r.id);
   if (!ids.length) return [];
   const [{ data: states }, { data: meets }, { data: atts }] = await Promise.all([
-    sb.from('lead_state').select('lead_id, status_code, callback_at, budget_band, budget_other, down_payment_code, down_payment_other, interest_type, interest_area, payment_type, note').in('lead_id', ids),
+    sb.from('lead_state').select('lead_id, status_code, callback_at, budget_band, budget_other, down_payment_code, down_payment_other, interest_type, interest_area, payment_type, note, updated_at').in('lead_id', ids),
     sb.from('meetings').select('id, lead_id, scheduled_at, held, result').in('lead_id', ids).order('scheduled_at'),
     sb.from('attempts').select('lead_id, seller_id, outcome, attempted_at, note, channel, batch_id, voided_at').in('lead_id', ids).is('voided_at', null).order('attempted_at', { ascending: false }),
   ]);
@@ -1224,6 +1241,10 @@ async function loadSellerTabInner(tab, opts) {
       $('seller').innerHTML = shell('notifs', '<div id="notif-body"></div>', 'seller');
       bindRail((k) => loadSellerTab(k));
     }
+    if (window.CRM_NOTIFS && typeof window.CRM_NOTIFS.render === 'function') {
+      await window.CRM_NOTIFS.render($('notif-body'));
+      return;
+    }
     await drawNotifSettings('seller', $('notif-body'));
     return;
   }
@@ -1255,7 +1276,7 @@ async function loadSellerTabInner(tab, opts) {
       ids.forEach((id) => inBatch.add(id));
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids);
         const order = new Map(ids.map((id, i) => [id, i]));
         rows = (ls || []).slice().sort((x, y) => order.get(x.id) - order.get(y.id));
       }
@@ -1263,7 +1284,7 @@ async function loadSellerTabInner(tab, opts) {
     /* 0601: كل ليد ملك البياع لازم يكون له طريق — اللي مش في سحبة مفتوحة
        (ليد اتضاف من «إضافة عميل» أو سحبة اتقفلت) بيظهر هنا بدل ما يفضل مستخبي. */
     const { data: mine } = await sb.from('leads')
-      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by')
+      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at')
       .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(300);
     const shown = new Set(rows.map((r) => r.id));
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
@@ -1303,7 +1324,7 @@ async function loadSellerTabInner(tab, opts) {
     const ids = (states || []).map((x) => x.lead_id);
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids).eq('owner_id', me.id);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids).eq('owner_id', me.id);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1314,7 +1335,7 @@ async function loadSellerTabInner(tab, opts) {
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1329,7 +1350,7 @@ async function loadSellerTabInner(tab, opts) {
       const ids = Array.from(campOf.keys());
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids).eq('owner_id', me.id);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids).eq('owner_id', me.id);
         rows = (ls || []).map((l) => ({ ...l, camp: campOf.get(l.id) || '' }));
       }
     }
@@ -1638,7 +1659,7 @@ function drawList(hostEl, opts) {
             </div>
             <h1>مفيش سحبة مفتوحة</h1>
             <p class="muted">لما تسحب، بيجيلك عدد ليدز صغير وتشتغل عليهم وتقفلهم قبل السحبة اللي بعدها.</p>
-            <button class="primary cta" id="pull"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2l10 6.8-10 6.8z"/></svg></span>اسحب سحبة</button>
+            <button class="primary cta" id="pull" data-act="pull"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2l10 6.8-10 6.8z"/></svg></span>اسحب سحبة</button>
           </div>
         </div>`);
         $('pull').addEventListener('click', pullBatch);
@@ -1651,12 +1672,12 @@ function drawList(hostEl, opts) {
         paint(`<div class="card" data-testid="batch-moved-on">
             <p>${esc(tr('مفيش ليد مستني في السحبة'))} — ${linksN} ${esc(tr('ليد اتحركوا للمتابعة أو الميتنج.'))}</p>
             <p class="muted">${esc(tr('تلاقيهم في تاب المتابعة أو الميتنج.'))}</p>
-            <div class="actions"><button class="ghost" id="close">${esc(tr('اقفل السحبة'))}</button></div>
+            <div class="actions"><button class="ghost" id="close" data-act="close-batch">${esc(tr('اقفل السحبة'))}</button></div>
           </div>`);
         $('close').addEventListener('click', closeBatch);
         return;
       }
-      paint(`<div class="card"><p>السحبة فاضية.</p><div class="actions"><button class="ghost" id="close">اقفل السحبة</button></div></div>`);
+      paint(`<div class="card"><p>السحبة فاضية.</p><div class="actions"><button class="ghost" id="close" data-act="close-batch">اقفل السحبة</button></div></div>`);
       $('close').addEventListener('click', closeBatch);
       return;
     }
@@ -1677,12 +1698,31 @@ function drawList(hostEl, opts) {
       ? (lastOutcome === 'interested' || lastOutcome === 'meeting_set')
       : (tab !== 'batch' && (code === 'interested' || code === 'meeting_set'));
     const rowClass = positive ? ' pos' : (lastOutcome ? ' done' : '');
-    const histRows = (l.attempts || []).map((at) => {
-      const stn = (statuses.find((x) => x.code === at.outcome) || {}).name_ar || at.outcome;
-      const who = (sellerState.names.get(at.seller_id) || '');
-      const when = crmDT(at.attempted_at);
-      return `<li class="item hist-row" data-testid="hist-times"><b>${esc(stn)}</b> <span class="tag">${esc(when)}</span><br><span class="tag">${esc(who)}${at.note ? ' · ' + esc(at.note) : ''}</span></li>`;
-    }).join('');
+    /* 0688: S-LEAD-13.R3 — the history is grouped by batch, newest batch first, and a lead
+       pulled twice shows two groups. Attempts outside any batch form their own group. */
+    const histRows = (() => {
+      const ats = (l.attempts || []).slice();
+      const row = (at) => {
+        const stn = (statuses.find((x) => x.code === at.outcome) || {}).name_ar || at.outcome;
+        const who = (sellerState.names.get(at.seller_id) || '');
+        const when = crmDT(at.attempted_at);
+        return `<li class="item hist-row" data-testid="hist-times"><b>${esc(stn)}</b> <span class="tag">${esc(when)}</span><br><span class="tag">${esc(who)}${at.note ? ' · ' + esc(at.note) : ''}</span></li>`;
+      };
+      const groups = new Map();
+      ats.forEach((at) => {
+        const k = at.batch_id || 'none';
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(at);
+      });
+      const newest = (list) => list.reduce((m, a) => {
+        const t = a.attempted_at ? new Date(a.attempted_at).getTime() : 0;
+        return t > m ? t : m;
+      }, 0);
+      return [...groups.entries()]
+        .sort((a, b) => newest(b[1]) - newest(a[1]))
+        .map(([k, list]) => `<li class="hist-group" data-group="${esc(k)}" data-testid="hist-group"><ul class="plain">${list.map(row).join('')}</ul></li>`)
+        .join('');
+    })();
     const isMeet = code === 'meeting_set';
     return `
     <div class="lrow${rowClass}" data-testid="lead-row" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}" data-search="${esc([l.full_name, l.phone_e164, l.project, l.camp].filter(Boolean).join(' '))}">
@@ -1693,7 +1733,7 @@ function drawList(hostEl, opts) {
         ${tab === 'done' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}</span>` : ''}
         ${(tab === 'meet' || tab === 'done') && l.meeting ? `<span class="chip mini${l.meeting.held ? ' ok' : ''}">${l.meeting.held ? 'تم' : 'لسه'}</span>` : ''}
         ${tab === 'campaign' && l.camp ? `<span class="chip mini">${esc(l.camp)}</span>` : ''}
-        ${sellerState.cilByLead.get(l.id) && sellerState.cilByLead.get(l.id).needs_cil ? `<span class="chip mini${sellerState.cilByLead.get(l.id).sent_at ? ' ok' : ''}">CIL</span>` : ''}
+        ${sellerState.cilByLead.get(l.id) && sellerState.cilByLead.get(l.id).needs_cil ? `<span class="chip mini${sellerState.cilByLead.get(l.id).sent_at ? ' ok' : ''}" data-chip="cil">CIL</span>` : ''}
         <span class="lrowlbls" data-testid="row-chips">${(() => {
           const lbs = sellerState.lblsByLead.get(l.id) || [];
           const isCamp = lbs.some((x) => x.kind === 'campaign');
@@ -1706,13 +1746,29 @@ function drawList(hostEl, opts) {
         ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
         ${(l.past_deal && l.past_deal.has_deal) ? `<span class="chip mini deal-before" data-chip="past-deal" title="${esc(tr('عمل ديل قبل كدا'))}">${esc(tr('ديل سابق'))}${l.past_deal.deal_count > 1 ? ' ×' + l.past_deal.deal_count : ''}</span>` : ''}
         ${l.closed_at ? `<span class="chip mini closed" data-chip="closed">${esc(tr('مقفول'))}</span>` : ''}
-        ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
+        ${(() => {
+          /* 0688: S-LEAD-13.R2 — three separate times on every row: the last call (newest
+             non-voided attempt), the last result (when the status last changed) and the
+             last update (when the lead row itself last changed). A dash when a time is empty. */
+          const calls = (l.attempts || []).filter((a) => !a.voided_at && a.attempted_at)
+            .map((a) => a.attempted_at).sort();
+          const lastCall = calls.length ? calls[calls.length - 1] : null;
+          const lastResult = (s && s.updated_at) || null;
+          const lastUpdate = l.updated_at || null;
+          const fmt = (v) => (v ? crmDT(v) : '—');
+          return `<span class="lrow-times" data-testid="row-times">`
+            + `<i data-t="last-call" title="${esc(tr('آخر مكالمة'))}">${esc(fmt(lastCall))}</i>`
+            + `<i data-t="last-result" title="${esc(tr('آخر نتيجة'))}">${esc(fmt(lastResult))}</i>`
+            + `<i data-t="last-update" title="${esc(tr('آخر تحديث'))}">${esc(fmt(lastUpdate))}</i>`
+            + `</span>`;
+        })()}
+        ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd" data-chip="dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
       </div>
       <div class="lcell lphone">${esc(l.phone_e164 || '')}</div>
       <div class="lcell lbox yes"><span class="lbox-lbl">رد</span><input type="checkbox" class="cb-yes" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome && ((l.inBatch || []).slice(-1)[0] || {}).outcome !== 'no_answer' ? 'checked' : ''}></div>
-      <div class="lcell lbox no"><span class="lbox-lbl">مردش</span><input type="checkbox" class="cb-no" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome === 'no_answer' ? 'checked' : ''}></div>
+      <div class="lcell lbox no"><span class="lbox-lbl">مردش</span><input type="checkbox" class="cb-no" data-act="no-answer" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome === 'no_answer' ? 'checked' : ''}></div>
     </div>
-    <div class="ldetail" id="det-${i}" hidden>
+    <div class="ldetail" id="det-${i}" data-panel="lead" data-lead="${esc(l.id)}" hidden>
       <div class="fld pastdeals" id="pastdeals-${i}" data-box="past_deals" hidden>
         <h3 class="dhead" data-t="past-deal-title">${esc(tr('عمل ديل قبل كدا'))}</h3>
         <ul class="plain pastdeals-list" id="pastdeals-list-${i}"></ul>
@@ -1736,13 +1792,13 @@ function drawList(hostEl, opts) {
         <legend class="pbox-t" data-box-title>${esc(tr('بيانات الليد'))}</legend>
         <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
           <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
-          ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}" data-testid="lbl-add">+ ليبل</button>` : ''}
+          ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}" data-act="label-add" data-testid="lbl-add">+ ليبل</button>` : ''}
         </div>
         <div class="ldata" id="ldata-${i}"></div>
       </fieldset>
       <div class="actions">
-        <a class="btn" href="tel:${esc(l.phone_e164 || '')}" id="call-${i}" data-testid="call-${i}"><button class="primary small" style="margin:0" type="button">اتصال</button></a>
-        <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" data-testid="wa-${i}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
+        <a class="btn" href="tel:${esc(l.phone_e164 || '')}" id="call-${i}" data-act="call" data-testid="call-${i}"><button class="primary small" style="margin:0" type="button">اتصال</button></a>
+        <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" data-act="whatsapp" data-testid="wa-${i}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
       </div>
 
       <fieldset class="pbox" id="pbox-result-${i}" data-box="result" ${ro ? 'hidden' : ''}>
@@ -1751,19 +1807,19 @@ function drawList(hostEl, opts) {
           ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
           ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
         </select>
-        <label class="dnc-toggle"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
+        <label class="dnc-toggle"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="is_dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
       </fieldset>
 
       <div class="fld" id="fnwrap-${i}" ${(code === 'future_potential' || l.future_note) ? '' : 'hidden'}>
         <label for="f-fnote-${i}">نوت الاهتمام المستقبلي</label>
         <div class="notebox">
-          <textarea id="f-fnote-${i}" rows="4" placeholder="اكتب نوت عن العميل ده">${esc(l.future_note || '')}</textarea>
+          <textarea id="f-fnote-${i}" data-f="future_note" rows="4" placeholder="اكتب نوت عن العميل ده">${esc(l.future_note || '')}</textarea>
           <button class="ghost small" type="button" data-fnote="${i}" data-testid="fnote-save">حفظ النوت</button>
         </div>
       </div>
 
       <div class="fld rl-add-wrap" id="rlwrap-${i}" ${code === 'has_resale' ? '' : 'hidden'}>
-        <button class="primary small" type="button" data-rl-add="${i}">حط وحدة جديدة</button>
+        <button class="primary small" type="button" data-rl-add="${i}" data-act="new-unit">حط وحدة جديدة</button>
       </div>
 
       <fieldset class="pbox" id="pbox-interest-${i}" data-box="interest">
@@ -1771,34 +1827,34 @@ function drawList(hostEl, opts) {
       <div class="row" id="bpr-${i}">
         <div>
           <label for="f-budget-${i}">البادجت</label>
-          <select id="f-budget-${i}" data-budget="${i}">${BUDGET_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.budget_band || '') ? 'selected' : ''}>${TT(t)}</option>`).join('')}</select>
+          <select id="f-budget-${i}" data-budget="${i}" data-f="budget_band">${BUDGET_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.budget_band || '') ? 'selected' : ''}>${TT(t)}</option>`).join('')}</select>
         </div>
         <div>
           <label for="f-pay-${i}">الدفع</label>
-          <select id="f-pay-${i}" data-pay="${i}">${PAY_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.payment_type || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <select id="f-pay-${i}" data-pay="${i}" data-f="payment_type">${PAY_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.payment_type || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
         </div>
       </div>
 
       <div class="fld" id="botherwrap-${i}" ${s.budget_band === 'other' ? '' : 'hidden'}>
         <label for="f-budget-other-${i}">البادجت بالتفصيل</label>
-        <input id="f-budget-other-${i}" type="text" value="${esc(s.budget_other || '')}" placeholder="مثال: 6 مليون كاش">
+        <input id="f-budget-other-${i}" data-f="budget_other" type="text" value="${esc(s.budget_other || '')}" placeholder="مثال: 6 مليون كاش">
       </div>
 
       <div class="fld" id="dpwrap-${i}" ${s.payment_type === 'installment' ? '' : 'hidden'}>
         <label for="f-dp-${i}">المقدم</label>
-        <select id="f-dp-${i}" data-dp="${i}">${DOWN_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.down_payment_code || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        <select id="f-dp-${i}" data-dp="${i}" data-f="down_payment_code">${DOWN_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.down_payment_code || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
       </div>
 
       <div class="fld" id="dpotherwrap-${i}" ${(s.payment_type === 'installment' && s.down_payment_code === 'other') ? '' : 'hidden'}>
         <label for="f-dp-other-${i}">المقدم بالتفصيل</label>
-        <input id="f-dp-other-${i}" type="text" value="${esc(s.down_payment_other || '')}" placeholder="مثال: 500 ألف">
+        <input id="f-dp-other-${i}" data-f="down_payment_other" type="text" value="${esc(s.down_payment_other || '')}" placeholder="مثال: 500 ألف">
       </div>
 
       <label id="typelbl-${i}" for="f-type-${i}">مهتم بإيه</label>
-      <input id="f-type-${i}" type="text" value="${esc(s.interest_type || '')}" placeholder="شقة / فيلا / مكتب">
+      <input id="f-type-${i}" data-f="interest_type" type="text" value="${esc(s.interest_type || '')}" placeholder="شقة / فيلا / مكتب">
 
       <label id="arealbl-${i}" for="f-area-${i}">المنطقة أو الكومباوند</label>
-      <input id="f-area-${i}" type="text" value="${esc(s.interest_area || '')}" placeholder="مثال: الشيخ زايد">
+      <input id="f-area-${i}" data-f="interest_area" type="text" value="${esc(s.interest_area || '')}" placeholder="مثال: الشيخ زايد">
       </fieldset>
       <fieldset class="pbox" id="pbox-cil-${i}" data-box="cil" hidden>
         <legend class="pbox-t" data-box-title>CIL</legend>
@@ -1813,7 +1869,7 @@ function drawList(hostEl, opts) {
 
       <div class="fld" id="mtgwrap-${i}" ${isMeet ? '' : 'hidden'}>
         <label for="f-mtg-${i}"><span id="mtglbl-${i}">معاد الاجتماع</span></label>
-        <input id="f-mtg-${i}" data-testid="meet-field" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
+        <input id="f-mtg-${i}" data-testid="meet-field" data-f="meeting_at" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
       </div>
       </fieldset>
       <div class="savebar" ${ro ? 'hidden' : ''}><button class="primary" id="save-${i}" data-act="save-result" data-save="${i}">${esc(tr('سجّل'))}</button></div>
@@ -1839,7 +1895,7 @@ function drawList(hostEl, opts) {
           <input id="m-ds-${i}" type="text" value="${esc(x.ds)}" placeholder="اسم الشخص من المطور">
           <label for="m-fb-${i}">فيدباك الميتنج</label>
           <div class="notebox">
-            <textarea id="m-fb-${i}" rows="3" placeholder="العميل قال إيه في الميتنج">${esc(x.fb)}</textarea>
+            <textarea id="m-fb-${i}" data-f="feedback" rows="3" placeholder="العميل قال إيه في الميتنج">${esc(x.fb)}</textarea>
             <button class="ghost small" type="button" data-msave="${i}">حفظ تفاصيل الميتنج</button>
           </div>
           </div>
@@ -1862,7 +1918,7 @@ function drawList(hostEl, opts) {
         <label for="rp-dev-${i}">رول بلاي مع المطور</label>
         <div class="notebox">
           <textarea id="rp-dev-${i}" rows="3" placeholder="النتيجة">${esc(((l.roleplays || []).find((r) => r.kind === 'developer' && r.author_id === me.id) || {}).result || '')}</textarea>
-          <button class="ghost small" type="button" data-rpdev="${i}" data-testid="rp-dev">حفظ رول بلاي المطور</button>
+          <button class="ghost small" type="button" data-rpdev="${i}" data-act="roleplay-add" data-testid="rp-dev">حفظ رول بلاي المطور</button>
         </div>
         <label for="rp-with-${i}">رول بلاي مع أجنت تاني</label>
         <select id="rp-with-${i}"><option value="">اختار أجنت…</option>
@@ -1870,16 +1926,16 @@ function drawList(hostEl, opts) {
         </select>
         <div class="notebox">
           <textarea id="rp-ag-${i}" rows="3" placeholder="النتيجة"></textarea>
-          <button class="ghost small" type="button" data-rpagent="${i}" data-testid="rl-add">حفظ ومشاركة مع الأجنت</button>
+          <button class="ghost small" type="button" data-rpagent="${i}" data-act="roleplay-add" data-testid="rl-add">حفظ ومشاركة مع الأجنت</button>
         </div>
         ${(l.roleplays || []).length ? `<ul class="plain rplist">${(l.roleplays || []).map((r) => `<li class="item"><b>${r.kind === 'developer' ? 'رول بلاي مع المطور' : 'رول بلاي مع أجنت'}</b>${r.with_id ? ' · ' + esc(sellerState.names.get(r.with_id) || '') : ''}<br><span class="tag">${esc(sellerState.names.get(r.author_id) || '')} · ${esc(crmDT(r.created_at))}</span><br>${esc(r.result || '')}
-  ${(r.author_id === me.id || isBossRole()) ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}" data-testid="rp-del">حذف الرول بلاي</button></div>` : ''}
+  ${(r.author_id === me.id || isBossRole()) ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}" data-act="roleplay-del" data-testid="rp-del">حذف الرول بلاي</button></div>` : ''}
 </li>`).join('')}</ul>` : ''}
       </div>` : ''}
 
       <div class="fld salebox" id="salebox-${i}" ${(l.meeting && l.meeting.held) ? '' : 'hidden'}>
         <h3 class="dhead">${esc(tr('البيعة'))}</h3>
-        <div id="salebody-${i}"><button class="ghost small" type="button" data-saleload="${i}">${esc(tr('اعرض أو سجّل البيعة'))}</button></div>
+        <div id="salebody-${i}" data-dlg="sale"><button class="ghost small" type="button" data-saleload="${i}" data-act="open-sale">${esc(tr('اعرض أو سجّل البيعة'))}</button></div>
       </div>
 
 
@@ -1917,12 +1973,12 @@ function drawList(hostEl, opts) {
 
   paint(`${sharedCard}<div class="card">
       <div class="lcounts" data-testid="list-counts">
-        <span class="tag" data-testid="batch-count-box">${esc(tr('السحبة'))} <b id="batch-count" data-testid="batch-count">—</b></span>
-        <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count">—</b></span>
+        <span class="tag" data-testid="batch-count-box">${esc(tr('السحبة'))} <b id="batch-count" data-testid="batch-count" data-t="batch-count">—</b></span>
+        <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count" data-t="owned-count">—</b></span>
         <span class="tag">${tab === 'batch' ? 'سحبة ' + leads.length + ' ليد' : (tab === 'follow' ? 'متابعة · ' + leads.length : (tab === 'done' ? 'ميتنج تم · ' + leads.length : (tab === 'campaign' ? 'كامبين · ' + leads.length : 'ميتنج · ' + leads.length)))}</span>
       </div>
       ${tab === 'follow' ? followCountsHtml(leads) : ''}
-      ${searchRowHtml('lead-search', 'lead-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
+      ${searchRowHtml('lead-search', 'lead-search-count', 'دوّر بالاسم أو التليفون أو المشروع', 'row-filter')}
       ${(sellerState.lblOpts || []).length ? `<div class="lblfilter"><label for="lead-search-lbl">الليبل</label>
         <select id="lead-search-lbl" data-testid="label-filter"><option value="">كل الليبلز</option>
           ${(sellerState.lblOpts || []).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}
@@ -1934,7 +1990,7 @@ function drawList(hostEl, opts) {
         <div class="lcell lbox">مردش</div>
       </div>
       ${rows}
-      ${tab === 'batch' ? `<div class="actions">${sellerState.batch ? '<button class="ghost" id="close">اقفل السحبة</button>' : '<button class="primary" id="pull">اسحب سحبة</button>'}</div>` : ''}
+      ${tab === 'batch' ? `<div class="actions">${sellerState.batch ? '<button class="ghost" id="close" data-act="close-batch">اقفل السحبة</button>' : '<button class="primary" id="pull" data-act="pull">اسحب سحبة</button>'}</div>` : ''}
     </div>`);
 
   bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el);
@@ -2047,14 +2103,14 @@ function drawList(hostEl, opts) {
       const voidable = isCompanyWide() && !sale.voided_at;
       body.innerHTML = `<ul class="plain sale-figs">
         <li class="item"><b>قيمة البيع</b><span>${esc(money(sale.amount))}</span></li>
-        <li class="item" data-testid="sale-line-closer"><b>عمولة البائع اللي قفل</b><span>${esc(money(sale.commission_closing))} · ${esc(String(sale.split_pct_closing))}%</span></li>
+        <li class="item" data-testid="sale-line-closer" data-t="commission-closing"><b>عمولة البائع اللي قفل</b><span>${esc(money(sale.commission_closing))} · ${esc(String(sale.split_pct_closing))}%</span></li>
         <li class="item" data-testid="sale-line-tl"><b>عمولة التيم ليدر</b><span>${tlPct === null ? '—' : esc(money(tlAmt)) + ' · ' + esc(String(tlPct)) + '%'}</span></li>
         <li class="item" data-testid="sale-line-freelancer"><b>عمولة الفريلانسر</b><span>${(flAmt > 0 || flPct !== null) ? esc(money(flAmt)) + (flPct === null ? '' : ' · ' + esc(String(flPct)) + '%') : '—'}</span></li>
         <li class="item" data-testid="sale-line-company"><b>الباقي للشركة</b><span>${esc(money(net))}</span></li>
       </ul>
       ${isCompanyWide() ? `<div class="fld"><label for="sale-split-now-${i}">${esc(tr('نسبة اللي قفل (%)'))}</label>
         <div class="row">
-          <input id="sale-split-now-${i}" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="${esc(String(sale.split_pct_closing))}">
+          <input id="sale-split-now-${i}" data-t="split" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="${esc(String(sale.split_pct_closing))}">
           <input id="sale-splittl-now-${i}" data-testid="deal-split-tl" type="number" min="0" max="100" step="0.01" placeholder="${esc(tr('نسبة التيم ليدر (%)'))}" value="${tlPct === null ? '' : esc(String(tlPct))}">
           <button class="ghost small" type="button" data-splitsave="${i}" data-sale-id="${sale.id}" data-testid="deal-save">${esc(tr('حفظ النسبة'))}</button>
         </div>
@@ -2075,7 +2131,7 @@ function drawList(hostEl, opts) {
       <p class="muted">العمولة من معدلات الإعدادات: <span data-testid="sale-rate-hint">${esc(String(saleRates().closing))}% بائع · ${esc(String(saleRates().tl))}% تيم ليدر · ${esc(String(saleRates().freelancer))}% فريلانسر</span> — من سعر البيعة.</p>
       ${(fls || []).length ? `<label for="sale-fl-${i}">فريلانسر (اختياري)</label>
       <select id="sale-fl-${i}"><option value="">بدون</option>${(fls || []).map((f) => `<option value="${f.id}">${esc(f.name)} · ${f.term_kind === 'pct' ? f.term_value + '%' : money(f.term_value)}</option>`).join('')}</select>` : ''}
-      <div class="actions"><button class="primary small" type="button" data-salesave="${i}" data-testid="deal-create">سجّل البيعة</button></div>
+      <div class="actions"><button class="primary small" type="button" data-salesave="${i}" data-act="save-sale" data-testid="deal-create">سجّل البيعة</button></div>
       <p class="muted" id="sale-out-${i}" hidden></p>`;
   }));
 
@@ -2776,7 +2832,7 @@ async function saveLead(i, btn) {
   const mtgVal = $('f-mtg-' + i).value;
   const isMeetNow = statusVal === 'meeting_set';
   /* 0593: فولو وميتنج ليهم حقل إجباري واحد على الأقل */
-  if (statusVal === 'interested' && !cbVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد المكالمة الجاية الأول', true); }
+  if (statusVal === 'interested' && !cbVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد المكالمة الجاية الأول', true, 'err.callback_required'); }
   if (isMeetNow && !mtgVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد الاجتماع الأول', true); }
   /* 0639: مفيش تغيير = مفيش حفظة */
   if (saveIsNoop(i)) {
@@ -3386,7 +3442,7 @@ function drawLead() {
   const total = sellerState.leads.length;
   const lead = sellerState.leads[sellerState.idx];
   if (!lead) {
-    el.innerHTML = '<div class="card"><h1>خلصت السحبة</h1><p class="muted">اقفلها عشان تفتح اللي بعدها.</p><button class="primary" id="close">اقفل السحبة</button></div>';
+    el.innerHTML = '<div class="card"><h1>خلصت السحبة</h1><p class="muted">اقفلها عشان تفتح اللي بعدها.</p><button class="primary" id="close" data-act="close-batch">اقفل السحبة</button></div>';
     $('close').addEventListener('click', closeBatch);
     return;
   }
@@ -3461,7 +3517,7 @@ function drawLead() {
       <button class="primary" id="save">سجّل</button>
       <div class="actions">
         <button class="ghost" id="skip">رجوع للستة</button>
-        <button class="ghost" id="close">اقفل السحبة</button>
+        <button class="ghost" id="close" data-act="close-batch">اقفل السحبة</button>
       </div>
     </div>`;
 
@@ -7485,7 +7541,14 @@ async function renderOwnerBody(opts) {
   if (ownerState.tab === 'done') return quietDraw(drawLeadsAdminDone(body), body, restored);
   if (ownerState.tab === 'campaign') return quietDraw(drawLeadsAdminCampaign(body), body, restored);
   if (ownerState.tab === 'resale') return quietDraw(drawResale('owner', body), body, restored);
-  if (ownerState.tab === 'notifs') return quietDraw(drawNotifSettings('owner', body), body, restored);
+  if (ownerState.tab === 'notifs') {
+    /* 0687: the rail's notifs tab paints the notifications module when it is loaded,
+       and falls back to the settings screen when it is not. Same shape as the users tab. */
+    if (window.CRM_NOTIFS && typeof window.CRM_NOTIFS.render === 'function') {
+      return quietDraw(Promise.resolve(window.CRM_NOTIFS.render(body)), body, restored);
+    }
+    return quietDraw(drawNotifSettings('owner', body), body, restored);
+  }
   /* 0674: الريكوستات والبرودكاست من crm-deals لما يكون محمّل، وإلا القديم */
   if (ownerState.tab === 'requests' || ownerState.tab === 'bcast') {
     if (dealsMount(body, ownerState.tab === 'requests' ? 'req' : 'bc')) return;
@@ -8655,7 +8718,7 @@ function leadAddFields(prefix) {
       <input id="${p}-note" placeholder="اختياري">
       ${(window.CRM_FREE ? window.CRM_FREE.freelancerSelectHtml(p) : '')}
       <button class="primary" id="${p}-go">أضف العميل</button>
-      <p id="${p}-out" class="msg" hidden></p>
+      <p id="${p}-out" class="msg" data-t="err" hidden></p>
 `;
 }
 
@@ -10105,7 +10168,7 @@ function popWhen(at) {
 }
 
 function showReminderPopup(opts) {
-  const old = document.getElementById('mtg-pop');
+  const old = document.getElementById('reminder');
   if (old) old.remove();
   const isFollow = opts.type === 'follow';
   const isMeet = opts.type === 'meeting';
@@ -10119,7 +10182,7 @@ function showReminderPopup(opts) {
   const openLabel = isFollow ? 'افتح الفولواب' : 'افتح الميتنج';
   const editLabel = isFollow ? 'عدّل ميعاد الفولواب' : 'عدّل ميعاد الميتنج';
   const d = document.createElement('div');
-  d.id = 'mtg-pop';
+  d.id = 'reminder';
   d.className = 'pop';
   d.innerHTML = `<div class="pop-card mtg-pop-card">
       <div class="rl-top">
@@ -10201,7 +10264,7 @@ function showReminderPopup(opts) {
 
 function nextReminder() {
   if (!reminderQueue.length) return;
-  if (document.getElementById('mtg-pop')) return;
+  if (document.getElementById('reminder')) return;
   showReminderPopup(reminderQueue.shift());
 }
 
@@ -10959,3 +11022,31 @@ renderOwnerBody = async function (opts) {
 
 checkBuild();
 boot();
+
+
+/* ===== 0684: A-SHELL-06.R1 — install row =====
+   A row of text + one button, gated on display-mode: it hides when the app already runs
+   standalone, and it only appears when the browser offers an install prompt. */
+(function installRow() {
+  const row = document.getElementById('install-row');
+  const btn = document.getElementById('install-btn');
+  if (!row || !btn) return;
+  const standalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+    || window.navigator.standalone === true;
+  let deferred = null;
+  const sync = () => { row.hidden = standalone() || !deferred; };
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferred = e; sync();
+  });
+  window.addEventListener('appinstalled', () => { deferred = null; sync(); });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    const ev = deferred; deferred = null; sync();
+    try { ev.prompt(); await ev.userChoice; } catch (_) {}
+  });
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(display-mode: standalone)');
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+  }
+  sync();
+})();

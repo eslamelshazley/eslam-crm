@@ -1,25 +1,34 @@
 {
  "generated": "2026-12-30",
  "build": "20261230-0680",
- "method": "every LLD id in LLD-INDEX.md appears at least once. One row is one file implementing one section; the same id may appear in several files and the id takes the best status among its rows. An id no file claimed is present with status missing and a gap that says whether it is a document section, a container heading, or simply unclaimed. A missing row carries no line range when there is nothing to point at.",
+ "method": "every live LLD id appears at least once. One row is one file implementing one section; the same id may appear in several files and the id takes the best status among its rows. An id no file claimed is present with status missing, and its gap says whether it is a document section, a container heading, or simply unclaimed. A missing row carries no line range when there is nothing to point at.",
  "notes": [
   "The repository has no supabase/migrations: the SQL lives in migrations/*.sql (0082 to 0118) and sql/*.sql (53 to 59), and nothing before 0082 is in the repo at all, so a live table often has no DDL to cite."
  ],
+ "retired": {
+  "ids": [
+   "LLD-005",
+   "LLD-138",
+   "LLD-140",
+   "LLD-143"
+  ],
+  "note": "folded into their host sections; the ids are retired and never reused. HLD ids retired in the same pass: HLD-003, HLD-004, HLD-022, HLD-068, HLD-069."
+ },
  "counts": {
   "ids": 139,
   "mapped": 104,
   "covered": 19,
   "partial": 73,
   "missing": 47,
-  "rows": 212,
+  "rows": 211,
   "gaps_grouped": {
    "migrations/*.sql": 38,
    "crm-admin.js": 21,
    "app.js": 18,
    "crm-intake.js": 17,
    "no code claimed": 15,
-   "container heading: its sub-sections carry the code": 13,
    "crm-people.js": 13,
+   "container heading: its sub-sections carry the code": 12,
    "document section: no code by design": 8,
    "sql/*.sql": 5,
    "crm-deals.js": 5,
@@ -54,15 +63,6 @@
    "lines": "",
    "evidence": "",
    "gap": "document section: no code by design"
-  },
-  {
-   "lld_id": "LLD-004",
-   "status": "missing",
-   "file": "",
-   "symbol": "",
-   "lines": "",
-   "evidence": "",
-   "gap": "container heading: its sub-sections carry the code"
   },
   {
    "lld_id": "LLD-004",
@@ -510,7 +510,7 @@
    "status": "missing",
    "file": "crm-intake.js",
    "symbol": "unitForm",
-   "lines": "1740-1774",
+   "lines": "1743-1777",
    "evidence": "The unit form collects the unit's fields but no photo: there is no storage call in this file.",
    "gap": "the resale bucket upload and the signed or public link the storage section describes are not implemented here"
   },
@@ -996,7 +996,7 @@
    "status": "partial",
    "file": "crm-intake.js",
    "symbol": "renderReq",
-   "lines": "1833-1932",
+   "lines": "1836-1935",
    "evidence": "Each decision calls crm_decide_request with p_approve; when the function is absent it falls back to an update guarded on status = 'pending', which refuses a second decision the same way.",
    "gap": "the notification to the requester that the section names is the function's and is not written here"
   },
@@ -1005,7 +1005,7 @@
    "status": "partial",
    "file": "crm-intake.js",
    "symbol": "renderBcast",
-   "lines": "1941-2100",
+   "lines": "1944-2103",
    "evidence": "The composer calls crm_send_broadcast with the audience and the picked ids; the fallback writes the broadcasts row and one recipient row per person.",
    "gap": "the per-recipient notification the section names is not written on the fallback path"
   },
@@ -1059,7 +1059,7 @@
    "status": "partial",
    "file": "crm-intake.js",
    "symbol": "renderDnd",
-   "lines": "1510-1603",
+   "lines": "1510-1606",
    "evidence": "The blocked list is read from suppression with its reason, source, author and date, and each lift calls crm_lift_block with the row id.",
    "gap": "when crm_lift_block is absent the fallback clears the lead flag with crm_set_dnc and deletes the suppression row in two calls, not one transaction"
   },
@@ -1374,7 +1374,7 @@
    "status": "partial",
    "file": "crm-intake.js",
    "symbol": "registerWithShell",
-   "lines": "2173-2214",
+   "lines": "2176-2197",
    "evidence": "The module registers one surface with the shell under key intake and paints its sections into the container it is given; the legacy path adds a pipeline sub-tab when the shell never appears.",
    "gap": "the design puts import and distribution on the owner rail and blocked numbers under البيانات; this file carries all six sections on one surface"
   },
@@ -1437,7 +1437,7 @@
    "status": "partial",
    "file": "crm-intake.js",
    "symbol": "renderResale",
-   "lines": "1634-1829",
+   "lines": "1637-1832",
    "evidence": "Units with code, price, down payment and the remaining amount derived from them, the status filter with exact counts, the status change, the unit form whose code comes back from the server, the three request lists and the broadcast composer with its read marks.",
    "gap": "the unit form has no photo upload, so S-RESALE-02.R2 is not built here; the seller's lead-side unit form is in app.js"
   },
@@ -1653,7 +1653,7 @@
    "status": "partial",
    "file": "crm-intake.js",
    "symbol": "saveUnit",
-   "lines": "1776-1829",
+   "lines": "1779-1832",
    "evidence": "Step 2: the code is read back from the row the server created, so two saves cannot share one. Steps 4 and 5: the request lists keep the owner's number hidden until a yes and record the decision with its author and time.",
    "gap": "steps 1 and 3 are the app's lead-side form and its resale_interests link, not this file; step 6's survival of the link is the database's"
   },
@@ -1936,14 +1936,5 @@
    "evidence": "",
    "gap": "document section: no code by design"
   }
- ],
- "retired": {
-  "ids": [
-   "LLD-005",
-   "LLD-138",
-   "LLD-140",
-   "LLD-143"
-  ],
-  "note": "folded into their host sections; the ids are retired and never reused. HLD ids were retired in the same pass: HLD-003, HLD-004, HLD-022, HLD-068, HLD-069."
- }
+ ]
 }

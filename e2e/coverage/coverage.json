@@ -4,8 +4,8 @@
   "covered": 82,
   "partial": 266,
   "none": 3,
-  "not_testable": 4,
-  "blocked": 262,
+  "not_testable": 5,
+  "blocked": 261,
   "no_hook": 3,
   "reqs_only_in_suite": 11,
   "suite_only_ids": [
@@ -51,7 +51,7 @@
     },
     {
       "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 69
+      "requirements": 68
     },
     {
       "reason": "named query not in the hook layer",

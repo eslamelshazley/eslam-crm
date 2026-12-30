@@ -2,5 +2,6 @@
   "O-PIPE-07.R2": "This cell is a team lead's own scope, and the suite is issued a seller, a head of sales, a seeding seller and two owners (helpers.ts: SELLER, HOS, SEED, OWNER, OWNER2). No team-lead login exists for it, and a team-lead account is not created to make a case pass. The cell is checked by hand until one is issued.",
   "O-PIPE-07.R4": "Same as O-PIPE-07.R2: the cell needs a team-lead session to force, and the suite has no team-lead account. Not created to make a case pass.",
   "O-PIPE-07.R5": "Same as O-PIPE-07.R2: the cell needs a team-lead session to force, and the suite has no team-lead account. Not created to make a case pass.",
-  "O-PIPE-07.R6": "Same as O-PIPE-07.R2: the cell needs a team-lead session to force, and the suite has no team-lead account. Not created to make a case pass."
+  "O-PIPE-07.R6": "Same as O-PIPE-07.R2: the cell needs a team-lead session to force, and the suite has no team-lead account. Not created to make a case pass.",
+  "S-PIPE-01.R3": "The rule is about what a pull does when the general pool holds fewer leads than the batch size. The suite cannot size the general pool: it is the live pool his sellers work from, and seeding into it or draining it would change his business. A pull only runs behind E2E_ALLOW_PULL, which moves real leads into the test account, so the rule is checked by hand rather than by a case that could quietly empty his pool."
 }

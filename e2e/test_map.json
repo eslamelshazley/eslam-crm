@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:23:47.077Z",
+  "generated_at": "2026-12-30T20:24:10.248Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -8,8 +8,8 @@
     "covered": 82,
     "partial": 266,
     "none": 3,
-    "not_testable": 4,
-    "blocked": 262,
+    "not_testable": 5,
+    "blocked": 261,
     "no_hook": 3,
     "reqs_only_in_suite": 11,
     "suite_only_ids": [
@@ -55,7 +55,7 @@
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 69
+        "requirements": 68
       },
       {
         "reason": "named query not in the hook layer",
@@ -3158,8 +3158,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "state": "not-testable",
+      "reason": "The rule is about what a pull does when the general pool holds fewer leads than the batch size. The suite cannot size the general pool: it is the live pool his sellers work from, and seeding into it or draining it would change his business. A pull only runs behind E2E_ALLOW_PULL, which moves real leads into the test account, so the rule is checked by hand rather than by a case that could quietly empty his pool.",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",

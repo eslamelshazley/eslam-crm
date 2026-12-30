@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0675";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0675">
+<script>window.CRM_BUILD="20261230-0676";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0676">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -28,6 +28,9 @@
   .tr-row-h { font-size: 13px; opacity: .8; min-width: 190px; }
   .tr-pair span { font-size: 12px; opacity: .6; margin-inline-end: 6px; }
   .tr-pair b { font-size: 18px; }
+  .tr-pair.tr-up { border-inline-start: 1px solid rgba(255,255,255,.14); padding-inline-start: 14px; }
+  .tr-pair i { font-style: normal; font-size: 12px; opacity: .65; margin-inline-start: 8px; }
+  .tr-pair u { text-decoration: none; font-size: 13px; opacity: .85; margin-inline-start: 6px; }
   .tr-row-n { font-size: 12px; opacity: .6; flex-basis: 100%; }
   .tr-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
   .tr-btn { background: transparent; border: 1px solid rgba(255,255,255,.18); color: inherit; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
@@ -95,7 +98,7 @@
     <p class="status-err info" id="stale" hidden></p>
     <p class="status-err" id="err" hidden></p>
   </main>
-<script src="config.js?v=20261230-0675"></script>
+<script src="config.js?v=20261230-0676"></script>
 <script>
 (function () {
   var cfg = window.CRM_CONFIG || {};
@@ -137,14 +140,29 @@
   function secTokens(v) {
     var out = [];
     var raw = Array.isArray(v) ? v.join(' ') : String(v === null || v === undefined ? '' : v);
-    (raw.match(/§\s?[0-9]+(?:\.[0-9]+)*/g) || []).forEach(function (m) { out.push(m.replace(/\s/g, '')); });
+    /* الرمز بيتشال من التوكن عشان يتقارن بأقسام التصميم اللي مكتوبة «5.7» مش «§5.7» */
+    (raw.match(/§\s?[0-9]+(?:\.[0-9]+)*/g) || []).forEach(function (m) { out.push(m.replace(/[§\s]/g, '')); });
     return out;
   }
 
-  function rowHtml(title, fromLabel, fromNum, toLabel, toNum, note) {
+  /* كل صف فيه الاتجاهين جنب بعض، كل واحد بالاسم، وكل رقم معاه نسبته جنبه
+     عشان محدش يضطر يثق في التقريب. عدد اليتامى بيقف جنب الاتجاه الطالع. */
+  function pctOf(a, b) {
+    if (a === null || a === undefined || b === null || b === undefined || !b) return null;
+    return Math.round((a / b) * 100) + '%';
+  }
+  function pairHtml(label, count, total, orph) {
+    var txt = (count === null || count === undefined || total === null || total === undefined)
+      ? '\u2014' : (count + '/' + total);
+    var pc = pctOf(count, total);
+    return '<div class="tr-pair' + (orph !== undefined ? ' tr-up' : '') + '"><span>' + label + '</span>' +
+      '<b>' + txt + '</b>' + (pc ? '<u>' + pc + '</u>' : '') +
+      (orph ? '<i>' + orph + '</i>' : '') + '</div>';
+  }
+  function rowHtml(title, aLab, aCount, aTotal, bLab, bCount, bTotal, bOrph, note) {
     return '<div class="tr-row"><div class="tr-row-h">' + title + '</div>' +
-      '<div class="tr-pair"><span>' + fromLabel + '</span><b>' + figNum(fromNum) + '</b></div>' +
-      '<div class="tr-pair"><span>' + toLabel + '</span><b>' + figNum(toNum) + '</b></div>' +
+      pairHtml(aLab, aCount, aTotal) +
+      pairHtml(bLab, bCount, bTotal, bOrph === undefined ? null : bOrph) +
       (note ? '<div class="tr-row-n">' + note + '</div>' : '') + '</div>';
   }
 
@@ -182,6 +200,12 @@
       if (st !== 'missing') secTokens(e.lld).forEach(function (x) { lldWithCode[x] = 1; });
     });
     var codeSecs = Object.keys(lldWithCode).length || null;
+    /* الاتجاه العكسي: كام مدخل في خريطة الكود بينسب نفسه لقسم LLD موجود فعلاً
+       في التصميم. المدخل اللي مالوش §token خالص بيتحسب مش منسوب. */
+    /* الاتجاه العكسي: كام مدخل في خريطة الكود بينسب نفسه لقسم LLD أصلاً.
+       المدخل اللي مالوش §token خالص مش منسوب لحاجة. */
+    var codeToLld = 0;
+    entries.forEach(function (e) { if (secTokens(e.lld).length) codeToLld++; });
     var mappedIds = {};
     entries.forEach(function (e) { if (e.id) mappedIds[e.id] = 1; });
     var noCode = reqTotal === null ? null : reqIds.filter(function (id) { return !mappedIds[id]; }).length;
@@ -195,20 +219,22 @@
     var absent = (reqTotal === null || !tm) ? [] : reqIds.filter(function (id) { return !tById[id]; });
 
     wrap.innerHTML =
-      rowHtml('1 · Requirements &rarr; HLD', 'Requirements', reqTotal, 'Cite an HLD section', dz ? dzc.req_hld_covered : null,
+      rowHtml('1 \u00b7 Requirements \u2194 HLD', 'reqs \u2192 HLD', dz ? dzc.req_hld_covered : null, reqTotal,
+        'HLD \u2192 reqs', hldWith, hldSecs, hldOrph.length ? (hldOrph.length + ' orphans = ' + (pctOf(hldOrph.length, hldSecs) || '\u2014')) : null,
         dz ? ('partial ' + figNum(dzc.req_hld_partial) + ' \u00b7 missing ' + figNum(dzc.req_hld_missing) +
-              ' \u00b7 HLD ' + figNum(hldSecs) + ' sections \u00b7 ' + figNum(hldWith) + ' carry a requirement \u00b7 ' +
-              hldOrph.length + ' orphans (' + joinList(hldOrph) + ') \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
-      rowHtml('2 · HLD &rarr; LLD', 'HLD sections', hldSecs, 'Reach an LLD section', hldToLld,
+              ' \u00b7 orphan sections: ' + joinList(hldOrph) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
+      rowHtml('2 \u00b7 HLD \u2194 LLD', 'HLD \u2192 LLD', hldToLld, hldSecs,
+        'LLD \u2192 HLD', lldWith, lldSecs, lldOrph.length ? (lldOrph.length + ' orphans = ' + (pctOf(lldOrph.length, lldSecs) || '\u2014')) : null,
         dz ? ('covered ' + figNum(l2.covered_from) + ' \u00b7 partial ' + figNum(l2.partial_from) +
               ' \u00b7 per requirement ' + figNum(lldCov) + ' covered \u00b7 ' + figNum(lldPart) + ' partial \u00b7 ' + figNum(lldMiss) + ' missing' +
-              ' \u00b7 LLD ' + figNum(lldSecs) + ' sections \u00b7 ' + figNum(lldWith) + ' carry a requirement \u00b7 ' +
-              lldOrph.length + ' orphans (' + joinList(lldOrph) + ') \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
-      rowHtml('3 · LLD &rarr; code', 'LLD sections', lldSecs, 'With a code entry', codeSecs,
-        cm ? ('code_map.json \u00b7 ' + entries.length + ' entries \u00b7 ' + cCov + ' covered \u00b7 ' + cPart + ' partial \u00b7 ' +
-              cMiss + ' missing \u00b7 ' + figNum(noCode) + ' of ' + figNum(reqTotal) + ' requirements with no entry') : 'code_map.json \u2014 not published yet') +
-      rowHtml('4 · Testing &rarr; requirements', 'In the test map', tmc.reqs_total === undefined ? null : tmc.reqs_total,
-        'With a test case', tmc.covered === undefined ? null : tmc.covered,
+              ' \u00b7 orphan sections: ' + joinList(lldOrph) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
+      rowHtml('3 \u00b7 LLD \u2194 code', 'LLD \u2192 code', codeSecs, lldSecs,
+        'code \u2192 LLD', codeToLld, entries.length || null, null,
+        cm ? ('code_map.json \u00b7 ' + cCov + ' covered \u00b7 ' + cPart + ' partial \u00b7 ' + cMiss + ' missing \u00b7 ' +
+              figNum(noCode) + ' of ' + figNum(reqTotal) + ' requirements with no entry \u00b7 ' +
+              (entries.length - codeToLld) + ' of ' + entries.length + ' entries cite no LLD section') : 'code_map.json \u2014 not published yet') +
+      rowHtml('4 \u00b7 Testing \u2194 requirements', 'testing \u2192 reqs', tmc.covered, tmc.reqs_total,
+        'reqs \u2192 testing', tmc.covered, tmc.reqs_total, null,
         tm ? ('partial ' + figNum(tmc.partial) + ' \u00b7 none ' + figNum(tmc.none) + ' \u00b7 cases ' + figNum(tmc.cases_total) +
               ' \u00b7 mapped ' + figNum(tmc.cases_mapped) + ' \u00b7 orphans ' + figNum(tmc.orphan_cases) + ' \u00b7 test_map.json') : 'test_map.json \u2014 not published yet');
 

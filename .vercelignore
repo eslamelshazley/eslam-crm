@@ -5,7 +5,9 @@
 
 # Documentation and requirements
 docs/
-requirements.json
+# Anchored to the root on purpose: an unanchored `requirements.json` also matched
+# e2e/requirements.json and kept the published copy out of the deployment.
+/requirements.json
 FEATURES.md
 CHANGE-NOTE.md
 ARCHITECTURE.md

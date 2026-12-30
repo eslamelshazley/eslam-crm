@@ -1892,7 +1892,7 @@ function drawList(hostEl, opts) {
             + `<i data-t="last-update" title="${esc(tr('آخر تحديث'))}">${esc(fmt(lastUpdate))}</i>`
             + `</span>`;
         })()}
-        ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd" data-chip="dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
+        ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd" data-chip="dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}" data-chip="result"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
       </div>
       <div class="lcell lphone">${esc(l.phone_e164 || '')}</div>
       <div class="lcell lbox yes"><span class="lbox-lbl">رد</span><input type="checkbox" class="cb-yes" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome && ((l.inBatch || []).slice(-1)[0] || {}).outcome !== 'no_answer' ? 'checked' : ''}></div>

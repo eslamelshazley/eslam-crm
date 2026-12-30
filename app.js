@@ -1721,15 +1721,44 @@ async function renderSeller() {
   await loadSellerTab(sellerState.tab || 'batch');
 }
 
+/* 0174: a refusal carries code=<name> and, for a close, the blocking lead names in the
+   exception's detail. The sentence is still there for anything without a detail, so both
+   are read here: the code decides what the refusal means, the names fill the list, and the
+   message is the last fallback. */
+function refusalOf(error) {
+  const message = (error && (error.message || '')) || '';
+  const detail = (error && (error.details || error.detail)) || '';
+  let code = '';
+  let names = [];
+  if (detail) {
+    let obj = null;
+    try { obj = JSON.parse(detail); } catch (_) { obj = null; }
+    if (obj && typeof obj === 'object') {
+      code = obj.code || obj.refused || '';
+      names = obj.leads || obj.names || obj.lead_names || [];
+    } else {
+      const mc = /(?:code|refused)[=:]([a-z_]+)/i.exec(detail);
+      if (mc) code = mc[1];
+    }
+  }
+  if (!code) {
+    const mm = /refused:([a-z_]+)/i.exec(message);
+    if (mm) code = mm[1];
+  }
+  return { code, names: Array.isArray(names) ? names : [], message, detail };
+}
+
 async function pullBatch() {
   const btn = $('pull');
   if (btn) { btn.disabled = true; btn.textContent = 'بيسحب…'; }
   const { error } = await sb.rpc('pull_batch');
   if (error) {
-    const raw = error.message || '';
+    const ref = refusalOf(error);
+    const raw = ref.message;
     /* S-PIPE-01.R4: an open batch is the refusal the seller can act on, so it gets its own
-       sentence and code; anything else keeps the database's text. */
-    if (/batch_open/.test(raw)) {
+       sentence and code; anything else keeps the database's text. 0174 names the token
+       refused:pull_open_batch, and the older batch_open spelling stays readable. */
+    if (ref.code === 'pull_open_batch' || /batch_open|open_batch/.test(raw)) {
       toast(tr('اقفل السحبة الأول'), true, 'err.pull_open_batch');
       /* S-PIPE-01.R4: the way out of the refusal is the close, so the button offers it. */
       if (btn) {
@@ -3900,7 +3929,7 @@ async function saveAttempt() {
 
 /* LLD-1039: the refusal names the untouched leads, so the screen keeps them on display
    instead of losing them with the toast. */
-function showBlockingLeads(msg) {
+function showBlockingLeads(names, fallbackMsg) {
   const host = $('seller') || $('owner-body');
   if (!host) return;
   const pane = host.querySelector('.panel') || host;
@@ -3911,7 +3940,13 @@ function showBlockingLeads(msg) {
     box.setAttribute('data-t', 'blocking');
     pane.insertBefore(box, pane.firstChild);
   }
-  box.textContent = msg;
+  /* 0174: the names come from the refusal's detail; the sentence is the fallback */
+  const list = Array.isArray(names) ? names.filter(Boolean) : [];
+  if (list.length) {
+    box.innerHTML = `<b>${esc(tr('الليدز اللي مش متأهلة'))}</b><ul class="plain">${list.map((n) => `<li class="item">${esc(n)}</li>`).join('')}</ul>`;
+  } else {
+    box.textContent = fallbackMsg || '';
+  }
 }
 
 async function closeBatch() {
@@ -3919,10 +3954,12 @@ async function closeBatch() {
   if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
   if (error) {
-    /* close_batch refuses with «لسه فيه N ليد من غير نتيجة» and names them */
-    const open = /لسه فيه/.test(error.message || '');
-    toast(error.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : undefined);
-    if (open) showBlockingLeads(error.message);
+    /* 0174: close_batch carries code=close_open_leads and the blocking names in the detail,
+       and keeps its «لسه فيه» sentence byte for byte for a server without it */
+    const ref = refusalOf(error);
+    const open = ref.code === 'close_open_leads' || /لسه فيه/.test(ref.message);
+    toast(ref.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
+    if (open) showBlockingLeads(ref.names, ref.message);
     if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
     return;
   }

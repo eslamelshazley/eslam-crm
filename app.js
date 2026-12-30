@@ -1672,7 +1672,7 @@ function drawList(hostEl, opts) {
             .map((x) => `<span class="chip mini">${esc(x.name)}</span>`).join('');
           return mark + rest;
         })()}</span>
-        ${(l.pull_count || 0) > 1 ? `<span class="chip mini pulls" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
+        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
         ${(l.past_deal && l.past_deal.has_deal) ? `<span class="chip mini deal-before" data-chip="past-deal" title="${esc(tr('عمل ديل قبل كدا'))}">${esc(tr('ديل سابق'))}${l.past_deal.deal_count > 1 ? ' ×' + l.past_deal.deal_count : ''}</span>` : ''}
         ${l.closed_at ? `<span class="chip mini closed" data-chip="closed">${esc(tr('مقفول'))}</span>` : ''}
         ${l.is_dnc ? `<span class="chip mini dnc">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
@@ -9045,7 +9045,7 @@ async function drawDist(body) {
   const stName = (c) => (statuses.find((x) => x.code === c) || {}).name_ar || c || 'جديد';
 
   const { data: ls } = await sb.from('leads')
-    .select('id, full_name, phone_e164, project, owner_id, locked_until, attempt_count, is_dnc')
+    .select('id, full_name, phone_e164, project, owner_id, locked_until, attempt_count, is_dnc, pull_count')
     .eq('owner_id', chosen).order('full_name');
   /* 0612: ليدز الاختبار (اسمها بيبدأ بـ QA) مش بتظهر في شاشة التوزيع */
   const leads = (ls || []).filter((l) => !/^QA\s/i.test(l.full_name || ''));
@@ -9117,6 +9117,7 @@ async function drawDist(body) {
         <span class="chip mini${code === 'new' || code === 'no_answer' ? '' : ' ok'}">${esc(stName(code))}</span>
         ${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}
         ${locked ? '<span class="chip mini">مقفول</span>' : ''}
+        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
       </span>
     </label>`;
   }).join('');

@@ -5593,8 +5593,8 @@ async function drawLeadsAdminCampaign(body) {
       </div>
     </div>
     <div class="actions">
-      <button class="primary small" type="button" id="camp-route-sel">وزّع المختار</button>
-      <button class="ghost small" type="button" id="camp-route-all"${unassigned ? '' : ' disabled'}>وزّع الكل غير الموزع</button>
+      <button class="primary small" type="button" id="camp-route-sel" data-act="distribute">وزّع المختار</button>
+      <button class="ghost small" type="button" id="camp-route-all" data-act="distribute"${unassigned ? '' : ' disabled'}>وزّع الكل غير الموزع</button>
       <span class="tag" data-t="camp-left">${shown.length} ليد · فاضل <b>${unassigned}</b></span>
     </div>
   </div>

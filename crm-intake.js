@@ -800,6 +800,18 @@
         report.dnd = fr.blocked === undefined ? report.dnd : fr.blocked;
       }
 
+      /* O-IMPORT-01.R1 / LLD-1279: a campaign import attributes the campaign it
+         came from. leads.source_campaign_id exists (0081:376, and 0092:31 adds
+         it where it does not), and the first ticked campaign label is the
+         source. The function path leaves it null (0121:99 says so), which is the
+         database writer's side. */
+      var campId = null;
+      picked.forEach(function (id) {
+        if (campId) return;
+        var lb = (S.labels || []).filter(function (l) { return l.id === id; })[0];
+        if (lb && lb.kind === 'campaign') campId = id;
+      });
+
       var added = 0;
       if (!usedFn) {
       for (var i = 0; i < fresh.length; i += 200) {

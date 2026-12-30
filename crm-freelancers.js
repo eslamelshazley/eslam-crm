@@ -153,6 +153,7 @@
     'مستني': 'Waiting',
     'مش بيتغيروا من هنا.': 'cannot be changed here.',
     'مصدر الليد': 'Lead source seller',
+    'عمولة التيم ليدر': 'TL commission',
     'مصدر الليد والفريلانسر ثابتين': 'The source seller and the freelancer are fixed',
     'مفيش بيعات لسه.': 'No sales yet.',
     'مفيش بيعات للفريلانسر ده في الشهر ده.': 'No sales for this freelancer this month.',
@@ -280,8 +281,13 @@
     var lead = d.leads.get(s.lead_id) || {};
     var unit = d.units.get(s.unit_id) || null;
     var f = s.freelancer_id ? d.fl.get(s.freelancer_id) : null;
-    var net = Number(s.amount || 0) - Number(s.commission_closing || 0)
-            - Number(s.commission_source || 0) - Number(s.freelancer_commission || 0);
+    /* 0656: نفس شكل شاشة البيعة — بائع، TL، فريلانسر، والباقي للشركة من السيرفر.
+       الحساب المحلي بقى احتياطي بس لو net_to_company مش راجع. */
+    var net = (s.net_to_company === undefined || s.net_to_company === null)
+      ? Number(s.amount || 0) - Number(s.commission_closing || 0)
+        - Number(s.commission_tl || 0) - Number(s.freelancer_commission || 0)
+      : Number(s.net_to_company);
+    var tlPct = (s.split_pct_tl === undefined || s.split_pct_tl === null) ? null : Number(s.split_pct_tl);
     var wide = isWide();
     var canFix = wide || s.closing_seller_id === (S.me && S.me.id) || lead.owner_id === (S.me && S.me.id);
     return '' +
@@ -291,12 +297,11 @@
         '<td>' + esc(unit ? (unit.code || unit.title || '') : '—') + '</td>' +
         '<td data-t="amount"' + LTR() + '>' + money(s.amount) + '</td>' +
         '<td>' + esc(sellerName(s.closing_seller_id)) + '</td>' +
-        '<td data-t="source-seller">' + esc(sellerName(s.source_seller_id)) + '</td>' +
-        '<td data-t="split"' + LTR() + '>' + pct(s.split_pct_closing) + ' / ' + pct(s.split_pct_source) + '</td>' +
-        '<td' + LTR() + '>' + money(s.commission_closing) + '</td>' +
-        '<td' + LTR() + '>' + money(s.commission_source) + '</td>' +
+        '<td data-t="split"' + LTR() + '>' + pct(s.split_pct_closing) + (tlPct === null ? '' : ' / ' + pct(tlPct)) + '</td>' +
+        '<td data-t="closer-commission"' + LTR() + '>' + money(s.commission_closing) + '</td>' +
+        '<td data-t="tl-commission"' + LTR() + '>' + (tlPct === null ? '—' : money(s.commission_tl)) + '</td>' +
         '<td>' + (f ? esc(f.name) : '—') + '</td>' +
-        '<td data-t="freelancer-commission"' + LTR() + '>' + money(s.freelancer_commission) + '</td>' +
+        '<td data-t="freelancer-commission"' + LTR() + '>' + (Number(s.freelancer_commission || 0) > 0 ? money(s.freelancer_commission) : '—') + '</td>' +
         '<td data-t="net-company"' + LTR() + '>' + money(net) + '</td>' +
         '<td>' + (canFix ? '<button type="button" class="ghost small" data-act="fix" data-testid="deal-edit" data-sale="' + esc(s.id) + '">' + T('تعديل') + '</button>' : '') + '</td>' +
       '</tr>';
@@ -358,7 +363,7 @@
         '<div class="tag">' + T('عمولات فريلانسرز') + ' <b>' + money(flTotal) + '</b></div></div>' +
         '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
           '<th>' + T('التاريخ') + '</th><th>' + T('العميل') + '</th><th>' + T('الوحدة') + '</th><th>' + T('القيمة') + '</th><th>' + T('اللي قفل') + '</th>' +
-          '<th>' + T('مصدر الليد') + '</th><th>' + T('النسبة') + '</th><th>' + T('عمولة اللي قفل') + '</th><th>' + T('عمولة المصدر') + '</th>' +
+          '<th>' + T('النسبة') + '</th><th>' + T('عمولة اللي قفل') + '</th><th>' + T('عمولة التيم ليدر') + '</th>' +
           '<th>' + T('الفريلانسر') + '</th><th>' + T('عمولة الفريلانسر') + '</th><th>' + T('الباقي للشركة') + '</th><th></th>' +
         '</tr></thead><tbody>' +
         d.sales.map(function (s) { return closedRow(s, d); }).join('') +

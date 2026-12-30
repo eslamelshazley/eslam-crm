@@ -824,6 +824,7 @@
             project: r.project || null,
             list_id: listId,
             source_text: listName,
+            source_campaign_id: campId,
             case_owner_id: S.me.id
           };
         });

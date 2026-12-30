@@ -2036,7 +2036,11 @@ function drawList(hostEl, opts) {
       <label for="sale-amount-${i}">قيمة البيع</label>
       <input id="sale-amount-${i}" type="number" min="1" step="0.01" inputmode="decimal">
       ${isCompanyWide() ? `<label for="sale-split-${i}">نسبة اللي قفل (%)</label>
-      <input id="sale-split-${i}" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="100">` : ''}
+      <!-- 0653: «نسبة اللي قفل» سعر مش حصة: النسبة بتتحسب على سعر البيعة
+           (0.5% للسيلز، 0.2% للتيم ليدر، 1% للفريلانسر)، فالقيمة الافتراضية
+           0.5 مش 100 — 100 معناها إن اللي قفل ياخد البيعة كلها. -->
+      <input id="sale-split-${i}" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="0.5">
+      <p class="muted">% من سعر البيعة</p>` : ''}
       ${(fls || []).length ? `<label for="sale-fl-${i}">فريلانسر (اختياري)</label>
       <select id="sale-fl-${i}"><option value="">بدون</option>${(fls || []).map((f) => `<option value="${f.id}">${esc(f.name)} · ${f.term_kind === 'pct' ? f.term_value + '%' : money(f.term_value)}</option>`).join('')}</select>` : ''}
       <div class="actions"><button class="primary small" type="button" data-salesave="${i}" data-testid="deal-create">سجّل البيعة</button></div>
@@ -2056,7 +2060,7 @@ function drawList(hostEl, opts) {
     const { data, error } = await sb.rpc('crm_create_sale', {
       p_lead_id: lead.id,
       p_amount: amount,
-      p_split_pct_closing: splitEl ? Number(splitEl.value || 100) : 100,
+      p_split_pct_closing: splitEl ? Number(splitEl.value || 0.5) : 0.5,
       p_freelancer_id: flEl && flEl.value ? flEl.value : null,
     });
     b.disabled = false; b.textContent = 'سجّل البيعة';

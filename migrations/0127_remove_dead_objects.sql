@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0127_remove_dead_objects.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: removes the two functions in migrations/ that no LLD rule names and
 -- that no code calls: crm_resale_interests and crm_delete_client_deal. The third dead
 -- object, the policy_backup table, is in the file but commented out, because dropping

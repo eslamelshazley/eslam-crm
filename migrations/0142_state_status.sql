@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0142_state_status.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the index the design names on `lead_state` and neither the live
 -- database nor 0138 carries.
 --   LLD-298  state_status  lead_state (status_code, updated_at)

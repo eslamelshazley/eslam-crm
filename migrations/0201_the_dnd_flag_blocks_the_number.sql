@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0201_the_dnd_flag_blocks_the_number.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: two halves of the DND flag on the save.
 --   1. When a save ticks DND, the number goes into suppression as well as the lead
 --      carrying the flag. Before this the flag took that one lead out of the pool and

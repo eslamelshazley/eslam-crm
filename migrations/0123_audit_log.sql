@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0123_audit_log.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: writes the distribution log's table down. O-AUDIT-04.R1 is answered by
 -- `public.audit_log` with `action = 'distribution'`, not by a table of its own, and the
 -- design names that table in five places (LLD-006, LLD-236/240, LLD-308, LLD-414,

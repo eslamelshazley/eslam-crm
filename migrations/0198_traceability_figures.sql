@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0198_traceability_figures.sql
 --
--- Status: new, not applied. Numbered after 0197, the highest in the tree at 5df1a77;
+-- Status: applied on live, 2026-12-31.
 -- 0196 and 0197 are the database branch's, and 0196 was taken before this file existed.
 --
 -- What it does

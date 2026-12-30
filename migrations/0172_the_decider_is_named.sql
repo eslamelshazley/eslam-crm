@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0172_the_decider_is_named.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   crm_decide_request records the decider's id and now records their name with it,

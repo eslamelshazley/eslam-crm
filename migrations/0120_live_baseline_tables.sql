@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0120_live_baseline_tables.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: writes down the tables and columns that are running in the project and appear in no file in this repository, so a migration can cite them and a reader can see the shape the functions are written against.
 -- Schema change: create-if-not-exists only. On the live project every statement here is a no-op; nothing is dropped, altered or backfilled.
 -- Design link: LLD-007 to LLD-021 (2.3, tables column by column), LLD-023 (2.5, migrations).

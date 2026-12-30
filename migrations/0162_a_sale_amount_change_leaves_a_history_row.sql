@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0162_a_sale_amount_change_leaves_a_history_row.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the sale's split history gains the two amounts, and a recompute writes
 -- a row.
 --   LLD-005  crm_update_sale recomputes both commissions from a new amount (0114:236-237)

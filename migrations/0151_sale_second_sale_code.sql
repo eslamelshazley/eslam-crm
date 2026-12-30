@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0151_sale_second_sale_code.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the sale path refuses a second sale with a code instead of a
 -- sentence, the way 0149 made the save path raise its four.
 --   LLD-469  `second_sale` — «فيه بيعة متسجلة على الليد ده» (S-DEAL-01.R1)

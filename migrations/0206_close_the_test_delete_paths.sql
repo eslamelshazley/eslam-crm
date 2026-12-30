@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0206_close_the_test_delete_paths.sql
 --
--- Status: applied to the live project on 2026-12-31.
+-- Status: applied on live, 2026-12-31.
 --
 -- Owner's rule, 2026-12-31: nothing may permanently delete a lead, and a signed-in user
 -- must not be able to call a function that does. Three functions on the database delete

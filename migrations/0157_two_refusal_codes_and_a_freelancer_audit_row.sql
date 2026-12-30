@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0157_two_refusal_codes_and_a_freelancer_audit_row.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: two small bodies, one change each.
 --   LLD-1017  crm_void_attempt refuses another seller's attempt and one older than two
 --             minutes with plain codes ('not_yours', 'too_late'). The design's 4.11 and

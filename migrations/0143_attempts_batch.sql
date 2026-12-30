@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0143_attempts_batch.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the index the design names on `attempts` and neither the live database
 -- nor 0138 carries.
 --   LLD-301  attempts_batch  attempts (batch_id) where batch_id is not null

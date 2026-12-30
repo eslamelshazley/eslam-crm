@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0189_the_not_yours_family_is_split.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Splits the not_yours collapse of 0187/0188 into the distinct refusals it had

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0158_the_pool_view_and_the_english_status_name.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: two schema objects, one change each.
 --   LLD-077  `lead_pool` redefined: the live view filters `locked_until` and a literal
 --            list of seven statuses and reads neither `pool_clock_at` nor

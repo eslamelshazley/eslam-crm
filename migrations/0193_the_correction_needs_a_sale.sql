@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0193_the_correction_needs_a_sale.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   crm_update_sale refuses with sale_required when the sale it was handed does not

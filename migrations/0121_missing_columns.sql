@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0121_missing_columns.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: adds the columns the design specifies and the live database does not have, one `alter table ... add column if not exists` each, with the rule that needs it and what the table carries today instead.
 -- Schema change: additive only. No drop, no rename, no type change, no backfill except where a comment says so, and nothing here reads or rewrites an existing column.
 -- Design link: LLD-007 to LLD-021 (2.3, tables column by column) and the rule ids each comment names.

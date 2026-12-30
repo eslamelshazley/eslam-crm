@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0136_live_read_policies_leads_and_audit.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: restores the three live read policies a rebuilt database was missing,
 -- with live's own predicates and nothing better:
 --   1. leads_read      on leads:     can_view_lead(id)

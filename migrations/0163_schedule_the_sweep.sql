@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0163_schedule_the_sweep.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: puts crm_pool_sweep on the database's own clock.
 --   LLD-004  nothing in the tree schedules it (0081:48 only creates the pg_cron
 --            extension), so a lead whose private pool window has passed is returned to

@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0181_the_pool_comes_in_buckets.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Adds the buckets tab the distribution screen reads. The design routes it through

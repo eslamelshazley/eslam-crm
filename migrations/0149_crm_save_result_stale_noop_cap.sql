@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0149_crm_save_result_stale_noop_cap.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: gives the save the three guards the design's 4.8 specifies and the
 -- live function does not have, in one replacement of one function.
 --   LLD-025  `crm_save_result` takes `p_expected_updated_at timestamptz` and refuses

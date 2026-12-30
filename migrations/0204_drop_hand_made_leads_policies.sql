@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0204_drop_hand_made_leads_policies.sql
 --
--- Status: applied to the live project on 2026-12-31.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does: drops the four policies on public.leads that were made by hand on the live
 -- project and that no file in this repository writes: leads_delete, leads_update,

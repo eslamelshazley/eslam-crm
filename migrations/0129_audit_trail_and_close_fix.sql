@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0129_audit_trail_and_close_fix.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- Depends on: 0121, for the four lead_events columns the trail writes - field,
 --   old_value, new_value and reason. 0121 adds them and runs second in the apply
 --   plan, long before this file. Applied on its own this file creates cleanly and

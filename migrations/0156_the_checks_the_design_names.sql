@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0156_the_checks_the_design_names.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the closed sets, the non-negatives and the lengths the design's
 -- column tables state and no migration carries. One block per id.
 --

@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0167_the_remaining_policies.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   The policies 3.2.5 and 3.2.3 still state and the live database does not: the

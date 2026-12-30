@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0191_the_event_table_and_the_amount_check.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   1. Creates notification_events, the table 3.2.4 and LLD-950/953 describe: one row

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0160_the_sweep_in_one_pass.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the pool sweep stops calling the release once per lead, the release
 -- gains the set-based form the sweep needs, and settings.pool_days is finally read.
 --   LLD-002  settings.pool_days is added at 0121:28 but never read; the pool window is

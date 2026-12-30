@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0131_pull_batch_load_cap.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: pull_batch refuses when the seller is at their load cap, the way
 -- crm_claim_leads and crm_distribute already do (S-PIPE-01.R7, O-DIST-06.R1, D5).
 -- Schema change: one function replaced. No table, no column, no data.

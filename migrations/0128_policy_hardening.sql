@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0128_policy_hardening.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: fixes the five policies the reverse map found wrong as written, adds
 -- the two storage policies the cil bucket never had (update and delete) and makes the
 -- two existing ones deny a malformed path instead of raising on it, and stops a team

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0200_result_routing_takes_the_flag.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: gives crm_lead_result_routing the crm.internal flag its own leads writes
 -- need. guard_lead_update refuses any change to leads.owner_id unless public.internal()
 -- is on, and the routing is called by a seller, so on the chain as it stands every

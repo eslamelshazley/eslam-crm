@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0125_recovered_live_objects.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: writes down six objects the app calls on its main paths and that no
 -- file in this repository defined: pull_batch, close_batch, crm_void_attempt,
 -- crm_return_to_pool, crm_route_leads and the lead_pool view. Without them the

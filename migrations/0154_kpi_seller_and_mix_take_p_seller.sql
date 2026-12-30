@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0154_kpi_seller_and_mix_take_p_seller.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the two KPI readers accept the argument the screen actually sends,
 -- so the figures come from the function instead of the fallback arithmetic.
 --   LLD-573  each figure a screen paints comes from one function, and each is the

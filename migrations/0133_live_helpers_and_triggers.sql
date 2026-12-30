@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0133_live_helpers_and_triggers.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: writes down the 39 functions that run on the live database and appear in
 -- no file in this repository: the role and scope helpers everything else calls
 -- (my_role, is_owner, is_team_lead, is_head_of_sales, crm_is_owner, crm_is_boss,

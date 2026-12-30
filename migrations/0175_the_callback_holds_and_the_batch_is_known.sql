@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0175_the_callback_holds_and_the_batch_is_known.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Two rules that depend on something the code was not reading: the sweep now leaves

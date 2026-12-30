@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0188_every_token_is_a_refusal.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   1. The second half of the refusal sweep: the plain tokens and English sentences

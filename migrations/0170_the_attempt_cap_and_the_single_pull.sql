@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0170_the_attempt_cap_and_the_single_pull.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Two guards on the paths a seller drives: a pull takes only a lead that is in the

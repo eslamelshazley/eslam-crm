@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0190_the_last_arabic_line.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   crm_delete_client_deal still carries two Arabic refusals in 0102b:197 and :201.

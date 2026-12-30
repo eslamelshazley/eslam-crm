@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0176_a_cap_is_a_number_between.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   profiles.load_cap has no bounds, so a cap of 0 or 5000 saves and then either

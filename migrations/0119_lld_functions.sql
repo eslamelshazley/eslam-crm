@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0119_lld_functions.sql
 -- Applied: not applied yet — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- Requirements: the ones each function's LLD section names, quoted in its block.
 -- What it does: the server functions docs/LLD.md section 4 specifies that neither the repository nor the live database has. Functions only: no table, no column, no policy and no existing function is touched.
 -- Schema change: no.

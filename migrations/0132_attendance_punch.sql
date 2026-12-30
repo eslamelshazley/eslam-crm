@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0132_attendance_punch.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: writes down the two functions the attendance screen punches through,
 -- crm_attendance_punch and crm_attendance_punch_legacy, recovered verbatim from the live
 -- catalogue with pg_get_functiondef. Neither is in any file in this repository.

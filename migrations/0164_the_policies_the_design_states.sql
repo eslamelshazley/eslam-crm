@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0164_the_policies_the_design_states.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the row-level policies where the live predicate and the design's 3.2
 -- table disagree. Each block names the row it closes and quotes the predicate it
 -- replaces. Permissive policies are OR-ed, so where the design's predicate is narrower

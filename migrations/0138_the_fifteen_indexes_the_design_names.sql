@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0138_the_fifteen_indexes_the_design_names.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the indexes the design names in LLD-286 to LLD-311 that no migration
 -- creates. Fifteen design items, seventeen index definitions, because LLD-290 names
 -- three shapes for the data page.

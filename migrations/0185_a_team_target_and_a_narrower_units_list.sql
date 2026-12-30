@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0185_a_team_target_and_a_narrower_units_list.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   1. crm_target_upsert accepts a team scope and stores the target against the team

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0155_crm_lead_page_batches_worked_left.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the worked and left figures on the manager's batches tab, computed
 -- from the joins the rule names instead of from batch_leads.closed_at alone.
 --   LLD-505  a batch's pool count is its leads joined to `suppression` and

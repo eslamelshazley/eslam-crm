@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0141_retention_seed.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: seeds the `retention_policy` rows the design's retention table names
 -- and 0115 left out. 0115:89-90 seeds four tables — audit_log 36, lead_events 36,
 -- ops_faults 12, backup_jobs 24 — and nothing else, so the purge reads a policy for

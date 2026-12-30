@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0122_backfill.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: makes two new columns say the truth about rows that already exist (attempts.voided from voided_at, the six meeting details from the meetings.result blob), and switches crm_lead_result_routing from a literal list of statuses onto lead_status.behaviour.
 -- Schema change: two columns on attempts (additive), then data. No delete, no drop, no rename, no type change.
 -- Design link: LLD-046 (attempts.voided), LLD-036 (the meeting detail backfill), LLD-898 and LLD-046's routing rule, D4.

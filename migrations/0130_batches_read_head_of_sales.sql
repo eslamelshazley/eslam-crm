@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0130_batches_read_head_of_sales.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: widens one policy so the head of sales can read batches at all.
 -- Schema change: one select policy replaced on public.batches. No table, no column, no
 -- data, and no other policy touched.

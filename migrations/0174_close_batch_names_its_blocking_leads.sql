@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0174_close_batch_names_its_blocking_leads.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Three things in the batch family:

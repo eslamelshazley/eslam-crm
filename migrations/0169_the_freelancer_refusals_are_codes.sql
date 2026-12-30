@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0169_the_freelancer_refusals_are_codes.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Five freelancer money functions refused with Arabic sentences. The design gives

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0140_leads_full_name_length.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: adds the length check the design puts on `leads.full_name`.
 --   LLD-078  `length(btrim(full_name)) between 1 and 120`
 -- Live today: `leads.full_name` is text with no check at all (0081:74), so a lead

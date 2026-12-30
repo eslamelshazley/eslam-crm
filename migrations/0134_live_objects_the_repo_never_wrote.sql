@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0134_live_objects_the_repo_never_wrote.sql
--- Status: new, not applied
+-- Status: not applied to live, 2026-12-31: every trigger and policy it creates already exists there. It is a rebuild file.
 -- What it does: the three things a rebuilt database was still missing after 0133,
 -- all of them records of what runs live rather than decisions:
 --   1. the twenty triggers that exist on the live database and in no file in this

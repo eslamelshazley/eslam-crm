@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0139_batch_leads_result.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: adds `batch_leads.result`, the column the close writes each lead's
 -- result into, with its foreign key to `lead_status(code)`.
 --   LLD-048  `batch_leads.result` — the column the close and the worked check read

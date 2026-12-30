@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0166_the_import_gate_is_staff.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Rewrites crm_import_rows with one change: the caller gate is is_staff()

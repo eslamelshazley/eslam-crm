@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0179_the_lead_takes_its_audit_rows_and_the_pull_respects_the_cap.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   1. The retention pass now deletes the audit rows that hang off a purged lead in the

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0199_settings_seed.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: inserts the one row the settings table is built around, id 1, so a
 -- rebuilt chain comes up with the row live has. Without it every read of settings
 -- returns nothing: 0167's settings_read is LLD-408, app.js:998 reads the office

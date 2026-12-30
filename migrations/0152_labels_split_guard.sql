@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0152_labels_split_guard.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: refuses a forced write to a label's distribution with the code the
 -- screen already shows, and lets the two roles the design gives the labels screen
 -- reach it.

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0203_reassign_previews_and_refuses.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: crm_reassign gains p_preview and stops skipping silently.
 --   1. p_preview boolean default false. With p_preview = true the function checks scope
 --      and ownership, returns the count it would move and the ids, and stops before

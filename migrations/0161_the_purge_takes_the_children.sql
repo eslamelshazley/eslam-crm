@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0161_the_purge_takes_the_children.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the retention purge removes the rows that hang off a purged lead,
 -- counts them, and says so in its report.
 --   LLD-1204  crm_purge_retention deletes each table named in retention_policy past its

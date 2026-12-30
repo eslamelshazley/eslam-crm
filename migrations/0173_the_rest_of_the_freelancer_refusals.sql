@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0173_the_rest_of_the_freelancer_refusals.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   The other four sentences the design lists as codes in the freelancer money

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0159_crm_route_leads_through_claim.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: routing stops writing the owner itself.
 --   LLD-001   pull_batch and crm_route_leads still write owner_id themselves, which
 --             0125:22 records as pending stage 1. pull_batch was moved onto

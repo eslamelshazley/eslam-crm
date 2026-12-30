@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0184_a_hand_add_says_so.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   A hand-added lead with no source now records the system string «إدخال يدوي» in

@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0192_the_sale_field_trail.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Adds the fourth field-audit trigger. 0129:158 put the trail on leads, lead_state

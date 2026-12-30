@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0146_broadcast_recipients_read_at.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: lets a recipient mark a broadcast read, and lets them change nothing
 -- else on the row.
 --   LLD-390  `broadcast_recipients` update: `user_id = auth.uid()` — the `read_at`

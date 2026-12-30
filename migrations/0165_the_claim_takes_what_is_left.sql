@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0165_the_claim_takes_what_is_left.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Rewrites the three functions every ownership write goes through, so that the

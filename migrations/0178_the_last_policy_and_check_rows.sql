@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0178_the_last_policy_and_check_rows.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Five small rows that are one line each: two tables readable by anyone including

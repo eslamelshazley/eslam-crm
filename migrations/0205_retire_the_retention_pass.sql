@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0205_retire_the_retention_pass.sql
 --
--- Status: applied to the live project on 2026-12-31.
+-- Status: applied on live, 2026-12-31.
 --
 -- Owner's rule, 2026-12-31: nothing may permanently delete a lead.
 --

@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0186_the_resale_code_is_assigned.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   resale_units.code is nullable text with a format check and nothing that writes it,

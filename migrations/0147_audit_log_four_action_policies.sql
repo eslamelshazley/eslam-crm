@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0147_audit_log_four_action_policies.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: replaces the one owner-wide read policy on `audit_log` with the four
 -- the design names, one per `action`.
 --   LLD-426  0124 replaces it with the four below, one per `action`; the settings log's

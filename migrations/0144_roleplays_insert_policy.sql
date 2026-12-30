@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0144_roleplays_insert_policy.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: adds the insert policy `roleplays` never had.
 --   LLD-350  `roleplays` insert: `author_id = auth.uid()` and `can_view_lead(lead_id)`
 --             (S-LEAD-18.R1, S-LEAD-18.R3, S-LEAD-18.R4)

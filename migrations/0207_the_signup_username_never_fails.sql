@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0207_the_signup_username_never_fails.sql
 --
--- Status: applied to the live project on 2026-12-31.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does: makes public.handle_new_user unable to fail on the username format. The
 -- trigger copied the email's local part straight into profiles.username, and 0156 added

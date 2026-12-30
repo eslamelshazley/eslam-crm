@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0148_resale_bucket_policies.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the three policies the design gives the `resale` bucket.
 --   LLD-448   the bucket row itself: public read, an authenticated insert, and a
 --             delete for the lister or staff (S-RESALE-02.R2)

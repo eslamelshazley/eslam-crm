@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0183_the_pool_index_is_the_designs.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Replaces the pool index with the one the design names: entered_at desc, id desc,

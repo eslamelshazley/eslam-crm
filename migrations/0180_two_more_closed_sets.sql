@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0180_two_more_closed_sets.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   The read LLD-038 asks for: the tree against 0156's nineteen checks. Every

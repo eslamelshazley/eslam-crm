@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0081b_live_helper_functions.sql
--- Status: new (part of the rebuild baseline)
+-- Status: not applied to live, 2026-12-31: the baseline that live already is. Applying it to a populated database stops at the first create table, so it defines the starting point rather than changing it.
 -- What it does: the ten role and scope helper functions the repository's own
 -- migrations call before 0133 creates them. Bodies are verbatim from the live
 -- catalogue, the same text 0133 carries, so 0133's create or replace re-creates

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0135_three_live_read_policies.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the three read policies that exist on the live database and in no
 -- file in this repository, written with the predicates the owner set rather than the
 -- ones live carries.

@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0168_the_scope_narrows_to_a_seller.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Rewrites crm_lead_page with one change: p_scope_id narrows a team scope, and a

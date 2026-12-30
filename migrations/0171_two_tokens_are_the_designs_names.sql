@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0171_two_tokens_are_the_designs_names.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   pull_batch's refusal for a pull while a batch is open carried the token

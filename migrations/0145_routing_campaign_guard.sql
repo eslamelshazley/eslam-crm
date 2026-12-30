@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0145_routing_campaign_guard.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: splits `routing` into the two things the design says it carries —
 -- a label's shares, which a team lead and above may change, and a campaign's mode,
 -- priority and caps, which are the head of sales' and the owner's.

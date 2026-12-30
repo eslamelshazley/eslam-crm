@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0177_the_callback_check_waits_and_one_more_code.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   1. LLD-103's check on lead_state becomes a deferred constraint trigger instead of

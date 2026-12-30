@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0182_schedule_the_retention_pass.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: not applied, retired on 2026-12-31: the owner's rule is that nothing may delete a lead, and this file put the retention pass on the clock.
 --
 -- What it does
 --   Puts crm_purge_retention on the database's clock, monthly. The retention policy

@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0197_the_test_objects_and_the_owner_guard.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   1. Drops the permission matrix's test objects, pm_results and pm(), so a deploy

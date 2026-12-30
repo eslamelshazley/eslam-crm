@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0194_the_rates_and_the_days_summary.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   1. The three settings rates become numeric(5,2), the type every other percentage

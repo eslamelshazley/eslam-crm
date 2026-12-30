@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0124_sale_closing_seller_and_label_delete.sql
 -- Applied: not applied — written 2026-12-30, waiting on the owner.
--- Status: pending deploy
+-- Status: applied on live, 2026-12-31.
 -- What it does: two server gaps that stopped a screen from doing its rule.
 --   1. crm_update_sale gains p_closing_seller, the one party column S-DEAL-02.R1 lets a
 --      correction move. 0094 wrote the function without it, so the closed-deals form

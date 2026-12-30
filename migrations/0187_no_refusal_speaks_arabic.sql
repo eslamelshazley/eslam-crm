@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0187_no_refusal_speaks_arabic.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Every function that raised an Arabic sentence now raises `refused:<code>`. This is

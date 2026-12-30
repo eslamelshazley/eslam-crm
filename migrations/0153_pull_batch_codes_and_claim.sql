@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0153_pull_batch_codes_and_claim.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: one replacement of pull_batch, three marked changes, plus the one
 -- guard in crm_claim_leads that makes the second of them possible.
 --   LLD-1001  a refused pull carries a code, so the screen can put it in #toast's

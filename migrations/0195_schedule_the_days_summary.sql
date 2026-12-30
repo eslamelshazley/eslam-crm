@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0195_schedule_the_days_summary.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied on live, 2026-12-31.
 --
 -- What it does
 --   Puts crm_ops_summary on the database's clock, once a day before the working day,

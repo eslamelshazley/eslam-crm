@@ -1,5 +1,6 @@
 -- 0081 - the live schema the repository's migrations sit on top of
 --
+-- Status: not applied to live, 2026-12-31: the baseline that live already is. Applying it to a populated database stops at the first create table, so it defines the starting point rather than changing it.
 -- What this is: the structure of the live project's public schema as the catalogue
 -- reports it on 2026-12-30 - tables, columns, defaults, primary keys, uniques, checks,
 -- foreign keys, indexes, sequences, row level security and grants. Read from

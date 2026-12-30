@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0137_attendance_read_head_of_sales.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: adds the head-of-sales clause to attendance_read. The policy live
 -- carries - and 0134 reproduced - admits the person themself, the owner, and the team
 -- lead of that person, and nobody else. The permission matrix (requirements.json,

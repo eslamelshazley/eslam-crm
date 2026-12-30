@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0202_the_answered_count_joins_the_batch.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: crm_kpi_seller's `answered` was "distinct leads the seller called with
 -- an outcome other than no_answer" over every attempt in the range, with no join to the
 -- pulled set in the same query. A lead the seller called but was never handed cannot be

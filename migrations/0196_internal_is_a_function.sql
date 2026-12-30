@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 0196_internal_is_a_function.sql
 --
--- Status: applied to the live project on 2026-12-31.
+-- Status: applied on live, 2026-12-31.
 --
 -- Changed on 2026-12-31, before it was applied anywhere: the live project carries two
 -- hand-made insert policies on leads, leads_insert and leads_insert_hos, that no file in

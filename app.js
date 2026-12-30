@@ -2234,13 +2234,19 @@ function drawList(hostEl, opts) {
      مابيلمسش الحالة ولا الملكية، ولو مش موجود بنرجع للطريق القديم. */
   el.querySelectorAll('input[id^="dnc-"]').forEach((box) => {
     const i = Number(box.id.split('dnc-')[1]);
-    box.addEventListener('change', async () => {
+    box.addEventListener('change', () => {
       const lead = (sellerState.leads || [])[i];
       if (!lead) return;
       const want = box.checked;
+      const wasDnc = !!lead.is_dnc;
+      const wasReason = lead.dnc_reason || null;
       const sel = $('f-status-' + i);
       const status = (sel && sel.value) || (lead.state || {}).status_code || 'new';
       const reason = want ? ((statuses.find((x) => x.code === status) || {}).name_ar || status) : null;
+      /* 0644: خط الأساس بيتحرك مع الضغطة نفسها، مش بعد ما النداء يرجع */
+      lead.is_dnc = want;
+      lead.dnc_reason = reason;
+      notePanelWrite(lead.id, (async () => {
       box.disabled = true;
       try {
         let ok = false;
@@ -2255,8 +2261,6 @@ function drawList(hostEl, opts) {
           if (!r2.error && r2.data && r2.data.ok) ok = true; else err = r2.error || new Error('rpc');
         } else err = r.error || new Error('rpc');
         if (!ok) throw err || new Error('rpc');
-        lead.is_dnc = want;
-        lead.dnc_reason = reason;
         /* 0638: الصف لازم يورّي الشرائح الجديدة على طول — قبل كده الشريحة مكانتش
            بتتغير غير لما القايمة تترسم من جديد */
         try {
@@ -2272,8 +2276,11 @@ function drawList(hostEl, opts) {
         toast(want ? 'اتسجل: DND' : 'اتسجل: شيلنا DND');
       } catch (e) {
         box.checked = !want;
+        lead.is_dnc = wasDnc;
+        lead.dnc_reason = wasReason;
         toast((e && e.message) || 'مش عارف أحفظ DND', true);
       } finally { box.disabled = false; }
+      })());
     });
   });
 
@@ -2478,8 +2485,7 @@ function drawList(hostEl, opts) {
   for (let ci = 0; ci < (sellerState.leads || []).length; ci++) bindCilBox(ci);
   signCilThumbs(el);
 
-  el.querySelectorAll('[id^="m-done-"]').forEach((cb) => {
-    cb.addEventListener('change', async () => {
+  const runMeetDone = async (cb) => {
       const i = Number(cb.id.split('m-done-')[1]);
       const lead = (sellerState.leads || [])[i];
       const want = cb.checked;
@@ -2502,6 +2508,13 @@ function drawList(hostEl, opts) {
         chip.classList.toggle('ok', want);
       }
       toast(want ? 'الميتنج اتسجل تم، وتفاصيله اتفتحت' : 'الميتنج رجع لسه، وتفاصيله اتقفلت');
+  };
+  el.querySelectorAll('[id^="m-done-"]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const i0 = Number(cb.id.split('m-done-')[1]);
+      const l0 = (sellerState.leads || [])[i0];
+      const p = runMeetDone(cb);
+      if (l0) notePanelWrite(l0.id, p);
     });
   });
   el.querySelectorAll('.ldetail').forEach((d) => snapPanel(Number(d.id.slice(4))));
@@ -2514,21 +2527,30 @@ function drawList(hostEl, opts) {
     if (dv) box.value = dv;
     box.addEventListener('input', () => draftSet(k, box.value));
   });
-  el.querySelectorAll('[data-fnote]').forEach((b) => b.addEventListener('click', async () => {
+  const runFnoteSave = async (b) => {
     const i = Number(b.dataset.fnote);
     const lead = sellerState.leads[i];
     const box = $('f-fnote-' + i);
     if (!lead || !box) return;
     const val = box.value.trim();
+    const wasNote = lead.future_note || null;
     b.disabled = true;
     const { error } = await sb.from('leads').update({ future_note: val || null }).eq('id', lead.id);
     b.disabled = false;
-    if (error) return toast(error.message, true);
+    if (error) { lead.future_note = wasNote; return toast(error.message, true); }
     lead.future_note = val || null;
     box.dataset.painted = box.value;
     clearUnsaved(lead.id, 'note');
     draftClear(noteDraftKey(lead.id));
     toast('النوت اتحفظ');
+  };
+  el.querySelectorAll('[data-fnote]').forEach((b) => b.addEventListener('click', () => {
+    const i0 = Number(b.dataset.fnote);
+    const l0 = sellerState.leads[i0];
+    const box0 = $('f-fnote-' + i0);
+    if (l0 && box0) l0.future_note = box0.value.trim() || null;   /* خط الأساس مع الضغطة */
+    const p = runFnoteSave(b);
+    if (l0) notePanelWrite(l0.id, p);
   }));
   const closeBtn = $('close');
   if (closeBtn) closeBtn.addEventListener('click', closeBatch);
@@ -2647,6 +2669,27 @@ const SAVE_FIELDS = [
   { id: 'dnc-', kind: 'bool', get: (l) => !!l.is_dnc },
 ];
 
+/* 0644: أي كونترول بيكتب لوحده (DND، «الميتنج تم»، زرار النوت) بيسجّل وعده هنا،
+   والحفظة بتستناه قبل ما تقارن. من غير كده ضغطة «سجّل» سريعة بعد ضغطة DND بتشوف
+   المربع اتعلّم والليد لسه بالقيمة القديمة، فتحسبها تغيير وتسجّل محاولة وترجّع
+   الليد البول ورا حظر لسه اتحفظ. */
+const panelWrites = new Map();
+function notePanelWrite(leadId, p) {
+  if (!leadId || !p) return p;
+  const prev = panelWrites.get(leadId);
+  const chain = prev ? Promise.allSettled([prev, p]).then(() => {}) : Promise.resolve(p).catch(() => {});
+  panelWrites.set(leadId, chain);
+  const done = () => { if (panelWrites.get(leadId) === chain) panelWrites.delete(leadId); };
+  chain.then(done, done);
+  return p;
+}
+async function awaitPanelWrites(leadId) {
+  const p = panelWrites.get(leadId);
+  if (!p) return;
+  /* سقف 8 ثواني: الشبكة الوقفة ما تعلّقش الحفظة */
+  await Promise.race([p, new Promise((r) => setTimeout(r, 8000))]);
+}
+
 /* 0639: الحفظة الفاضية. «سجّل» من غير أي تغيير مكانتش حفظة — كانت بتسجّل
    نتيجة «جديد» والنتيجة دي بترجّع الليد البول، فالسيلز بيخسر ليده بضغطة
    مالهاش لازمة. الحفظة الفاضية بقت مابتعملش حاجة: مفيش محاولة، مفيش كتابة
@@ -2681,6 +2724,8 @@ async function saveLead(i, btn) {
   const lead = sellerState.leads[i];
   /* 0587: الحفظ مش مشروط بوجود سحبة مفتوحة — كان بيرجع من غير ما يعمل حاجة */
   if (!lead) return;
+  /* 0644: بنستنى أي كتابة طايرة على البانل قبل ما نقرا الحقول ونقارن */
+  await awaitPanelWrites(lead.id);
   const statusVal = $('f-status-' + i).value;
   const cbVal = $('f-callback-' + i).value;
   const mtgVal = $('f-mtg-' + i).value;
@@ -7635,7 +7680,7 @@ async function drawOverview(body) {
 
   body.innerHTML = `
     <div class="kpi">
-      <div><b>${pool.count ?? 0}</b><span>ليد في البول</span></div>
+      <div><b data-testid="pool-count">${pool.count ?? 0}</b><span>ليد في البول</span></div>
       <div><b>${attempts.count ?? 0}</b><span>محاولة آخر 7 أيام</span></div>
       <div><b>${qualified.count ?? 0}</b><span>متأهل</span></div>
       <div><b>${meetings.count ?? 0}</b><span>ميتنج آخر 7 أيام</span></div>
@@ -7721,7 +7766,7 @@ async function openLabelDist(labelId, after) {
         <p class="share-total" id="share-total"></p>
       </div>
 
-      <div class="actions"><button class="ghost" type="button" id="dist-cancel">${T('إلغاء')}</button><button class="primary" type="button" id="dist-save" data-testid="dist-assign">${T('حفظ')}</button></div>
+      <div class="actions"><button class="ghost" type="button" id="dist-cancel">${T('إلغاء')}</button><button class="primary" type="button" id="dist-save" data-testid="label-dist-save">${T('حفظ')}</button></div>
     </div>`;
   document.body.appendChild(ov);
   const close = () => ov.remove();
@@ -9230,12 +9275,12 @@ async function drawDist(body) {
       <div class="sub-tabs dist-tabs">${tabs}</div>
       <div class="dist-bar">
         <span id="dist-count" data-testid="dist-count">${distState.sel.size} محدد</span>
-        <button class="ghost small" type="button" id="dist-pool" data-testid="pool-count" ${distState.rpcOk === false ? 'disabled' : ''}>رجّع للبول</button>
+        <button class="ghost small" type="button" id="dist-pool" data-testid="pool-return" ${distState.rpcOk === false ? 'disabled' : ''}>رجّع للبول</button>
         <select id="dist-target">
           <option value="">حوّل لـ…</option>
           ${others.map((p) => `<option value="${p.id}" ${distState.target === p.id ? 'selected' : ''}>${esc(names.get(p.id))}</option>`).join('')}
         </select>
-        <button class="ghost small" type="button" id="dist-route" ${distState.rpcOk === false || !others.length ? 'disabled' : ''}>حوّل</button>
+        <button class="ghost small" type="button" id="dist-route" data-testid="dist-assign" ${distState.rpcOk === false || !others.length ? 'disabled' : ''}>حوّل</button>
         <label class="dist-all"><input type="checkbox" data-all="1"> اختار الكل</label>
       </div>
       ${searchRowHtml('dist-search', 'dist-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
@@ -10052,27 +10097,37 @@ function notifRolesFor(ev) {
   if (MANAGER_EVENTS.indexOf(ev) >= 0 || OWNER_ONLY_EVENTS.indexOf(ev) >= 0) roles.push('owner');
   return roles;
 }
+/* 0643 (S-NOTIF-03.R3): كل حدث معاه أولويته وهل محتاج تصرف ولا خبر بس.
+   التصنيف مبني على معنى الحدث: اللي بيطلب من المستخدم يعمل حاجة دلوقتي
+   (ريكوست مستني، تذكير مستحق، ميتنج قرّب) محتاج تصرف، واللي بيبلّغه بحاجة
+   حصلت (ليد جديد، ليد اتسحب، برودكاست، ليبل) خبر. الأولوية عالية للحاجات
+   اللي ليها وقت بيفوت، ومتوسطة للباقي اللي محتاج تصرف، ومنخفضة للخبر. */
 const NOTIF_CAT = [
-  ['lead_new', 'ليد جديد وصل ليك', 'أول ما حد يسندلك ليد أو تنزلك شحنة جديدة'],
-  ['lead_moved', 'ليد اتسحب منك', 'المالك رجّعه للبول أو حوّله لسيلز تاني'],
-  ['meeting_soon', 'ميعاد الميتنج قرّب', 'قبل الميتنج بـ 30 دقيقة'],
-  ['request_waiting', 'ريكوست مستني موافقتك', 'حد طالب يتكلم على وحدة من وحداتك'],
-  ['request_reply', 'رد على ريكوستك', 'اتوافق أو اترفض'],
-  ['reminder_due', 'تذكير مستحق', 'فولو-أب أو كول باك ميعاده جه'],
-  ['broadcast', 'برودكاست من التيم ليدر', 'رسالة للتيم كله'],
-  ['label_change', 'ليبل اتضاف على ليد بتاعك', 'من المالك أو التيم ليدر'],
-  ['batch_open', 'شحنة جديدة نزلت للفريق', 'شحنة اتفتحت والناس بتسحب']
+  { ev: 'lead_new', title: 'ليد جديد وصل ليك', sub: 'أول ما حد يسندلك ليد أو تنزلك شحنة جديدة', prio: 'low', action: false },
+  { ev: 'lead_moved', title: 'ليد اتسحب منك', sub: 'المالك رجّعه للبول أو حوّله لسيلز تاني', prio: 'low', action: false },
+  { ev: 'meeting_soon', title: 'ميعاد الميتنج قرّب', sub: 'قبل الميتنج بـ 30 دقيقة', prio: 'high', action: true },
+  { ev: 'request_waiting', title: 'ريكوست مستني موافقتك', sub: 'حد طالب يتكلم على وحدة من وحداتك', prio: 'high', action: true },
+  { ev: 'request_reply', title: 'رد على ريكوستك', sub: 'اتوافق أو اترفض', prio: 'normal', action: true },
+  { ev: 'reminder_due', title: 'تذكير مستحق', sub: 'فولو-أب أو كول باك ميعاده جه', prio: 'high', action: true },
+  { ev: 'broadcast', title: 'برودكاست من التيم ليدر', sub: 'رسالة للتيم كله', prio: 'low', action: false },
+  { ev: 'label_change', title: 'ليبل اتضاف على ليد بتاعك', sub: 'من المالك أو التيم ليدر', prio: 'low', action: false },
+  { ev: 'batch_open', title: 'شحنة جديدة نزلت للفريق', sub: 'شحنة اتفتحت والناس بتسحب', prio: 'normal', action: false }
 ];
+const NOTIF_ROLE_LABEL = { seller: 'سيلز', team_lead: 'تيم ليدر', head_of_sales: 'هيد أوف سيلز', owner: 'المالك' };
+const NOTIF_PRIO_LABEL = { high: 'عالية', normal: 'متوسطة', low: 'منخفضة' };
+function notifWhoText(ev) {
+  return notifRolesFor(ev).map((r) => NOTIF_ROLE_LABEL[r] || r).join(' · ');
+}
 const notifState = { items: [], push: {}, loaded: false, pop: null };
 
 function notifRole() { return (me && me.role_code) || 'seller'; }
-function notifCat() { const r = notifRole(); return NOTIF_CAT.filter((e) => notifRolesFor(e[0]).indexOf(r) >= 0); }
+function notifCat() { const r = notifRole(); return NOTIF_CAT.filter((e) => notifRolesFor(e.ev).indexOf(r) >= 0); }
 function notifDefaults(role) {
   const on = (role === 'owner' || role === 'head_of_sales')
     ? ['request_waiting', 'broadcast', 'batch_open']
     : ['lead_new', 'meeting_soon', 'request_waiting', 'broadcast'];
   const o = {};
-  NOTIF_CAT.forEach((e) => { o[e[0]] = on.indexOf(e[0]) >= 0; });
+  NOTIF_CAT.forEach((e) => { o[e.ev] = on.indexOf(e.ev) >= 0; });
   return o;
 }
 function notifPushOn(ev) {
@@ -10288,11 +10343,18 @@ async function drawNotifSettings(which, bodyEl) {
   if (!body) return;
   await loadNotifSettings();
   const cat = notifCat();
-  const rows = cat.map(([ev, title, sub]) => `
-    <div class="setrow">
-      <div class="txt"><b>${esc(title)}</b><span>${esc(sub)}</span></div>
-      <span class="c"><span class="always"><i></i>دايماً</span></span>
-      <span class="c"><label class="sw"><input type="checkbox" data-nev="${ev}"${notifPushOn(ev) ? ' checked' : ''}><i></i></label></span>
+  const rows = cat.map((e) => `
+    <div class="setrow" data-testid="notif-row" data-nev-row="${esc(e.ev)}">
+      <div class="txt">
+        <b>${esc(e.title)}</b><span>${esc(e.sub)}</span>
+        <span class="nmeta" data-testid="notif-meta">
+          <span class="tag" data-meta="who">${esc(tr('لمين'))}: ${esc(notifWhoText(e.ev))}</span>
+          <span class="tag" data-meta="prio" data-prio="${esc(e.prio)}">${esc(tr('أولوية'))}: ${esc(NOTIF_PRIO_LABEL[e.prio] || e.prio)}</span>
+          <span class="tag${e.action ? ' needact' : ''}" data-meta="action" data-action="${e.action ? '1' : '0'}">${e.action ? esc(tr('محتاج تصرف')) : esc(tr('خبر بس'))}</span>
+        </span>
+      </div>
+      <span class="c"><span class="always"><i></i>${esc(tr('دايماً'))}</span></span>
+      <span class="c"><label class="sw"><input type="checkbox" data-nev="${esc(e.ev)}"${notifPushOn(e.ev) ? ' checked' : ''}><i></i></label></span>
     </div>`).join('');
   body.innerHTML = `
     <div class="card">

@@ -1,0 +1,3 @@
+# Secrets and live state never enter git.
+e2e/.env
+e2e/state/

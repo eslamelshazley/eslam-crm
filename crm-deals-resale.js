@@ -91,7 +91,28 @@
     if (t && t !== s) return t;
     return EN[s] || s;
   }
+  /* LLD-485: crm_update_sale refuses a sale that an earlier month's payout
+     already holds with refused:sale_in_payout_month (plus a month placeholder
+     in the detail). The screen shows the dictionary's sentence, never the
+     placeholder and never the raw code. */
+  function refusedCode(m) {
+    var mm = String((m && (m.message || m.detail)) || m || '').match(/refused:([a-z_]+)/i);
+    return mm ? mm[1].toLowerCase() : '';
+  }
+  function refuse(code) {
+    var c = String(code || '').toLowerCase();
+    if (!c) return '';
+    if (window.CRM_INTAKE && typeof window.CRM_INTAKE.refuse === 'function') {
+      var w = window.CRM_INTAKE.refuse(c);
+      if (w && w !== c) return w;
+    }
+    var dict = window.crmTr ? (window.crmTr('err.' + c) || '') : '';
+    if (dict && dict !== 'err.' + c) return dict;
+    return '';
+  }
   function errText(m) {
+    var words = refuse(refusedCode(m));
+    if (words) return words;
     var x = String((m && m.message) || m || '');
     return lang() === 'en' ? (EN[x] || x) : x;
   }

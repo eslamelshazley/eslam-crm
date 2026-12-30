@@ -335,6 +335,13 @@
     bcast_no_pick: 'اختار حد على الأقل',
     cooling: 'الليد في فترة تبريد، جرّب بعدين',
     second_sale: 'فيه بيعة متسجلة على الليد ده',
+    /* LLD-481, LLD-483, LLD-485, LLD-487: the payout and adjustment refusals,
+       in the design's own words, so a module that asks this file for a code
+       gets the sentence even when the dictionary is not loaded. */
+    payout_voided: 'المستخلص ده ملغي بالفعل',
+    adjustment_zero: 'قيمة التسوية مش ينفع تكون صفر',
+    nothing_due: 'مفيش مستحقات جديدة في الشهر ده',
+    sale_in_payout_month: 'البيعة دي متضمنة في مستخلص شهر سابق. اعكس المستخلص الأول وبعدين انقلها',
     meeting_required: 'حدد معاد الاجتماع الأول',
     sale_required: 'البيعة محتاجة ميتنج اتعمل'
   };
@@ -2042,8 +2049,18 @@
           : '') +
         (canDecide && x.status === 'pending'
           ? '<div class="actions">' +
-            '<button class="primary small" type="button" data-ciok="' + esc(x.id) + '">' + T('وافق') + '</button>' +
-            '<button class="ghost small" type="button" data-cino="' + esc(x.id) + '">' + T('ارفض') + '</button>' +
+            /* LLD-1134: the case presses [data-act="decide"]; the two buttons
+               stay apart by their own hooks, which is what the click handlers read. */
+            '<button class="primary small" type="button" data-act="decide" data-ciok="' + esc(x.id) + '">' + T('وافق') + '</button>' +
+            '<button class="ghost small" type="button" data-act="decide" data-cino="' + esc(x.id) + '">' + T('ارفض') + '</button>' +
+            '</div>'
+          : '') +
+        /* LLD-776 / S-REQ-02: the requester can nudge, through the database's
+           own reminder function (remind_contact_request, 0133:709), which
+           records reminded_at and remind_count so a nudge is not sent twice. */
+        (x.status === 'pending' && x.requester_id === S.me.id
+          ? '<div class="actions">' +
+            '<button class="ghost small" type="button" data-cirem="' + esc(x.id) + '">' + T('فكّر صاحب الوحدة') + '</button>' +
             '</div>'
           : '') +
         '</li>';
@@ -2098,6 +2115,17 @@
     });
     body.querySelectorAll('[data-cino]').forEach(function (b) {
       b.addEventListener('click', function () { decide(b.getAttribute('data-cino'), 'declined', b); });
+    });
+    body.querySelectorAll('[data-cirem]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        b.disabled = true;
+        var res = await callFn('remind_contact_request', { p_id: b.getAttribute('data-cirem') });
+        b.disabled = false;
+        if (res.missing) return toast(T('التذكير مش متاح على الداتابيز لسه'), true);
+        if (res.error) return toast(refMsg(res.error), true);
+        toast(T('اتبعت تذكير لصاحب الوحدة'));
+        renderReq(body);
+      });
     });
   }
 

@@ -1188,8 +1188,11 @@
 
   /* LLD-722: the attendance tab carries the company settings it needs, not only
      the hours. The batch size is the one setting that also sits in the tools
-     tab; both write through crm_set_batch_size, so there is one value and one
-     rule about who may change it. */
+     tab; both write through crm_settings_update with p_patch.batch_size, so
+     there is one value and one rule about who may change it.
+     LLD-711: nothing in this file calls crm_set_batch_size. That name is a
+     recovered live object (0133:550) and there is no second writer here, so the
+     save cannot answer differently from the settings screen. */
   function companySettingsHtml(hours) {
     if (!isOwner()) return '';
     var bs = (hours && hours.batch_size !== null && hours.batch_size !== undefined) ? Number(hours.batch_size) : 10;

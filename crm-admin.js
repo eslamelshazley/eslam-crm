@@ -983,10 +983,19 @@
     wireKpiSubTabs(host);
     var slot = host.querySelector('[data-slot="calc"]');
     if (!slot) return;
-    if (window.CRM_TOOLS && typeof window.CRM_TOOLS.roi === 'function') {
-      try { window.CRM_TOOLS.roi(slot); return; } catch (e) { /* the line below says so */ }
+    /* LLD-728: the calculator is the tools tab's own renderer, hosted here — one
+       calculator, not a second set of figures. app.js exposes it twice: as
+       CRM_TOOLS.roi (app.js:7410) and as the drawRoi function that hook wraps, so
+       either route paints the same card. The screen only says the calculator is
+       missing when neither route is loaded, and it no longer tells a head of sales
+       to open a tools tab they do not have. */
+    var painters = [window.CRM_TOOLS && window.CRM_TOOLS.roi, window.drawRoi];
+    for (var i = 0; i < painters.length; i++) {
+      if (typeof painters[i] !== 'function') continue;
+      try { painters[i](slot); } catch (e) { continue; }
+      if (slot.querySelector('.roitable')) return;
     }
-    slot.innerHTML = '<p class="muted" data-t="calc-missing">' + T('الحاسبة بتتفتح من تاب الأدوات، والشل لسه مش بيعرضها هنا.') + '</p>';
+    slot.innerHTML = '<p class="muted" data-t="calc-missing">' + T('الحاسبة لسه مش محمّلة على الشاشة دي.') + '</p>';
   }
 
   async function drawKpi(host) {

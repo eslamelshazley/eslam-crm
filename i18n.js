@@ -1042,6 +1042,10 @@
     "err.dup_phone": "That number is already in the database",
     "err.phone_taken": "That number is on another account",
     "err.second_decision": "That request has already been answered",
+    "err.payout_voided": "That payout is already void",
+    "err.adjustment_zero": "An adjustment cannot be zero",
+    "err.nothing_due": "Nothing new is due this month",
+    "err.sale_in_payout_month": "That sale is in an earlier month's payout - reverse that payout first, then move it",
     "err.second_sale": "That lead already has a sale",
     "err.cooling": "That lead is cooling - try later",
     "err.import_no_phone": "Map the phone column first",
@@ -1267,6 +1271,10 @@
     "err.dup_phone": "موجود بالفعل",
     "err.phone_taken": "الرقم ده مستخدم على حساب تاني",
     "err.second_decision": "الريكوست ده اترد عليه خلاص",
+    "err.payout_voided": "المستخلص ده ملغي بالفعل",
+    "err.adjustment_zero": "قيمة التسوية مش ينفع تكون صفر",
+    "err.nothing_due": "مفيش مستحقات جديدة في الشهر ده",
+    "err.sale_in_payout_month": "البيعة دي متضمنة في مستخلص شهر سابق. اعكس المستخلص الأول وبعدين انقلها",
     "err.second_sale": "فيه بيعة متسجلة على الليد ده",
     "err.cooling": "الليد في فترة تبريد، جرّب بعدين",
     "err.import_no_phone": "ظبط عمود الموبايل الأول",
@@ -1283,6 +1291,23 @@
   };
   window.crmErrText = function (code) { return ERR_AR[code] || ""; };
   window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : (ERR_AR[text] || text); };
+
+  /* LLD-1327 / A-UI-10.R1: the explanation text of a field, held once, keyed by
+     the field key the schema and the forms already use (callback_at,
+     split_pct_closing), in both languages, beside the interface dictionary and
+     not on any screen. A field the design does not define has no entry, so
+     fieldHelp answers "" and the marker app.js paints inside the field's label
+     is not painted at all. Nothing else writes to this object: the definitions
+     are the design's (LLD-1327's own table), not a screen's. */
+  var FIELD_HELP = {
+  };
+
+  window.fieldHelp = function (key) {
+    var e = FIELD_HELP[String(key == null ? "" : key)];
+    if (!e) return "";
+    return lang === "en" ? (e.en || "") : (e.ar || "");
+  };
+  window.FIELD_HELP = FIELD_HELP;
 
   var ATTRS = ["placeholder", "aria-label", "title"];
   var lang = localStorage.getItem("crm_lang") === "en" ? "en" : "ar";

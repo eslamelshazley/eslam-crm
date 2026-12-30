@@ -2873,3 +2873,8 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
 .lead-modal-bar{display:flex; justify-content:flex-start; margin-bottom:10px}
 .lead-modal-body{max-width:760px; width:100%; margin:0 auto; background:var(--card, #fff); border-radius:16px; padding:12px}
 .dopen{margin-inline-start:8px}
+
+/* 0643: سطر الميتا في صف الإشعار — لمين، أولوية، ومحتاج تصرف ولا خبر */
+.setrow .nmeta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.setrow .nmeta .tag { font-size:11px; }
+.setrow .nmeta .tag.needact { border-color: rgba(200,150,40,.55); }

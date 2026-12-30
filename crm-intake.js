@@ -1377,7 +1377,7 @@
         '<h2>' + T('ليدز من غير سيلز') + '</h2>' +
         '<p class="muted">' + T('كل ليد مالوش صاحب، مقسوم على اللستة اللي جت منها. علّم اللي عايزه وحوّله لسيلز في خطوة واحدة.') + '</p>' +
         '<div class="sub-tabs ci-buckets">' + bucketTabs.map(function (t) {
-          return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-cibucket="' + esc(t[0]) + '">' + esc(t[1]) + '</button>';
+          return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-cibucket="' + esc(t[0]) + '" data-testid="dist-bucket">' + esc(t[1]) + '</button>';
         }).join('') + '</div>' +
         '<div class="dist-bar">' +
           '<span id="ci-selcount">' + selCount + ' ' + T('محدد') + '</span>' +
@@ -1965,30 +1965,28 @@
           : '') +
         (canDecide && x.status === 'pending'
           ? '<div class="actions">' +
-            '<button class="primary small" type="button" data-act="decide" data-ciok="' + esc(x.id) + '">' + T('وافق') + '</button>' +
-            '<button class="ghost small" type="button" data-act="decide" data-cino="' + esc(x.id) + '">' + T('ارفض') + '</button>' +
+            '<button class="primary small" type="button" data-ciok="' + esc(x.id) + '">' + T('وافق') + '</button>' +
+            '<button class="ghost small" type="button" data-cino="' + esc(x.id) + '">' + T('ارفض') + '</button>' +
             '</div>'
           : '') +
         '</li>';
     };
 
     body.innerHTML =
-      '<div id="screen-requests">' +
       '<div class="card">' +
         '<h2>' + T('مستنية ردك') + ' (' + waiting.length + ')</h2>' +
-        (waiting.length ? '<ul class="plain" data-list="waiting">' + waiting.map(function (x) { return item(x, true); }).join('') + '</ul>'
+        (waiting.length ? '<ul class="plain">' + waiting.map(function (x) { return item(x, true); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات مستنية منك.') + '</p>') +
       '</div>' +
       '<div class="card">' +
         '<h2>' + T('طلباتي') + ' (' + mine.length + ')</h2>' +
-        (mine.length ? '<ul class="plain" data-list="mine">' + mine.map(function (x) { return item(x, false); }).join('') + '</ul>'
+        (mine.length ? '<ul class="plain">' + mine.map(function (x) { return item(x, false); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات طلبتها.') + '</p>') +
       '</div>' +
       '<div class="card">' +
         '<h2>' + T('اللي اترد عليها') + ' (' + answered.length + ')</h2>' +
-        (answered.length ? '<ul class="plain" data-list="answered">' + answered.map(function (x) { return item(x, false); }).join('') + '</ul>'
+        (answered.length ? '<ul class="plain">' + answered.map(function (x) { return item(x, false); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات اترد عليها.') + '</p>') +
-      '</div>' +
       '</div>';
 
     var decide = async function (id, status, btn) {

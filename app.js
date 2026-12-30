@@ -1421,8 +1421,10 @@ async function renderLeadAudit(i) {
     .order('at', { ascending: false })
     .limit(200);
   if (personSel && personSel.value) q = q.eq('actor_id', personSel.value);
-  if (fromEl && fromEl.value) q = q.gte('at', fromEl.value + 'T00:00:00');
-  if (toEl && toEl.value) q = q.lte('at', toEl.value + 'T23:59:59');
+  /* 0634: الحدود كانت بتتبعت من غير توقيت، فالسيرفر كان بيقراها UTC —
+     يعني أول ساعتين من اليوم وأخر ساعتين كانوا بيتحسبوا غلط. */
+  if (fromEl && fromEl.value) q = q.gte('at', new Date(fromEl.value + 'T00:00:00').toISOString());
+  if (toEl && toEl.value) q = q.lte('at', new Date(toEl.value + 'T23:59:59.999').toISOString());
   const { data, error } = await q;
   if (error) { list.innerHTML = `<li class="item muted">${esc(tr('مش عارف أقرا السجل دلوقتي'))}</li>`; return; }
   const rows = data || [];
@@ -1809,8 +1811,8 @@ function drawList(hostEl, opts) {
         <div class="row">
           <div><label for="au-person-${i}">${esc(tr('مين'))}</label>
             <select id="au-person-${i}" data-testid="lead-audit-person"><option value="">${esc(tr('الكل'))}</option></select></div>
-          <div><label for="au-from-${i}">${esc(tr('من'))}</label><input id="au-from-${i}" type="date"></div>
-          <div><label for="au-to-${i}">${esc(tr('إلى'))}</label><input id="au-to-${i}" type="date"></div>
+          <div><label for="au-from-${i}">${esc(tr('من'))}</label><input id="au-from-${i}" type="date" data-testid="lead-audit-from"></div>
+          <div><label for="au-to-${i}">${esc(tr('إلى'))}</label><input id="au-to-${i}" type="date" data-testid="lead-audit-to"></div>
         </div>
         <ul class="plain audit-list" id="lead-audit-${i}" data-testid="lead-audit"></ul>
       </fieldset>
@@ -3666,7 +3668,9 @@ function loadFilterKeys() {
     const raw = JSON.parse(localStorage.getItem('crm_datafilters') || 'null');
     if (Array.isArray(raw)) return raw.filter((k) => DATA_FILTER_DEF.includes(k));
   } catch (e) {}
-  return [];
+  /* 0634: أول مرة الشاشة تتفتح كان مفيش ولا فلتر ظاهر، يعني مفيش خانة بحث خالص.
+     الافتراضي بقى خانة البحث، وأي فلتر تاني المستخدم بيضيفه بنفسه. */
+  return ['q'];
 }
 function saveFilterKeys() {
   try { localStorage.setItem('crm_datafilters', JSON.stringify(dataState.filters || [])); } catch (e) {}
@@ -3915,6 +3919,12 @@ async function drawData(body) {
     loadDataRows();
   });
 
+  /* 0634: البحث العام بيوصل هنا وقيمته في dataState.q — لو الفلتر مش ظاهر
+     القيمة بتتطبق من غير ما تبان، فبنظهره عشان المستخدم يشوف بيدور على إيه. */
+  if (dataState.q && !(dataState.filters || []).includes('q')) {
+    dataState.filters = ['q', ...(dataState.filters || [])];
+    saveFilterKeys();
+  }
   renderFilterRows();
   await loadDataRows();
 }
@@ -4075,7 +4085,13 @@ async function openLeadPanelForBoss(leadId) {
   const { data: row, error } = await sb.from('leads')
     .select('id, full_name, phone_e164, project, owner_id, attempt_count, last_attempt_at, is_dnc, dnc_reason, entered_at, closed_at, closed_by')
     .eq('id', leadId).maybeSingle();
-  if (error || !row) { toast(tr('مش عارف أفتح الليد'), true); return; }
+  if (error || !row) {
+    /* 0634: الصف كان في الجدول والليد نفسه مش موجود — يعني الليد اتشال أو
+       اتنقل بعد ما الصفحة اترسمت. بنقرا الجدول تاني بدل ما نسيب صف ميت. */
+    toast(tr('الليد ده مش في الجدول — حدّثت القايمة'), true);
+    loadDataRows();
+    return;
+  }
   const enriched = await enrich([row]);
   let host = document.getElementById('lead-modal');
   if (!host) {

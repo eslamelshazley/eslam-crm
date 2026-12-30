@@ -4,6 +4,7 @@
     "افتح": "Open",
     "رجوع": "Back",
     "مش عارف أفتح الليد": "Could not open the lead",
+    "الليد ده مش في الجدول — حدّثت القايمة": "That lead is no longer in the table - I refreshed the list",
     "سجل التغييرات": "Change log",
     "مين": "Who",
     "الكل": "All",

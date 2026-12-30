@@ -830,7 +830,7 @@
               '<td dir="ltr" style="text-align:start">' + esc(r[3]) + '</td>' +
               '<td dir="ltr" style="text-align:start" data-t="target">' + esc(r[4]) + '</td></tr>';
           }).join('') + '</tbody></table></div>'
-        : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش بيانات') + '</p>');
+        : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش تارجت') + '</p>');
     host.innerHTML = html;
 
     var mEl = host.querySelector('[data-t="month"]');

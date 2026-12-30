@@ -1015,15 +1015,20 @@
   async function htmlTeam() {
     var since = rangeSince(S.teamRange);
     var k = await loadTeamKpi(since, null);
+    /* O-KPI-05: the team row carries the same [data-col] keys as the company
+       screen's seller row, plus [data-t="seller-state"] on the state cell and
+       [data-t="open-batch-leads"] on the open count, so the same seller reads
+       the same on both screens. */
     var rows = (k.rows || []).map(function (r) {
-      return '<tr><td>' + esc(r.name) + (r.active ? '' : ' <span class="chip mini">' + T('موقوف') + '</span>') + '</td>' +
-        '<td class="num">' + n(r.batches) + '</td>' +
-        '<td class="num">' + n(r.pulled) + '</td>' +
-        '<td class="num">' + n(r.answered) + '</td>' +
-        '<td class="num">' + n(r.follow) + '</td>' +
-        '<td class="num">' + n(r.late) + '</td>' +
-        '<td class="num">' + n(r.meetings) + '</td>' +
-        '<td class="num">' + n(r.open) + '</td></tr>';
+      return '<tr><td data-col="name">' + esc(r.name) + '</td>' +
+        '<td data-col="state" data-t="seller-state">' + (r.active ? esc(T('شغال')) : '<span class="chip mini">' + T('موقوف') + '</span>') + '</td>' +
+        '<td class="num" data-col="batches">' + n(r.batches) + '</td>' +
+        '<td class="num" data-col="pulled">' + n(r.pulled) + '</td>' +
+        '<td class="num" data-col="answered">' + n(r.answered) + '</td>' +
+        '<td class="num" data-col="fu">' + n(r.follow) + '</td>' +
+        '<td class="num" data-col="late">' + n(r.late) + '</td>' +
+        '<td class="num" data-col="meetings">' + n(r.meetings) + '</td>' +
+        '<td class="num" data-col="open-batch-leads" data-t="open-batch-leads">' + n(r.open) + '</td></tr>';
     }).join('');
 
     var ranges = [['today', T('النهارده')], ['7d', T('آخر 7 أيام')], ['30d', T('آخر 30 يوم')], ['month', T('الشهر ده')]];

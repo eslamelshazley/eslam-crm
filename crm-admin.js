@@ -381,7 +381,9 @@
     var teamFilter = isCompany() ? null : (S.teamIds || []);
     function leadQ(q) { return teamFilter ? q.in('owner_id', teamFilter) : q; }
 
-    var poolCount = await countOf('leads', function (q) { return leadQ(q).eq('pool_flag', true); });
+    /* O-OVER-01.R1: the pool figure here is the one the KPI screen shows, so the
+       two screens cannot disagree: an unassigned lead, not the pool_flag copy. */
+    var poolCount = await countOf('leads', function (q) { return leadQ(q).is('owner_id', null); });
     var callsWeek = await countOf('attempts', function (q) {
       q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
       return teamFilter ? q.in('seller_id', teamFilter) : q;

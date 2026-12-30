@@ -1428,6 +1428,9 @@
       var to = (document.getElementById('ci-dist-target') || {}).value;
       if (!to) return toast(T('اختار سيلز تحوّل عليه'), true);
       var why = (document.getElementById('ci-dist-reason') || {}).value || '';
+      /* O-DIST-03.R6: the reason is asked for and a move without one does not
+         run. The count is on screen above the button and in this message. */
+      if (!String(why).trim()) return toast(T('اكتب سبب التحويل الأول'), true);
       var fromSeller = st.selFrom === 'seller' ? st.seller : null;
       var tgt = S.sellers.filter(function (x) { return x.id === to; })[0];
       var cap = capOf(tgt || {}, d.capDefault);
@@ -1435,8 +1438,20 @@
       if (ownedNow >= cap) {
         return toast(T('السيلز ده على السقف') + ' (' + ownedNow + ' / ' + cap + ') — ' + T('مش هياخد ليدز. ارفع السقف أو اقفل شغل الأول.'), true);
       }
-      if (ownedNow + ids.length > cap && typeof window.confirm === 'function') {
-        if (!window.confirm(T('ده هيوصل السيلز لـ') + ' ' + (ownedNow + ids.length) + ' ' + T('فوق السقف') + ' ' + cap + '. ' + T('أكمل؟'))) return;
+      /* O-DIST-06.R4 refuses at the cap. S-PIPE-21.R3 is the softer rule: a
+         handover that pushes a seller far above the team's load warns and still
+         runs when confirmed. Both are counted on owned leads, and the team is
+         the sellers this screen can see, which is the team lead's own team. */
+      var teamLoad = S.sellers.map(function (x) { return d.owned[x.id] || 0; });
+      var teamAvg = teamLoad.length ? teamLoad.reduce(function (a, b) { return a + b; }, 0) / teamLoad.length : 0;
+      var after = ownedNow + ids.length;
+      var soft = [];
+      if (after > cap) soft.push(T('هيوصل لـ') + ' ' + after + ' ' + T('فوق السقف') + ' ' + cap);
+      if (teamAvg > 0 && after > teamAvg * 2) {
+        soft.push(T('أكتر من ضعف متوسط حمل الفريق') + ' (' + Math.round(teamAvg) + ')');
+      }
+      if (soft.length && typeof window.confirm === 'function') {
+        if (!window.confirm(soft.join(' · ') + ' — ' + T('أكمل؟'))) return;
       }
       var g = await guardMove(ids, fromSeller);
       if (g.error) return toast(g.error, true);

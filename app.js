@@ -804,15 +804,15 @@ const HOS_TABS = ['overview', 'leads', 'cal', 'sv', 'resale', 'requests', 'bcast
 /* الليدز: تاب واحد في الريل وجواه أربع تابات فرعية */
 /* LLD-716: the design's pipeline carries seven sub-tabs, the six the earlier rules name
    plus «مقفولة». The key is the app's, the alias below is the design's. */
-const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign', 'closed'];
-const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['closed', 'مقفولة']];
+const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign', 'closed', 'dist'];
+const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['closed', 'مقفولة'], ['dist', 'التوزيع']];
 /* 0685: S-PIPE — the rules name the sub-tabs [data-sub="batch|campaign|future|follow|meeting|held"].
    The app's own keys stay as they are; each tab carries both. */
 const SUB_ALIAS = { batch: 'batch', campaign: 'campaign', longterm: 'future', follow: 'follow', meet: 'meeting', done: 'held', closed: 'closed' };
 function leadsNavInner(active) {
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   return `<div class="leads-strip">
-    <div class="sub-tabs leads-subs">${LEAD_SUBS.map(([k, l]) =>
+    <div class="sub-tabs leads-subs">${LEAD_SUBS.filter(([k]) => k !== 'dist' || isBossRole()).map(([k, l]) =>
       `<button type="button" class="sub-tab ${k === active ? 'on' : ''}" data-leadtab="${k}" data-sub="${SUB_ALIAS[k] || k}" data-testid="tab-${k === 'longterm' ? 'future' : k}">${l}</button>`).join('')}</div>
     <button type="button" class="primary lead-add" data-leadadd="1" data-testid="add-client">+ ${T('إضافة عميل')}</button>
   </div>`;
@@ -1184,6 +1184,7 @@ document.addEventListener('click', (e) => {
   if (!b || !me) return;
   const k = b.dataset.leadtab;
   if (!isLeadKey(k)) return;
+  if (k === 'dist' && !isBossRole()) return;
   if (isBossRole()) {
     ownerState.leadSub = k;
     ownerState.tab = k;

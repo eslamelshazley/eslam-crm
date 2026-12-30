@@ -1430,6 +1430,9 @@
         '<label for="ci-dist-reason">' + T('السبب') + '</label>' +
         '<input id="ci-dist-reason" type="text" value="' + esc(st.reason || '') + '" placeholder="سيلز خرج / أجازة / ليدز قديمة">' +
         '<p class="muted" id="ci-move-preview" data-t="move-count">' + selCount + ' ' + T('ليد هيتحرك') + '</p>' +
+        (st.loadWarn
+          ? '<p class="msg warn" data-t="load-warning">' + esc(st.loadWarn) + ' · ' + T('اضغط «حوّل» تاني للتأكيد.') + '</p>'
+          : '') +
       '</div>' +
       '</div>';
 

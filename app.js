@@ -1731,6 +1731,24 @@ async function pullBatch() {
        sentence and code; anything else keeps the database's text. */
     if (/batch_open/.test(raw)) {
       toast(tr('اقفل السحبة الأول'), true, 'err.pull_open_batch');
+      /* S-PIPE-01.R4: the way out of the refusal is the close, so the button offers it. */
+      if (btn) {
+        try {
+          const { data: ob } = await sb.from('batches').select('id, size, opened_at')
+            .eq('seller_id', me.id).eq('status', 'open').maybeSingle();
+          if (ob) sellerState.batch = ob;
+        } catch (_) { /* the close button still shows; closeBatch reads the batch itself */ }
+        if (btn.parentNode) {
+          const nb = document.createElement('button');
+          nb.type = 'button';
+          nb.className = 'ghost';
+          nb.id = 'close';
+          nb.setAttribute('data-act', 'close-batch');
+          nb.textContent = 'اقفل السحبة';
+          nb.addEventListener('click', () => closeBatch());
+          btn.parentNode.replaceChild(nb, btn);
+        }
+      }
     } else {
       toast(raw || 'مش عارف أسحب', true);
     }

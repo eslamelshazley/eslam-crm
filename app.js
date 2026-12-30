@@ -1857,7 +1857,7 @@ function drawList(hostEl, opts) {
         ${tab === 'done' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}</span>` : ''}
         ${(tab === 'meet' || tab === 'done') && l.meeting ? `<span class="chip mini${l.meeting.held ? ' ok' : ''}">${l.meeting.held ? 'تم' : 'لسه'}</span>` : ''}
         ${tab === 'campaign' && l.camp ? `<span class="chip mini">${esc(l.camp)}</span>` : ''}
-        ${sellerState.cilByLead.get(l.id) && sellerState.cilByLead.get(l.id).needs_cil ? `<span class="chip mini${sellerState.cilByLead.get(l.id).sent_at ? ' ok' : ''}" data-chip="cil">CIL</span>` : ''}
+        ${sellerState.cilByLead.get(l.id) && sellerState.cilByLead.get(l.id).needs_cil ? `<span class="chip mini${sellerState.cilByLead.get(l.id).sent_at ? ' ok' : ''}" data-chip="cil" data-testid="row-chip-cil">CIL</span>` : ''}
         <span class="lrowlbls" data-testid="row-chips">${(() => {
           const lbs = sellerState.lblsByLead.get(l.id) || [];
           const isCamp = lbs.some((x) => x.kind === 'campaign');

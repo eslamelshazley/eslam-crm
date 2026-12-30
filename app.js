@@ -3174,13 +3174,26 @@ async function saveLead(i, btn) {
     p_dnc_reason: (statuses.find((x) => x.code === statusVal) || {}).name_ar || statusVal,
     p_batch_id: sellerState.batch ? sellerState.batch.id : null,
     p_channel: sellerState.channel || 'call',
+    /* O-PERF-03.R1 / 0149: the stamp this screen read. A lead with no state row sends null,
+       which the function reads as no check. */
+    p_expected_updated_at: (lead.state && lead.state.updated_at) || null,
   };
   let rpcOk = false;
   let rpcNote = null;
   try {
     const { data: rpcRes, error: rpcErr } = await sb.rpc('crm_save_result', rpcPayload);
     if (!rpcErr && rpcRes && rpcRes.ok) rpcOk = true;
-    else if (rpcErr) rpcNote = rpcErr.message || 'rpc';
+    else if (rpcErr) {
+      rpcNote = rpcErr.message || 'rpc';
+      /* O-PERF-03.R1: the row changed after this screen read it. The save stops here on
+         purpose: the legacy path below would write over the other person's value, which is
+         exactly what the refusal exists to prevent. */
+      if (/stale_save/i.test(rpcNote)) {
+        if (btn) { btn.disabled = false; btn.dataset.busy = ''; btn.textContent = 'سجّل'; }
+        toast(tr('حد تاني عدّل الليد ده، افتحه تاني وشوف آخر قيمة'), true, 'err.stale_save');
+        return;
+      }
+    }
   } catch (e) { rpcNote = String(e && e.message || e); }
   if (rpcOk) {
     btn.disabled = true; btn.textContent = 'بيسجل…';

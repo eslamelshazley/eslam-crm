@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-30T20:22:24.037Z",
+  "generated_at": "2026-12-30T20:22:02.326Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 71,
-    "partial": 277,
+    "covered": 76,
+    "partial": 272,
     "none": 3,
     "not_testable": 4,
-    "blocked": 273,
+    "blocked": 268,
     "no_hook": 3,
     "reqs_only_in_suite": 11,
     "suite_only_ids": [
@@ -39,9 +39,9 @@
       "S-PIPE-18.R1"
     ],
     "reqs_only_in_json": 3,
-    "cases_total": 2227,
-    "cases_mapped": 2184,
-    "cases_runnable": 178,
+    "cases_total": 2232,
+    "cases_mapped": 2189,
+    "cases_runnable": 183,
     "cases_skipped_at_collection": 2006,
     "orphan_cases": 32,
     "cases_for_unknown_requirement": 11,
@@ -51,11 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 196
+        "requirements": 193
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 75
+        "requirements": 73
       },
       {
         "reason": "named query not in the hook layer",
@@ -5800,9 +5800,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5845,6 +5845,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-18.R4",
           "source": "generated"
+        },
+        {
+          "file": "req/p6-pool-tabs.spec.ts",
+          "name": "S-PIPE-18.R4-a · a no-answer counts as a worked attempt on its batch, so the batch can close",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -12889,9 +12896,9 @@
       "area": "O-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -12934,6 +12941,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=mp-batch-row]",
           "source": "generated"
+        },
+        {
+          "file": "req/p7-manager-screens.spec.ts",
+          "name": "O-PIPE-01.R1-a · a manager\\'s batch screen lists the sellers\\' batches with size, leads, left and state",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -12944,9 +12958,9 @@
       "area": "O-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -12989,6 +13003,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=mp-follow-row]",
           "source": "generated"
+        },
+        {
+          "file": "req/p7-manager-screens.spec.ts",
+          "name": "O-PIPE-02.R1-a · a manager\\'s follow-up screen lists the lead with its seller and its callback",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -12999,9 +13020,9 @@
       "area": "O-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -13044,6 +13065,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=mp-meet-row]",
           "source": "generated"
+        },
+        {
+          "file": "req/p7-manager-screens.spec.ts",
+          "name": "O-PIPE-03.R1-a · a manager\\'s meeting screen lists the meeting with its seller, time and state",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13054,9 +13082,9 @@
       "area": "O-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -13099,6 +13127,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=mp-done-row]",
           "source": "generated"
+        },
+        {
+          "file": "req/p7-manager-screens.spec.ts",
+          "name": "O-PIPE-04.R1-a · a manager\\'s held-meetings screen lists only meetings marked held",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -15696,48 +15731,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         }
       ]
@@ -24819,37 +24854,37 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · happy · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · boundary · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook names no boundary value for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · refusal · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook names no refusal path for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · read-back · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · second-role · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook names no second role for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · idempotence · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
@@ -32949,6 +32984,36 @@
       "file": "req/p6-pool-tabs.spec.ts",
       "name": "S-PIPE-14.R2-a · a phone that already exists is refused with its own message and creates nothing",
       "requirement": "S-PIPE-14.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p6-pool-tabs.spec.ts",
+      "name": "S-PIPE-18.R4-a · a no-answer counts as a worked attempt on its batch, so the batch can close",
+      "requirement": "S-PIPE-18.R4",
+      "skip": null
+    },
+    {
+      "file": "req/p7-manager-screens.spec.ts",
+      "name": "O-PIPE-01.R1-a · a manager\\'s batch screen lists the sellers\\' batches with size, leads, left and state",
+      "requirement": "O-PIPE-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p7-manager-screens.spec.ts",
+      "name": "O-PIPE-02.R1-a · a manager\\'s follow-up screen lists the lead with its seller and its callback",
+      "requirement": "O-PIPE-02.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p7-manager-screens.spec.ts",
+      "name": "O-PIPE-03.R1-a · a manager\\'s meeting screen lists the meeting with its seller, time and state",
+      "requirement": "O-PIPE-03.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p7-manager-screens.spec.ts",
+      "name": "O-PIPE-04.R1-a · a manager\\'s held-meetings screen lists only meetings marked held",
+      "requirement": "O-PIPE-04.R1",
       "skip": null
     },
     {

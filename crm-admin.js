@@ -1347,11 +1347,8 @@
       var csv = '\ufeff' + lines.join('\r\n');
       var stamp = cairoYmd(new Date());
       var name = 'crm-leads-' + stamp + '.csv';
-      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      var a = document.createElement('a');
-      a.href = url; a.download = name; document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
-      /* O-AUDIT-03.R1: the export is logged with its scope */
+      /* O-AUDIT-03.R1 / LLD-960: the export is logged with its scope before the
+         file leaves the browser, not after it has already gone. */
       try {
         await rpc('crm_audit_write', {
           p_kind: 'export', p_target_table: 'leads', p_target_id: null,
@@ -1359,6 +1356,10 @@
           p_meta: { filters: S.data.f, rows: all.length, file: name }
         });
       } catch (e) {}
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
       toast(T('تم التصدير') + ': ' + all.length);
     } catch (e) {
       toast(String(e && e.message || e), true);

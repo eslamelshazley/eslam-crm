@@ -1385,7 +1385,7 @@
         '<h2>' + T('ليدز من غير سيلز') + '</h2>' +
         '<p class="muted">' + T('كل ليد مالوش صاحب، مقسوم على اللستة اللي جت منها. علّم اللي عايزه وحوّله لسيلز في خطوة واحدة.') + '</p>' +
         '<div class="sub-tabs ci-buckets">' + bucketTabs.map(function (t) {
-          return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-cibucket="' + esc(t[0]) + '" data-testid="dist-bucket">' + esc(t[1]) + '</button>';
+          return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-bucket="' + esc(t[0]) + '" data-cibucket="' + esc(t[0]) + '" data-testid="dist-bucket">' + esc(t[1]) + '</button>';
         }).join('') + '</div>' +
         '<div class="dist-bar">' +
           '<span id="ci-selcount">' + selCount + ' ' + T('محدد') + '</span>' +

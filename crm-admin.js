@@ -344,7 +344,7 @@
     kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     kpiCompany: { fn: 'crm_kpi_company', args: function (a) { return { p_from: a.from, p_to: a.to }; } },
     funnel: { fn: 'crm_kpi_funnel', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
-    mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },
+    mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     exceptions: { fn: 'crm_exceptions', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     /* LLD-076: crm_audit_page(p_action, p_cursor, p_limit, p_actor, p_from, p_to).
        This sent p_kind, a parameter the function does not declare, so the call

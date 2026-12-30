@@ -953,11 +953,11 @@ function doPunch() {
   b.disabled = true;
   b.textContent = 'بحدد موقعك…';
 
-  const fail = (msg) => {
+  const fail = (msg, code) => {
     punchState.busy = false;
     b.disabled = false;
     b.textContent = label;
-    toast(msg, true);
+    toast(msg, true, code);
   };
 
   navigator.geolocation.getCurrentPosition(async (pos) => {
@@ -967,9 +967,9 @@ function doPunch() {
     if (error) return fail(attErrText(error));
     const r = data || {};
     if (!r.ok) {
-      if (r.reason === 'far') return fail('انت بعيد عن ' + (r.office || 'المكتب') + ' بحوالي ' + r.distance + ' متر. لازم تكون في حدود ' + r.radius + ' متر عشان تسجل.');
+      if (r.reason === 'far') return fail('انت بعيد عن ' + (r.office || 'المكتب') + ' بحوالي ' + r.distance + ' متر. لازم تكون في حدود ' + r.radius + ' متر عشان تسجل.', 'err.outside_radius');
       if (r.reason === 'no_office') return fail('موقع المكتب مش متحدد. كلم صاحب الشركة يظبطه من تاب الحضور.');
-      if (r.reason === 'no_location') return fail('مقدرتش أجيب موقعك، جرّب تاني.');
+      if (r.reason === 'no_location') return fail('مقدرتش أجيب موقعك، جرّب تاني.', 'err.location_unreadable');
       if (r.reason === 'already_in') return fail('انت مسجل حضور النهاردة قبل كده.');
       if (r.reason === 'no_in') return fail('مسجلتش حضور النهاردة لسه، سجل حضور الأول.');
       if (r.reason === 'already_out') return fail('انت مسجل انصراف النهاردة قبل كده.');
@@ -982,8 +982,8 @@ function doPunch() {
       : 'اتسجل انصراف · ' + r.distance + ' متر من المكتب' + (r.early_min ? ' · بدري ' + r.early_min + ' دقيقة' : ''));
     await loadPunchState();
   }, (err) => {
-    if (err && err.code === 1) return fail('لازم تسمح بالوصول للموقع عشان تسجل الحضور.');
-    fail('مقدرتش أجيب موقعك، جرّب تاني.');
+    if (err && err.code === 1) return fail('لازم تسمح بالوصول للموقع عشان تسجل الحضور.', 'err.location_unreadable');
+    fail('مقدرتش أجيب موقعك، جرّب تاني.', 'err.location_unreadable');
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
 

@@ -224,7 +224,7 @@ const ROWS = [
   ],
   "call": "`setTheme('dark')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "skip": "the read back is prose, not a machine-checkable read: `documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it",
   "setup": null
  },
  {
@@ -235,7 +235,7 @@ const ROWS = [
   ],
   "call": "`setTheme('dark')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "skip": "the hook names no boundary value for A-SHELL-03.R1",
   "setup": null
  },
  {
@@ -246,7 +246,7 @@ const ROWS = [
   ],
   "call": "`setTheme('dark')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "skip": "the hook names no refusal path for A-SHELL-03.R1",
   "setup": null
  },
  {
@@ -257,7 +257,7 @@ const ROWS = [
   ],
   "call": "`setTheme('dark')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "skip": "the read back is prose, not a machine-checkable read: `documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it",
   "setup": null
  },
  {
@@ -268,7 +268,7 @@ const ROWS = [
   ],
   "call": "`setTheme('dark')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "skip": "the hook names no second role for A-SHELL-03.R1",
   "setup": null
  },
  {
@@ -279,7 +279,7 @@ const ROWS = [
   ],
   "call": "`setTheme('dark')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-03.R1",
   "setup": null
  },
  {

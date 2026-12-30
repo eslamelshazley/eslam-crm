@@ -218,7 +218,7 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meet-who]",
+  "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null
  },
  {
@@ -229,7 +229,7 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meet-who]",
+  "skip": "the hook names no boundary value for A-UI-05.R1",
   "setup": null
  },
  {
@@ -240,7 +240,7 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meet-who]",
+  "skip": "the hook names no refusal path for A-UI-05.R1",
   "setup": null
  },
  {
@@ -251,7 +251,7 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meet-who]",
+  "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null
  },
  {
@@ -262,7 +262,7 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meet-who]",
+  "skip": "the hook names no second role for A-UI-05.R1",
   "setup": null
  },
  {
@@ -273,7 +273,7 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meet-who]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-UI-05.R1",
   "setup": null
  },
  {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:27:09.098Z",
+  "generated_at": "2026-12-30T20:29:49.752Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -51,11 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 187
+        "requirements": 186
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 68
+        "requirements": 69
       },
       {
         "reason": "named query not in the hook layer",
@@ -1499,42 +1499,42 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-03.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=theme-toggle]",
+          "skip": "the read back is prose, not a machine-checkable read: `documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=theme-toggle]",
+          "skip": "the hook names no boundary value for A-SHELL-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=theme-toggle]",
+          "skip": "the hook names no refusal path for A-SHELL-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-03.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=theme-toggle]",
+          "skip": "the read back is prose, not a machine-checkable read: `documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=theme-toggle]",
+          "skip": "the hook names no second role for A-SHELL-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=theme-toggle]",
+          "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-03.R1",
           "source": "generated"
         },
         {
@@ -2623,48 +2623,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-05.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=meet-who]",
+          "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-05.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=meet-who]",
+          "skip": "the hook names no boundary value for A-UI-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=meet-who]",
+          "skip": "the hook names no refusal path for A-UI-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-05.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=meet-who]",
+          "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-05.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=meet-who]",
+          "skip": "the hook names no second role for A-UI-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-05.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=meet-who]",
+          "skip": "the hook does not say what a second identical action should leave behind for A-UI-05.R1",
           "source": "generated"
         }
       ]
@@ -20669,37 +20669,37 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-03.R1 · happy · recorded gap",
       "requirement": "A-SHELL-03.R1",
-      "skip": "hook not in the build: [data-testid=theme-toggle]"
+      "skip": "the read back is prose, not a machine-checkable read: `documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-03.R1 · boundary · recorded gap",
       "requirement": "A-SHELL-03.R1",
-      "skip": "hook not in the build: [data-testid=theme-toggle]"
+      "skip": "the hook names no boundary value for A-SHELL-03.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-03.R1 · refusal · recorded gap",
       "requirement": "A-SHELL-03.R1",
-      "skip": "hook not in the build: [data-testid=theme-toggle]"
+      "skip": "the hook names no refusal path for A-SHELL-03.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-03.R1 · read-back · recorded gap",
       "requirement": "A-SHELL-03.R1",
-      "skip": "hook not in the build: [data-testid=theme-toggle]"
+      "skip": "the read back is prose, not a machine-checkable read: `documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-03.R1 · second-role · recorded gap",
       "requirement": "A-SHELL-03.R1",
-      "skip": "hook not in the build: [data-testid=theme-toggle]"
+      "skip": "the hook names no second role for A-SHELL-03.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-03.R1 · idempotence · recorded gap",
       "requirement": "A-SHELL-03.R1",
-      "skip": "hook not in the build: [data-testid=theme-toggle]"
+      "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-03.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -21317,37 +21317,37 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-05.R1 · happy · recorded gap",
       "requirement": "A-UI-05.R1",
-      "skip": "hook not in the build: [data-testid=meet-who]"
+      "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-05.R1 · boundary · recorded gap",
       "requirement": "A-UI-05.R1",
-      "skip": "hook not in the build: [data-testid=meet-who]"
+      "skip": "the hook names no boundary value for A-UI-05.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-05.R1 · refusal · recorded gap",
       "requirement": "A-UI-05.R1",
-      "skip": "hook not in the build: [data-testid=meet-who]"
+      "skip": "the hook names no refusal path for A-UI-05.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-05.R1 · read-back · recorded gap",
       "requirement": "A-UI-05.R1",
-      "skip": "hook not in the build: [data-testid=meet-who]"
+      "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-05.R1 · second-role · recorded gap",
       "requirement": "A-UI-05.R1",
-      "skip": "hook not in the build: [data-testid=meet-who]"
+      "skip": "the hook names no second role for A-UI-05.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-05.R1 · idempotence · recorded gap",
       "requirement": "A-UI-05.R1",
-      "skip": "hook not in the build: [data-testid=meet-who]"
+      "skip": "the hook does not say what a second identical action should leave behind for A-UI-05.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",

@@ -22,7 +22,7 @@ e8a0409a5707129dd49a40e02c177373  sw.js
 8817c513c35676a71ff095f96d611a98  config.js
 ```
 
-The other twelve files (icons, background images, the vendored supabase/xlsx/leaflet libraries, the manifest) are in this folder with their original bytes.
+The other eleven files (icons, background images, the vendored supabase/xlsx/leaflet libraries) are in this folder with their original bytes.
 
 ## The database
 

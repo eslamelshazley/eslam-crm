@@ -1013,6 +1013,7 @@
     "السحبة فاضية": "The batch is empty",
     "مفيش ليدز فى المتابعة": "No leads in follow-up",
     "مفيش متابعات": "No follow-ups yet",
+    "إعدادات الإشعارات": "Notification settings",
     "قارن فترتين": "Compare two periods",
     "فترتين أو تيمين أو بياعين جنب بعض، بنفس تعريفات الأرقام اللي فوق.": "Two periods, two teams or two sellers side by side, on the same definitions as the figures above.",
     "أ من": "A from",

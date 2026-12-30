@@ -1249,6 +1249,29 @@ async function loadSellerTabInner(tab, opts) {
     }
     if (window.CRM_NOTIFS && typeof window.CRM_NOTIFS.render === 'function') {
       await window.CRM_NOTIFS.render($('notif-body'));
+      /* The module paints the list. The per-event settings screen — the one that carries the
+         seller's own switches — was reachable only from the owner's path, so a seller had no
+         door to it. This is that door: their own settings, and drawNotifSettings paints the
+         owner-only role defaults only when the role is owner, so nothing company-wide opens
+         here. */
+      const nbox = $('notif-body');
+      if (nbox && !nbox.querySelector('[data-act="notif-settings"]')) {
+        const bar = document.createElement('div');
+        bar.className = 'actions';
+        bar.innerHTML = `<button class="ghost small" type="button" data-act="notif-settings" data-testid="notif-settings">${esc(tr('إعدادات الإشعارات'))}</button>`;
+        nbox.insertBefore(bar, nbox.firstChild);
+        bar.querySelector('button').addEventListener('click', async () => {
+          nbox.innerHTML = '';
+          const host = document.createElement('div');
+          nbox.appendChild(host);
+          await drawNotifSettings('seller', host);
+          const back = document.createElement('div');
+          back.className = 'actions';
+          back.innerHTML = `<button class="ghost small" type="button">${esc(tr('رجوع'))}</button>`;
+          back.querySelector('button').addEventListener('click', () => loadSellerTab('notifs', { force: true }));
+          host.insertBefore(back, host.firstChild);
+        });
+      }
       return;
     }
     await drawNotifSettings('seller', $('notif-body'));
@@ -1889,8 +1912,8 @@ function drawList(hostEl, opts) {
           <p class="muted" id="pastdeals-out-${i}" hidden></p>
         </div>` : ''}
       </div>
-      <fieldset class="pbox" id="pbox-lead_info-${i}" data-box="lead_info">
-        <legend class="pbox-t" data-box-title>${esc(tr('بيانات الليد'))}</legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-lead_info-${i}" data-box="lead_info">
+        <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('بيانات الليد'))}</legend>
         <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
           <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
           ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}" data-act="label-add" data-testid="lbl-add">+ ليبل</button>` : ''}
@@ -1902,8 +1925,8 @@ function drawList(hostEl, opts) {
         <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" data-act="whatsapp" data-testid="wa-${i}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
       </div>
 
-      <fieldset class="pbox" id="pbox-result-${i}" data-box="result" ${ro ? 'hidden' : ''}>
-        <legend class="pbox-t" data-box-title>${esc(tr('النتيجة'))}</legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-result-${i}" data-box="result" ${ro ? 'hidden' : ''}>
+        <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('النتيجة'))}</legend>
         <select id="f-status-${i}" data-f="result">
           ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
           ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
@@ -1923,8 +1946,8 @@ function drawList(hostEl, opts) {
         <button class="primary small" type="button" data-rl-add="${i}" data-act="new-unit">حط وحدة جديدة</button>
       </div>
 
-      <fieldset class="pbox" id="pbox-interest-${i}" data-box="interest">
-      <legend class="pbox-t" data-box-title>${esc(tr('الاهتمام'))}</legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-interest-${i}" data-box="interest">
+      <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('الاهتمام'))}</legend>
       <div class="row" id="bpr-${i}">
         <div>
           <label for="f-budget-${i}">البادجت</label>
@@ -1957,12 +1980,12 @@ function drawList(hostEl, opts) {
       <label id="arealbl-${i}" for="f-area-${i}">المنطقة أو الكومباوند</label>
       <input id="f-area-${i}" data-f="interest_area" type="text" value="${esc(s.interest_area || '')}" placeholder="مثال: الشيخ زايد">
       </fieldset>
-      <fieldset class="pbox" id="pbox-cil-${i}" data-box="cil" hidden>
-        <legend class="pbox-t" data-box-title>CIL</legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-cil-${i}" data-box="cil" hidden>
+        <legend class="pbox-t" data-testid="box-title" data-box-title>CIL</legend>
         ${cilBoxHtml(i)}
       </fieldset>
-      <fieldset class="pbox" id="pbox-when-${i}" data-box="when">
-      <legend class="pbox-t" data-box-title id="whenlbl-${i}">${esc(tr('المتابعة'))}</legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-when-${i}" data-box="when">
+      <legend class="pbox-t" data-testid="box-title" data-box-title id="whenlbl-${i}">${esc(tr('المتابعة'))}</legend>
       <div class="fld" id="cbwrap-${i}" ${(code === 'interested' || code === 'future_potential') ? '' : 'hidden'}>
         <label for="f-callback-${i}"><span id="cblbl-${i}">${code === 'future_potential' ? 'مهتم امتى تقريبًا' : 'معاد المكالمة الجاية'}</span></label>
         <input id="f-callback-${i}" type="datetime-local" value="${toLocalInput(s.callback_at)}">
@@ -1979,7 +2002,7 @@ function drawList(hostEl, opts) {
         const x = meetExtras(l.meeting || null);
         const locked = !(l.meeting && l.meeting.held);
         return `<fieldset class="pbox meetbox${locked ? ' locked' : ''}" data-testid="meetbox" id="pbox-meeting-${i}" data-box="meeting" ${(isMeet || (l.meeting && l.meeting.held)) ? '' : 'hidden'}>
-          <legend class="pbox-t" data-box-title>${esc(tr('تفاصيل الميتنج'))}</legend>
+          <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('تفاصيل الميتنج'))}</legend>
           <div class="fld meetbox-in${locked ? ' locked' : ''}" id="meetbox-${i}" data-held="${(l.meeting && l.meeting.held) ? '1' : '0'}">
           <label class="dnc-toggle"><input type="checkbox" id="m-done-${i}" data-testid="meet-save" ${(l.meeting && l.meeting.held) ? 'checked' : ''}> الميتنج تم</label>
           <p class="muted mlock" id="mlock-${i}" ${locked ? '' : 'hidden'}>تفاصيل الميتنج مقفولة لحد ما تأكد إن الميتنج تم. علّم على «الميتنج تم» الأول.</p>
@@ -2006,8 +2029,8 @@ function drawList(hostEl, opts) {
 
 
 
-      <fieldset class="pbox" id="pbox-note-${i}" data-box="note">
-        <legend class="pbox-t" data-box-title>${esc(tr('الملاحظة'))}</legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-note-${i}" data-box="note">
+        <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('الملاحظة'))}</legend>
         <div class="fld" id="notewrap-${i}">
           <textarea id="f-note-${i}" data-f="note" placeholder="${esc(tr('أي حاجة تتقال'))}">${esc(s.note || '')}</textarea>
         </div>
@@ -2040,8 +2063,8 @@ function drawList(hostEl, opts) {
       </div>
 
 
-      <fieldset class="pbox" id="pbox-audit-${i}" data-box="audit">
-        <legend class="pbox-t" data-box-title>${esc(tr('سجل التغييرات'))}</legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-audit-${i}" data-box="audit">
+        <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('سجل التغييرات'))}</legend>
         <div class="row">
           <div><label for="au-person-${i}">${esc(tr('مين'))}</label>
             <select id="au-person-${i}" data-testid="lead-audit-person"><option value="">${esc(tr('الكل'))}</option></select></div>
@@ -2050,8 +2073,8 @@ function drawList(hostEl, opts) {
         </div>
         <ul class="plain audit-list" id="lead-audit-${i}" data-testid="lead-audit"></ul>
       </fieldset>
-      <fieldset class="pbox" id="pbox-history-${i}" data-box="history">
-        <legend class="pbox-t" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>
+      <fieldset class="pbox" data-testid="box" id="pbox-history-${i}" data-box="history">
+        <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>
         <button class="hist-toggle" type="button" data-hist="${i}">${esc(tr('اعرض المكالمات'))}</button>
         <div class="hist" id="hist-${i}" data-testid="hist" hidden>
           ${histRows ? `<ul class="plain">${histRows}</ul>` : '<p class="muted">مفيش مكالمات مسجلة</p>'}
@@ -3921,7 +3944,9 @@ async function paintCal() {
       : null;
     const dayList = key ? (byDay.get(key) || []) : [];
     return `<div id="cal-day" data-testid="cal-day">        ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
-          const openable = calState.which === 'seller' && !!e.leadId;
+          /* S-CAL-03.R1: the day list opens the lead for every role whose calendar shows it,
+             not only for a seller. A manager opens the same panel the data table gives them. */
+          const openable = !!e.leadId;
           return `
           <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
@@ -4085,7 +4110,11 @@ async function paintCal() {
     paintCal();
   }));
   wrap.querySelectorAll('#cal-day [data-cal-lead]').forEach((el) => {
-    const go = () => openCalLead(el.dataset.calLead, el.dataset.calType);
+    /* a seller's lead is on their own list, so openCalLead finds it there; a manager's is
+       not, so the manager path opens the panel by id the way the data screen does */
+    const go = () => (calState.which === 'seller'
+      ? openCalLead(el.dataset.calLead, el.dataset.calType)
+      : openLeadPanelForBoss(el.dataset.calLead));
     el.addEventListener('click', go);
     el.addEventListener('keydown', (ev) => {
       if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); go(); }

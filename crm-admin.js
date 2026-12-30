@@ -618,6 +618,7 @@
     batches.forEach(function (x) { slot(x.seller_id).batches++; });
     att.forEach(function (x) {
       var r = slot(x.seller_id);
+      r.calls++;
       r.leads[x.lead_id] = true;
       if (x.outcome && x.outcome !== 'no_answer') r.answered[x.lead_id] = true;
     });

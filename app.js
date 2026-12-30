@@ -2011,18 +2011,28 @@ function drawList(hostEl, opts) {
     const { data: sale, error } = await sb.from('sales').select('*').eq('lead_id', lead.id).maybeSingle();
     if (error && !/does not exist|schema cache|PGRST205|42P01/i.test(error.message || '')) { body.textContent = error.message; return; }
     if (sale) {
-      const net = Number(sale.amount) - Number(sale.commission_closing) - Number(sale.commission_source) - Number(sale.freelancer_commission || 0);
+      /* 0655: البيعة تلات سطور — البائع، الـTL، الفريلانسر — وبعدهم الباقي للشركة.
+         «مصدر الليد» اتشال (0114 بيكتبه صفر)، وnet_to_company بييجي من السيرفر
+         بعد ما بيخصم التلاتة، فبنستخدمه لو موجود ونحسب بس لو مش موجود. */
+      const tlPct = (sale.split_pct_tl === undefined || sale.split_pct_tl === null) ? null : Number(sale.split_pct_tl);
+      const tlAmt = Number(sale.commission_tl || 0);
+      const flAmt = Number(sale.freelancer_commission || 0);
+      const flPct = (sale.split_pct_freelancer === undefined || sale.split_pct_freelancer === null) ? null : Number(sale.split_pct_freelancer);
+      const net = (sale.net_to_company === undefined || sale.net_to_company === null)
+        ? Number(sale.amount) - Number(sale.commission_closing) - tlAmt - flAmt
+        : Number(sale.net_to_company);
       const voidable = isCompanyWide() && !sale.voided_at;
       body.innerHTML = `<ul class="plain sale-figs">
         <li class="item"><b>قيمة البيع</b><span>${esc(money(sale.amount))}</span></li>
-        <li class="item"><b>عمولة البائع اللي قفل</b><span>${esc(money(sale.commission_closing))} · ${esc(String(sale.split_pct_closing))}%</span></li>
-        <li class="item"><b>عمولة مصدر الليد</b><span>${esc(money(sale.commission_source))} · ${esc(String(sale.split_pct_source))}%</span></li>
-        <li class="item"><b>عمولة الفريلانسر</b><span>${esc(money(sale.freelancer_commission || 0))}</span></li>
-        <li class="item"><b>الباقي للشركة</b><span>${esc(money(net))}</span></li>
+        <li class="item" data-testid="sale-line-closer"><b>عمولة البائع اللي قفل</b><span>${esc(money(sale.commission_closing))} · ${esc(String(sale.split_pct_closing))}%</span></li>
+        <li class="item" data-testid="sale-line-tl"><b>عمولة التيم ليدر</b><span>${tlPct === null ? '—' : esc(money(tlAmt)) + ' · ' + esc(String(tlPct)) + '%'}</span></li>
+        <li class="item" data-testid="sale-line-freelancer"><b>عمولة الفريلانسر</b><span>${(flAmt > 0 || flPct !== null) ? esc(money(flAmt)) + (flPct === null ? '' : ' · ' + esc(String(flPct)) + '%') : '—'}</span></li>
+        <li class="item" data-testid="sale-line-company"><b>الباقي للشركة</b><span>${esc(money(net))}</span></li>
       </ul>
       ${isCompanyWide() ? `<div class="fld"><label for="sale-split-now-${i}">${esc(tr('نسبة اللي قفل (%)'))}</label>
         <div class="row">
           <input id="sale-split-now-${i}" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="${esc(String(sale.split_pct_closing))}">
+          <input id="sale-splittl-now-${i}" data-testid="deal-split-tl" type="number" min="0" max="100" step="0.01" placeholder="${esc(tr('نسبة التيم ليدر (%)'))}" value="${tlPct === null ? '' : esc(String(tlPct))}">
           <button class="ghost small" type="button" data-splitsave="${i}" data-sale-id="${sale.id}" data-testid="deal-save">${esc(tr('حفظ النسبة'))}</button>
         </div>
         <p class="muted" id="sale-split-out-${i}" hidden></p></div>` : ''}
@@ -2031,16 +2041,15 @@ function drawList(hostEl, opts) {
         <p class="muted" id="salevoid-out-${i}" hidden></p>` : ''}`;
       return;
     }
+    await loadSaleRates();
     const { data: fls } = await sb.from('freelancers').select('id, name, term_kind, term_value').eq('active', true).order('name');
     body.innerHTML = `
       <label for="sale-amount-${i}">قيمة البيع</label>
       <input id="sale-amount-${i}" type="number" min="1" step="0.01" inputmode="decimal">
-      ${isCompanyWide() ? `<label for="sale-split-${i}">نسبة اللي قفل (%)</label>
-      <!-- 0653: «نسبة اللي قفل» سعر مش حصة: النسبة بتتحسب على سعر البيعة
-           (0.5% للسيلز، 0.2% للتيم ليدر، 1% للفريلانسر)، فالقيمة الافتراضية
-           0.5 مش 100 — 100 معناها إن اللي قفل ياخد البيعة كلها. -->
-      <input id="sale-split-${i}" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="0.5">
-      <p class="muted">% من سعر البيعة</p>` : ''}
+      <!-- 0655: مفيش حقل نسبة في الفورم — crm_create_sale بياخد النسب من
+           settings.sale_rate_* لما مش بنبعت p_split_pct_closing / p_split_pct_tl.
+           المعدلات بتتعدل من تاب الأدوات (مالك أو هيد بس). -->
+      <p class="muted">العمولة من معدلات الإعدادات: <span data-testid="sale-rate-hint">${esc(String(saleRates().closing))}% بائع · ${esc(String(saleRates().tl))}% تيم ليدر · ${esc(String(saleRates().freelancer))}% فريلانسر</span> — من سعر البيعة.</p>
       ${(fls || []).length ? `<label for="sale-fl-${i}">فريلانسر (اختياري)</label>
       <select id="sale-fl-${i}"><option value="">بدون</option>${(fls || []).map((f) => `<option value="${f.id}">${esc(f.name)} · ${f.term_kind === 'pct' ? f.term_value + '%' : money(f.term_value)}</option>`).join('')}</select>` : ''}
       <div class="actions"><button class="primary small" type="button" data-salesave="${i}" data-testid="deal-create">سجّل البيعة</button></div>
@@ -2060,7 +2069,7 @@ function drawList(hostEl, opts) {
     const { data, error } = await sb.rpc('crm_create_sale', {
       p_lead_id: lead.id,
       p_amount: amount,
-      p_split_pct_closing: splitEl ? Number(splitEl.value || 0.5) : 0.5,
+      /* 0655: مش بنبعت النسبة — السيرفر بياخدها من settings */
       p_freelancer_id: flEl && flEl.value ? flEl.value : null,
     });
     b.disabled = false; b.textContent = 'سجّل البيعة';
@@ -2129,7 +2138,16 @@ function drawList(hostEl, opts) {
       return;
     }
     b.disabled = true;
-    const { error } = await sb.rpc('crm_set_sale_split', { p_sale_id: b.dataset.saleId, p_split_pct_closing: pct });
+    const tlEl = $('sale-splittl-now-' + i);
+    const tlPctVal = tlEl && String(tlEl.value).trim() !== '' ? Number(tlEl.value) : null;
+    const splitArgs = { p_sale_id: b.dataset.saleId, p_split_pct_closing: pct };
+    if (tlPctVal !== null) splitArgs.p_split_pct_tl = tlPctVal;
+    let { error } = await sb.rpc('crm_set_sale_split', splitArgs);
+    if (error && tlPctVal !== null && /p_split_pct_tl|42883|PGRST202/i.test(error.message || '')) {
+      /* دالة قديمة مابتاخدش الـTL — بنحفظ البائع وبنقولها صريح */
+      ({ error } = await sb.rpc('crm_set_sale_split', { p_sale_id: b.dataset.saleId, p_split_pct_closing: pct }));
+      if (!error) toast(tr('اتحفظت نسبة البائع، ونسبة الـTL محتاجة ملف 0114'), true);
+    }
     b.disabled = false;
     if (error) {
       if (out) { out.hidden = false; out.className = 'msg err'; out.textContent = error.message || 'مش عارف أحفظ النسبة'; }
@@ -6629,6 +6647,44 @@ function drawTools(which, body) {
   if (key === 'roi' && holder) drawRoi(holder);
   if (key === 'backup' && holder) drawBackup(holder);
 
+  /* 0654: معدلات العمولة — المالك أو الهيد بس. النِسب على سعر البيعة مش حصص. */
+  if (['head_of_sales', 'owner'].indexOf(me && me.role_code) !== -1 && body) {
+    const rc = document.createElement('div');
+    rc.className = 'card';
+    rc.id = 'sale-rates-card';
+    rc.innerHTML = `<h2>معدلات العمولة</h2>
+      <p class="muted">كلها نسبة من سعر البيعة: البائع اللي قفل، التيم ليدر، والفريلانسر. السيلز بيشوفها ومش بيعدّلها.</p>
+      <div class="att-grid">
+        <div><label for="sr-closing">نسبة اللي قفل (%)</label><input id="sr-closing" data-testid="rate-closing" type="number" min="0" max="100" step="0.01"></div>
+        <div><label for="sr-tl">نسبة التيم ليدر (%)</label><input id="sr-tl" data-testid="rate-tl" type="number" min="0" max="100" step="0.01"></div>
+        <div><label for="sr-fl">نسبة الفريلانسر (%)</label><input id="sr-fl" data-testid="rate-freelancer" type="number" min="0" max="100" step="0.01"></div>
+      </div>
+      <div class="actions"><button class="primary small" type="button" id="sr-save" data-testid="rate-save">حفظ المعدلات</button></div>`;
+    body.appendChild(rc);
+    loadSaleRates().then((r) => {
+      const a = rc.querySelector('#sr-closing'), b = rc.querySelector('#sr-tl'), c = rc.querySelector('#sr-fl');
+      if (a) a.value = String(r.closing);
+      if (b) b.value = String(r.tl);
+      if (c) c.value = String(r.freelancer);
+    });
+    rc.querySelector('#sr-save').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const v = (id, d) => { const el = rc.querySelector(id); const n = el ? Number(el.value) : NaN; return isNaN(n) ? d : n; };
+      const patch = {
+        sale_rate_closing: v('#sr-closing', SALE_RATES.closing),
+        sale_rate_tl: v('#sr-tl', SALE_RATES.tl),
+        sale_rate_freelancer: v('#sr-fl', SALE_RATES.freelancer),
+      };
+      btn.disabled = true;
+      const { error } = await sb.from('settings').update(patch).eq('id', 1);
+      btn.disabled = false;
+      if (error) return toast(/column|PGRST204|sale_rate/i.test(error.message || '') ? 'لازم أعمدة sale_rate_* تتضاف الأول' : error.message, true);
+      saleRatesState.loaded = false;
+      await loadSaleRates();
+      toast('المعدلات اتحفظت');
+    });
+  }
+
   /* 0609: عدد ليدز السحبة — الهيد أوف سيلز أو المالك بس، ومكانه هنا لأن تاب الأدوات
      هو اللي الاتنين بيشوفوه */
   if (['head_of_sales', 'owner'].indexOf(me && me.role_code) !== -1 && body) {
@@ -9337,6 +9393,27 @@ async function sellerLabelsCard(body, sellerId, names) {
     if (failed) return toast(/share_pct|column|PGRST204/i.test(failed.message || '') ? T('محتاج تشغيل ملف 44_label_shares.sql الأول') : failed.message, true);
     toast(T('اتحفظ'));
   });
+}
+
+/* 0654: معدلات العمولة في مكان واحد. الافتراضي 0.5 / 0.2 / 1 (% من سعر البيعة)،
+   والمالك أو الهيد بس اللي يعدّلوها. لو settings مقفولة أو الأعمدة لسه مش موجودة
+   بنرجع للافتراضي — الشاشة ما تقفش. */
+const SALE_RATES = { closing: 0.5, tl: 0.2, freelancer: 1 };
+const saleRatesState = { loaded: false, closing: 0.5, tl: 0.2, freelancer: 1 };
+function saleRates() { return saleRatesState; }
+async function loadSaleRates() {
+  if (saleRatesState.loaded) return saleRatesState;
+  try {
+    const { data, error } = await sb.from('settings')
+      .select('sale_rate_closing, sale_rate_tl, sale_rate_freelancer').eq('id', 1).maybeSingle();
+    if (!error && data) {
+      saleRatesState.closing = data.sale_rate_closing === null || data.sale_rate_closing === undefined ? SALE_RATES.closing : Number(data.sale_rate_closing);
+      saleRatesState.tl = data.sale_rate_tl === null || data.sale_rate_tl === undefined ? SALE_RATES.tl : Number(data.sale_rate_tl);
+      saleRatesState.freelancer = data.sale_rate_freelancer === null || data.sale_rate_freelancer === undefined ? SALE_RATES.freelancer : Number(data.sale_rate_freelancer);
+    }
+  } catch (_) { /* الافتراضي */ }
+  saleRatesState.loaded = true;
+  return saleRatesState;
 }
 
 async function drawDist(body) {

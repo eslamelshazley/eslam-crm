@@ -3526,7 +3526,7 @@ async function saveLeadLabels(i, wantedIds) {
 }
 
 async function openLblPickerFor(leadId, onSaved) {
-  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; }
+  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; }
   const all = await loadLblsAll();
   if (!all.length) return toast('مفيش ليبلز لسه — اعملها من «الليبلز»', true);
   const { data: links } = await sb.from('lead_labels').select('label_id').eq('lead_id', leadId);
@@ -3600,7 +3600,7 @@ async function paintRowLblsMany(leadIds) {
 }
 
 async function openLblPicker(i) {
-  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; }
+  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; }
   const l = (sellerState.leads || [])[i];
   if (!l) return;
   await openLblPickerFor(l.id, (ids) => {
@@ -3624,7 +3624,7 @@ document.addEventListener('click', (e) => {
   const del = e.target.closest ? e.target.closest('[data-lbldel]') : null;
   if (del) {
     e.preventDefault();
-    if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; }
+    if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; }
     const i = Number(del.dataset.lblrowi);
     const l = (sellerState.leads || [])[i];
     if (!l) return;

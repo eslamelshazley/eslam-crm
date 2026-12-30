@@ -60,7 +60,8 @@
   var money = function (n) {
     var v = Number(n || 0);
     var sign = v < 0 ? '-' : '';
-    return sign + Math.abs(v).toLocaleString('en-EG', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ج.م';
+    var num = Math.abs(v).toLocaleString('en-EG', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    return lang() === 'en' ? sign + 'EGP ' + num : sign + num + ' ' + 'ج.م';
   };
   var pct = function (n) { return String(Number(n || 0)) + '%'; };
   var day = function (d) {
@@ -73,7 +74,132 @@
     var x = d ? new Date(d) : new Date();
     return x.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }).slice(0, 7);
   };
-  var T = function (s) { return window.crmTr ? window.crmTr(s) : s; };
+  /* Every word this module renders goes through T(). Arabic is the key; the
+     app's own dictionary is asked first (window.crmTr), then the table below.
+     The refusal strings are here too: the database raises them in Arabic and
+     they reach the screen as they are. */
+  var EN = {
+    'البيع اتقفل': 'Closed deals',
+    'الفريلانسرز': 'Freelancers',
+    'إجمالي': 'Total',
+    'الإجمالي': 'all time',
+    'إغلاق': 'Close',
+    'إلغاء': 'Cancel',
+    'اتحسب': 'Counted',
+    'اتدفع': 'Paid',
+    'اتعلم مدفوع': 'Marked paid',
+    'اعمل مستخلص للشهر': "Create this month's payout",
+    'افتح البايبلاين الأول': 'Open the pipeline first',
+    'الاسم': 'Name',
+    'الباقي': 'Remaining',
+    'الباقي للشركة': 'Left to the company',
+    'التاريخ': 'Date',
+    'التعديل اتحفظ': 'Saved',
+    'التليفون': 'Phone',
+    'الحالة': 'Status',
+    'الشاشة دي لصاحب الشركة أو الهيد أوف سيلز.': 'This screen is for the owner or the head of sales.',
+    'الشهر': 'Month',
+    'الشهر ده ·': 'this month ·',
+    'العمولة': 'Commission',
+    'العميل': 'Client',
+    'الفريلانسر': 'Freelancer',
+    'الفريلانسر اتحفظ': 'Freelancer saved',
+    'القيمة': 'Value',
+    'اللي قفل': 'Closed by',
+    'المستخلص': 'Statement',
+    'المستخلص اتعمل': 'Payout created',
+    'النسبة': 'Split',
+    'النسبة اتغيرت واتسجلت': 'Split changed and recorded',
+    'الوحدة': 'Unit',
+    'بدون': 'None',
+    'بيجيب البيعات': 'Loading sales',
+    'بيجيب الفريلانسرز': 'Loading freelancers',
+    'بيجيب المستخلص': 'Loading the statement',
+    'بيحفظ': 'Saving',
+    'بيعة': 'sale',
+    'بيعمل': 'Creating',
+    'تاريخ البيع': 'Sale date',
+    'تعديل': 'Edit',
+    'تعديل فريلانسر': 'Edit freelancer',
+    'ج.م': 'EGP',
+    'حفظ': 'Save',
+    'حفظ التعديل': 'Save the correction',
+    'حفظ النسبة': 'Save the split',
+    'رجوع': 'Back',
+    'علّمه مدفوع': 'Mark paid',
+    'عمولات فريلانسرز': 'Freelancer commissions',
+    'عمولة الشهر': "This month's commission",
+    'عمولة الفريلانسر': 'Freelancer commission',
+    'عمولة اللي قفل': "Closing seller's commission",
+    'عمولة المصدر': "Source seller's commission",
+    'عمولته': 'Their commission',
+    'فريلانسر': 'Freelancer',
+    'فريلانسر جديد': 'New freelancer',
+    'قيمة البيع': 'Sale value',
+    'لسه': 'Not yet',
+    'لكل بيعة': 'per sale',
+    'ليدز جابها': 'Leads brought',
+    'مبلغ ثابت لكل بيعة': 'Fixed amount per sale',
+    'محتاج تسجيل دخول': 'Sign in first',
+    'مدفوع': 'Paid',
+    'مستخلص': 'Payout',
+    'مستني': 'Waiting',
+    'مش بيتغيروا من هنا.': 'cannot be changed here.',
+    'مصدر الليد': 'Lead source seller',
+    'مصدر الليد والفريلانسر ثابتين': 'The source seller and the freelancer are fixed',
+    'مفيش بيعات لسه.': 'No sales yet.',
+    'مفيش بيعات للفريلانسر ده في الشهر ده.': 'No sales for this freelancer this month.',
+    'مفيش فريلانسرز لسه. زوّد واحد بالعمولة اللي بتدفعها له.': 'No freelancers yet. Add one with the commission you pay.',
+    'من البيعة': 'of the sale',
+    'موقوف': 'Inactive',
+    'نسبة اللي قفل (%)': "Closing seller's share (%)",
+    'نسبة من البيعة (%)': 'Percentage of the sale (%)',
+    'نشط': 'Active',
+    'نوع العمولة': 'Commission type',
+    'تسجيل الفريلانسر لصاحب الشركة أو الهيد أوف سيلز': 'The freelancer register is for the owner or the head of sales.',
+    'الرقم ده لحساب مستخدم، مش فريلانسر': 'This number belongs to a user account, not a freelancer.',
+    'رقم التليفون ده مسجل لفريلانسر تاني': 'Another freelancer already has this phone number.',
+    'اسم الفريلانسر مطلوب': 'The freelancer name is required.',
+    'رقم تليفون الفريلانسر مش مظبوط': 'The freelancer phone number is not valid.',
+    'نوع النسبة لازم يكون pct أو fixed': 'The term must be a percentage or a fixed amount.',
+    'قيمة النسبة لازم تكون أكبر من صفر': 'The term must be greater than zero.',
+    'النسبة المئوية مش أكتر من 100': 'The percentage cannot be more than 100.',
+    'الفريلانسر مش موجود': 'The freelancer does not exist.',
+    'الفريلانسر مش موجود أو مش نشط': 'The freelancer does not exist or is not active.',
+    'الليد مش موجود': 'The lead does not exist.',
+    'الليد عليه بيعة مسجلة، الفريلانسر مش بيتغير بعدها': 'This lead has a recorded sale, so its freelancer cannot change.',
+    'الليد ده عليه بيعة مسجلة بالفعل': 'This lead already has a recorded sale.',
+    'تقسيم البيعة لصاحب الشركة أو مدير المبيعات': 'The split belongs to the owner or the head of sales.',
+    'قيمة البيع لازم تكون أكبر من صفر': 'The sale value must be greater than zero.',
+    'نسبة البائع لازم تكون بين 0 و 100': 'The split must be between 0 and 100.',
+    'البيعة مش موجودة': 'The sale does not exist.',
+    'الفريلانسر متسجل على الليد، مش بيتغير وقت البيعة': 'The freelancer is set on the lead and cannot change at the sale.',
+    'مستخلص الفريلانسر لصاحب الشركة أو الهيد أوف سيلز': 'The freelancer statement is for the owner or the head of sales.',
+    'مفيش مستحقات جديدة في الشهر ده': 'There is nothing new owed this month.',
+    'المستخلص ده متعلم مدفوع قبل كده': 'This payout is already marked paid.',
+    'المستخلص مش موجود': 'The payout does not exist.',
+    'تعليم المستخلص مدفوع لصاحب الشركة أو الهيد أوف سيلز': 'Marking a payout paid is for the owner or the head of sales.',
+    'not_allowed': 'Not allowed.',
+    'not_authenticated': 'Sign in first.'
+  };
+
+  function lang() { return (window.crmLang && window.crmLang() === 'en') ? 'en' : 'ar'; }
+
+  var T = function (s) {
+    if (lang() !== 'en') return s;
+    var t = window.crmTr ? window.crmTr(s) : s;
+    if (t && t !== s) return t;
+    return EN[s] || s;
+  };
+
+  var errText = function (msg) {
+    var m = String((msg && msg.message) || msg || '');
+    if (lang() !== 'en') return m;
+    return EN[m] || m;
+  };
+
+  /* a Latin number or date inside an RTL panel keeps its own direction */
+  var LTR = function () { return lang() === 'en' ? ' dir="ltr"' : ''; };
 
   function toast(msg, bad) {
     var el = document.getElementById('toast');
@@ -153,19 +279,19 @@
     var canFix = wide || s.closing_seller_id === (S.me && S.me.id) || lead.owner_id === (S.me && S.me.id);
     return '' +
       '<tr data-sale="' + esc(s.id) + '">' +
-        '<td>' + day(s.sale_date) + '</td>' +
+        '<td' + LTR() + '>' + day(s.sale_date) + '</td>' +
         '<td>' + esc(lead.full_name || '—') + '</td>' +
         '<td>' + esc(unit ? (unit.code || unit.title || '') : '—') + '</td>' +
-        '<td data-t="amount">' + money(s.amount) + '</td>' +
+        '<td data-t="amount"' + LTR() + '>' + money(s.amount) + '</td>' +
         '<td>' + esc(sellerName(s.closing_seller_id)) + '</td>' +
         '<td data-t="source-seller">' + esc(sellerName(s.source_seller_id)) + '</td>' +
-        '<td data-t="split">' + pct(s.split_pct_closing) + ' / ' + pct(s.split_pct_source) + '</td>' +
-        '<td>' + money(s.commission_closing) + '</td>' +
-        '<td>' + money(s.commission_source) + '</td>' +
+        '<td data-t="split"' + LTR() + '>' + pct(s.split_pct_closing) + ' / ' + pct(s.split_pct_source) + '</td>' +
+        '<td' + LTR() + '>' + money(s.commission_closing) + '</td>' +
+        '<td' + LTR() + '>' + money(s.commission_source) + '</td>' +
         '<td>' + (f ? esc(f.name) : '—') + '</td>' +
-        '<td data-t="freelancer-commission">' + money(s.freelancer_commission) + '</td>' +
-        '<td data-t="net-company">' + money(net) + '</td>' +
-        '<td>' + (canFix ? '<button type="button" class="ghost small" data-act="fix" data-sale="' + esc(s.id) + '">تعديل</button>' : '') + '</td>' +
+        '<td data-t="freelancer-commission"' + LTR() + '>' + money(s.freelancer_commission) + '</td>' +
+        '<td data-t="net-company"' + LTR() + '>' + money(net) + '</td>' +
+        '<td>' + (canFix ? '<button type="button" class="ghost small" data-act="fix" data-sale="' + esc(s.id) + '">' + T('تعديل') + '</button>' : '') + '</td>' +
       '</tr>';
   }
 
@@ -178,23 +304,23 @@
     return '' +
       '<div class="card">' +
       '<div class="row">' +
-        '<div><label>العميل</label><input data-f="client" value="' + esc(lead.full_name || '') + '"></div>' +
-        '<div><label>قيمة البيع</label><input data-f="amount" type="number" min="1" step="0.01" value="' + esc(s.amount) + '"></div>' +
+        '<div><label>' + T('العميل') + '</label><input data-f="client" value="' + esc(lead.full_name || '') + '"></div>' +
+        '<div><label>' + T('قيمة البيع') + '</label><input data-f="amount" type="number" min="1" step="0.01" value="' + esc(s.amount) + '"></div>' +
       '</div>' +
       '<div class="row">' +
-        '<div><label>تاريخ البيع</label><input data-f="sale-date" type="date" value="' + esc(String(s.sale_date || '').slice(0, 10)) + '"></div>' +
-        '<div><label>اللي قفل</label><select data-f="closing-seller">' +
+        '<div><label>' + T('تاريخ البيع') + '</label><input data-f="sale-date" type="date" value="' + esc(String(s.sale_date || '').slice(0, 10)) + '"></div>' +
+        '<div><label>' + T('اللي قفل') + '</label><select data-f="closing-seller">' +
           sellers.map(function (x) {
             return '<option value="' + esc(x.id) + '"' + (x.id === s.closing_seller_id ? ' selected' : '') + '>' + esc(x.name) + '</option>';
           }).join('') + '</select></div>' +
       '</div>' +
-      (wide ? '<div class="row"><div><label>نسبة اللي قفل (%)</label>' +
+      (wide ? '<div class="row"><div><label>' + T('نسبة اللي قفل (%)') + '</label>' +
         '<input data-f="split" type="number" min="0" max="100" step="0.01" value="' + esc(s.split_pct_closing) + '"></div></div>' : '') +
-      '<p class="muted">مصدر الليد والفريلانسر ثابتين: مش بيتغيروا من هنا.</p>' +
+      '<p class="muted">' + T('مصدر الليد والفريلانسر ثابتين') + ': ' + T('مش بيتغيروا من هنا.') + '</p>' +
       '<div class="actions">' +
-        '<button type="button" class="primary small" data-act="save-sale" data-sale="' + esc(s.id) + '">حفظ التعديل</button>' +
-        (wide ? '<button type="button" class="ghost small" data-act="save-split" data-sale="' + esc(s.id) + '">حفظ النسبة</button>' : '') +
-        '<button type="button" class="ghost small" data-act="cancel-fix">إلغاء</button>' +
+        '<button type="button" class="primary small" data-act="save-sale" data-sale="' + esc(s.id) + '">' + T('حفظ التعديل') + '</button>' +
+        (wide ? '<button type="button" class="ghost small" data-act="save-split" data-sale="' + esc(s.id) + '">' + T('حفظ النسبة') + '</button>' : '') +
+        '<button type="button" class="ghost small" data-act="cancel-fix">' + T('إلغاء') + '</button>' +
       '</div>' +
       '<p class="msg" data-out hidden></p>' +
       '</div>';
@@ -207,26 +333,26 @@
   }
 
   async function renderClosed(host) {
-    host.innerHTML = '<div class="card"><p class="muted">بيجيب البيعات…</p></div>';
+    host.innerHTML = '<div class="card"><p class="muted">' + T('بيجيب البيعات') + '…</p></div>';
     var d = await loadClosed();
-    if (d.error) { host.innerHTML = '<div class="card"><p class="msg err">' + esc(d.error.message) + '</p></div>'; return; }
+    if (d.error) { host.innerHTML = '<div class="card"><p class="msg err">' + esc(errText(d.error)) + '</p></div>'; return; }
     if (!d.sales.length) {
-      host.innerHTML = '<div class="card"><h2>البيع اتقفل</h2><p class="muted">مفيش بيعات لسه.</p></div>';
+      host.innerHTML = '<div class="card"><h2>' + T('البيع اتقفل') + '</h2><p class="muted">' + T('مفيش بيعات لسه.') + '</p></div>';
       return;
     }
     var total = d.sales.reduce(function (a, s) { return a + Number(s.amount || 0); }, 0);
     var flTotal = d.sales.reduce(function (a, s) { return a + Number(s.freelancer_commission || 0); }, 0);
     host.innerHTML = '' +
       '<div class="card">' +
-        '<h2>البيع اتقفل</h2>' +
-        '<div class="dbar"><div class="tag"><b>' + d.sales.length + '</b> بيعة</div>' +
-        '<button type="button" class="ghost small" data-act="close-screen">رجوع</button>' +
-        '<div class="tag">إجمالي <b>' + money(total) + '</b></div>' +
-        '<div class="tag">عمولات فريلانسرز <b>' + money(flTotal) + '</b></div></div>' +
+        '<h2>' + T('البيع اتقفل') + '</h2>' +
+        '<div class="dbar"><div class="tag"><b>' + d.sales.length + '</b> ' + T('بيعة') + '</div>' +
+        '<button type="button" class="ghost small" data-act="close-screen">' + T('رجوع') + '</button>' +
+        '<div class="tag">' + T('إجمالي') + ' <b>' + money(total) + '</b></div>' +
+        '<div class="tag">' + T('عمولات فريلانسرز') + ' <b>' + money(flTotal) + '</b></div></div>' +
         '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
-          '<th>التاريخ</th><th>العميل</th><th>الوحدة</th><th>القيمة</th><th>اللي قفل</th>' +
-          '<th>مصدر الليد</th><th>النسبة</th><th>عمولة اللي قفل</th><th>عمولة المصدر</th>' +
-          '<th>الفريلانسر</th><th>عمولة الفريلانسر</th><th>الباقي للشركة</th><th></th>' +
+          '<th>' + T('التاريخ') + '</th><th>' + T('العميل') + '</th><th>' + T('الوحدة') + '</th><th>' + T('القيمة') + '</th><th>' + T('اللي قفل') + '</th>' +
+          '<th>' + T('مصدر الليد') + '</th><th>' + T('النسبة') + '</th><th>' + T('عمولة اللي قفل') + '</th><th>' + T('عمولة المصدر') + '</th>' +
+          '<th>' + T('الفريلانسر') + '</th><th>' + T('عمولة الفريلانسر') + '</th><th>' + T('الباقي للشركة') + '</th><th></th>' +
         '</tr></thead><tbody>' +
         d.sales.map(function (s) { return closedRow(s, d); }).join('') +
         '</tbody></table></div>' +
@@ -247,7 +373,7 @@
         var val = function (k) { var el = tr.querySelector('[data-f="' + k + '"]'); return el ? el.value : null; };
         tr.querySelector('[data-act="cancel-fix"]').addEventListener('click', function () { slot.innerHTML = ''; });
         tr.querySelector('[data-act="save-sale"]').addEventListener('click', async function () {
-          var btn = this; btn.disabled = true; btn.textContent = 'بيحفظ…';
+          var btn = this; btn.disabled = true; btn.textContent = T('بيحفظ') + '…';
           var r = await sb.rpc('crm_update_sale', {
             p_sale_id: id,
             p_amount: Number(val('amount')) || null,
@@ -255,18 +381,18 @@
             p_closing_seller: val('closing-seller') || null,
             p_client_name: val('client') || null
           });
-          btn.disabled = false; btn.textContent = 'حفظ التعديل';
-          if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = r.error.message; return; }
-          toast('التعديل اتحفظ');
+          btn.disabled = false; btn.textContent = T('حفظ التعديل');
+          if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r.error); return; }
+          toast(T('التعديل اتحفظ'));
           renderClosed(host);
         });
         var splitBtn = tr.querySelector('[data-act="save-split"]');
         if (splitBtn) splitBtn.addEventListener('click', async function () {
-          var btn = this; btn.disabled = true; btn.textContent = 'بيحفظ…';
+          var btn = this; btn.disabled = true; btn.textContent = T('بيحفظ') + '…';
           var r = await sb.rpc('crm_set_sale_split', { p_sale_id: id, p_split_pct_closing: Number(val('split')) });
-          btn.disabled = false; btn.textContent = 'حفظ النسبة';
-          if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = r.error.message; return; }
-          toast('النسبة اتغيرت واتسجلت');
+          btn.disabled = false; btn.textContent = T('حفظ النسبة');
+          if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r.error); return; }
+          toast(T('النسبة اتغيرت واتسجلت'));
           renderClosed(host);
         });
       });
@@ -286,7 +412,10 @@
   }
 
   function termText(f) {
-    return f.term_kind === 'pct' ? pct(f.term_value) + ' من البيعة' : money(f.term_value) + ' لكل بيعة';
+    if (f.term_kind === 'pct') {
+      return lang() === 'en' ? pct(f.term_value) + ' of the sale' : pct(f.term_value) + ' ' + T('من البيعة');
+    }
+    return lang() === 'en' ? money(f.term_value) + ' per sale' : money(f.term_value) + ' ' + T('لكل بيعة');
   }
 
   function regForm(f) {
@@ -294,23 +423,23 @@
     f = f || { name: '', phone_e164: '', term_kind: 'pct', term_value: '', active: true };
     return '' +
       '<div class="card" data-form="freelancer">' +
-      '<h3 class="dhead">' + (isEdit ? 'تعديل فريلانسر' : 'فريلانسر جديد') + '</h3>' +
+      '<h3 class="dhead">' + (isEdit ? T('تعديل فريلانسر') : T('فريلانسر جديد')) + '</h3>' +
       '<input type="hidden" data-f="id" value="' + esc(f.id || '') + '">' +
       '<div class="row">' +
-        '<div><label>الاسم</label><input data-f="name" value="' + esc(f.name) + '"></div>' +
-        '<div><label>التليفون</label><input data-f="phone" type="tel" inputmode="tel" value="' + esc(f.phone_e164) + '" placeholder="01..."></div>' +
+        '<div><label>' + T('الاسم') + '</label><input data-f="name" value="' + esc(f.name) + '"></div>' +
+        '<div><label>' + T('التليفون') + '</label><input data-f="phone" type="tel" inputmode="tel" value="' + esc(f.phone_e164) + '" placeholder="01..."></div>' +
       '</div>' +
       '<div class="row">' +
-        '<div><label>نوع العمولة</label><select data-f="term-kind">' +
-          '<option value="pct"' + (f.term_kind === 'pct' ? ' selected' : '') + '>نسبة من البيعة (%)</option>' +
-          '<option value="fixed"' + (f.term_kind === 'fixed' ? ' selected' : '') + '>مبلغ ثابت لكل بيعة</option>' +
+        '<div><label>' + T('نوع العمولة') + '</label><select data-f="term-kind">' +
+          '<option value="pct"' + (f.term_kind === 'pct' ? ' selected' : '') + '>' + T('نسبة من البيعة (%)') + '</option>' +
+          '<option value="fixed"' + (f.term_kind === 'fixed' ? ' selected' : '') + '>' + T('مبلغ ثابت لكل بيعة') + '</option>' +
         '</select></div>' +
-        '<div><label>القيمة</label><input data-f="term-value" type="number" min="0.01" step="0.01" value="' + esc(f.term_value) + '"></div>' +
+        '<div><label>' + T('القيمة') + '</label><input data-f="term-value" type="number" min="0.01" step="0.01" value="' + esc(f.term_value) + '"></div>' +
       '</div>' +
-      '<label class="chk"><input type="checkbox" data-f="active"' + (f.active ? ' checked' : '') + '> نشط</label>' +
+      '<label class="chk"><input type="checkbox" data-f="active"' + (f.active ? ' checked' : '') + '> ' + T('نشط') + '</label>' +
       '<div class="actions">' +
-        '<button type="button" class="primary small" data-act="save-freelancer">حفظ</button>' +
-        '<button type="button" class="ghost small" data-act="cancel-freelancer">إلغاء</button>' +
+        '<button type="button" class="primary small" data-act="save-freelancer">' + T('حفظ') + '</button>' +
+        '<button type="button" class="ghost small" data-act="cancel-freelancer">' + T('إلغاء') + '</button>' +
       '</div>' +
       '<p class="msg" data-out hidden></p>' +
       '</div>';
@@ -318,32 +447,32 @@
 
   async function renderFreelancers(host) {
     if (!isWide()) {
-      host.innerHTML = '<div class="card"><p class="msg err">الشاشة دي لصاحب الشركة أو الهيد أوف سيلز.</p></div>';
+      host.innerHTML = '<div class="card"><p class="msg err">' + T('الشاشة دي لصاحب الشركة أو الهيد أوف سيلز.') + '</p></div>';
       return;
     }
-    host.innerHTML = '<div class="card"><p class="muted">بيجيب الفريلانسرز…</p></div>';
+    host.innerHTML = '<div class="card"><p class="muted">' + T('بيجيب الفريلانسرز') + '…</p></div>';
     var d = await loadRegister();
-    if (d.error) { host.innerHTML = '<div class="card"><p class="msg err">' + esc(d.error.message) + '</p></div>'; return; }
+    if (d.error) { host.innerHTML = '<div class="card"><p class="msg err">' + esc(errText(d.error)) + '</p></div>'; return; }
     S.freelancers = d.rows;
     host.innerHTML = '' +
       '<div class="card">' +
-        '<div class="dbar"><h2>الفريلانسرز</h2>' +
-        '<button type="button" class="primary small" data-act="new-freelancer">+ فريلانسر</button>' +
-        '<button type="button" class="ghost small" data-act="close-screen">رجوع</button></div>' +
+        '<div class="dbar"><h2>' + T('الفريلانسرز') + '</h2>' +
+        '<button type="button" class="primary small" data-act="new-freelancer">+ ' + T('فريلانسر') + '</button>' +
+        '<button type="button" class="ghost small" data-act="close-screen">' + T('رجوع') + '</button></div>' +
         (d.rows.length ? '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
-          '<th>الاسم</th><th>التليفون</th><th>العمولة</th><th>الحالة</th><th></th></tr></thead><tbody>' +
+          '<th>' + T('الاسم') + '</th><th>' + T('التليفون') + '</th><th>' + T('العمولة') + '</th><th>' + T('الحالة') + '</th><th></th></tr></thead><tbody>' +
           d.rows.map(function (f) {
             return '<tr data-freelancer="' + esc(f.id) + '">' +
               '<td>' + esc(f.name) + '</td>' +
               '<td dir="ltr">' + esc(f.phone_e164) + '</td>' +
-              '<td>' + esc(termText(f)) + '</td>' +
-              '<td>' + (f.active ? 'نشط' : 'موقوف') + '</td>' +
+              '<td' + LTR() + '>' + esc(termText(f)) + '</td>' +
+              '<td>' + (f.active ? T('نشط') : T('موقوف')) + '</td>' +
               '<td>' +
-                '<button type="button" class="ghost small" data-act="edit-freelancer" data-id="' + esc(f.id) + '">تعديل</button> ' +
-                '<button type="button" class="ghost small" data-act="statement" data-id="' + esc(f.id) + '">المستخلص</button>' +
+                '<button type="button" class="ghost small" data-act="edit-freelancer" data-id="' + esc(f.id) + '">' + T('تعديل') + '</button> ' +
+                '<button type="button" class="ghost small" data-act="statement" data-id="' + esc(f.id) + '">' + T('المستخلص') + '</button>' +
               '</td></tr>';
           }).join('') + '</tbody></table></div>'
-          : '<p class="muted">مفيش فريلانسرز لسه. زوّد واحد بالعمولة اللي بتدفعها له.</p>') +
+          : '<p class="muted">' + T('مفيش فريلانسرز لسه. زوّد واحد بالعمولة اللي بتدفعها له.') + '</p>') +
         '<div data-slot="form"></div>' +
         '<div data-slot="statement"></div>' +
       '</div>';
@@ -371,7 +500,7 @@
     var val = function (k) { var el = slot.querySelector('[data-f="' + k + '"]'); return el ? el.value : null; };
     slot.querySelector('[data-act="cancel-freelancer"]').addEventListener('click', function () { slot.innerHTML = ''; });
     slot.querySelector('[data-act="save-freelancer"]').addEventListener('click', async function () {
-      var btn = this; btn.disabled = true; btn.textContent = 'بيحفظ…';
+      var btn = this; btn.disabled = true; btn.textContent = T('بيحفظ') + '…';
       var r = await sb.rpc('crm_freelancer_save', {
         p_id: val('id') || null,
         p_name: val('name'),
@@ -380,9 +509,9 @@
         p_term_value: Number(val('term-value')) || null,
         p_active: !!slot.querySelector('[data-f="active"]').checked
       });
-      btn.disabled = false; btn.textContent = 'حفظ';
-      if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = r.error.message; return; }
-      toast('الفريلانسر اتحفظ');
+      btn.disabled = false; btn.textContent = T('حفظ');
+      if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r.error); return; }
+      toast(T('الفريلانسر اتحفظ'));
       renderFreelancers(host);
     });
   }
@@ -390,39 +519,39 @@
   async function renderStatement(host, freelancerId) {
     var slot = host.querySelector('[data-slot="statement"]');
     var month = slot.getAttribute('data-month') || monthKey();
-    slot.innerHTML = '<div class="card"><p class="muted">بيجيب المستخلص…</p></div>';
+    slot.innerHTML = '<div class="card"><p class="muted">' + T('بيجيب المستخلص') + '…</p></div>';
     var r = await sb.rpc('crm_freelancer_statement', { p_freelancer_id: freelancerId, p_period: month + '-01' });
-    if (r.error) { slot.innerHTML = '<div class="card"><p class="msg err">' + esc(r.error.message) + '</p></div>'; return; }
+    if (r.error) { slot.innerHTML = '<div class="card"><p class="msg err">' + esc(errText(r.error)) + '</p></div>'; return; }
     var st = r.data || {};
     var lines = st.sales || [];
     var payouts = st.payouts || [];
     slot.setAttribute('data-month', month);
     slot.innerHTML = '' +
       '<div class="card" data-t="statement">' +
-        '<div class="dbar"><h3 class="dhead">مستخلص ' + esc(st.name || '') + '</h3>' +
-          '<input type="month" data-f="period" value="' + esc(month) + '" aria-label="الشهر">' +
-          '<button type="button" class="ghost small" data-act="close-statement">إغلاق</button></div>' +
+        '<div class="dbar"><h3 class="dhead">' + T('مستخلص') + ' ' + esc(st.name || '') + '</h3>' +
+          '<input type="month" data-f="period" value="' + esc(month) + '" aria-label="' + T('الشهر') + '">' +
+          '<button type="button" class="ghost small" data-act="close-statement">' + T('إغلاق') + '</button></div>' +
         '<div class="dbar">' +
-          '<div class="tag">عمولة الشهر <b data-t="owed">' + money(st.owed) + '</b></div>' +
-          '<div class="tag">اتدفع <b data-t="paid">' + money(st.paid) + '</b></div>' +
-          '<div class="tag">الباقي <b data-t="remaining">' + money(st.remaining) + '</b></div>' +
-          '<div class="tag">ليدز جابها <b data-t="leads-brought">' + (st.leads_brought_period || 0) + '</b> الشهر ده · ' + (st.leads_brought || 0) + ' الإجمالي</div>' +
+          '<div class="tag">' + T('عمولة الشهر') + ' <b data-t="owed">' + money(st.owed) + '</b></div>' +
+          '<div class="tag">' + T('اتدفع') + ' <b data-t="paid">' + money(st.paid) + '</b></div>' +
+          '<div class="tag">' + T('الباقي') + ' <b data-t="remaining">' + money(st.remaining) + '</b></div>' +
+          '<div class="tag">' + T('ليدز جابها') + ' <b data-t="leads-brought">' + (st.leads_brought_period || 0) + '</b> ' + T('الشهر ده ·') + ' ' + (st.leads_brought || 0) + ' ' + T('الإجمالي') + '</div>' +
         '</div>' +
         (lines.length ? '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
-          '<th>التاريخ</th><th>العميل</th><th>قيمة البيع</th><th>عمولته</th><th>مستخلص</th></tr></thead><tbody>' +
+          '<th>' + T('التاريخ') + '</th><th>' + T('العميل') + '</th><th>' + T('قيمة البيع') + '</th><th>' + T('عمولته') + '</th><th>' + T('مستخلص') + '</th></tr></thead><tbody>' +
           lines.map(function (l) {
-            return '<tr><td>' + day(l.sale_date) + '</td><td>' + esc(l.lead_name || '') + '</td>' +
-              '<td>' + money(l.amount) + '</td><td>' + money(l.freelancer_commission) + '</td>' +
-              '<td>' + (l.payout_id ? 'اتحسب' : 'لسه') + '</td></tr>';
+            return '<tr><td' + LTR() + '>' + day(l.sale_date) + '</td><td>' + esc(l.lead_name || '') + '</td>' +
+              '<td' + LTR() + '>' + money(l.amount) + '</td><td' + LTR() + '>' + money(l.freelancer_commission) + '</td>' +
+              '<td>' + (l.payout_id ? T('اتحسب') : T('لسه')) + '</td></tr>';
           }).join('') + '</tbody></table></div>'
-          : '<p class="muted">مفيش بيعات للفريلانسر ده في الشهر ده.</p>') +
+          : '<p class="muted">' + T('مفيش بيعات للفريلانسر ده في الشهر ده.') + '</p>') +
         (payouts.length ? '<ul class="plain">' + payouts.map(function (p) {
-          return '<li class="item"><b>مستخلص #' + p.seq + '</b> <span>' + money(p.amount) + ' · ' +
-            (p.paid_at ? 'مدفوع ' + day(p.paid_at) : 'مستني') + '</span> ' +
-            (p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-id="' + esc(p.payout_id) + '">علّمه مدفوع</button>') +
+          return '<li class="item"><b>' + T('مستخلص') + ' #' + p.seq + '</b> <span>' + money(p.amount) + ' · ' +
+            (p.paid_at ? T('مدفوع') + ' ' + day(p.paid_at) : T('مستني')) + '</span> ' +
+            (p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>') +
             '</li>';
         }).join('') + '</ul>' : '') +
-        '<div class="actions"><button type="button" class="primary small" data-act="payout">اعمل مستخلص للشهر</button></div>' +
+        '<div class="actions"><button type="button" class="primary small" data-act="payout">' + T('اعمل مستخلص للشهر') + '</button></div>' +
         '<p class="msg" data-out hidden></p>' +
       '</div>';
 
@@ -433,11 +562,11 @@
       renderStatement(host, freelancerId);
     });
     slot.querySelector('[data-act="payout"]').addEventListener('click', async function () {
-      var btn = this; btn.disabled = true; btn.textContent = 'بيعمل…';
+      var btn = this; btn.disabled = true; btn.textContent = T('بيعمل') + '…';
       var r2 = await sb.rpc('crm_freelancer_payout', { p_freelancer_id: freelancerId, p_period: month + '-01' });
-      btn.disabled = false; btn.textContent = 'اعمل مستخلص للشهر';
-      if (r2.error) { out.hidden = false; out.className = 'msg err'; out.textContent = r2.error.message; return; }
-      toast('المستخلص اتعمل: ' + money(r2.data && r2.data.amount));
+      btn.disabled = false; btn.textContent = T('اعمل مستخلص للشهر');
+      if (r2.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r2.error); return; }
+      toast(T('المستخلص اتعمل') + ': ' + money(r2.data && r2.data.amount));
       renderStatement(host, freelancerId);
     });
     slot.querySelectorAll('[data-act="payout-paid"]').forEach(function (b) {
@@ -445,8 +574,8 @@
         b.disabled = true;
         var r3 = await sb.rpc('crm_freelancer_payout_paid', { p_payout_id: b.getAttribute('data-id') });
         b.disabled = false;
-        if (r3.error) { out.hidden = false; out.className = 'msg err'; out.textContent = r3.error.message; return; }
-        toast('اتعلم مدفوع');
+        if (r3.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r3.error); return; }
+        toast(T('اتعلم مدفوع'));
         renderStatement(host, freelancerId);
       });
     });
@@ -474,7 +603,7 @@
       b.className = 'sub-tab';
       b.setAttribute('data-sub', 'closed');
       b.setAttribute('data-crmfree', 'closed');
-      b.textContent = 'البيع اتقفل';
+      b.textContent = T('البيع اتقفل');
       strip.appendChild(b);
     }
     if (isWide() && !strip.querySelector('[data-sub="freelancers"]')) {
@@ -483,7 +612,7 @@
       f.className = 'sub-tab';
       f.setAttribute('data-sub', 'freelancers');
       f.setAttribute('data-crmfree', 'freelancers');
-      f.textContent = 'الفريلانسرز';
+      f.textContent = T('الفريلانسرز');
       strip.appendChild(f);
     }
   }
@@ -500,15 +629,16 @@
      of its own above the data table. The seller shell keeps the pipeline
      sub-tabs, which is where the LLD puts closed deals for them. */
   function addBtn(strip, view, label) {
-    if (!strip.querySelector('[data-crmfree="' + view + '"]')) {
-      var b = document.createElement('button');
+    var b = strip.querySelector('[data-crmfree="' + view + '"]');
+    if (!b) {
+      b = document.createElement('button');
       b.type = 'button';
       b.className = 'sub-tab';
       b.setAttribute('data-sub', view);
       b.setAttribute('data-crmfree', view);
-      b.textContent = label;
       strip.appendChild(b);
     }
+    b.textContent = T(label);
   }
 
   function injectDataEntry() {
@@ -527,8 +657,8 @@
     }
     var strip = box.querySelector('.sub-tabs');
     if (!strip) return;
-    addBtn(strip, 'closed', 'البيع اتقفل');
-    if (isWide()) addBtn(strip, 'freelancers', 'الفريلانسرز');
+    addBtn(strip, 'closed', T('البيع اتقفل'));
+    if (isWide()) addBtn(strip, 'freelancers', T('الفريلانسرز'));
   }
 
   var STYLE = '#crmfree-screen button.primary,#crmfree-screen button.ghost{width:auto;min-width:110px;padding-inline:14px}' +
@@ -556,9 +686,9 @@
   async function open(view) {
     ensureStyle();
     var pane = paneEl();
-    if (!pane) { toast('افتح البايبلاين الأول', true); return; }
+    if (!pane) { toast(T('افتح البايبلاين الأول'), true); return; }
     await loadMe();
-    if (!S.role) { toast('محتاج تسجيل دخول', true); return; }
+    if (!S.role) { toast(T('محتاج تسجيل دخول'), true); return; }
     var host = document.getElementById('crmfree-screen');
     if (!host) {
       host = document.createElement('div');
@@ -610,6 +740,15 @@
     });
   }
 
+  /* a language switch has to reach the words this module already painted */
+  function applyLang() {
+    document.querySelectorAll('[data-crmfree]').forEach(function (b) {
+      var k = b.getAttribute('data-crmfree');
+      b.textContent = T(k === 'closed' ? 'البيع اتقفل' : 'الفريلانسرز');
+    });
+    if (S.view && document.getElementById('crmfree-screen')) open(S.view);
+  }
+
   function boot() {
     ensureStyle();
 
@@ -636,7 +775,11 @@
       } catch (e) { /* keep trying until a session appears */ }
     }, 1000);
 
-    setInterval(function () { injectTabs(); }, 2500);
+    var lastLang = lang();
+    setInterval(function () {
+      injectTabs();
+      if (lang() !== lastLang) { lastLang = lang(); applyLang(); }
+    }, 2500);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) injectTabs(); });
     window.addEventListener('focus', function () { injectTabs(); });
 
@@ -649,14 +792,14 @@
     var opts = (S.freelancers || []).filter(function (f) { return f.active; }).map(function (f) {
       return '<option value="' + esc(f.id) + '">' + esc(f.name) + ' · ' + esc(termText(f)) + '</option>';
     }).join('');
-    return '<label for="' + p + '-fl">الفريلانسر</label>' +
-      '<select id="' + p + '-fl" data-f="freelancer"><option value="">بدون</option>' + opts + '</select>';
+    return '<label for="' + p + '-fl">' + T('الفريلانسر') + '</label>' +
+      '<select id="' + p + '-fl" data-f="freelancer"><option value="">' + T('بدون') + '</option>' + opts + '</select>';
   }
 
   async function setLeadFreelancer(leadId, freelancerId) {
     if (!leadId || !freelancerId) return { skipped: true };
     var r = await sb.rpc('crm_lead_set_freelancer', { p_lead_id: leadId, p_freelancer_id: freelancerId });
-    if (r.error) { toast(r.error.message, true); return { error: r.error }; }
+    if (r.error) { toast(errText(r.error), true); return { error: r.error }; }
     return r.data;
   }
 

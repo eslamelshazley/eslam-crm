@@ -35,6 +35,8 @@
     me: null, role: null, ready: false, open: false, tab: 'over', hostEl: null,
     sellers: [], teamIds: null, busy: false,
     range: { key: '7', from: null, to: null },
+    /* O-KPI-06.R2: the comparison's two sides. assumption: each side defaults to a Cairo calendar month because the rule names no default. */
+    cmp: { a: '', b: '', sellerA: '', sellerB: '' },
     data: { page: 0, size: 50, sort: 'entered_at', dir: 'desc', count: null, rows: [],
             f: { from: '', to: '', status: '', seller: '', label: '', dnc: '', q: '' },
             cols: null },
@@ -779,11 +781,109 @@
     html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'));
     html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
     html += card('الأهداف', '<div data-slot="targets"><p class="muted">' + T('بيقرأ') + '…</p></div>', ' data-testid="admin-targets"');
+    /* 0701: the card carries no title of its own — compareCard paints «مقارنة» once, in the row
+       that holds the two month pickers, so the word is not printed twice. */
+    html += '<div class="card" data-testid="admin-compare"><div data-slot="compare"><p class="muted">' + T('بيقرأ') + '…</p></div></div>';
     html += '</div>';
     host.innerHTML = html;
     wireRange(host, function () { drawKpi(host); });
     var tslot = host.querySelector('[data-slot="targets"]');
     if (tslot) targetsCard(tslot);
+    var cslot = host.querySelector('[data-slot="compare"]');
+    if (cslot) compareCard(cslot);
+  }
+  /* ---- O-KPI-06.R2: the comparison ---------------------------------------
+     LLD-806, LLD-1186, LLD-723. Two months, or one month with a different
+     seller on each side, on the metric definitions the table above uses:
+     both sides are read through figure('kpi', ...), so LOCAL.kpi stays the
+     only arithmetic in this file and a figure cannot mean one thing in the
+     table and another here (LLD-573, LLD-1302).
+     Not covered: two teams. A team's distinct leads cannot be summed from
+     its sellers' rows (M6: a lead held by two sellers counts once), so that
+     side needs a team-scoped read and is listed as an open point. */
+  function monthShift(ym, n) {
+    var p = String(ym).split('-');
+    var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1 + n, 1));
+    return d.toISOString().slice(0, 7);
+  }
+  function monthBounds(ym) {
+    if (!ym) return null;
+    var p = String(ym).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (!y || !m) return null;
+    var last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return rangeBounds('custom', ym + '-01', ym + '-' + (last < 10 ? '0' + last : String(last)));
+  }
+  function sideOf(F, sellerId) {
+    if (!sellerId) return F.total || {};
+    var hit = (F.rows || []).filter(function (x) { return x.id === sellerId; })[0];
+    return hit || { batches: 0, leads: 0, answered: 0, qualified: 0, fu: 0, meetings: 0, held: 0, sales: 0 };
+  }
+  var CMP_METRICS = [
+    ['الباتشات', 'batches'], ['ليدز مختلفة', 'leads'], ['اتجاوب عليهم', 'answered'],
+    ['متأهل', 'qualified'], ['متابعات', 'fu'], ['ميتنجز', 'meetings'],
+    ['ميتنجز حصلت', 'held'], ['بيعة', 'sales']
+  ];
+  async function compareCard(host) {
+    var cur = cairoYmd(new Date()).slice(0, 7);
+    if (!S.cmp.a) S.cmp.a = monthShift(cur, -1);
+    if (!S.cmp.b) S.cmp.b = cur;
+    var people = await sellers();
+    var opts = function (sel) {
+      return '<option value="">' + T('الشركة') + '</option>' + people.map(function (s) {
+        return '<option value="' + esc(s.id) + '"' + (sel === s.id ? ' selected' : '') + '>' +
+          esc(s.full_name || s.username || '') + '</option>';
+      }).join('');
+    };
+    host.innerHTML = '<div class="dbar" style="align-items:center;gap:8px;flex-wrap:wrap">' +
+      '<h2 style="margin:0;flex:1 1 auto">' + T('مقارنة') + '</h2>' +
+      '<input type="month" data-cmp="a" value="' + esc(S.cmp.a) + '">' +
+      '<input type="month" data-cmp="b" value="' + esc(S.cmp.b) + '">' +
+      '<select data-cmp="sellerA">' + opts(S.cmp.sellerA) + '</select>' +
+      '<select data-cmp="sellerB">' + opts(S.cmp.sellerB) + '</select>' +
+      '<button type="button" class="primary small" data-act="compare">' + T('قارن') + '</button>' +
+      '</div><div data-slot="cmp-out"></div>';
+    var btn = host.querySelector('[data-act="compare"]');
+    if (btn) btn.addEventListener('click', function () {
+      S.cmp.a = (host.querySelector('[data-cmp="a"]') || {}).value || '';
+      S.cmp.b = (host.querySelector('[data-cmp="b"]') || {}).value || '';
+      S.cmp.sellerA = (host.querySelector('[data-cmp="sellerA"]') || {}).value || '';
+      S.cmp.sellerB = (host.querySelector('[data-cmp="sellerB"]') || {}).value || '';
+      paintCompare(host);
+    });
+    await paintCompare(host);
+  }
+  async function paintCompare(host) {
+    var out = host.querySelector('[data-slot="cmp-out"]');
+    if (!out) return;
+    var bA = monthBounds(S.cmp.a), bB = monthBounds(S.cmp.b);
+    if (!bA || !bB) { out.innerHTML = '<p class="muted">' + T('اختار شهرين') + '</p>'; return; }
+    out.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    var FA, FB;
+    try {
+      FA = await figure('kpi', bA);
+      FB = await figure('kpi', bB);
+    } catch (e) {
+      out.innerHTML = '<p class="msg err">' + esc((e && e.message) || e) + '</p>';
+      return;
+    }
+    var A = sideOf(FA, S.cmp.sellerA), B = sideOf(FB, S.cmp.sellerB);
+    var rows = CMP_METRICS.map(function (m) {
+      var a = Number(A[m[1]] || 0), b = Number(B[m[1]] || 0);
+      var d = b - a;
+      return [T(m[0]), num(a), num(b), (d > 0 ? '+' : '') + num(d), a ? pct(d, a) : '—'];
+    });
+    out.innerHTML = '<div class="dtable-wrap"><table class="dtable" data-testid="admin-compare-rows">' +
+      '<thead><tr><th>' + T('البند') + '</th><th class="num">' + esc(bA.label) + '</th><th class="num">' + esc(bB.label) +
+      '</th><th class="num">' + T('التغيير') + '</th><th class="num">%</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td>' + esc(r[0]) + '</td><td class="num">' + r[1] + '</td><td class="num">' + r[2] +
+          '</td><td class="num">' + r[3] + '</td><td class="num">' + r[4] + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+      '<p class="muted" style="margin-top:8px">' +
+      T('العمودين بيتقروا من نفس الدالة اللي الجدول فوق بيقرا منها، فكل رقم معناه واحد في الاتنين. ليدز مختلفة مش بتتجمع: كل عمود متميز لوحده.') +
+      '</p>';
   }
   function wireRange(host, redraw) {
     host.querySelectorAll('[data-range]').forEach(function (b) {
@@ -1342,6 +1442,9 @@
     mount: mountInto,
     open: open, close: close,
     tab: function (k) { return openTab(k); },
+    /* one reader, exported: a second screen compares or totals without writing its own arithmetic (LLD-573) */
+    kpi: function (b) { return figure('kpi', b); },
+    compare: function (host) { return compareCard(host); },
     tables: ['leads', 'lead_state', 'lead_status', 'attempts', 'meetings', 'batches', 'sales', 'audit_log', 'lead_events', 'settings', 'backup_jobs']
   };
   function safeBoot() { try { boot(); } catch (e) { window.__crmAdminErr = String(e && e.stack || e); } }

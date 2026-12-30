@@ -7773,7 +7773,18 @@ async function renderOwnerBody(opts) {
   if (ownerState.tab === 'overview') return quietDraw(drawOverview(body), body, restored);
   if (ownerState.tab === 'labels') return quietDraw(drawLabels(body), body, restored);
   if (ownerState.tab === 'import') return quietDraw(drawImport(body), body, restored);
-  if (ownerState.tab === 'kpi') return quietDraw(drawKpi(body), body, restored);
+  if (ownerState.tab === 'kpi') {
+    /* The design's KPI surface is crm-admin's view (its targets card and its compare card),
+       which reads the crm_kpi_* functions. The rail opens that one; drawKpi stays in the file
+       until the next build removes it. */
+    if (window.CRM_ADMIN && typeof window.CRM_ADMIN.mount === 'function') {
+      return quietDraw((async () => {
+        await window.CRM_ADMIN.mount(body);
+        await window.CRM_ADMIN.tab('kpi');
+      })(), body, restored);
+    }
+    return quietDraw(drawKpi(body), body, restored);
+  }
   /* 0669: تاب المستخدمين بقى يترسم من crm-people لما يكون محمّل (عشان الـhooks
      بتاعته هي اللي في التصميم)، وبيرجع للكود القديم لو الملف مش موجود. */
   if (ownerState.tab === 'users') {
@@ -7784,7 +7795,15 @@ async function renderOwnerBody(opts) {
     }
     return quietDraw(drawUsers(body), body, restored);
   }
-  if (ownerState.tab === 'dist') return quietDraw(drawDist(body), body, restored);
+  if (ownerState.tab === 'dist') {
+    /* The design's distribution surface is crm-intake's view (its buckets are sources, not
+       lifecycle states). The rail opens that one; drawDist stays in the file as the fallback
+       for when the module is not loaded, and goes in the next build. */
+    if (window.CRM_INTAKE && typeof window.CRM_INTAKE.renderInto === 'function') {
+      return quietDraw(Promise.resolve(window.CRM_INTAKE.renderInto(body, 'dist')), body, restored);
+    }
+    return quietDraw(drawDist(body), body, restored);
+  }
   if (ownerState.tab === 'data') return quietDraw(drawData(body), body, restored);
   if (ownerState.tab === 'longterm') return quietDraw(drawLongTermAdmin(body), body, restored);
   if (ownerState.tab === 'closed') return quietDraw(drawClosedDeals(restored, body), body, restored);

@@ -1029,6 +1029,14 @@
   /* LLD-791 / LLD-1183: the seller rows, with the state the rule marks and the
      open-batch count the team screen carries. A custom table, not tableHtml,
      because two cells carry their own data-t hooks. */
+  /* a seller's own results, the two heaviest first, so the cell stays one line */
+  function mixText(mix) {
+    var keys = Object.keys(mix || {});
+    if (!keys.length) return '—';
+    return keys.sort(function (a, b) { return mix[b] - mix[a]; }).slice(0, 2)
+      .map(function (k) { return esc(k) + ' ' + num(mix[k]); }).join(' · ');
+  }
+
   function kpiSellerTable(rows) {
     if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
     /* O-KPI-02 / O-KPI-05: every cell carries the [data-col] key the items read,

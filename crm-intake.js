@@ -350,7 +350,11 @@
      here (CRM_INTAKE.refuse) instead of copying the sentence. */
   function refuseWords(code) {
     var c = String(code || '').toLowerCase();
-    var dict = window.crmTr && lang() === 'en' ? (window.crmTr('err.' + c) || '') : '';
+    /* LLD-015: crmTr answers err.<code> in both directions - MAP for English,
+       ERR_AR for Arabic - so a code 0187 introduced is readable here without
+       this file carrying its Arabic. REFUSE stays the fallback for the codes
+       whose wording predates the dictionary. */
+    var dict = window.crmTr ? (window.crmTr('err.' + c) || '') : '';
     if (dict && dict !== 'err.' + c) return dict;
     return REFUSE[c] || c;
   }

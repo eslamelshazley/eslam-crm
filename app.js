@@ -6306,7 +6306,7 @@ async function drawResale(which, body) {
       </div>
       <div class="row" id="rl-dpamt" hidden>
         <div><label for="rl-dpmin">أقل مقدم (بالجنيه)</label><input id="rl-dpmin" type="number" min="0" step="1000" placeholder="500000"></div>
-        <div><label for="rl-remain">الباقي (بالجنيه)</label><input id="rl-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده"></div>
+        <div><label for="rl-remain">الباقي (بالجنيه)</label><input id="rl-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده" readonly></div>
       </div>
       <div class="row">
         <div><label for="rl-finish">التشطيب</label>

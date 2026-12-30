@@ -860,12 +860,25 @@
           ex.map(function (r2) { var m = (r2.detail && r2.detail.meta) || {}; return [dt(r2.at), sellerName(r2.actor_id), r2.detail && r2.detail.field || '', r2.detail && r2.detail.new_value || '', m.file || '']; }), 'admin-audit-export');
       } catch (e) { host.querySelector('[data-slot="exports"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
       try {
-        var ev = await fetchAll('lead_events', 'id, lead_id, at, event_type, actor_id, from_value, to_value, note', function (q2) {
-          return q2.order('at', { ascending: false });
-        }, 60);
-        var dist = ev.filter(function (e2) { return /hand|assign|distribut|pull|route/i.test(String(e2.event_type || '')); });
-        host.querySelector('[data-slot="dist"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'الليد', 'ملاحظة'],
-          dist.map(function (e2) { return [dt(e2.at), sellerName(e2.actor_id), e2.event_type, (e2.lead_id || '').slice(0, 8), e2.note || '']; }), 'admin-audit-dist');
+        /* the design puts the handover log in audit_log kind='distribution';
+           no writer has written one yet, so the event log is the fallback */
+        var dist = [];
+        try { dist = await auditRows('distribution'); } catch (e2) { dist = []; }
+        if (dist.length) {
+          host.querySelector('[data-slot="dist"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'التفاصيل'],
+            dist.map(function (r2) {
+              var m = (r2.detail && r2.detail.meta) || {};
+              return [dt(r2.at), sellerName(r2.actor_id), r2.detail && r2.detail.field || '',
+                (m.from || '') + ' → ' + (m.to || '') + (m.count ? ' · ' + m.count : '') + (m.reason ? ' · ' + m.reason : '')];
+            }), 'admin-audit-dist');
+        } else {
+          var ev = await fetchAll('lead_events', 'id, lead_id, at, event_type, actor_id, from_value, to_value, note', function (q2) {
+            return q2.order('at', { ascending: false });
+          }, 60);
+          var evd = ev.filter(function (e2) { return /hand|assign|distribut|pull|route/i.test(String(e2.event_type || '')); });
+          host.querySelector('[data-slot="dist"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'الليد', 'ملاحظة'],
+            evd.map(function (e2) { return [dt(e2.at), sellerName(e2.actor_id), e2.event_type, (e2.lead_id || '').slice(0, 8), e2.note || '']; }), 'admin-audit-dist');
+        }
       } catch (e) { host.querySelector('[data-slot="dist"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
       try {
         var log = await rpc('crm_settings_log', { p_from: null, p_to: null, p_limit: 50 });

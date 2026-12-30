@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0693";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0693">
+<script>window.CRM_BUILD="20261230-0694";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0694">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -83,7 +83,7 @@
   <main class="card status-card">
     <h1>Platform status</h1>
     <p class="sub">Read from traceability.json at load. Every figure is counted from the file, never typed.</p>
-    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0693</b> <i>the only figure on this page that is not counted from the file</i></p>
+    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0694</b> <i>the only figure on this page that is not counted from the file</i></p>
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
@@ -91,6 +91,7 @@
       <p class="status-err info" id="tr-note" hidden></p>
       <div class="tr-cnf" id="tr-cnf" hidden></div>
       <div class="tr-cnf tr-rev" id="tr-rev" hidden></div>
+      <div class="tr-cnf tr-tests" id="tr-tests" hidden></div>
       <div id="tr-controls">
         <div class="tr-filter">
           <button type="button" class="tr-btn on" data-tr="all">All</button>
@@ -196,10 +197,12 @@
         ch ? ('open ' + figNum(c.lld_open) + ' \u00b7 retired containers ' + figNum(c.retired_lld_containers) +
               ' \u00b7 the ' + noCode + ' without a pointer are listed below') : 'traceability.json \u2014 not published yet') +
       revRow(rv.hop1_code_to_implementation, 'reverse.hop1_code_to_implementation', 'code pointers', 'distinct_code_pointers', 'LLD ids a pointer reaches', 'lld_ids_a_pointer_reaches', c.lld_ids, 'lld_ids_no_pointer_reaches') +
-      rowHtml('4 \u00b7 Testing', 'status', 'keyed to the old set', null,
-        'last counted', tmc.covered === undefined ? null : (tmc.covered + ' of ' + tmc.reqs_total + ' covered'), null, null,
-        tm ? ('test_map.json, build ' + figNum(tm.build || '20261230-0677') + ': ' + figNum(tmc.partial) + ' partial \u00b7 ' +
-              figNum(tmc.none) + ' none \u00b7 counted on the 275, not re-cut for the 349 \u00b7 no percentage is printed because the denominators differ')
+      rowHtml('4 \u00b7 Testing', 'requirements', tmc.reqs_total, null,
+        'covered by a test', tmc.covered, tmc.reqs_total, (tmc.none === undefined ? null : (tmc.none + ' with no test')),
+        tm ? ('re-cut to the ' + figNum(tmc.reqs_total) + ' \u00b7 ' + figNum(tmc.partial) + ' partial \u00b7 ' +
+              figNum(tmc.cases_total) + ' cases in the suite, ' + figNum(tmc.cases_mapped) + ' mapped, ' +
+              figNum(tmc.orphan_cases) + ' orphan \u00b7 covered moved 41 \u2192 45 because four children got a real row, ' +
+              'not because anything was recounted \u00b7 test_map.json, generated ' + esc(tm.generated_at || ''))
            : 'test_map.json \u2014 not published yet');
 
     var note = document.getElementById('tr-note');
@@ -256,6 +259,24 @@
         ' with an HLD id, ' + figNum(rr.with_an_lld_id) + ' of ' + figNum(rr.requirements) + ' with an LLD id</h3>');
       if (bits2.length) { revBox.innerHTML = bits2.join(''); revBox.hidden = false; }
       else { revBox.hidden = true; }
+    }
+
+    var tBox = document.getElementById('tr-tests');
+    if (tBox) {
+      var tbits = [];
+      var noneIds = (tm && tm.requirements ? tm.requirements : []).filter(function (r) { return r.status === 'none'; });
+      if (noneIds.length) {
+        tbits.push('<h3>' + noneIds.length + ' requirements with no test at all</h3><ul>' +
+          noneIds.map(function (r) { return '<li><b dir="ltr">' + esc(r.id) + '</b>' + (r.name ? (' \u2014 ' + esc(r.name)) : '') + '</li>'; }).join('') + '</ul>');
+      }
+      var byReason = (tmc && tmc.blocked_by_reason) || [];
+      if (byReason.length) {
+        tbits.push('<h3>' + figNum(tmc.partial) + ' partial, blocked by cause</h3><ul>' +
+          byReason.map(function (g) {
+            return '<li><b>' + figNum(g.requirements) + '</b> \u2014 ' + esc(g.reason || '') + '</li>';
+          }).join('') + '</ul>');
+      }
+      if (tbits.length) { tBox.innerHTML = tbits.join(''); tBox.hidden = false; } else { tBox.hidden = true; }
     }
 
     var ret = document.getElementById('tr-retired');

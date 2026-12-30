@@ -683,10 +683,34 @@
       return rows[k];
     }
     batches.forEach(function (x) { slot(x.seller_id).batches++; });
+
+    /* LLD-640 / M2: answered is counted over the pulled set - the leads that went
+       into this range's batches - not over every non-no_answer attempt in scope,
+       and leads is that set's size, which is how crm_kpi_seller defines its own
+       leads column. Without this the screen could answer more leads than the
+       batches ever held. */
+    var batchSeller = {};
+    batches.forEach(function (x) { batchSeller[x.id] = x.seller_id; });
+    var pulledBySeller = {};
+    var bIds = batches.map(function (x) { return x.id; });
+    for (var bi = 0; bi < bIds.length; bi += 200) {
+      var bpart = bIds.slice(bi, bi + 200);
+      var plr = await sb.from('batch_leads').select('batch_id, lead_id').in('batch_id', bpart);
+      if (plr.error) throw plr.error;
+      (plr.data || []).forEach(function (l) {
+        var sid = batchSeller[l.batch_id];
+        if (!sid) return;
+        (pulledBySeller[sid] = pulledBySeller[sid] || {})[l.lead_id] = true;
+      });
+    }
+    var pulledCount = function (sid) { return Object.keys(pulledBySeller[sid] || {}).length; };
+    var answeredIn = function (sid, set) {
+      var pulled = pulledBySeller[sid] || {};
+      return Object.keys(set || {}).filter(function (k) { return pulled[k]; }).length;
+    };
     att.forEach(function (x) {
       var r = slot(x.seller_id);
       r.calls++;
-      r.leads[x.lead_id] = true;
       if (x.outcome && x.outcome !== 'no_answer') r.answered[x.lead_id] = true;
     });
     ev.forEach(function (e) {
@@ -730,7 +754,7 @@
       var r = rows[p.id] || { calls: 0, batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
       return {
         id: p.id, name: p.full_name || p.username || '—', calls: r.calls || 0, batches: r.batches,
-        leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
+        leads: pulledCount(p.id), answered: answeredIn(p.id, r.answered),
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales,
         stopped: p.active === false, openBatches: openBatches[p.id] || 0,
@@ -740,7 +764,7 @@
       var r = rows[k];
       return {
         id: k, name: sellerName(k), calls: r.calls || 0, batches: r.batches,
-        leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
+        leads: pulledCount(k), answered: answeredIn(k, r.answered),
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales, stopped: false, openBatches: openBatches[k] || 0,
         mix: perSellerMix[k] || {}
@@ -750,7 +774,14 @@
     try { poolCount = (await countOf('leads', function (q) { return q.is('owner_id', null); })) || 0; } catch (e) {}
 
     var allLeads = {}, allAns = {}, allQual = {}, allFu = {};
-    att.forEach(function (x) { allLeads[x.lead_id] = true; if (x.outcome && x.outcome !== 'no_answer') allAns[x.lead_id] = true; });
+    Object.keys(pulledBySeller).forEach(function (sid) {
+      Object.keys(pulledBySeller[sid]).forEach(function (lid) { allLeads[lid] = true; });
+    });
+    att.forEach(function (x) {
+      if (!x.outcome || x.outcome === 'no_answer') return;
+      var pulled = pulledBySeller[x.seller_id] || {};
+      if (pulled[x.lead_id]) allAns[x.lead_id] = true;
+    });
     ev.forEach(function (e) { if (QUAL.indexOf(String(e.to_value || '')) >= 0) { allQual[e.lead_id] = true; allFu[e.lead_id] = true; } });
     var total = {
       calls: att.length,

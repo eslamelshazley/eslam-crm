@@ -4699,6 +4699,27 @@ async function exportCsv(btn) {
       }
       rows.forEach((r) => { r.attempt_count = live.get(r.id) || 0; });
     } catch (_) { /* the column stands if the attempts cannot be read */ }
+    /* O-AUDIT-03.R1: one audit row per export, written before the file, naming the scope,
+       the filters and the row count. */
+    try {
+      const au = await sb.rpc('crm_audit_write', {
+        p_kind: 'export',
+        p_target_table: 'leads',
+        p_target_id: null,
+        p_field: 'export',
+        p_old: null,
+        p_new: null,
+        p_meta: {
+          rows: rows.length,
+          scope: (me && me.role_code) || '',
+          filters: { seller: dataState.seller, status: dataState.status, project: dataState.project, budget: dataState.budget, pay: dataState.pay, dnd: dataState.dnd, touched: dataState.touched, q: dataState.q, from: dataState.from, to: dataState.to, lbls: dataState.lbls || [], team: dataState.teamIds || null },
+        },
+      });
+      if (au && au.error && !/does not exist|schema cache|PGRST202|42883/i.test(au.error.message || '')) throw au.error;
+    } catch (e) {
+      toast((e && e.message) || 'مش عارف أسجل التصدير', true);
+      return;
+    }
     const csv = buildCsv(rows);
     const name = 'crm-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
     if (typeof window.__csvHook === 'function') {

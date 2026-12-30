@@ -9501,15 +9501,17 @@ function leadAddFields(prefix) {
       const addLblEl = document.getElementById(prefix + '-label');
       const addLblId = addLblEl ? addLblEl.value : '';
       const addLblKind = addLblId ? ((ownerState.labels || []).find((x) => x.id === addLblId) || {}).kind : '';
+      /* LLD-863: the parameter names are crm_add_lead's own (0119:202). p_phone_e164,
+         p_list_id and p_owner are not parameters of it, so the call could only fail and
+         fall through to a direct insert that writes no logged_by. A boss assigns the lead
+         through p_assign_to. */
       const viaRpc = await sb.rpc('crm_add_lead', {
         p_full_name: name || phone,
-        p_phone_e164: phone,
-        p_project: leadBody.project,
-        p_source_text: leadBody.source_text,
-        p_source_seller: null,
+        p_phone: phone,
+        p_project: leadBody.project || null,
+        p_source_text: leadBody.source_text || null,
         p_source_campaign: addLblKind === 'campaign' ? addLblId : null,
-        p_list_id: null,
-        p_owner: ownerId,
+        p_assign_to: ownerId,
       });
       if (!viaRpc.error && viaRpc.data && viaRpc.data.lead_id) {
         made = { id: viaRpc.data.lead_id };
@@ -9523,6 +9525,11 @@ function leadAddFields(prefix) {
       }
       if (error) {
         out.hidden = false; out.className = 'msg err';
+        /* O-IMPORT-04.R1: the cap is the refusal a boss can act on, so it says so */
+        if (/over_cap|cap|الحد الأقصى|الحد الاقصى/i.test(error.message || '')) {
+          out.textContent = 'الموزّع وصل لحد الليدز المسموح';
+          return toast('الموزّع وصل لحد الليدز المسموح', true, 'err.over_cap');
+        }
         out.textContent = /row-level security|permission denied|42501/i.test(error.message || '')
           ? 'مش مسموح أضيف الليد ده. كلم صاحب الشركة.'
           : error.message;

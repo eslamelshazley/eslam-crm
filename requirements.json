@@ -1,7 +1,7 @@
 {
  "build": "20261230-0609",
  "generated": "2026-12-30",
- "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. No new scope was added. 4 questions are decided in decisions and 1 remain open in openQuestions.",
+ "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. No new scope was added. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
  "counts": {
   "features": 147,
   "requirements": 257,
@@ -204,7 +204,7 @@
    {
     "id": "D2",
     "title": "Attempts, the cap and the inactivity counter",
-    "body": "An attempt is written only by a save (S-LEAD-10.R1): pressing «اتصال» or «واتساب» writes nothing. The cap is 3 attempts inside a rolling 3 days, counted across every seller and «مردش» included. The window is rolling: cooling does not reset it and a return to the pool does not restart it, only time clears it. Per-batch history is a different thing from the cap: each batch keeps its own attempts and its own result (S-PIPE-17.R2, S-LEAD-13.R3) while the cap counts them all together. Activity, which restarts the private pool's clock (S-PIPE-22.R1), is a recorded attempt or a saved result. A note, a label, a status or DND edit, or a change of owner is not activity and restarts nothing. Whether a booked callback or meeting date counts as activity and extends the clock is open question Q5."
+    "body": "An attempt is written only by a save (S-LEAD-10.R1): pressing «اتصال» or «واتساب» writes nothing. The cap is 3 attempts inside a rolling 3 days, counted across every seller and «مردش» included. The window is rolling: cooling does not reset it and a return to the pool does not restart it, only time clears it. Per-batch history is a different thing from the cap: each batch keeps its own attempts and its own result (S-PIPE-17.R2, S-LEAD-13.R3) while the cap counts them all together. Activity, which restarts the private pool's clock (S-PIPE-22.R1), is a recorded attempt or a saved result. A note, a label, a status or DND edit, or a change of owner is not activity and restarts nothing. The clock in S-PIPE-22.R1 runs from the later of the last activity and the lead's next scheduled callback or meeting date, so a booked date holds the lead until it passes; a lead with no scheduled date falls back to its last activity."
    },
    {
     "id": "D3",
@@ -437,19 +437,7 @@
    "The split on a sale is set by the owner or the head of sales, either one alone, and both may change it afterwards; every change is recorded (S-DEAL-01.R2). A team lead and a seller cannot change it, and the source seller is never editable (D3)."
   ]
  },
- "openQuestions": [
-  {
-   "id": "Q5",
-   "title": "Does a booked callback or meeting date extend the private pool's clock",
-   "question": "The private pool's clock (S-PIPE-22.R1) counts activity, and D2 defines activity as a recorded attempt or a saved result. A lead carrying a callback booked for day 20, or a meeting set for day 30, has a date in the future and no activity since. Does that booked date hold the lead in the seller's private pool past the 14 days?",
-   "options": [
-    "A. No. The clock counts activity only, so a lead with a callback booked for day 20 still returns to the general pool on day 14 if nothing else happened to it.",
-    "B. Yes, for a callback and a meeting alike: a booked date holds the lead until that date, plus the same period after it.",
-    "C. Yes, but only a meeting date, not a callback: a committed meeting holds the lead, an interested callback does not."
-   ],
-   "effect": "A keeps the rule simple and the pool moving but can take a lead away from a seller who booked a real appointment; B lets a seller park a lead by booking a far-out callback, and the pool count and the exception list would have to show leads held by a future date; C protects the meeting a developer is attending while leaving callbacks on the clock."
-  }
- ],
+ "openQuestions": [],
  "decisions": [
   {
    "id": "Q1",
@@ -478,6 +466,13 @@
    "decision": "Option A, held per seller: the cap counts the leads a seller owns, one value per seller with 50 as the default, and a team lead or above changes it for a single seller rather than for the whole company. A seller at or over his cap is handed no new lead by any path: pull, manual distribution, automatic routing or reassignment.",
    "decided": "30 December 2026",
    "changed": "O-DIST-06.R1 now states the per-seller cap, its default and the four paths it blocks; O-DIST-05.R1 says the owned-lead figure is the one the cap counts; S-PIPE-01.R1, S-PIPE-21.R1, O-PIPE-05.R2 and O-DIST-03.R1 each refuse the path they own for a seller at or over the cap."
+  },
+  {
+   "id": "Q5",
+   "title": "Whether a booked callback or meeting date extends the private pool's clock",
+   "decision": "Yes, and the clock runs from the later of the last activity and the scheduled date. A lead with a callback three weeks out is not returned before that callback, and a lead with no scheduled date falls back to its last activity.",
+   "decided": "30 December 2026",
+   "changed": "S-PIPE-22.R1 states the clock as the later of the two, and D2 defines activity the same way. A lead can now be held by a booked date without an attempt, so the pool count and the exception list read the scheduled date when they decide whether a lead is stale."
   }
  ],
  "aliases": {
@@ -1522,7 +1517,7 @@
     "H",
     "O"
    ],
-   "desc": "Every lead a seller holds outside the general pool, whether he added it, a result kept it, or it was handed to him, sits there on a clock: it restarts on activity, and when the period passes with nothing happening the lead returns to the general pool unowned and flagged, with the seller who last held it kept as its source. A lead a seller adds himself is sourced to him and may take a result at the moment of adding. The period is configurable by a team lead and above, per team and per seller, 14 days to start. Whether a booked callback or meeting date extends the clock is open question Q5. Done = the flag shows, the lead is in the pool, and one seller at a time holds it.",
+   "desc": "Every lead a seller holds outside the general pool, whether he added it, a result kept it, or it was handed to him, sits there on a clock that runs from the later of the last activity and the lead's next scheduled date, so a booked callback or meeting holds the lead until it passes. When the clock runs out the lead returns to the general pool unowned and flagged, with the seller who last held it kept as its source. A lead a seller adds himself is sourced to him and may take a result at the moment of adding. The period is configurable by a team lead and above, per team and per seller, 14 days to start. Done = the flag shows, the lead is in the pool, and one seller at a time holds it.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -4476,15 +4471,13 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Hold the one rule for the private pool's clock. The private pool is every lead a seller holds outside the general pool: one he added himself, one a result kept with him, and one handed to him. The clock starts when the lead enters the pool and restarts on activity (D2). When the period passes with no activity the lead leaves the private pool: it returns to the general pool at once, unowned, carrying the «متاح في البول» flag, and the first seller who pulls it takes it through the one assignment operation (D5). No tab is exempt, future interest included. The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value. One lead, never a second copy, and the seller who last held it stays on the lead as its source (D3). Whether a booked callback or meeting date extends the clock is the one open point (Q5).",
-   "accept": "A follow-up lead with no activity for 14 days is unowned, flagged and pullable; the seller who had it still reads as its source; one seller holds it at a time.",
+   "must": "Hold the one rule for the private pool's clock. The private pool is every lead a seller holds outside the general pool: one he added himself, one a result kept with him, and one handed to him. The clock starts when the lead enters the pool and restarts on activity (D2). When the period passes with no activity the lead leaves the private pool: it returns to the general pool at once, unowned, carrying the «متاح في البول» flag, and the first seller who pulls it takes it through the one assignment operation (D5). No tab is exempt, future interest included. The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value. One lead, never a second copy, and the seller who last held it stays on the lead as its source (D3). The clock runs from the later of the last activity and the lead's next scheduled date: a lead with a callback or a meeting booked in the future is not returned before that date, and a lead with no scheduled date falls back to its last activity.",
+   "accept": "A follow-up lead with no activity and no scheduled date returns to the pool after 14 days; one with a callback booked three weeks out stays with its seller until that callback passes; the seller who had it still reads as its source.",
    "cites": [
     "D2",
     "D3",
-    "D5",
-    "Q5"
-   ],
-   "openQuestion": "Q5"
+    "D5"
+   ]
   },
   {
    "id": "S-PIPE-22.R2",

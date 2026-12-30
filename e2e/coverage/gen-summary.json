@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:22:06.518Z",
+  "generated_at": "2026-12-30T20:22:23.994Z",
   "hooks_rows": 402,
   "requirements_in_set": 351,
   "retired_in_set": 56,
@@ -32,7 +32,7 @@
     "req/gen/o-kpi.spec.ts (unchanged)",
     "req/gen/o-ops.spec.ts (unchanged)",
     "req/gen/o-over.spec.ts (unchanged)",
-    "req/gen/o-perf.spec.ts",
+    "req/gen/o-perf.spec.ts (unchanged)",
     "req/gen/o-pipe.spec.ts (unchanged)",
     "req/gen/o-users.spec.ts (unchanged)",
     "req/gen/s-bcast.spec.ts (unchanged)",

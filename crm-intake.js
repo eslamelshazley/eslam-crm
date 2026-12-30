@@ -1538,8 +1538,15 @@
       if (teamAvg > 0 && after > teamAvg * 2) {
         soft.push(T('أكتر من ضعف متوسط حمل الفريق') + ' (' + Math.round(teamAvg) + ')');
       }
-      if (soft.length && typeof window.confirm === 'function') {
-        if (!window.confirm(soft.join(' · ') + ' — ' + T('أكمل؟'))) return;
+      /* S-PIPE-21.R3: the warning is a line on the screen, not a window.confirm.
+         The first press paints [data-t="load-warning"] and moves nothing; the
+         press after it, with the warning in front of whoever is pressing, runs
+         the handover. */
+      if (soft.length && !st.loadOk) {
+        st.loadOk = true;
+        st.loadWarn = soft.join(' · ');
+        renderDist(body);
+        return;
       }
       var g = await guardMove(ids, fromSeller);
       if (g.error) return toast(g.error, true);

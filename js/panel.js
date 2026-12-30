@@ -67,7 +67,17 @@
      key: O-KPI/A-UI-03 name [data-f="result"] for the status picker, whose
      column is status_code. The id and the key underneath do not change. */
   var DATA_F = {
-    status_code: 'result'
+    status_code: 'result',
+    /* LLD-1327: the design names the field, and one field can sit on more than
+       one control. The lead's source is three of them (free text, the seller who
+       brought it, the campaign), so all three carry data-f="source" and get the
+       same explanation; the column each one reads stays its own key underneath.
+       The down payment is the design's `down_payment`, which the column calls
+       down_payment_code. */
+    source_text: 'source',
+    source_seller: 'source',
+    source_campaign: 'source',
+    down_payment_code: 'down_payment'
   };
 
   function esc(v) {

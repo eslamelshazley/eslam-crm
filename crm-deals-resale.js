@@ -223,8 +223,11 @@
       '<td>' + (x.voided_at ? '<span class="chip mini dnc">' + T('ملغي') + '</span>' : '') + '</td>' +
       '<td data-t="rates">' +
         '<div class="dr-rates">' +
-          '<input type="number" min="0" max="100" step="0.01" data-t="split" data-sale-split="' + esc(x.id) + '" data-side="closing" value="' + esc(x.split_pct_closing) + '" aria-label="' + esc(T('نسبة اللي قفل (%)')) + '"' + ro + '>' +
-          '<input type="number" min="0" max="100" step="0.01" data-t="split-tl" data-sale-split="' + esc(x.id) + '" data-side="tl" value="' + esc(x.split_pct_tl) + '" aria-label="' + esc(T('نسبة التيم ليدر (%)')) + '"' + ro + '>' +
+          /* LLD-1327: the two rates are the fields FIELD_HELP defines as
+             split_closing and split_tl, so each input carries its own key beside
+             the hook that saves it (crm_set_sale_split, read at 355-356). */
+          '<input type="number" min="0" max="100" step="0.01" data-t="split" data-sale-split="' + esc(x.id) + '" data-side="closing" data-f="split_closing" value="' + esc(x.split_pct_closing) + '" aria-label="' + esc(T('نسبة اللي قفل (%)')) + '"' + ro + '>' +
+          '<input type="number" min="0" max="100" step="0.01" data-t="split-tl" data-sale-split="' + esc(x.id) + '" data-side="tl" data-f="split_tl" value="' + esc(x.split_pct_tl) + '" aria-label="' + esc(T('نسبة التيم ليدر (%)')) + '"' + ro + '>' +
         '</div>' +
         '<div class="dr-acts">' +
           (wide ? '<button type="button" class="primary small" data-act="save-split" data-sale-split="' + esc(x.id) + '">' + T('حفظ') + '</button>' : '') +
@@ -244,9 +247,12 @@
     return '<div class="card">' +
       '<p class="muted">' + T('التصحيح بيغير المبلغ أو الوحدة أو التاريخ. اللي قفلها ومصدر الليد مش بيتحركوا.') + '</p>' +
       '<div class="dr-cf">' +
-        '<div><label>' + T('قيمة البيع') + '</label><input type="number" min="1" step="0.01" data-cf="amount" data-sale="' + esc(x.id) + '" value="' + esc(x.amount) + '"></div>' +
-        '<div><label>' + T('التاريخ') + '</label><input type="date" data-cf="date" data-sale="' + esc(x.id) + '" value="' + esc((x.sale_date || '').slice(0, 10)) + '"></div>' +
-        '<div><label>' + T('الوحدة') + '</label><input data-cf="unit" data-sale="' + esc(x.id) + '" value="' + esc(x.unit_id || '') + '" placeholder="' + T('اختياري') + '"></div>' +
+        /* LLD-1327: data-f carries the design's field name, which is the key
+           FIELD_HELP holds; data-cf stays the hook this form reads. Both, never
+           one instead of the other. */
+        '<div><label>' + T('قيمة البيع') + '</label><input type="number" min="1" step="0.01" data-cf="amount" data-f="sale_amount" data-sale="' + esc(x.id) + '" value="' + esc(x.amount) + '"></div>' +
+        '<div><label>' + T('التاريخ') + '</label><input type="date" data-cf="date" data-f="sale_date" data-sale="' + esc(x.id) + '" value="' + esc((x.sale_date || '').slice(0, 10)) + '"></div>' +
+        '<div><label>' + T('الوحدة') + '</label><input data-cf="unit" data-f="sale_unit" data-sale="' + esc(x.id) + '" value="' + esc(x.unit_id || '') + '" placeholder="' + T('اختياري') + '"></div>' +
       '</div>' +
       '<p class="muted">' + T('مصدر الليد') + ': ' + esc(x.source) + '</p>' +
       /* assumption-free and deliberate: the closing seller is shown, never offered.

@@ -431,7 +431,7 @@
       '<div class="actions">' +
         '<button class="primary" type="button" id="ci-imp-go" data-testid="intake-import">' + T('استورد') + '</button>' +
       '</div>' +
-      '<p id="ci-imp-out" class="msg" hidden></p>' +
+      '<p id="ci-imp-out" class="msg" data-t="report" hidden></p>' +
       '</div>';
   }
 

@@ -1300,6 +1300,31 @@
      is not painted at all. Nothing else writes to this object: the definitions
      are the design's (LLD-1327's own table), not a screen's. */
   var FIELD_HELP = {
+  lead_name: { ar: "اسم الليد كما يظهر في القوائم", en: "The lead's name as it appears in lists" },
+  phone: { ar: "رقم الموبايل بالكامل", en: "The mobile number" },
+  project: { ar: "المشروع اللي العميل مهتم بيه", en: "The project the client is interested in" },
+  source: { ar: "مصدر الليد: كامبين أو إدخال يدوي", en: "Where the lead came from: a campaign or a hand entry" },
+  result: { ar: "نتيجة آخر مكالمة", en: "The result of the last call" },
+  budget_band: { ar: "البادجت اللي العميل قاله", en: "The budget the client gave" },
+  payment_type: { ar: "طريقة الدفع: كاش أو تقسيط، و«مش عارف» لو لسه مش واضح", en: "How the client pays: cash, instalment, or unknown when it is not settled" },
+  down_payment: { ar: "المقدم في حالة التقسيط", en: "The down payment when the client pays in instalments" },
+  interest_type: { ar: "نوع الاهتمام: سكني أو تجاري", en: "The kind of interest: residential or commercial" },
+  interest_area: { ar: "المنطقة اللي العميل بيدور فيها", en: "The area the client is looking in" },
+  needs_cil: { ar: "هل العميل طلب تفاصيل CIL", en: "Whether the client asked for CIL details" },
+  cil_mail: { ar: "نص الإيميل اللي اتبعت للعميل", en: "The mail text sent to the client" },
+  callback_at: { ar: "الميعاد اللي اتفق عليه مع العميل", en: "The time agreed with the client" },
+  meeting_at: { ar: "ميعاد الاجتماع", en: "The meeting time" },
+  meeting_place: { ar: "مكان الاجتماع", en: "Where the meeting is" },
+  meeting_feedback: { ar: "نتيجة الاجتماع", en: "How the meeting went" },
+  note: { ar: "أي حاجة اتقالت ومالهاش خانة", en: "Anything said that has no field of its own" },
+  roleplay: { ar: "نتيجة الرول بلاي مع المطور أو مع أجنت تاني", en: "The roleplay result, with the developer or another agent" },
+  sale_amount: { ar: "مبلغ البيعة", en: "The sale amount" },
+  sale_unit: { ar: "الوحدة اللي اتباعت", en: "The unit sold" },
+  sale_date: { ar: "تاريخ البيعة", en: "The sale date" },
+  split_closing: { ar: "نسبة البائع اللي قفل البيعة", en: "The closing seller's share" },
+  split_tl: { ar: "نسبة التيم ليدر", en: "The team lead's share" },
+  is_dnc: { ar: "العميل طلب مايتكلمش تاني", en: "The client asked not to be called again" },
+  future_note: { ar: "ملاحظة الاهتمام المستقبلي", en: "The note on a future-interest lead" },
   };
 
   window.fieldHelp = function (key) {

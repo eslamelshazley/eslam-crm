@@ -9743,4 +9743,5 @@ document.addEventListener('click', (e) => {
     }
   } catch (_) {}
 })();
+window.__crmBooted = true;
 boot();

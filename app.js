@@ -6337,6 +6337,13 @@ async function resaleLoad() {
     ]);
     owners = ow.data || [];
     reqs = rq.data || [];
+    /* crm_decide_request records the decider by id, so the name is read from profiles */
+    const dIds = [...new Set(reqs.filter((r) => r.decided_by && !r.decided_by_name).map((r) => r.decided_by))];
+    if (dIds.length) {
+      const { data: ppl } = await sb.from('profiles').select('id, full_name, username').in('id', dIds);
+      const dn = new Map((ppl || []).map((p) => [p.id, p.full_name || p.username || '']));
+      reqs.forEach((r) => { if (!r.decided_by_name && r.decided_by) r.decided_by_name = dn.get(r.decided_by) || ''; });
+    }
   }
   // الكود في كويري لوحده، عشان لو المايجريشن لسه ما اتشغّلش الشاشة تفضل شغالة
   const codes = new Map();

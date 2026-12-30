@@ -966,7 +966,7 @@
         p_full_name: name, p_phone: phone, p_project: project,
         p_labels: picked, p_assign_to: ownerId, p_source_text: null
       });
-      if (r.missing || r.error) {
+      if (r.missing) {
         var r2 = await sb.rpc('crm_add_lead', {
           p_full_name: name,
           p_phone_e164: phone,
@@ -1511,7 +1511,7 @@
         if (!v || v < 1) return toast(T('السقف لازم يكون رقم أكبر من صفر'), true);
         b.disabled = true;
         var res = await callFn('crm_set_load_cap', { p_seller: sid, p_cap: v });
-        if (res.missing || res.error) {
+        if (res.missing) {
           var rr = await sb.from('profiles').update({ load_cap: v }).eq('id', sid);
           res = rr.error ? { error: rr.error } : { data: rr.data };
         }
@@ -1747,7 +1747,7 @@
              function matches on; the id the button carries is no longer sent. */
           res = await callFn('crm_lift_block', { p_phone: phone });
         }
-        if (res.missing || res.error) {
+        if (res.missing) {
           /* the live path: clear the flag on the lead, then the block row */
           var l = byPhone[phone];
           if (l) {
@@ -2090,7 +2090,7 @@
          refuses a second decision with second_decision. The guarded update is
          the live path, and it refuses a second decision the same way. */
       var res = await callFn('crm_decide_request', { p_request_id: id, p_approve: approve });
-      if (res.missing || res.error) {
+      if (res.missing) {
         var upd = await sb.from('contact_requests').update({
           status: status,
           decided_by: S.me.id,
@@ -2255,7 +2255,7 @@
         p_body: txt,
         p_user_ids: st.mode === 'pick' ? targets.map(function (p) { return p.id; }) : null
       });
-      if (res.missing || res.error) {
+      if (res.missing) {
         var made = await sb.from('broadcasts').insert({
           sender_id: S.me.id,
           sender_name: S.me.full_name || S.me.username || '',

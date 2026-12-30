@@ -1516,7 +1516,7 @@ async function renderLeadData(i) {
     ${row('مصدر الليد (سيلز)', who(data.source_seller_id), 'source_seller')}
     ${row('الكامبين', camp, 'source_campaign')}
     ${row('اللي دخّل الليد', who(data.logged_by), 'logged_by')}
-    ${row('الفريلانسر', fl, 'freelancer')}
+    <li class="ldata-row"><b>${esc(tr('الفريلانسر'))}</b><span data-t="freelancer" data-f="freelancer">${esc(fl || '—')}</span></li>
     ${row('صاحب الليد', who(lead.owner_id), 'owner')}
   </ul>`;
   box.dataset.done = '1';

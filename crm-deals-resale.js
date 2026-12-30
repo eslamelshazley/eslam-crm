@@ -195,7 +195,7 @@
       '<td class="num" dir="ltr">' + esc(money(x.amount)) + '</td>' +
       '<td class="num" dir="ltr" data-t="commission-closing">' + esc(money(x.commission_closing)) + ' · ' + esc(pct(x.split_pct_closing)) + '</td>' +
       '<td class="num" dir="ltr" data-t="commission-tl">' + esc(money(x.commission_tl)) + ' · ' + esc(pct(x.split_pct_tl)) + '</td>' +
-      '<td class="num" dir="ltr" data-t="commission-freelancer">' + esc(money(x.freelancer_commission)) + '</td>' +
+      '<td class="num" dir="ltr" data-t="freelancer-commission">' + esc(money(x.freelancer_commission)) + '</td>' +
       '<td class="num" dir="ltr" data-t="net-company">' + esc(money(netOf(x))) + '</td>' +
       '<td dir="ltr">' + esc(day(x.sale_date)) + '</td>' +
       '<td>' + esc(x.closer) + '</td>' +

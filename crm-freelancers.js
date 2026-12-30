@@ -745,6 +745,18 @@
     var strip = box.querySelector('.sub-tabs');
     if (!strip) return;
     addBtn(strip, 'freelancers', T('الفريلانسرز'));
+    /* LLD-719 / O-DND-01.R3: the blocked numbers are the third data sub-tab.
+       crm-intake.js owns that screen and answers the press; this file only puts
+       the tab in the strip it already builds, so the button carries no
+       data-crmfree and is not routed back here. */
+    if (!strip.querySelector('[data-sub="dnd"]')) {
+      var dnd = document.createElement('button');
+      dnd.type = 'button';
+      dnd.className = 'sub-tab';
+      dnd.setAttribute('data-sub', 'dnd');
+      dnd.textContent = T('أرقام محظورة');
+      strip.appendChild(dnd);
+    }
   }
 
   var STYLE = '#crmfree-screen button.primary,#crmfree-screen button.ghost{width:auto;min-width:110px;padding-inline:14px}' +

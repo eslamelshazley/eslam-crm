@@ -978,7 +978,7 @@
     if (r.capped) notes.push(T('الحملة أكبر من الحد اللي الشاشة بتقراه في مرة واحدة، الأرقام عن أول') + ' ' + n(ROW_CAP) + ' ' + T('ليد') + '.');
     if (r.attemptCapped) notes.push(T('قراءة المحاولات اتقصّت عند') + ' ' + n(ROW_CAP) + ' ' + T('صف') + '.');
 
-    return '<div class="card">' +
+    return '<div class="card" data-t="campaign-report">' +
       '<div class="repbar">' +
         '<button type="button" class="ghost small" data-rep="back">' + T('رجوع') + '</button>' +
         '<h2 style="margin:0">' + esc(c.name) + '</h2>' +
@@ -1015,15 +1015,20 @@
   async function htmlTeam() {
     var since = rangeSince(S.teamRange);
     var k = await loadTeamKpi(since, null);
+    /* O-KPI-05: the team row carries the same [data-col] keys as the company
+       screen's seller row, plus [data-t="seller-state"] on the state cell and
+       [data-t="open-batch-leads"] on the open count, so the same seller reads
+       the same on both screens. */
     var rows = (k.rows || []).map(function (r) {
-      return '<tr><td>' + esc(r.name) + (r.active ? '' : ' <span class="chip mini">' + T('موقوف') + '</span>') + '</td>' +
-        '<td class="num">' + n(r.batches) + '</td>' +
-        '<td class="num">' + n(r.pulled) + '</td>' +
-        '<td class="num">' + n(r.answered) + '</td>' +
-        '<td class="num">' + n(r.follow) + '</td>' +
-        '<td class="num">' + n(r.late) + '</td>' +
-        '<td class="num">' + n(r.meetings) + '</td>' +
-        '<td class="num">' + n(r.open) + '</td></tr>';
+      return '<tr><td data-col="name">' + esc(r.name) + '</td>' +
+        '<td data-col="state" data-t="seller-state">' + (r.active ? esc(T('شغال')) : '<span class="chip mini">' + T('موقوف') + '</span>') + '</td>' +
+        '<td class="num" data-col="batches">' + n(r.batches) + '</td>' +
+        '<td class="num" data-col="pulled">' + n(r.pulled) + '</td>' +
+        '<td class="num" data-col="answered">' + n(r.answered) + '</td>' +
+        '<td class="num" data-col="fu">' + n(r.follow) + '</td>' +
+        '<td class="num" data-col="late">' + n(r.late) + '</td>' +
+        '<td class="num" data-col="meetings">' + n(r.meetings) + '</td>' +
+        '<td class="num" data-col="open-batch-leads" data-t="open-batch-leads">' + n(r.open) + '</td></tr>';
     }).join('');
 
     var ranges = [['today', T('النهارده')], ['7d', T('آخر 7 أيام')], ['30d', T('آخر 30 يوم')], ['month', T('الشهر ده')]];
@@ -1031,16 +1036,16 @@
     if (k.attemptCapped) notes.push(T('قراءة المحاولات اتقصّت عند') + ' ' + n(ROW_CAP) + ' ' + T('صف') + '.');
     if (k.fupCapped) notes.push(T('قراءة مواعيد المتابعة اتقصّت عند') + ' ' + n(8000) + ' ' + T('صف') + '.');
 
-    return '<div class="card">' +
+    return '<div class="card" data-screen="team">' +
       '<div class="repbar"><h2 style="margin:0">' + T('أرقام التيم') + '</h2>' +
         '<select data-rep-range="team">' + ranges.map(function (x) {
           return '<option value="' + x[0] + '"' + (S.teamRange === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>';
         }).join('') + '</select>' +
-        '<span class="muted">· ' + T('ليد في البول') + ': <b>' + n(k.pool) + '</b></span>' +
+        '<span class="muted" data-t="pool">· ' + T('ليد في البول') + ': <b>' + n(k.pool) + '</b></span>' +
       '</div>' +
       (rows ?
         '<div class="reptable-wrap" style="margin-top:10px"><table class="reptable"><thead><tr>' +
-        '<th>' + T('البياع') + '</th><th class="num">' + T('سحبات') + '</th><th class="num">' + T('ليد') + '</th>' +
+        '<th>' + T('البياع') + '</th><th>' + T('الحالة') + '</th><th class="num">' + T('سحبات') + '</th><th class="num">' + T('ليد') + '</th>' +
         '<th class="num">' + T('رد') + '</th><th class="num">' + T('فولو') + '</th><th class="num">' + T('فولو متأخر') + '</th>' +
         '<th class="num">' + T('ميتنج') + '</th><th class="num">' + T('مفتوح في السحبة') + '</th>' +
         '</tr></thead><tbody>' + rows + '</tbody></table></div>' :

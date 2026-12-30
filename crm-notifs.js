@@ -62,12 +62,21 @@
     if (t && t !== s) return t;
     return EN[s] || s;
   }
+  /* S-PIPE-01.R2: a refusal carries its code on the toast, so a case reads
+     data-code instead of the sentence. The code is the one the server sent as
+     refused:<code>; a message that carries none sets no data-code. */
+  function codeOf(msg) {
+    var m = String(msg || '').match(/refused:([a-z_]+)/i);
+    return m ? 'err.' + m[1].toLowerCase() : '';
+  }
   function toast(msg, bad) {
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
     el.hidden = false;
     el.className = 'toast' + (bad ? ' err' : '');
+    var code = bad ? codeOf(msg) : '';
+    if (code) el.setAttribute('data-code', code); else el.removeAttribute('data-code');
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { el.hidden = true; }, bad ? 5000 : 2600);
   }

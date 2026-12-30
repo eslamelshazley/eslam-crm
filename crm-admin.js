@@ -323,8 +323,8 @@
         }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
-  function tile(label, value, testid, hint) {
-    return '<div class="card" style="min-width:150px"><p class="muted" style="margin:0">' + esc(T(label)) + '</p>' +
+  function tile(label, value, testid, hint, hook) {
+    return '<div class="card"' + (hook ? ' data-t="' + hook + '"' : '') + ' style="min-width:150px"><p class="muted" style="margin:0">' + esc(T(label)) + '</p>' +
       '<div style="font-size:26px;font-weight:700" data-testid="' + testid + '" dir="ltr" style="text-align:start">' + esc(value) + '</div>' +
       (hint ? '<p class="muted" style="margin:0;font-size:12px">' + esc(hint) + '</p>' : '') + '</div>';
   }
@@ -339,10 +339,12 @@
   var RPC_READY = {};
   var RPC_MAP = {
     overview: { fn: 'crm_overview', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
-    kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },
+    /* LLD-573: crm_kpi_seller(p_from, p_to, p_scope, p_id) declares no p_seller, so
+       the call answered PGRST202 and the key always fell back to the screen. */
+    kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     kpiCompany: { fn: 'crm_kpi_company', args: function (a) { return { p_from: a.from, p_to: a.to }; } },
     funnel: { fn: 'crm_kpi_funnel', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
-    mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },
+    mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     exceptions: { fn: 'crm_exceptions', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     /* LLD-076: crm_audit_page(p_action, p_cursor, p_limit, p_actor, p_from, p_to).
        This sent p_kind, a parameter the function does not declare, so the call
@@ -381,7 +383,9 @@
     var teamFilter = isCompany() ? null : (S.teamIds || []);
     function leadQ(q) { return teamFilter ? q.in('owner_id', teamFilter) : q; }
 
-    var poolCount = await countOf('leads', function (q) { return leadQ(q).eq('pool_flag', true); });
+    /* O-OVER-01.R1: the pool figure here is the one the KPI screen shows, so the
+       two screens cannot disagree: an unassigned lead, not the pool_flag copy. */
+    var poolCount = await countOf('leads', function (q) { return leadQ(q).is('owner_id', null); });
     var callsWeek = await countOf('attempts', function (q) {
       q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
       return teamFilter ? q.in('seller_id', teamFilter) : q;
@@ -497,7 +501,18 @@
       pool: poolCount, calls: callsWeek, qualified: Object.keys(qualifiedLeads).length, meetings: meetingsWeek,
       openBatches: openBatches, owned: ownedLeads, newest: newestR.data || [], rollup: rollup, teams: teams,
       poolWait: { count: poolLeads.length, oldest: Math.round(oldest * 10) / 10, neverPulled: neverPulled, neverCalled: neverCalled },
-      exceptions: { late: lateRows, silent: silent, pastMeetings: pastMeetings.length, longOpen: longOpen.length, lockHours: lockHours }
+      exceptions: {
+        late: lateRows, silent: silent, pastMeetings: pastMeetings.length, longOpen: longOpen.length, lockHours: lockHours,
+        /* O-OVER-03.R1: five cases, each opening its rows. The two that used to
+           be a count only are read here as rows, from the same query that
+           already counted them. */
+        pastMeetingRows: pastMeetings.slice(0, 15).map(function (m) {
+          return [m.lead_id ? String(m.lead_id).slice(0, 8) : '—', sellerName(m.seller_id), dt(m.scheduled_at)];
+        }),
+        longOpenRows: longOpen.slice(0, 15).map(function (b) {
+          return [String(b.id).slice(0, 8), sellerName(b.seller_id), b.size === null || b.size === undefined ? '—' : b.size, dt(b.opened_at)];
+        })
+      }
     };
   };
 
@@ -506,25 +521,25 @@
     var F = await figure('overview');
     var html = '';
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-      tile('البول', num(F.pool), 'admin-over-pool') +
-      tile('مكالمات الأسبوع', num(F.calls), 'admin-over-calls') +
-      tile('متأهلين الأسبوع', num(F.qualified), 'admin-over-qualified') +
-      tile('ميتنجز الأسبوع', num(F.meetings), 'admin-over-meetings') +
-      tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches') +
-      tile('ليدز متوزعة', num(F.owned), 'admin-over-owned') + '</div>';
+      tile('البول', num(F.pool), 'admin-over-pool', '', 'pool') +
+      tile('مكالمات الأسبوع', num(F.calls), 'admin-over-calls', '', 'week-calls') +
+      tile('متأهلين الأسبوع', num(F.qualified), 'admin-over-qualified', '', 'qualified') +
+      tile('ميتنجز الأسبوع', num(F.meetings), 'admin-over-meetings', '', 'week-meetings') +
+      tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches', '', 'open-batches') +
+      tile('ليدز متوزعة', num(F.owned), 'admin-over-owned', '', 'owned') + '</div>';
 
     html += card('أحدث 5 ليدز', tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
       return [l.full_name, l.phone_e164, l.project || (l.pool_flag ? T('البول') : '—'), dt(l.entered_at)];
     }), 'admin-over-newest') + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
 
     html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], F.rollup || [], 'admin-over-rollup'));
-    if (F.teams && F.teams.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], F.teams, 'admin-over-teams'));
+    if (F.teams && F.teams.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], F.teams, 'admin-over-teams'), ' data-t="team-rollup"');
 
     html += card('انتظار البول', '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       tile('ليد في البول', num(F.poolWait.count), 'admin-over-pool-count') +
-      tile('أقدم ليد في البول', F.poolWait.oldest ? F.poolWait.oldest + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest') +
-      tile('محدش سحبهم', num(F.poolWait.neverPulled), 'admin-over-never-pulled') +
-      tile('محدش كلمهم', num(F.poolWait.neverCalled), 'admin-over-never-called') + '</div>');
+      tile('أقدم ليد في البول', F.poolWait.oldest ? F.poolWait.oldest + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest', '', 'pool-age') +
+      tile('محدش سحبهم', num(F.poolWait.neverPulled), 'admin-over-never-pulled', '', 'never-pulled') +
+      tile('محدش كلمهم', num(F.poolWait.neverCalled), 'admin-over-never-called', '', 'never-called') + '</div>');
 
     /* LLD-1173 / LLD-724: the five cases the design names, each a [data-case] with
        its own count, the rows it has, and its own empty state. Three of the five
@@ -544,9 +559,9 @@
         (exc.silent || []).length ? '<ul class="xlist">' + exc.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
       caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0, '') +
       caseBlock('past-meetings', 'ميتنجز فاتت من غير تسجيل', exc.pastMeetings || 0,
-        '<p class="muted">' + T('العدد بس') + ' · ' + T('الشاشة مش بتقرا صفوف الحالة دي') + '</p>') +
+        (exc.pastMeetingRows || []).length ? tableHtml(['الليد', 'البائع', 'الميعاد'], exc.pastMeetingRows, 'admin-exceptions-past-meetings') : '') +
       caseBlock('long-open', 'باتشات مفتوحة أطول من ' + (exc.lockHours || 0) + 'h', exc.longOpen || 0,
-        '<p class="muted">' + T('العدد بس') + ' · ' + T('الشاشة مش بتقرا صفوف الحالة دي') + '</p>'),
+        (exc.longOpenRows || []).length ? tableHtml(['الباتش', 'البائع', 'الحجم', 'اتفتحت'], exc.longOpenRows, 'admin-exceptions-long-open') : ''),
       ' data-testid="admin-exceptions"');
 
     host.innerHTML = html;
@@ -601,12 +616,13 @@
 
     var rows = {};
     function slot(k) {
-      rows[k] = rows[k] || { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
+      rows[k] = rows[k] || { calls: 0, batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
       return rows[k];
     }
     batches.forEach(function (x) { slot(x.seller_id).batches++; });
     att.forEach(function (x) {
       var r = slot(x.seller_id);
+      r.calls++;
       r.leads[x.lead_id] = true;
       if (x.outcome && x.outcome !== 'no_answer') r.answered[x.lead_id] = true;
     });
@@ -636,9 +652,9 @@
     var seen = {};
     var perSeller = scopeSellers.map(function (p) {
       seen[p.id] = true;
-      var r = rows[p.id] || { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
+      var r = rows[p.id] || { calls: 0, batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
       return {
-        id: p.id, name: p.full_name || p.username || '—', batches: r.batches,
+        id: p.id, name: p.full_name || p.username || '—', calls: r.calls || 0, batches: r.batches,
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales,
@@ -647,7 +663,7 @@
     }).concat(Object.keys(rows).filter(function (k) { return !seen[k] && k !== '—'; }).map(function (k) {
       var r = rows[k];
       return {
-        id: k, name: sellerName(k), batches: r.batches,
+        id: k, name: sellerName(k), calls: r.calls || 0, batches: r.batches,
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales, stopped: false, openBatches: openBatches[k] || 0
@@ -660,6 +676,7 @@
     att.forEach(function (x) { allLeads[x.lead_id] = true; if (x.outcome && x.outcome !== 'no_answer') allAns[x.lead_id] = true; });
     ev.forEach(function (e) { if (QUAL.indexOf(String(e.to_value || '')) >= 0) { allQual[e.lead_id] = true; allFu[e.lead_id] = true; } });
     var total = {
+      calls: att.length,
       batches: batches.length, leads: Object.keys(allLeads).length, answered: Object.keys(allAns).length,
       qualified: Object.keys(allQual).length, fu: Object.keys(allFu).length,
       meetings: meet.length, held: meet.filter(function (m) { return m.held; }).length, sales: sales.length
@@ -765,7 +782,12 @@
       host.innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; return;
     }
     await sellers();
-    var metrics = [['calls', 'مكالمات'], ['qualified', 'متأهل'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'], ['units', 'وحدات'], ['revenue', 'إيراد']];
+    /* O-KPI-06.R1 / LLD-273: the three names the rule carries — calls (leads
+       worked, M1), meetings (M5) and sales (M8) — are the screen's default; the
+       other four sit behind «مقاييس تانية». */
+    var CORE_METRICS = [['calls', 'مكالمات'], ['meetings', 'ميتنجز'], ['sales', 'بيعة']];
+    var EXTRA_METRICS = [['qualified', 'متأهل'], ['held', 'ميتنجز حصلت'], ['units', 'وحدات'], ['revenue', 'إيراد']];
+    var metrics = S.targetMore ? CORE_METRICS.concat(EXTRA_METRICS) : CORE_METRICS.slice();
     var metricName = {}; metrics.forEach(function (m) { metricName[m[0]] = m[1]; });
     var rows = (F.targets || []).map(function (t) {
       var act = t.scope === 'company' ? F.actualCompany : (F.actualSeller[t.seller_id] || {});
@@ -783,15 +805,31 @@
         }).join('') + '</select></div>' +
         '<div><label>' + T('المقياس') + '</label><select data-t="metric" data-testid="admin-targets-metric">' +
         metrics.map(function (m) { return '<option value="' + m[0] + '">' + esc(T(m[1])) + '</option>'; }).join('') + '</select></div>' +
+        '<div><button type="button" class="ghost small" data-act="more-metrics" data-testid="admin-targets-more">' + T(S.targetMore ? 'أقل' : 'مقاييس تانية') + '</button></div>' +
         '<div><label>' + T('قيمة التارجت') + '</label><input type="number" min="0" step="1" data-t="value" data-testid="admin-targets-value" style="width:120px"></div>' +
         '<button type="button" class="primary small" data-t="save" data-testid="admin-targets-save">' + T('حفظ') + '</button>' : '') +
       '</div>' +
-      tableHtml(['النطاق', 'المقياس', 'التارجت', 'الفعلي', 'النسبة'], rows, 'admin-targets-row');
+      (rows.length
+        ? '<div class="dtable-wrap"><table class="dtable" data-testid="admin-targets-row"><thead><tr>' +
+            ['النطاق', 'المقياس', 'التارجت', 'الفعلي', 'النسبة'].map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' + rows.map(function (r) {
+            /* O-KPI-06.R1: the share the item reads is [data-t="target"] */
+            return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td>' +
+              '<td dir="ltr" style="text-align:start">' + esc(r[2]) + '</td>' +
+              '<td dir="ltr" style="text-align:start">' + esc(r[3]) + '</td>' +
+              '<td dir="ltr" style="text-align:start" data-t="target">' + esc(r[4]) + '</td></tr>';
+          }).join('') + '</tbody></table></div>'
+        : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش بيانات') + '</p>');
     host.innerHTML = html;
 
     var mEl = host.querySelector('[data-t="month"]');
     if (mEl) mEl.addEventListener('change', function () {
       S.targetMonth = mEl.value + '-01';
+      targetsCard(host);
+    });
+    var more = host.querySelector('[data-act="more-metrics"]');
+    if (more) more.addEventListener('click', function () {
+      S.targetMore = !S.targetMore;
       targetsCard(host);
     });
     var sv = host.querySelector('[data-t="save"]');
@@ -824,15 +862,50 @@
     });
   }
 
+  /* LLD-728: the head of sales has no tools tab inside the ten tabs A-AUTH-06.R3
+     fixes, so the calculator is a sub-tab of the numbers screen rather than a
+     place of its own. The arithmetic stays the tools tab's: this screen only
+     hosts it, so there is one calculator and not a second set of figures. */
+  function kpiSubTabs(sub) {
+    if (S.role !== 'head_of_sales') return '';
+    return '<div class="sub-tabs" data-t="kpi-sub">' +
+      [['numbers', 'الأرقام'], ['calc', 'حاسبة']].map(function (x) {
+        return '<button type="button" class="sub-tab' + (sub === x[0] ? ' on' : '') + '" data-kpi-sub="' + x[0] + '" data-testid="admin-kpi-sub-' + x[0] + '">' + T(x[1]) + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function wireKpiSubTabs(host) {
+    host.querySelectorAll('[data-kpi-sub]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        S.kpiSub = btn.getAttribute('data-kpi-sub');
+        drawKpi(host);
+      });
+    });
+  }
+
+  function paintCalc(host) {
+    host.innerHTML = '<div data-testid="admin-kpi" id="screen-kpi">' + kpiSubTabs('calc') +
+      '<div class="card" data-t="calc"><div data-slot="calc"><p class="muted">' + T('لحظة…') + '</p></div></div>' +
+      '</div>';
+    wireKpiSubTabs(host);
+    var slot = host.querySelector('[data-slot="calc"]');
+    if (!slot) return;
+    if (window.CRM_TOOLS && typeof window.CRM_TOOLS.roi === 'function') {
+      try { window.CRM_TOOLS.roi(slot); return; } catch (e) { /* the line below says so */ }
+    }
+    slot.innerHTML = '<p class="muted" data-t="calc-missing">' + T('الحاسبة بتتفتح من تاب الأدوات، والشل لسه مش بيعرضها هنا.') + '</p>';
+  }
+
   async function drawKpi(host) {
     var b = rangeBounds(S.range.key, S.range.from, S.range.to);
+    if (S.role === 'head_of_sales' && S.kpiSub === 'calc') { paintCalc(host); return; }
     host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
     var F = await figure('kpi', b);
     var t = F.total, rows = F.rows || [];
     /* LLD X2: the design names this surface #screen-kpi. The id goes on the view's own root,
        which already carries admin-kpi, so the rail's KPI tab is addressable by the designed
        name without a wrapper. */
-    var html = '<div data-testid="admin-kpi" id="screen-kpi">' + rangeBar('admin-kpi') +
+    var html = '<div data-testid="admin-kpi" id="screen-kpi">' + kpiSubTabs('numbers') + rangeBar('admin-kpi') +
       '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>' +
       (S.kpiLocal ? '<p class="muted" data-t="kpi-source">' + T('الأرقام دي محسوبة في الشاشة، مش من دوال crm_kpi_* لسه') + '</p>' : '');
     /* LLD-1176: the company cell is labelled distinct, because it is not the sum
@@ -845,7 +918,7 @@
       '<div class="card" style="min-width:150px" data-t="pool"><p class="muted" style="margin:0">' + T('البول') + '</p>' +
       '<div style="font-size:26px;font-weight:700" dir="ltr" data-testid="admin-kpi-pool">' + num(F.pool || 0) + '</div></div></div>';
     html += card('البائع', kpiSellerTable(rows), ' data-t="seller-rows"');
-    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'));
+    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'), ' data-t="funnel"');
     html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
     html += card('الأهداف', '<div data-slot="targets"><p class="muted">' + T('بيقرأ') + '…</p></div>', ' data-testid="admin-targets"');
     /* 0701: the card carries no title of its own — compareCard paints «مقارنة» once, in the row
@@ -853,6 +926,7 @@
     html += '<div class="card" data-testid="admin-compare"><div data-slot="compare"><p class="muted">' + T('بيقرأ') + '…</p></div></div>';
     html += '</div>';
     host.innerHTML = html;
+    wireKpiSubTabs(host);
     wireRange(host, function () { drawKpi(host); });
     var tslot = host.querySelector('[data-slot="targets"]');
     if (tslot) targetsCard(tslot);
@@ -864,22 +938,28 @@
      because two cells carry their own data-t hooks. */
   function kpiSellerTable(rows) {
     if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
+    /* O-KPI-02 / O-KPI-05: every cell carries the [data-col] key the items read,
+       so a column can be followed from one screen to the other and a figure
+       read off the row rather than out of the page. */
+    var COLS = [['name', 'البائع'], ['state', 'الحالة'], ['calls', 'مكالمات'], ['batches', 'الباتشات'],
+      ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
+      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة']];
     return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-kpi-row"><thead><tr>' +
-      ['البائع', 'الحالة', 'الباتشات', 'باتشات مفتوحة', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة']
-        .map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) {
         return '<tr>' +
-          '<td>' + esc(r.name) + '</td>' +
-          '<td data-t="seller-state">' + (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))) + '</td>' +
-          '<td dir="ltr">' + num(r.batches) + '</td>' +
-          '<td dir="ltr" data-t="open-batch-leads">' + num(r.openBatches || 0) + '</td>' +
-          '<td dir="ltr">' + num(r.leads) + '</td>' +
-          '<td dir="ltr">' + num(r.answered) + '</td>' +
-          '<td dir="ltr">' + num(r.qualified) + '</td>' +
-          '<td dir="ltr">' + num(r.fu) + '</td>' +
-          '<td dir="ltr">' + num(r.meetings) + '</td>' +
-          '<td dir="ltr">' + num(r.held) + '</td>' +
-          '<td dir="ltr">' + num(r.sales) + '</td>' +
+          '<td data-col="name">' + esc(r.name) + '</td>' +
+          '<td data-col="state" data-t="seller-state">' + (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))) + '</td>' +
+          '<td dir="ltr" data-col="calls">' + num(r.calls || 0) + '</td>' +
+          '<td dir="ltr" data-col="batches">' + num(r.batches) + '</td>' +
+          '<td dir="ltr" data-col="open-batch-leads" data-t="open-batch-leads">' + num(r.openBatches || 0) + '</td>' +
+          '<td dir="ltr" data-col="leads">' + num(r.leads) + '</td>' +
+          '<td dir="ltr" data-col="answered">' + num(r.answered) + '</td>' +
+          '<td dir="ltr" data-col="qualified">' + num(r.qualified) + '</td>' +
+          '<td dir="ltr" data-col="fu">' + num(r.fu) + '</td>' +
+          '<td dir="ltr" data-col="meetings">' + num(r.meetings) + '</td>' +
+          '<td dir="ltr" data-col="held">' + num(r.held) + '</td>' +
+          '<td dir="ltr" data-col="sales">' + num(r.sales) + '</td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>';
   }

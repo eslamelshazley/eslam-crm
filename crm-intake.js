@@ -399,13 +399,13 @@
       '<h2>' + T('استيراد لستة') + '</h2>' +
       '<p class="muted">' + T('حط الشيت أو الصق السطور، وهنقرا أول صف عناوين وتظبط كل عمود ينزل على إيه.') + '</p>' +
       '<label for="ci-imp-name">' + T('اسم اللستة') + '</label>' +
-      '<input id="ci-imp-name" type="text" data-testid="intake-list-name" placeholder="ملاك بالم هيلز — ديسمبر">' +
+      '<input id="ci-imp-name" type="text" data-testid="intake-list-name" data-f="name" placeholder="ملاك بالم هيلز — ديسمبر">' +
       '<div class="row">' +
-        '<div><label for="ci-imp-vendor">' + T('البائع') + '</label><input id="ci-imp-vendor" type="text" placeholder="اسم اللي جبتها منه"></div>' +
-        '<div><label for="ci-imp-price">' + T('السعر') + '</label><input id="ci-imp-price" type="number" min="0" placeholder="اختياري"></div>' +
+        '<div><label for="ci-imp-vendor">' + T('البائع') + '</label><input id="ci-imp-vendor" type="text" data-f="vendor" placeholder="اسم اللي جبتها منه"></div>' +
+        '<div><label for="ci-imp-price">' + T('السعر') + '</label><input id="ci-imp-price" type="number" min="0" data-f="price" placeholder="اختياري"></div>' +
       '</div>' +
       '<label for="ci-imp-kind">' + T('الداتا دي إيه؟') + '</label>' +
-      '<select id="ci-imp-kind">' +
+      '<select id="ci-imp-kind" data-f="kind">' +
         '<option value="list">لستة مشترية</option>' +
         '<option value="campaign">حملة (كامبين)</option>' +
         '<option value="project">ملاك مشروع</option>' +
@@ -418,7 +418,7 @@
           '<option value="list">لستة</option><option value="campaign">حملة</option>' +
           '<option value="project">مشروع</option><option value="segment">شريحة</option>' +
         '</select>' +
-        '<button class="ghost small" type="button" id="ci-lbl-add">+ ليبل جديد</button>' +
+        '<button class="ghost small" type="button" id="ci-lbl-add" data-act="label-create-inline">+ ليبل جديد</button>' +
       '</div>' +
       '<div id="ci-imp-labels">' + labelBoxes([]) + '</div>' +
       '<label for="ci-imp-file">' + T('ملف Excel أو CSV') + '</label>' +
@@ -426,12 +426,12 @@
       '<div id="ci-imp-sheets"></div>' +
       '<p class="muted" id="ci-imp-info" hidden></p>' +
       '<label for="ci-imp-text">' + T('أو الصق السطور هنا') + '</label>' +
-      '<textarea id="ci-imp-text" rows="4" placeholder="اسم, 01000000000, بالم هيلز, ملاك"></textarea>' +
-      '<div id="ci-map"></div>' +
+      '<textarea id="ci-imp-text" rows="4" data-f="paste" placeholder="اسم, 01000000000, بالم هيلز, ملاك"></textarea>' +
+      '<div id="ci-map" data-t="mapping"></div>' +
       '<div class="actions">' +
         '<button class="primary" type="button" id="ci-imp-go" data-testid="intake-import">' + T('استورد') + '</button>' +
       '</div>' +
-      '<p id="ci-imp-out" class="msg" hidden></p>' +
+      '<p id="ci-imp-out" class="msg" data-t="report" hidden></p>' +
       '</div>';
   }
 
@@ -669,12 +669,20 @@
 
   async function runImport(btn, out) {
     if (V.imp.busy) return;
+    /* the same element is the refusal and the report: a run starts as the
+       report, and only the refusal turns it into [data-t="err"] */
+    out.setAttribute('data-t', 'report');
+    out.removeAttribute('data-code');
     var listName = (document.getElementById('ci-imp-name').value || '').trim();
     if (!listName) { out.hidden = false; out.className = 'msg err'; out.textContent = T('اكتب اسم اللستة الأول'); return; }
     var phoneMapped = Object.keys(V.imp.map).some(function (k) { return V.imp.map[k] === 'phone'; });
     if (!phoneMapped) {
       out.hidden = false; out.className = 'msg err';
-      out.textContent = T('ظبط عمود الموبايل الأول');
+      /* O-IMPORT-02.R2: the refusal is a code and not only words, and it comes
+         before the first insert, so nothing is written. */
+      out.setAttribute('data-t', 'err');
+      out.setAttribute('data-code', 'err.import_no_phone');
+      out.textContent = refuseWords('import_no_phone');
       return;
     }
     if (!V.imp.rows.length) {
@@ -762,19 +770,25 @@
       (HOST || document).querySelectorAll('[data-implbl]').forEach(function (cb) {
         if (cb.checked) pickedNow.push(cb.getAttribute('data-implbl'));
       });
-      var viaFn = await callFn('crm_import_rows', {
-        p_list_id: listId,
-        /* every row of the file, with the phone as it was typed: the function
-           normalises, drops the duplicates and counts the five categories. */
-        p_rows: V.imp.rows.map(function (r) {
+      /* O-IMPORT-01.R1 / the rule's shape: crm_import_rows per 500 rows, so one
+         call never carries a whole bought list. The five categories are summed
+         across the chunks; a chunk that answers nothing turns the path off and
+         the direct loop below does the import. */
+      var fr = null;
+      for (var ci3 = 0; ci3 < V.imp.rows.length; ci3 += 500) {
+        var chunkRows = V.imp.rows.slice(ci3, ci3 + 500).map(function (r) {
           return { name: val(r, 'name'), phone: val(r, 'phone'), project: val(r, 'project'),
             label: val(r, 'label'), area: val(r, 'area'), type: val(r, 'type'),
             budget: val(r, 'budget'), pay: val(r, 'pay'), note: val(r, 'note') };
-        }),
-        p_labels: pickedNow
-      });
-      if (viaFn.data && viaFn.data.read !== undefined) {
-        var fr = viaFn.data;
+        });
+        var one = await callFn('crm_import_rows', { p_list_id: listId, p_rows: chunkRows, p_labels: pickedNow });
+        if (one.missing || one.error || !one.data || one.data.read === undefined) { fr = null; break; }
+        if (!fr) fr = { read: 0, added: 0, dup_in_file: 0, dup_in_db: 0, bad_number: 0, blocked: 0 };
+        ['read', 'added', 'dup_in_file', 'dup_in_db', 'bad_number', 'blocked'].forEach(function (k) {
+          fr[k] = (fr[k] || 0) + (Number(one.data[k]) || 0);
+        });
+      }
+      if (fr) {
         usedFn = true;
         report.rows = fr.read === undefined ? report.rows : fr.read;
         report.added = fr.added || 0;
@@ -1126,7 +1140,7 @@
       var capped = leadsR.capped || attR.capped || meetR.capped || saleR.capped;
       var p100 = function (v) { return v === null ? '—' : (Math.round(v * 10) / 10) + '%'; };
       out.innerHTML = rows.length
-        ? '<div class="dtable-wrap"><table class="dtable" data-t="source-rank" data-testid="intake-perf-table"><thead><tr>' +
+        ? '<div class="dtable-wrap" data-t="list-report"><table class="dtable" data-t="source-rank" data-testid="intake-perf-table"><thead><tr>' +
             '<th>' + T('اللستة') + '</th><th>' + T('البائع') + '</th><th>' + T('السعر') + '</th>' +
             '<th>' + T('ليدز') + '</th><th>' + T('اتصل') + '</th><th>' + T('رد') + '</th>' +
             '<th>' + T('ميتنج') + '</th><th>' + T('ميتنج اتعمل') + '</th><th>' + T('بيعات') + '</th>' +
@@ -1269,9 +1283,25 @@
 
     /* ---- unassigned leads, bucketed by the list they came from ---- */
     var unR = await sb.from('leads')
-      .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count', { count: 'exact' })
+      .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count, pool_clock_at', { count: 'exact' })
       .is('owner_id', null).order('entered_at', { ascending: false }).limit(500);
+    if (unR.error) {
+      /* the clock column may not be on this database yet: the screen still works */
+      unR = await sb.from('leads')
+        .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count', { count: 'exact' })
+        .is('owner_id', null).order('entered_at', { ascending: false }).limit(500);
+    }
     var un = unR.data || [];
+    /* LLD-032 / O-DIST-01.R1: a lead still inside its cooling clock is in no
+       bucket. It is counted on its own line instead, so the buckets and that
+       line together account for every unassigned lead. */
+    var nowMs = Date.now();
+    var cooling = un.filter(function (l) {
+      return l.pool_clock_at && new Date(l.pool_clock_at).getTime() > nowMs;
+    });
+    if (cooling.length) {
+      un = un.filter(function (l) { return cooling.indexOf(l) === -1; });
+    }
     /* LLD-932 / O-DIST-01.R1: a bucket is a source, not an age. One per list
        that still holds an unassigned lead, one per campaign label that still
        holds one, one «إدخال يدوي» for a lead with neither, and one «رجع من
@@ -1313,8 +1343,10 @@
       if (k === 'returned') return T('رجع من البول');
       return T('إدخال يدوي');
     };
-    var bucketTabs = [['all', T('الكل') + ' (' + (unR.count === null ? un.length : unR.count) + ')']].concat(bucketKeys.map(function (k) {
-      return [k, bucketName(k) + ' (' + buckets[k].length + ')'];
+    /* O-DIST-01.R1: each bucket carries its own count in a [data-t="bucket-count"]
+       span rather than only inside the tab's label. */
+    var bucketTabs = [['all', T('الكل'), (unR.count === null ? un.length : Math.max(0, unR.count - cooling.length))]].concat(bucketKeys.map(function (k) {
+      return [k, bucketName(k), buckets[k].length];
     }));
 
     var rowsHtml = shown.map(function (l) {
@@ -1376,12 +1408,15 @@
       '<div class="card">' +
         '<h2>' + T('ليدز من غير سيلز') + '</h2>' +
         '<p class="muted">' + T('كل ليد مالوش صاحب، مقسوم على اللستة اللي جت منها. علّم اللي عايزه وحوّله لسيلز في خطوة واحدة.') + '</p>' +
+        (cooling.length
+          ? '<p class="muted" data-t="cooling-line">' + cooling.length + ' ' + T('ليد في فترة تبريد — مش في أي باكِت، ومش بيتحوّل لحد ما الساعة تخلص.') + '</p>'
+          : '') +
         '<div class="sub-tabs ci-buckets">' + bucketTabs.map(function (t) {
-          return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-cibucket="' + esc(t[0]) + '" data-testid="dist-bucket">' + esc(t[1]) + '</button>';
+          return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-bucket="' + esc(t[0]) + '" data-cibucket="' + esc(t[0]) + '" data-testid="dist-bucket">' + esc(t[1]) + ' <span class="muted" data-t="bucket-count">' + t[2] + '</span></button>';
         }).join('') + '</div>' +
         '<div class="dist-bar">' +
-          '<span id="ci-selcount">' + selCount + ' ' + T('محدد') + '</span>' +
-          '<label class="dist-all"><input type="checkbox" id="ci-all"> ' + T('اختار الكل') + '</label>' +
+          '<span id="ci-selcount" data-t="selected-count">' + selCount + ' ' + T('محدد') + '</span>' +
+          '<label class="dist-all"><input type="checkbox" id="ci-all" data-act="select-bucket"> ' + T('اختار الكل') + '</label>' +
           sellerSelect('ci-dist-target', st.target, T('حوّل لـ…')) +
           '<button class="ghost small" type="button" id="ci-route" data-act="assign">' + T('حوّل') + '</button>' +
           '<button class="ghost small" type="button" id="ci-pool" data-act="return">' + T('رجّع للبول') + '</button>' +
@@ -1401,6 +1436,9 @@
         '<label for="ci-dist-reason">' + T('السبب') + '</label>' +
         '<input id="ci-dist-reason" type="text" value="' + esc(st.reason || '') + '" placeholder="سيلز خرج / أجازة / ليدز قديمة">' +
         '<p class="muted" id="ci-move-preview" data-t="move-count">' + selCount + ' ' + T('ليد هيتحرك') + '</p>' +
+        (st.loadWarn
+          ? '<p class="msg warn" data-t="load-warning">' + esc(st.loadWarn) + ' · ' + T('اضغط «حوّل» تاني للتأكيد.') + '</p>'
+          : '') +
       '</div>' +
       '</div>';
 
@@ -1424,6 +1462,11 @@
     if (reason) reason.addEventListener('input', function () { st.reason = reason.value; });
 
     var sync = function () {
+      /* a new selection is a new handover: an old confirmation does not carry over */
+      st.loadOk = false;
+      st.loadWarn = '';
+      var w = body.querySelector('[data-t="load-warning"]');
+      if (w) w.remove();
       var n = Object.keys(st.sel).filter(function (k) { return st.sel[k]; }).length;
       var c = document.getElementById('ci-selcount');
       if (c) c.textContent = n + ' ' + T('محدد');
@@ -1509,8 +1552,15 @@
       if (teamAvg > 0 && after > teamAvg * 2) {
         soft.push(T('أكتر من ضعف متوسط حمل الفريق') + ' (' + Math.round(teamAvg) + ')');
       }
-      if (soft.length && typeof window.confirm === 'function') {
-        if (!window.confirm(soft.join(' · ') + ' — ' + T('أكمل؟'))) return;
+      /* S-PIPE-21.R3: the warning is a line on the screen, not a window.confirm.
+         The first press paints [data-t="load-warning"] and moves nothing; the
+         press after it, with the warning in front of whoever is pressing, runs
+         the handover. */
+      if (soft.length && !st.loadOk) {
+        st.loadOk = true;
+        st.loadWarn = soft.join(' · ');
+        renderDist(body);
+        return;
       }
       var g = await guardMove(ids, fromSeller);
       if (g.error) return toast(g.error, true);
@@ -1533,6 +1583,8 @@
       var moved = (res.data && (res.data.assigned || res.data.routed || res.data.moved || res.data.claimed)) || ids.length;
       var note = await noteMove(ids, why, 'route', to);
       st.sel = {};
+      st.loadOk = false;
+      st.loadWarn = '';
       toast(T('اتحوّل') + ' ' + moved + ' ' + T('ليد') + (note ? '' : ' · ' + T('السبب مش اتسجل')));
       renderDist(body);
     });
@@ -1599,7 +1651,7 @@
     var canLift = boss();
 
     var r = await sb.from('suppression')
-      .select('id, phone_e164, reason, source, created_at, created_by')
+      .select('id, phone_e164, reason, source, created_at, created_by, blocked_by, blocked_at')
       .order('created_at', { ascending: false }).limit(500);
     if (r.error) {
       r = await sb.from('suppression')
@@ -1631,17 +1683,17 @@
         '<td>' + esc(l ? (l.project || '—') : '—') + '</td>' +
         '<td>' + esc(b.reason || '—') + '</td>' +
         '<td>' + esc(b.source || '—') + '</td>' +
-        '<td>' + esc(b.created_by ? nameOf(b.created_by) : '—') + '</td>' +
-        '<td>' + day(b.created_at) + '</td>' +
+        '<td>' + esc((b.blocked_by || b.created_by) ? nameOf(b.blocked_by || b.created_by) : '—') + '</td>' +
+        '<td>' + day(b.blocked_at || b.created_at) + '</td>' +
         '<td>' + esc(l ? nameOf(l.owner_id) : '—') + '</td>' +
         '<td>' + (canLift
-          ? '<button class="ghost small" type="button" data-cilift="' + esc(b.id || b.phone_e164) + '" data-phone="' + esc(b.phone_e164 || '') + '">' + T('شيل الحظر') + '</button>'
+          ? '<button class="ghost small" type="button" data-act="lift" data-cilift="' + esc(b.id || b.phone_e164) + '" data-phone="' + esc(b.phone_e164 || '') + '">' + T('شيل الحظر') + '</button>'
           : '') + '</td>' +
         '</tr>';
     }).join('');
 
     body.innerHTML =
-      '<div class="card">' +
+      '<div class="card" data-sub="blocked">' +
         '<h2>' + T('أرقام محظورة') + ' (' + blocks.length + ')</h2>' +
         '<p class="muted">' + (canLift
           ? T('الحظر بيتشال من هنا بس، وبعدها الليد يرجع يتسحب عادي.')
@@ -1972,21 +2024,26 @@
         '</li>';
     };
 
+    /* S-RESALE-04.R1: the screen the item names, and each of the three lists
+       under its own key, so a pending request can be read in [data-list="waiting"]
+       and followed to [data-list="answered"]. */
     body.innerHTML =
-      '<div class="card">' +
+      '<div id="screen-requests">' +
+      '<div class="card" data-list="waiting">' +
         '<h2>' + T('مستنية ردك') + ' (' + waiting.length + ')</h2>' +
         (waiting.length ? '<ul class="plain">' + waiting.map(function (x) { return item(x, true); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات مستنية منك.') + '</p>') +
       '</div>' +
-      '<div class="card">' +
+      '<div class="card" data-list="mine">' +
         '<h2>' + T('طلباتي') + ' (' + mine.length + ')</h2>' +
         (mine.length ? '<ul class="plain">' + mine.map(function (x) { return item(x, false); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات طلبتها.') + '</p>') +
       '</div>' +
-      '<div class="card">' +
+      '<div class="card" data-list="answered">' +
         '<h2>' + T('اللي اترد عليها') + ' (' + answered.length + ')</h2>' +
         (answered.length ? '<ul class="plain">' + answered.map(function (x) { return item(x, false); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات اترد عليها.') + '</p>') +
+      '</div>' +
       '</div>';
 
     var decide = async function (id, status, btn) {
@@ -2246,6 +2303,17 @@
     document.querySelectorAll('[data-ciopen]').forEach(function (x) { x.classList.add('on'); });
     HOST = legacyHost();
     open('import');
+  }, true);
+
+  /* LLD-719 / O-DND-01.R3: the data sub-tab strip carries the blocked numbers.
+     crm-freelancers.js puts the button in the strip it builds; this file owns the
+     screen, so it answers the press by painting into the same pane. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-sub="dnd"]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var pane = document.querySelector('.pane .panel');
+    if (pane) renderInto(pane, 'dnd');
   }, true);
 
   function boot() {

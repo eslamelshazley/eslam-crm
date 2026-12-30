@@ -733,7 +733,8 @@
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales,
-        stopped: p.active === false, openBatches: openBatches[p.id] || 0
+        stopped: p.active === false, openBatches: openBatches[p.id] || 0,
+        mix: perSellerMix[p.id] || {}
       };
     }).concat(Object.keys(rows).filter(function (k) { return !seen[k] && k !== '—'; }).map(function (k) {
       var r = rows[k];

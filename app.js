@@ -251,6 +251,14 @@ async function afterLogin(uid) {
 
   window.__boot && window.__boot.push('profile-ok');
   me = p;
+  /* 0622: the module mounts itself into the seller pipeline strip, or into its own strip at
+     the top of البيانات for the owner and the head of sales. Their body paints after this
+     point, so the first look finds nothing: re-check a few times after the paint. The
+     module's injection is idempotent, so a repeated call only re-adds what is missing. */
+  if (window.CRM_FREE) {
+    window.CRM_FREE.refresh().then(() => window.CRM_FREE.primeRegister()).catch(() => {});
+    [250, 800, 1600, 2600].forEach((ms) => setTimeout(() => { try { window.CRM_FREE.refresh(); } catch (e) { /* ignore */ } }, ms));
+  }
   /* 0613: مسحة ليدز الاختبار اللي اترمت في البول — مرة كل دخول، وبصمت */
   if (['owner', 'head_of_sales', 'team_lead'].indexOf(p.role_code) !== -1) {
     setTimeout(() => {
@@ -7711,6 +7719,7 @@ function leadAddFields(prefix) {
       <select id="${p}-seller"><option value="">بدون سيلز</option>${addSellers.map((s) => `<option value="${s.id}">${esc(s.full_name || s.username || '')}</option>`).join('')}</select>` : ''}
       <label for="${p}-note">ملاحظة</label>
       <input id="${p}-note" placeholder="اختياري">
+      ${(window.CRM_FREE ? window.CRM_FREE.freelancerSelectHtml(p) : '')}
       <button class="primary" id="${p}-go">أضف العميل</button>
       <p id="${p}-out" class="msg" hidden></p>
 `;
@@ -8895,6 +8904,11 @@ async function drawUsers(body) {
         raw = rawPhone;
       }
       if (rawPhone === '') { phone = ''; raw = ''; }
+      const flPick = document.getElementById(prefix + '-fl');
+      if (made && made.id && flPick && flPick.value && window.CRM_FREE) {
+        await window.CRM_FREE.setLeadFreelancer(made.id, flPick.value);
+      }
+
       const patch = {
         full_name: name,
         email: email || null,
@@ -9891,5 +9905,15 @@ document.addEventListener('click', (e) => {
   } catch (_) {}
 })();
 window.__crmBooted = true;
+/* 0622: the freelancer module mounts a strip of its own at the top of البيانات, which is
+   painted by renderOwnerBody. Re-check the mount after every owner paint so the strip is
+   there on the first screen, not only after the next rail switch. The call is idempotent. */
+const __renderOwnerBodyBase = renderOwnerBody;
+renderOwnerBody = async function (opts) {
+  const r = await __renderOwnerBodyBase(opts);
+  try { if (window.CRM_FREE) window.CRM_FREE.refresh(); } catch (e) { /* ignore */ }
+  return r;
+};
+
 checkBuild();
 boot();

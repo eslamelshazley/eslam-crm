@@ -1,13 +1,14 @@
 /* Leads CRM service worker.
    القاعدة: index.html عمره ما يتقدم من الكاش وهو فيه نت.
    الكاش متسمّى بالبيلد، وأي بيلد جديد بيمسح القديم. */
-const BUILD = '20261230-0621';
+const BUILD = '20261230-0622';
 const CACHE = 'crm-' + BUILD;
 const SHELL = [
   './index.html',
   './styles.css',
   './i18n.js',
   './app.js',
+  './crm-freelancers.js',
   './config.js',
   './vendor-supabase.js',
   './vendor-leaflet.js',

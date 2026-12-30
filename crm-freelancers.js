@@ -49,7 +49,13 @@
     freelancers: [],
     sellers: new Map(),
     closed: null,
-    free: null
+    free: null,
+    /* LLD-228: the company's freelancer rate off the sale price
+       (settings.sale_rate_freelancer, live since 0114), used as the starting
+       value for a new freelancer's percentage.
+       assumption: 1 is the fallback because 0114 gives that column the default
+       of 1 and the rule does not state a value. */
+    rateFreelancer: null
   };
 
   var esc = function (v) {
@@ -127,13 +133,6 @@
     'حفظ النسبة': 'Save the split',
     'رجوع': 'Back',
     'علّمه مدفوع': 'Mark paid',
-    'اعكس المستخلص': 'Reverse the payout',
-    'المستخلص اتعكس': 'Payout reversed',
-    'سبب العكس': 'Reason for the reversal',
-    'ملغي': 'Voided',
-    'مدفوع زيادة': 'Overpaid',
-    'تعديلات': 'Adjustments',
-    'تعديل': 'Adjustment',
     'عمولات فريلانسرز': 'Freelancer commissions',
     'عمولة الشهر': "This month's commission",
     'عمولة الفريلانسر': 'Freelancer commission',
@@ -153,7 +152,6 @@
     'مستني': 'Waiting',
     'مش بيتغيروا من هنا.': 'cannot be changed here.',
     'مصدر الليد': 'Lead source seller',
-    'عمولة التيم ليدر': 'TL commission',
     'مصدر الليد والفريلانسر ثابتين': 'The source seller and the freelancer are fixed',
     'مفيش بيعات لسه.': 'No sales yet.',
     'مفيش بيعات للفريلانسر ده في الشهر ده.': 'No sales for this freelancer this month.',
@@ -281,13 +279,8 @@
     var lead = d.leads.get(s.lead_id) || {};
     var unit = d.units.get(s.unit_id) || null;
     var f = s.freelancer_id ? d.fl.get(s.freelancer_id) : null;
-    /* 0656: نفس شكل شاشة البيعة — بائع، TL، فريلانسر، والباقي للشركة من السيرفر.
-       الحساب المحلي بقى احتياطي بس لو net_to_company مش راجع. */
-    var net = (s.net_to_company === undefined || s.net_to_company === null)
-      ? Number(s.amount || 0) - Number(s.commission_closing || 0)
-        - Number(s.commission_tl || 0) - Number(s.freelancer_commission || 0)
-      : Number(s.net_to_company);
-    var tlPct = (s.split_pct_tl === undefined || s.split_pct_tl === null) ? null : Number(s.split_pct_tl);
+    var net = Number(s.amount || 0) - Number(s.commission_closing || 0)
+            - Number(s.commission_source || 0) - Number(s.freelancer_commission || 0);
     var wide = isWide();
     var canFix = wide || s.closing_seller_id === (S.me && S.me.id) || lead.owner_id === (S.me && S.me.id);
     return '' +
@@ -297,11 +290,12 @@
         '<td>' + esc(unit ? (unit.code || unit.title || '') : '—') + '</td>' +
         '<td data-t="amount"' + LTR() + '>' + money(s.amount) + '</td>' +
         '<td>' + esc(sellerName(s.closing_seller_id)) + '</td>' +
-        '<td data-t="split"' + LTR() + '>' + pct(s.split_pct_closing) + (tlPct === null ? '' : ' / ' + pct(tlPct)) + '</td>' +
-        '<td data-t="closer-commission"' + LTR() + '>' + money(s.commission_closing) + '</td>' +
-        '<td data-t="tl-commission"' + LTR() + '>' + (tlPct === null ? '—' : money(s.commission_tl)) + '</td>' +
+        '<td data-t="source-seller">' + esc(sellerName(s.source_seller_id)) + '</td>' +
+        '<td data-t="split"' + LTR() + '>' + pct(s.split_pct_closing) + ' / ' + pct(s.split_pct_source) + '</td>' +
+        '<td' + LTR() + '>' + money(s.commission_closing) + '</td>' +
+        '<td' + LTR() + '>' + money(s.commission_source) + '</td>' +
         '<td>' + (f ? esc(f.name) : '—') + '</td>' +
-        '<td data-t="freelancer-commission"' + LTR() + '>' + (Number(s.freelancer_commission || 0) > 0 ? money(s.freelancer_commission) : '—') + '</td>' +
+        '<td data-t="freelancer-commission"' + LTR() + '>' + money(s.freelancer_commission) + '</td>' +
         '<td data-t="net-company"' + LTR() + '>' + money(net) + '</td>' +
         '<td>' + (canFix ? '<button type="button" class="ghost small" data-act="fix" data-testid="deal-edit" data-sale="' + esc(s.id) + '">' + T('تعديل') + '</button>' : '') + '</td>' +
       '</tr>';
@@ -363,7 +357,7 @@
         '<div class="tag">' + T('عمولات فريلانسرز') + ' <b>' + money(flTotal) + '</b></div></div>' +
         '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
           '<th>' + T('التاريخ') + '</th><th>' + T('العميل') + '</th><th>' + T('الوحدة') + '</th><th>' + T('القيمة') + '</th><th>' + T('اللي قفل') + '</th>' +
-          '<th>' + T('النسبة') + '</th><th>' + T('عمولة اللي قفل') + '</th><th>' + T('عمولة التيم ليدر') + '</th>' +
+          '<th>' + T('مصدر الليد') + '</th><th>' + T('النسبة') + '</th><th>' + T('عمولة اللي قفل') + '</th><th>' + T('عمولة المصدر') + '</th>' +
           '<th>' + T('الفريلانسر') + '</th><th>' + T('عمولة الفريلانسر') + '</th><th>' + T('الباقي للشركة') + '</th><th></th>' +
         '</tr></thead><tbody>' +
         d.sales.map(function (s) { return closedRow(s, d); }).join('') +
@@ -420,6 +414,14 @@
       .select('id, name, phone_e164, term_kind, term_value, active, created_at, updated_at')
       .order('name');
     if (r.error) return { error: r.error };
+    /* LLD-228: the default a new freelancer's percentage starts from is the
+       company's freelancer rate. Read once with the register, from the same
+       column the sale form reads at app.js:9576.
+       assumption: 1 when the row or the column cannot be read, because 0114
+       gives that column the default of 1 and the rule does not state a value. */
+    var rt = await sb.from('settings').select('sale_rate_freelancer').eq('id', 1).maybeSingle();
+    S.rateFreelancer = (!rt.error && rt.data && rt.data.sale_rate_freelancer !== null &&
+      rt.data.sale_rate_freelancer !== undefined) ? Number(rt.data.sale_rate_freelancer) : 1;
     return { rows: r.data || [] };
   }
 
@@ -432,7 +434,11 @@
 
   function regForm(f) {
     var isEdit = !!f;
-    f = f || { name: '', phone_e164: '', term_kind: 'pct', term_value: '', active: true };
+    /* LLD-228: a new freelancer on a percentage starts from the company rate;
+       an edit always opens on the freelancer's own recorded term. */
+    f = f || { name: '', phone_e164: '', term_kind: 'pct',
+               term_value: (S.rateFreelancer === null || S.rateFreelancer === undefined) ? '' : S.rateFreelancer,
+               active: true };
     return '' +
       '<div class="card" data-form="freelancer">' +
       '<h3 class="dhead">' + (isEdit ? T('تعديل فريلانسر') : T('فريلانسر جديد')) + '</h3>' +
@@ -510,6 +516,23 @@
   function bindForm(slot, host) {
     var out = slot.querySelector('[data-out]');
     var val = function (k) { var el = slot.querySelector('[data-f="' + k + '"]'); return el ? el.value : null; };
+    /* LLD-228, the second half: the prefilled number is a percentage, and it
+       must not sit in a fixed-amount box where it reads as EGP. Switching the
+       kind to a fixed amount clears the box (the number was a percentage, and
+       a percentage read as EGP is a wrong payment); switching back to a
+       percentage restores the company rate only when the box is empty, so the
+       user's own figure is not overwritten by a default. */
+    var kindEl = slot.querySelector('[data-f="term-kind"]');
+    var valueEl = slot.querySelector('[data-f="term-value"]');
+    if (kindEl && valueEl) {
+      kindEl.addEventListener('change', function () {
+        if (kindEl.value === 'fixed') {
+          valueEl.value = '';
+        } else if (!String(valueEl.value || '').trim() && S.rateFreelancer !== null && S.rateFreelancer !== undefined) {
+          valueEl.value = S.rateFreelancer;
+        }
+      });
+    }
     slot.querySelector('[data-act="cancel-freelancer"]').addEventListener('click', function () { slot.innerHTML = ''; });
     slot.querySelector('[data-act="save-freelancer"]').addEventListener('click', async function () {
       var btn = this; btn.disabled = true; btn.textContent = T('بيحفظ') + '…';
@@ -546,12 +569,7 @@
         '<div class="dbar">' +
           '<div class="tag">' + T('عمولة الشهر') + ' <b data-t="owed">' + money(st.owed) + '</b></div>' +
           '<div class="tag">' + T('اتدفع') + ' <b data-t="paid">' + money(st.paid) + '</b></div>' +
-          ((Number(st.overpaid) || 0) > 0
-            ? '<div class="tag">' + T('مدفوع زيادة') + ' <b data-t="overpaid">' + money(st.overpaid) + '</b></div>'
-            : '<div class="tag">' + T('الباقي') + ' <b data-t="remaining">' + money(st.remaining) + '</b></div>') +
-          ((Number(st.adjustments_total) || 0) !== 0
-            ? '<div class="tag">' + T('تعديلات') + ' <b data-t="adjustments-total">' + money(st.adjustments_total) + '</b></div>'
-            : '') +
+          '<div class="tag">' + T('الباقي') + ' <b data-t="remaining">' + money(st.remaining) + '</b></div>' +
           '<div class="tag">' + T('ليدز جابها') + ' <b data-t="leads-brought">' + (st.leads_brought_period || 0) + '</b> ' + T('الشهر ده ·') + ' ' + (st.leads_brought || 0) + ' ' + T('الإجمالي') + '</div>' +
         '</div>' +
         (lines.length ? '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
@@ -562,21 +580,10 @@
               '<td>' + (l.payout_id ? T('اتحسب') : T('لسه')) + '</td></tr>';
           }).join('') + '</tbody></table></div>'
           : '<p class="muted">' + T('مفيش بيعات للفريلانسر ده في الشهر ده.') + '</p>') +
-        ((st.adjustments || []).length ? '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
-          '<th>' + T('التاريخ') + '</th><th>' + T('تعديل') + '</th><th>' + T('القيمة') + '</th><th>' + T('سبب العكس') + '</th></tr></thead><tbody>' +
-          (st.adjustments || []).map(function (a) {
-            return '<tr><td' + LTR() + '>' + day(a.created_at || a.at || a.period) + '</td>' +
-              '<td>' + esc(a.kind || a.type || T('تعديل')) + '</td>' +
-              '<td' + LTR() + '>' + money(a.amount) + '</td>' +
-              '<td>' + esc(a.reason || '—') + '</td></tr>';
-          }).join('') + '</tbody></table></div>' : '') +
         (payouts.length ? '<ul class="plain">' + payouts.map(function (p) {
-          var voided = !!p.voided_at;
           return '<li class="item"><b>' + T('مستخلص') + ' #' + p.seq + '</b> <span>' + money(p.amount) + ' · ' +
-            (voided ? T('ملغي') + (p.voided_at ? ' ' + day(p.voided_at) : '')
-              : (p.paid_at ? T('مدفوع') + ' ' + day(p.paid_at) : T('مستني'))) + '</span> ' +
-            (voided || p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-testid="free-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>' +
-              ' <button type="button" class="ghost small" data-act="payout-reverse" data-testid="free-reverse" data-id="' + esc(p.payout_id) + '">' + T('اعكس المستخلص') + '</button>') +
+            (p.paid_at ? T('مدفوع') + ' ' + day(p.paid_at) : T('مستني')) + '</span> ' +
+            (p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-testid="free-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>') +
             '</li>';
         }).join('') + '</ul>' : '') +
         '<div class="actions"><button type="button" class="primary small" data-act="payout">' + T('اعمل مستخلص للشهر') + '</button></div>' +
@@ -596,20 +603,6 @@
       if (r2.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r2.error); return; }
       toast(T('المستخلص اتعمل') + ': ' + money(r2.data && r2.data.amount));
       renderStatement(host, freelancerId);
-    });
-    slot.querySelectorAll('[data-act="payout-reverse"]').forEach(function (b) {
-      b.addEventListener('click', async function () {
-        var reason = window.prompt(T('سبب العكس'), '');
-        if (reason === null) return;              /* اتلغى — مفيش نداء */
-        reason = String(reason || '').trim();
-        if (!reason) { toast(T('سبب العكس'), true); return; }
-        b.disabled = true;
-        var rr = await sb.rpc('crm_freelancer_payout_reverse', { p_payout_id: b.getAttribute('data-id'), p_reason: reason });
-        b.disabled = false;
-        if (rr.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(rr.error); return; }
-        toast(T('المستخلص اتعكس'));
-        renderStatement(host, freelancerId);
-      });
     });
     slot.querySelectorAll('[data-act="payout-paid"]').forEach(function (b) {
       b.addEventListener('click', async function () {

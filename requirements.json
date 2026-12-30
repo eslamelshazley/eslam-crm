@@ -1,5 +1,5 @@
 {
- "what": "CRM feature requirements, one object per requirement, keyed to the feature it belongs to. Written for build 20261230-0605 from the app source and the live app.",
+ "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Written for build 20261230-0605 from the app source and the live app.",
  "build": "20261230-0605",
  "generated": "2026-12-30",
  "counts": {
@@ -8,13 +8,134 @@
   "partial": 11,
   "uncovered": 79,
   "requirements": 164,
-  "areas": 20
+  "areas": 20,
+  "modules": 8
  },
+ "modules": [
+  {
+   "code": "H1",
+   "name": "Access and the shell",
+   "summary": "Signing in, roles, language, and the frame every screen sits in.",
+   "areas": [
+    "A-AUTH",
+    "A-SHELL"
+   ],
+   "subFeatures": 16,
+   "requirements": 24,
+   "covered": 5,
+   "partial": 0,
+   "uncovered": 11
+  },
+  {
+   "code": "H2",
+   "name": "Working the pipeline",
+   "summary": "Drawing a batch, calling a lead, recording a result, following it up.",
+   "areas": [
+    "S-PIPE",
+    "S-LEAD"
+   ],
+   "subFeatures": 33,
+   "requirements": 52,
+   "covered": 10,
+   "partial": 9,
+   "uncovered": 14
+  },
+  {
+   "code": "H3",
+   "name": "Calendar and notifications",
+   "summary": "What is due and when, and how the app tells you about it.",
+   "areas": [
+    "S-CAL",
+    "S-NOTIF"
+   ],
+   "subFeatures": 11,
+   "requirements": 15,
+   "covered": 1,
+   "partial": 1,
+   "uncovered": 9
+  },
+  {
+   "code": "H4",
+   "name": "Resale and team coordination",
+   "summary": "Units for sale, requests between people, messages to the team.",
+   "areas": [
+    "S-RESALE",
+    "S-REQ",
+    "S-BCAST"
+   ],
+   "subFeatures": 12,
+   "requirements": 16,
+   "covered": 0,
+   "partial": 0,
+   "uncovered": 12
+  },
+  {
+   "code": "H5",
+   "name": "Labels, knowledge and tools",
+   "summary": "Tagging leads, the project reference, the ROI calculator.",
+   "areas": [
+    "S-LABEL",
+    "S-KNOW",
+    "S-TOOLS"
+   ],
+   "subFeatures": 7,
+   "requirements": 11,
+   "covered": 0,
+   "partial": 1,
+   "uncovered": 6
+  },
+  {
+   "code": "H6",
+   "name": "Management views and reporting",
+   "summary": "The pipeline, the numbers and the data table for managers.",
+   "areas": [
+    "O-PIPE",
+    "O-OVER",
+    "O-KPI",
+    "O-DATA"
+   ],
+   "subFeatures": 14,
+   "requirements": 23,
+   "covered": 1,
+   "partial": 0,
+   "uncovered": 13
+  },
+  {
+   "code": "H7",
+   "name": "Lead intake and distribution",
+   "summary": "Getting leads in and handing them to sellers.",
+   "areas": [
+    "O-IMPORT",
+    "O-DIST"
+   ],
+   "subFeatures": 6,
+   "requirements": 10,
+   "covered": 0,
+   "partial": 0,
+   "uncovered": 6
+  },
+  {
+   "code": "H8",
+   "name": "People and attendance",
+   "summary": "Accounts, roles, the org chart and the working day.",
+   "areas": [
+    "O-USERS",
+    "O-ATT"
+   ],
+   "subFeatures": 8,
+   "requirements": 13,
+   "covered": 0,
+   "partial": 0,
+   "uncovered": 8
+  }
+ ],
  "requirements": [
   {
    "id": "A-AUTH-01.R1",
    "feature": "A-AUTH-01",
    "featureName": "Sign in with username and password",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -33,6 +154,8 @@
    "id": "A-AUTH-01.R2",
    "feature": "A-AUTH-01",
    "featureName": "Sign in with username and password",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -51,6 +174,8 @@
    "id": "A-AUTH-02.R1",
    "feature": "A-AUTH-02",
    "featureName": "Reject wrong credentials",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -69,6 +194,8 @@
    "id": "A-AUTH-02.R2",
    "feature": "A-AUTH-02",
    "featureName": "Reject wrong credentials",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -87,6 +214,8 @@
    "id": "A-AUTH-03.R1",
    "feature": "A-AUTH-03",
    "featureName": "Sign out from the avatar menu",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -105,6 +234,8 @@
    "id": "A-AUTH-04.R1",
    "feature": "A-AUTH-04",
    "featureName": "Sign-out clears the device",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -123,6 +254,8 @@
    "id": "A-AUTH-04.R2",
    "feature": "A-AUTH-04",
    "featureName": "Sign-out clears the device",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -141,6 +274,8 @@
    "id": "A-AUTH-05.R1",
    "feature": "A-AUTH-05",
    "featureName": "Block a disabled account",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -159,6 +294,8 @@
    "id": "A-AUTH-06.R1",
    "feature": "A-AUTH-06",
    "featureName": "Role decides the screens and the landing tab",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -177,6 +314,8 @@
    "id": "A-AUTH-06.R2",
    "feature": "A-AUTH-06",
    "featureName": "Role decides the screens and the landing tab",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -195,6 +334,8 @@
    "id": "A-AUTH-07.R1",
    "feature": "A-AUTH-07",
    "featureName": "Session survives a reload",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -213,6 +354,8 @@
    "id": "A-AUTH-07.R2",
    "feature": "A-AUTH-07",
    "featureName": "Session survives a reload",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-AUTH",
    "areaTitle": "Access and session",
    "roles": [
@@ -231,6 +374,8 @@
    "id": "A-SHELL-01.R1",
    "feature": "A-SHELL-01",
    "featureName": "Header search",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -249,6 +394,8 @@
    "id": "A-SHELL-01.R2",
    "feature": "A-SHELL-01",
    "featureName": "Header search",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -267,6 +414,8 @@
    "id": "A-SHELL-02.R1",
    "feature": "A-SHELL-02",
    "featureName": "My account",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -285,6 +434,8 @@
    "id": "A-SHELL-02.R2",
    "feature": "A-SHELL-02",
    "featureName": "My account",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -303,6 +454,8 @@
    "id": "A-SHELL-03.R1",
    "feature": "A-SHELL-03",
    "featureName": "Light and dark theme",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -321,6 +474,8 @@
    "id": "A-SHELL-04.R1",
    "feature": "A-SHELL-04",
    "featureName": "Language switch AR / EN",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -339,6 +494,8 @@
    "id": "A-SHELL-04.R2",
    "feature": "A-SHELL-04",
    "featureName": "Language switch AR / EN",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -357,6 +514,8 @@
    "id": "A-SHELL-05.R1",
    "feature": "A-SHELL-05",
    "featureName": "Language coverage outside the seller screens",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -374,6 +533,8 @@
    "id": "A-SHELL-06.R1",
    "feature": "A-SHELL-06",
    "featureName": "Install as a home-screen app",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -392,6 +553,8 @@
    "id": "A-SHELL-07.R1",
    "feature": "A-SHELL-07",
    "featureName": "Update to a new build by itself",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -410,6 +573,8 @@
    "id": "A-SHELL-08.R1",
    "feature": "A-SHELL-08",
    "featureName": "Screen crash recovery",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -428,6 +593,8 @@
    "id": "A-SHELL-09.R1",
    "feature": "A-SHELL-09",
    "featureName": "Drafts never lose typed work",
+   "module": "H1",
+   "moduleName": "Access and the shell",
    "area": "A-SHELL",
    "areaTitle": "App shell",
    "roles": [
@@ -446,6 +613,8 @@
    "id": "S-PIPE-01.R1",
    "feature": "S-PIPE-01",
    "featureName": "Pull a batch",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -461,6 +630,8 @@
    "id": "S-PIPE-01.R2",
    "feature": "S-PIPE-01",
    "featureName": "Pull a batch",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -476,6 +647,8 @@
    "id": "S-PIPE-02.R1",
    "feature": "S-PIPE-02",
    "featureName": "Open batch header and close button",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -491,6 +664,8 @@
    "id": "S-PIPE-03.R1",
    "feature": "S-PIPE-03",
    "featureName": "Close a batch",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -506,6 +681,8 @@
    "id": "S-PIPE-03.R2",
    "feature": "S-PIPE-03",
    "featureName": "Close a batch",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -521,6 +698,8 @@
    "id": "S-PIPE-04.R1",
    "feature": "S-PIPE-04",
    "featureName": "Own leads outside a batch stay visible",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -536,6 +715,8 @@
    "id": "S-PIPE-05.R1",
    "feature": "S-PIPE-05",
    "featureName": "Lead row anatomy",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -551,6 +732,8 @@
    "id": "S-PIPE-05.R2",
    "feature": "S-PIPE-05",
    "featureName": "Lead row anatomy",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -566,6 +749,8 @@
    "id": "S-PIPE-06.R1",
    "feature": "S-PIPE-06",
    "featureName": "Tick «رد» and «مردش» on a row",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -581,6 +766,8 @@
    "id": "S-PIPE-06.R2",
    "feature": "S-PIPE-06",
    "featureName": "Tick «رد» and «مردش» on a row",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -596,6 +783,8 @@
    "id": "S-PIPE-06.R3",
    "feature": "S-PIPE-06",
    "featureName": "Tick «رد» and «مردش» on a row",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -611,6 +800,8 @@
    "id": "S-PIPE-07.R1",
    "feature": "S-PIPE-07",
    "featureName": "Search inside a lead list",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -626,6 +817,8 @@
    "id": "S-PIPE-08.R1",
    "feature": "S-PIPE-08",
    "featureName": "Filter a lead list by label",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -641,6 +834,8 @@
    "id": "S-PIPE-09.R1",
    "feature": "S-PIPE-09",
    "featureName": "Campaign leads tab",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -656,6 +851,8 @@
    "id": "S-PIPE-10.R1",
    "feature": "S-PIPE-10",
    "featureName": "Future interest tab",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -671,6 +868,8 @@
    "id": "S-PIPE-10.R2",
    "feature": "S-PIPE-10",
    "featureName": "Future interest tab",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -686,6 +885,8 @@
    "id": "S-PIPE-11.R1",
    "feature": "S-PIPE-11",
    "featureName": "Follow-up tab",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -701,6 +902,8 @@
    "id": "S-PIPE-11.R2",
    "feature": "S-PIPE-11",
    "featureName": "Follow-up tab",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -716,6 +919,8 @@
    "id": "S-PIPE-12.R1",
    "feature": "S-PIPE-12",
    "featureName": "Meeting tab",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -731,6 +936,8 @@
    "id": "S-PIPE-13.R1",
    "feature": "S-PIPE-13",
    "featureName": "Held-meetings tab",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -746,6 +953,8 @@
    "id": "S-PIPE-14.R1",
    "feature": "S-PIPE-14",
    "featureName": "Add a client from the pipeline",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -764,6 +973,8 @@
    "id": "S-PIPE-14.R2",
    "feature": "S-PIPE-14",
    "featureName": "Add a client from the pipeline",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
@@ -782,6 +993,8 @@
    "id": "S-LEAD-01.R1",
    "feature": "S-LEAD-01",
    "featureName": "Open and collapse the lead panel",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -797,6 +1010,8 @@
    "id": "S-LEAD-02.R1",
    "feature": "S-LEAD-02",
    "featureName": "Result: جديد",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -812,6 +1027,8 @@
    "id": "S-LEAD-03.R1",
    "feature": "S-LEAD-03",
    "featureName": "Result: مش مهتم",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -827,6 +1044,8 @@
    "id": "S-LEAD-04.R1",
    "feature": "S-LEAD-04",
    "featureName": "Result: مهتم ومتابعة (follow-up)",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -842,6 +1061,8 @@
    "id": "S-LEAD-04.R2",
    "feature": "S-LEAD-04",
    "featureName": "Result: مهتم ومتابعة (follow-up)",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -857,6 +1078,8 @@
    "id": "S-LEAD-05.R1",
    "feature": "S-LEAD-05",
    "featureName": "Result: الالتزام بالميتنج",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -872,6 +1095,8 @@
    "id": "S-LEAD-05.R2",
    "feature": "S-LEAD-05",
    "featureName": "Result: الالتزام بالميتنج",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -887,6 +1112,8 @@
    "id": "S-LEAD-06.R1",
    "feature": "S-LEAD-06",
    "featureName": "Result: اهتمام مستقبلي",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -902,6 +1129,8 @@
    "id": "S-LEAD-07.R1",
    "feature": "S-LEAD-07",
    "featureName": "Result: ريسيل",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -920,6 +1149,8 @@
    "id": "S-LEAD-08.R1",
    "feature": "S-LEAD-08",
    "featureName": "Result: رقم غلط",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -935,6 +1166,8 @@
    "id": "S-LEAD-09.R1",
    "feature": "S-LEAD-09",
    "featureName": "Result: بروكر",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -950,6 +1183,8 @@
    "id": "S-LEAD-10.R1",
    "feature": "S-LEAD-10",
    "featureName": "Save a result in one transaction",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -965,6 +1200,8 @@
    "id": "S-LEAD-10.R2",
    "feature": "S-LEAD-10",
    "featureName": "Save a result in one transaction",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -980,6 +1217,8 @@
    "id": "S-LEAD-11.R1",
    "feature": "S-LEAD-11",
    "featureName": "Budget, payment and down-payment fields",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -995,6 +1234,8 @@
    "id": "S-LEAD-11.R2",
    "feature": "S-LEAD-11",
    "featureName": "Budget, payment and down-payment fields",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1010,6 +1251,8 @@
    "id": "S-LEAD-12.R1",
    "feature": "S-LEAD-12",
    "featureName": "CIL question, mail text and proof",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1025,6 +1268,8 @@
    "id": "S-LEAD-12.R2",
    "feature": "S-LEAD-12",
    "featureName": "CIL question, mail text and proof",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1040,6 +1285,8 @@
    "id": "S-LEAD-13.R1",
    "feature": "S-LEAD-13",
    "featureName": "Call history",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1055,6 +1302,8 @@
    "id": "S-LEAD-14.R1",
    "feature": "S-LEAD-14",
    "featureName": "Do Not Call from the panel",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1070,6 +1319,8 @@
    "id": "S-LEAD-14.R2",
    "feature": "S-LEAD-14",
    "featureName": "Do Not Call from the panel",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1085,6 +1336,8 @@
    "id": "S-LEAD-15.R1",
    "feature": "S-LEAD-15",
    "featureName": "Call button",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1100,6 +1353,8 @@
    "id": "S-LEAD-15.R2",
    "feature": "S-LEAD-15",
    "featureName": "Call button",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1115,6 +1370,8 @@
    "id": "S-LEAD-16.R1",
    "feature": "S-LEAD-16",
    "featureName": "WhatsApp button",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1130,6 +1387,8 @@
    "id": "S-LEAD-16.R2",
    "feature": "S-LEAD-16",
    "featureName": "WhatsApp button",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1145,6 +1404,8 @@
    "id": "S-LEAD-17.R1",
    "feature": "S-LEAD-17",
    "featureName": "Meeting details",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1160,6 +1421,8 @@
    "id": "S-LEAD-17.R2",
    "feature": "S-LEAD-17",
    "featureName": "Meeting details",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1175,6 +1438,8 @@
    "id": "S-LEAD-18.R1",
    "feature": "S-LEAD-18",
    "featureName": "Roleplay on a follow-up",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1193,6 +1458,8 @@
    "id": "S-LEAD-18.R2",
    "feature": "S-LEAD-18",
    "featureName": "Roleplay on a follow-up",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1211,6 +1478,8 @@
    "id": "S-LEAD-19.R1",
    "feature": "S-LEAD-19",
    "featureName": "Labels on a lead (managers only)",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1228,6 +1497,8 @@
    "id": "S-LEAD-19.R2",
    "feature": "S-LEAD-19",
    "featureName": "Labels on a lead (managers only)",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
    "area": "S-LEAD",
    "areaTitle": "Lead panel and results",
    "roles": [
@@ -1245,6 +1516,8 @@
    "id": "S-CAL-01.R1",
    "feature": "S-CAL-01",
    "featureName": "Month calendar",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
@@ -1263,6 +1536,8 @@
    "id": "S-CAL-01.R2",
    "feature": "S-CAL-01",
    "featureName": "Month calendar",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
@@ -1281,6 +1556,8 @@
    "id": "S-CAL-02.R1",
    "feature": "S-CAL-02",
    "featureName": "Week view",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
@@ -1299,6 +1576,8 @@
    "id": "S-CAL-03.R1",
    "feature": "S-CAL-03",
    "featureName": "Open a lead from the calendar",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
@@ -1314,6 +1593,8 @@
    "id": "S-CAL-04.R1",
    "feature": "S-CAL-04",
    "featureName": "Move between months and weeks",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
@@ -1332,6 +1613,8 @@
    "id": "S-CAL-05.R1",
    "feature": "S-CAL-05",
    "featureName": "Calendar for a chosen seller",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
@@ -1349,6 +1632,8 @@
    "id": "S-CAL-06.R1",
    "feature": "S-CAL-06",
    "featureName": "Meeting summary in the day list",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
@@ -1367,6 +1652,8 @@
    "id": "S-NOTIF-01.R1",
    "feature": "S-NOTIF-01",
    "featureName": "Notifications list and badge",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1385,6 +1672,8 @@
    "id": "S-NOTIF-01.R2",
    "feature": "S-NOTIF-01",
    "featureName": "Notifications list and badge",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1403,6 +1692,8 @@
    "id": "S-NOTIF-02.R1",
    "feature": "S-NOTIF-02",
    "featureName": "Mark all read",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1421,6 +1712,8 @@
    "id": "S-NOTIF-03.R1",
    "feature": "S-NOTIF-03",
    "featureName": "Per-event notification settings",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1439,6 +1732,8 @@
    "id": "S-NOTIF-03.R2",
    "feature": "S-NOTIF-03",
    "featureName": "Per-event notification settings",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1457,6 +1752,8 @@
    "id": "S-NOTIF-04.R1",
    "feature": "S-NOTIF-04",
    "featureName": "Turn on phone notifications",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1475,6 +1772,8 @@
    "id": "S-NOTIF-04.R2",
    "feature": "S-NOTIF-04",
    "featureName": "Turn on phone notifications",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1493,6 +1792,8 @@
    "id": "S-NOTIF-05.R1",
    "feature": "S-NOTIF-05",
    "featureName": "Due reminders",
+   "module": "H3",
+   "moduleName": "Calendar and notifications",
    "area": "S-NOTIF",
    "areaTitle": "Notifications and reminders",
    "roles": [
@@ -1508,116 +1809,11 @@
    "accept": "A snoozed reminder returns at the snooze time and a dismissed one does not."
   },
   {
-   "id": "S-TOOLS-01.R1",
-   "feature": "S-TOOLS-01",
-   "featureName": "ROI calculator",
-   "area": "S-TOOLS",
-   "areaTitle": "Tools",
-   "roles": [
-    "S",
-    "T",
-    "H",
-    "O"
-   ],
-   "coverage": "partial",
-   "currentTest": "08-language (screen text only)",
-   "currentTestFile": "tests/08-language.spec.ts",
-   "must": "Compute year value, year ROI, cumulative ROI and average yearly ROI by the formula shown on the screen.",
-   "accept": "3 years, 10% growth and 10,000,000 paid give 13,310,000 at the end and 33.1% cumulative."
-  },
-  {
-   "id": "S-TOOLS-01.R2",
-   "feature": "S-TOOLS-01",
-   "featureName": "ROI calculator",
-   "area": "S-TOOLS",
-   "areaTitle": "Tools",
-   "roles": [
-    "S",
-    "T",
-    "H",
-    "O"
-   ],
-   "coverage": "partial",
-   "currentTest": "08-language (screen text only)",
-   "currentTestFile": "tests/08-language.spec.ts",
-   "must": "Let each year take its own rate and keep the whole sheet per user on the device.",
-   "accept": "Changing year 2's rate changes only that year and the total; a reload restores it."
-  },
-  {
-   "id": "S-KNOW-01.R1",
-   "feature": "S-KNOW-01",
-   "featureName": "Knowledge map",
-   "area": "S-KNOW",
-   "areaTitle": "Knowledge",
-   "roles": [
-    "S",
-    "T",
-    "H",
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Draw the areas and projects as pins inside Egypt and list them under the map.",
-   "accept": "The map shows the pins and the caption counts them."
-  },
-  {
-   "id": "S-KNOW-01.R2",
-   "feature": "S-KNOW-01",
-   "featureName": "Knowledge map",
-   "area": "S-KNOW",
-   "areaTitle": "Knowledge",
-   "roles": [
-    "S",
-    "T",
-    "H",
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Select an area or project from the list and move the map to it.",
-   "accept": "Pressing a name centres the map on that pin."
-  },
-  {
-   "id": "S-KNOW-02.R1",
-   "feature": "S-KNOW-02",
-   "featureName": "Knowledge sections",
-   "area": "S-KNOW",
-   "areaTitle": "Knowledge",
-   "roles": [
-    "S",
-    "T",
-    "H",
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Open each knowledge section and its nested level without an error card.",
-   "accept": "Every node in the tree shows a list or an honest empty state."
-  },
-  {
-   "id": "S-KNOW-03.R1",
-   "feature": "S-KNOW-03",
-   "featureName": "Add a map point (managers)",
-   "area": "S-KNOW",
-   "areaTitle": "Knowledge",
-   "roles": [
-    "T",
-    "H",
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Let a manager add a knowledge point with name and coordinates, and refuse it to a seller.",
-   "accept": "The point appears after saving; a seller has no add control."
-  },
-  {
    "id": "S-RESALE-01.R1",
    "feature": "S-RESALE-01",
    "featureName": "Resale units list and filter",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1635,6 +1831,8 @@
    "id": "S-RESALE-01.R2",
    "feature": "S-RESALE-01",
    "featureName": "Resale units list and filter",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1652,6 +1850,8 @@
    "id": "S-RESALE-02.R1",
    "feature": "S-RESALE-02",
    "featureName": "Put a unit up for sale",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1669,6 +1869,8 @@
    "id": "S-RESALE-02.R2",
    "feature": "S-RESALE-02",
    "featureName": "Put a unit up for sale",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1686,6 +1888,8 @@
    "id": "S-RESALE-03.R1",
    "feature": "S-RESALE-03",
    "featureName": "Unit card and interested clients",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1704,6 +1908,8 @@
    "id": "S-RESALE-03.R2",
    "feature": "S-RESALE-03",
    "featureName": "Unit card and interested clients",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1722,6 +1928,8 @@
    "id": "S-RESALE-04.R1",
    "feature": "S-RESALE-04",
    "featureName": "Approve a unit contact request",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1739,6 +1947,8 @@
    "id": "S-RESALE-05.R1",
    "feature": "S-RESALE-05",
    "featureName": "Change a unit's status",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1756,6 +1966,8 @@
    "id": "S-RESALE-06.R1",
    "feature": "S-RESALE-06",
    "featureName": "Unit money fields",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
@@ -1773,6 +1985,8 @@
    "id": "S-REQ-01.R1",
    "feature": "S-REQ-01",
    "featureName": "Requests screen",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-REQ",
    "areaTitle": "Requests",
    "roles": [
@@ -1791,6 +2005,8 @@
    "id": "S-REQ-02.R1",
    "feature": "S-REQ-02",
    "featureName": "Approve or refuse a request",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-REQ",
    "areaTitle": "Requests",
    "roles": [
@@ -1808,6 +2024,8 @@
    "id": "S-REQ-03.R1",
    "feature": "S-REQ-03",
    "featureName": "Requests badge and popup",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-REQ",
    "areaTitle": "Requests",
    "roles": [
@@ -1826,6 +2044,8 @@
    "id": "S-BCAST-01.R1",
    "feature": "S-BCAST-01",
    "featureName": "Send a broadcast",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-BCAST",
    "areaTitle": "Broadcasts",
    "roles": [
@@ -1843,6 +2063,8 @@
    "id": "S-BCAST-01.R2",
    "feature": "S-BCAST-01",
    "featureName": "Send a broadcast",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-BCAST",
    "areaTitle": "Broadcasts",
    "roles": [
@@ -1860,6 +2082,8 @@
    "id": "S-BCAST-02.R1",
    "feature": "S-BCAST-02",
    "featureName": "Broadcast history and read receipts",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-BCAST",
    "areaTitle": "Broadcasts",
    "roles": [
@@ -1877,6 +2101,8 @@
    "id": "S-BCAST-03.R1",
    "feature": "S-BCAST-03",
    "featureName": "Broadcast badge",
+   "module": "H4",
+   "moduleName": "Resale and team coordination",
    "area": "S-BCAST",
    "areaTitle": "Broadcasts",
    "roles": [
@@ -1892,9 +2118,130 @@
    "accept": "Reading the broadcast removes the badge."
   },
   {
+   "id": "S-TOOLS-01.R1",
+   "feature": "S-TOOLS-01",
+   "featureName": "ROI calculator",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
+   "area": "S-TOOLS",
+   "areaTitle": "Tools",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "partial",
+   "currentTest": "08-language (screen text only)",
+   "currentTestFile": "tests/08-language.spec.ts",
+   "must": "Compute year value, year ROI, cumulative ROI and average yearly ROI by the formula shown on the screen.",
+   "accept": "3 years, 10% growth and 10,000,000 paid give 13,310,000 at the end and 33.1% cumulative."
+  },
+  {
+   "id": "S-TOOLS-01.R2",
+   "feature": "S-TOOLS-01",
+   "featureName": "ROI calculator",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
+   "area": "S-TOOLS",
+   "areaTitle": "Tools",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "partial",
+   "currentTest": "08-language (screen text only)",
+   "currentTestFile": "tests/08-language.spec.ts",
+   "must": "Let each year take its own rate and keep the whole sheet per user on the device.",
+   "accept": "Changing year 2's rate changes only that year and the total; a reload restores it."
+  },
+  {
+   "id": "S-KNOW-01.R1",
+   "feature": "S-KNOW-01",
+   "featureName": "Knowledge map",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Draw the areas and projects as pins inside Egypt and list them under the map.",
+   "accept": "The map shows the pins and the caption counts them."
+  },
+  {
+   "id": "S-KNOW-01.R2",
+   "feature": "S-KNOW-01",
+   "featureName": "Knowledge map",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Select an area or project from the list and move the map to it.",
+   "accept": "Pressing a name centres the map on that pin."
+  },
+  {
+   "id": "S-KNOW-02.R1",
+   "feature": "S-KNOW-02",
+   "featureName": "Knowledge sections",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Open each knowledge section and its nested level without an error card.",
+   "accept": "Every node in the tree shows a list or an honest empty state."
+  },
+  {
+   "id": "S-KNOW-03.R1",
+   "feature": "S-KNOW-03",
+   "featureName": "Add a map point (managers)",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Let a manager add a knowledge point with name and coordinates, and refuse it to a seller.",
+   "accept": "The point appears after saving; a seller has no add control."
+  },
+  {
    "id": "S-LABEL-01.R1",
    "feature": "S-LABEL-01",
    "featureName": "Label management",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
    "area": "S-LABEL",
    "areaTitle": "Labels",
    "roles": [
@@ -1912,6 +2259,8 @@
    "id": "S-LABEL-01.R2",
    "feature": "S-LABEL-01",
    "featureName": "Label management",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
    "area": "S-LABEL",
    "areaTitle": "Labels",
    "roles": [
@@ -1929,6 +2278,8 @@
    "id": "S-LABEL-02.R1",
    "feature": "S-LABEL-02",
    "featureName": "Assign labels from the labels screen",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
    "area": "S-LABEL",
    "areaTitle": "Labels",
    "roles": [
@@ -1946,6 +2297,8 @@
    "id": "S-LABEL-03.R1",
    "feature": "S-LABEL-03",
    "featureName": "Label distribution to sellers",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
    "area": "S-LABEL",
    "areaTitle": "Labels",
    "roles": [
@@ -1963,6 +2316,8 @@
    "id": "S-LABEL-03.R2",
    "feature": "S-LABEL-03",
    "featureName": "Label distribution to sellers",
+   "module": "H5",
+   "moduleName": "Labels, knowledge and tools",
    "area": "S-LABEL",
    "areaTitle": "Labels",
    "roles": [
@@ -1980,6 +2335,8 @@
    "id": "O-PIPE-01.R1",
    "feature": "O-PIPE-01",
    "featureName": "Batch screen for managers",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-PIPE",
    "areaTitle": "Pipeline screens for managers",
    "roles": [
@@ -1997,6 +2354,8 @@
    "id": "O-PIPE-02.R1",
    "feature": "O-PIPE-02",
    "featureName": "Follow-up screen for managers",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-PIPE",
    "areaTitle": "Pipeline screens for managers",
    "roles": [
@@ -2014,6 +2373,8 @@
    "id": "O-PIPE-03.R1",
    "feature": "O-PIPE-03",
    "featureName": "Meeting screen for managers",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-PIPE",
    "areaTitle": "Pipeline screens for managers",
    "roles": [
@@ -2031,6 +2392,8 @@
    "id": "O-PIPE-04.R1",
    "feature": "O-PIPE-04",
    "featureName": "Held-meetings screen for managers",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-PIPE",
    "areaTitle": "Pipeline screens for managers",
    "roles": [
@@ -2048,6 +2411,8 @@
    "id": "O-PIPE-05.R1",
    "feature": "O-PIPE-05",
    "featureName": "Campaign screen for managers",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-PIPE",
    "areaTitle": "Pipeline screens for managers",
    "roles": [
@@ -2065,6 +2430,8 @@
    "id": "O-PIPE-05.R2",
    "feature": "O-PIPE-05",
    "featureName": "Campaign screen for managers",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-PIPE",
    "areaTitle": "Pipeline screens for managers",
    "roles": [
@@ -2082,6 +2449,8 @@
    "id": "O-PIPE-06.R1",
    "feature": "O-PIPE-06",
    "featureName": "Future-interest screen for managers",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-PIPE",
    "areaTitle": "Pipeline screens for managers",
    "roles": [
@@ -2099,6 +2468,8 @@
    "id": "O-OVER-01.R1",
    "feature": "O-OVER-01",
    "featureName": "Overview screen",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-OVER",
    "areaTitle": "Owner overview",
    "roles": [
@@ -2114,6 +2485,8 @@
    "id": "O-OVER-01.R2",
    "feature": "O-OVER-01",
    "featureName": "Overview screen",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-OVER",
    "areaTitle": "Owner overview",
    "roles": [
@@ -2129,6 +2502,8 @@
    "id": "O-KPI-01.R1",
    "feature": "O-KPI-01",
    "featureName": "KPI range and seller filter",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-KPI",
    "areaTitle": "KPI",
    "roles": [
@@ -2145,6 +2520,8 @@
    "id": "O-KPI-01.R2",
    "feature": "O-KPI-01",
    "featureName": "KPI range and seller filter",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-KPI",
    "areaTitle": "KPI",
    "roles": [
@@ -2161,6 +2538,8 @@
    "id": "O-KPI-02.R1",
    "feature": "O-KPI-02",
    "featureName": "Per-seller KPI table",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-KPI",
    "areaTitle": "KPI",
    "roles": [
@@ -2177,6 +2556,8 @@
    "id": "O-KPI-02.R2",
    "feature": "O-KPI-02",
    "featureName": "Per-seller KPI table",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-KPI",
    "areaTitle": "KPI",
    "roles": [
@@ -2193,6 +2574,8 @@
    "id": "O-DATA-01.R1",
    "feature": "O-DATA-01",
    "featureName": "Data table with database filters",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2209,6 +2592,8 @@
    "id": "O-DATA-01.R2",
    "feature": "O-DATA-01",
    "featureName": "Data table with database filters",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2225,6 +2610,8 @@
    "id": "O-DATA-02.R1",
    "feature": "O-DATA-02",
    "featureName": "Saved filters",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2241,6 +2628,8 @@
    "id": "O-DATA-02.R2",
    "feature": "O-DATA-02",
    "featureName": "Saved filters",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2257,6 +2646,8 @@
    "id": "O-DATA-03.R1",
    "feature": "O-DATA-03",
    "featureName": "Columns, sorting and paging",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2273,6 +2664,8 @@
    "id": "O-DATA-03.R2",
    "feature": "O-DATA-03",
    "featureName": "Columns, sorting and paging",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2289,6 +2682,8 @@
    "id": "O-DATA-04.R1",
    "feature": "O-DATA-04",
    "featureName": "CSV export",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2305,6 +2700,8 @@
    "id": "O-DATA-04.R2",
    "feature": "O-DATA-04",
    "featureName": "CSV export",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2321,6 +2718,8 @@
    "id": "O-DATA-04.R3",
    "feature": "O-DATA-04",
    "featureName": "CSV export",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2337,6 +2736,8 @@
    "id": "O-DATA-05.R1",
    "feature": "O-DATA-05",
    "featureName": "Label a lead from the data table",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
    "area": "O-DATA",
    "areaTitle": "Data table and CSV",
    "roles": [
@@ -2353,6 +2754,8 @@
    "id": "O-IMPORT-01.R1",
    "feature": "O-IMPORT-01",
    "featureName": "Import list details",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-IMPORT",
    "areaTitle": "Import and add client",
    "roles": [
@@ -2368,6 +2771,8 @@
    "id": "O-IMPORT-01.R2",
    "feature": "O-IMPORT-01",
    "featureName": "Import list details",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-IMPORT",
    "areaTitle": "Import and add client",
    "roles": [
@@ -2383,6 +2788,8 @@
    "id": "O-IMPORT-02.R1",
    "feature": "O-IMPORT-02",
    "featureName": "Excel or CSV upload with column mapping",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-IMPORT",
    "areaTitle": "Import and add client",
    "roles": [
@@ -2398,6 +2805,8 @@
    "id": "O-IMPORT-02.R2",
    "feature": "O-IMPORT-02",
    "featureName": "Excel or CSV upload with column mapping",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-IMPORT",
    "areaTitle": "Import and add client",
    "roles": [
@@ -2413,6 +2822,8 @@
    "id": "O-IMPORT-03.R1",
    "feature": "O-IMPORT-03",
    "featureName": "Paste rows and drop duplicates",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-IMPORT",
    "areaTitle": "Import and add client",
    "roles": [
@@ -2428,6 +2839,8 @@
    "id": "O-IMPORT-03.R2",
    "feature": "O-IMPORT-03",
    "featureName": "Paste rows and drop duplicates",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-IMPORT",
    "areaTitle": "Import and add client",
    "roles": [
@@ -2443,6 +2856,8 @@
    "id": "O-IMPORT-04.R1",
    "feature": "O-IMPORT-04",
    "featureName": "Owner adds a client by hand",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-IMPORT",
    "areaTitle": "Import and add client",
    "roles": [
@@ -2455,99 +2870,11 @@
    "accept": "The lead shows in the chosen seller's pipeline immediately."
   },
   {
-   "id": "O-USERS-01.R1",
-   "feature": "O-USERS-01",
-   "featureName": "Users list and new user",
-   "area": "O-USERS",
-   "areaTitle": "Users and org chart",
-   "roles": [
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Create an account with a unique username, a password of at least 6 characters and a role.",
-   "accept": "The new user signs in and sees their role's screens."
-  },
-  {
-   "id": "O-USERS-01.R2",
-   "feature": "O-USERS-01",
-   "featureName": "Users list and new user",
-   "area": "O-USERS",
-   "areaTitle": "Users and org chart",
-   "roles": [
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Refuse a username that already exists and say which one.",
-   "accept": "A duplicate username is refused with a clear message."
-  },
-  {
-   "id": "O-USERS-02.R1",
-   "feature": "O-USERS-02",
-   "featureName": "Edit a user, disable, reset password, change phone",
-   "area": "O-USERS",
-   "areaTitle": "Users and org chart",
-   "roles": [
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Save name, role and N+1 manager, and keep a history of phone changes.",
-   "accept": "The user's role changes their screens at next sign-in."
-  },
-  {
-   "id": "O-USERS-02.R2",
-   "feature": "O-USERS-02",
-   "featureName": "Edit a user, disable, reset password, change phone",
-   "area": "O-USERS",
-   "areaTitle": "Users and org chart",
-   "roles": [
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Set a new password and a new phone for a user, refusing one already in use.",
-   "accept": "The new password signs in; a taken phone is refused by name."
-  },
-  {
-   "id": "O-USERS-03.R1",
-   "feature": "O-USERS-03",
-   "featureName": "Delete an account",
-   "area": "O-USERS",
-   "areaTitle": "Users and org chart",
-   "roles": [
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Delete a non-owner account other than the caller's own, and refuse those two cases.",
-   "accept": "A deleted user cannot sign in; the delete button is absent on the owner's own row."
-  },
-  {
-   "id": "O-USERS-04.R1",
-   "feature": "O-USERS-04",
-   "featureName": "Org chart",
-   "area": "O-USERS",
-   "areaTitle": "Users and org chart",
-   "roles": [
-    "O"
-   ],
-   "coverage": "uncovered",
-   "currentTest": null,
-   "currentTestFile": null,
-   "must": "Draw every user under their manager and save a manager change made on the chart.",
-   "accept": "A dragged user appears under the new manager after a reload."
-  },
-  {
    "id": "O-DIST-01.R1",
    "feature": "O-DIST-01",
    "featureName": "Pick leads to distribute",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-DIST",
    "areaTitle": "Distribution",
    "roles": [
@@ -2563,6 +2890,8 @@
    "id": "O-DIST-02.R1",
    "feature": "O-DIST-02",
    "featureName": "Route to a seller or return to the pool",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-DIST",
    "areaTitle": "Distribution",
    "roles": [
@@ -2578,6 +2907,8 @@
    "id": "O-DIST-02.R2",
    "feature": "O-DIST-02",
    "featureName": "Route to a seller or return to the pool",
+   "module": "H7",
+   "moduleName": "Lead intake and distribution",
    "area": "O-DIST",
    "areaTitle": "Distribution",
    "roles": [
@@ -2590,9 +2921,113 @@
    "accept": "A returned lead shows as unassigned and the seller gets the «ليد اتسحب منك» notification."
   },
   {
+   "id": "O-USERS-01.R1",
+   "feature": "O-USERS-01",
+   "featureName": "Users list and new user",
+   "module": "H8",
+   "moduleName": "People and attendance",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Create an account with a unique username, a password of at least 6 characters and a role.",
+   "accept": "The new user signs in and sees their role's screens."
+  },
+  {
+   "id": "O-USERS-01.R2",
+   "feature": "O-USERS-01",
+   "featureName": "Users list and new user",
+   "module": "H8",
+   "moduleName": "People and attendance",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse a username that already exists and say which one.",
+   "accept": "A duplicate username is refused with a clear message."
+  },
+  {
+   "id": "O-USERS-02.R1",
+   "feature": "O-USERS-02",
+   "featureName": "Edit a user, disable, reset password, change phone",
+   "module": "H8",
+   "moduleName": "People and attendance",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save name, role and N+1 manager, and keep a history of phone changes.",
+   "accept": "The user's role changes their screens at next sign-in."
+  },
+  {
+   "id": "O-USERS-02.R2",
+   "feature": "O-USERS-02",
+   "featureName": "Edit a user, disable, reset password, change phone",
+   "module": "H8",
+   "moduleName": "People and attendance",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Set a new password and a new phone for a user, refusing one already in use.",
+   "accept": "The new password signs in; a taken phone is refused by name."
+  },
+  {
+   "id": "O-USERS-03.R1",
+   "feature": "O-USERS-03",
+   "featureName": "Delete an account",
+   "module": "H8",
+   "moduleName": "People and attendance",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Delete a non-owner account other than the caller's own, and refuse those two cases.",
+   "accept": "A deleted user cannot sign in; the delete button is absent on the owner's own row."
+  },
+  {
+   "id": "O-USERS-04.R1",
+   "feature": "O-USERS-04",
+   "featureName": "Org chart",
+   "module": "H8",
+   "moduleName": "People and attendance",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Draw every user under their manager and save a manager change made on the chart.",
+   "accept": "A dragged user appears under the new manager after a reload."
+  },
+  {
    "id": "O-ATT-01.R1",
    "feature": "O-ATT-01",
    "featureName": "Attendance log",
+   "module": "H8",
+   "moduleName": "People and attendance",
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
@@ -2608,6 +3043,8 @@
    "id": "O-ATT-01.R2",
    "feature": "O-ATT-01",
    "featureName": "Attendance log",
+   "module": "H8",
+   "moduleName": "People and attendance",
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
@@ -2623,6 +3060,8 @@
    "id": "O-ATT-02.R1",
    "feature": "O-ATT-02",
    "featureName": "Office locations (geofence)",
+   "module": "H8",
+   "moduleName": "People and attendance",
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
@@ -2638,6 +3077,8 @@
    "id": "O-ATT-02.R2",
    "feature": "O-ATT-02",
    "featureName": "Office locations (geofence)",
+   "module": "H8",
+   "moduleName": "People and attendance",
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
@@ -2653,6 +3094,8 @@
    "id": "O-ATT-03.R1",
    "feature": "O-ATT-03",
    "featureName": "Work hours",
+   "module": "H8",
+   "moduleName": "People and attendance",
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
@@ -2668,6 +3111,8 @@
    "id": "S-ATT-01.R1",
    "feature": "S-ATT-01",
    "featureName": "Punch in and out from the site",
+   "module": "H8",
+   "moduleName": "People and attendance",
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
@@ -2685,6 +3130,8 @@
    "id": "S-ATT-01.R2",
    "feature": "S-ATT-01",
    "featureName": "Punch in and out from the site",
+   "module": "H8",
+   "moduleName": "People and attendance",
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [

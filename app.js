@@ -2913,7 +2913,8 @@ function applyResultVis(i) {
      asks for it, and the box decides, not the individual field: a field inside a shown box
      keeps its own rule (the budget detail only for «أخرى», and so on). */
   const heldMtg = !!(mb && mb.dataset.held === '1');
-  show('pbox-interest-' + i, rich);
+  const bare = code === 'wrong_number';
+  show('pbox-interest-' + i, rich && !bare);
   show('pbox-cil-' + i, code === 'interested' || isMeet);
   show('pbox-when-' + i, code === 'interested' || code === 'future_potential' || isMeet);
   show('pbox-meeting-' + i, isMeet || heldMtg);

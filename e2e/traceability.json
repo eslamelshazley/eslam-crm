@@ -126621,7 +126621,7 @@
    "link_candidates": [
     "O-OVER-01.R2"
    ],
-   "link_source": "LLD.md:134 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-1439",
@@ -127426,7 +127426,7 @@
    "link_candidates": [
     "O-AUDIT-02.R1"
    ],
-   "link_source": "LLD.md:265 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.7 `sales` carries the codes for this subject"
   },
   {
    "id": "LLD-1533",
@@ -128394,7 +128394,7 @@
     "A-SHELL-02.R2",
     "O-IMPORT-02.R3"
    ],
-   "link_source": "LLD.md:121 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-1601",
@@ -131522,7 +131522,7 @@
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:715, the statement that a save overwriting a newer change is refused, which depends on updated_at"
+   "link_source": "the design statement for this subject: LLD.md section 3.3 Rules a policy cannot express, and the function that enforces each, the statement that a save overwriting a newer change is refused, which depends on updated_at"
   },
   {
    "id": "LLD-1744",
@@ -133453,7 +133453,7 @@
    "serves_before_split": [
     "S-PIPE-22.R1"
    ],
-   "link_source": "the design statement for this subject: LLD.md:151 and LLD.md:141, pool_clock_at is the later of the activity and the next callback, cited with S-PIPE-22.R1"
+   "link_source": "the design statement for this subject: LLD.md section 2.3.1 `leads`, pool_clock_at is the later of the activity and the next callback, cited with S-PIPE-22.R1"
   },
   {
    "id": "LLD-1826",
@@ -133484,7 +133484,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:25, the cooling end is compared against crm_cooling_until, cited with S-PIPE-20.R4"
+   "link_source": "the design statement for this subject: LLD.md section 1.1 The HLD's open decisions, the cooling end is compared against crm_cooling_until, cited with S-PIPE-20.R4"
   },
   {
    "id": "LLD-1827",
@@ -135142,7 +135142,7 @@
    "link_candidates": [
     "S-PIPE-02.R1"
    ],
-   "link_source": "LLD.md:212 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.5 `batches`, `batch_leads` carries the codes for this subject"
   },
   {
    "id": "LLD-1901",
@@ -135589,7 +135589,7 @@
     "O-FREE-01.R1",
     "O-FREE-06.R1"
    ],
-   "link_source": "LLD.md:314 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.9 `freelancers`, `freelancer_payouts` and `freelancer_adjustments` carries the codes for this subject"
   },
   {
    "id": "LLD-1911",
@@ -135804,7 +135804,7 @@
    "link_candidates": [
     "S-PIPE-05.R3"
    ],
-   "link_source": "LLD.md:132 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-1920",
@@ -135877,7 +135877,7 @@
    "link_candidates": [
     "S-PIPE-19.R1"
    ],
-   "link_source": "LLD.md:144 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-1923",
@@ -136020,7 +136020,7 @@
    "link_candidates": [
     "S-PIPE-13.R1"
    ],
-   "link_source": "LLD.md:231 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.6 `meetings` carries the codes for this subject"
   },
   {
    "id": "LLD-1930",
@@ -136055,7 +136055,7 @@
    "link_candidates": [
     "O-OPS-02.R1"
    ],
-   "link_source": "LLD.md:427 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1931",
@@ -136090,7 +136090,7 @@
    "link_candidates": [
     "O-OPS-02.R1"
    ],
-   "link_source": "LLD.md:429 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1933",
@@ -136145,7 +136145,7 @@
     "A-AUTH-08.R1",
     "A-AUTH-08.R2"
    ],
-   "link_source": "LLD.md:352 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.10 `profiles` carries the codes for this subject"
   },
   {
    "id": "LLD-1934",
@@ -136186,7 +136186,7 @@
     "A-AUTH-05.R1",
     "O-KPI-05.R3"
    ],
-   "link_source": "LLD.md:354 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.10 `profiles` carries the codes for this subject"
   },
   {
    "id": "LLD-1936",
@@ -136229,7 +136229,7 @@
    "link_candidates": [
     "O-OPS-04.R1"
    ],
-   "link_source": "LLD.md:423 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1937",
@@ -136268,7 +136268,7 @@
    "link_candidates": [
     "O-AUDIT-05.R1"
    ],
-   "link_source": "LLD.md:424 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1938",
@@ -136303,7 +136303,7 @@
     "A-SHELL-10.R1",
     "O-ATT-01.R1"
    ],
-   "link_source": "LLD.md:49 carries the codes for this subject"
+   "link_source": "LLD.md section 1.2 Decisions the HLD did not list carries the codes for this subject"
   },
   {
    "id": "LLD-1939",
@@ -136495,7 +136495,7 @@
    "link_candidates": [
     "O-KPI-06.R1"
    ],
-   "link_source": "LLD.md:413 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1944",
@@ -136548,7 +136548,7 @@
     "O-ATT-01.R1",
     "O-KPI-06.R1"
    ],
-   "link_source": "LLD.md:49 carries the codes for this subject"
+   "link_source": "LLD.md section 1.2 Decisions the HLD did not list carries the codes for this subject"
   },
   {
    "id": "LLD-1945",
@@ -136594,7 +136594,7 @@
    "link_candidates": [
     "O-KPI-06.R1"
    ],
-   "link_source": "LLD.md:416 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1946",
@@ -136640,7 +136640,7 @@
    "link_candidates": [
     "O-KPI-06.R1"
    ],
-   "link_source": "LLD.md:417 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1947",
@@ -136686,7 +136686,7 @@
    "link_candidates": [
     "O-KPI-06.R1"
    ],
-   "link_source": "LLD.md:418 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.13 `targets`, `retention_policy` and `ops_faults` carries the codes for this subject"
   },
   {
    "id": "LLD-1951",
@@ -136780,7 +136780,7 @@
    "link_candidates": [
     "O-OVER-03.R1"
    ],
-   "link_source": "LLD.md:377 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.11 `settings` carries the codes for this subject"
   },
   {
    "id": "LLD-1956",
@@ -136938,7 +136938,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:696, the policy on saved_filters that the overlay reads through"
+   "link_source": "the design statement for this subject: LLD.md section 3.2.5 People, attendance, settings, the policy on saved_filters that the overlay reads through"
   },
   {
    "id": "LLD-1962",
@@ -137154,7 +137154,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:613, the split history policy beside it: only the definer functions write splits; the design cites S-DEAL-01.R2, retired and split into S-DEAL-01.R3, S-DEAL-01.R4 (requirements-atomic, retired[])",
+   "link_source": "the design statement for this subject: LLD.md section 3.2.1 The lead and what hangs off it, the split history policy beside it: only the definer functions write splits; the design cites S-DEAL-01.R2, retired and split into S-DEAL-01.R3, S-DEAL-01.R4 (requirements-atomic, retired[])",
    "serves_before_split": [
     "S-DEAL-01.R2"
    ]
@@ -137201,7 +137201,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:712 and LLD.md:1518, the split is set by the owner or the head of sales; the design cites S-DEAL-01.R2, retired and split into S-DEAL-01.R1, S-DEAL-01.R3, S-DEAL-01.R4 (requirements-atomic, retired[])",
+   "link_source": "the design statement for this subject: LLD.md section 3.3 Rules a policy cannot express, and the function that enforces each and LLD.md section 5.3 H2 Working the pipeline, the split is set by the owner or the head of sales; the design cites S-DEAL-01.R2, retired and split into S-DEAL-01.R1, S-DEAL-01.R3, S-DEAL-01.R4 (requirements-atomic, retired[])",
    "serves_before_split": [
     "S-DEAL-01.R2"
    ]
@@ -137246,7 +137246,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:612 and LLD.md:1832, sales are written only through the definer functions and the correction cannot move the source seller; the design cites S-DEAL-02.R1, retired and split into S-DEAL-01.R1, S-DEAL-02.R4, S-DEAL-02.R5, S-DEAL-02.R6 (requirements-atomic, retired[])",
+   "link_source": "the design statement for this subject: LLD.md section 3.2.1 The lead and what hangs off it and LLD.md section 6.4 Meeting, held, sale, and the freelancer's five figures, sales are written only through the definer functions and the correction cannot move the source seller; the design cites S-DEAL-02.R1, retired and split into S-DEAL-01.R1, S-DEAL-02.R4, S-DEAL-02.R5, S-DEAL-02.R6 (requirements-atomic, retired[])",
    "serves_before_split": [
     "S-DEAL-02.R1"
    ]
@@ -137395,7 +137395,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:717, a cap or a period is changed by the role the requirement names; the design cites O-DIST-06.R1, S-PIPE-16.R2, S-PIPE-22.R1, retired and split into O-DIST-06.R2, O-DIST-06.R3, O-DIST-06.R4, S-PIPE-16.R5, S-PIPE-16.R6, S-PIPE-16.R7, S-PIPE-22.R4, S-PIPE-22.R5, S-PIPE-22.R6, S-PIPE-22.R7, S-PIPE-22.R8 (requirements-atomic, retired[])",
+   "link_source": "the design statement for this subject: LLD.md section 3.3 Rules a policy cannot express, and the function that enforces each, a cap or a period is changed by the role the requirement names; the design cites O-DIST-06.R1, S-PIPE-16.R2, S-PIPE-22.R1, retired and split into O-DIST-06.R2, O-DIST-06.R3, O-DIST-06.R4, S-PIPE-16.R5, S-PIPE-16.R6, S-PIPE-16.R7, S-PIPE-22.R4, S-PIPE-22.R5, S-PIPE-22.R6, S-PIPE-22.R7, S-PIPE-22.R8 (requirements-atomic, retired[])",
    "serves_before_split": [
     "O-DIST-06.R1",
     "S-PIPE-16.R2",
@@ -137433,7 +137433,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:681 and LLD.md:1759, the punch writer and the refusal of a punch outside the radius"
+   "link_source": "the design statement for this subject: LLD.md section 3.2.5 People, attendance, settings and LLD.md section 5.8 H7 intake, H8 people, the punch writer and the refusal of a punch outside the radius"
   },
   {
    "id": "LLD-1976",
@@ -137499,7 +137499,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:656 and LLD.md:657, the read policy and the recipient's own read mark"
+   "link_source": "the design statement for this subject: LLD.md section 3.2.3 Resale, requests and broadcasts and LLD.md section 3.2.3 Resale, requests and broadcasts, the read policy and the recipient's own read mark"
   },
   {
    "id": "LLD-1978",
@@ -137535,7 +137535,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:697 and LLD.md:698, who reads and who writes knowledge files; the design cites S-KNOW-03.R1, retired and split into S-KNOW-01.R1, S-KNOW-03.R2, S-KNOW-03.R3 (requirements-atomic, retired[])",
+   "link_source": "the design statement for this subject: LLD.md section 3.2.5 People, attendance, settings and LLD.md section 3.2.5 People, attendance, settings, who reads and who writes knowledge files; the design cites S-KNOW-03.R1, retired and split into S-KNOW-01.R1, S-KNOW-03.R2, S-KNOW-03.R3 (requirements-atomic, retired[])",
    "serves_before_split": [
     "S-KNOW-03.R1"
    ]
@@ -137582,7 +137582,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:628 and LLD.md:629, who reads and who edits a lead's labels"
+   "link_source": "the design statement for this subject: LLD.md section 3.2.2 Intake, labels and routing and LLD.md section 3.2.2 Intake, labels and routing, who reads and who edits a lead's labels"
   },
   {
    "id": "LLD-1980",
@@ -137636,7 +137636,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:729, the audit predicate and the owner-only write on office_points"
+   "link_source": "the design statement for this subject: LLD.md section 3.4 Adding the head-of-sales role without rewriting every policy, the audit predicate and the owner-only write on office_points"
   },
   {
    "id": "LLD-1982",
@@ -137936,7 +137936,7 @@
    "link_candidates": [
     "S-LEAD-04.R1"
    ],
-   "link_source": "LLD.md:163 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-1994",
@@ -137974,7 +137974,7 @@
    "link_candidates": [
     "S-LEAD-04.R1"
    ],
-   "link_source": "LLD.md:163 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-1995",
@@ -138008,7 +138008,7 @@
    "link_candidates": [
     "S-LEAD-11.R1"
    ],
-   "link_source": "LLD.md:161 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-1996",
@@ -138042,7 +138042,7 @@
    "link_candidates": [
     "S-LEAD-11.R1"
    ],
-   "link_source": "LLD.md:162 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-1997",
@@ -138076,7 +138076,7 @@
    "link_candidates": [
     "S-LEAD-11.R1"
    ],
-   "link_source": "LLD.md:162 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-1998",
@@ -138112,7 +138112,7 @@
    "link_candidates": [
     "A-SHELL-04.R1"
    ],
-   "link_source": "LLD.md:172 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.3 `lead_status` carries the codes for this subject"
   },
   {
    "id": "LLD-1999",
@@ -139261,7 +139261,7 @@
    "link_candidates": [
     "O-AUDIT-02.R1"
    ],
-   "link_source": "LLD.md:266 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.7 `sales` carries the codes for this subject"
   },
   {
    "id": "LLD-2040",
@@ -139320,7 +139320,7 @@
    "link_candidates": [
     "S-LEAD-13.R2"
    ],
-   "link_source": "LLD.md:133 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-2042",
@@ -139713,7 +139713,7 @@
    "link_candidates": [
     "S-LEAD-11.R2"
    ],
-   "link_source": "LLD.md:160 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-2058",
@@ -139747,7 +139747,7 @@
    "link_candidates": [
     "S-LEAD-11.R2"
    ],
-   "link_source": "LLD.md:160 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-2059",
@@ -139859,7 +139859,7 @@
    "link_candidates": [
     "S-PIPE-05.R3"
    ],
-   "link_source": "LLD.md:123 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-2062",
@@ -139895,7 +139895,7 @@
    "link_candidates": [
     "S-PIPE-20.R4"
    ],
-   "link_source": "LLD.md:143 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-2063",
@@ -139932,7 +139932,7 @@
    "link_candidates": [
     "S-PIPE-05.R1"
    ],
-   "link_source": "LLD.md:136 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-2064",
@@ -140061,7 +140061,7 @@
    "link_candidates": [
     "S-CAL-01.R1"
    ],
-   "link_source": "LLD.md:229 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.6 `meetings` carries the codes for this subject"
   },
   {
    "id": "LLD-2069",
@@ -140285,7 +140285,7 @@
    "link_candidates": [
     "O-USERS-01.R2"
    ],
-   "link_source": "LLD.md:350 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.10 `profiles` carries the codes for this subject"
   },
   {
    "id": "LLD-2077",
@@ -140619,7 +140619,7 @@
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
    ],
-   "link_source": "LLD.md:393 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.12 `audit_log` carries the codes for this subject"
   },
   {
    "id": "LLD-2086",
@@ -140676,7 +140676,7 @@
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
    ],
-   "link_source": "LLD.md:393 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.12 `audit_log` carries the codes for this subject"
   },
   {
    "id": "LLD-2087",
@@ -140712,7 +140712,7 @@
    "link_candidates": [
     "S-PIPE-06.R3"
    ],
-   "link_source": "LLD.md:204 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.4 `attempts` carries the codes for this subject"
   },
   {
    "id": "LLD-2088",
@@ -140964,7 +140964,7 @@
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
    ],
-   "link_source": "LLD.md:393 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.12 `audit_log` carries the codes for this subject"
   },
   {
    "id": "LLD-2096",
@@ -141074,7 +141074,7 @@
    "link_candidates": [
     "S-LEAD-13.R1"
    ],
-   "link_source": "LLD.md:201 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.4 `attempts` carries the codes for this subject"
   },
   {
    "id": "LLD-2100",
@@ -141110,7 +141110,7 @@
     "A-SHELL-10.R1",
     "O-ATT-01.R1"
    ],
-   "link_source": "LLD.md:49 carries the codes for this subject"
+   "link_source": "LLD.md section 1.2 Decisions the HLD did not list carries the codes for this subject"
   },
   {
    "id": "LLD-2101",
@@ -141144,7 +141144,7 @@
    "link_candidates": [
     "O-AUDIT-02.R1"
    ],
-   "link_source": "LLD.md:391 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.12 `audit_log` carries the codes for this subject"
   },
   {
    "id": "LLD-2102",
@@ -141201,7 +141201,7 @@
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
    ],
-   "link_source": "LLD.md:393 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.12 `audit_log` carries the codes for this subject"
   },
   {
    "id": "LLD-2103",
@@ -141345,7 +141345,7 @@
     "S-CAL-03.R1",
     "S-LEAD-04.R2"
    ],
-   "link_source": "LLD.md:159 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-2106",
@@ -141379,7 +141379,7 @@
    "link_candidates": [
     "S-LEAD-01.R1"
    ],
-   "link_source": "LLD.md:164 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.2 `lead_state` carries the codes for this subject"
   },
   {
    "id": "LLD-2107",
@@ -141431,7 +141431,7 @@
    "link_candidates": [
     "O-IMPORT-05.R1"
    ],
-   "link_source": "LLD.md:2338 carries the codes for this subject"
+   "link_source": "LLD.md section 9.2 Data that must be backfilled carries the codes for this subject"
   },
   {
    "id": "LLD-2108",
@@ -141468,7 +141468,7 @@
    "link_candidates": [
     "S-PIPE-10.R2"
    ],
-   "link_source": "LLD.md:137 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.1 `leads` carries the codes for this subject"
   },
   {
    "id": "LLD-2109",
@@ -141575,7 +141575,7 @@
     "S-CAL-06.R1",
     "S-LEAD-17.R2"
    ],
-   "link_source": "LLD.md:32 carries the codes for this subject"
+   "link_source": "LLD.md section 1.1 The HLD's open decisions carries the codes for this subject"
   },
   {
    "id": "LLD-2111",
@@ -141811,7 +141811,7 @@
    "link_candidates": [
     "S-DEAL-01.R1"
    ],
-   "link_source": "LLD.md:264 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.7 `sales` carries the codes for this subject"
   },
   {
    "id": "LLD-2117",
@@ -142069,7 +142069,7 @@
    "link_candidates": [
     "S-LEAD-17.R2"
    ],
-   "link_source": "LLD.md:233 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.6 `meetings` carries the codes for this subject"
   },
   {
    "id": "LLD-2125",
@@ -142201,7 +142201,7 @@
     "S-CAL-06.R1",
     "S-LEAD-17.R2"
    ],
-   "link_source": "LLD.md:238 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.6 `meetings` carries the codes for this subject"
   },
   {
    "id": "LLD-2130",
@@ -142278,7 +142278,7 @@
    "link_candidates": [
     "S-PIPE-06.R1"
    ],
-   "link_source": "LLD.md:203 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.4 `attempts` carries the codes for this subject"
   },
   {
    "id": "LLD-2132",
@@ -142385,7 +142385,7 @@
     "S-PIPE-20.R4",
     "S-PIPE-22.R1"
    ],
-   "link_source": "LLD.md:25 carries the codes for this subject"
+   "link_source": "LLD.md section 1.1 The HLD's open decisions carries the codes for this subject"
   },
   {
    "id": "LLD-2154",
@@ -142571,7 +142571,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:717, a cap or a period is changed by the role the requirement names; the design cites O-DIST-06.R1, S-PIPE-16.R2, S-PIPE-22.R1, retired and split into O-DIST-06.R2, O-DIST-06.R3, O-DIST-06.R4, S-PIPE-16.R5, S-PIPE-16.R6, S-PIPE-16.R7, S-PIPE-22.R4, S-PIPE-22.R5, S-PIPE-22.R6, S-PIPE-22.R7, S-PIPE-22.R8 (requirements-atomic, retired[])",
+   "link_source": "the design statement for this subject: LLD.md section 3.3 Rules a policy cannot express, and the function that enforces each, a cap or a period is changed by the role the requirement names; the design cites O-DIST-06.R1, S-PIPE-16.R2, S-PIPE-22.R1, retired and split into O-DIST-06.R2, O-DIST-06.R3, O-DIST-06.R4, S-PIPE-16.R5, S-PIPE-16.R6, S-PIPE-16.R7, S-PIPE-22.R4, S-PIPE-22.R5, S-PIPE-22.R6, S-PIPE-22.R7, S-PIPE-22.R8 (requirements-atomic, retired[])",
    "serves_before_split": [
     "O-DIST-06.R1",
     "S-PIPE-16.R2",
@@ -142972,7 +142972,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:717, a cap or a period is changed by the role the requirement names; the design cites O-DIST-06.R1, S-PIPE-16.R2, S-PIPE-22.R1, retired and split into O-DIST-06.R2, O-DIST-06.R3, O-DIST-06.R4, S-PIPE-16.R5, S-PIPE-16.R6, S-PIPE-16.R7, S-PIPE-22.R4, S-PIPE-22.R5, S-PIPE-22.R6, S-PIPE-22.R7, S-PIPE-22.R8 (requirements-atomic, retired[])",
+   "link_source": "the design statement for this subject: LLD.md section 3.3 Rules a policy cannot express, and the function that enforces each, a cap or a period is changed by the role the requirement names; the design cites O-DIST-06.R1, S-PIPE-16.R2, S-PIPE-22.R1, retired and split into O-DIST-06.R2, O-DIST-06.R3, O-DIST-06.R4, S-PIPE-16.R5, S-PIPE-16.R6, S-PIPE-16.R7, S-PIPE-22.R4, S-PIPE-22.R5, S-PIPE-22.R6, S-PIPE-22.R7, S-PIPE-22.R8 (requirements-atomic, retired[])",
    "serves_before_split": [
     "O-DIST-06.R1",
     "S-PIPE-16.R2",
@@ -143023,7 +143023,7 @@
     "S-NOTIF-03.R2",
     "S-NOTIF-03.R5"
    ],
-   "link_source": "LLD.md:379 carries the codes for this subject"
+   "link_source": "LLD.md section 2.3.11 `settings` carries the codes for this subject"
   },
   {
    "id": "LLD-2179",
@@ -143078,7 +143078,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:25, the cooling end is compared against crm_cooling_until, which reads the seller hours"
+   "link_source": "the design statement for this subject: LLD.md section 1.1 The HLD's open decisions, the cooling end is compared against crm_cooling_until, which reads the seller hours"
   },
   {
    "id": "LLD-2181",
@@ -143197,7 +143197,7 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "link_basis": "linked_this_pass",
-   "link_source": "the design statement for this subject: LLD.md:25, the cooling end is compared against crm_cooling_until, which reads the company hours"
+   "link_source": "the design statement for this subject: LLD.md section 1.1 The HLD's open decisions, the cooling end is compared against crm_cooling_until, which reads the company hours"
   },
   {
    "id": "LLD-2184",

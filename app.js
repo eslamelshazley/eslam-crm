@@ -351,7 +351,43 @@ async function saveMyAccount() {
   if (m) m.hidden = true;
 }
 
+/* 0599: الخروج بيمسح كل حاجة المستخدم سابها على الجهاز — شاشات، تاب، مسودات */
+function clearUserCache(userId) {
+  try { tabScreens.clear(); } catch (_) {}
+  const kill = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (k === DRAFT_KEY || k === REMIND_KEY || k === SNOOZE_KEY ||
+          k === 'crm_datafilters' || k === 'crm_datacols' || k === 'crm_lblopen') { kill.push(k); continue; }
+      if (k.indexOf('crmtab:') === 0 || k.indexOf('crm_roi:') === 0) { kill.push(k); continue; }
+      if (userId && k === 'crmtab:' + userId) kill.push(k);
+    }
+  } catch (_) {}
+  kill.forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+  try { sessionStorage.clear(); } catch (_) {}
+  try {
+    sellerState.leads = []; sellerState.batch = null; sellerState.names = new Map();
+    sellerState.people = []; sellerState.lblOpts = []; sellerState.cilByLead = new Map();
+    sellerState.sharedRoles = []; sellerState.shownKey = null;
+    ownerState.sellers = []; ownerState.labels = [];
+    notifState.list = []; notifState.push = {}; notifState.pop = false;
+  } catch (_) {}
+  ['seller', 'owner', 'owner-body', 'q-res'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '';
+  });
+  const np = document.getElementById('notif-pop');
+  if (np) np.remove();
+  const mp = document.getElementById('mtg-pop');
+  if (mp) mp.remove();
+  const q = document.getElementById('q');
+  if (q) q.value = '';
+}
+
 $('logout').addEventListener('click', async () => {
+  clearUserCache(me && me.id);
   await sb.auth.signOut();
   pvStop();
   me = null;
@@ -1909,6 +1945,49 @@ async function saveLead(i, btn) {
   /* 0593: فولو وميتنج ليهم حقل إجباري واحد على الأقل */
   if (statusVal === 'interested' && !cbVal) return toast('حدد معاد المكالمة الجاية الأول', true);
   if (isMeetNow && !mtgVal) return toast('حدد معاد الاجتماع الأول', true);
+  /* 0599: الحفظ كله في نداء واحد — حالة + محاولة + ميتنج في معاملة واحدة */
+  const rpcPayload = {
+    p_lead_id: lead.id,
+    p_status: statusVal,
+    p_callback_at: (statusVal === 'interested' && cbVal) ? new Date(cbVal).toISOString() : null,
+    p_budget: ($('f-budget-' + i) || {}).value || null,
+    p_budget_other: (($('f-budget-' + i) || {}).value === 'other') ? (($('f-budget-other-' + i) || {}).value || '').trim() || null : null,
+    p_pay: ($('f-pay-' + i) || {}).value || null,
+    p_dp: (($('f-pay-' + i) || {}).value === 'installment') ? (($('f-dp-' + i) || {}).value || null) : null,
+    p_dp_other: (($('f-dp-' + i) || {}).value === 'other') ? (($('f-dp-other-' + i) || {}).value || '').trim() || null : null,
+    p_type: (($('f-type-' + i) || {}).value || '').trim() || null,
+    p_area: (($('f-area-' + i) || {}).value || '').trim() || null,
+    p_note: (($('f-note-' + i) || {}).value || '').trim() || null,
+    p_future_note: statusVal === 'future_potential' ? (($('f-note-' + i) || {}).value || '').trim() || null : null,
+    p_mtg_at: (statusVal === 'meeting_set' && mtgVal) ? new Date(mtgVal).toISOString() : null,
+    p_dnc: !!($('dnc-' + i) && $('dnc-' + i).checked) || statusVal === 'not_interested' || statusVal === 'broker',
+    p_dnc_reason: (statuses.find((x) => x.code === statusVal) || {}).name_ar || statusVal,
+    p_batch_id: sellerState.batch ? sellerState.batch.id : null,
+    p_channel: 'call',
+  };
+  let rpcOk = false;
+  let rpcNote = null;
+  try {
+    const { data: rpcRes, error: rpcErr } = await sb.rpc('crm_save_result', rpcPayload);
+    if (!rpcErr && rpcRes && rpcRes.ok) rpcOk = true;
+    else if (rpcErr) rpcNote = rpcErr.message || 'rpc';
+  } catch (e) { rpcNote = String(e && e.message || e); }
+  if (rpcOk) {
+    btn.disabled = true; btn.textContent = 'بيسجل…';
+    lead.attempt_count = (lead.attempt_count || 0) + 1;
+    lead.state = { ...(lead.state || {}), status_code: statusVal, callback_at: rpcPayload.p_callback_at, note: rpcPayload.p_note };
+    lead.inBatch = [...(lead.inBatch || []), { outcome: statusVal }];
+    if (statusVal === 'future_potential') lead.future_note = rpcPayload.p_future_note;
+    const kept0 = stashUnsaved(i);
+    collapseLeadPanel(i);
+    if (kept0.length) toast('اتسجل. الليد اتقفل، و' + kept0.join(' و ') + ' اللي متحفظش محفوظ وهيرجع لما تفتح الليد تاني');
+    else toast('اتسجل');
+    if (statusVal === 'has_resale') { btn.disabled = false; btn.textContent = 'سجّل'; await openResaleForLead(lead); return; }
+    if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
+    return;
+  }
+  /* لو الدالة لسه مااتشغلتش (أو رجّعت خطأ) بنكمل بالطريق القديم — الحفظ مايقفش */
+  if (rpcNote) console.warn('crm_save_result:', rpcNote);
   const warn = [];
   /* 0593: الليد اللي كان فولو أو ميتنج ونتيجته اتغيرت لأي حاجة تانية بيرجع البول العام */
   let returnedToPool = false;

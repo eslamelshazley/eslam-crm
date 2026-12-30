@@ -2627,6 +2627,53 @@ function applyResultVis(i) {
   if (wl) wl.textContent = tr(isMeet ? 'الميتنج' : 'المتابعة');
 }
 
+/* 0640: قايمة «إيه اللي بيتحسب تغيير» في مكان واحد.
+   أي حقل جديد يتضاف للبانل لازم يتضاف هنا كمان، وإلا حفظته هتتحسب فاضية
+   ومش هتتحفظ — والحقل الجديد ده هو اللي بيكسر الحفظة من غير ما حد ياخد باله.
+   kind: text = مقارنة نص بعد trim | date = مقارنة للدقيقة | bool = مربع اختيار */
+const SAVE_FIELDS = [
+  { id: 'f-status-', kind: 'text', get: (l) => (l.state || {}).status_code || 'new' },
+  { id: 'f-budget-', kind: 'text', get: (l) => (l.state || {}).budget_band || '' },
+  { id: 'f-budget-other-', kind: 'text', get: (l) => (l.state || {}).budget_other || '' },
+  { id: 'f-pay-', kind: 'text', get: (l) => (l.state || {}).payment_type || '' },
+  { id: 'f-dp-', kind: 'text', get: (l) => (l.state || {}).down_payment_code || '' },
+  { id: 'f-dp-other-', kind: 'text', get: (l) => (l.state || {}).down_payment_other || '' },
+  { id: 'f-type-', kind: 'text', get: (l) => (l.state || {}).interest_type || '' },
+  { id: 'f-area-', kind: 'text', get: (l) => (l.state || {}).interest_area || '' },
+  { id: 'f-note-', kind: 'text', get: (l) => (l.state || {}).note || '' },
+  { id: 'f-callback-', kind: 'date', get: (l) => (l.state || {}).callback_at },
+  { id: 'f-mtg-', kind: 'date', get: (l) => l.meeting_at || (l.meeting && l.meeting.scheduled_at) },
+  { id: 'f-fnote-', kind: 'text', get: (l) => l.future_note || '' },
+  { id: 'dnc-', kind: 'bool', get: (l) => !!l.is_dnc },
+];
+
+/* 0639: الحفظة الفاضية. «سجّل» من غير أي تغيير مكانتش حفظة — كانت بتسجّل
+   نتيجة «جديد» والنتيجة دي بترجّع الليد البول، فالسيلز بيخسر ليده بضغطة
+   مالهاش لازمة. الحفظة الفاضية بقت مابتعملش حاجة: مفيش محاولة، مفيش كتابة
+   حالة، مفيش إرجاع — البانل بيتقفل وخلاص. */
+function saveIsNoop(i) {
+  const lead = (sellerState.leads || [])[i];
+  if (!lead) return false;
+  const norm = (v) => String(v == null ? '' : v).trim();
+  const sameMinute = (a, b) => {
+    const x = norm(a); const y = norm(b);
+    if (!x && !y) return true;
+    if (!x || !y) return false;
+    const dx = new Date(x); const dy = new Date(y);
+    if (isNaN(dx) || isNaN(dy)) return x === y;
+    return Math.floor(dx.getTime() / 60000) === Math.floor(dy.getTime() / 60000);
+  };
+  for (const f of SAVE_FIELDS) {
+    const el = document.getElementById(f.id + i);
+    if (!el || el.hidden || el.offsetParent === null) continue;   /* مش ظاهر = مش متبعت */
+    const cur = f.get(lead);
+    if (f.kind === 'bool') { if (!!el.checked !== !!cur) return false; continue; }
+    if (f.kind === 'date') { if (!sameMinute(el.value, cur)) return false; continue; }
+    if (norm(el.value) !== norm(cur)) return false;
+  }
+  return true;
+}
+
 async function saveLead(i, btn) {
   /* 0638: ضغطة واحدة = حفظة واحدة، حتى لو الحدث وصل مرتين */
   if (btn && btn.dataset.busy === '1') return;
@@ -2641,6 +2688,12 @@ async function saveLead(i, btn) {
   /* 0593: فولو وميتنج ليهم حقل إجباري واحد على الأقل */
   if (statusVal === 'interested' && !cbVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد المكالمة الجاية الأول', true); }
   if (isMeetNow && !mtgVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد الاجتماع الأول', true); }
+  /* 0639: مفيش تغيير = مفيش حفظة */
+  if (saveIsNoop(i)) {
+    if (btn) btn.dataset.busy = '';
+    collapseLeadPanel(i);
+    return toast('مفيش تغيير');
+  }
   /* 0599: الحفظ كله في نداء واحد — حالة + محاولة + ميتنج في معاملة واحدة */
   const rpcPayload = {
     p_lead_id: lead.id,
@@ -2674,10 +2727,14 @@ async function saveLead(i, btn) {
     lead.state = { ...(lead.state || {}), status_code: statusVal, callback_at: rpcPayload.p_callback_at, note: rpcPayload.p_note };
     lead.inBatch = [...(lead.inBatch || []), { outcome: statusVal }];
     if (statusVal === 'future_potential') lead.future_note = rpcPayload.p_future_note;
-    const kept0 = stashUnsaved(i);
+    /* 0640: الحفظة نجحت — فمفيش حقل «متحفظش». المسودات بتتشال والحقل الحالي
+       بيبقى خط الأساس، عشان ما نقولش للسيلز إن نوت اتكتب ما اتحفظش وهو اتحفظ. */
+    try {
+      panelFields(i).forEach(([id]) => draftClearField(id));
+      snapPanel(i);
+    } catch (_) { /* مسودة مش موجودة — مش مشكلة */ }
     collapseLeadPanel(i);
-    if (kept0.length) toast('اتسجل. الليد اتقفل، و' + kept0.join(' و ') + ' اللي متحفظش محفوظ وهيرجع لما تفتح الليد تاني');
-    else toast('اتسجل');
+    toast('اتسجل');
     if (statusVal === 'has_resale') { btn.disabled = false; btn.textContent = 'سجّل'; await openResaleForLead(lead); return; }
     if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
     return;
@@ -2774,12 +2831,12 @@ async function saveLead(i, btn) {
   lead.attempt_count = (lead.attempt_count || 0) + 1;
   lead.state = { ...(lead.state || {}), ...patch };
   lead.inBatch = [...(lead.inBatch || []), { outcome: patch.status_code }];
-  /* 0585: الحفظ نجح — بنشيل أي حاجة لسه متحفظتش في مسودة، وبعدها نقفل الليد */
-  const kept = stashUnsaved(i);
+  /* 0585 + 0640: الحفظ نجح، والحقول كلها اتكتبت في الطريق القديم كمان —
+     فمفيش «متحفظش». المسودات بتتشال والحقل بياخد خط أساس جديد، والرسالة
+     بتقول الحقيقة: نجحت، أو نجحت ما عدا اللي في warn. */
+  try { panelFields(i).forEach(([id]) => draftClearField(id)); snapPanel(i); } catch (_) {}
   collapseLeadPanel(i);
-  if (kept.length) {
-    toast('اتسجل. الليد اتقفل، و' + kept.join(' و ') + ' اللي متحفظش محفوظ وهيرجع لما تفتح الليد تاني');
-  } else if (warn.length) {
+  if (warn.length) {
     toast('اتسجل، بس ' + warn.join(' و ') + ' مااتسجلش. جرّب تاني.', true);
   } else {
     toast('اتسجل');

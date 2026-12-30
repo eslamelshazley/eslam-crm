@@ -4065,7 +4065,7 @@ async function paintCal() {
     <div class="card">
       <div class="seg">
         <button type="button" data-view="month" data-testid="cal-month" class="${view === 'month' ? 'on' : ''}">شهري</button>
-        <button type="button" data-view="week" class="${view === 'week' ? 'on' : ''}">أسبوعي</button>
+        <button type="button" data-view="week" data-act="view-week" class="${view === 'week' ? 'on' : ''}">أسبوعي</button>
       </div>
       <div class="cal-head">
         <button type="button" class="ghost cal-nav" id="cal-prev" data-testid="cal-prev">›</button>

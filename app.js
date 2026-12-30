@@ -5301,9 +5301,9 @@ async function drawLeadsAdminDone(body) {
       <td>${esc(l.project || '—')}</td>
       <td><span class="chip mini ok">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
       <td class="mtdetails">${[
-        `<div data-mrow="who"><b>${esc(tr('الطريقة'))}</b> ${esc(meetApproachName(x.a) || '—')} · <b>${esc(tr('المطور'))}</b> ${esc(x.dev || '—')}</div>`,
-        `<div data-mrow="what"><b>${esc(tr('المشروع'))}</b> ${esc(x.proj || '—')} · <b>${esc(tr('المكان'))}</b> ${esc(meetPlaceName(x.pl) || '—')}</div>`,
-        `<div data-mrow="outcome"><b>${esc(tr('الدايركت سيلز'))}</b> ${esc(x.ds || '—')} · <b>${esc(tr('الفيدباك'))}</b> ${esc(x.fb || '—')}</div>`,
+        `<div data-mrow="who"><b>${esc(tr('مين'))}</b> ${esc(meetApproachName(x.a) || '—')} · ${esc(x.dev || '—')}</div>`,
+        `<div data-mrow="what"><b>${esc(tr('إيه'))}</b> ${esc(x.proj || '—')} · ${esc(meetPlaceName(x.pl) || '—')}</div>`,
+        `<div data-mrow="outcome"><b>${esc(tr('النتيجة'))}</b> ${esc(x.ds || '—')} · ${esc(x.fb || '—')}</div>`,
       ].join('')}</td>
     </tr>`;
   }).join('');

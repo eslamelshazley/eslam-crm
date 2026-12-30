@@ -1203,6 +1203,30 @@
     '</div>';
   }
 
+  /* LLD-027 / LLD-1203: the holiday list the rule names, beside the work hours.
+     settings.holidays is a date[] (0121:30) and nothing read or wrote it: the
+     owner sets a holiday here, in the same card as the hours it changes. */
+  function holidaysHtml(hours) {
+    var canWrite = isOwner();
+    var list = (hours && hours.holidays) || [];
+    if (!Array.isArray(list)) list = [];
+    return '<div class="card" data-t="holidays">' +
+      '<div class="ppl-bar"><h2>' + T('أيام الأجازة') + '</h2></div>' +
+      '<p class="ppl-sub">' + esc(T('الأيام دي مش أيام عمل، ومش بتتحسب عليها متأخر ولا بدري.')) + '</p>' +
+      (list.length
+        ? '<ul class="plain">' + list.slice().sort().map(function (d) {
+            return '<li class="item">' + esc(String(d)) + (canWrite
+              ? ' <button class="ghost small" type="button" data-act="holiday-del" data-day="' + esc(String(d)) + '">' + T('شيل') + '</button>' : '') + '</li>';
+          }).join('') + '</ul>'
+        : '<p class="muted">' + T('مفيش أيام أجازة مسجلة.') + '</p>') +
+      (canWrite
+        ? '<div class="att-grid"><div><label for="ppl-hol">' + T('يوم أجازة') + '</label>' +
+          '<input id="ppl-hol" data-f="holiday" type="date"></div></div>' +
+          '<div class="actions"><button class="primary small" type="button" data-act="holiday-add">' + T('ضيف اليوم') + '</button></div>'
+        : '') +
+    '</div>';
+  }
+
   function hoursHtml(hours) {
     var canWrite = isOwner();
     var start = String((hours && hours.work_start) || '09:00').slice(0, 5);

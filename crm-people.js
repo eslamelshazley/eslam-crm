@@ -1340,6 +1340,32 @@
       toast(T('عدد الليدز في السحبة بقى') + ' ' + (rb.data || v));
       await drawAttendance();
     });
+    var saveHolidays = async function (list, btn) {
+      btn.disabled = true;
+      var r = await sb.from('settings').update({ holidays: list }).eq('id', 1);
+      btn.disabled = false;
+      if (r.error) {
+        var m = String(r.error.message || '');
+        return toast(/holidays|column|PGRST204/i.test(m) ? T('عمود الأجازات لسه مش على الداتابيز (0121)') : errText(r.error), true);
+      }
+      toast(T('أيام الأجازة اتحفظت'));
+      await drawAttendance();
+    };
+    var holAdd = b.querySelector('[data-act="holiday-add"]');
+    if (holAdd) holAdd.addEventListener('click', function () {
+      var v = val('ppl-hol');
+      if (!v) return toast(T('اختار اليوم الأول'), true);
+      var list = ((S.att.hours && S.att.hours.holidays) || []).slice();
+      if (list.indexOf(v) < 0) list.push(v);
+      saveHolidays(list, holAdd);
+    });
+    b.querySelectorAll('[data-act="holiday-del"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var d = btn.dataset.day;
+        var list = ((S.att.hours && S.att.hours.holidays) || []).filter(function (x) { return String(x) !== d; });
+        saveHolidays(list, btn);
+      });
+    });
     var hs = b.querySelector('[data-act="hours-save"]');
     if (hs) hs.addEventListener('click', async function () {
       hs.disabled = true;

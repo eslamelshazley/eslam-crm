@@ -1728,7 +1728,8 @@ async function pullBatch() {
   if (error) {
     toast(error.message || 'مش عارف أسحب', true);
     if (btn) { btn.disabled = false; btn.textContent = 'اسحب سحبة'; }
-    if (window.CRM_OPS) window.CRM_OPS.fault('pull', error.message, { screen: 'pipeline', code: (error.code || '') }, 'fault');
+    /* O-OPS-02.R2: a refused pull is only logged; the failed close is the one that notifies */
+    if (window.CRM_OPS) window.CRM_OPS.fault('pull', error.message, { screen: 'pipeline', code: (error.code || '') }, 'info');
     return;
   }
   /* LLD-1082 / S-LEAD-14.R2: the pool must never hand a blocked lead to a seller. The

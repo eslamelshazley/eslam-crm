@@ -161,9 +161,23 @@ const money = (v) => (v === null || v === undefined || v === '' || isNaN(Number(
   ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ج.م';
 let statuses = [];
 
+/* D4: a result whose behaviour is 'block' takes the lead off every callable list. The two
+   codes are the fallback for a statuses list that came without the column. */
+function statusBlocks(code) {
+  const st = (statuses || []).find((s) => s.code === code);
+  if (st && st.behaviour) return st.behaviour === 'block';
+  return code === 'not_interested' || code === 'broker';
+}
+
 async function loadStatuses() {
   if (statuses.length) return statuses;
-  const { data } = await sb.from('lead_status').select('code, name_ar, sort').order('sort');
+  /* D4 / S-LEAD-21.R1: one table decides what a result does, so the app reads behaviour
+     with the rest of the row instead of keeping its own list of blocking codes. A server
+     without the column still loads, and the callers fall back to the codes they always used. */
+  let { data, error } = await sb.from('lead_status').select('code, name_ar, sort, behaviour').order('sort');
+  if (error && /behaviour|column|PGRST204/i.test(error.message || '')) {
+    ({ data } = await sb.from('lead_status').select('code, name_ar, sort').order('sort'));
+  }
   // The meeting result reads as a commitment, not just "a meeting".
   statuses = (data || []).map((s) => (s.code === 'meeting_set' ? { ...s, name_ar: 'الالتزام بالميتنج' } : s));
   return statuses;
@@ -3180,7 +3194,9 @@ async function saveLead(i, btn) {
     p_note: (($('f-note-' + i) || {}).value || '').trim() || null,
     p_future_note: statusVal === 'future_potential' ? (($('f-note-' + i) || {}).value || '').trim() || null : null,
     p_mtg_at: (statusVal === 'meeting_set' && mtgVal) ? new Date(mtgVal).toISOString() : null,
-    p_dnc: !!($('dnc-' + i) && $('dnc-' + i).checked) || statusVal === 'not_interested' || statusVal === 'broker',
+    /* LLD-017: block is the behaviour's word for it; the two codes stay as the fallback for
+       a statuses list loaded from a server without the column */
+    p_dnc: !!($('dnc-' + i) && $('dnc-' + i).checked) || statusBlocks(statusVal),
     p_dnc_reason: (statuses.find((x) => x.code === statusVal) || {}).name_ar || statusVal,
     p_batch_id: sellerState.batch ? sellerState.batch.id : null,
     p_channel: sellerState.channel || 'call',
@@ -3268,7 +3284,7 @@ async function saveLead(i, btn) {
     const { error: ef } = await sb.from('leads').update({ future_note: patch.note }).eq('id', lead.id);
     if (ef) warn.push('نوت الاهتمام المستقبلي'); else lead.future_note = patch.note;
   }
-  const wantDnc = $('dnc-' + i).checked || patch.status_code === 'not_interested' || patch.status_code === 'broker';
+  const wantDnc = $('dnc-' + i).checked || statusBlocks(patch.status_code);
   if (wantDnc && !lead.is_dnc) {
     const { error: ed } = await sb.from('leads').update({ is_dnc: true, dnc_reason: stName }).eq('id', lead.id);
     if (ed) warn.push('حظر الليد (DND)');

@@ -14,7 +14,7 @@ const EMAIL_DOMAIN = '@crm.local';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmtDate = (d) => d ? new Date(d).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) : '';
+const fmtDate = (d) => (d ? crmDT(d) : '');
 /* 0591: عدّاد الوقت المتبقي/الفايت جنب معاد الفولو اب والميتنج */
 function cdWords(n, kind) {
   const en = (window.crmLang && window.crmLang() === 'en');
@@ -59,6 +59,7 @@ function paintCountdowns(root) {
 }
 setInterval(() => { if (document.querySelector('.cd[data-at]')) paintCountdowns(); }, 30000);
 const tr = (s) => (window.crmTr ? window.crmTr(s) : s);
+const TT = (s) => (window.crmTr ? window.crmTr(s) : s);
 const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString();
 
 let toastTimer;
@@ -69,6 +70,34 @@ function toast(msg, isErr = false) {
   t.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, 4000);
+}
+
+/* 0603: توست فيه زرار تراجع — للخطوة اللي بتتسجل بلمسة واحدة */
+let undoToastEl = null;
+function toastUndo(msg, label, onUndo, ms) {
+  if (undoToastEl) { undoToastEl.remove(); undoToastEl = null; }
+  const t = $('toast');
+  t.hidden = true;
+  const box = document.createElement('div');
+  box.id = 'undo-toast';
+  box.className = 'undo-toast';
+  const txt = document.createElement('span');
+  txt.textContent = msg;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'ghost small';
+  btn.textContent = label;
+  box.appendChild(txt);
+  box.appendChild(btn);
+  document.body.appendChild(box);
+  undoToastEl = box;
+  const close = () => { if (undoToastEl === box) { box.remove(); undoToastEl = null; } };
+  const timer = setTimeout(close, ms || 8000);
+  btn.addEventListener('click', async () => {
+    clearTimeout(timer);
+    btn.disabled = true;
+    try { await onUndo(); } finally { close(); }
+  });
 }
 
 function locale() {
@@ -103,6 +132,12 @@ function show(which) {
 }
 
 let me = null;
+const isOwnerRole = () => !!me && me.role_code === 'owner';
+const isHosRole = () => !!me && me.role_code === 'head_of_sales';
+const isTlRole = () => !!me && me.role_code === 'team_lead';
+/* بوس = بيشوف شغل الناس كلها: المالك والتيم ليدر وهيد أوف سيلز */
+const isBossRole = () => isOwnerRole() || isHosRole() || isTlRole();
+const isStaffRole = () => !!me && ['owner', 'head_of_sales', 'team_lead', 'seller'].indexOf(me.role_code) !== -1;
 let statuses = [];
 
 async function loadStatuses() {
@@ -195,6 +230,16 @@ async function afterLogin(uid) {
 
   window.__boot && window.__boot.push('profile-ok');
   me = p;
+  /* 0613: مسحة ليدز الاختبار اللي اترمت في البول — مرة كل دخول، وبصمت */
+  if (['owner', 'head_of_sales', 'team_lead'].indexOf(p.role_code) !== -1) {
+    setTimeout(() => {
+      try {
+        sb.rpc('crm_sweep_test_leads').then((r) => {
+          if (r && !r.error && r.data) console.info('crm_sweep_test_leads removed', r.data);
+        }, () => {});
+      } catch (_) {}
+    }, 5000);
+  }
   pvStart();
   refreshNotifBadge();
   startReminders();
@@ -207,11 +252,11 @@ async function afterLogin(uid) {
   if ($('myacct')) $('myacct').hidden = false;
   bindFieldDrafts(document);
   draftMo.observe(document.body, { childList: true, subtree: true });
-  if (p.role_code === 'seller' || p.role_code === 'team_lead') { loadPunchState().catch(() => {}); }
+  if (p.role_code === 'seller' || p.role_code === 'team_lead' || p.role_code === 'head_of_sales') { loadPunchState().catch(() => {}); }
 
   let savedTab = '';
   try { savedTab = localStorage.getItem('crmtab:' + p.id) || ''; } catch (_) {}
-  if (p.role_code === 'owner' || p.role_code === 'team_lead') {
+  if (p.role_code === 'owner' || p.role_code === 'team_lead' || p.role_code === 'head_of_sales') {
     if (savedTab && isLeadKey(savedTab)) { ownerState.leadSub = savedTab; ownerState.tab = savedTab; }
     else if (savedTab && OWNER_TABS.some((t) => t[0] === savedTab)) ownerState.tab = savedTab;
     show('owner');
@@ -354,18 +399,23 @@ async function saveMyAccount() {
 /* 0599: الخروج بيمسح كل حاجة المستخدم سابها على الجهاز — شاشات، تاب، مسودات */
 function clearUserCache(userId) {
   try { tabScreens.clear(); } catch (_) {}
-  const kill = [];
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k) continue;
-      if (k === DRAFT_KEY || k === REMIND_KEY || k === SNOOZE_KEY ||
-          k === 'crm_datafilters' || k === 'crm_datacols' || k === 'crm_lblopen') { kill.push(k); continue; }
-      if (k.indexOf('crmtab:') === 0 || k.indexOf('crm_roi:') === 0) { kill.push(k); continue; }
-      if (userId && k === 'crmtab:' + userId) kill.push(k);
-    }
-  } catch (_) {}
-  kill.forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+  /* 0608: الخروج بيمسح كل حاجة بتبدأ بـ crm — شاشات، مسودات، ستاش تابات، فلاتر —
+     ويسيب بس اللغة والثيم ونسخة البيلد. القائمة البيضا أسهل تتأكد منها من قائمة سودة
+     بتنسى مفتاح كل مرة. */
+  const KEEP = { crm_lang: 1, crm_theme: 1, crm_build: 1, crmLang: 1, crmTheme: 1 };
+  const sweep = (store) => {
+    const kill = [];
+    try {
+      for (let i = 0; i < store.length; i++) {
+        const k = store.key(i);
+        if (!k || KEEP[k]) continue;
+        if (k.indexOf('crm') === 0) kill.push(k);
+      }
+    } catch (_) {}
+    kill.forEach((k) => { try { store.removeItem(k); } catch (_) {} });
+  };
+  sweep(localStorage);
+  sweep(sessionStorage);
   try { sessionStorage.clear(); } catch (_) {}
   try {
     sellerState.leads = []; sellerState.batch = null; sellerState.names = new Map();
@@ -397,6 +447,8 @@ $('logout').addEventListener('click', async () => {
   const mp = document.getElementById('ma-pop');
   if (mp) mp.hidden = true;
   show('login');
+  /* 0608: شاشة ممكن تكون لسه بترسم وقت الخروج، فبنمسح تاني بعد ما الدخول يبان */
+  setTimeout(() => { try { clearUserCache(null); } catch (_) {} }, 0);
 });
 
 window.addEventListener('pageshow', async (e) => {
@@ -478,7 +530,7 @@ async function openFromSearch(leadId, q) {
   if (box) { box.hidden = true; box.innerHTML = ''; }
   const wrap = document.querySelector('.search');
   if (wrap) wrap.classList.remove('open');
-  const boss = me && (me.role_code === 'owner' || me.role_code === 'team_lead');
+  const boss = me && (isBossRole());
   if (boss) {
     dataState.q = q || ''; dataState.page = 0;
     ownerState.tab = 'data';
@@ -632,9 +684,16 @@ async function quietDraw(promise, el, restored) {
 
 /* ---------- الهيكل: تابات على الجانب ---------- */
 
-const SELLER_TABS = [['leads', 'inbox', 'بايبلاين'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['resale', 'home', 'ريسيل'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['notifs', 'bell', 'الإشعارات'], ['tools', 'bars', 'أدوات']];
-const TL_TABS = SELLER_TABS.concat([['labels', 'tag', 'إدارة الليبلز']]);
+const SELLER_TABS = [['leads', 'inbox', 'بايبلاين'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['notifs', 'bell', 'الإشعارات'], ['tools', 'bars', 'أدوات']];
+const TL_TABS = SELLER_TABS.concat([['resale', 'home', 'ريسيل'], ['labels', 'tag', 'إدارة الليبلز']]);
 const OWNER_TABS = [['notifs', 'bell', 'الإشعارات'], ['overview', 'eye', 'نظرة سريعة'], ['kpi', 'bars', 'KPI'], ['data', 'table', 'البيانات'], ['labels', 'tag', 'إدارة الليبلز'], ['import', 'up', 'استيراد'], ['users', 'users', 'المستخدمين'], ['dist', 'users', 'التوزيع'], ['attendance', 'clock', 'الحضور'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['leads', 'inbox', 'بايبلاين'], ['resale', 'home', 'ريسيل'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['tools', 'bars', 'أدوات']];
+
+/* 0602: هيد أوف سيلز — تيم ليدر بصلاحية على الشركة كلها، من غير فريق ومن غير سحبة.
+   نفس تابات التيم ليدر، زايد KPI والبيانات (بيشوفهم لكل الشركة)، من غير يوزرز
+   واستيراد وتوزيع وحضور وبرودكاست. */
+const HOS_TABS = ['leads', 'cal', 'sv', 'resale', 'requests', 'notifs', 'tools', 'labels', 'kpi', 'data']
+  .map((k) => TL_TABS.find((t) => t[0] === k) || OWNER_TABS.find((t) => t[0] === k))
+  .filter(Boolean);
 
 /* الليدز: تاب واحد في الريل وجواه أربع تابات فرعية */
 const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign'];
@@ -670,7 +729,7 @@ function openLeadAddPopup() {
     saveNewLead('la').then(() => {
       if (!document.getElementById('la-out') || document.getElementById('la-out').className.indexOf('ok') < 0) return;
       close();
-      if (me.role_code === 'owner' || me.role_code === 'team_lead') renderOwnerBody();
+      if (isBossRole()) renderOwnerBody();
       else loadSellerTab(sellerState.tab || 'batch');
     });
   });
@@ -700,8 +759,11 @@ const ICONS = {
   mega: '<svg viewBox="0 0 24 24"><path d="M3 10.5v3a1.5 1.5 0 001.5 1.5H7l8 4V5.5l-8 4H4.5A1.5 1.5 0 003 10.5z"/><path d="M18 8.5a4.5 4.5 0 010 7"/></svg>',
 };
 
-const BUDGET_OPTS = [['', 'مش محدد'], ['under_5', 'أقل من 5 مليون'], ['5_8', 'من 5 لـ 8'], ['8_11', 'من 8 لـ 11'],
-  ['11_13', 'من 11 لـ 13'], ['over_13', 'فوق 13'], ['unknown', 'مش عارف'], ['other', 'أخرى']];
+/* 0605: bands don't overlap any more and each one carries its unit, so 8 مليون
+   falls in one band only. Both pickers and the data filter read this list. */
+const BUDGET_OPTS = [['', 'مش محدد'], ['under_5', 'أقل من 5 مليون'], ['5_8', 'من 5 لأقل من 8 مليون'],
+  ['8_11', 'من 8 لأقل من 11 مليون'], ['11_13', 'من 11 لأقل من 13 مليون'], ['over_13', '13 مليون وأكتر'],
+  ['unknown', 'مش عارف'], ['other', 'أخرى']];
 const PAY_OPTS = [['', 'مش محدد'], ['cash', 'كاش'], ['installment', 'تقسيط'], ['unknown', 'مش عارف']];
 const DOWN_OPTS = [['', 'مش محدد'], ['10', '10%'], ['15', '15%'], ['20', '20%'], ['25', '25%'], ['30', '30%'], ['other', 'أخرى']];
 
@@ -716,7 +778,9 @@ function rail(items, active) {
 function shell(active, paneHtml, which) {
   setTimeout(() => { markReqBadge(); markBcastBadge(); }, 40);
   const nav = isLeadKey(active) ? `<div class="card leads-nav" id="leads-nav">${leadsNavInner(active)}</div>` : '';
-  const tabs = which === 'owner' ? OWNER_TABS : ((me && me.role_code === 'team_lead') ? TL_TABS : SELLER_TABS);
+  const tabs = which === 'owner'
+    ? ((me && me.role_code === 'head_of_sales') ? HOS_TABS : OWNER_TABS)
+    : ((me && me.role_code === 'team_lead') ? TL_TABS : SELLER_TABS);
   return `<div class="shell">${rail(tabs, active)}<div class="pane"><div class="panel">${nav}${paneHtml}</div></div></div>`;
 }
 
@@ -724,7 +788,7 @@ async function markReqBadge() {
   try {
     const btn = document.querySelector('.rail button[data-stab="requests"]');
     const bell = document.getElementById('bell-badge');
-    const boss = me.role_code === 'owner' || me.role_code === 'team_lead';
+    const boss = isBossRole();
     let q = sb.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null);
     const { count, error } = await q;
     const n = error ? 0 : (count || 0);
@@ -746,6 +810,25 @@ async function markReqBadge() {
 
 const cairoDay = (d) => new Date(d || Date.now()).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 const cairoHHMM = (iso) => iso ? new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) : '';
+/* 0605: تنسيق واحد للتاريخ في كل الشاشات: يوم/شهر/سنة، والساعة بنظام 24 ساعة، بتوقيت القاهرة */
+function crmDay(v) {
+  if (!v) return '';
+  const d = v instanceof Date ? v : new Date(v);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Africa/Cairo' });
+}
+function crmDT(v) {
+  if (!v) return '';
+  const d = v instanceof Date ? v : new Date(v);
+  if (isNaN(d.getTime())) return '';
+  return crmDay(d) + ' · ' + cairoHHMM(d);
+}
+function crmWeekDay(v) {
+  if (!v) return '';
+  const d = v instanceof Date ? v : new Date(v);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleDateString(locale(), { weekday: 'short', timeZone: 'Africa/Cairo' });
+}
 const hhmmMin = (v) => { const p = String(v || '').split(':'); return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0); };
 
 const punchState = { row: null, office: null, busy: false, loaded: false };
@@ -759,7 +842,7 @@ function attErrText(err) {
 function renderPunchButton() {
   const b = $('punch');
   if (!b || !me) return;
-  const staff = me.role_code === 'seller' || me.role_code === 'team_lead';
+  const staff = me.role_code === 'seller' || me.role_code === 'team_lead' || me.role_code === 'head_of_sales';
   if (!staff) { b.hidden = true; return; }
   b.hidden = false;
   b.classList.remove('out', 'done');
@@ -780,7 +863,7 @@ async function loadPunchState() {
   if (!me) return;
   const day = cairoDay();
   const [{ data: cfg }, { data: row }] = await Promise.all([
-    sb.from('settings').select('office_label, office_lat, office_lng, office_radius_m, work_start, work_end').eq('id', 1).maybeSingle(),
+    sb.from('settings').select('office_label, office_lat, office_lng, office_radius_m, work_start, work_end, batch_size').eq('id', 1).maybeSingle(),
     sb.from('attendance').select('check_in_at, check_out_at').eq('profile_id', me.id).eq('work_day', day).maybeSingle(),
   ]);
   punchState.office = cfg || null;
@@ -943,7 +1026,7 @@ document.addEventListener('click', (e) => {
   if (!b || !me) return;
   const k = b.dataset.leadtab;
   if (!isLeadKey(k)) return;
-  if (me.role_code === 'owner' || me.role_code === 'team_lead') {
+  if (isBossRole()) {
     ownerState.leadSub = k;
     ownerState.tab = k;
     renderOwnerBody();
@@ -959,8 +1042,15 @@ async function enrich(rows) {
   const [{ data: states }, { data: meets }, { data: atts }] = await Promise.all([
     sb.from('lead_state').select('lead_id, status_code, callback_at, budget_band, budget_other, down_payment_code, down_payment_other, interest_type, interest_area, payment_type, note').in('lead_id', ids),
     sb.from('meetings').select('id, lead_id, scheduled_at, held, result').in('lead_id', ids).order('scheduled_at'),
-    sb.from('attempts').select('lead_id, seller_id, outcome, attempted_at, note, channel, batch_id').in('lead_id', ids).order('attempted_at', { ascending: false }),
+    sb.from('attempts').select('lead_id, seller_id, outcome, attempted_at, note, channel, batch_id, voided_at').in('lead_id', ids).is('voided_at', null).order('attempted_at', { ascending: false }),
   ]);
+  /* 0610: عدد مرات السحب — قراءة لوحدها، فلو العمود لسه مش موجود القوايم بتشتغل عادي */
+  let pullMap = new Map();
+  try {
+    const { data: pc, error: pce } = await sb.from('leads').select('id, pull_count').in('id', ids);
+    if (!pce && pc) pullMap = new Map(pc.map((x) => [x.id, x.pull_count]));
+  } catch (_) {}
+
   const stMap = new Map((states || []).map((s) => [s.lead_id, s]));
   const mtMap = new Map();
   (meets || []).forEach((m) => { if (!mtMap.has(m.lead_id)) mtMap.set(m.lead_id, m); });
@@ -975,16 +1065,39 @@ async function enrich(rows) {
       meeting_at: (mtMap.get(l.id) || {}).scheduled_at || null,
       meeting: mtMap.get(l.id) || null,
       attempts: all,
+      pull_count: pullMap.has(l.id) ? pullMap.get(l.id) : l.pull_count,
       inBatch: bid ? all.filter((x) => x.batch_id === bid) : [],
     };
   });
 }
 
+/* 0603: شاشة بتوقع مالهاش تصفّي الشاشة ولا تتحفظ كآخر تاب — بنرجع للباتش ونقولها */
 async function loadSellerTab(tab, opts) {
+  const want = tab;
+  try {
+    await loadSellerTabInner(tab, opts);
+    try { if (me && me.id) localStorage.setItem('crmtab:' + me.id, sellerState.tab); } catch (_) {}
+  } catch (err) {
+    console.error('screen failed:', want, err);
+    try { toast('الشاشة دي وقعت، رجّعناك للباتش', true); } catch (_) {}
+    try {
+      sellerState.tab = 'batch';
+      sellerState.leadSub = 'batch';
+      localStorage.removeItem('crmtab:' + me.id);
+    } catch (_) {}
+    try { await loadSellerTabInner('batch', { force: true }); } catch (e2) {
+      try {
+        const el = document.getElementById('seller');
+        if (el) el.innerHTML = '<div class="card"><p class="muted">حصلت مشكلة في الشاشة. جرّب تحدّث الصفحة.</p></div>';
+      } catch (_) {}
+    }
+  }
+}
+
+async function loadSellerTabInner(tab, opts) {
   if (!tab || tab === 'leads') tab = sellerState.leadSub || 'batch';
   if (isLeadKey(tab)) sellerState.leadSub = tab;
   sellerState.tab = tab || 'batch';
-  try { localStorage.setItem('crmtab:' + me.id, sellerState.tab); } catch (_) {}
   const sEl = $('seller');
   const sForce = !!(opts && opts.force);
   const sKey = 'seller:' + sellerState.tab;
@@ -1052,6 +1165,18 @@ async function loadSellerTab(tab, opts) {
       .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(300);
     const shown = new Set(rows.map((r) => r.id));
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
+
+    /* 0611: الباتش مالوش دعوة بالليدز اللي مشيت لحالها — الفولو والميتنج والاهتمام
+       المستقبلي ليهم تاباتهم. الباتش = ليدز السحبة + ليدز البياع اللي لسه من غير نتيجة. */
+    const movedOn = new Set();
+    if (rows.length) {
+      const { data: moved } = await sb.from('lead_state')
+        .select('lead_id, status_code')
+        .in('lead_id', rows.map((r) => r.id))
+        .in('status_code', ['interested', 'meeting_set', 'future_potential', 'showing']);
+      (moved || []).forEach((x) => movedOn.add(x.lead_id));
+    }
+    rows = rows.filter((r) => !movedOn.has(r.id));
   } else if (sellerState.tab === 'follow') {
     const { data: states } = await sb.from('lead_state').select('lead_id, callback_at')
       .eq('status_code', 'interested').order('callback_at', { ascending: true, nullsFirst: false }).order('lead_id');
@@ -1274,7 +1399,7 @@ function toLocalInput(iso) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function canLabelLeads() { return !!me && (me.role_code === 'owner' || me.role_code === 'team_lead'); }
+function canLabelLeads() { return !!me && (isBossRole()); }
 
 function drawList() {
   const el = $('seller');
@@ -1331,7 +1456,7 @@ function drawList() {
     const histRows = (l.attempts || []).map((at) => {
       const stn = (statuses.find((x) => x.code === at.outcome) || {}).name_ar || at.outcome;
       const who = (sellerState.names.get(at.seller_id) || '');
-      const when = at.attempted_at ? new Date(at.attempted_at).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) : '';
+      const when = crmDT(at.attempted_at);
       return `<li class="item hist-row"><b>${esc(stn)}</b> <span class="tag">${esc(when)}</span><br><span class="tag">${esc(who)}${at.note ? ' · ' + esc(at.note) : ''}</span></li>`;
     }).join('');
     const isMeet = code === 'meeting_set';
@@ -1354,11 +1479,12 @@ function drawList() {
             .map((x) => `<span class="chip mini">${esc(x.name)}</span>`).join('');
           return mark + rest;
         })()}</span>
+        ${(l.pull_count || 0) > 1 ? `<span class="chip mini pulls" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
         ${l.is_dnc ? `<span class="chip mini dnc">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
       </div>
       <div class="lcell lphone">${esc(l.phone_e164 || '')}</div>
-      <div class="lcell lbox yes"><span class="lbox-lbl">رد</span><input type="checkbox" class="cb-yes" data-i="${i}" data-lead="${esc(l.id)}" ${(l.inBatch || []).some((x) => x.outcome !== 'no_answer') ? 'checked' : ''}></div>
-      <div class="lcell lbox no"><span class="lbox-lbl">مردش</span><input type="checkbox" class="cb-no" data-i="${i}" data-lead="${esc(l.id)}" ${(l.inBatch || []).some((x) => x.outcome === 'no_answer') ? 'checked' : ''}></div>
+      <div class="lcell lbox yes"><span class="lbox-lbl">رد</span><input type="checkbox" class="cb-yes" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome && ((l.inBatch || []).slice(-1)[0] || {}).outcome !== 'no_answer' ? 'checked' : ''}></div>
+      <div class="lcell lbox no"><span class="lbox-lbl">مردش</span><input type="checkbox" class="cb-no" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome === 'no_answer' ? 'checked' : ''}></div>
     </div>
     <div class="ldetail" id="det-${i}" hidden>
       <h3 class="dhead">بيانات المكالمة<span class="dwho"> · ${esc(l.full_name || 'بدون اسم')}</span></h3>
@@ -1389,8 +1515,8 @@ function drawList() {
         <button class="primary small" type="button" data-rl-add="${i}">حط وحدة جديدة</button>
       </div>
 
-      <div class="fld" id="cbwrap-${i}" ${code === 'interested' ? '' : 'hidden'}>
-        <label for="f-callback-${i}">معاد المكالمة الجاية</label>
+      <div class="fld" id="cbwrap-${i}" ${(code === 'interested' || code === 'future_potential') ? '' : 'hidden'}>
+        <label for="f-callback-${i}"><span id="cblbl-${i}">${code === 'future_potential' ? 'مهتم امتى تقريبًا' : 'معاد المكالمة الجاية'}</span></label>
         <input id="f-callback-${i}" type="datetime-local" value="${toLocalInput(s.callback_at)}">
       </div>
 
@@ -1429,7 +1555,7 @@ function drawList() {
       <div class="row" id="bpr-${i}">
         <div>
           <label for="f-budget-${i}">البادجت</label>
-          <select id="f-budget-${i}" data-budget="${i}">${BUDGET_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.budget_band || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <select id="f-budget-${i}" data-budget="${i}">${BUDGET_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.budget_band || '') ? 'selected' : ''}>${TT(t)}</option>`).join('')}</select>
         </div>
         <div>
           <label for="f-pay-${i}">الدفع</label>
@@ -1481,8 +1607,8 @@ function drawList() {
           <textarea id="rp-ag-${i}" rows="3" placeholder="النتيجة"></textarea>
           <button class="ghost small" type="button" data-rpagent="${i}">حفظ ومشاركة مع الأجنت</button>
         </div>
-        ${(l.roleplays || []).length ? `<ul class="plain rplist">${(l.roleplays || []).map((r) => `<li class="item"><b>${r.kind === 'developer' ? 'رول بلاي مع المطور' : 'رول بلاي مع أجنت'}</b>${r.with_id ? ' · ' + esc(sellerState.names.get(r.with_id) || '') : ''}<br><span class="tag">${esc(sellerState.names.get(r.author_id) || '')} · ${esc(new Date(r.created_at).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span><br>${esc(r.result || '')}
-  ${(r.author_id === me.id || me.role_code === 'owner' || me.role_code === 'team_lead') ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}">حذف الرول بلاي</button></div>` : ''}
+        ${(l.roleplays || []).length ? `<ul class="plain rplist">${(l.roleplays || []).map((r) => `<li class="item"><b>${r.kind === 'developer' ? 'رول بلاي مع المطور' : 'رول بلاي مع أجنت'}</b>${r.with_id ? ' · ' + esc(sellerState.names.get(r.with_id) || '') : ''}<br><span class="tag">${esc(sellerState.names.get(r.author_id) || '')} · ${esc(crmDT(r.created_at))}</span><br>${esc(r.result || '')}
+  ${(r.author_id === me.id || isBossRole()) ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}">حذف الرول بلاي</button></div>` : ''}
 </li>`).join('')}</ul>` : ''}
       </div>` : ''}
 
@@ -1505,7 +1631,7 @@ function drawList() {
       <ul class="plain">
         ${(sellerState.sharedRoles || []).map((r) => `<li class="item">
           <b>${esc(((r.leads || {}).full_name) || 'عميل')}</b> · ${esc(((r.leads || {}).phone_e164) || '')}<br>
-          <span class="tag">من ${esc(sellerState.names.get(r.author_id) || '')} · ${esc(new Date(r.created_at).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }))}</span><br>
+          <span class="tag">من ${esc(sellerState.names.get(r.author_id) || '')} · ${esc(crmDT(r.created_at))}</span><br>
           ${esc(r.result || '')}
         </li>`).join('')}
       </ul>
@@ -1633,6 +1759,44 @@ function drawList() {
   });
 
   el.querySelectorAll('[data-save]').forEach((b) => b.addEventListener('click', () => saveLead(Number(b.dataset.save), b)));
+
+  /* 0603: الملاحظة بتتحفظ كمسودة لكل ليد — التنقل بين الليدز مبقاش بيضيّعها */
+  el.querySelectorAll('textarea[id^="f-note-"]').forEach((box) => {
+    const i = Number(box.id.split('f-note-')[1]);
+    const lead = (sellerState.leads || [])[i];
+    if (!lead) return;
+    const k = unsavedKey(lead.id, 'note');
+    const dv = draftGet(k);
+    if (dv && !box.value) { box.value = dv; box.dataset.painted = dv; }
+    box.addEventListener('input', () => draftSet(k, box.value));
+  });
+
+  /* 0603: DND بيتحفظ على طول، مش مستني «سجّل» */
+  el.querySelectorAll('input[id^="dnc-"]').forEach((box) => {
+    const i = Number(box.id.split('dnc-')[1]);
+    box.addEventListener('change', async () => {
+      const lead = (sellerState.leads || [])[i];
+      if (!lead) return;
+      const want = box.checked;
+      const sel = $('f-status-' + i);
+      const status = (sel && sel.value) || (lead.state || {}).status_code || 'new';
+      const reason = (statuses.find((x) => x.code === status) || {}).name_ar || status;
+      box.disabled = true;
+      try {
+        const { data, error } = await sb.rpc('crm_save_result', {
+          p_lead_id: lead.id, p_status: status, p_dnc: want, p_dnc_reason: want ? reason : null,
+          p_batch_id: sellerState.batch ? sellerState.batch.id : null, p_channel: 'call',
+        });
+        if (error || !data || !data.ok) throw error || new Error('rpc');
+        lead.is_dnc = want;
+        lead.dnc_reason = want ? reason : null;
+        toast(want ? 'اتسجل: DND' : 'اتسجل: شيلنا DND');
+      } catch (e) {
+        box.checked = !want;
+        toast((e && e.message) || 'مش عارف أحفظ DND', true);
+      } finally { box.disabled = false; }
+    });
+  });
 
   el.querySelectorAll('[data-rpdel]').forEach((b) => b.addEventListener('click', () => {
     const li = b.closest('.item');
@@ -1926,7 +2090,10 @@ function applyResultVis(i) {
   show('cilbox-' + i, rich);
   show('notewrap-' + i, true);
   show('fnwrap-' + i, false);
-  show('cbwrap-' + i, code === 'interested');
+  /* 0606: الاهتمام المستقبلي بيسأل عن الميعاد في البانل نفسه */
+  show('cbwrap-' + i, code === 'interested' || code === 'future_potential');
+  const cbl = $('cblbl-' + i);
+  if (cbl) cbl.textContent = code === 'future_potential' ? 'مهتم امتى تقريبًا' : 'معاد المكالمة الجاية';
   show('mtgwrap-' + i, isMeet);
   show('rlwrap-' + i, code === 'has_resale');
   const b = $('f-budget-' + i);
@@ -1960,7 +2127,7 @@ async function saveLead(i, btn) {
   const rpcPayload = {
     p_lead_id: lead.id,
     p_status: statusVal,
-    p_callback_at: (statusVal === 'interested' && cbVal) ? new Date(cbVal).toISOString() : null,
+    p_callback_at: ((statusVal === 'interested' || statusVal === 'future_potential') && cbVal) ? new Date(cbVal).toISOString() : null,
     p_budget: ($('f-budget-' + i) || {}).value || null,
     p_budget_other: (($('f-budget-' + i) || {}).value === 'other') ? (($('f-budget-other-' + i) || {}).value || '').trim() || null : null,
     p_pay: ($('f-pay-' + i) || {}).value || null,
@@ -2106,31 +2273,80 @@ async function saveLead(i, btn) {
 async function markNoAnswer(i, cb) {
   const lead = sellerState.leads[i];
   if (!lead) return;
-  try { await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: 'no_answer' }); } catch (_) {}
+  /* 0614: الترتيب مهم — بنسجّل المحاولة الأول وبعدين بنرجّع الليد البول.
+     لو عكسنا، الإرجاع بيشيل الليد من نطاق البياع (RLS) فالمحاولة تترفض 403
+     وتضيع، والتراجع مايظهرش. */
   const box = cb || null;
   if (box) box.disabled = true;
-  const { error: e1 } = await sb.from('lead_state').update({
-    status_code: 'no_answer', updated_by: me.id,
-  }).eq('lead_id', lead.id);
-  if (e1) { toast(e1.message, true); if (box) box.disabled = false; return; }
-  const { error: e2 } = await sb.from('attempts').insert({
+  const prevState = { code: (lead.state || {}).status_code || 'new', callback_at: (lead.state || {}).callback_at || null };
+
+  const { data: madeAttempt, error: e2 } = await sb.from('attempts').insert({
     lead_id: lead.id,
     seller_id: me.id,
     batch_id: sellerState.batch ? sellerState.batch.id : null,
     channel: 'call',
     outcome: 'no_answer',
     note: null,
-  });
+  }).select('id').single();
   if (e2) {
     toast('اتسجل إنه مردش، بس المحاولة مااتسجلتش في تاريخ المكالمات. جرّب تاني.', true);
     if (box) box.disabled = false;
     return;
   }
+
+  let released = false;
+  try {
+    const { data: rr } = await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: 'no_answer' });
+    released = rr === true;
+  } catch (_) {}
+
+  if (!released) {
+    const { error: e1 } = await sb.from('lead_state').update({
+      status_code: 'no_answer', updated_by: me.id,
+    }).eq('lead_id', lead.id);
+    if (e1) { toast(e1.message, true); if (box) box.disabled = false; return; }
+  }
+
   lead.attempt_count = (lead.attempt_count || 0) + 1;
   lead.state = { ...(lead.state || {}), status_code: 'no_answer' };
   lead.inBatch = [...(lead.inBatch || []), { outcome: 'no_answer' }];
-  toast('اتسجل');
   paintNoAnswerRow(i);
+  /* 0603: لمسة واحدة على «مردش» بقت ليها تراجع */
+  const prev = prevState;
+  const attemptId = madeAttempt && madeAttempt.id;
+  toastUndo('اتسجل: مردش', 'تراجع', async () => {
+    try {
+      /* 0606: الرجوع بقى معاملة واحدة على السيرفر — بتلغي المحاولة وترجّع
+         حالة الليد من غير ما تكتب أي محاولة جديدة، فالعدّاد بيرجع زي ما كان */
+      let res = null;
+      if (attemptId) {
+        const { data: rv, error: ev } = await sb.rpc('crm_void_attempt', {
+          p_attempt_id: attemptId,
+          p_prev_status: prev.code || 'new',
+        });
+        if (ev && !/does not exist|schema cache|PGRST202|42883|no function matches/i.test(ev.message || '')) throw ev;
+        res = rv || null;
+      }
+      if (!res) {
+        /* السيرفر لسه على النسخة القديمة: بنلغي المحاولة لو نقدر، وبنرجّع الحالة بالطريقة القديمة */
+        if (attemptId) {
+          const { error: ev1 } = await sb.rpc('crm_void_attempt', { p_attempt_id: attemptId });
+          if (ev1 && !/does not exist|schema cache|PGRST202|42883|no function matches/i.test(ev1.message || '')) throw ev1;
+        }
+        await sb.rpc('crm_save_result', {
+          p_lead_id: lead.id,
+          p_status: prev.code || 'new',
+          p_callback_at: prev.callback_at || null,
+          p_batch_id: sellerState.batch ? sellerState.batch.id : null,
+          p_channel: 'call',
+          p_note: 'تراجع عن مردش',
+        });
+      }
+      if (res && res.owner_conflict) toast('المكالمة اتلغت، بس الليد بقى مع سيلز تاني فحالته مارجعتش');
+      else toast('رجعنا النتيجة زي ما كانت، والمكالمة اتلغت');
+      await loadSellerTab(sellerState.tab || 'batch', { force: true });
+    } catch (e) { toast((e && e.message) || 'مش عارف أتراجع', true); }
+  });
 }
 
 /* الصف بيتعرّف بالليد نفسه مش بترتيبه — الترتيب بيتغيّر مع كل تحميل */
@@ -2174,7 +2390,8 @@ function collapseLeadPanel(i) {
 /* الحقول اللي ليها زرار حفظ لوحدها. «متحفظش» = قيمته اتغيّرت عن اللي اترسمت بيه،
    وبنحتفظ بالقيمة اللي اترسمت بنفسنا — defaultValue مش مضمون لأن الـ JS بيملا الحقول. */
 function panelFields(i) {
-  return [['f-fnote-' + i, 'النوت', 'note'],
+  return [['f-note-' + i, 'الملاحظة', 'note'],
+          ['f-fnote-' + i, 'النوت', 'note'],
           ['m-fb-' + i, 'تفاصيل الميتنج', 'mfb'],
           ['rp-dev-' + i, 'الرول بلاي مع المطور', 'rpdev'],
           ['rp-ag-' + i, 'الرول بلاي مع الأجنت', 'rpagent']];
@@ -2544,7 +2761,7 @@ function drawLead() {
       <div class="row">
         <div>
           <label for="f-budget">البادجت</label>
-          <select id="f-budget">${BUDGET_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.budget_band || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <select id="f-budget">${BUDGET_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.budget_band || '') ? 'selected' : ''}>${TT(t)}</option>`).join('')}</select>
         </div>
         <div>
           <label for="f-pay">الدفع</label>
@@ -2714,7 +2931,7 @@ async function calLoad() {
   let ids = null;
   if (calState.which === 'seller') {
     ids = [me.id];
-  } else if (me.role_code === 'team_lead') {
+  } else if (me.role_code === 'team_lead' || me.role_code === 'head_of_sales') {
     const { data: team } = await sb.from('profiles').select('id').eq('team_lead_id', me.id);
     ids = [me.id].concat((team || []).map((t) => t.id));
   } else if (calState.seller && calState.seller !== 'all') {
@@ -2796,7 +3013,7 @@ async function paintCal() {
   const todayKey = calKey(new Date());
 
   const isOwner = calState.which === 'owner';
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner');
+  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
 
   let headTitle = '';
   let bodyHtml = '';
@@ -2841,7 +3058,7 @@ async function paintCal() {
         const top = ((startMin - minH * 60) / 60) * HOUR_H;
         const height = Math.max(26, (dur / 60) * HOUR_H - 4);
         const typeName = { meeting: 'ميتنج', follow: 'فولو' }[e.type];
-        const time = dt.toLocaleTimeString(locale(), { timeStyle: 'short' });
+        const time = dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' });
         const who = calState.which !== 'seller' && e.seller ? ' · ' + esc(e.seller) : '';
         const short = height < 40;
         return `<div class="tblock ${e.type}${short ? ' short' : ''}" style="top:${top}px;height:${height}px">
@@ -2886,7 +3103,7 @@ async function paintCal() {
         ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
           const openable = calState.which === 'seller' && !!e.leadId;
           return `
-          <li class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${new Date(e.at).toLocaleTimeString(locale(), { timeStyle: 'short' })}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
+          <li class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
@@ -2981,7 +3198,7 @@ const dataState = {
   sort: 'entered_at', dir: 'desc', page: 0, size: 50,
 };
 
-const BUDGETS = [['under_5', 'أقل من 5 مليون'], ['5_8', 'من 5 لـ 8'], ['8_11', 'من 8 لـ 11'], ['11_13', 'من 11 لـ 13'], ['over_13', 'فوق 13'], ['unknown', 'مش عارف'], ['other', 'أخرى']];
+const BUDGETS = BUDGET_OPTS.filter(([v]) => v !== '');
 const PAYS = [['cash', 'كاش'], ['installment', 'تقسيط'], ['unknown', 'مش عارف']];
 
 function lblFilterTxt() {
@@ -3187,7 +3404,7 @@ async function openSavedFilters(onApplied) {
 async function drawData(body) {
   await loadStatuses();
   await loadLblsAll();
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner');
+  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
   const { data: projRows } = await sb.from('leads').select('project');
   const projects = Array.from(new Set((projRows || []).map((r) => r.project).filter(Boolean))).sort();
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
@@ -3224,7 +3441,7 @@ async function drawData(body) {
     }
     if (k === 'lbls') return `<button class="ghost dbtn" id="d-lbl" type="button">${lblFilterTxt()}</button>`;
     if (k === 'budget') {
-      return `<select id="d-budget"><option value="all">${T('أي بادجت')}</option>${BUDGETS.map(([v, t]) => `<option value="${v}" ${dataState.budget === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+      return `<select id="d-budget"><option value="all">${T('أي بادجت')}</option>${BUDGETS.map(([v, t]) => `<option value="${v}" ${dataState.budget === v ? 'selected' : ''}>${T(t)}</option>`).join('')}</select>`;
     }
     if (k === 'pay') {
       return `<select id="d-pay"><option value="all">${T('أي دفع')}</option>${PAYS.map(([v, t]) => `<option value="${v}" ${dataState.pay === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
@@ -3380,8 +3597,8 @@ function buildCsv(rows) {
     const code = s.status_code || 'new';
     const st = statuses.find((x) => x.code === code) || { name_ar: 'جديد' };
     const extra = [s.interest_area, s.interest_type].filter(Boolean).join(' · ');
-    const bud = (BUDGETS.find((b) => b[0] === s.budget_band) || [])[1] || '';
-    const name = [l.full_name || 'بدون اسم', extra, bud].filter(Boolean).join(' - ');
+    const bud = TT((BUDGETS.find((b) => b[0] === s.budget_band) || [])[1] || '');
+    const name = [l.full_name || T('بدون اسم'), extra, bud].filter(Boolean).join(' - ');
     out.push([
       name,
       l.phone_e164 || '',
@@ -3389,6 +3606,7 @@ function buildCsv(rows) {
       names.get(l.owner_id) || '',
       T(st.name_ar),
       l.attempt_count || 0,
+      l.pull_count || 0,
       l.last_attempt_at ? fmtDate(l.last_attempt_at) : '',
       fmtDate(l.entered_at),
       l.is_dnc ? '✓' : '',
@@ -3431,13 +3649,14 @@ const DATA_COLS = [
   ['owner', 'السيلز'],
   ['status', 'الحالة'],
   ['attempt_count', 'محاولات'],
+  ['pull_count', 'مرات السحب'],
   ['last_attempt_at', 'آخر مكالمة'],
   ['entered_at', 'داخل من'],
   ['dnd', 'DND'],
   ['labels', 'ليبل'],
 ];
 const DATA_COL_DEF = DATA_COLS.map((c) => c[0]);
-const DATA_SORTABLE = { full_name: 1, attempt_count: 1, last_attempt_at: 1, entered_at: 1 };
+const DATA_SORTABLE = { full_name: 1, attempt_count: 1, pull_count: 1, last_attempt_at: 1, entered_at: 1 };
 
 function loadCols() {
   try {
@@ -3468,6 +3687,7 @@ function dataCell(k, l, names) {
   if (k === 'owner') return `<td>${esc(names.get(l.owner_id) || '—')}</td>`;
   if (k === 'status') return `<td><span class="chip mini${l.is_dnc ? ' dnc' : ''}${code === 'future_potential' ? ' future' : ''}">${esc(stt.name_ar)}</span></td>`;
   if (k === 'attempt_count') return `<td class="num">${l.attempt_count || 0}</td>`;
+  if (k === 'pull_count') return `<td class="num">${l.pull_count || 0}</td>`;
   if (k === 'last_attempt_at') return `<td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>`;
   if (k === 'entered_at') return `<td>${esc(fmtDate(l.entered_at))}</td>`;
   if (k === 'dnd') return `<td>${l.is_dnc ? '✓' : ''}</td>`;
@@ -3547,6 +3767,17 @@ async function loadDataRows() {
   }
 
   const rows = data || [];
+  /* 0610: عدد مرات السحب — قراءة لوحدها عشان العمود لو لسه مش موجود الجدول يفضل شغال */
+  try {
+    const ids = rows.map((r) => r.id);
+    if (ids.length) {
+      const { data: pc, error: pce } = await sb.from('leads').select('id, pull_count').in('id', ids);
+      if (!pce && pc) {
+        const m = new Map(pc.map((x) => [x.id, x.pull_count]));
+        rows.forEach((r) => { r.pull_count = m.has(r.id) ? m.get(r.id) : 0; });
+      }
+    }
+  } catch (_) {}
   const total = count || 0;
   const pages = Math.max(1, Math.ceil(total / dataState.size));
   const page = dataState.page + 1;
@@ -3672,14 +3903,16 @@ async function longTermRows(sellerId) {
 
 const BUD_TXT = (s) => {
   if (!s) return '';
-  if (s.budget_band === 'other') return s.budget_other || 'أخرى';
-  return (BUDGETS.find((b) => b[0] === s.budget_band) || [])[1] || '';
+  if (s.budget_band === 'other') return s.budget_other || TT('أخرى');
+  return TT((BUDGETS.find((b) => b[0] === s.budget_band) || [])[1] || '');
 };
 
 function ltTags(l) {
   const s = l.state || {};
+  const when = s.callback_at ? crmDay(s.callback_at) : '';
   return [l.project, s.interest_area, s.interest_type, BUD_TXT(s)]
-    .filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+    .filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join('') +
+    (when ? `<span class="tag lt-when">${esc(TT('مهتم في') + ' ' + when)}</span>` : '');
 }
 
 function ltControls(l, i) {
@@ -3801,9 +4034,9 @@ async function drawLongTermSeller() {
 }
 
 function leadScopePeople() {
-  const isOwner = me.role_code === 'owner';
+  const wide = me.role_code === 'owner' || me.role_code === 'head_of_sales';
   return (ownerState.sellers || []).filter((s) =>
-    s.role_code !== 'owner' && (isOwner || s.id === me.id || s.team_lead_id === me.id));
+    s.role_code !== 'owner' && s.role_code !== 'head_of_sales' && (wide || s.id === me.id || s.team_lead_id === me.id));
 }
 
 function chunkIds(arr, n) {
@@ -4332,7 +4565,7 @@ async function drawLeadsAdminCampaign(body) {
 
 async function drawLongTermAdmin(body) {
   await loadStatuses();
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner');
+  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
   const filter = longTermState.seller;
   const { rows, error } = await longTermRows(filter);
   const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
@@ -4613,7 +4846,7 @@ function dpTxt(code, other) {
 
 function fmtDayOnly(v) {
   if (!v) return '';
-  return new Date(v + 'T12:00:00').toLocaleDateString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return crmDay(v + 'T12:00:00');
 }
 
 function resalePhotoUrl(path) {
@@ -4711,7 +4944,7 @@ async function resaleLoad() {
 function resaleUnitCard(u, ints, i, ctx) {
   const open = resaleState.open === u.id;
   const mine = u.created_by === me.id;
-  const canEdit = mine || me.role_code === 'owner' || me.role_code === 'team_lead';
+  const canEdit = mine || isBossRole();
   ctx = ctx || {};
   const ownerInfo = ctx.owner || null;
   const myReq = ctx.myReq || null;
@@ -4831,7 +5064,7 @@ async function drawResale(which, body) {
     reqsByUnit.get(r.unit_id).push(r);
     if (r.requester_id === me.id && !myReqByUnit.has(r.unit_id)) myReqByUnit.set(r.unit_id, r);
   });
-  const isBoss = me.role_code === 'owner' || me.role_code === 'team_lead';
+  const isBoss = isBossRole();
   const waiting = (reqs || []).filter((r) => r.status === 'pending' && (isBoss || r.lister_id === me.id));
 
   paint(`
@@ -5190,7 +5423,7 @@ async function maybeShowReqPopup() {
   if (reqPopupShown || !me || !me.id) return;
   reqPopupShown = true;
   try {
-    const boss = me.role_code === 'owner' || me.role_code === 'team_lead';
+    const boss = isBossRole();
     let q = sb.from('contact_requests').select('id, unit_id, requester_name, created_at, reminded_at, remind_count').eq('status', 'pending');
     if (!boss) q = q.eq('lister_id', me.id);
     const { data, error } = await q.order('created_at', { ascending: false }).limit(20);
@@ -5245,7 +5478,7 @@ async function maybeShowReqPopup() {
         if (which === 'owner' && ownerState.tab === 'requests') renderOwnerBody();
       }
     };
-    var which = (me.role_code === 'owner' || me.role_code === 'team_lead') ? 'owner' : 'seller';
+    var which = (isBossRole()) ? 'owner' : 'seller';
     d.querySelectorAll('[data-rqp-ok]').forEach((b) => b.addEventListener('click', () => decide(b.dataset.rqpOk, 'approved', b)));
     d.querySelectorAll('[data-rqp-no]').forEach((b) => b.addEventListener('click', () => decide(b.dataset.rqpNo, 'declined', b)));
   } catch (e) { /* ignore */ }
@@ -5317,12 +5550,12 @@ const MAP_PROJECTS = [
 ];
 
 const EGYPT_BOUNDS = [[22.0, 24.6], [31.8, 36.9]];
-const canEditMap = () => me.role_code === 'owner' || me.role_code === 'team_lead';
+const canEditMap = () => isBossRole();
 
 const knState = { node: '', page: null, files: [], editing: false };
 
 async function drawKnowledgeNode(body, nodeKey, nodeTitle) {
-  const canEdit = me.role_code === 'owner' || me.role_code === 'team_lead';
+  const canEdit = isBossRole();
   knState.node = nodeKey;
   let page = null;
   let files = [];
@@ -5468,6 +5701,33 @@ function drawTools(which, body) {
   }));
   const holder = $('tool-holder');
   if (key === 'roi' && holder) drawRoi(holder);
+
+  /* 0609: عدد ليدز السحبة — الهيد أوف سيلز أو المالك بس، ومكانه هنا لأن تاب الأدوات
+     هو اللي الاتنين بيشوفوه */
+  if (['head_of_sales', 'owner'].indexOf(me && me.role_code) !== -1 && body) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'batch-size-card';
+    card.innerHTML = `<h2>عدد ليدز السحبة</h2>
+      <p class="muted">السيلز بيسحب الرقم ده بالظبط، ومفيش زرار يغيّره معاه. الهيد أوف سيلز أو المالك بس اللي يعدّلوه.</p>
+      <div class="att-grid"><div><label for="bs-size">عدد الليدز في السحبة</label>
+      <input id="bs-size" type="number" min="1" max="50" step="1" value="10"></div></div>
+      <div class="actions"><button class="primary small" type="button" id="bs-save">حفظ العدد</button></div>`;
+    body.appendChild(card);
+    const inp = card.querySelector('#bs-size');
+    sb.from('settings').select('batch_size').eq('id', 1).maybeSingle().then(({ data }) => {
+      if (data && inp) inp.value = String(Number(data.batch_size || 10));
+    }).catch(() => {});
+    const btn = card.querySelector('#bs-save');
+    btn.addEventListener('click', async () => {
+      const v = Number((card.querySelector('#bs-size') || {}).value || 10);
+      btn.disabled = true;
+      const { data: got, error } = await sb.rpc('crm_set_batch_size', { p_size: v });
+      btn.disabled = false;
+      if (error) return toast(/policy|permission|head_of_sales|الهيد/i.test(error.message || '') ? 'تغيير العدد للهيد أوف سيلز أو المالك بس' : (error.message || 'مش عارف أحفظ'), true);
+      toast('عدد الليدز في السحبة بقى ' + (got || v));
+    });
+  }
 }
 
 const roiState = { years: 3, rate: 10, amount: 10000000, rows: [], loaded: false };
@@ -5894,7 +6154,7 @@ async function markBcastBadge() {
 }
 
 async function bcastRecipients() {
-  if (me.role_code !== 'owner' && me.role_code !== 'team_lead') return [];
+  if (!isBossRole()) return [];
   const { data } = await sb.from('profiles')
     .select('id, full_name, role_code, team_lead_id, active').eq('active', true);
   const all = (data || []).filter((p) => p.id !== me.id);
@@ -5909,7 +6169,7 @@ async function drawBroadcasts(which, body) {
     else el.innerHTML = html;
   };
   paint('<div class="card"><p class="muted">لحظة…</p></div>');
-  const boss = me.role_code === 'owner' || me.role_code === 'team_lead';
+  const boss = isBossRole();
 
   const { data: recs } = await sb.from('broadcast_recipients')
     .select('broadcast_id, read_at').eq('user_id', me.id);
@@ -6037,7 +6297,7 @@ async function drawRequests(which, body) {
   };
   paint('<div class="card"><p class="muted">لحظة…</p></div>');
 
-  const boss = me.role_code === 'owner' || me.role_code === 'team_lead';
+  const boss = isBossRole();
   const { data: reqs, error } = await sb.from('contact_requests')
     .select('id, unit_id, requester_id, requester_name, lister_id, status, created_at, decided_by, decided_by_name, decided_at, reminded_at, remind_count')
     .order('created_at', { ascending: false }).limit(300);
@@ -6129,7 +6389,7 @@ async function renderOwner() {
 async function renderOwnerBody(opts) {
   const body = $('owner-body');
   if (!body) return;
-  try { localStorage.setItem('crmtab:' + me.id, ownerState.tab); } catch (_) {}
+  try { if (me && me.id) localStorage.setItem('crmtab:' + me.id, ownerState.tab); } catch (_) {}
   const railKey = isLeadKey(ownerState.tab) ? 'leads' : ownerState.tab;
   $('owner').querySelectorAll('.rail button').forEach((b) => b.classList.toggle('on', b.dataset.stab === railKey));
   const pane = body.parentElement;
@@ -6206,7 +6466,7 @@ async function drawKpi(body) {
   }
 
   let bq = sb.from('batches').select('id, seller_id, size, status, opened_at').gte('opened_at', since);
-  let aq = sb.from('attempts').select('seller_id, lead_id, outcome').gte('attempted_at', since);
+  let aq = sb.from('attempts').select('seller_id, lead_id, outcome').is('voided_at', null).gte('attempted_at', since);
   if (until) { bq = bq.lte('opened_at', until); aq = aq.lte('attempted_at', until); }
 
   const [{ data: batches }, { data: att }, { data: mtg }, { data: states }] = await Promise.all([
@@ -6290,7 +6550,7 @@ async function drawKpi(body) {
     };
   };
 
-  const sellers = ownerState.sellers.filter((s) => s.role_code !== 'owner');
+  const sellers = ownerState.sellers.filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
   const sel = ownerState.kpiSeller || 'all';
   const shown = sellers.filter((s) => sel === 'all' || s.id === sel);
 
@@ -6354,7 +6614,7 @@ async function drawKpi(body) {
         <table class="ktable kpi2">
           <thead><tr>
             <th>البياع</th><th>سحبات</th><th>ليد</th>
-            <th>رد <span class="thsub">(active calls)</span><span class="thsub-s">(calls)</span></th>
+            <th>رد <span class="thsub">(مكالمات فيها رد)</span><span class="thsub-s">(مكالمات)</span></th>
             <th>فولو</th><th>ميتنج</th>
           </tr></thead>
           <tbody>${rows || '<tr><td colspan="6" class="muted">مفيش بيانات</td></tr>'}</tbody>
@@ -6368,7 +6628,7 @@ async function drawKpi(body) {
           </tr></tfoot>
         </table>
       </div>
-      <p class="muted">أعداد مش نسب. سحبات = السحبات اللي اتفتحت في الفترة، ليد = عدد الليدز المختلفة اللي نزلت فيها (الليد اللي اتسحب أكتر من مرة بيتحسب مرة واحدة، عشان كده 7 سحبات مش معناها 70 ليد). رد (active calls) = عدد العملاء اللي ردّوا فعلاً مهما كانت الإجابة. فولو = اللي عليهم ميعاد متابعة. ميتنج = اللي دخلوا ميتنج. الشريط جنب الرد: الأحمر رد ومفيش وراه فولو ولا ميتنج ولا اهتمام مستقبلي، والأخضر وراه واحد منهم.</p>
+      <p class="muted">أعداد مش نسب. سحبات = السحبات اللي اتفتحت في الفترة، ليد = عدد الليدز المختلفة اللي نزلت فيها (الليد اللي اتسحب أكتر من مرة بيتحسب مرة واحدة، عشان كده 7 سحبات مش معناها 70 ليد). رد (مكالمات فيها رد) = عدد العملاء اللي ردّوا فعلاً مهما كانت الإجابة. فولو = اللي عليهم ميعاد متابعة. ميتنج = اللي دخلوا ميتنج. الشريط جنب الرد: الأحمر رد ومفيش وراه فولو ولا ميتنج ولا اهتمام مستقبلي، والأخضر وراه واحد منهم.</p>
     </div>`;
 
   $('kpi-range').addEventListener('change', (e) => {
@@ -6406,7 +6666,7 @@ async function drawAttendance(body) {
   const last = day ? new Date(first) : new Date(today);
   const end = new Date(last); end.setHours(23, 59, 59, 999);
 
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner');
+  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
   const byId = new Map((ownerState.sellers || []).map((s) => [s.id, s]));
 
   const [{ data: cfg }, opRes] = await Promise.all([
@@ -6445,7 +6705,7 @@ async function drawAttendance(body) {
             const late = inMin === null ? null : Math.max(0, inMin - startMin);
             const early = outMin === null ? null : Math.max(0, endMin - outMin);
             return `<tr>
-              <td>${esc(new Date(r.work_day + 'T12:00:00').toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit' }))}</td>
+              <td>${esc(crmWeekDay(r.work_day + 'T12:00:00') + ' ' + crmDay(r.work_day + 'T12:00:00'))}</td>
               <td>${esc(s ? (s.full_name || s.username) : '—')}</td>
               <td>${r.check_in_at ? esc(cairoHHMM(r.check_in_at)) : '<span class="muted">—</span>'}</td>
               <td>${r.check_out_at ? esc(cairoHHMM(r.check_out_at)) : '<span class="chip mini dnc">لسه</span>'}</td>
@@ -6458,7 +6718,7 @@ async function drawAttendance(body) {
         </tbody>
       </table></div>` : '<p class="muted">مفيش تسجيل حضور في المدة دي. السيلز بيسجل من زرار الحضور اللي فوق.</p>');
 
-  const fmtDay = (d) => new Date(d + 'T12:00:00').toLocaleDateString(locale(), { weekday: 'short', day: '2-digit', month: '2-digit' });
+  const fmtDay = (d) => crmWeekDay(d + 'T12:00:00') + ' ' + crmDay(d + 'T12:00:00');
 
   body.innerHTML = `
     <div class="card">
@@ -6533,6 +6793,7 @@ async function drawAttendance(body) {
       </div>
       <div class="actions"><button class="primary small" type="button" id="att-save">حفظ المواعيد</button></div>
     </div>
+
     <div class="card">
       <h2>آخر حركة لكل سيلز</h2>
       <p class="muted">من الحركات المسجلة في النظام (سحب، مكالمة، تغيير حالة، ميتنج) لحد ما التسجيل بالزرار يغني عنها.</p>
@@ -6671,16 +6932,19 @@ async function drawAttendance(body) {
 
 async function drawOverview(body) {
   const week = daysAgo(7);
-  let poolQ = await sb.from('lead_pool').select('id', { count: 'exact', head: true });
-  if (poolQ.error) poolQ = await sb.from('leads').select('id', { count: 'exact', head: true }).is('owner_id', null).eq('is_dnc', false);
+  /* 0612: البول من غير ليدز الاختبار (اللي اسمها بيبدأ بـ QA) */
+  const poolQ = await sb.from('leads').select('id', { count: 'exact', head: true })
+    .is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %');
   const pool = poolQ;
   const [attempts, qualified, meetings, recentOld] = await Promise.all([
-    sb.from('attempts').select('id', { count: 'exact', head: true }).gte('attempted_at', week),
+    sb.from('attempts').select('id', { count: 'exact', head: true }).is('voided_at', null).gte('attempted_at', week),
     sb.from('lead_state').select('lead_id', { count: 'exact', head: true }).eq('status_code', 'qualified'),
     sb.from('meetings').select('id', { count: 'exact', head: true }).gte('scheduled_at', week),
     sb.from('leads').select('id, full_name, phone_e164, project, entered_at').is('owner_id', null).order('entered_at', { ascending: false }).limit(5),
   ]);
-  let recent = await sb.from('lead_pool').select('id, full_name, phone_e164, project, entered_at').order('entered_at', { ascending: false }).limit(5);
+  let recent = await sb.from('leads').select('id, full_name, phone_e164, project, entered_at')
+    .is('owner_id', null).not('full_name', 'ilike', 'QA %')
+    .order('entered_at', { ascending: false }).limit(5);
   if (recent.error) recent = recentOld;
 
   body.innerHTML = `
@@ -6726,7 +6990,7 @@ async function loadLabelsDist() {
 
 async function openLabelDist(labelId, after) {
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
-  const sellers = (ownerState.sellers || []).filter((x) => x.role_code !== 'owner' && x.active !== false);
+  const sellers = (ownerState.sellers || []).filter((x) => x.role_code !== 'owner' && x.role_code !== 'head_of_sales' && x.active !== false);
   const lbl = (ownerState.labels || []).find((x) => x.id === labelId) || { name: '' };
   const { data: row } = await sb.from('labels').select('id, dist_mode, dist_seller_id, auto').eq('id', labelId).maybeSingle();
   const cur = row || {};
@@ -6974,7 +7238,7 @@ function refreshLabelsScreen() {
 
 async function drawLabels(body, refresh) {
   const { data: routing } = await sb.from('routing').select('id, label_id, seller_id, priority, daily_cap, active').order('priority');
-  const sellers = ownerState.sellers.filter((s) => s.role_code !== 'owner');
+  const sellers = ownerState.sellers.filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
   const byId = new Map(ownerState.sellers.map((s) => [s.id, s]));
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   const distMap = await loadLabelsDist();
@@ -7288,6 +7552,9 @@ function normalizePhone(raw) {
 
 function leadAddFields(prefix) {
   const p = prefix || 'nl';
+  /* 0606: الليبل والسيلز بيتخفوا لو مفيش حاجة تختار منها، بدل قايمة فاضية */
+  const addLabels = (ownerState.labels || []);
+  const addSellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
   return `
 
       <div class="row">
@@ -7301,19 +7568,19 @@ function leadAddFields(prefix) {
       <div class="row">
         <div><label for="${p}-type">نوع الوحدة</label><input id="${p}-type" placeholder="شقة / فيلا / مكتب"></div>
         <div><label for="${p}-budget">البادجت</label>
-          <select id="${p}-budget"><option value="">مش محدد</option>${BUDGETS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
+          <select id="${p}-budget"><option value="">${TT('مش محدد')}</option>${BUDGETS.map(([v, t]) => `<option value="${v}">${TT(t)}</option>`).join('')}</select>
         </div>
       </div>
       <div class="row">
         <div><label for="${p}-pay">الدفع</label>
           <select id="${p}-pay"><option value="">مش محدد</option>${PAYS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
         </div>
-        <div><label for="${p}-label">الليبل</label>
-          <select id="${p}-label"><option value="">بدون ليبل</option>${(ownerState.labels || []).map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
-        </div>
+        ${addLabels.length ? `<div><label for="${p}-label">الليبل</label>
+          <select id="${p}-label"><option value="">بدون ليبل</option>${addLabels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
+        </div>` : ''}
       </div>
-      <label for="${p}-seller">السيلز</label>
-      <select id="${p}-seller"><option value="">بدون سيلز</option>${(ownerState.sellers || []).filter((s) => s.role_code !== 'owner').map((s) => `<option value="${s.id}">${esc(s.full_name || s.username || '')}</option>`).join('')}</select>
+      ${addSellers.length ? `<label for="${p}-seller">السيلز</label>
+      <select id="${p}-seller"><option value="">بدون سيلز</option>${addSellers.map((s) => `<option value="${s.id}">${esc(s.full_name || s.username || '')}</option>`).join('')}</select>` : ''}
       <label for="${p}-note">ملاحظة</label>
       <input id="${p}-note" placeholder="اختياري">
       <button class="primary" id="${p}-go">أضف العميل</button>
@@ -7347,8 +7614,8 @@ function leadAddFields(prefix) {
         /* 0593: الرقم اللي عنده نتيجة قبل كده بنوري نتيجته بدل ما نرفضه كتكرار */
         out.hidden = false; out.className = 'msg err';
         out.textContent = code0
-          ? ('الرقم ده موجود بالفعل · نتيجته: ' + stName0 + ' · صاحبه: ' + who)
-          : ('الرقم ده موجود بالفعل كليد جديد · صاحبه: ' + who);
+          ? ('الرقم ده موجود بالفعل · نتيجته: ' + stName0 + ' · صاحب الليد: ' + who)
+          : ('الرقم ده موجود بالفعل كليد جديد · صاحب الليد: ' + who);
         toast('الرقم مكرر', true);
         return;
       }
@@ -7397,7 +7664,8 @@ function leadAddFields(prefix) {
         if (e2) toast(e2.message, true);
       }
 
-      const lbl = document.getElementById(prefix + '-label').value;
+      const lblEl = document.getElementById(prefix + '-label');
+      const lbl = lblEl ? lblEl.value : '';
       if (lbl) {
         await sb.from('lead_labels').insert({ lead_id: made.id, label_id: lbl, added_by: me.id });
         try { await applyLabelDist([made.id], [lbl]); } catch (x) {}
@@ -7654,9 +7922,9 @@ ${leadAddFields('nl')}
     if (n && !isNaN(n)) {
       const m = n > 1000 ? n / 1000000 : n;
       if (m < 5) return ['under_5', null];
-      if (m <= 8) return ['5_8', null];
-      if (m <= 11) return ['8_11', null];
-      if (m <= 13) return ['11_13', null];
+      if (m < 8) return ['5_8', null];
+      if (m < 11) return ['8_11', null];
+      if (m < 13) return ['11_13', null];
       return ['over_13', null];
     }
     return ['other', t];
@@ -8169,7 +8437,8 @@ async function drawDist(body) {
   const { data: ls } = await sb.from('leads')
     .select('id, full_name, phone_e164, project, owner_id, locked_until, attempt_count, is_dnc')
     .eq('owner_id', chosen).order('full_name');
-  const leads = ls || [];
+  /* 0612: ليدز الاختبار (اسمها بيبدأ بـ QA) مش بتظهر في شاشة التوزيع */
+  const leads = (ls || []).filter((l) => !/^QA\s/i.test(l.full_name || ''));
   const ids = leads.map((l) => l.id);
 
   const stateOf = new Map();
@@ -8410,6 +8679,7 @@ async function drawUsers(body) {
                   <select id="ue-role-${u.id}" ${u.id === me.id ? 'disabled' : ''}>
                     <option value="seller" ${u.role_code === 'seller' ? 'selected' : ''}>سيلز</option>
                     <option value="team_lead" ${u.role_code === 'team_lead' ? 'selected' : ''}>تيم ليدر</option>
+                    <option value="head_of_sales" ${u.role_code === 'head_of_sales' ? 'selected' : ''}>هيد أوف سيلز</option>
                     <option value="owner" ${u.role_code === 'owner' ? 'selected' : ''}>مالك</option>
                   </select>
                 </div>
@@ -8711,7 +8981,7 @@ function remindMode(key) {
 }
 
 function popWhen(at) {
-  return new Date(at).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' });
+  return crmDT(at);
 }
 
 function showReminderPopup(opts) {
@@ -8817,7 +9087,7 @@ function nextReminder() {
 
 async function refreshAfterReminderEdit() {
   try {
-    const boss = me.role_code === 'owner' || me.role_code === 'team_lead';
+    const boss = isBossRole();
     if (boss) {
       if (ownerState.tab === 'cal') await paintCal();
       return;
@@ -8833,7 +9103,7 @@ async function openMeetingAt(iso) {
   calState.ym = new Date(dt.getFullYear(), dt.getMonth(), 1);
   calState.day = dt.getDate();
   try {
-    if (me.role_code === 'owner' || me.role_code === 'team_lead') {
+    if (isBossRole()) {
       ownerState.tab = 'cal';
       await renderOwner();
     } else {
@@ -8879,7 +9149,7 @@ async function checkMeetings() {
   const now = new Date();
   const soon = new Date(now.getTime() + 15 * 60000);
   const back = new Date(now.getTime() - 60 * 60000);
-  const boss = me.role_code === 'owner' || me.role_code === 'team_lead';
+  const boss = isBossRole();
 
   let q = sb.from('meetings').select('id, lead_id, seller_id, scheduled_at, note')
     .gte('scheduled_at', back.toISOString())
@@ -9135,7 +9405,7 @@ function notifWhen(iso) {
   if (mins < 60) return 'من ' + mins + ' د';
   const hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   const sameDay = d.toDateString() === new Date().toDateString();
-  return sameDay ? hh : d.toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' }) + ' ' + hh;
+  return sameDay ? hh : crmDay(d) + ' ' + hh;
 }
 
 async function notifOpen(n) {
@@ -9145,7 +9415,7 @@ async function notifOpen(n) {
   const go = n.target_type;
   if (go === 'lead' && n.target_id) {
     sellerState.tab = 'leads'; ownerState.tab = 'batch';
-    if (me.role_code === 'owner' || me.role_code === 'team_lead') { ownerState.leadSub = 'batch'; await renderOwnerBody(); }
+    if (isBossRole()) { ownerState.leadSub = 'batch'; await renderOwnerBody(); }
     else { await loadSellerTab('leads'); }
     setTimeout(() => { const el = document.querySelector('[data-lead="' + n.target_id + '"]'); if (el) { el.click(); el.scrollIntoView({ block: 'center' }); } }, 400);
     return;
@@ -9322,7 +9592,7 @@ async function drawNotifSettings(which, bodyEl) {
 document.addEventListener('click', (e) => {
   const brand = e.target && e.target.closest ? e.target.closest('#brand-home') : null;
   if (!brand || !me) return;
-  if (me.role_code === 'owner' || me.role_code === 'team_lead') {
+  if (isBossRole()) {
     ownerState.tab = 'leads';
     renderOwnerBody();
   } else {

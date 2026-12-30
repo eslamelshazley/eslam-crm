@@ -5319,84 +5319,29 @@ function chunkIds(arr, n) {
 
 async function drawLeadsAdminBatch(body) {
   const people = leadScopePeople();
-  const ids = people.map((p) => p.id);
   const names = new Map(people.map((p) => [p.id, p.full_name || p.username || '']));
   /* LLD-816: the limit is the owner's setting, not a constant on the screen */
   const { data: bcfg } = await sb.from('settings').select('batch_age_alert_hours').eq('id', 1).maybeSingle();
   const ageH = (bcfg && bcfg.batch_age_alert_hours) || 48;
-  let rowsB = [];
-  if (ids.length) {
-    const { data } = await sb.from('batches')
-      .select('id, seller_id, size, opened_at, closed_at, status')
-      .in('seller_id', ids)
-      .order('opened_at', { ascending: false }).limit(adminCap.batches);
-    rowsB = data || [];
-  }
-  const counts = new Map();
-  const batchLeadIds = new Set();
-  if (rowsB.length) {
-    for (const part of chunkIds(rowsB.map((b) => b.id), 100)) {
-      const { data: links } = await sb.from('batch_leads').select('batch_id, lead_id, closed_at').in('batch_id', part);
-      (links || []).forEach((l) => {
-        const c = counts.get(l.batch_id) || { total: 0, left: 0, leads: new Set(), closed: new Set(), open: new Set() };
-        c.total++;
-        c.leads.add(l.lead_id);
-        batchLeadIds.add(l.lead_id);
-        if (!l.closed_at) { c.left++; c.open.add(l.lead_id); } else c.closed.add(l.lead_id);
-        counts.set(l.batch_id, c);
-      });
-    }
-  }
-  /* LLD-505: the pool figure is the batch's leads joined to suppression and lead_state, so a
-     blocked number and a lead that already carries a result are not counted as still there. */
-  const notPool = new Set();
-  {
-    const leadIds = Array.from(batchLeadIds);
-    const phoneOf = new Map();
-    for (let i = 0; i < leadIds.length; i += 100) {
-      const part = leadIds.slice(i, i + 100);
-      const [{ data: ls }, { data: sts }] = await Promise.all([
-        sb.from('leads').select('id, phone_e164, is_dnc').in('id', part),
-        sb.from('lead_state').select('lead_id, status_code').in('lead_id', part),
-      ]);
-      (ls || []).forEach((l) => { phoneOf.set(l.id, l.phone_e164 || ''); if (l.is_dnc) notPool.add(l.id); });
-      (sts || []).forEach((s) => { if (s.status_code && s.status_code !== 'new') notPool.add(s.lead_id); });
-    }
-    const phones = Array.from(new Set(Array.from(phoneOf.values()).filter(Boolean)));
-    const blockedPhones = new Set();
-    for (let i = 0; i < phones.length; i += 100) {
-      const { data: sup } = await sb.from('suppression').select('phone_e164').in('phone_e164', phones.slice(i, i + 100));
-      (sup || []).forEach((x) => blockedPhones.add(x.phone_e164));
-    }
-    phoneOf.forEach((ph, id) => { if (ph && blockedPhones.has(ph)) notPool.add(id); });
-  }
-  /* LLD-815: worked is a lead with a result or a non-voided attempt in this batch; left is the rest */
-  const touched = new Map();
-  if (rowsB.length) {
-    for (const part of chunkIds(rowsB.map((b) => b.id), 100)) {
-      const { data: at } = await sb.from('attempts').select('batch_id, lead_id, voided_at').in('batch_id', part);
-      (at || []).forEach((a) => {
-        if (a.voided_at) return;
-        const s = touched.get(a.batch_id) || new Set();
-        s.add(a.lead_id);
-        touched.set(a.batch_id, s);
-      });
-    }
-  }
+  /* LLD-505 / LLD-815: one call carries the batches with their worked and left figures, so the
+     joins to suppression, lead_state and attempts happen once, in the database, and the screen
+     does not count them a second time. The columns map one to one: size from batches.size,
+     worked and left already carrying the joins. */
+  const { data: page, error } = await sb.rpc('crm_lead_page', {
+    p_tab: 'batches',
+    p_scope: isCompanyWide() ? 'company' : 'team',
+  });
+  const rowsB = (page && Array.isArray(page.rows)) ? page.rows : [];
+
   const rowsHtml = rowsB.map((b) => {
-    const c = counts.get(b.id) || { total: 0, left: 0, leads: new Set(), closed: new Set() };
-    const hit = touched.get(b.id) || new Set();
-    const workedN = [...c.leads].filter((id) => c.closed.has(id) || hit.has(id)).length;
-    const leftN = [...c.open].filter((id) => !notPool.has(id)).length;
-    const isOpen = b.status !== 'closed';
+    const isOpen = (b.state || '') !== 'closed';
     const hoursOpen = b.opened_at ? (Date.now() - new Date(b.opened_at).getTime()) / 3600000 : 0;
     const tooOld = isOpen && hoursOpen > ageH;
-    return `<tr data-ref="${esc(b.id)}" data-act="expand-batch">
-      <td class="dname" data-t="batch-seller"><b>${esc(names.get(b.seller_id) || '—')}</b></td>
+    return `<tr data-ref="${esc(b.batch_id)}" data-act="expand-batch">
+      <td class="dname" data-t="batch-seller"><b>${esc(b.seller_name || names.get(b.seller_id) || '—')}</b></td>
       <td class="num" data-t="batch-size">${b.size || 0}</td>
-      <td class="num">${c.total}</td>
-      <td class="num" data-t="batch-worked">${workedN}</td>
-      <td class="num" data-t="batch-left">${leftN}</td>
+      <td class="num" data-t="batch-worked">${b.worked || 0}</td>
+      <td class="num" data-t="batch-left">${b.left || 0}</td>
       <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
       <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>
@@ -5405,12 +5350,12 @@ async function drawLeadsAdminBatch(body) {
 
   body.innerHTML = `<div class="card" data-sub="batches">
     <h2>الباتش</h2>
-    <p class="muted">السحبات في نطاقك: الحجم، وعدد الليدز اللي فيها، وفاضل كام لسه مفتوح، وحالة كل سحبة.</p>
-    ${rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
+    <p class="muted">السحبات في نطاقك: الحجم، والليدز اللي اشتغل عليها، وفاضل كام لسه، وحالة كل سحبة.</p>
+    ${error ? `<p class="msg err">${esc(error.message)}</p>` : (rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>السيلز</th><th>الحجم</th><th>الليدز</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
+        <thead><tr><th>السيلز</th><th>الحجم</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
-      : '<p class="muted">مفيش سحبات</p>'}
+      : '<p class="muted">مفيش سحبات</p>')}
     ${moreRowsHtml('batches', rowsB.length)}
   </div>`;
 
@@ -5421,10 +5366,10 @@ async function drawLeadsAdminBatch(body) {
     if (next && next.classList.contains('batch-expand')) { next.remove(); return; }
     const det = document.createElement('tr');
     det.className = 'batch-expand';
-    det.innerHTML = `<td colspan="8" class="muted">بيجيب ليدز السحبة…</td>`;
+    det.innerHTML = `<td colspan="7" class="muted">بيجيب ليدز السحبة…</td>`;
     row.after(det);
-    const { data: links, error } = await sb.from('batch_leads').select('lead_id, closed_at').eq('batch_id', id);
-    if (error) { det.innerHTML = `<td colspan="8" class="msg err">${esc(error.message)}</td>`; return; }
+    const { data: links, error: lerr } = await sb.from('batch_leads').select('lead_id, closed_at').eq('batch_id', id);
+    if (lerr) { det.innerHTML = `<td colspan="7" class="msg err">${esc(lerr.message)}</td>`; return; }
     const lids = (links || []).map((x) => x.lead_id);
     let leads = [];
     for (const part of chunkIds(lids, 100)) {
@@ -5433,7 +5378,7 @@ async function drawLeadsAdminBatch(body) {
     }
     const byId = new Map(leads.map((l) => [l.id, l]));
     const closed = new Set((links || []).filter((x) => x.closed_at).map((x) => x.lead_id));
-    det.innerHTML = `<td colspan="8">${lids.length
+    det.innerHTML = `<td colspan="7">${lids.length
       ? `<ul class="plain">${lids.map((lid) => {
         const l = byId.get(lid) || {};
         return `<li class="item" data-lead="${esc(lid)}"><b>${esc(l.full_name || 'بدون اسم')}</b> · ${esc(l.phone_e164 || '')}${closed.has(lid) ? '' : ' · <span class="chip mini">مفتوح</span>'}</li>`;

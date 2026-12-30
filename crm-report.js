@@ -1060,9 +1060,52 @@
     return daysAgo(30);
   }
 
+  /* LLD-1302: one figure, one function. This screen reads the same crm_kpi_seller
+     the company screen reads, with the team scope, so a seller's row is the
+     function's answer on both screens; only the columns the function does not
+     carry - the pulled count and the two follow-up counts - come from this
+     screen's own read. A database without the function answers null here and the
+     whole row falls back to that read, which is what it always did. */
+  async function teamKpiFromFunction(sinceIso, untilIso) {
+    try {
+      var r = await sb.rpc('crm_kpi_seller', {
+        p_from: sinceIso,
+        p_to: untilIso || new Date().toISOString(),
+        p_scope: 'team',
+        p_id: null
+      });
+      if (r.error) return null;
+      var d = r.data || {};
+      if (!d.rows) return null;
+      return { rows: d.rows, pool: (d.pool && d.pool.size) || null };
+    } catch (e) { return null; }
+  }
+
   async function htmlTeam() {
     var since = rangeSince(S.teamRange);
-    var k = await loadTeamKpi(since, null);
+    var local = await loadTeamKpi(since, null);
+    var fn = await teamKpiFromFunction(since, null);
+    var k = local;
+    if (fn && fn.rows && fn.rows.length) {
+      var extra = {};
+      (local.rows || []).forEach(function (x) { extra[x.id] = x; });
+      k = {
+        rows: fn.rows.map(function (r) {
+          var x = extra[r.seller_id] || {};
+          return {
+            id: r.seller_id, name: r.full_name || x.name || '', active: r.state === 'active',
+            batches: r.batches || 0, pulled: x.pulled || 0,
+            calls: r.calls || 0, leads: r.leads || 0, answered: r.answered || 0,
+            qualified: r.qualified || 0, fu: r.followups || 0,
+            follow: x.follow || 0, late: x.late || 0,
+            meetings: r.meetings || 0, open: r.open_batch_leads || 0
+          };
+        }),
+        pool: fn.pool === null ? local.pool : fn.pool,
+        attemptCapped: local.attemptCapped,
+        fupCapped: local.fupCapped
+      };
+    }
     /* O-KPI-05: the team row carries the same [data-col] keys as the company
        screen's seller row, plus [data-t="seller-state"] on the state cell and
        [data-t="open-batch-leads"] on the open count, so the same seller reads

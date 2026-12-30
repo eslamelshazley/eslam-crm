@@ -7992,17 +7992,17 @@ async function drawRequests(which, body) {
       <p class="muted">مين طلب بيانات صاحب وحدة، امتى، ومين وافق أو رفض.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-list="mine">
       <h2>طلباتي (${mine.length})</h2>
       ${mine.length ? `<ul class="plain">${mine.map((r) => item(r, false)).join('')}</ul>` : '<p class="muted">مفيش طلبات عملتها.</p>'}
     </div>
 
-    <div class="card">
+    <div class="card" data-list="waiting">
       <h2>مستنية ردك (${waiting.length})</h2>
       ${waiting.length ? `<ul class="plain">${waiting.map((r) => item(r, true)).join('')}</ul>` : '<p class="muted">مفيش طلبات مستنية ردك.</p>'}
     </div>
 
-    <div class="card">
+    <div class="card" data-list="answered">
       <h2>اللي اترد عليها (${answered.length})</h2>
       ${answered.length ? `<ul class="plain">${answered.map((r) => item(r, false)).join('')}</ul>` : '<p class="muted">مفيش طلبات اترد عليها.</p>'}
     </div>`);

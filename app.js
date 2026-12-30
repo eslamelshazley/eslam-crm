@@ -1858,6 +1858,8 @@ function drawList(hostEl, opts) {
     <div class="lrow${rowClass}" data-testid="lead-row" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}" data-search="${esc([l.full_name, l.phone_e164, l.project, l.camp].filter(Boolean).join(' '))}">
       <div class="lcell lname" data-open="${i}">
         <b>${esc(l.full_name || 'بدون اسم')}</b>
+        ${l.project ? `<span class="chip mini" data-t="row-project">${esc(l.project)}</span>` : ''}
+        <span class="chip mini" data-t="attempt-count" title="${esc(tr('عدد المحاولات'))}">${esc(tr('محاولات') + ' ×' + (l.attempt_count || 0))}</span>
         ${tab === 'follow' && s.callback_at ? `<span class="when">${esc(fmtDate(s.callback_at))}${new Date(s.callback_at).getTime() > Date.now() ? '' : cdHtml(s.callback_at)}</span>` : ''}
         ${tab === 'meet' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}${cdHtml(l.meeting_at)}</span>` : ''}
         ${tab === 'done' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}</span>` : ''}

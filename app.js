@@ -5203,7 +5203,7 @@ async function drawLeadsAdminFollow(body) {
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(l.owner_id) || '—')}</td>
       <td>${esc(l.project || '—')}</td>
-      <td>${st.callback_at ? `<span class="chip mini${late ? ' dnc' : ' ok'}" data-chip="${late ? 'late' : 'due'}">${esc(fmtDate(st.callback_at))}${late ? ' · ' + esc(cdText(st.callback_at)) : ''}</span>` : '—'}</td>
+      <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(cdText(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
       <td>${esc(stName(st.status_code))}</td>
     </tr>`;

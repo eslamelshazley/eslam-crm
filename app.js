@@ -808,7 +808,7 @@ const DOWN_OPTS = [['', 'مش محدد'], ['10', '10%'], ['15', '15%'], ['20', '
 
 function rail(items, active) {
   const railOn = isLeadKey(active) ? 'leads' : active;
-  return `<nav class="rail">${items.map(([k, ico, lbl]) => `
+  return `<nav class="rail" data-testid="rail">${items.map(([k, ico, lbl]) => `
     <button type="button" data-stab="${k}" class="${k === railOn ? 'on' : ''}">
       <span class="ico">${ICONS[ico] || ''}</span><span class="lbl">${lbl}</span>
     </button>`).join('')}</nav>`;
@@ -1662,7 +1662,7 @@ function drawList(hostEl, opts) {
     }).join('');
     const isMeet = code === 'meeting_set';
     return `
-    <div class="lrow${rowClass}" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}" data-search="${esc([l.full_name, l.phone_e164, l.project, l.camp].filter(Boolean).join(' '))}">
+    <div class="lrow${rowClass}" data-testid="lead-row" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}" data-search="${esc([l.full_name, l.phone_e164, l.project, l.camp].filter(Boolean).join(' '))}">
       <div class="lcell lname" data-open="${i}">
         <b>${esc(l.full_name || 'بدون اسم')}</b>
         ${tab === 'follow' && s.callback_at ? `<span class="when">${esc(fmtDate(s.callback_at))}${cdHtml(s.callback_at)}</span>` : ''}
@@ -4497,7 +4497,7 @@ async function loadDataRows() {
       <div class="dbar">
         <div class="tag"><b>${total}</b> نتيجة</div>
         <button class="ghost" id="d-cols">الأعمدة</button>
-        <button class="ghost" id="d-csv">تصدير CSV</button>
+        <button class="ghost" id="d-csv" data-testid="export">تصدير CSV</button>
         <select id="d-sort" data-testid="sort" class="dsort">
           <option value="entered_at" ${dataState.sort === 'entered_at' ? 'selected' : ''}>الأحدث دخول</option>
           <option value="last_attempt_at" ${dataState.sort === 'last_attempt_at' ? 'selected' : ''}>آخر مكالمة</option>
@@ -7511,7 +7511,7 @@ async function drawAttendance(body) {
       </div>
       <div class="actions">
         <button class="ghost small" type="button" id="op-geo">حدد من موقعي</button>
-        <button class="primary small" type="button" id="op-save">${editing ? 'حفظ التعديل' : 'إضافة النقطة'}</button>
+        <button class="primary small" type="button" id="op-save" data-testid="office-save">${editing ? 'حفظ التعديل' : 'إضافة النقطة'}</button>
         ${editing ? '<button class="ghost small" type="button" id="op-cancel">إلغاء</button>' : ''}
       </div>
       <p class="muted">${officeState.points.length ? officeState.points.filter((p) => p.active).length + ' نقطة شغالة من ' + officeState.points.length + '.' : ''}</p>

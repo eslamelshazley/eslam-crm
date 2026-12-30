@@ -12,10 +12,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Leads CRM">
-  <script>window.CRM_BUILD="20261230-0645";</script>
+  <script>window.CRM_BUILD="20261230-0646";</script>
   <script>try{var t=localStorage.getItem("crm_theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var mm=document.querySelector('meta[name="theme-color"]');if(mm)mm.setAttribute("content","#181d1b");}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261230-0645">
-  <link rel="stylesheet" href="vendor-leaflet.css?v=20261230-0645">
+  <link rel="stylesheet" href="styles.css?v=20261230-0646">
+  <link rel="stylesheet" href="vendor-leaflet.css?v=20261230-0646">
 </head>
 <body>
   <span id="build-stamp" hidden></span>
@@ -35,27 +35,27 @@
 
       <div class="top-right">
         <button id="punch" class="punch" type="button" hidden>تسجيل حضور</button>
-        <button id="bell-btn" class="icon-btn" type="button" aria-label="الريكوستات">
+        <button id="bell-btn" class="icon-btn" type="button" aria-label="الريكوستات" data-testid="notif-bell">
           <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1112 0c0 5 1.8 6.5 1.8 6.5H4.2S6 14 6 9z"/><path d="M10 19a2 2 0 004 0"/></svg>
           <span id="bell-badge" class="bell-badge" hidden></span>
         </button>
-        <button id="lang-toggle" class="lang-pill" type="button">EN</button>
+        <button id="lang-toggle" class="lang-pill" type="button" data-testid="lang-toggle">EN</button>
         <div class="me-wrap">
-          <button id="me-btn" class="me" type="button" aria-label="حسابي">
+          <button id="me-btn" class="me" type="button" aria-label="حسابي" data-testid="avatar-menu">
             <span id="me-av" class="av" aria-hidden="true">E</span>
             <span id="who-name" class="me-name"></span>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </button>
           <div id="me-menu" class="me-menu" hidden>
             <button id="myacct" class="link" type="button" hidden>حسابي</button>
-            <button id="logout" class="link" type="button" hidden>خروج</button>
+            <button id="logout" class="link" type="button" hidden data-testid="menu-logout">خروج</button>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main id="app">
+  <main id="app" data-testid="screen-root">
     <section id="login" class="card">
       <div class="login-lang"><button id="lang-toggle-login" class="lang-pill" type="button">EN</button></div>
       <h1>ادخل</h1>
@@ -66,9 +66,9 @@
         <label for="password">الباسورد</label>
         <div class="pw-wrap">
           <input id="password" type="password" autocomplete="current-password" required>
-          <button type="button" id="pw-eye" class="pw-eye" aria-label="اظهر الباسورد">👁</button>
+          <button type="button" id="pw-eye" class="pw-eye" aria-label="اظهر الباسورد" data-testid="auth-eye">👁</button>
         </div>
-        <button class="primary" type="submit">دخول</button>
+        <button class="primary" type="submit" data-testid="auth-submit">دخول</button>
       </form>
       <p id="login-msg" class="msg err" hidden></p>
     </section>
@@ -102,13 +102,13 @@
     } catch (e) {}
   })();
   </script>
-  <script src="vendor-supabase.js?v=20261230-0645"></script>
-  <script src="config.js?v=20261230-0645"></script>
-  <script src="vendor-leaflet.js?v=20261230-0645"></script>
-  <script src="vendor-xlsx.js?v=20261230-0645"></script>
-  <script src="i18n.js?v=20261230-0645"></script>
-  <script type="module" src="app.js?v=20261230-0645"></script>
-  <script src="crm-freelancers.js?v=20261230-0645"></script>
+  <script src="vendor-supabase.js?v=20261230-0646"></script>
+  <script src="config.js?v=20261230-0646"></script>
+  <script src="vendor-leaflet.js?v=20261230-0646"></script>
+  <script src="vendor-xlsx.js?v=20261230-0646"></script>
+  <script src="i18n.js?v=20261230-0646"></script>
+  <script type="module" src="app.js?v=20261230-0646"></script>
+  <script src="crm-freelancers.js?v=20261230-0646"></script>
   <script>
   (function(){
     var b=document.getElementById('pw-eye'), i=document.getElementById('password');

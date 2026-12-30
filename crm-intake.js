@@ -1134,7 +1134,7 @@
       var capped = leadsR.capped || attR.capped || meetR.capped || saleR.capped;
       var p100 = function (v) { return v === null ? '—' : (Math.round(v * 10) / 10) + '%'; };
       out.innerHTML = rows.length
-        ? '<div class="dtable-wrap"><table class="dtable" data-t="source-rank" data-testid="intake-perf-table"><thead><tr>' +
+        ? '<div class="dtable-wrap" data-t="list-report"><table class="dtable" data-t="source-rank" data-testid="intake-perf-table"><thead><tr>' +
             '<th>' + T('اللستة') + '</th><th>' + T('البائع') + '</th><th>' + T('السعر') + '</th>' +
             '<th>' + T('ليدز') + '</th><th>' + T('اتصل') + '</th><th>' + T('رد') + '</th>' +
             '<th>' + T('ميتنج') + '</th><th>' + T('ميتنج اتعمل') + '</th><th>' + T('بيعات') + '</th>' +

@@ -5,9 +5,11 @@ The CRM as 8 high-level features. Under each one are its sub-features, and under
 - Build: `20261230-0605` (the source in `crm-src-0605`, and the build the live app reports).
 - App: https://eslam-crm.vercel.app · walked live as `qa` (seller) and `hos` (head of sales).
 - Owner-only screens (overview, import, users, distribution, attendance) were read from the build source, not walked live, because no owner account was provided.
-- 8 high-level features, 107 sub-features in 20 areas, 164 requirements: 17 sub-features covered, 11 partial, 79 uncovered.
+- 8 high-level features, 111 sub-features in 20 areas, 170 requirements: 17 sub-features covered, 11 partial, 83 uncovered.
 
 The same requirements are in `requirements.json`, one object per requirement with its sub-feature code, its high-level feature and its acceptance condition, for writing cases from.
+
+Four sub-features were added on 30 December 2026 from operating rules the owner stated: `S-PIPE-15` to `S-PIPE-18`. They are marked **(new)**, they are the only new codes, and nothing before them was renumbered. They describe the rule to build and test; they are not yet checked against the running app.
 
 Roles: **S** seller, **T** team lead, **H** head of sales, **O** owner.
 
@@ -18,7 +20,7 @@ Coverage: **covered** = a case asserts it; **partial** = a case touches it but n
 | | High-level feature | Sub-features | Requirements | Covered | Partial | Uncovered |
 | --- | --- | --- | --- | --- | --- | --- |
 | **H1** | Access and the shell | 16 | 24 | 5 | 0 | 11 |
-| **H2** | Working the pipeline | 33 | 52 | 10 | 9 | 14 |
+| **H2** | Working the pipeline | 37 | 58 | 10 | 9 | 18 |
 | **H3** | Calendar and notifications | 11 | 15 | 1 | 1 | 9 |
 | **H4** | Resale and team coordination | 12 | 16 | 0 | 0 | 12 |
 | **H5** | Labels, knowledge and tools | 7 | 11 | 0 | 1 | 6 |
@@ -26,7 +28,7 @@ Coverage: **covered** = a case asserts it; **partial** = a case touches it but n
 | **H7** | Lead intake and distribution | 6 | 10 | 0 | 0 | 6 |
 | **H8** | People and attendance | 8 | 13 | 0 | 0 | 8 |
 
-## undefined · undefined
+## H1 · Access and the shell
 
 Signing in, roles, language, and the frame every screen sits in. 16 sub-features, 24 requirements.
 
@@ -83,9 +85,9 @@ Signing in, roles, language, and the frame every screen sits in. 16 sub-features
 | `A-SHELL-08.R1` | `A-SHELL-08` Screen crash recovery | Catch a screen-level failure, tell the user, and land them on the pipeline tab. | A thrown error in a tab leaves the rail usable and shows the toast. |
 | `A-SHELL-09.R1` | `A-SHELL-09` Drafts never lose typed work | Store a draft per user, screen and field as it is typed, and restore it on redraw. | A note typed on one lead is still there after opening another lead and coming back. |
 
-## undefined · undefined
+## H2 · Working the pipeline
 
-Drawing a batch, calling a lead, recording a result, following it up. 33 sub-features, 52 requirements.
+Drawing a batch, calling a lead, recording a result, following it up. 37 sub-features, 58 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,6 +105,10 @@ Drawing a batch, calling a lead, recording a result, following it up. 33 sub-fea
 | Meeting tab | `S-PIPE-12` | S | «الميتنج» lists the seller's leads whose result is «الالتزام بالميتنج», ordered by meeting time. Done = a lead saved as a meeting is here, soonest meeting first. | 05-tabs | `tests/05-tabs.spec.ts` | partial |
 | Held-meetings tab | `S-PIPE-13` | S | «ميتنج تم» lists the meetings the seller has marked as held, newest first, with the meeting details. Done = ticking «الميتنج تم» moves the lead here. | none | none | uncovered |
 | Add a client from the pipeline | `S-PIPE-14` | S, T, H, O | «+ إضافة عميل» opens the same add form from any pipeline tab; a new lead lands in the list straight away. Done = the lead is in the list, opens, and takes a result with no reload; a duplicate phone is reported. | 03-batch | `tests/03-batch.spec.ts` | covered |
+| Where a lead goes after a result **(new)** * | `S-PIPE-15` | S | A result decides whether the lead stays in the seller's own pool or goes back to the general pool: follow-up, meeting and future interest keep it with the seller, and every other result releases it. | none | none | uncovered |
+| Batch size is fixed at 10 **(new)** * | `S-PIPE-16` | S, T | A pull hands the seller 10 leads. The size is a fixed rule, not a setting, and a team lead cannot change it. | none | none | uncovered |
+| A batch closes only when every lead has a result **(new)** * | `S-PIPE-17` | S | Closing is blocked while any lead in the batch is still without a result, and the seller is told which leads are left. | none | none | uncovered |
+| A no-answer lead goes back to the pool **(new)** * | `S-PIPE-18` | S | A lead marked «مردش» returns to the general pool as a new lead, and the same seller can pull it again. | none | none | uncovered |
 | Open and collapse the lead panel | `S-LEAD-01` | S | Clicking a lead name opens its panel under the row; only one is open at a time. Done = the panel shows the lead's stored result and fields, and clicking the name again closes it. | 02-results (opened by every case) | `tests/02-results.spec.ts` | covered |
 | Result: جديد | `S-LEAD-02` | S | The default result; the panel shows only the note and save. Done = picking «جديد» hides every rich box and keeps the note. | 02-results | `tests/02-results.spec.ts` | covered |
 | Result: مش مهتم * | `S-LEAD-03` | S | A refusal; note only, and saving it blocks the number (DND) automatically. Done = the field set is note-only and the lead ends up on the DND list. | 02-results (field set) | `tests/02-results.spec.ts` | partial |
@@ -130,6 +136,14 @@ Drawing a batch, calling a lead, recording a result, following it up. 33 sub-fea
 \* `S-PIPE-10`: 05-tabs proves the tab opens; the note save is untested.
 
 \* `S-PIPE-11`: 05-tabs covers the open; the ordering is untested.
+
+\* `S-PIPE-15`: New on 30 December 2026: an operating rule the owner stated. Not yet checked against the build source or the live app, so treat it as the rule to build and test, not as a description of what runs today.
+
+\* `S-PIPE-16`: New on 30 December 2026: an operating rule the owner stated. Not yet checked against the build source or the live app, so treat it as the rule to build and test, not as a description of what runs today.
+
+\* `S-PIPE-17`: New on 30 December 2026: an operating rule the owner stated. Not yet checked against the build source or the live app, so treat it as the rule to build and test, not as a description of what runs today.
+
+\* `S-PIPE-18`: New on 30 December 2026: an operating rule the owner stated. Not yet checked against the build source or the live app, so treat it as the rule to build and test, not as a description of what runs today.
 
 \* `S-LEAD-03`: The field set is covered; the automatic DND is not asserted.
 
@@ -168,6 +182,12 @@ Drawing a batch, calling a lead, recording a result, following it up. 33 sub-fea
 | `S-PIPE-13.R1` | `S-PIPE-13` Held-meetings tab | List the seller's meetings with held = true, newest first, one row per lead. | A meeting marked held shows in the tab with its details and result. |
 | `S-PIPE-14.R1` | `S-PIPE-14` Add a client from the pipeline | Create a lead from the popup with name and phone required, and put it in the list at once. | The new lead's row is visible without a reload and its panel opens. |
 | `S-PIPE-14.R2` | `S-PIPE-14` Add a client from the pipeline | Refuse a phone that already exists and say «موجود بالفعل». | Re-adding the same phone keeps the popup open with that message and creates nothing. |
+| `S-PIPE-15.R1` | `S-PIPE-15` Where a lead goes after a result | Keep the lead with the seller when the saved result is follow-up (interested), meeting commitment (meeting_set) or future interest (future_potential). | After saving one of those three, the lead is still in the seller's own tabs and is not in the general pool. |
+| `S-PIPE-15.R2` | `S-PIPE-15` Where a lead goes after a result | Release the lead to the general pool when the saved result is any other one. | After saving جديد, رقم غلط, مش مهتم, بروكر or ريسيل, the lead is no longer the seller's and can be pulled by someone else. |
+| `S-PIPE-16.R1` | `S-PIPE-16` Batch size is fixed at 10 | Give a seller exactly 10 leads per pull, and give no screen or call that changes the size for a team lead or a seller. | A pull opens a batch of 10; a team lead finds no control that changes it, and a request to change it is refused. |
+| `S-PIPE-17.R1` | `S-PIPE-17` A batch closes only when every lead has a result | Refuse to close a batch that still holds a lead with no result, and name the leads still open. | With one lead left on جديد the close is refused and the message points at that lead; once it has a result the close goes through. |
+| `S-PIPE-18.R1` | `S-PIPE-18` A no-answer lead goes back to the pool | Return a no-answer lead to the general pool with its result back at جديد and no owner. | After «مردش» the lead is unassigned and its result reads جديد. |
+| `S-PIPE-18.R2` | `S-PIPE-18` A no-answer lead goes back to the pool | Let the same seller pull a lead they already marked as no-answer. | The returned lead can land in that seller's next batch. |
 | `S-LEAD-01.R1` | `S-LEAD-01` Open and collapse the lead panel | Open one panel at a time and paint the boxes for the lead's stored result. | Opening a second lead closes the first and shows the second's own fields. |
 | `S-LEAD-02.R1` | `S-LEAD-02` Result: جديد | Show only the note box and the DND tick for «جديد». | Budget, payment, type, area, CIL, callback and meeting boxes are hidden. |
 | `S-LEAD-03.R1` | `S-LEAD-03` Result: مش مهتم | Show the note box only, and set is_dnc with the status name as the reason on save. | After saving, the row carries the DND chip and the lead is excluded from pulls. |
@@ -199,7 +219,7 @@ Drawing a batch, calling a lead, recording a result, following it up. 33 sub-fea
 | `S-LEAD-19.R1` | `S-LEAD-19` Labels on a lead (managers only) | Let a boss add and remove labels on any visible lead and repaint its chips. | The new chips show on the row without a reload. |
 | `S-LEAD-19.R2` | `S-LEAD-19` Labels on a lead (managers only) | Refuse label editing for a seller with «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس». | A seller sees no add button and the refusal if forced. |
 
-## undefined · undefined
+## H3 · Calendar and notifications
 
 What is due and when, and how the app tells you about it. 11 sub-features, 15 requirements.
 
@@ -240,7 +260,7 @@ What is due and when, and how the app tells you about it. 11 sub-features, 15 re
 | `S-NOTIF-04.R2` | `S-NOTIF-04` Turn on phone notifications | Explain the unsupported-browser, denied-permission and not-configured cases instead of failing silently. | Each case shows its own message. |
 | `S-NOTIF-05.R1` | `S-NOTIF-05` Due reminders | Pop a reminder at the event time, once per event, with snooze and dismiss. | A snoozed reminder returns at the snooze time and a dismissed one does not. |
 
-## undefined · undefined
+## H4 · Resale and team coordination
 
 Units for sale, requests between people, messages to the team. 12 sub-features, 16 requirements.
 
@@ -280,7 +300,7 @@ Units for sale, requests between people, messages to the team. 12 sub-features, 
 | `S-BCAST-02.R1` | `S-BCAST-02` Broadcast history and read receipts | Show the sender each broadcast and which recipients have read it. | A recipient who opens the message appears as read. |
 | `S-BCAST-03.R1` | `S-BCAST-03` Broadcast badge | Badge the broadcasts tab with the unread count for this user. | Reading the broadcast removes the badge. |
 
-## undefined · undefined
+## H5 · Labels, knowledge and tools
 
 Tagging leads, the project reference, the ROI calculator. 7 sub-features, 11 requirements.
 
@@ -313,7 +333,7 @@ Tagging leads, the project reference, the ROI calculator. 7 sub-features, 11 req
 | `S-LABEL-03.R1` | `S-LABEL-03` Label distribution to sellers | Save a share per seller for a label and route new leads by those shares. | With 60/40, ten leads split six and four. |
 | `S-LABEL-03.R2` | `S-LABEL-03` Label distribution to sellers | Refuse shares that do not add up, or renormalise them explicitly. | A 100% total is required and the screen says so. |
 
-## undefined · undefined
+## H6 · Management views and reporting
 
 The pipeline, the numbers and the data table for managers. 14 sub-features, 23 requirements.
 
@@ -362,7 +382,7 @@ The pipeline, the numbers and the data table for managers. 14 sub-features, 23 r
 | `O-DATA-04.R3` | `O-DATA-04` CSV export | Leave voided attempts out of the exported counts. | The attempts column matches the panel's count. |
 | `O-DATA-05.R1` | `O-DATA-05` Label a lead from the data table | Add a label to a lead from the data row and repaint the row. | The chosen label appears on the row without a reload. |
 
-## undefined · undefined
+## H7 · Lead intake and distribution
 
 Getting leads in and handing them to sellers. 6 sub-features, 10 requirements.
 
@@ -390,7 +410,7 @@ Getting leads in and handing them to sellers. 6 sub-features, 10 requirements.
 | `O-DIST-02.R1` | `O-DIST-02` Route to a seller or return to the pool | Assign the selected leads to the chosen seller in one action. | The seller sees them at their next load and the unassigned count drops. |
 | `O-DIST-02.R2` | `O-DIST-02` Route to a seller or return to the pool | Return selected leads to the pool, clearing the owner and notifying the previous seller. | A returned lead shows as unassigned and the seller gets the «ليد اتسحب منك» notification. |
 
-## undefined · undefined
+## H8 · People and attendance
 
 Accounts, roles, the org chart and the working day. 8 sub-features, 13 requirements.
 

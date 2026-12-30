@@ -6411,8 +6411,176 @@ async function drawKnowledgeNode(body, nodeKey, nodeTitle) {
   });
 }
 
-const TOOLS_TABS = [['roi', 'ROI']];
+const TOOLS_TABS = [['roi', 'ROI'], ['backup', 'النسخ الاحتياطي']];
 const toolsState = { key: 'roi' };
+
+/* 0649: O-OPS — النسخ الاحتياطي واختبار الاسترجاع. النص الصادق:
+   التصدير بيكتب ملف JSON بعدد صفوف وبصمة، وكل تصدير بيتسجل في backup_jobs،
+   واختبار الاسترجاع بيقرا ملف ويتحقق من شكله ويقول هيرجّع إيه — ومابيكتبش أي حاجة.
+   اللي مش داخل التصدير: auth.users وملفات التخزين (الباكِتس مش صفوف). */
+const BACKUP_TABLES = ['leads','lead_state','lead_events','attempts','meetings','batches','batch_leads',
+  'labels','routing','lists','profiles','settings','notification_settings','suppression','requests',
+  'broadcasts','broadcast_recipients','deals','resale_units','office_points','attendance','roleplays'];
+
+function backupCoverNote() {
+  return 'مش داخل التصدير: auth.users (مش متاح من الـ API) وملفات التخزين (الباكِتس مش صفوف).';
+}
+
+async function drawBackup(holder) {
+  if (!me || me.role_code !== 'owner') {
+    holder.innerHTML = `<div class="card"><p class="muted">الشاشة دي للمالك بس.</p></div>`;
+    return;
+  }
+  let jobs = [];
+  let jobsErr = null;
+  try {
+    const r = await sb.from('backup_jobs')
+      .select('id, created_at, kind, tables, total_rows, checksum, file_name, file_bytes, status, note')
+      .order('created_at', { ascending: false }).limit(20);
+    if (r.error) jobsErr = r.error; else jobs = r.data || [];
+  } catch (e) { jobsErr = e; }
+
+  holder.innerHTML = `
+    <div class="card">
+      <h2>تصدير نسخة</h2>
+      <p class="muted">ملف JSON فيه كل جدول بعدد صفوفه وبصمة (checksum). التصدير بيتسجل هنا بمن عمله ووقته.</p>
+      <div class="actions"><button class="primary small" type="button" id="ops-backup" data-testid="ops-backup">اعمل نسخة دلوقتي</button></div>
+      <p class="muted" id="ops-backup-out" data-testid="ops-dump" hidden></p>
+      <p class="note-line">${esc(backupCoverNote())}</p>
+    </div>
+    <div class="card">
+      <h2>اختبار استرجاع</h2>
+      <p class="muted">اختار ملف نسخة، ونقراه ونتحقق من شكله ونقولك هيرجّع إيه بالظبط — من غير ما نكتب أي حاجة في قاعدة البيانات.</p>
+      <div class="row">
+        <div><label for="ops-file">ملف النسخة (JSON)</label><input id="ops-file" type="file" accept=".json,application/json"></div>
+      </div>
+      <div class="actions"><button class="primary small" type="button" id="ops-restore-test" data-testid="ops-restore-test">اختبر الملف</button></div>
+      <div id="ops-report" data-testid="ops-restore-report"></div>
+    </div>
+    <div class="card" id="ops-jobs">
+      <h2>آخر العمليات</h2>
+      <div class="jobs-body">
+      ${jobsErr ? `<p class="msg err">${esc(/does not exist|Could not find the table|PGRST205/i.test(jobsErr.message || '') ? 'جدول backup_jobs لسه مش متشغل (ملف 111).' : jobsErr.message)}</p>` : ''}
+      ${jobs.length ? `<div class="att-wrap"><table class="att-table">
+        <thead><tr><th>الوقت</th><th>النوع</th><th>الجداول</th><th>صفوف</th><th>الحالة</th><th>الملف</th></tr></thead>
+        <tbody>${jobs.map((j) => `<tr>
+          <td>${esc(crmDT(j.created_at))}</td>
+          <td>${j.kind === 'export' ? 'تصدير' : 'اختبار استرجاع'}</td>
+          <td>${Array.isArray(j.tables) ? j.tables.length : 0}</td>
+          <td>${Number(j.total_rows || 0)}</td>
+          <td>${esc(j.status || '')}</td>
+          <td>${esc(j.file_name || '—')}${j.checksum ? ` · ${esc(String(j.checksum).slice(0, 10))}` : ''}</td>
+        </tr>`).join('')}</tbody></table></div>` : '<p class="muted">مفيش عمليات مسجلة لسه.</p>'}
+      </div>
+    </div>`;
+
+  const paintJobs = async () => {
+    const card = $('ops-jobs');
+    if (!card) return;
+    let list = [];
+    let err = null;
+    try {
+      const r = await sb.from('backup_jobs')
+        .select('id, created_at, kind, tables, total_rows, checksum, file_name, file_bytes, status')
+        .order('created_at', { ascending: false }).limit(20);
+      if (r.error) err = r.error; else list = r.data || [];
+    } catch (e) { err = e; }
+    const body = card.querySelector('.jobs-body');
+    if (!body) return;
+    body.innerHTML = err
+      ? `<p class="msg err">${esc(err.message || 'مش عارف أقرا السجل')}</p>`
+      : (list.length ? `<div class="att-wrap"><table class="att-table">
+        <thead><tr><th>الوقت</th><th>النوع</th><th>الجداول</th><th>صفوف</th><th>الحالة</th><th>الملف</th></tr></thead>
+        <tbody>${list.map((j) => `<tr>
+          <td>${esc(crmDT(j.created_at))}</td>
+          <td>${j.kind === 'export' ? 'تصدير' : 'اختبار استرجاع'}</td>
+          <td>${Array.isArray(j.tables) ? j.tables.length : 0}</td>
+          <td>${Number(j.total_rows || 0)}</td>
+          <td>${esc(j.status || '')}</td>
+          <td>${esc(j.file_name || '—')}${j.checksum ? ` · ${esc(String(j.checksum).slice(0, 10))}` : ''}</td>
+        </tr>`).join('')}</tbody></table></div>` : '<p class="muted">مفيش عمليات مسجلة لسه.</p>');
+  };
+  const out = $('ops-backup-out');
+  const bb = $('ops-backup');
+  if (bb) bb.addEventListener('click', async () => {
+    bb.disabled = true;
+    try {
+      if (typeof window.crmBackupExport !== 'function') {
+        toast('موديول التصدير مش محمّل', true);
+        return;
+      }
+      const res = await window.crmBackupExport();
+      if (!res || !res.checksum) { toast('التصدير مرجّعش ملف', true); return; }
+      const tables = Array.isArray(res.tables) ? res.tables : [];
+      const total = tables.reduce((a, b) => a + Number(b.rows || 0), 0);
+      const { error } = await sb.from('backup_jobs').insert({
+        created_by: me.id, kind: 'export', tables, total_rows: total,
+        checksum: res.checksum, file_name: res.file_name || null,
+        file_bytes: res.bytes || null, status: 'ok',
+        note: backupCoverNote(),
+      });
+      if (error) { toast(error.message, true); return; }
+      if (out) {
+        out.hidden = false;
+        out.textContent = `الملف: ${res.file_name || '—'} · ${tables.length} جدول · ${total} صف · بصمة ${String(res.checksum).slice(0, 16)}…`;
+      }
+      toast('النسخة اتعملت واتسجلت');
+      await paintJobs();
+    } catch (e) {
+      toast((e && e.message) || 'مش عارف أعمل نسخة', true);
+    } finally { bb.disabled = false; }
+  });
+
+  const rb = $('ops-restore-test');
+  if (rb) rb.addEventListener('click', async () => {
+    const f = $('ops-file');
+    const rep = $('ops-report');
+    const file = f && f.files && f.files[0];
+    if (!file) { toast('اختار ملف الأول', true); return; }
+    rb.disabled = true;
+    try {
+      const text = await file.text();
+      let data = null;
+      let shape = null;
+      try { data = JSON.parse(text); shape = 'json'; } catch (e) { shape = 'bad-json'; }
+      const problems = [];   /* شكل غلط = فشل */
+      const notes = [];      /* جداول ناقصة = ملاحظة، مش فشل */
+      const perTable = [];
+      if (shape !== 'json' || !data || typeof data !== 'object' || Array.isArray(data)) {
+        problems.push(shape === 'bad-json' ? 'الملف مش JSON صالح' : 'الملف مش كائن جداول');
+      } else {
+        const known = new Set(BACKUP_TABLES);
+        Object.keys(data).forEach((k) => {
+          const v = data[k];
+          if (!Array.isArray(v)) { problems.push(`«${k}» مش قايمة صفوف`); return; }
+          perTable.push({ table: k, rows: v.length, known: known.has(k) });
+          if (!known.has(k)) problems.push(`«${k}» جدول مش معروف في الشكل الحالي`);
+        });
+        BACKUP_TABLES.forEach((t) => { if (!(t in data)) notes.push(`«${t}» مش موجود في الملف`); });
+      }
+      const total = perTable.reduce((a, b) => a + b.rows, 0);
+      if (rep) {
+        rep.innerHTML = `<div class="note"><b>${problems.length ? '!' : 'i'}</b><span>${problems.length ? 'فيه ' + problems.length + ' مشكلة في الشكل' : 'الشكل سليم'}${notes.length ? ' · ' + notes.length + ' جدول ناقص' : ''}</span></div>
+          ${perTable.length ? `<ul class="plain">${perTable.map((r) => `<li class="item">${esc(r.table)} — ${r.rows} صف${r.known ? '' : ' (مش معروف)'}</li>`).join('')}</ul>` : ''}
+          ${problems.length ? `<ul class="plain">${problems.slice(0, 12).map((p) => `<li class="item muted">${esc(p)}</li>`).join('')}</ul>` : ''}
+          ${notes.length ? `<details><summary class="muted">${notes.length} جدول مش في الملف</summary><ul class="plain">${notes.map((p) => `<li class="item muted">${esc(p)}</li>`).join('')}</ul></details>` : ''}
+          <p class="muted">الإجمالي اللي هيرجع: ${total} صف في ${perTable.length} جدول. مفيش أي كتابة حصلت.</p>`;
+      }
+      const { error } = await sb.from('backup_jobs').insert({
+        created_by: me.id, kind: 'restore_test',
+        tables: perTable.map((r) => ({ table: r.table, rows: r.rows })),
+        total_rows: total, file_name: file.name, file_bytes: file.size,
+        status: problems.length ? 'failed' : 'tested',
+        note: (problems.length ? problems.slice(0, 6).join(' | ') + ' · ' : '') + (notes.length ? notes.length + ' جدول ناقص · ' : '') + backupCoverNote(),
+      });
+      if (error) { toast(error.message, true); return; }
+      toast(problems.length ? 'الملف اتقرا وفيه مشاكل في الشكل' : 'الملف اتقرا والشكل سليم');
+      await paintJobs();   /* القايمة تتحدّث بالصف الجديد من غير ما نمسح التقرير */
+    } catch (e) {
+      toast((e && e.message) || 'مش عارف أقرا الملف', true);
+    } finally { rb.disabled = false; }
+  });
+}
 
 function drawTools(which, body) {
   if (which === 'seller') {
@@ -6433,6 +6601,7 @@ function drawTools(which, body) {
   }));
   const holder = $('tool-holder');
   if (key === 'roi' && holder) drawRoi(holder);
+  if (key === 'backup' && holder) drawBackup(holder);
 
   /* 0609: عدد ليدز السحبة — الهيد أوف سيلز أو المالك بس، ومكانه هنا لأن تاب الأدوات
      هو اللي الاتنين بيشوفوه */

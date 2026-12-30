@@ -8739,15 +8739,21 @@ async function loadDirectory() {
 }
 
 function normalizePhone(raw) {
-  let s = String(raw || '').replace(/[^\d+]/g, '');
+  /* LLD-490: crm_normalize_phone (migrations/0093:88-100) is the normaliser a
+     stored number goes through. This mirrors its steps in the same order and
+     then applies the one acceptance test the server applies to a lead's phone
+     (crm_add_lead, 0092:156), so the two cannot accept different sets.
+     assumption: the client's acceptance pattern is crm_add_lead's
+     `^\+[1-9][0-9]{7,14}$` because the rule names one normaliser but not the
+     pattern the client should enforce. */
+  let s = String(raw || '').replace(/[^0-9+]/g, '');
   if (!s) return '';
-  if (s.startsWith('00')) s = '+' + s.slice(2);
-  if (!s.startsWith('+')) {
-    if (s.startsWith('0')) s = '+20' + s.slice(1);
-    else if (s.startsWith('20')) s = '+' + s;
-    else s = '+' + s;
-  }
-  return /^\+\d{8,15}$/.test(s) ? s : '';
+  if (s.startsWith('+')) { /* already international, as the server returns it */ }
+  else if (s.startsWith('00')) s = '+' + s.slice(2);
+  else if (s.startsWith('0')) s = '+20' + s.slice(1);
+  else if (s.length === 10 && s.startsWith('1')) s = '+20' + s;
+  else s = '+' + s;
+  return /^\+[1-9][0-9]{7,14}$/.test(s) ? s : '';
 }
 
 function leadAddFields(prefix) {
@@ -9767,7 +9773,7 @@ async function drawDist(body) {
   }).join('');
 
   const tabs = [['all', 'الكل'], ['batch', 'باتش'], ['follow', 'فولو'], ['meet', 'ميتنج'], ['future', 'مستقبلي']]
-    .map(([k, l]) => `<button type="button" class="sub-tab ${bucket === k ? 'on' : ''}" data-distbucket="${k}">${l} <span class="muted">(${counts[k] || 0})</span></button>`).join('');
+    .map(([k, l]) => `<button type="button" class="sub-tab ${bucket === k ? 'on' : ''}" data-distbucket="${k}" data-bucket="${k}">${l} <span class="muted">(${counts[k] || 0})</span></button>`).join('');
 
 
   body.innerHTML = `
@@ -9819,7 +9825,24 @@ async function drawDist(body) {
     if (error) return toast(distRpcMsg(error), true);
     const n = (data && data.returned) || 0;
     const ready = (data && data.pool_ready) || 0;
-    toast('رجعت ' + n + ' للبول · ' + ready + ' جاهزين للسحب');
+    /* O-DIST-02.R2 / LLD-1242: crm_return_to_pool clears the owner, the lock and the
+       lead's open batch row, and the lead_moved trigger (sql/54) notifies the seller it
+       left. It leaves the result and the callback alone, so the return puts the lead
+       back to جديد with no callback here. The meeting and the unit link are kept
+       because nothing touches them.
+       assumption: the reset is written for the ticked leads that now have no owner,
+       because the function answers with a count and not with ids and the rule does not
+       say how the two are matched. */
+    const { data: back } = await sb.from('leads').select('id').in('id', list).is('owner_id', null);
+    const backIds = (back || []).map((x) => x.id);
+    let resetFailed = false;
+    for (let k = 0; k < backIds.length; k += 500) {
+      const { error: rsErr } = await sb.from('lead_state')
+        .update({ status_code: 'new', callback_at: null, updated_at: new Date().toISOString() })
+        .in('lead_id', backIds.slice(k, k + 500));
+      if (rsErr) resetFailed = true;
+    }
+    toast('رجعت ' + n + ' للبول · ' + ready + ' جاهزين للسحب' + (resetFailed ? ' · الحالة ما اترجعتش لجديد' : ''));
     distState.sel = new Set();
     await renderOwnerBody();
   });
@@ -10624,12 +10647,13 @@ function pvStop() {
    يعني عمره ما بيشوف أقل من الهيد أوف سيلز. القايمة مابتتكتبش مرتين. */
 const SELLER_EVENTS = ['lead_new', 'lead_moved', 'meeting_soon', 'request_waiting', 'request_reply', 'reminder_due', 'broadcast', 'label_change'];
 const MANAGER_EVENTS = ['batch_open', 'request_waiting', 'broadcast', 'lead_new', 'lead_moved', 'meeting_soon', 'reminder_due', 'label_change'];
-const OWNER_ONLY_EVENTS = [];
 function notifRolesFor(ev) {
   const roles = [];
   if (SELLER_EVENTS.indexOf(ev) >= 0) roles.push('seller', 'team_lead');
   if (MANAGER_EVENTS.indexOf(ev) >= 0) roles.push('head_of_sales');
-  if (MANAGER_EVENTS.indexOf(ev) >= 0 || OWNER_ONLY_EVENTS.indexOf(ev) >= 0) roles.push('owner');
+  /* S-NOTIF-03.R1: the owner sees the manager set plus the owner-only events, and there
+     are no owner-only events, so the owner's set is the manager set. */
+  if (MANAGER_EVENTS.indexOf(ev) >= 0) roles.push('owner');
   return roles;
 }
 /* 0643 (S-NOTIF-03.R3): كل حدث معاه أولويته وهل محتاج تصرف ولا خبر بس.
@@ -10861,6 +10885,38 @@ async function enablePush() {
   }
 }
 
+/* S-NOTIF-04.R1 / LLD-1118: the screen says what the device is, not only a toast.
+   Five states, each one a sentence the user can act on. */
+const PUSH_STATE_TEXT = {
+  subscribed: 'الجهاز ده متفعّل',
+  off: 'مش متفعّل على الجهاز ده',
+  denied: 'المتصفح رافض الإشعارات',
+  'no-key': 'إشعارات الموبايل مش متظبطة على السيرفر لسه',
+  unsupported: 'المتصفح ده مش بيدعم إشعارات الموبايل'
+};
+
+async function pushStateNow() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return 'unsupported';
+  if (!((window.CRM_CONFIG || {}).vapidPublicKey)) return 'no-key';
+  if (typeof Notification !== 'undefined' && Notification.permission === 'denied') return 'denied';
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    /* assumption: "subscribed" is this browser's own subscription, because that is the
+       one the screen can read; the server row is written by the same call, and the rule
+       does not say which of the two the screen should report. */
+    return sub ? 'subscribed' : 'off';
+  } catch (_) { return 'off'; }
+}
+
+async function paintPushState(host) {
+  const el = (host || document).querySelector('[data-t="push-state"]');
+  if (!el) return;
+  const st = await pushStateNow();
+  el.setAttribute('data-state', st);
+  el.textContent = PUSH_STATE_TEXT[st] || st;
+}
+
 /* ===== 0576: تثبيت البرنامج على الشاشة الرئيسية ===== */
 window.__bip = window.__bip || null;
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -10940,7 +10996,10 @@ async function drawNotifSettings(which, bodyEl) {
       <div class="cols"><span class="t">الحدث</span><span class="c">في البرنامج</span><span class="c">على الموبايل</span></div>
       ${rows}
       <div class="note"><b>i</b><span>إشعارات الموبايل بتحتاج البرنامج متثبت على الشاشة الرئيسية. على الآيفون لازم iOS 16.4 أو أحدث، والسماح بييجي بعد ما تدوس «فعّل».</span></div>
-      <div class="actions" style="margin-top:12px"><button class="primary" type="button" id="push-on">فعّل إشعارات الموبايل</button></div>
+      <div class="actions" style="margin-top:12px">
+        <span class="tag" data-t="push-state" data-state="checking">…</span>
+        <button class="primary" type="button" id="push-on">فعّل إشعارات الموبايل</button>
+      </div>
       ${installRowHTML()}
     </div>`;
   body.querySelectorAll('[data-nev]').forEach((cb) => {
@@ -10959,7 +11018,8 @@ async function drawNotifSettings(which, bodyEl) {
     });
   });
   const pb = body.querySelector('#push-on');
-  if (pb) pb.addEventListener('click', enablePush);
+  if (pb) pb.addEventListener('click', async () => { await enablePush(); paintPushState(body); });
+  paintPushState(body);
   bindInstallRow(body);
 }
 
@@ -10982,142 +11042,13 @@ document.addEventListener('click', (e) => {
   closeNotifPop();
 });
 
-/* أدوات فحص محلية (مش بتعمل حاجة من غير الباراميتر) */
-(function () {
-  try {
-    const q = new URLSearchParams(location.search);
-    if (q.get('bip') === '1') window.__bip = { prompt() {}, userChoice: Promise.resolve({ outcome: 'dismissed' }) };
-    if (q.get('npop') === '1') setTimeout(() => { if (me) toggleNotifPop(); }, 1500);
-    window.addEventListener('resize', () => { clearTimeout(window.__fitT); window.__fitT = setTimeout(() => fitChips(document), 150); });
-    const cmP = q.get('chipmore');
-    if (cmP) setTimeout(() => {
-      const n = parseInt(cmP, 10) || 0;
-      const row = document.querySelector('.lrowlbls');
-      if (row && n > 1) {
-        for (let k = row.children.length; k < n; k++) {
-          const sp = document.createElement('span');
-          sp.className = 'chip mini';
-          sp.textContent = 'ليبل تجريبي ' + (k + 1);
-          row.appendChild(sp);
-        }
-        fitChips(document);
-      }
-      const m = document.querySelector('.chipmore');
-      if (m) m.click();
-    }, 3200);
-    if (q.get('dirt')) setTimeout(async () => {
-      const out = { steps: [] };
-      const oi = (parseInt(q.get('open'), 10) || 1) - 1;
-      const sel = document.getElementById('f-status-' + oi) || document.querySelector('select[id^="f-status-"]');
-      if (!sel) { out.err = 'no status select'; }
-      else {
-        out.i = sel.id.split('f-status-')[1];
-        out.from = sel.value;
-        sel.value = q.get('dirt');
-        sel.dispatchEvent(new Event('change', { bubbles: true }));
-        out.to = sel.value;
-        await new Promise((r) => setTimeout(r, 500));
-        const box = document.getElementById('meetbox-' + (sel ? sel.id.split('f-status-')[1] : 0));
-        out.meetbox = box ? (box.hidden ? 'hidden' : 'visible') : 'absent';
-        out.mfieldsHidden = (() => { const m = document.querySelector('[id^="mfields-"]'); return m ? !!m.hidden : 'absent'; })();
-        const b = document.querySelector('[data-save]');
-        out.saveBtn = !!b;
-        if (b) { b.click(); out.clicked = true; }
-        await new Promise((r) => setTimeout(r, 2000));
-        const tt = document.getElementById('toast');
-        out.toast = tt ? { txt: (tt.textContent || '').trim(), hidden: !!tt.hidden, err: tt.classList.contains('err') } : 'absent';
-        const det = document.querySelector('.ldetail');
-        out.panelHidden = det ? !!det.hidden : 'absent';
-        out.saveBtnText = b ? b.textContent : null;
-        const row = document.querySelector('.lrow[data-row="0"]');
-        out.leadId = row ? row.dataset.lead : null;
-        out.errs = (window.__errs || []).slice(-6);
-      }
-      const pre = document.createElement('pre'); pre.id = 'dirt-out';
-      pre.textContent = JSON.stringify(out, null, 1);
-      pre.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:13px monospace;padding:8px;white-space:pre-wrap';
-      document.body.appendChild(pre);
-    }, 2600);
-    if (q.get('leak')) setTimeout(() => {
-      const ar = /[\u0600-\u06FF]/;
-      const out = [];
-      const root = document.querySelector('.lwrap, #lead-panel, .panel') || document.body;
-      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-      let n; while ((n = w.nextNode())) {
-        const t = (n.textContent || '').trim();
-        if (!t || !ar.test(t)) continue;
-        const p = n.parentElement;
-        if (!p || p.closest('script,style')) continue;
-        out.push({ tag: p.tagName.toLowerCase(), cls: p.className || '', txt: t.slice(0, 160) });
-      }
-      const pre = document.createElement('pre'); pre.id = 'leak-out';
-      pre.textContent = JSON.stringify(out, null, 1);
-      pre.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;color:#000;font:12px monospace;overflow:auto;white-space:pre-wrap';
-      document.body.appendChild(pre);
-    }, 2600);
-    if (q.get('open') || q.get('leadhint')) setTimeout(() => {
-      const k = parseInt(q.get('open'), 10) || 1;
-      const go = (tries) => {
-      const all = document.querySelectorAll('.lname[data-open]');
-      if (!all.length && tries > 0) { setTimeout(() => go(tries - 1), 400); return; }
-      let el = all[Math.max(0, k - 1)];
-      const hint = q.get('leadhint');
-      if (hint) {
-        const row = document.querySelector('.lrow[data-lead="' + hint + '"] .lname');
-        if (row) el = row;
-      }
-      el = el || document.querySelector('.lname[data-open]') || document.querySelector('[data-lead]');
-      if (el) el.click();
-      if (q.get('scroll')) setTimeout(() => {
-        const open = document.querySelector('.ldetail:not([hidden])');
-        const target = open ? open.querySelector('.meetbox') || open : null;
-        if (target) target.scrollIntoView({ block: 'start' });
-      }, 1400);
-      };
-      go(12);
-    }, 2200);
-    const svt = q.get('savetest');
-    if (svt) setTimeout(() => {
-      const run = () => {
-        const d = document.querySelector('.ldetail:not([hidden])');
-        if (!d) return;
-        const i = Number(d.id.slice(4));
-        const fb = document.getElementById('m-fb-' + i) || document.getElementById('f-fnote-' + i) || document.getElementById('rp-dev-' + i);
-        const before = panelDirtyLabels(i).slice();
-        if (svt === 'dirty' && fb) fb.value = (fb.value || '') + ' ++مسودة';
-        const after = panelDirtyLabels(i).slice();
-        const kept = stashUnsaved(i);
-        collapseLeadPanel(i);
-        const hiddenAfter = d.hidden;
-        const typed = fb ? fb.value : '';
-        const fid = fb ? fb.id : '';
-        const out = document.createElement('pre');
-        out.id = 'savetest-out';
-        out.style.cssText = 'position:fixed;left:8px;top:8px;z-index:9999;background:#000;color:#0f0;font:12px monospace;padding:6px;margin:0';
-        document.body.appendChild(out);
-        const nm = document.querySelector('.lrow[data-row="' + i + '"] .lname');
-        const finish = () => {
-          const d2 = document.querySelector('.ldetail:not([hidden])');
-          const fb2 = fid ? document.getElementById(fid) : null;
-          out.textContent = JSON.stringify({ i, before, after, kept, hiddenAfter, typed, reopened: !!d2,
-            restored: fb2 ? fb2.value : null, dirtyAfterReopen: d2 ? panelDirtyLabels(i) : null });
-        };
-        if (nm) { nm.click(); setTimeout(finish, 1400); } else finish();
-      };
-      if (document.querySelector('.ldetail:not([hidden])')) run();
-      else {
-        const nm = document.querySelector('.lname[data-open]');
-        if (nm) { nm.click(); setTimeout(run, 1600); }
-      }
-    }, 2600);
-    const go = q.get('go');
-    if (go) {
-      const map = { lead: 'leads', request: 'requests', bcast: 'bcast', cal: 'cal' };
-      const tab = map[go];
-      if (tab) setTimeout(() => { const b = document.querySelector('.rail button[data-stab="' + tab + '"]'); if (b) b.click(); }, 1400);
-    }
-  } catch (_) {}
-})();
+/* 0704: the local inspection harness that lived here is removed. It answered to
+   ?bip, ?npop, ?chipmore, ?dirt, ?leak, ?open, ?leadhint, ?savetest, ?scroll and ?go,
+   and painted #dirt-out, #leak-out and #savetest-out over the page: a QA surface that
+   anyone holding a crafted link could drive inside a signed-in browser. Nothing in
+   e2e/ or the Playwright suite referenced it, checked before removing it.
+   The one line of it that was not gated by a parameter is real behaviour and stays: */
+window.addEventListener('resize', () => { clearTimeout(window.__fitT); window.__fitT = setTimeout(() => fitChips(document), 150); });
 window.__crmBooted = true;
 /* 0622: the freelancer module mounts a strip of its own at the top of البيانات, which is
    painted by renderOwnerBody. Re-check the mount after every owner paint so the strip is

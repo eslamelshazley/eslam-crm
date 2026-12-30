@@ -2864,3 +2864,11 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
 .setrow .ndefs{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
 .setrow .ndefs .sw.mini{display:inline-flex; align-items:center; gap:3px}
 .setrow .ndefs .sw.mini em{font-size:10px; font-style:normal; opacity:.72; white-space:nowrap}
+
+/* A-SHELL-11.R1: the offline notice. Same shape as the install row so the two
+   read as one family, and it never covers the header: it sits inside #app at
+   the top of the pane. */
+.offlinenotice{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 14px;border-radius:14px;
+  background:#FFF7E0;border:1px solid #E9B949;color:#6B4E00;font-size:13px;line-height:1.5}
+.offlinenotice .txt{min-width:0;flex:1}
+html[data-theme="dark"] .offlinenotice{background:#2A2312;border-color:#4A3D17;color:#F5D98A}

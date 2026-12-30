@@ -12,10 +12,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Leads CRM">
-  <script>window.CRM_BUILD="20261230-0705";</script>
+  <script>window.CRM_BUILD="20261230-0709";</script>
   <script>try{var t=localStorage.getItem("crm_theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var mm=document.querySelector('meta[name="theme-color"]');if(mm)mm.setAttribute("content","#181d1b");}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261230-0705">
-  <link rel="stylesheet" href="vendor-leaflet.css?v=20261230-0705">
+  <link rel="stylesheet" href="styles.css?v=20261230-0709">
+  <link rel="stylesheet" href="vendor-leaflet.css?v=20261230-0709">
 </head>
 <body>
   <span id="build-stamp" hidden></span>
@@ -56,6 +56,9 @@
   </header>
 
   <main id="app" data-testid="screen-root">
+    <div id="offline-row" class="offlinenotice" data-t="offline-row" hidden>
+      <span class="txt" data-t="offline-text">مفيش نت. الشاشة فتحت من الكاش، والبيانات محتاجة اتصال.</span>
+    </div>
     <div id="install-row" class="install-row" data-t="install-row" hidden>
       <span class="install-txt" data-t="install-text">ثبّت الـ CRM على الشاشة</span>
       <button id="install-btn" class="primary" type="button" data-act="install">تثبيت</button>
@@ -86,8 +89,32 @@
 
   <div id="fatal" style="display:none;background:#b42318;color:#fff;padding:10px;font:14px/1.5 system-ui;margin:8px;border-radius:8px;word-break:break-word"></div>
   <script>
-  window.addEventListener("error", function(e){var d=document.getElementById("fatal");d.style.display="block";d.textContent="خطأ: "+(e.message||e.error||"unknown");});
-  window.addEventListener("unhandledrejection", function(e){var d=document.getElementById("fatal");d.style.display="block";d.textContent="خطأ: "+((e.reason&&(e.reason.message||e.reason))||"unknown");});
+  /* A-SHELL-08.R1 / LLD-737: a screen-level failure tells the user and lands
+     them on the pipeline. The strip is the record of the failure; the toast is
+     what a phone user actually notices; the rail button is the way back to
+     work. Capped at three per page load, so a screen that throws in a loop
+     cannot trap the user in a toast, and the cap is why the strip is always
+     written even after the cap. */
+  (function(){
+    var shown = 0;
+    function fatal(msg){
+      var d = document.getElementById("fatal");
+      if (d) { d.style.display = "block"; d.textContent = "خطأ: " + msg; }
+      if (shown >= 3) return;
+      shown++;
+      var t = document.getElementById("toast");
+      if (t) {
+        t.textContent = "حصل خطأ — رجّعناك للبايبلاين";
+        t.className = "toast err";
+        t.hidden = false;
+        setTimeout(function(){ t.hidden = true; }, 5000);
+      }
+      var p = document.querySelector('.rail button[data-stab="leads"]');
+      if (p) p.click();
+    }
+    window.addEventListener("error", function(e){ fatal((e && (e.message || e.error)) || "unknown"); });
+    window.addEventListener("unhandledrejection", function(e){ fatal(((e && e.reason && (e.reason.message || e.reason))) || "unknown"); });
+  })();
   </script>
   <script>
   /* لو الصفحة اتحدثت والنسخة اللي في المتصفح قديمة، نعمل reload مرة واحدة بنفسها */
@@ -106,24 +133,24 @@
     } catch (e) {}
   })();
   </script>
-  <script src="vendor-supabase.js?v=20261230-0705"></script>
-  <script src="config.js?v=20261230-0705"></script>
-  <script src="vendor-leaflet.js?v=20261230-0705"></script>
-  <script src="vendor-xlsx.js?v=20261230-0705"></script>
-  <script src="i18n.js?v=20261230-0705"></script>
-  <script type="module" src="app.js?v=20261230-0705"></script>
-  <script src="crm-freelancers.js?v=20261230-0705"></script>
-  <script src="crm-settings-log.js?v=20261230-0705"></script>
-  <script src="crm-export.js?v=20261230-0705"></script>
-  <script defer src="crm-admin.js?v=20261230-0705"></script>
-  <script defer src="crm-intake.js?v=20261230-0705"></script>
-  <script defer src="crm-report.js?v=20261230-0705"></script>
-  <script defer src="crm-people.js?v=20261230-0705"></script>
-  <script defer src="crm-deals.js?v=20261230-0705"></script>
-  <script defer src="crm-notifs.js?v=20261230-0705"></script>
-  <script defer src="crm-hooks.js?v=20261230-0705"></script>
-  <script defer src="crm-ops.js?v=20261230-0705"></script>
-  <script defer src="crm-deals-resale.js?v=20261230-0705"></script>
+  <script src="vendor-supabase.js?v=20261230-0709"></script>
+  <script src="config.js?v=20261230-0709"></script>
+  <script src="vendor-leaflet.js?v=20261230-0709"></script>
+  <script src="vendor-xlsx.js?v=20261230-0709"></script>
+  <script src="i18n.js?v=20261230-0709"></script>
+  <script type="module" src="app.js?v=20261230-0709"></script>
+  <script src="crm-freelancers.js?v=20261230-0709"></script>
+  <script src="crm-settings-log.js?v=20261230-0709"></script>
+  <script src="crm-export.js?v=20261230-0709"></script>
+  <script defer src="crm-admin.js?v=20261230-0709"></script>
+  <script defer src="crm-intake.js?v=20261230-0709"></script>
+  <script defer src="crm-report.js?v=20261230-0709"></script>
+  <script defer src="crm-people.js?v=20261230-0709"></script>
+  <script defer src="crm-deals.js?v=20261230-0709"></script>
+  <script defer src="crm-notifs.js?v=20261230-0709"></script>
+  <script defer src="crm-hooks.js?v=20261230-0709"></script>
+  <script defer src="crm-ops.js?v=20261230-0709"></script>
+  <script defer src="crm-deals-resale.js?v=20261230-0709"></script>
   <script>
   (function(){
     var b=document.getElementById('pw-eye'), i=document.getElementById('password');
@@ -142,6 +169,23 @@
   </script>
 
   <script>
+  /* A-SHELL-11.R1 (proposed, the rule this code needs): with no network the app
+     opens from the cached shell, shows one plain notice that the data needs a
+     connection, and promises nothing else. Before this, a cold start offline
+     showed the shell and then died on the Supabase reads with nothing saying
+     why. assumption: navigator.onLine is the signal, because the page cannot
+     ask Supabase whether it is reachable without making the request that fails. */
+  (function(){
+    var row = document.getElementById('offline-row');
+    if (!row) return;
+    var sync = function () { row.hidden = navigator.onLine !== false; };
+    window.addEventListener('online', sync);
+    window.addEventListener('offline', sync);
+    sync();
+  })();
+  </script>
+
+  <script>
   /* PWA: التسجيل + تحديث فوري بعد أي نشر */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -150,19 +194,40 @@
           var nw = reg.installing;
           if (!nw) return;
           nw.addEventListener('statechange', function () {
-            if (nw.state === 'activated' && navigator.serviceWorker.controller) {
-              /* 0641: كارت الدخول ميتعملوش reload تحت إيد المستخدم — كان بيوصل
-                 بعد التحميل بثواني (أول زيارة بعد أي نشر) فيمسح الرسالة أو يرجّع
-                 الباسورد مخفي وهو لسه بيكتب. مفيش حاجة تتحدّث على الكارت ده،
-                 فالنسخة الجديدة بتاخد مفعولها عند أول تنقّل بعده. */
-              var onLogin = document.getElementById('screen-login');
-              if (onLogin && !onLogin.hidden) return;
-              if (!sessionStorage.getItem('crm_sw_reload')) {
-                sessionStorage.setItem('crm_sw_reload', '1');
-                setTimeout(function () { sessionStorage.removeItem('crm_sw_reload'); }, 8000);
-                location.reload();
-              }
-            }
+            if (nw.state !== 'activated' || !navigator.serviceWorker.controller) return;
+            /* A-SHELL-07.R1 names two reloads: one when the page's build differs
+               from the stored build, and one when a new worker activates. Both
+               used to fire for a single deploy, so one deploy cost three page
+               loads: the worker reloaded the page, and the reloaded page then
+               found a stale stored build and replaced itself again.
+               Now the worker owns only the case it is the only one that can see:
+               a page that is open while a newer worker takes over. It reads the
+               new build from the cache the worker just created (sw.js names its
+               cache 'crm-' + BUILD) and stores that build before reloading, so
+               the inline block above finds the stored build already equal on the
+               page it is about to load and stays quiet. One deploy, one reload.
+               If the build cannot be read, or is not newer, it does not reload:
+               the inline block handles the change at the next navigation, which
+               is the safe direction to fail in.
+               0641: a signed-out user on the login card is never reloaded.
+               assumption: build stamps sort as strings, because they are written
+               as yyyymmdd-nnnn and a lexical compare is what "newer" means here. */
+            var onLogin = document.getElementById('screen-login');
+            if (onLogin && !onLogin.hidden) return;
+            if (!window.caches || !window.caches.keys) return;
+            caches.keys().then(function (keys) {
+              var mine = 'crm-' + (window.CRM_BUILD || '');
+              var newer = null;
+              (keys || []).forEach(function (k) {
+                if (k.indexOf('crm-') === 0 && k !== mine && k.slice(4) > (window.CRM_BUILD || '')) newer = k;
+              });
+              if (!newer) return;
+              try { localStorage.setItem('crm_build', newer.slice(4)); } catch (e) {}
+              if (sessionStorage.getItem('crm_sw_reload')) return;
+              sessionStorage.setItem('crm_sw_reload', '1');
+              setTimeout(function () { sessionStorage.removeItem('crm_sw_reload'); }, 8000);
+              location.reload();
+            }).catch(function () {});
           });
         });
         reg.update();

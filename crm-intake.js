@@ -1131,6 +1131,16 @@
      3. DISTRIBUTION - buckets, workload, the cap, the move, the return
      ========================================================================== */
 
+  /* S-PIPE-19.R2 / LLD-1046: the pull count is a stored fact on the lead and
+     the row shows it, in the pool list and in a seller's list alike, under the
+     attribute the assertion looks for. A lead never pulled shows nothing. */
+  function pullChip(n) {
+    var v = Number(n || 0);
+    if (!(v >= 1)) return '';
+    return '<span class="chip mini pulls" data-t="pull-count" data-testid="pull-count">' +
+      esc(T('سحب')) + ' ×' + v + '</span>';
+  }
+
   function defaultCap() {
     return 50;
   }
@@ -1233,7 +1243,7 @@
 
     /* ---- unassigned leads, bucketed by the list they came from ---- */
     var unR = await sb.from('leads')
-      .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc', { count: 'exact' })
+      .select('id, full_name, phone_e164, project, list_id, entered_at, is_dnc, pull_count', { count: 'exact' })
       .is('owner_id', null).order('entered_at', { ascending: false }).limit(500);
     var un = unR.data || [];
     var buckets = {};
@@ -1258,6 +1268,7 @@
         '<span class="dchips">' +
           (l.list_id ? '<span class="chip mini">' + esc(d.listName[l.list_id] || '') + '</span>' : '<span class="chip mini">' + T('بدون لستة') + '</span>') +
           (l.is_dnc ? '<span class="chip mini dnc">DND</span>' : '') +
+          pullChip(l.pull_count) +
           '<span class="chip mini">' + day(l.entered_at) + '</span>' +
         '</span></label>';
     }).join('');
@@ -1285,6 +1296,7 @@
             '<span class="dphone">' + esc(l.phone_e164 || '') + '</span></span>' +
             '<span class="dchips"><span class="chip mini">' + esc(stName(s.status_code || 'new')) + '</span>' +
             (l.is_dnc ? '<span class="chip mini dnc">DND</span>' : '') +
+            pullChip(l.pull_count) +
             (s.callback_at ? '<span class="chip mini">' + T('متابعة') + ' ' + day(s.callback_at) + '</span>' : '') +
             '</span></label>';
         }).join('') + '</div>' : '<p class="muted">' + T('السيلز ده معندوش ليدز دلوقتي.') + '</p>');
@@ -1588,9 +1600,12 @@
           }
           var del = await sb.from('suppression').delete().eq('phone_e164', phone);
           if (del.error) { b.disabled = false; return toast(refMsg(del.error), true); }
-        } else if (res.error) {
+        } else if (res.data && Number(res.data.lifted) === 0) {
+          /* the function answered ok and lifted nothing: there was no block on
+             that number. Nothing changed, so nothing is repainted and no lift
+             is reported. */
           b.disabled = false;
-          return toast(refMsg(res.error), true);
+          return toast(T('مفيش حظر على الرقم ده — مفيش حاجة اتشالت'), true);
         }
         b.disabled = false;
         toast(T('الحظر اتشال') + (phone ? ' · ' + phone : ''));

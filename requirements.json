@@ -3,11 +3,11 @@
  "build": "20261230-0605",
  "generated": "2026-12-30",
  "counts": {
-  "features": 111,
+  "features": 112,
   "covered": 17,
   "partial": 11,
-  "uncovered": 83,
-  "requirements": 170,
+  "uncovered": 84,
+  "requirements": 173,
   "areas": 20,
   "modules": 8
  },
@@ -34,11 +34,11 @@
     "S-PIPE",
     "S-LEAD"
    ],
-   "subFeatures": 37,
-   "requirements": 58,
+   "subFeatures": 38,
+   "requirements": 61,
    "covered": 10,
    "partial": 9,
-   "uncovered": 18
+   "uncovered": 19
   },
   {
    "code": "H3",
@@ -1074,21 +1074,42 @@
   {
    "id": "S-PIPE-16.R1",
    "feature": "S-PIPE-16",
-   "featureName": "Batch size is fixed at 10",
+   "featureName": "Batch size is fixed at 10, and only the head of sales changes it",
    "module": "H2",
    "moduleName": "Working the pipeline",
    "area": "S-PIPE",
    "areaTitle": "Seller pipeline",
    "roles": [
     "S",
-    "T"
+    "T",
+    "H"
    ],
    "coverage": "uncovered",
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Give a seller exactly 10 leads per pull, and give no screen or call that changes the size for a team lead or a seller.",
-   "accept": "A pull opens a batch of 10; a team lead finds no control that changes it, and a request to change it is refused."
+   "must": "Give a seller exactly 10 leads per pull, and give a seller or a team lead no screen or call that changes the size.",
+   "accept": "A pull opens a batch of 10, and a request to change the size from a seller or a team lead is refused."
+  },
+  {
+   "id": "S-PIPE-16.R2",
+   "feature": "S-PIPE-16",
+   "featureName": "Batch size is fixed at 10, and only the head of sales changes it",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S",
+    "T",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Let the head of sales change the batch size, and use the new number for every pull after it.",
+   "accept": "After the head of sales sets the size to 8, the next pull opens a batch of 8, and a team lead still cannot change it."
   },
   {
    "id": "S-PIPE-17.R1",
@@ -1141,8 +1162,50 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Let the same seller pull a lead they already marked as no-answer.",
-   "accept": "The returned lead can land in that seller's next batch."
+   "must": "Let any seller pull a lead that was returned after a no-answer, not only the seller who had it.",
+   "accept": "A returned lead can land in another seller's next batch."
+  },
+  {
+   "id": "S-PIPE-19.R1",
+   "feature": "S-PIPE-19",
+   "featureName": "How many times a lead was pulled",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record a pull count per lead and add one every time the lead is drawn into a batch.",
+   "accept": "A lead pulled twice shows 2, and a lead never pulled shows 0."
+  },
+  {
+   "id": "S-PIPE-19.R2",
+   "feature": "S-PIPE-19",
+   "featureName": "How many times a lead was pulled",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show the pull count as a column in every list of leads: the batch, campaign, future interest, follow-up, meeting and held-meeting tabs, the data table and the CSV export.",
+   "accept": "The same lead shows the same number in each of those lists."
   },
   {
    "id": "S-LEAD-01.R1",

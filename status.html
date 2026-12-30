@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0680";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0680">
+<script>window.CRM_BUILD="20261230-0682";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0682">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -47,7 +47,7 @@
   .tr-table td:nth-child(5) { white-space: nowrap; }
   .tr-cnf { margin: 14px 0 4px; font-size: 13px; }
   .tr-cnf h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; opacity: .8; }
-  .tr-cnf ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; }
+  .tr-cnf ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; max-height: 260px; overflow: auto; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 8px 8px 8px 26px; }
   .tr-cnf li { opacity: .85; }
   .tr-cnf b { font-weight: 600; }
   .tr-gaps { margin: 14px 0 4px; font-size: 12.5px; }
@@ -57,6 +57,13 @@
   .tr-gaprow span { opacity: .9; }
   .tr-gaprow i { font-style: normal; opacity: .55; flex-basis: 100%; }
   .tr-repo-note { margin: 8px 0 0; font-size: 12px; opacity: .6; }
+  .tr-table td.v { white-space: nowrap; font-size: 11.5px; }
+  .tr-table td.v span { display: inline-block; margin-inline-end: 6px; }
+  .tr-table td.v span.no { color: #FF8A92; font-weight: 600; }
+  .tr-assume { color: #F2C14E; font-weight: 600; }
+  .tr-retired { margin-top: 12px; font-size: 12.5px; opacity: .8; }
+  .tr-retired summary { cursor: pointer; }
+  .tr-retired div { margin-top: 8px; line-height: 1.7; }
   .tr-table .tid { white-space: nowrap; }
   @media (max-width: 620px) {
     .status-figs { grid-template-columns: repeat(2, 1fr); }
@@ -66,69 +73,36 @@
 <body class="status-page">
   <main class="card status-card">
     <h1>Platform status</h1>
-    <p class="sub">Figures from the last full test run. Written by the run itself, never estimated.</p>
-
-    <section class="status-block">
-      <h2>Requirements</h2>
-      <div class="status-figs">
-        <div class="status-fig" id="fig-rq-total"><b>&mdash;</b><span>Total requirements</span></div>
-        <div class="status-fig" id="fig-rq-impl"><b>&mdash;</b><span>Implemented</span></div>
-        <div class="status-fig" id="fig-rq-test"><b>&mdash;</b><span>Tested</span></div>
-        <div class="status-fig" id="fig-rq-pass"><b>&mdash;</b><span>Passed</span></div>
-      </div>
-    </section>
-
-    <section class="status-block">
-      <h2>Test cases</h2>
-      <div class="status-figs">
-        <div class="status-fig" id="fig-cs-total"><b>&mdash;</b><span>Total test cases</span></div>
-        <div class="status-fig" id="fig-cs-exec"><b>&mdash;</b><span>Executed</span></div>
-        <div class="status-fig" id="fig-cs-pass"><b>&mdash;</b><span>Passed</span></div>
-        <div class="status-fig" id="fig-cs-fail"><b>&mdash;</b><span>Failed</span></div>
-      </div>
-    </section>
+    <p class="sub">Read from hld.json and requirements-atomic.json at load. Every figure is counted from the files, never typed.</p>
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
       <div class="tr-rows" id="tr-rows-wrap"></div>
       <p class="status-err info" id="tr-note" hidden></p>
       <div class="tr-cnf" id="tr-cnf" hidden></div>
-      <div class="tr-gaps" id="tr-gaps" hidden></div>
-      <div id="tr-controls" hidden>
+      <div id="tr-controls">
         <div class="tr-filter">
           <button type="button" class="tr-btn on" data-tr="all">All</button>
-          <button type="button" class="tr-btn" data-tr="covered">Covered</button>
-          <button type="button" class="tr-btn" data-tr="partial">Partial</button>
-          <button type="button" class="tr-btn" data-tr="missing">Missing</button>
-          <button type="button" class="tr-btn" data-tr="unmapped">No code entry</button>
+          <button type="button" class="tr-btn" data-tr="assumed">Assumptions</button>
         </div>
         <div class="tr-wrap"><table class="tr-table"><thead><tr>
-          <th>Requirement</th><th>HLD ids</th><th>LLD ids</th><th>Test</th><th>Status</th>
+          <th>HLD id</th><th>Rule</th><th>Requirements it serves</th><th>Verdicts</th><th>Flag</th>
         </tr></thead><tbody id="tr-body"></tbody></table></div>
-        <div id="tr-orphans"></div>
+        <details class="tr-retired" id="tr-retired" hidden>
+          <summary>Retired container ids</summary>
+          <div id="tr-retired-body"></div>
+        </details>
       </div>
     </section>
-
-    <p class="status-when" id="when">Loading the last run&hellip;</p>
-    <p class="status-err info" id="stale" hidden></p>
-    <p class="status-err" id="err" hidden></p>
   </main>
-<script src="config.js?v=20261230-0680"></script>
 <script>
 (function () {
-  var cfg = window.CRM_CONFIG || {};
-  var err = document.getElementById('err');
-  var when = document.getElementById('when');
-  var NEW_COLS = 'reqs_total,reqs_implemented,reqs_tested,reqs_passed,cases_total,cases_executed,cases_passed,cases_failed,build,run_at,updated_at,implemented,can_run,passed';
-  var OLD_COLS = 'implemented,can_run,passed,updated_at';
-
-  function fail(msg) { err.hidden = false; err.textContent = msg; }
-
-  /* 0677: الصفحة بقت على الأيديهات. التصميم بيدي كل عنصر id ثابت (HLD-001،
-     LLD-001) والـids هي المرجع؛ أرقام الأقسام فضلت في المستند للتنقّل بس
-     ومش بتظهر هنا. الأربع صفوف زي ما هي، اتجاهين في كل صف، وكل رقم من ملف. */
-  var FILES = { reqs: ['e2e/requirements.json'],
-                design: ['e2e/traceability.json','traceability.json'],
+  /* 0682: التصميم بقى HLD ids، قاعدة واحدة لكل id، من HLD-001 لـHLD-520.
+     مفيش أرقام أقسام ومفيش «بيان» في أي حاجة الصفحة بتطبعها. كل رقم بيتقري
+     من hld.json وrequirements-atomic.json وقت التحميل. القواعد الست اللي
+     فيها افتراض بتتعلم على الصف نفسه، مش مدفونة. */
+  var FILES = { reqs: ['e2e/requirements-atomic.json','requirements-atomic.json'],
+                design: ['e2e/hld.json','hld.json'],
                 code: ['e2e/lld_code_map.json','lld_code_map.json'],
                 tests: ['e2e/test_map.json','test_map.json'] };
   var D = { reqs: null, design: null, code: null, tests: null };
@@ -148,13 +122,6 @@
 
   function figNum(n) { return (n === null || n === undefined) ? '\u2014' : String(n); }
   function joinList(a) { return (a || []).join(' \u00b7 '); }
-  function sortIds(a) {
-    return (a || []).slice().sort(function (x, y) {
-      var nx = parseInt(String(x).replace(/\D+/g, ''), 10) || 0;
-      var ny = parseInt(String(y).replace(/\D+/g, ''), 10) || 0;
-      return nx - ny;
-    });
-  }
   function idsOf(arr) {
     return (arr || []).map(function (x) { return (typeof x === 'string') ? x : (x && x.id) || ''; }).filter(Boolean);
   }
@@ -162,9 +129,15 @@
     if (a === null || a === undefined || b === null || b === undefined || !b) return null;
     return Math.round((a / b) * 100) + '%';
   }
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
   function pairHtml(label, count, total, orph) {
     var txt = (count === null || count === undefined || total === null || total === undefined)
-      ? '\u2014' : (count + '/' + total);
+      ? String(count === null || count === undefined ? '\u2014' : count)
+      : (count + '/' + total);
     var pc = pctOf(count, total);
     return '<div class="tr-pair' + (orph !== undefined ? ' tr-up' : '') + '"><span>' + label + '</span>' +
       '<b>' + txt + '</b>' + (pc ? '<u>' + pc + '</u>' : '') +
@@ -180,148 +153,84 @@
   function renderRows() {
     var wrap = document.getElementById('tr-rows-wrap');
     if (!wrap) return;
-    var rj = D.reqs, dz = D.design, cm = D.code, tm = D.tests;
-    var dzc = (dz && dz.counts) || {}, tmc = (tm && tm.counts) || {};
-    var reqIds = idsOf(rj && rj.requirements);
-    var reqTotal = reqIds.length || null;
+    var rj = D.reqs, hd = D.design, cm = D.code, tm = D.tests;
 
-    /* الأقسام بتتعد من الفهرس بالـkind — مش من مصفوفات الأرقام في المتطلبات */
-    var secs = (dz && dz.sections) || {};
-    var hldAll = [], lldAll = [];
-    Object.keys(secs).forEach(function (k) {
-      var x = secs[k] || {};
-      if (x.kind === 'HLD') hldAll.push(x); else if (x.kind === 'LLD') lldAll.push(x);
+    var reqTotal = idsOf(rj && rj.requirements).length || null;
+    var rules = (hd && hd.rules) || [];
+    var hc = (hd && hd.counts) || {};
+    var servedReqs = {};
+    rules.forEach(function (r) { (r.serves || []).forEach(function (x) { servedReqs[x] = 1; }); });
+    var servedCount = Object.keys(servedReqs).length || null;
+    var assumptions = rules.filter(function (r) { return r.assumed; });
+    var openBy = { atomic: 0, designable: 0, feasible: 0, testable: 0 };
+    rules.forEach(function (r) {
+      var v = r.verdicts || {};
+      Object.keys(openBy).forEach(function (k) { if (v[k] === false) openBy[k]++; });
     });
-    var hldTotal = hldAll.length || null, lldTotal = lldAll.length || null;
-    var hldWith = hldAll.filter(function (x) { return (x.requirements || []).length > 0; }).length || null;
-    var lldWith = lldAll.filter(function (x) { return (x.requirements || []).length > 0; }).length || null;
-    var hldOrph = (dz && dz.orphans && dz.orphans.hld) || [];
-    var lldOrph = (dz && dz.orphans && dz.orphans.lld) || [];
-    var l2 = (dz && dz.levels && dz.levels['2_hld_to_lld']) || {};
-    var l1 = (dz && dz.levels && dz.levels['1_reqs_to_hld']) || {};
-    var l1with = dz ? l1.to_with_from : null;
-    var l2covered = dz ? l2.covered_from : null;
-    var l2total = dz ? l2.total_from : null;
-    var l2partial = dz ? l2.partial_from : null;
-    var l2missing = dz ? l2.missing_from : null;
-    var hldToLld = (l2.covered_from === undefined || l2.partial_from === undefined || !dz) ? null : (l2.covered_from + l2.partial_from);
 
-    /* الكود: مدخلات بتشاور على ids تصميم */
-    var out = (cm && (cm.rows || [])) || [];
-    var entries = out;
-    var cCov = 0, cPart = 0, cMiss = 0, codeToLld = 0;
-    var lldIdsWithCode = {};
-    entries.forEach(function (e) {
-      var st = (e.status || '').toLowerCase();
-      if (st === 'covered') cCov++; else if (st === 'partial') cPart++; else cMiss++;
-      var ids = e.lld_ids || [];
-      if (ids.length) codeToLld++;
-      if (st !== 'missing') ids.forEach(function (x) { lldIdsWithCode[x] = 1; });
-    });
-    var codeLldIds = Object.keys(lldIdsWithCode).length || null;
-    var mappedIds = {};
-    entries.forEach(function (e) { if (e.id) mappedIds[e.id] = 1; });
-    var noCode = reqTotal === null ? null : reqIds.filter(function (id) { return !mappedIds[id]; }).length;
-
-    var tRows = (tm && (tm.requirements || tm.entries || [])) || [];
-    var tById = {};
-    tRows.forEach(function (r) { if (r && r.id) tById[r.id] = r; });
-    var absent = (reqTotal === null || !tm) ? [] : reqIds.filter(function (id) { return !tById[id]; });
-
-    /* الصف 3 بيقري lld_code_map.json: الـmapped أولاً، بعده covered، وبعدهم
-       partial وmissing، وبعدهم قائمة الفجوات بالملف. */
     var cmc = (cm && cm.counts) || {};
-    var codeMapped = cmc.mapped === undefined ? null : cmc.mapped;
-    var codeCovered = cmc.covered === undefined ? null : cmc.covered;
-    var codePartial = cmc.partial === undefined ? null : cmc.partial;
-    var codeMissing = cmc.missing === undefined ? null : cmc.missing;
-    var lldTotal = (dzc.lld_ids === undefined) ? null : dzc.lld_ids;
-    /* 0680: الصف 3 بيعدّ على الـids اللي في خريطة الكود نفسها (139 بعد شيل
-       الأربعة المتقاعدين)، مش على عدد التصميم اللي لسه بيذكرهم. */
-    var codeIds = (cmc.ids === undefined) ? lldTotal : cmc.ids;
-    var gapsByFile = (cm && cm.counts && (cm.counts.gaps_grouped || cm.counts.gaps_by_file)) || null;
-    var codeNote = (cm && cm.notes && cm.notes[0]) || null;
+    var tmc = (tm && tm.counts) || {};
 
     wrap.innerHTML =
-      rowHtml('1 \u00b7 Requirements \u2194 HLD', 'reqs \u2192 HLD', dz ? dzc.req_hld_covered : null, reqTotal,
-        'HLD \u2192 reqs', dz ? l1with : null, hldTotal, hldOrph.length ? (hldOrph.length + ' orphans = ' + (pctOf(hldOrph.length, hldTotal) || '\u2014')) : null,
-        dz ? ('partial ' + figNum(dzc.req_hld_partial) + ' \u00b7 missing ' + figNum(dzc.req_hld_missing) +
-              ' \u00b7 orphan ids: ' + joinList(hldOrph) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
-      rowHtml('2 \u00b7 HLD \u2194 LLD', 'HLD \u2192 LLD', dz ? l2covered : null, dz ? l2total : null,
-        'LLD \u2192 HLD', dz ? lldWith : null, lldTotal, lldOrph.length ? (lldOrph.length + ' orphans = ' + (pctOf(lldOrph.length, lldTotal) || '\u2014')) : null,
-        dz ? ('partial ' + figNum(l2partial) + ' \u00b7 missing ' + figNum(l2missing) +
-              ' \u00b7 orphan ids: ' + joinList(lldOrph) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
-      rowHtml('3 \u00b7 LLD \u2194 code', 'LLD \u2192 code mapped', codeMapped, codeIds,
-        'covered', codeCovered, codeIds, null,
-        cm ? ('partial ' + figNum(codePartial) + ' \u00b7 missing ' + figNum(codeMissing) + ' \u00b7 lld_code_map.json') : 'lld_code_map.json \u2014 not published yet') +
-      rowHtml('4 \u00b7 Testing \u2194 requirements', 'testing \u2192 reqs', null, null,
-        'reqs \u2192 testing', null, null, null,
-        'pending: the test map is keyed to requirements, not to LLD ids, so level 4 has no rows yet');
+      rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', reqTotal, null,
+        'served by an HLD rule', servedCount, reqTotal, null,
+        hd ? ((reqTotal - servedCount) + ' unserved \u00b7 requirements-atomic.json + hld.json')
+           : 'hld.json \u2014 not published yet') +
+      rowHtml('2 \u00b7 Design set', 'HLD ids', rules.length || null, null,
+        'assumptions', assumptions.length, null,
+        null,
+        hd ? ('open: atomic ' + openBy.atomic + ' \u00b7 designable ' + openBy.designable + ' \u00b7 feasible ' + openBy.feasible +
+              ' \u00b7 testable ' + openBy.testable + ' \u00b7 retired containers ' + ((hd.retired || []).length) + ' \u00b7 hld.json')
+           : 'hld.json \u2014 not published yet') +
+      rowHtml('3 \u00b7 Code', 'status', 'not re-cut yet', null,
+        'last counted', cmc.mapped === undefined ? null : (cmc.mapped + '/' + cmc.ids), null, null,
+        cm ? ('historical, build ' + figNum(cm.build) + ': mapped ' + figNum(cmc.mapped) + ' \u00b7 covered ' + figNum(cmc.covered) +
+              ' \u00b7 partial ' + figNum(cmc.partial) + ' \u00b7 missing ' + figNum(cmc.missing) + ' \u00b7 the LLD is still keyed to the 275')
+           : 'lld_code_map.json \u2014 not published yet') +
+      rowHtml('4 \u00b7 Testing', 'status', 'pending', null,
+        'last counted', tmc.covered === undefined ? null : (tmc.covered + '/' + tmc.reqs_total), null, null,
+        tm ? ('historical: ' + figNum(tmc.covered) + ' covered \u00b7 ' + figNum(tmc.partial) + ' partial \u00b7 ' + figNum(tmc.none) +
+              ' none \u00b7 keyed to the 275, not re-cut for the 349') : 'test_map.json \u2014 not published yet');
 
-    /* 0678: الفجوات بالملف — قائمة واحدة مقروءة بدل ما تتوزع على الأرقام */
-    var gapbox = document.getElementById('tr-gaps');
-    if (gapbox) {
-      if (gapsByFile) {
-        var order = Object.keys(gapsByFile).sort(function (a, b) { return gapsByFile[b] - gapsByFile[a]; });
-        var byKey = {};
-        out.forEach(function (r) {
-          if (r.status === 'covered') return;
-          var f = r.file || (r.gap === 'no code claimed' ? 'no code claimed'
-            : (String(r.gap).indexOf('document section') === 0 ? 'document section: no code by design'
-            : (String(r.gap).indexOf('container heading') === 0 ? 'container heading: its sub-sections carry the code' : 'no code claimed')));
-          var key = f.indexOf('migrations') === 0 ? 'migrations/*.sql' : (f.indexOf('sql/') === 0 ? 'sql/*.sql' : f);
-          var arr = byKey[key] = byKey[key] || [];
-          if (arr.indexOf(r.lld_id) < 0) arr.push(r.lld_id);
-        });
-        gapbox.innerHTML = '<h3>Gaps by file</h3>' + order.map(function (f) {
-          var ids = byKey[f] || [];
-          return '<div class="tr-gaprow"><b>' + f + '</b> <span>' + gapsByFile[f] + '</span>' +
-                 '<i>' + ids.slice(0, 60).join(' \u00b7 ') + (ids.length > 60 ? ' \u2026' : '') + '</i></div>';
-        }).join('') + (codeNote ? '<p class="tr-repo-note">' + codeNote + '</p>' : '');
-        gapbox.hidden = false;
-      } else { gapbox.hidden = true; }
+    var note = document.getElementById('tr-note');
+    if (note) {
+      var bits = [];
+      if (reqTotal !== null) bits.push('requirements ' + reqTotal);
+      if (hd) bits.push('HLD ids ' + rules.length);
+      if (!rj) bits.push('not published: requirements-atomic.json');
+      if (!hd) bits.push('not published: hld.json');
+      note.hidden = !bits.length;
+      note.textContent = bits.join(' \u00b7 ');
     }
 
-    /* 0677: اللي مدّعي إنه موجود ومش موجود — ده أهم سطر في الصفحة بعد الأرقام */
     var cnf = document.getElementById('tr-cnf');
     if (cnf) {
-      var lines = [];
-      ((cm && cm.claimed_not_found) || []).forEach(function (c) {
-        lines.push('<li><b dir="ltr">' + c.id + '</b> \u2014 ' + (c.why || c.scan) + '</li>');
-      });
-      ((cm && cm.excluded) || []).forEach(function (c) {
-        lines.push('<li><b dir="ltr">' + c.id + '</b> \u2014 ' + c.why + '</li>');
-      });
-      cnf.hidden = !lines.length;
-      cnf.innerHTML = lines.length ? ('<h3>Claimed and not found</h3><ul>' + lines.join('') + '</ul>') : '';
+      if (assumptions.length) {
+        cnf.innerHTML = '<h3>Assumptions (' + assumptions.length + ')</h3><ul>' +
+          assumptions.map(function (r) {
+            return '<li><b dir="ltr">' + r.id + '</b> \u2014 ' + esc(r.assumed_from || '') + '</li>';
+          }).join('') + '</ul>';
+        cnf.hidden = false;
+      } else { cnf.hidden = true; }
     }
 
-    if (reqTotal) {
-      var dzById = {};
-      ((dz && dz.requirements) || []).forEach(function (r) { dzById[r.id] = r; });
-      var codeById = {};
-      entries.forEach(function (e) { if (e.id) codeById[e.id] = e; });
-      window.__trRows = reqIds.map(function (id) {
-        var d = dzById[id] || {};
-        var c = codeById[id] || {};
-        var t = tById[id] || {};
-        var ds = (d.status || '').toLowerCase();
-        var ts = (t.status || '').toLowerCase();
-        var worst = 'covered';
-        function bump(x) {
-          if (x === 'missing' || x === 'none') worst = 'missing';
-          else if (x === 'partial' && worst !== 'missing') worst = 'partial';
-        }
-        if (!d.status && !t.status) worst = 'missing';
-        else { bump(ds); bump(ts); }
+    var ret = document.getElementById('tr-retired');
+    var retBody = document.getElementById('tr-retired-body');
+    if (ret && retBody) {
+      var list = (hd && hd.retired) || [];
+      ret.hidden = !list.length;
+      retBody.textContent = list.map(function (x) { return x.id + ' \u2192 ' + (x.rules || ''); }).join('  \u00b7  ');
+    }
+
+    if (rules.length) {
+      window.__trRows = rules.map(function (r) {
+        var v = r.verdicts || {};
         return {
-          id: id,
-          hld: joinList(sortIds(d.hld_ids)) || '\u2014',
-          lld: joinList(sortIds(d.lld_ids)) || '\u2014',
-          code: (c.code && c.code !== '\u2014') ? c.code : '\u2014',
-          noCode: !c.status,
-          test: t.status ? (t.status + ' \u00b7 ' + ((t.cases || []).length) + ' cases') : '\u2014',
-          status: worst
+          id: r.id,
+          rule: r.rule || '',
+          serves: (r.serves || []).join(' \u00b7 '),
+          v: { atomic: !!v.atomic, designable: !!v.designable, feasible: !!v.feasible, testable: !!v.testable },
+          assumed: !!r.assumed
         };
       });
       document.getElementById('tr-controls').hidden = false;
@@ -338,19 +247,26 @@
   function paintTr(which) {
     var body = document.getElementById('tr-body');
     if (!body || !window.__trRows) return;
-    var rows = window.__trRows.filter(function (r) {
-      return which === 'all' || (which === 'unmapped' ? r.noCode : r.status === which);
-    });
+    var rows = window.__trRows.filter(function (r) { return which === 'all' || (which === 'assumed' && r.assumed); });
+    var cell = function (v) {
+      var arr = String(v || '').split(' \u00b7 ').filter(Boolean);
+      return arr.length ? arr.map(function (x, i) {
+        return '<span class="tid">' + x + (i < arr.length - 1 ? ' \u00b7' : '') + '</span>';
+      }).join(' ') : '\u2014';
+    };
+    var verd = function (v) {
+      return ['atomic', 'designable', 'feasible', 'testable'].map(function (k) {
+        return '<span class="' + (v[k] ? 'ok' : 'no') + '">' + k + (v[k] ? '' : ' \u2717') + '</span>';
+      }).join('');
+    };
     body.innerHTML = rows.length ? rows.map(function (r) {
-      var cell = function (v) {
-        var arr = String(v).split(' \u00b7 ');
-        return arr.map(function (x, i) {
-          return '<span class="tid">' + x + (i < arr.length - 1 ? ' \u00b7' : '') + '</span>';
-        }).join(' ');
-      };
-      return '<tr><td dir="ltr"><span class="tid">' + r.id + '</span></td><td dir="ltr">' + cell(r.hld) + '</td><td dir="ltr">' + cell(r.lld) + '</td>' +
-             '<td dir="ltr">' + r.test + '</td>' +
-             '<td class="tr-st ' + r.status + '">' + r.status + '</td></tr>';
+      var clean = String(r.rule).replace(/`/g, '');
+      var short = clean.length > 150 ? clean.slice(0, 150) + '\u2026' : clean;
+      return '<tr><td dir="ltr"><span class="tid">' + r.id + '</span></td>' +
+             '<td title="' + esc(String(r.rule).replace(/`/g, '')) + '">' + esc(short) + '</td>' +
+             '<td dir="ltr">' + cell(r.serves) + '</td>' +
+             '<td class="v">' + verd(r.v) + '</td>' +
+             '<td>' + (r.assumed ? '<span class="tr-assume">assumption</span>' : '') + '</td></tr>';
     }).join('') : '<tr><td colspan="5">Nothing in this bucket.</td></tr>';
   }
 
@@ -359,124 +275,6 @@
     renderRows();
   });
 
-  function num(v) {
-    return (v === null || v === undefined || v === '') ? null : Number(v);
-  }
-
-  /* a figure the run did not measure says so; it is never shown as a zero */
-  function fig(id, value, extra) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    var b = el.querySelector('b');
-    if (value === null || isNaN(value)) {
-      el.className = 'status-fig missing';
-      b.textContent = 'not tracked yet';
-      var i0 = el.querySelector('i');
-      if (i0) i0.remove();
-      return;
-    }
-    el.className = 'status-fig';
-    b.textContent = String(value);
-    var i = el.querySelector('i');
-    if (extra) {
-      if (!i) { i = document.createElement('i'); el.appendChild(i); }
-      i.textContent = extra;
-    } else if (i) { i.remove(); }
-  }
-
-  function pct(part, whole) {
-    if (part === null || whole === null || !whole) return null;
-    return Math.round((part / whole) * 100) + '%';
-  }
-
-  /* a figure resolves to the new column, and to its legacy twin when the new one is null:
-     the row written before the case columns existed still holds implemented/can_run/passed,
-     and that is a real measurement, not a missing one. reqs_total has no legacy twin, so it
-     says not tracked yet until a run publishes it. */
-  function pick(primary, legacyValue) {
-    var v = num(primary);
-    return v === null ? num(legacyValue) : v;
-  }
-
-  function render(row, legacy) {
-    var rqTotal = num(row.reqs_total);
-    var rqImpl  = pick(row.reqs_implemented, row.implemented);
-    var rqTest  = pick(row.reqs_tested, row.can_run);
-    var rqPass  = pick(row.reqs_passed, row.passed);
-
-    fig('fig-rq-total', rqTotal);
-    fig('fig-rq-impl', rqImpl);
-    fig('fig-rq-test', rqTest);
-    fig('fig-rq-pass', rqPass, pct(rqPass, rqTest) ? pct(rqPass, rqTest) + ' of tested' : null);
-
-    var csTotal = num(row.cases_total);
-    var csExec  = num(row.cases_executed);
-    var csPass  = num(row.cases_passed);
-    var csFail  = num(row.cases_failed);
-
-    fig('fig-cs-total', csTotal);
-    fig('fig-cs-exec', csExec, pct(csExec, csTotal) ? pct(csExec, csTotal) + ' of total' : null);
-    fig('fig-cs-pass', csPass, pct(csPass, csExec) ? pct(csPass, csExec) + ' pass rate' : null);
-    fig('fig-cs-fail', csFail, pct(csFail, csExec) ? pct(csFail, csExec) + ' fail rate' : null);
-
-    var at = row.run_at || row.updated_at;
-    var bits = [];
-    if (row.build) bits.push('Build ' + row.build);
-    if (at) {
-      var d = new Date(at);
-      bits.push('Last run: ' + d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }));
-    }
-    when.textContent = bits.join(' · ') || 'Last run: not recorded';
-    /* 0659: الرقم على الصفحة مكتوب على build معين. لو الـbuild اللي في الصفحة
-       دلوقتي مختلف، الأرقام دي مش أرقام النهارده — وبنقولها صريح بدل ما نسيبها
-       تتقرا كأنها حالية. */
-    var staleEl = document.getElementById('stale');
-    if (staleEl) {
-      var pageBuild = (window.CRM_BUILD || '');
-      if (row.build && pageBuild && String(row.build) !== String(pageBuild)) {
-        var measured = at ? new Date(at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : null;
-        staleEl.hidden = false;
-        staleEl.textContent = 'الأرقام دى من build ' + row.build + '، مش من الحالى (' + pageBuild + ')' + (measured ? ' — اتقاست ' + measured : '');
-      } else {
-        staleEl.hidden = true;
-        staleEl.textContent = '';
-      }
-    }
-    /* the notice belongs to the case block only: requirement figures may well be there */
-    if (csTotal === null && csExec === null && csPass === null && csFail === null) {
-      err.hidden = false;
-      err.className = 'status-err info';
-      err.textContent = 'The case figures are not tracked yet: the last run recorded requirement counts only.';
-    } else {
-      err.hidden = true;
-      err.className = 'status-err';
-      err.textContent = '';
-    }
-  }
-
-  function get(cols) {
-    return fetch(cfg.url + '/rest/v1/suite_status_public?select=' + cols, {
-      headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey }
-    }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
-  }
-
-  if (!cfg.url || !cfg.anonKey) { fail('config not loaded'); return; }
-
-  get(NEW_COLS).then(function (rows) {
-    var row = (rows && rows[0]) || null;
-    if (!row) { fail('No run recorded yet.'); return; }
-    render(row, false);
-  }).catch(function () {
-    /* the case columns are not in the view yet: fall back to what is there */
-    get(OLD_COLS).then(function (rows) {
-      var row = (rows && rows[0]) || null;
-      if (!row) { fail('No run recorded yet.'); return; }
-      render(row, true);
-    }).catch(function (e) { fail('Could not read the status: ' + e.message); });
-  });
 })();
 </script>
 </body>

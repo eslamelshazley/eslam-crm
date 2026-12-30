@@ -1,0 +1,51 @@
+[
+ {
+  "key": "panel_field_dupes",
+  "reqs": [
+   "A-UI-01.R1"
+  ]
+ },
+ {
+  "key": "panel_boxes",
+  "reqs": [
+   "A-UI-03.R1",
+   "S-LEAD-01.R1"
+  ]
+ },
+ {
+  "key": "final_state",
+  "reqs": [
+   "S-LEAD-21.R1"
+  ]
+ },
+ {
+  "key": "batch_union",
+  "reqs": [
+   "S-PIPE-04.R1"
+  ]
+ },
+ {
+  "key": "leads_by_campaign_label",
+  "reqs": [
+   "S-PIPE-09.R1"
+  ]
+ },
+ {
+  "key": "leads_future_owned",
+  "reqs": [
+   "S-PIPE-10.R1"
+  ]
+ },
+ {
+  "key": "follow_order",
+  "reqs": [
+   "S-PIPE-11.R1"
+  ]
+ },
+ {
+  "key": "meeting_leads",
+  "reqs": [
+   "S-PIPE-12.R1"
+  ]
+ }
+]

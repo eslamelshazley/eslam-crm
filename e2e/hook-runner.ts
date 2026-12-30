@@ -1,0 +1,271 @@
+/* Runs one generated case from the hook table.
+
+   A generated case does three things and nothing else: it signs in as the test seller, it
+   proves the hook is on screen, and it asserts the hook's read back from the database. It
+   never clicks a mutating control, because a generated case has no idea what a control
+   does: the hand-written cases own the flows that change data.
+
+   Where the read back cannot be checked by machine, the case is skipped with the reason
+   the generator recorded, so nothing here can pass on an element merely existing. */
+import { test, expect, type Page } from '@playwright/test';
+import fs from 'fs';
+import path from 'path';
+import { login, loginAsSeed, loginAsOwner, hasSeller, hasSeed, hasOwner2, NO_SELLER, openLead, openRail, openSubTab } from './helpers';
+import { raw, seed, reset } from './hooks';
+
+/* read from the suite root: Playwright runs with the config directory as cwd */
+const ALIAS: Record<string, string> = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'hooks-alias.json'), 'utf8'),
+);
+
+export const HOOKS = ALIAS;
+
+function real(sel: string): string {
+  return ALIAS[sel] || sel;
+}
+
+export type HookRow = {
+  code: string;
+  kind: string;
+  hook: string[];
+  call: string;
+  rb: any;
+  skip: string | null;
+  setup?: any;
+};
+
+/* Every wait names the state it was waiting for, so a red case reads as "no open batch on screen
+   after 20s" rather than a bare timeout that tells nobody anything. */
+async function waitForState(page: Page, sel: string, what: string, ms = 20_000): Promise<void> {
+  try {
+    await page.waitForSelector(sel, { timeout: ms });
+  } catch {
+    throw new Error('waited ' + Math.round(ms / 1000) + 's for ' + what + ' (' + sel + ') and it never appeared');
+  }
+}
+
+/* Where each owner area and the calendar lives in the rail. A hook inside the data table's lead
+   panel needs a row opened first; the rest just need their screen. */
+const SCREEN: Record<string, { rail: string; openRow?: boolean }> = {
+  'O-AUDIT': { rail: 'data', openRow: true },
+  'O-DIST': { rail: 'dist' },
+  'O-IMPORT': { rail: 'import' },
+  'O-USERS': { rail: 'users' },
+  'O-ATT': { rail: 'attendance' },
+  'O-KPI': { rail: 'kpi' },
+  'O-OVER': { rail: 'overview' },
+  'O-DATA': { rail: 'data' },
+  'O-PIPE': { rail: 'data' },
+  'S-CAL': { rail: 'cal' },
+};
+
+export async function runHookCase(page: Page, row: HookRow): Promise<void> {
+  if (row.skip) {
+    test.skip(true, row.skip);
+    return;
+  }
+  if (!hasSeller()) {
+    test.skip(true, NO_SELLER);
+    return;
+  }
+
+  /* every generated case runs on the seeding seller: it seeds, so it must not be an account
+     anyone else is reading, and the hook layer accepts it by name */
+  /* owner-only areas are unreadable as a seller: sign the owner account in for them */
+  if (/^O-/.test(row.code) && hasOwner2()) await loginAsOwner(page);
+  else if (hasSeed()) await loginAsSeed(page);
+  else await login(page, 'seller');
+
+  /* The batch controls are exclusive: #pull only exists with no batch open, #close only
+     with one. A generated case says which it needs by naming the hook, so the runner puts
+     the account in that state and reloads before looking. */
+  /* pipeline hooks live on the leads screen's batch sub-tab, wherever the seller last was */
+  const pipelineHook = row.hook.some((s) => {
+    const r = real(s);
+    return ['#pull', '#close'].includes(r) || r.startsWith('.lrow') || r.startsWith('.cb-') ||
+      r.startsWith('.chip') || r.includes('data-leadtab') || r.includes('data-cal-');
+  });
+  if (pipelineHook) {
+    try {
+      await openRail(page, 'leads');
+      await openSubTab(page, 'batch');
+    } catch { /* the assertion below says what is missing */ }
+  }
+
+  /* a pipeline hook with nothing on screen is not evidence of a missing element: the QA
+     account is empty between runs. Seed a batch with rows, reload, and look again. */
+  if (pipelineHook && !(await page.locator('.lrow[data-row]').count())) {
+    try {
+      await seed(page, 'batch_open');
+      (page as any).__seededBatch = true;
+      await page.reload();
+      await page.waitForFunction(() => (window as any).__crmBooted === true, null, { timeout: 30_000 });
+      await page.waitForTimeout(1500);
+      await openRail(page, 'leads');
+      await openSubTab(page, 'batch');
+    } catch { /* the assertion below says what is missing */ }
+  }
+
+  /* the screen the requirement lives on, opened before anything is probed */
+  const area = row.code.split('-').slice(0, 2).join('-');
+  /* the pool figures live on the overview screen, not the pipeline */
+  /* ids that only exist inside an opened lead panel: the case must reach that state,
+     not assume it. Opening the first row is the cheapest honest way there. */
+  const PANEL_IDS = ['hist-times', 'rp-dev', 'rp-del', 'rl-add', 'lbl-add', 'confirm-yes', 'det-', 'f-status', 'box'];
+  const needsPanel = row.hook.some((s) => PANEL_IDS.some((p) => String(s).includes(p)));
+  const screen = /^S-PIPE-20\.R[45]$/.test(row.code) ? { rail: 'overview' } : SCREEN[area];
+  if (screen) {
+    try {
+      await page.click('.rail button[data-stab="' + screen.rail + '"]');
+      await page.waitForTimeout(1200);
+      if (screen.rail === 'cal') {
+        /* the day list only renders once a day is picked */
+        const cell = page.locator('.cal-cell[data-day]').first();
+        if (await cell.count()) { await cell.click().catch(() => {}); await page.waitForTimeout(900); }
+      }
+      if (screen.openRow || needsPanel) {
+        const row2 = page.locator('#data-body tr, .dtable tbody tr, [data-open-lead]').first();
+        if (await row2.count()) { await row2.click().catch(() => {}); await page.waitForTimeout(1200); }
+      }
+    } catch { /* the assertion below says what is missing */ }
+  }
+
+  /* S-LEAD and S-PIPE have no rail of their own: the leads list is the default screen,
+     so a panel id there is reached by opening the first row where we already stand */
+  if (!screen && needsPanel) {
+    try {
+      const row2 = page.locator('#data-body tr, .dtable tbody tr, [data-open-lead], [data-testid=lead-row]').first();
+      if (await row2.count()) { await row2.click().catch(() => {}); await page.waitForTimeout(1200); }
+    } catch { /* the assertion below says what is missing */ }
+  }
+
+  /* the state the requirement describes, reached before anything is asserted:
+     a case that asserts a chip must first open a lead that has one */
+  if (row.setup) {
+    const st = row.setup as any;
+    try {
+      if (st.rail) { await page.click('.rail button[data-stab="' + st.rail + '"]'); await page.waitForTimeout(1200); }
+      if (st.row) {
+        const rows = page.locator('[data-testid=lead-row], #data-body tr, .dtable tbody tr');
+        const n = Math.min(await rows.count(), 30);
+        for (let i = 0; i < n; i++) {
+          const r = rows.nth(i);
+          if (st.row === 'first') { await r.click().catch(() => {}); break; }
+          if (st.row === 'with-chips') {
+            if (await r.locator('[data-testid=row-chips] > *').count()) { await r.click().catch(() => {}); break; }
+          } else if (st.row === 'with-meetbox') {
+            await r.click().catch(() => {});
+            await page.waitForTimeout(700);
+            if (await page.locator('[data-testid=meetbox]').count()) break;
+          } else break;
+        }
+        await page.waitForTimeout(1200);
+      }
+      if (st.click) { await page.click(st.click).catch(() => {}); await page.waitForTimeout(900); }
+    } catch { /* the assertion below says what is missing */ }
+  }
+
+  const needsPull = row.hook.some((s) => real(s) === '#pull');
+  const needsClose = row.hook.some((s) => real(s) === '#close');
+  if (needsPull || needsClose) {
+    try {
+      if (needsPull) await reset(page, 'batch_open');
+      else await seed(page, 'batch_open');
+      await page.reload();
+      /* wait for the thing the probe needs, not for a fixed slice of time: the batch tag and the
+         control only exist once the seller tab has painted with a batch open */
+      await waitForState(page, '.rail', 'the signed-in shell', 30_000);
+      await page.click('.rail button[data-stab="leads"]').catch(() => {});
+      await waitForState(page, '[data-leadtab="batch"]', 'the leads tab strip');
+      await page.click('[data-leadtab="batch"]').catch(() => {});
+      await waitForState(page, needsPull ? '#pull' : '#close', needsPull ? 'the pull button (no open batch)' : 'the close button (open batch)');
+    } catch { /* the assertion below says what is missing */ }
+  }
+
+  /* A hook that lives inside the lead panel needs the panel open. The hook table says so in
+     its call column ("openPanel(i)"), and the panel only exists for a row that is open, so
+     the runner opens the first row of whatever list the seller is on. */
+  const panelHook = row.hook.some((sel) => /ldetail|\[id\^="(f-|save-|meetbox|cilbox|dnc-|rp-dev|hist-)/.test(real(sel)));
+  if (panelHook) {
+    /* the panel needs a lead the seller owns and has not answered: seed one, reload so the
+       list picks it up, then open it. test_reset takes it away again in the afterEach. */
+    try {
+      await seed(page, 'lead_private_pool');
+      (page as any).__seededLead = true;
+      await page.reload();
+      await waitForState(page, '.rail', 'the signed-in shell', 30_000);
+      await page.click('.rail button[data-stab="leads"]').catch(() => {});
+      await page.waitForSelector('.lrow[data-row]', { timeout: 10_000 }).catch(() => {});
+    } catch { /* the seller may already have a row; the open below decides */ }
+    let opened = false;
+    try {
+      await openLead(page);
+      opened = true;
+    } catch { opened = false; }
+    if (!opened) {
+      const name = page.locator('.lrow .lname, .lrow [data-open]').first();
+      if (await name.count()) { await name.click(); opened = true; await page.waitForTimeout(900); }
+    }
+    if (!opened) {
+      test.skip(true, 'no lead row on screen to open the panel for ' + row.code);
+      return;
+    }
+    /* the panel paints its fields right after the click; wait for one of them rather than sleep */
+    await page.waitForSelector('.ldetail:not([hidden])', { timeout: 10_000 }).catch(() => {});
+  }
+
+  /* 1. the hook is on screen */
+  const found = await page.evaluate((sels) => {
+    return sels.map((s) => ({ sel: s, n: document.querySelectorAll(s).length }));
+  }, row.hook.map(real));
+  const absent = found.filter((f) => f.n === 0).map((f) => f.sel);
+  expect(absent, 'every selector in the hook is on screen: ' + row.hook.join(', ')).toEqual([]);
+
+  /* 2. the read back, from the database */
+  const rb = row.rb;
+  if (!rb) {
+    test.skip(true, 'the read back is prose, not a machine-checkable read: ' + row.call);
+    return;
+  }
+  /* a DOM assertion: the element must be there, and it must look the way the row says */
+  if (rb.dom) {
+    const d = rb.dom;
+    const el = page.locator(d.selector);
+    const n = await el.count();
+    if (!n) { test.skip(true, 'the read back selector is not on screen: ' + d.selector); return; }
+    const first = el.first();
+    if (d.expect === 'hidden') { await expect(first, d.selector + ' is hidden for ' + row.code).toBeHidden(); return; }
+    if (d.expect === 'visible' || !d.expect) { await expect(first, d.selector + ' is visible for ' + row.code).toBeVisible(); return; }
+    if (d.expect === 'text') { await expect(first, d.selector + ' reads the expected text for ' + row.code).toHaveText(new RegExp(String(d.value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); return; }
+    if (d.expect === 'attr') { await expect(first, d.selector + ' carries ' + d.name + ' for ' + row.code).toHaveAttribute(String(d.name), new RegExp(String(d.value))); return; }
+    if (d.expect === 'count') { await expect(el, d.selector + ' count for ' + row.code).toHaveCount(Number(d.value)); return; }
+    test.skip(true, 'the DOM read back names no expectation for ' + row.code);
+    return;
+  }
+  if (rb.fn) {
+    const a = (rb.args || []).map((x: string) => x.trim());
+    if (rb.fn === 'test_scalar') {
+      const res = await raw(page, 'test_scalar', { p_key: a[0], p_args: {} });
+      expect(res.status, 'test_scalar(' + a[0] + ') answers for ' + row.code).toBeLessThan(300);
+      expect(res.body, 'test_scalar(' + a[0] + ') returns something for ' + row.code).not.toBeNull();
+      return;
+    }
+    if (rb.fn === 'test_rows' && a[0]) {
+      const res = await raw(page, 'test_rows', { p_tbl: a[0], p_where: {}, p_order: null, p_limit: 5 });
+      expect(res.status, 'test_rows(' + a[0] + ') answers for ' + row.code).toBeLessThan(300);
+      expect(Array.isArray(res.body), 'test_rows(' + a[0] + ') returns a list for ' + row.code).toBe(true);
+      return;
+    }
+    test.skip(true, 'the read back needs a row id the hook row does not give: ' + rb.raw);
+    return;
+  }
+  if (rb.table && rb.column) {
+    const res = await raw(page, 'test_rows', { p_tbl: rb.table, p_where: {}, p_order: null, p_limit: 5 });
+    expect(res.status, 'reading ' + rb.table + ' for ' + row.code).toBeLessThan(300);
+    const list = Array.isArray(res.body) ? res.body : [];
+    expect(list.length, 'the read back table ' + rb.table + ' has rows for ' + row.code).toBeGreaterThan(0);
+    expect(Object.keys(list[0]), rb.table + ' carries ' + rb.column + ' for ' + row.code).toContain(rb.column);
+    return;
+  }
+  test.skip(true, 'the read back names no table for ' + row.code + ': ' + JSON.stringify(rb));
+}

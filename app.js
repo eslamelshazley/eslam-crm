@@ -8845,10 +8845,10 @@ async function openLabelDist(labelId, after) {
 
   $('dist-save').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
-    const m = $('dist-mode').value;
+    const m = tlOnly ? 'share' : $('dist-mode').value;
     btn.disabled = true;
     try {
-      if (!isCompanyWide()) { btn.disabled = false; return toast(tr('err.split_not_yours'), true); }
+      if (!isCompanyWide() && !tlOnly) { btn.disabled = false; return toast(tr('err.split_not_yours'), true, 'err.split_not_yours'); }
       if (m === 'share') {
         const picked = [];
         ov.querySelectorAll('[data-shs]').forEach((c) => {
@@ -8859,16 +8859,20 @@ async function openLabelDist(labelId, after) {
         const total = picked.reduce((a, b) => a + b.pct, 0);
         if (!picked.length) { btn.disabled = false; return toast(T('اختار سيلز'), true); }
         if (total !== 100) { btn.disabled = false; return toast(T('المجموع لازم 100% — دلوقتي ') + total + '%', true); }
-        const { error: e0 } = await sb.from('labels').update({ dist_mode: 'share', dist_seller_id: null, auto: false }).eq('id', labelId);
-        if (e0) { btn.disabled = false; return toast(/dist_mode|column|PGRST204/i.test(e0.message || '') ? T('محتاج تشغيل ملف 43_label_dist.sql الأول') : e0.message, true); }
+        /* O-PIPE-05.R6: the label's own mode is the head of sales' and the owner's, so a
+           team lead's save writes the shares and leaves dist_mode where it was. */
+        if (!tlOnly) {
+          const { error: e0 } = await sb.from('labels').update({ dist_mode: 'share', dist_seller_id: null, auto: false }).eq('id', labelId);
+          if (e0) { btn.disabled = false; return toast(/dist_mode|column|PGRST204/i.test(e0.message || '') ? T('محتاج تشغيل ملف 43_label_dist.sql الأول') : e0.message, true); }
+        }
         let failed = null;
         for (let i = 0; i < picked.length; i++) {
           const s = picked[i];
           const keep = shareOf.get(s.id) || {};
-          const { error } = await sb.from('routing').upsert({
-            label_id: labelId, seller_id: s.id, priority: i + 1,
-            share_pct: s.pct, daily_cap: keep.daily_cap || null, active: true,
-          }, { onConflict: 'label_id,seller_id' });
+          const rowShare = { label_id: labelId, seller_id: s.id, share_pct: s.pct, active: true };
+          /* O-PIPE-05.R7: priority and the daily cap stay with the head of sales and the owner */
+          if (!tlOnly) { rowShare.priority = i + 1; rowShare.daily_cap = keep.daily_cap || null; }
+          const { error } = await sb.from('routing').upsert(rowShare, { onConflict: 'label_id,seller_id' });
           if (error) { failed = error; break; }
         }
         if (!failed) {
@@ -8884,6 +8888,7 @@ async function openLabelDist(labelId, after) {
         return;
       }
 
+      if (tlOnly) { btn.disabled = false; return toast(tr('err.split_not_yours'), true, 'err.split_not_yours'); }
       let patch;
       if (m === 'seller') {
         const sid = $('dist-seller').value;

@@ -5469,6 +5469,19 @@ function fieldHelpHide(mark) {
   if (b) b.remove();
 }
 
+/* LLD-1330: the tap fallback. A tap on the marker shows the bubble and is swallowed so it
+   never reaches the field; a tap anywhere else hides it. A field that is not rendered carries
+   no marker, and a read-only field keeps its marker, because its meaning matters more when it
+   cannot be edited. */
+document.addEventListener('click', (e) => {
+  const m = e.target && e.target.closest ? e.target.closest('[data-mark]') : null;
+  document.querySelectorAll('[data-mark]').forEach((mark) => { if (!m || mark !== m) fieldHelpHide(mark); });
+  if (!m) return;
+  e.preventDefault();
+  e.stopPropagation();
+  fieldHelpPlace(m);
+}, true);
+
 document.addEventListener('mouseover', (e) => {
   const m = e.target && e.target.closest ? e.target.closest('[data-mark]') : null;
   if (m) fieldHelpPlace(m);

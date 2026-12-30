@@ -1315,7 +1315,7 @@ async function loadSellerTabInner(tab, opts) {
       ids.forEach((id) => inBatch.add(id));
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids);
         const order = new Map(ids.map((id, i) => [id, i]));
         rows = (ls || []).slice().sort((x, y) => order.get(x.id) - order.get(y.id));
       }
@@ -1323,7 +1323,7 @@ async function loadSellerTabInner(tab, opts) {
     /* 0601: كل ليد ملك البياع لازم يكون له طريق — اللي مش في سحبة مفتوحة
        (ليد اتضاف من «إضافة عميل» أو سحبة اتقفلت) بيظهر هنا بدل ما يفضل مستخبي. */
     const { data: mine } = await sb.from('leads')
-      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at')
+      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at')
       .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(sellerState.limit || 300);
     const shown = new Set(rows.map((r) => r.id));
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
@@ -1339,6 +1339,8 @@ async function loadSellerTabInner(tab, opts) {
       (moved || []).forEach((x) => movedOn.add(x.lead_id));
     }
     rows = rows.filter((r) => !movedOn.has(r.id));
+    /* LLD-892: one list, newest entered first, batch leads and owned leads alike */
+    rows.sort((a, b) => new Date(b.entered_at || 0) - new Date(a.entered_at || 0));
     sellerState.batchTodo = rows.length;
   } else if (sellerState.tab === 'follow') {
     const { data: states } = await sb.from('lead_state').select('lead_id, callback_at')
@@ -1363,7 +1365,7 @@ async function loadSellerTabInner(tab, opts) {
     const ids = (states || []).map((x) => x.lead_id);
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids).eq('owner_id', me.id);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids).eq('owner_id', me.id);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1374,7 +1376,7 @@ async function loadSellerTabInner(tab, opts) {
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1389,7 +1391,7 @@ async function loadSellerTabInner(tab, opts) {
       const ids = Array.from(campOf.keys());
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids).eq('owner_id', me.id);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids).eq('owner_id', me.id);
         rows = (ls || []).map((l) => ({ ...l, camp: campOf.get(l.id) || '' }));
       }
     }

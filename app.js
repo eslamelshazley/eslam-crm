@@ -2432,6 +2432,11 @@ function drawList(hostEl, opts) {
     b.disabled = false; b.textContent = 'سجّل البيعة';
     if (error) {
       out.hidden = false; out.className = 'msg err';
+      /* S-DEAL-01.R1: one sale per lead, and the refusal says which rule it hit */
+      if (/second_sale|duplicate key|unique|already/i.test(error.message || '')) {
+        out.textContent = 'الليد ده عليه بيعة خلاص';
+        return toast('الليد ده عليه بيعة خلاص', true, 'err.second_sale');
+      }
       out.textContent = /does not exist|schema cache|PGRST202|42883/i.test(error.message || '')
         ? 'تسجيل البيعة لسه مش متاح على السيرفر' : (error.message || 'مش عارف أسجل البيعة');
       return;

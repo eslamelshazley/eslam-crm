@@ -334,7 +334,9 @@
     bcast_empty: 'اكتب الرسالة الأول',
     bcast_no_pick: 'اختار حد على الأقل',
     cooling: 'الليد في فترة تبريد، جرّب بعدين',
-    second_sale: 'فيه بيعة متسجلة على الليد ده'
+    second_sale: 'فيه بيعة متسجلة على الليد ده',
+    meeting_required: 'حدد معاد الاجتماع الأول',
+    sale_required: 'البيعة محتاجة ميتنج اتعمل'
   };
   /* LLD-037: one place the words for a code live. i18n.js's err.<code> first,
      then the Arabic the LLD names in 4.0; another module asks for a code's words

@@ -1,6 +1,9 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "افتح": "Open",
+    "رجوع": "Back",
+    "مش عارف أفتح الليد": "Could not open the lead",
     "سجل التغييرات": "Change log",
     "مين": "Who",
     "الكل": "All",

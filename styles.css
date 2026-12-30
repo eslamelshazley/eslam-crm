@@ -2867,3 +2867,9 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
 /* 0632: the change log on a lead */
 .audit-list{margin:8px 0 0; max-height:260px; overflow:auto}
 .audit-row{font-size:12.5px; line-height:1.6}
+
+/* 0633: the boss opens a lead from البيانات in the same panel, in a sheet over the screen */
+.lead-modal{position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.55); display:flex; flex-direction:column; padding:16px; overflow:auto}
+.lead-modal-bar{display:flex; justify-content:flex-start; margin-bottom:10px}
+.lead-modal-body{max-width:760px; width:100%; margin:0 auto; background:var(--card, #fff); border-radius:16px; padding:12px}
+.dopen{margin-inline-start:8px}

@@ -764,6 +764,8 @@ function openLeadAddPopup() {
   });
 }
 document.addEventListener('click', (e) => {
+  const op = e.target && e.target.closest ? e.target.closest('[data-open-lead]') : null;
+  if (op) { e.preventDefault(); openLeadPanelForBoss(op.dataset.openLead); return; }
   const b = e.target && e.target.closest ? e.target.closest('[data-leadadd]') : null;
   if (!b || !me) return;
   openLeadAddPopup();
@@ -1540,14 +1542,18 @@ function toLocalInput(iso) {
 
 function canLabelLeads() { return !!me && (isBossRole()); }
 
-function drawList() {
-  const el = $('seller');
+function drawList(hostEl, opts) {
+  /* 0633: the same panel serves the seller's list and the boss's single lead opened from
+     البيانات. One code path: the host and the read-only flag are the only differences. */
+  const el = hostEl || $('seller');
+  const bare = !!(opts && opts.bare);
   const leads = sellerState.leads || [];
   const tab = sellerState.tab || 'batch';
+  const ro = !!sellerState.readonly;
 
   const paint = (html) => {
-    el.innerHTML = shell(tab, html, 'seller');
-    bindRail((k) => loadSellerTab(k));
+    el.innerHTML = bare ? html : shell(tab, html, 'seller');
+    if (!bare) bindRail((k) => loadSellerTab(k));
     paintCountdowns(el);
     requestAnimationFrame(() => fitChips(el));
   };
@@ -1631,7 +1637,7 @@ function drawList() {
       <div class="fld pastdeals" id="pastdeals-${i}" data-box="past_deals" hidden>
         <h3 class="dhead" data-t="past-deal-title">${esc(tr('عمل ديل قبل كدا'))}</h3>
         <ul class="plain pastdeals-list" id="pastdeals-list-${i}"></ul>
-        ${(isCompanyWide() || isTlRole()) ? `<div class="actions"><button class="ghost small" type="button" data-dealadd="${i}" data-testid="past-deal-add">${esc(tr('أضف ديل قديم'))}</button></div>
+        ${((isCompanyWide() || isTlRole()) && !ro) ? `<div class="actions"><button class="ghost small" type="button" data-dealadd="${i}" data-testid="past-deal-add">${esc(tr('أضف ديل قديم'))}</button></div>
         <div id="pastdeals-form-${i}" hidden>
           <label for="pd-unit-${i}">${esc(tr('رقم الوحدة'))}</label>
           <input id="pd-unit-${i}" data-f="unit_no" type="text">
@@ -1651,7 +1657,7 @@ function drawList() {
         <legend class="pbox-t" data-box-title>${esc(tr('بيانات الليد'))}</legend>
         <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
           <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
-          ${canLabelLeads() ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}">+ ليبل</button>` : ''}
+          ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}">+ ليبل</button>` : ''}
         </div>
         <div class="ldata" id="ldata-${i}"></div>
       </fieldset>
@@ -1660,7 +1666,7 @@ function drawList() {
         <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
       </div>
 
-      <fieldset class="pbox" id="pbox-result-${i}" data-box="result">
+      <fieldset class="pbox" id="pbox-result-${i}" data-box="result" ${ro ? 'hidden' : ''}>
         <legend class="pbox-t" data-box-title>${esc(tr('النتيجة'))}</legend>
         <select id="f-status-${i}" data-f="result">
           ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
@@ -1731,7 +1737,7 @@ function drawList() {
         <input id="f-mtg-${i}" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
       </div>
       </fieldset>
-      <div class="savebar"><button class="primary" id="save-${i}" data-act="save-result" data-save="${i}">${esc(tr('سجّل'))}</button></div>
+      <div class="savebar" ${ro ? 'hidden' : ''}><button class="primary" id="save-${i}" data-act="save-result" data-save="${i}">${esc(tr('سجّل'))}</button></div>
 
       ${(() => {
         const x = meetExtras(l.meeting || null);
@@ -4061,6 +4067,72 @@ function saveCols() {
 }
 dataState.cols = loadCols();
 
+/* 0633: a boss opens a lead from البيانات and gets the same panel, read only.
+   The seller's own list is untouched: this never runs for a seller, and a seller still
+   cannot reach a lead outside their batch. */
+async function openLeadPanelForBoss(leadId) {
+  const prev = { leads: sellerState.leads, tab: sellerState.tab, readonly: sellerState.readonly };
+  const { data: row, error } = await sb.from('leads')
+    .select('id, full_name, phone_e164, project, owner_id, attempt_count, last_attempt_at, is_dnc, dnc_reason, entered_at, closed_at, closed_by')
+    .eq('id', leadId).maybeSingle();
+  if (error || !row) { toast(tr('مش عارف أفتح الليد'), true); return; }
+  const enriched = await enrich([row]);
+  let host = document.getElementById('lead-modal');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'lead-modal';
+    host.className = 'lead-modal';
+    document.body.appendChild(host);
+  }
+  host.innerHTML = '';
+  host.hidden = false;
+  const bar = document.createElement('div');
+  bar.className = 'lead-modal-bar';
+  bar.innerHTML = `<button class="ghost small" type="button" id="lead-modal-close">${esc(tr('رجوع'))}</button>`;
+  const body = document.createElement('div');
+  body.className = 'lead-modal-body';
+  host.appendChild(bar);
+  host.appendChild(body);
+  bar.querySelector('#lead-modal-close').addEventListener('click', () => {
+    host.hidden = true;
+    host.innerHTML = '';
+    sellerState.leads = prev.leads;
+    sellerState.tab = prev.tab;
+    sellerState.readonly = prev.readonly;
+  });
+  /* the seller list loader fills these; a boss opening one lead has never run it, so
+     they are set here or the panel throws on the first .get() */
+  if (!(sellerState.names instanceof Map)) sellerState.names = new Map();
+  if (!(sellerState.lblsByLead instanceof Map)) sellerState.lblsByLead = new Map();
+  if (!(sellerState.cilByLead instanceof Map)) sellerState.cilByLead = new Map();
+  if (!Array.isArray(sellerState.lblOpts)) sellerState.lblOpts = [];
+  if (!Array.isArray(sellerState.people)) sellerState.people = [];
+  if (!sellerState.batch) sellerState.batch = null;
+  try {
+    const ids = [row.owner_id, row.closed_by].filter(Boolean);
+    if (ids.length) {
+      const { data: ppl } = await sb.from('profiles').select('id, full_name, username').in('id', ids);
+      (ppl || []).forEach((x) => sellerState.names.set(x.id, x.full_name || x.username || ''));
+    }
+  } catch (e) { /* a name that cannot be read shows as a dash */ }
+  sellerState.leads = enriched;
+  sellerState.tab = 'single';
+  sellerState.readonly = true;
+  drawList(body, { bare: true });
+  const det = body.querySelector('#det-0');
+  if (det) {
+    det.hidden = false;
+    applyResultVis(0);
+    renderLeadData(0);
+    renderPastDeals(0);
+    renderLeadAudit(0);
+    ['au-person-', 'au-from-', 'au-to-'].forEach((pre) => {
+      const f = $(pre + 0);
+      if (f && !f.dataset.wired) { f.dataset.wired = '1'; f.addEventListener('change', () => renderLeadAudit(0)); }
+    });
+  }
+}
+
 function dataCell(k, l, names) {
   const s = l.lead_state || {};
   const code = s.status_code || 'new';
@@ -4068,7 +4140,8 @@ function dataCell(k, l, names) {
   if (k === 'full_name') {
     const extra = [s.interest_area, s.interest_type].filter(Boolean).join(' · ');
     const bud = BUD_TXT(s);
-    return `<td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${extra ? `<span class="tag">${esc(extra)}</span>` : ''}${bud ? `<span class="tag">${esc(bud)}</span>` : ''}</td>`;
+    return `<td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${extra ? `<span class="tag">${esc(extra)}</span>` : ''}${bud ? `<span class="tag">${esc(bud)}</span>` : ''}`
+      + `<button class="ghost small dopen" type="button" data-open-lead="${esc(l.id)}" data-testid="data-open-lead">${esc(tr('افتح'))}</button></td>`;
   }
   if (k === 'phone') return `<td class="dphone">${esc(l.phone_e164 || '')}</td>`;
   if (k === 'project') return `<td>${esc(l.project || '—')}</td>`;

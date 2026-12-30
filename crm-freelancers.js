@@ -465,6 +465,17 @@
       });
       btn.disabled = false; btn.textContent = T('حفظ');
       if (r.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r.error); return; }
+      /* S-FREE / LLD-1253: the save writes its own audit row, because the
+         function does not. Best effort: the register is saved either way, and a
+         missing audit function leaves the row for the database side. */
+      try {
+        await sb.rpc('crm_audit_write', {
+          p_kind: 'account', p_target_table: 'freelancers',
+          p_target_id: (r.data && (r.data.id || r.data.freelancer_id)) || val('id') || null,
+          p_field: 'save', p_old: null, p_new: val('name') || null,
+          p_meta: { term_kind: val('term-kind'), term_value: Number(val('term-value')) || null }
+        });
+      } catch (_) {}
       toast(T('الفريلانسر اتحفظ'));
       renderFreelancers(host);
     });

@@ -14,6 +14,7 @@ render_features.py
 
 # Database migrations and tests
 sql/
+migrations/
 e2e/
 tests/
 req/

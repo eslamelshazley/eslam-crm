@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:22:02.326Z",
+  "generated_at": "2026-12-30T20:22:40.474Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -51,11 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 193
+        "requirements": 192
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 73
+        "requirements": 74
       },
       {
         "reason": "named query not in the hook layer",
@@ -15731,48 +15731,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=load-more]",
+          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=load-more]",
+          "skip": "the hook names no boundary value for O-PERF-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=load-more]",
+          "skip": "the hook names no refusal path for O-PERF-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=load-more]",
+          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=load-more]",
+          "skip": "the hook names no second role for O-PERF-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=load-more]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
           "source": "generated"
         }
       ]
@@ -24854,37 +24854,37 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · happy · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "hook not in the build: [data-testid=load-more]"
+      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · boundary · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "hook not in the build: [data-testid=load-more]"
+      "skip": "the hook names no boundary value for O-PERF-01.R2"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · refusal · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "hook not in the build: [data-testid=load-more]"
+      "skip": "the hook names no refusal path for O-PERF-01.R2"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · read-back · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "hook not in the build: [data-testid=load-more]"
+      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · second-role · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "hook not in the build: [data-testid=load-more]"
+      "skip": "the hook names no second role for O-PERF-01.R2"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · idempotence · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "hook not in the build: [data-testid=load-more]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2"
     },
     {
       "file": "req/gen/o-perf.spec.ts",

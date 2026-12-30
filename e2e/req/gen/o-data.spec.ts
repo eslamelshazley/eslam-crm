@@ -154,72 +154,66 @@ const ROWS = [
   "code": "O-DATA-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=filter-save]",
-   "[data-testid=filter-apply]"
+   "[data-testid=filter-save]"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "skip": "hook not in the build: [data-testid=filter-save]",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=filter-save]",
-   "[data-testid=filter-apply]"
+   "[data-testid=filter-save]"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "skip": "hook not in the build: [data-testid=filter-save]",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=filter-save]",
-   "[data-testid=filter-apply]"
+   "[data-testid=filter-save]"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "skip": "hook not in the build: [data-testid=filter-save]",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=filter-save]",
-   "[data-testid=filter-apply]"
+   "[data-testid=filter-save]"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "skip": "hook not in the build: [data-testid=filter-save]",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=filter-save]",
-   "[data-testid=filter-apply]"
+   "[data-testid=filter-save]"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "skip": "hook not in the build: [data-testid=filter-save]",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=filter-save]",
-   "[data-testid=filter-apply]"
+   "[data-testid=filter-save]"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "skip": "hook not in the build: [data-testid=filter-save]",
   "setup": null
  },
  {

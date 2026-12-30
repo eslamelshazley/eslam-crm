@@ -4,7 +4,7 @@
   "ids": 499,
   "testids": 210,
   "classes": 513,
-  "checked": 4714,
+  "checked": 4642,
   "misses": [
     {
       "file": "helpers.ts",
@@ -68,18 +68,6 @@
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "line": 163,
-      "selector": "[data-testid=punch-in]",
-      "missing": "testid punch-in"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 167,
-      "selector": "hook not in the build: [data-testid=punch-in]",
-      "missing": "testid punch-in"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
       "line": 229,
       "selector": "[data-testid=set-work-hours]",
       "missing": "testid set-work-hours"
@@ -92,31 +80,13 @@
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "line": 296,
-      "selector": "[data-testid=punch-out]",
-      "missing": "testid punch-out"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 300,
-      "selector": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
-      "missing": "testid punch-in"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 300,
-      "selector": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
-      "missing": "testid punch-out"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 439,
+      "line": 427,
       "selector": "[data-testid=att-row]",
       "missing": "testid att-row"
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "line": 443,
+      "line": 431,
       "selector": "hook not in the build: [data-testid=att-row]",
       "missing": "testid att-row"
     },
@@ -176,55 +146,43 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 158,
-      "selector": "[data-testid=filter-apply]",
-      "missing": "testid filter-apply"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 162,
-      "selector": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+      "line": 161,
+      "selector": "hook not in the build: [data-testid=filter-save]",
       "missing": "testid filter-save"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 162,
-      "selector": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
-      "missing": "testid filter-apply"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 229,
+      "line": 223,
       "selector": "[data-testid=filter-clear]",
       "missing": "testid filter-clear"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 233,
+      "line": 227,
       "selector": "hook not in the build: [data-testid=filter-clear]",
       "missing": "testid filter-clear"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 296,
+      "line": 290,
       "selector": "[data-testid=page-next]",
       "missing": "testid page-next"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 300,
+      "line": 294,
       "selector": "hook not in the build: [data-testid=page-next]",
       "missing": "testid page-next"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 367,
+      "line": 361,
       "selector": "[data-testid=col-pick]",
       "missing": "testid col-pick"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 371,
+      "line": 365,
       "selector": "hook not in the build: [data-testid=col-pick]",
       "missing": "testid col-pick"
     },
@@ -416,27 +374,9 @@
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
-      "line": 98,
-      "selector": "[data-testid=kpi-row]",
-      "missing": "testid kpi-row"
-    },
-    {
-      "file": "req/gen/o-kpi.spec.ts",
       "line": 102,
-      "selector": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+      "selector": "hook not in the build: [data-testid=kpi-total]",
       "missing": "testid kpi-total"
-    },
-    {
-      "file": "req/gen/o-kpi.spec.ts",
-      "line": 102,
-      "selector": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
-      "missing": "testid kpi-row"
-    },
-    {
-      "file": "req/gen/o-kpi.spec.ts",
-      "line": 173,
-      "selector": "hook not in the build: [data-testid=kpi-row]",
-      "missing": "testid kpi-row"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -1430,7 +1370,7 @@
     },
     {
       "file": "scripts/gen-cases.mjs",
-      "line": 262,
+      "line": 265,
       "selector": ".",
       "missing": "class "
     },

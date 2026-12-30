@@ -230,7 +230,10 @@ for (const row of hooks) {
 
   for (const kind of KINDS) {
     let skip = null;
-    if (!sels.length) skip = 'the hook names no selector for ' + row.code;
+    /* a row the hook table marks unrendered: the binding is right, but the control does not
+       paint for the accounts the suite is issued, so the case is recorded rather than passed */
+    if (row.unrendered) skip = 'unrendered: ' + row.unrendered;
+    else if (!sels.length) skip = 'the hook names no selector for ' + row.code;
     else if (missing.length) skip = 'hook not in the build: ' + missing.join(', ');
     else if (!RUNNABLE_KINDS.has(kind)) skip = KIND_GAP[kind] + row.code;
     else if (!rb) skip = rbWhy || ('the read back is prose, not a machine-checkable read: ' + row.readback);

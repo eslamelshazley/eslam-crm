@@ -160,66 +160,66 @@ const ROWS = [
   "code": "O-ATT-02.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=punch-in]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "O-ATT-02.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=punch-in]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "O-ATT-02.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=punch-in]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "O-ATT-02.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=punch-in]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "O-ATT-02.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=punch-in]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "O-ATT-02.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=punch-in]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
@@ -292,144 +292,132 @@ const ROWS = [
   "code": "S-ATT-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {
   "code": "S-ATT-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=punch-in]",
-   "[data-testid=punch-out]"
+   "#punch"
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
  {

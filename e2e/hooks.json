@@ -1703,7 +1703,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-01.R3",
-  "hook": "`[data-testid=kpi-total]`, `[data-testid=kpi-row]`",
+  "hook": "`[data-testid=kpi-total]`, `[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
   "readback": "company total equals `test_scalar('distinct_leads',{company})`; seller rows are separate and are not summed into it"
  },
@@ -1711,7 +1711,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-02.R1",
-  "hook": "`[data-testid=kpi-row]`",
+  "hook": "`[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
   "readback": "batches, distinct leads, answered, qualified, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})`"
  },
@@ -1719,7 +1719,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-02.R2",
-  "hook": "`[data-testid=kpi-row]`",
+  "hook": "`[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
   "readback": "voided attempts absent from every figure; a no-answer lead counted called and not answered"
  },
@@ -1975,9 +1975,9 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-02.R1",
-  "hook": "`[data-testid=filter-save]`, `[data-testid=filter-apply]`",
+  "hook": "`[data-testid=filter-save]`",
   "call": "`saveFilter()`, `applySnapshot()`",
-  "readback": "`saved_filters.payload` and the reapplied result set match exactly"
+  "readback": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected."
  },
  {
   "area": "O-DATA",
@@ -2419,9 +2419,10 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-02.R2",
-  "hook": "`[data-testid=punch-in]` from a far location",
+  "hook": "`#punch` from a far location",
   "call": "`crm_attendance_punch`",
-  "readback": "refused with the distance; no `attendance` row"
+  "readback": "refused with the distance; no `attendance` row",
+  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
  },
  {
   "area": "O-ATT",
@@ -2435,17 +2436,19 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "S-ATT-01.R1",
-  "hook": "`[data-testid=punch-in]`, `[data-testid=punch-out]`",
+  "hook": "`#punch`, `#punch`",
   "call": "`crm_attendance_punch('in')` then `('out')`",
-  "readback": "`attendance.check_in_at`, `check_out_at`, distance for the day"
+  "readback": "`attendance.check_in_at`, `check_out_at`, distance for the day",
+  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
  },
  {
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "S-ATT-01.R2",
-  "hook": "`[data-testid=punch-in]` twice, `[data-testid=punch-out]` without a check-in, and with location denied",
+  "hook": "`#punch` twice, `#punch` without a check-in, and with location denied",
   "call": "`crm_attendance_punch`",
-  "readback": "nothing written each time; the message names the reason, including that the location could not be read"
+  "readback": "nothing written each time; the message names the reason, including that the location could not be read",
+  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
  },
  {
   "area": "A-AUTH",

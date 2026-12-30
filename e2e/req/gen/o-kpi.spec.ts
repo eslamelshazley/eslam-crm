@@ -95,11 +95,11 @@ const ROWS = [
   "kind": "happy",
   "hook": [
    "[data-testid=kpi-total]",
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+  "skip": "hook not in the build: [data-testid=kpi-total]",
   "setup": null
  },
  {
@@ -107,11 +107,11 @@ const ROWS = [
   "kind": "boundary",
   "hook": [
    "[data-testid=kpi-total]",
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+  "skip": "hook not in the build: [data-testid=kpi-total]",
   "setup": null
  },
  {
@@ -119,11 +119,11 @@ const ROWS = [
   "kind": "refusal",
   "hook": [
    "[data-testid=kpi-total]",
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+  "skip": "hook not in the build: [data-testid=kpi-total]",
   "setup": null
  },
  {
@@ -131,11 +131,11 @@ const ROWS = [
   "kind": "read-back",
   "hook": [
    "[data-testid=kpi-total]",
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+  "skip": "hook not in the build: [data-testid=kpi-total]",
   "setup": null
  },
  {
@@ -143,11 +143,11 @@ const ROWS = [
   "kind": "second-role",
   "hook": [
    "[data-testid=kpi-total]",
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+  "skip": "hook not in the build: [data-testid=kpi-total]",
   "setup": null
  },
  {
@@ -155,143 +155,143 @@ const ROWS = [
   "kind": "idempotence",
   "hook": [
    "[data-testid=kpi-total]",
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+  "skip": "hook not in the build: [data-testid=kpi-total]",
   "setup": null
  },
  {
   "code": "O-KPI-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "named query not in the hook layer: kpi_seller",
   "setup": null
  },
  {
   "code": "O-KPI-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook names no boundary value for O-KPI-02.R1",
   "setup": null
  },
  {
   "code": "O-KPI-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook names no refusal path for O-KPI-02.R1",
   "setup": null
  },
  {
   "code": "O-KPI-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "named query not in the hook layer: kpi_seller",
   "setup": null
  },
  {
   "code": "O-KPI-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook names no second role for O-KPI-02.R1",
   "setup": null
  },
  {
   "code": "O-KPI-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R1",
   "setup": null
  },
  {
   "code": "O-KPI-02.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
   "setup": null
  },
  {
   "code": "O-KPI-02.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook names no boundary value for O-KPI-02.R2",
   "setup": null
  },
  {
   "code": "O-KPI-02.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook names no refusal path for O-KPI-02.R2",
   "setup": null
  },
  {
   "code": "O-KPI-02.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
   "setup": null
  },
  {
   "code": "O-KPI-02.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook names no second role for O-KPI-02.R2",
   "setup": null
  },
  {
   "code": "O-KPI-02.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=kpi-row]"
+   "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kpi-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R2",
   "setup": null
  },
  {

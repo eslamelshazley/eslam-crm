@@ -62,5 +62,8 @@
  "[data-testid=dnd-lift]": "[data-cilift]",
  "#acct-phone": "#ma-phone",
  "#acct-email": "#ma-email",
- "#acct-save": "#ma-save"
+ "#acct-save": "#ma-save",
+ "[data-testid=kpi-row]": "[data-testid=admin-kpi-row]",
+ "[data-testid=punch-in]": "#punch",
+ "[data-testid=punch-out]": "#punch"
 }

@@ -47,14 +47,18 @@
   "blocked_by_reason": [
     {
       "reason": "hook not in the build",
-      "requirements": 178
+      "requirements": 173
     },
     {
       "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 75
+      "requirements": 76
     },
     {
       "reason": "named query not in the hook layer",
+      "requirements": 4
+    },
+    {
+      "reason": "unrendered",
       "requirements": 3
     }
   ],

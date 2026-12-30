@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:44:02.111Z",
+  "generated_at": "2026-12-30T20:48:44.709Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -51,14 +51,18 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 178
+        "requirements": 173
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 75
+        "requirements": 76
       },
       {
         "reason": "named query not in the hook layer",
+        "requirements": 4
+      },
+      {
+        "reason": "unrendered",
         "requirements": 3
       }
     ],
@@ -14205,42 +14209,42 @@
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-01.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+          "skip": "hook not in the build: [data-testid=kpi-total]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-01.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+          "skip": "hook not in the build: [data-testid=kpi-total]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-01.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+          "skip": "hook not in the build: [data-testid=kpi-total]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-01.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+          "skip": "hook not in the build: [data-testid=kpi-total]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-01.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+          "skip": "hook not in the build: [data-testid=kpi-total]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-01.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+          "skip": "hook not in the build: [data-testid=kpi-total]",
           "source": "generated"
         }
       ]
@@ -14254,48 +14258,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "named query not in the hook layer: kpi_seller",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook names no boundary value for O-KPI-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook names no refusal path for O-KPI-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "named query not in the hook layer: kpi_seller",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook names no second role for O-KPI-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R1",
           "source": "generated"
         }
       ]
@@ -14309,48 +14313,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook names no boundary value for O-KPI-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook names no refusal path for O-KPI-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook names no second role for O-KPI-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=kpi-row]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R2",
           "source": "generated"
         }
       ]
@@ -16130,42 +16134,42 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+          "skip": "hook not in the build: [data-testid=filter-save]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+          "skip": "hook not in the build: [data-testid=filter-save]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+          "skip": "hook not in the build: [data-testid=filter-save]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+          "skip": "hook not in the build: [data-testid=filter-save]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+          "skip": "hook not in the build: [data-testid=filter-save]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+          "skip": "hook not in the build: [data-testid=filter-save]",
           "source": "generated"
         }
       ]
@@ -19768,48 +19772,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "unrendered",
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=punch-in]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=punch-in]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=punch-in]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=punch-in]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=punch-in]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=punch-in]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         }
       ]
@@ -19878,48 +19882,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "unrendered",
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         }
       ]
@@ -19933,48 +19937,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "unrendered",
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "S-ATT-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
         }
       ]
@@ -21605,37 +21609,37 @@
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · happy · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "hook not in the build: [data-testid=punch-in]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · boundary · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "hook not in the build: [data-testid=punch-in]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · refusal · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "hook not in the build: [data-testid=punch-in]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · read-back · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "hook not in the build: [data-testid=punch-in]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · second-role · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "hook not in the build: [data-testid=punch-in]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · idempotence · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "hook not in the build: [data-testid=punch-in]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -21677,73 +21681,73 @@
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R1 · happy · recorded gap",
       "requirement": "S-ATT-01.R1",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R1 · boundary · recorded gap",
       "requirement": "S-ATT-01.R1",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R1 · refusal · recorded gap",
       "requirement": "S-ATT-01.R1",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R1 · read-back · recorded gap",
       "requirement": "S-ATT-01.R1",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R1 · second-role · recorded gap",
       "requirement": "S-ATT-01.R1",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R1 · idempotence · recorded gap",
       "requirement": "S-ATT-01.R1",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R2 · happy · recorded gap",
       "requirement": "S-ATT-01.R2",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R2 · boundary · recorded gap",
       "requirement": "S-ATT-01.R2",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R2 · refusal · recorded gap",
       "requirement": "S-ATT-01.R2",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R2 · read-back · recorded gap",
       "requirement": "S-ATT-01.R2",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R2 · second-role · recorded gap",
       "requirement": "S-ATT-01.R2",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "S-ATT-01.R2 · idempotence · recorded gap",
       "requirement": "S-ATT-01.R2",
-      "skip": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]"
+      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -22145,37 +22149,37 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · happy · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]"
+      "skip": "hook not in the build: [data-testid=filter-save]"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · boundary · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]"
+      "skip": "hook not in the build: [data-testid=filter-save]"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · refusal · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]"
+      "skip": "hook not in the build: [data-testid=filter-save]"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · read-back · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]"
+      "skip": "hook not in the build: [data-testid=filter-save]"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · second-role · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]"
+      "skip": "hook not in the build: [data-testid=filter-save]"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · idempotence · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]"
+      "skip": "hook not in the build: [data-testid=filter-save]"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -23945,109 +23949,109 @@
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-01.R3 · happy · recorded gap",
       "requirement": "O-KPI-01.R3",
-      "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]"
+      "skip": "hook not in the build: [data-testid=kpi-total]"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-01.R3 · boundary · recorded gap",
       "requirement": "O-KPI-01.R3",
-      "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]"
+      "skip": "hook not in the build: [data-testid=kpi-total]"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-01.R3 · refusal · recorded gap",
       "requirement": "O-KPI-01.R3",
-      "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]"
+      "skip": "hook not in the build: [data-testid=kpi-total]"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-01.R3 · read-back · recorded gap",
       "requirement": "O-KPI-01.R3",
-      "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]"
+      "skip": "hook not in the build: [data-testid=kpi-total]"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-01.R3 · second-role · recorded gap",
       "requirement": "O-KPI-01.R3",
-      "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]"
+      "skip": "hook not in the build: [data-testid=kpi-total]"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-01.R3 · idempotence · recorded gap",
       "requirement": "O-KPI-01.R3",
-      "skip": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]"
+      "skip": "hook not in the build: [data-testid=kpi-total]"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R1 · happy · recorded gap",
       "requirement": "O-KPI-02.R1",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "named query not in the hook layer: kpi_seller"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R1 · boundary · recorded gap",
       "requirement": "O-KPI-02.R1",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook names no boundary value for O-KPI-02.R1"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R1 · refusal · recorded gap",
       "requirement": "O-KPI-02.R1",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook names no refusal path for O-KPI-02.R1"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R1 · read-back · recorded gap",
       "requirement": "O-KPI-02.R1",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "named query not in the hook layer: kpi_seller"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R1 · second-role · recorded gap",
       "requirement": "O-KPI-02.R1",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook names no second role for O-KPI-02.R1"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R1 · idempotence · recorded gap",
       "requirement": "O-KPI-02.R1",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R1"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · happy · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · boundary · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook names no boundary value for O-KPI-02.R2"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · refusal · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook names no refusal path for O-KPI-02.R2"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · read-back · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · second-role · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook names no second role for O-KPI-02.R2"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · idempotence · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "hook not in the build: [data-testid=kpi-row]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R2"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",

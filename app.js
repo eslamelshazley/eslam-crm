@@ -5191,23 +5191,28 @@ async function drawLeadsAdminFollow(body) {
     }
   }
   const now = Date.now();
+  const lateCount = new Map();
+  rows.forEach(({ l, st }) => {
+    if (!(st.callback_at && new Date(st.callback_at).getTime() < now)) return;
+    lateCount.set(l.owner_id, (lateCount.get(l.owner_id) || 0) + 1);
+  });
   const rowsHtml = rows.map(({ l, st }) => {
     const late = st.callback_at && new Date(st.callback_at).getTime() < now;
-    return `<tr>
+    return `<tr data-lead="${esc(l.id)}">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(l.owner_id) || '—')}</td>
       <td>${esc(l.project || '—')}</td>
-      <td>${st.callback_at ? `<span class="chip mini${late ? ' dnc' : ' ok'}">${esc(fmtDate(st.callback_at))}</span>` : '—'}</td>
+      <td>${st.callback_at ? `<span class="chip mini${late ? ' dnc' : ' ok'}" data-chip="${late ? 'late' : 'due'}">${esc(fmtDate(st.callback_at))}${late ? ' · ' + esc(cdText(st.callback_at)) : ''}</span>` : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
       <td>${esc(stName(st.status_code))}</td>
     </tr>`;
   }).join('');
 
-  body.innerHTML = `<div class="card">
+  body.innerHTML = `<div class="card" data-sub="follow">
     <h2>الفولو اب</h2>
     <p class="muted">الليدز المهتمة اللي عليها ميعاد متابعة، مرتبة بالأقرب. الأحمر يعني الميعاد عدّى.</p>
-    ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div></div>
+    ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div>${people.map((p) => `<div class="tag" data-t="late-count" data-seller="${esc(p.id)}">${esc(p.full_name || p.username || '')}: <b>${lateCount.get(p.id) || 0}</b></div>`).join('')}</div>
       ${searchRowHtml('follow-search', 'follow-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>الحالة</th></tr></thead>

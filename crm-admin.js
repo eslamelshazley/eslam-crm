@@ -506,12 +506,12 @@
     var F = await figure('overview');
     var html = '';
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-      tile('البول', num(F.pool), 'admin-over-pool') +
-      tile('مكالمات الأسبوع', num(F.calls), 'admin-over-calls') +
-      tile('متأهلين الأسبوع', num(F.qualified), 'admin-over-qualified') +
-      tile('ميتنجز الأسبوع', num(F.meetings), 'admin-over-meetings') +
-      tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches') +
-      tile('ليدز متوزعة', num(F.owned), 'admin-over-owned') + '</div>';
+      tile('البول', num(F.pool), 'admin-over-pool', '', 'pool') +
+      tile('مكالمات الأسبوع', num(F.calls), 'admin-over-calls', '', 'week-calls') +
+      tile('متأهلين الأسبوع', num(F.qualified), 'admin-over-qualified', '', 'qualified') +
+      tile('ميتنجز الأسبوع', num(F.meetings), 'admin-over-meetings', '', 'week-meetings') +
+      tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches', '', 'open-batches') +
+      tile('ليدز متوزعة', num(F.owned), 'admin-over-owned', '', 'owned') + '</div>';
 
     html += card('أحدث 5 ليدز', tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
       return [l.full_name, l.phone_e164, l.project || (l.pool_flag ? T('البول') : '—'), dt(l.entered_at)];

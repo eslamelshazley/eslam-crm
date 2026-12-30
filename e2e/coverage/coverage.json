@@ -1,0 +1,69 @@
+{
+  "reqs_total": 349,
+  "reqs_in_json": 349,
+  "covered": 54,
+  "partial": 292,
+  "none": 3,
+  "not_testable": 0,
+  "no_hook": 3,
+  "reqs_only_in_suite": 11,
+  "suite_only_ids": [
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-05.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-PIPE-04.R1",
+    "S-PIPE-15.R1",
+    "S-PIPE-16.R1",
+    "S-PIPE-16.R2",
+    "S-PIPE-18.R1"
+  ],
+  "retired_ids_still_named": [
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-05.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-PIPE-04.R1",
+    "S-PIPE-15.R1",
+    "S-PIPE-16.R1",
+    "S-PIPE-16.R2",
+    "S-PIPE-18.R1"
+  ],
+  "reqs_only_in_json": 3,
+  "cases_total": 2201,
+  "cases_mapped": 2158,
+  "cases_runnable": 152,
+  "cases_skipped_at_collection": 2006,
+  "orphan_cases": 32,
+  "cases_for_unknown_requirement": 11,
+  "cases_naming_a_retired_id": 11,
+  "cases_naming_no_requirement": 32,
+  "dynamic_titles": 0,
+  "blocked_by_reason": [
+    {
+      "reason": "hook not in the build",
+      "requirements": 204
+    },
+    {
+      "reason": "the read back is prose, not a machine-checkable read",
+      "requirements": 78
+    },
+    {
+      "reason": "the hook names no selector",
+      "requirements": 7
+    },
+    {
+      "reason": "named query not in the hook layer",
+      "requirements": 3
+    }
+  ],
+  "requirements_with_no_test": [
+    "O-DATA-07.R1",
+    "S-PIPE-02.R2",
+    "S-PIPE-15.R4"
+  ]
+}

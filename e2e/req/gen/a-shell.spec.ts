@@ -1,0 +1,1249 @@
+/* Generated from hooks.json by scripts/gen-cases.mjs. Do not edit by hand:
+   change the hook table or the generator and re-run it. */
+import { test } from '../../fixtures';
+import { runHookCase, HOOKS } from '../../hook-runner';
+import { reset } from '../../hooks';
+
+const ROWS = [
+ {
+  "code": "A-SHELL-01.R1",
+  "kind": "happy",
+  "hook": [
+   "#search-input"
+  ],
+  "call": "`runSearch()` at 2 characters",
+  "rb": null,
+  "skip": "hook not in the build: #search-input",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R1",
+  "kind": "boundary",
+  "hook": [
+   "#search-input"
+  ],
+  "call": "`runSearch()` at 2 characters",
+  "rb": null,
+  "skip": "hook not in the build: #search-input",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R1",
+  "kind": "refusal",
+  "hook": [
+   "#search-input"
+  ],
+  "call": "`runSearch()` at 2 characters",
+  "rb": null,
+  "skip": "hook not in the build: #search-input",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R1",
+  "kind": "read-back",
+  "hook": [
+   "#search-input"
+  ],
+  "call": "`runSearch()` at 2 characters",
+  "rb": null,
+  "skip": "hook not in the build: #search-input",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R1",
+  "kind": "second-role",
+  "hook": [
+   "#search-input"
+  ],
+  "call": "`runSearch()` at 2 characters",
+  "rb": null,
+  "skip": "hook not in the build: #search-input",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R1",
+  "kind": "idempotence",
+  "hook": [
+   "#search-input"
+  ],
+  "call": "`runSearch()` at 2 characters",
+  "rb": null,
+  "skip": "hook not in the build: #search-input",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R2",
+  "kind": "happy",
+  "hook": [
+   "#search-results li[data-lead-id]"
+  ],
+  "call": "`openFromSearch(id)`",
+  "rb": null,
+  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R2",
+  "kind": "boundary",
+  "hook": [
+   "#search-results li[data-lead-id]"
+  ],
+  "call": "`openFromSearch(id)`",
+  "rb": null,
+  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R2",
+  "kind": "refusal",
+  "hook": [
+   "#search-results li[data-lead-id]"
+  ],
+  "call": "`openFromSearch(id)`",
+  "rb": null,
+  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R2",
+  "kind": "read-back",
+  "hook": [
+   "#search-results li[data-lead-id]"
+  ],
+  "call": "`openFromSearch(id)`",
+  "rb": null,
+  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R2",
+  "kind": "second-role",
+  "hook": [
+   "#search-results li[data-lead-id]"
+  ],
+  "call": "`openFromSearch(id)`",
+  "rb": null,
+  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-01.R2",
+  "kind": "idempotence",
+  "hook": [
+   "#search-results li[data-lead-id]"
+  ],
+  "call": "`openFromSearch(id)`",
+  "rb": null,
+  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R2",
+  "kind": "happy",
+  "hook": [
+   "#acct-phone",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()` → `normalizePhone()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R2",
+  "kind": "boundary",
+  "hook": [
+   "#acct-phone",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()` → `normalizePhone()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R2",
+  "kind": "refusal",
+  "hook": [
+   "#acct-phone",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()` → `normalizePhone()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R2",
+  "kind": "read-back",
+  "hook": [
+   "#acct-phone",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()` → `normalizePhone()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R2",
+  "kind": "second-role",
+  "hook": [
+   "#acct-phone",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()` → `normalizePhone()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R2",
+  "kind": "idempotence",
+  "hook": [
+   "#acct-phone",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()` → `normalizePhone()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-03.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=theme-toggle]"
+  ],
+  "call": "`setTheme('dark')`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-03.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=theme-toggle]"
+  ],
+  "call": "`setTheme('dark')`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-03.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=theme-toggle]"
+  ],
+  "call": "`setTheme('dark')`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-03.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=theme-toggle]"
+  ],
+  "call": "`setTheme('dark')`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-03.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=theme-toggle]"
+  ],
+  "call": "`setTheme('dark')`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-03.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=theme-toggle]"
+  ],
+  "call": "`setTheme('dark')`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=theme-toggle]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook names no boundary value for A-SHELL-04.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook names no refusal path for A-SHELL-04.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook names no second role for A-SHELL-04.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-04.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R2",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')` then `boot()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: `localStorage.crm_lang`; the booted label",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R2",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')` then `boot()`",
+  "rb": null,
+  "skip": "the hook names no boundary value for A-SHELL-04.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R2",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')` then `boot()`",
+  "rb": null,
+  "skip": "the hook names no refusal path for A-SHELL-04.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R2",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')` then `boot()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: `localStorage.crm_lang`; the booted label",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R2",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')` then `boot()`",
+  "rb": null,
+  "skip": "the hook names no second role for A-SHELL-04.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-04.R2",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=lang-toggle]"
+  ],
+  "call": "`setLang('en')` then `boot()`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-04.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-05.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=screen-root]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-05.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=screen-root]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook names no boundary value for A-SHELL-05.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-05.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=screen-root]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook names no refusal path for A-SHELL-05.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-05.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=screen-root]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-05.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=screen-root]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook names no second role for A-SHELL-05.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-05.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=screen-root]"
+  ],
+  "call": "`setLang('en')`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-05.R1",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-06.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=install-row]"
+  ],
+  "call": "`bindInstallRow()`; `appinstalled`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=install-row]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-06.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=install-row]"
+  ],
+  "call": "`bindInstallRow()`; `appinstalled`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=install-row]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-06.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=install-row]"
+  ],
+  "call": "`bindInstallRow()`; `appinstalled`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=install-row]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-06.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=install-row]"
+  ],
+  "call": "`bindInstallRow()`; `appinstalled`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=install-row]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-06.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=install-row]"
+  ],
+  "call": "`bindInstallRow()`; `appinstalled`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=install-row]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-06.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=install-row]"
+  ],
+  "call": "`bindInstallRow()`; `appinstalled`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=install-row]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-08.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=screen-crash]"
+  ],
+  "call": "`test_throw()` inside a screen",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-08.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=screen-crash]"
+  ],
+  "call": "`test_throw()` inside a screen",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-08.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=screen-crash]"
+  ],
+  "call": "`test_throw()` inside a screen",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-08.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=screen-crash]"
+  ],
+  "call": "`test_throw()` inside a screen",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-08.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=screen-crash]"
+  ],
+  "call": "`test_throw()` inside a screen",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-08.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=screen-crash]"
+  ],
+  "call": "`test_throw()` inside a screen",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-10.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=cal-day]"
+  ],
+  "call": "`cairoDay(iso)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=cal-day]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-10.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=cal-day]"
+  ],
+  "call": "`cairoDay(iso)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=cal-day]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-10.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=cal-day]"
+  ],
+  "call": "`cairoDay(iso)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=cal-day]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-10.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=cal-day]"
+  ],
+  "call": "`cairoDay(iso)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=cal-day]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-10.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=cal-day]"
+  ],
+  "call": "`cairoDay(iso)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=cal-day]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-10.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=cal-day]"
+  ],
+  "call": "`cairoDay(iso)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=cal-day]",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R3",
+  "kind": "happy",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R3",
+  "kind": "boundary",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R3",
+  "kind": "refusal",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R3",
+  "kind": "read-back",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R3",
+  "kind": "second-role",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R3",
+  "kind": "idempotence",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R4",
+  "kind": "happy",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R4",
+  "kind": "boundary",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R4",
+  "kind": "refusal",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R4",
+  "kind": "read-back",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R4",
+  "kind": "second-role",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-02.R4",
+  "kind": "idempotence",
+  "hook": [
+   "#acct-phone",
+   "#acct-email",
+   "#acct-save"
+  ],
+  "call": "`saveMyAccount()`",
+  "rb": null,
+  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R2",
+  "kind": "happy",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R2",
+  "kind": "boundary",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook names no boundary value for A-SHELL-07.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R2",
+  "kind": "refusal",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook names no refusal path for A-SHELL-07.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R2",
+  "kind": "read-back",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R2",
+  "kind": "second-role",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook names no second role for A-SHELL-07.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R2",
+  "kind": "idempotence",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-07.R2",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R3",
+  "kind": "happy",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R3",
+  "kind": "boundary",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook names no boundary value for A-SHELL-07.R3",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R3",
+  "kind": "refusal",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook names no refusal path for A-SHELL-07.R3",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R3",
+  "kind": "read-back",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R3",
+  "kind": "second-role",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook names no second role for A-SHELL-07.R3",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-07.R3",
+  "kind": "idempotence",
+  "hook": [
+   "#build-stamp"
+  ],
+  "call": "`checkBuild()` with a stale stored build",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-07.R3",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R2",
+  "kind": "happy",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R2",
+  "kind": "boundary",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R2",
+  "kind": "refusal",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R2",
+  "kind": "read-back",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R2",
+  "kind": "second-role",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R2",
+  "kind": "idempotence",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R3",
+  "kind": "happy",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R3",
+  "kind": "boundary",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R3",
+  "kind": "refusal",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R3",
+  "kind": "read-back",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R3",
+  "kind": "second-role",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R3",
+  "kind": "idempotence",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R4",
+  "kind": "happy",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R4",
+  "kind": "boundary",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R4",
+  "kind": "refusal",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R4",
+  "kind": "read-back",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R4",
+  "kind": "second-role",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R4",
+  "kind": "idempotence",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R5",
+  "kind": "happy",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R5",
+  "kind": "boundary",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R5",
+  "kind": "refusal",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R5",
+  "kind": "read-back",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R5",
+  "kind": "second-role",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ },
+ {
+  "code": "A-SHELL-09.R5",
+  "kind": "idempotence",
+  "hook": [
+   "#f-note-"
+  ],
+  "call": "`draftSet()` per keystroke",
+  "rb": null,
+  "skip": "hook not in the build: #f-note-",
+  "setup": null
+ }
+] as any[];
+const SLOW = new Set([]);
+
+test.describe('A-SHELL · App shell and device layer (generated)', () => {
+  /* a generated case leaves no seeded lead behind */
+  test.afterEach(async ({ page }) => {
+    if (page.isClosed()) return;
+    /* clean up only what this case seeded, and always leave the account as it was found */
+    if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
+    if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+  });
+
+  for (const row of ROWS) {
+    /* a blocked row is skipped at collection, so it never opens a browser:
+       that is what keeps a big file cheap to run and dense to shard */
+    (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
+      /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
+      if (SLOW.has(row.code)) test.slow();
+      await runHookCase(page, row);
+    });
+  }
+});
+
+void HOOKS;

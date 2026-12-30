@@ -162,7 +162,7 @@ const ROWS = [
   ],
   "call": "`test_seed('concurrent_pull')`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
+  "skip": "the hook names no boundary value for O-PERF-02.R1",
   "setup": null
  },
  {
@@ -173,7 +173,7 @@ const ROWS = [
   ],
   "call": "`test_seed('concurrent_pull')`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
+  "skip": "the hook names no refusal path for O-PERF-02.R1",
   "setup": null
  },
  {
@@ -195,7 +195,7 @@ const ROWS = [
   ],
   "call": "`test_seed('concurrent_pull')`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
+  "skip": "the hook names no second role for O-PERF-02.R1",
   "setup": null
  },
  {
@@ -206,7 +206,7 @@ const ROWS = [
   ],
   "call": "`test_seed('concurrent_pull')`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PERF-02.R1",
   "setup": null
  },
  {
@@ -217,7 +217,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -228,7 +228,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -239,7 +239,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -250,7 +250,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -261,7 +261,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -272,7 +272,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -283,7 +283,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -294,7 +294,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -305,7 +305,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -316,7 +316,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -327,7 +327,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "hook not in the build: #save-",
   "setup": null
  },
  {
@@ -338,18 +338,16 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "hook not in the build: #save-",
   "setup": null
  }
 ] as any[];
-const SLOW = new Set(['S-PIPE-03.R3']);
+const SLOW = new Set([]);
 
 test.describe('O-PERF · Speed, concurrency and failure (generated)', () => {
   /* a generated case leaves no seeded lead behind */
   test.afterEach(async ({ page }) => {
     if (page.isClosed()) return;
-    /* every scenario the runner can seed comes back out here, in the same run: a batch left
-       open, or a lead left in the private pool, is shared state somebody else is reading */
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
@@ -357,7 +355,7 @@ test.describe('O-PERF · Speed, concurrency and failure (generated)', () => {
 
   for (const row of ROWS) {
     /* a blocked row is skipped at collection, so it never opens a browser:
-       that is what keeps a 1,600-case file cheap to run and dense to shard */
+       that is what keeps a big file cheap to run and dense to shard */
     (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
       /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
       if (SLOW.has(row.code)) test.slow();

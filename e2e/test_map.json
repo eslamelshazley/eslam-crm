@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-30T20:48:44.709Z",
+  "generated_at": "2026-12-30T20:49:05.676Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 85,
-    "partial": 263,
+    "covered": 87,
+    "partial": 261,
     "none": 3,
     "not_testable": 7,
-    "blocked": 256,
+    "blocked": 254,
     "no_hook": 3,
     "reqs_only_in_suite": 11,
     "suite_only_ids": [
@@ -41,8 +41,8 @@
     "reqs_only_in_json": 3,
     "cases_total": 2241,
     "cases_mapped": 2198,
-    "cases_runnable": 194,
-    "cases_skipped_at_collection": 2004,
+    "cases_runnable": 198,
+    "cases_skipped_at_collection": 2000,
     "orphan_cases": 32,
     "cases_for_unknown_requirement": 11,
     "cases_naming_a_retired_id": 11,
@@ -51,19 +51,19 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 173
+        "requirements": 162
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 76
+        "requirements": 82
       },
       {
         "reason": "named query not in the hook layer",
-        "requirements": 4
+        "requirements": 8
       },
       {
         "reason": "unrendered",
-        "requirements": 3
+        "requirements": 2
       }
     ],
     "requirements_with_no_test": [
@@ -5655,48 +5655,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no boundary value for S-PIPE-17.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no refusal path for S-PIPE-17.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no second role for S-PIPE-17.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R3",
           "source": "generated"
         }
       ]
@@ -5710,48 +5710,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no boundary value for S-PIPE-17.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no refusal path for S-PIPE-17.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no second role for S-PIPE-17.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-17.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R4",
           "source": "generated"
         }
       ]
@@ -8371,48 +8371,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
           "name": "S-LEAD-13.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "named query not in the hook layer: attempts_by_batch",
           "source": "generated"
         },
         {
           "file": "req/gen/s-lead.spec.ts",
           "name": "S-LEAD-13.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no boundary value for S-LEAD-13.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-lead.spec.ts",
           "name": "S-LEAD-13.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no refusal path for S-LEAD-13.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-lead.spec.ts",
           "name": "S-LEAD-13.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "named query not in the hook layer: attempts_by_batch",
           "source": "generated"
         },
         {
           "file": "req/gen/s-lead.spec.ts",
           "name": "S-LEAD-13.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook names no second role for S-LEAD-13.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-lead.spec.ts",
           "name": "S-LEAD-13.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=hist-batch]",
+          "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R3",
           "source": "generated"
         }
       ]
@@ -9698,42 +9698,42 @@
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+          "skip": "hook not in the build: [data-testid=cal-dot]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+          "skip": "hook not in the build: [data-testid=cal-dot]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+          "skip": "hook not in the build: [data-testid=cal-dot]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+          "skip": "hook not in the build: [data-testid=cal-dot]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+          "skip": "hook not in the build: [data-testid=cal-dot]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+          "skip": "hook not in the build: [data-testid=cal-dot]",
           "source": "generated"
         },
         {
@@ -9754,48 +9754,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=cal-month]",
+          "skip": "named query not in the hook layer: cal_range",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=cal-month]",
+          "skip": "the hook names no boundary value for S-CAL-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=cal-month]",
+          "skip": "the hook names no refusal path for S-CAL-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=cal-month]",
+          "skip": "named query not in the hook layer: cal_range",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=cal-month]",
+          "skip": "the hook names no second role for S-CAL-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/s-cal.spec.ts",
           "name": "S-CAL-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=cal-month]",
+          "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R2",
           "source": "generated"
         }
       ]
@@ -15529,42 +15529,42 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-03.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+          "skip": "hook not in the build: [data-testid=set-office]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+          "skip": "hook not in the build: [data-testid=set-office]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+          "skip": "hook not in the build: [data-testid=set-office]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-03.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+          "skip": "hook not in the build: [data-testid=set-office]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+          "skip": "hook not in the build: [data-testid=set-office]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+          "skip": "hook not in the build: [data-testid=set-office]",
           "source": "generated"
         }
       ]
@@ -16018,48 +16018,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "named query not in the hook layer: data_query",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook names no boundary value for O-DATA-01.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook names no refusal path for O-DATA-01.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "named query not in the hook layer: data_query",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook names no second role for O-DATA-01.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R1",
           "source": "generated"
         }
       ]
@@ -16073,48 +16073,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook names no boundary value for O-DATA-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook names no refusal path for O-DATA-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook names no second role for O-DATA-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=data-filter]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R2",
           "source": "generated"
         }
       ]
@@ -16126,50 +16126,50 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-02.R1 · happy · recorded gap",
+          "name": "O-DATA-02.R1 · happy",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=filter-save]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=filter-save]",
+          "skip": "the hook names no boundary value for O-DATA-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=filter-save]",
+          "skip": "the hook names no refusal path for O-DATA-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-02.R1 · read-back · recorded gap",
+          "name": "O-DATA-02.R1 · read-back",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=filter-save]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=filter-save]",
+          "skip": "the hook names no second role for O-DATA-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=filter-save]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R1",
           "source": "generated"
         }
       ]
@@ -16183,48 +16183,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=filter-clear]",
+          "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=filter-clear]",
+          "skip": "the hook names no boundary value for O-DATA-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=filter-clear]",
+          "skip": "the hook names no refusal path for O-DATA-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=filter-clear]",
+          "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=filter-clear]",
+          "skip": "the hook names no second role for O-DATA-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=filter-clear]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R2",
           "source": "generated"
         }
       ]
@@ -16238,48 +16238,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=page-next]",
+          "skip": "named query not in the hook layer: data_page",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=page-next]",
+          "skip": "the hook names no boundary value for O-DATA-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=page-next]",
+          "skip": "the hook names no refusal path for O-DATA-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=page-next]",
+          "skip": "named query not in the hook layer: data_page",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=page-next]",
+          "skip": "the hook names no second role for O-DATA-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=page-next]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R1",
           "source": "generated"
         }
       ]
@@ -16293,48 +16293,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=col-pick]",
+          "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=col-pick]",
+          "skip": "the hook names no boundary value for O-DATA-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=col-pick]",
+          "skip": "the hook names no refusal path for O-DATA-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=col-pick]",
+          "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=col-pick]",
+          "skip": "the hook names no second role for O-DATA-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=col-pick]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R2",
           "source": "generated"
         }
       ]
@@ -19558,42 +19558,42 @@
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         }
       ]
@@ -19613,42 +19613,42 @@
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-01.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=att-row]",
+          "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
         }
       ]
@@ -19772,48 +19772,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "unrendered",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+          "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+          "skip": "the hook names no boundary value for O-ATT-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+          "skip": "the hook names no refusal path for O-ATT-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+          "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+          "skip": "the hook names no second role for O-ATT-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+          "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R2",
           "source": "generated"
         }
       ]
@@ -19825,50 +19825,50 @@
       "area": "O-ATT",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
-          "name": "O-ATT-03.R1 · happy · recorded gap",
+          "name": "O-ATT-03.R1 · happy",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=set-work-hours]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=set-work-hours]",
+          "skip": "the hook names no boundary value for O-ATT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=set-work-hours]",
+          "skip": "the hook names no refusal path for O-ATT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
-          "name": "O-ATT-03.R1 · read-back · recorded gap",
+          "name": "O-ATT-03.R1 · read-back",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=set-work-hours]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=set-work-hours]",
+          "skip": "the hook names no second role for O-ATT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=set-work-hours]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-ATT-03.R1",
           "source": "generated"
         }
       ]
@@ -21609,73 +21609,73 @@
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · happy · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+      "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · boundary · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+      "skip": "the hook names no boundary value for O-ATT-02.R2"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · refusal · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+      "skip": "the hook names no refusal path for O-ATT-02.R2"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · read-back · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+      "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · second-role · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+      "skip": "the hook names no second role for O-ATT-02.R2"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · idempotence · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+      "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R2"
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "name": "O-ATT-03.R1 · happy · recorded gap",
+      "name": "O-ATT-03.R1 · happy",
       "requirement": "O-ATT-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours]"
+      "skip": null
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-03.R1 · boundary · recorded gap",
       "requirement": "O-ATT-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours]"
+      "skip": "the hook names no boundary value for O-ATT-03.R1"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-03.R1 · refusal · recorded gap",
       "requirement": "O-ATT-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours]"
+      "skip": "the hook names no refusal path for O-ATT-03.R1"
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "name": "O-ATT-03.R1 · read-back · recorded gap",
+      "name": "O-ATT-03.R1 · read-back",
       "requirement": "O-ATT-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours]"
+      "skip": null
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-03.R1 · second-role · recorded gap",
       "requirement": "O-ATT-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours]"
+      "skip": "the hook names no second role for O-ATT-03.R1"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-03.R1 · idempotence · recorded gap",
       "requirement": "O-ATT-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-ATT-03.R1"
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -21753,73 +21753,73 @@
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R3 · happy · recorded gap",
       "requirement": "O-ATT-01.R3",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R3 · boundary · recorded gap",
       "requirement": "O-ATT-01.R3",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R3 · refusal · recorded gap",
       "requirement": "O-ATT-01.R3",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R3 · read-back · recorded gap",
       "requirement": "O-ATT-01.R3",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R3 · second-role · recorded gap",
       "requirement": "O-ATT-01.R3",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R3 · idempotence · recorded gap",
       "requirement": "O-ATT-01.R3",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R4 · happy · recorded gap",
       "requirement": "O-ATT-01.R4",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R4 · boundary · recorded gap",
       "requirement": "O-ATT-01.R4",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R4 · refusal · recorded gap",
       "requirement": "O-ATT-01.R4",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R4 · read-back · recorded gap",
       "requirement": "O-ATT-01.R4",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R4 · second-role · recorded gap",
       "requirement": "O-ATT-01.R4",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-01.R4 · idempotence · recorded gap",
       "requirement": "O-ATT-01.R4",
-      "skip": "hook not in the build: [data-testid=att-row]"
+      "skip": "hook not in the build: .att-table tbody tr"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
@@ -22077,217 +22077,217 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R1 · happy · recorded gap",
       "requirement": "O-DATA-01.R1",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "named query not in the hook layer: data_query"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R1 · boundary · recorded gap",
       "requirement": "O-DATA-01.R1",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook names no boundary value for O-DATA-01.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R1 · refusal · recorded gap",
       "requirement": "O-DATA-01.R1",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook names no refusal path for O-DATA-01.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R1 · read-back · recorded gap",
       "requirement": "O-DATA-01.R1",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "named query not in the hook layer: data_query"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R1 · second-role · recorded gap",
       "requirement": "O-DATA-01.R1",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook names no second role for O-DATA-01.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R1 · idempotence · recorded gap",
       "requirement": "O-DATA-01.R1",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · happy · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · boundary · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook names no boundary value for O-DATA-01.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · refusal · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook names no refusal path for O-DATA-01.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · read-back · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · second-role · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook names no second role for O-DATA-01.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "hook not in the build: [data-testid=data-filter]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-02.R1 · happy · recorded gap",
+      "name": "O-DATA-02.R1 · happy",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save]"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · boundary · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save]"
+      "skip": "the hook names no boundary value for O-DATA-02.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · refusal · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save]"
+      "skip": "the hook names no refusal path for O-DATA-02.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-02.R1 · read-back · recorded gap",
+      "name": "O-DATA-02.R1 · read-back",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save]"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · second-role · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save]"
+      "skip": "the hook names no second role for O-DATA-02.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R1 · idempotence · recorded gap",
       "requirement": "O-DATA-02.R1",
-      "skip": "hook not in the build: [data-testid=filter-save]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · happy · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "hook not in the build: [data-testid=filter-clear]"
+      "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · boundary · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "hook not in the build: [data-testid=filter-clear]"
+      "skip": "the hook names no boundary value for O-DATA-02.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · refusal · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "hook not in the build: [data-testid=filter-clear]"
+      "skip": "the hook names no refusal path for O-DATA-02.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · read-back · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "hook not in the build: [data-testid=filter-clear]"
+      "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · second-role · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "hook not in the build: [data-testid=filter-clear]"
+      "skip": "the hook names no second role for O-DATA-02.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "hook not in the build: [data-testid=filter-clear]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R1 · happy · recorded gap",
       "requirement": "O-DATA-03.R1",
-      "skip": "hook not in the build: [data-testid=page-next]"
+      "skip": "named query not in the hook layer: data_page"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R1 · boundary · recorded gap",
       "requirement": "O-DATA-03.R1",
-      "skip": "hook not in the build: [data-testid=page-next]"
+      "skip": "the hook names no boundary value for O-DATA-03.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R1 · refusal · recorded gap",
       "requirement": "O-DATA-03.R1",
-      "skip": "hook not in the build: [data-testid=page-next]"
+      "skip": "the hook names no refusal path for O-DATA-03.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R1 · read-back · recorded gap",
       "requirement": "O-DATA-03.R1",
-      "skip": "hook not in the build: [data-testid=page-next]"
+      "skip": "named query not in the hook layer: data_page"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R1 · second-role · recorded gap",
       "requirement": "O-DATA-03.R1",
-      "skip": "hook not in the build: [data-testid=page-next]"
+      "skip": "the hook names no second role for O-DATA-03.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R1 · idempotence · recorded gap",
       "requirement": "O-DATA-03.R1",
-      "skip": "hook not in the build: [data-testid=page-next]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R1"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · happy · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "hook not in the build: [data-testid=col-pick]"
+      "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · boundary · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "hook not in the build: [data-testid=col-pick]"
+      "skip": "the hook names no boundary value for O-DATA-03.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · refusal · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "hook not in the build: [data-testid=col-pick]"
+      "skip": "the hook names no refusal path for O-DATA-03.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · read-back · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "hook not in the build: [data-testid=col-pick]"
+      "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · second-role · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "hook not in the build: [data-testid=col-pick]"
+      "skip": "the hook names no second role for O-DATA-03.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "hook not in the build: [data-testid=col-pick]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R2"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24489,37 +24489,37 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-03.R1 · happy · recorded gap",
       "requirement": "O-OPS-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]"
+      "skip": "hook not in the build: [data-testid=set-office]"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-03.R1 · boundary · recorded gap",
       "requirement": "O-OPS-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]"
+      "skip": "hook not in the build: [data-testid=set-office]"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-03.R1 · refusal · recorded gap",
       "requirement": "O-OPS-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]"
+      "skip": "hook not in the build: [data-testid=set-office]"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-03.R1 · read-back · recorded gap",
       "requirement": "O-OPS-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]"
+      "skip": "hook not in the build: [data-testid=set-office]"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-03.R1 · second-role · recorded gap",
       "requirement": "O-OPS-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]"
+      "skip": "hook not in the build: [data-testid=set-office]"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-03.R1 · idempotence · recorded gap",
       "requirement": "O-OPS-03.R1",
-      "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]"
+      "skip": "hook not in the build: [data-testid=set-office]"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26289,73 +26289,73 @@
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · happy · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]"
+      "skip": "hook not in the build: [data-testid=cal-dot]"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · boundary · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]"
+      "skip": "hook not in the build: [data-testid=cal-dot]"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · refusal · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]"
+      "skip": "hook not in the build: [data-testid=cal-dot]"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · read-back · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]"
+      "skip": "hook not in the build: [data-testid=cal-dot]"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · second-role · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]"
+      "skip": "hook not in the build: [data-testid=cal-dot]"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R1 · idempotence · recorded gap",
       "requirement": "S-CAL-01.R1",
-      "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]"
+      "skip": "hook not in the build: [data-testid=cal-dot]"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R2 · happy · recorded gap",
       "requirement": "S-CAL-01.R2",
-      "skip": "hook not in the build: [data-testid=cal-month]"
+      "skip": "named query not in the hook layer: cal_range"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R2 · boundary · recorded gap",
       "requirement": "S-CAL-01.R2",
-      "skip": "hook not in the build: [data-testid=cal-month]"
+      "skip": "the hook names no boundary value for S-CAL-01.R2"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R2 · refusal · recorded gap",
       "requirement": "S-CAL-01.R2",
-      "skip": "hook not in the build: [data-testid=cal-month]"
+      "skip": "the hook names no refusal path for S-CAL-01.R2"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R2 · read-back · recorded gap",
       "requirement": "S-CAL-01.R2",
-      "skip": "hook not in the build: [data-testid=cal-month]"
+      "skip": "named query not in the hook layer: cal_range"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R2 · second-role · recorded gap",
       "requirement": "S-CAL-01.R2",
-      "skip": "hook not in the build: [data-testid=cal-month]"
+      "skip": "the hook names no second role for S-CAL-01.R2"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
       "name": "S-CAL-01.R2 · idempotence · recorded gap",
       "requirement": "S-CAL-01.R2",
-      "skip": "hook not in the build: [data-testid=cal-month]"
+      "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R2"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -27873,37 +27873,37 @@
       "file": "req/gen/s-lead.spec.ts",
       "name": "S-LEAD-13.R3 · happy · recorded gap",
       "requirement": "S-LEAD-13.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "named query not in the hook layer: attempts_by_batch"
     },
     {
       "file": "req/gen/s-lead.spec.ts",
       "name": "S-LEAD-13.R3 · boundary · recorded gap",
       "requirement": "S-LEAD-13.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no boundary value for S-LEAD-13.R3"
     },
     {
       "file": "req/gen/s-lead.spec.ts",
       "name": "S-LEAD-13.R3 · refusal · recorded gap",
       "requirement": "S-LEAD-13.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no refusal path for S-LEAD-13.R3"
     },
     {
       "file": "req/gen/s-lead.spec.ts",
       "name": "S-LEAD-13.R3 · read-back · recorded gap",
       "requirement": "S-LEAD-13.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "named query not in the hook layer: attempts_by_batch"
     },
     {
       "file": "req/gen/s-lead.spec.ts",
       "name": "S-LEAD-13.R3 · second-role · recorded gap",
       "requirement": "S-LEAD-13.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no second role for S-LEAD-13.R3"
     },
     {
       "file": "req/gen/s-lead.spec.ts",
       "name": "S-LEAD-13.R3 · idempotence · recorded gap",
       "requirement": "S-LEAD-13.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R3"
     },
     {
       "file": "req/gen/s-lead.spec.ts",
@@ -31149,73 +31149,73 @@
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R3 · happy · recorded gap",
       "requirement": "S-PIPE-17.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R3 · boundary · recorded gap",
       "requirement": "S-PIPE-17.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no boundary value for S-PIPE-17.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R3 · refusal · recorded gap",
       "requirement": "S-PIPE-17.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no refusal path for S-PIPE-17.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R3 · read-back · recorded gap",
       "requirement": "S-PIPE-17.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R3 · second-role · recorded gap",
       "requirement": "S-PIPE-17.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no second role for S-PIPE-17.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R3 · idempotence · recorded gap",
       "requirement": "S-PIPE-17.R3",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R4 · happy · recorded gap",
       "requirement": "S-PIPE-17.R4",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R4 · boundary · recorded gap",
       "requirement": "S-PIPE-17.R4",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no boundary value for S-PIPE-17.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R4 · refusal · recorded gap",
       "requirement": "S-PIPE-17.R4",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no refusal path for S-PIPE-17.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R4 · read-back · recorded gap",
       "requirement": "S-PIPE-17.R4",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R4 · second-role · recorded gap",
       "requirement": "S-PIPE-17.R4",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook names no second role for S-PIPE-17.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-17.R4 · idempotence · recorded gap",
       "requirement": "S-PIPE-17.R4",
-      "skip": "hook not in the build: [data-testid=hist-batch]"
+      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",

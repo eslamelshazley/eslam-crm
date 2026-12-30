@@ -16,138 +16,138 @@ const ROWS = [
   "code": "S-CAL-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=cal-month]",
+   "[data-view=month]",
    "[data-testid=cal-dot]"
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+  "skip": "hook not in the build: [data-testid=cal-dot]",
   "setup": null
  },
  {
   "code": "S-CAL-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=cal-month]",
+   "[data-view=month]",
    "[data-testid=cal-dot]"
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+  "skip": "hook not in the build: [data-testid=cal-dot]",
   "setup": null
  },
  {
   "code": "S-CAL-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=cal-month]",
+   "[data-view=month]",
    "[data-testid=cal-dot]"
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+  "skip": "hook not in the build: [data-testid=cal-dot]",
   "setup": null
  },
  {
   "code": "S-CAL-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=cal-month]",
+   "[data-view=month]",
    "[data-testid=cal-dot]"
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+  "skip": "hook not in the build: [data-testid=cal-dot]",
   "setup": null
  },
  {
   "code": "S-CAL-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=cal-month]",
+   "[data-view=month]",
    "[data-testid=cal-dot]"
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+  "skip": "hook not in the build: [data-testid=cal-dot]",
   "setup": null
  },
  {
   "code": "S-CAL-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=cal-month]",
+   "[data-view=month]",
    "[data-testid=cal-dot]"
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+  "skip": "hook not in the build: [data-testid=cal-dot]",
   "setup": null
  },
  {
   "code": "S-CAL-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=cal-month]"
+   "[data-view=month]"
   ],
   "call": "`calLoad()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month]",
+  "skip": "named query not in the hook layer: cal_range",
   "setup": null
  },
  {
   "code": "S-CAL-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=cal-month]"
+   "[data-view=month]"
   ],
   "call": "`calLoad()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month]",
+  "skip": "the hook names no boundary value for S-CAL-01.R2",
   "setup": null
  },
  {
   "code": "S-CAL-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=cal-month]"
+   "[data-view=month]"
   ],
   "call": "`calLoad()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month]",
+  "skip": "the hook names no refusal path for S-CAL-01.R2",
   "setup": null
  },
  {
   "code": "S-CAL-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=cal-month]"
+   "[data-view=month]"
   ],
   "call": "`calLoad()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month]",
+  "skip": "named query not in the hook layer: cal_range",
   "setup": null
  },
  {
   "code": "S-CAL-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=cal-month]"
+   "[data-view=month]"
   ],
   "call": "`calLoad()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month]",
+  "skip": "the hook names no second role for S-CAL-01.R2",
   "setup": null
  },
  {
   "code": "S-CAL-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=cal-month]"
+   "[data-view=month]"
   ],
   "call": "`calLoad()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-month]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R2",
   "setup": null
  },
  {

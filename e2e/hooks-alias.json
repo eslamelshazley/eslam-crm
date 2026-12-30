@@ -65,5 +65,14 @@
  "#acct-save": "#ma-save",
  "[data-testid=kpi-row]": "[data-testid=admin-kpi-row]",
  "[data-testid=punch-in]": "#punch",
- "[data-testid=punch-out]": "#punch"
+ "[data-testid=punch-out]": "#punch",
+ "[data-testid=filter-save]": "#d-saved",
+ "[data-testid=filter-clear]": "#d-clear",
+ "[data-testid=data-filter]": "#d-frows",
+ "[data-testid=col-pick]": "#d-cols",
+ "[data-testid=page-next]": "#d-next",
+ "[data-testid=cal-month]": "[data-view=month]",
+ "[data-testid=att-row]": ".att-table tbody tr",
+ "[data-testid=set-work-hours]": "#att-save",
+ "[data-testid=hist-batch]": "[data-testid=hist-group]"
 }

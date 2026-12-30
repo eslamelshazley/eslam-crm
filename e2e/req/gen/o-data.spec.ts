@@ -16,270 +16,278 @@ const ROWS = [
   "code": "O-DATA-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=data-filter]",
+   "#d-frows",
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "named query not in the hook layer: data_query",
   "setup": null
  },
  {
   "code": "O-DATA-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=data-filter]",
+   "#d-frows",
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook names no boundary value for O-DATA-01.R1",
   "setup": null
  },
  {
   "code": "O-DATA-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=data-filter]",
+   "#d-frows",
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook names no refusal path for O-DATA-01.R1",
   "setup": null
  },
  {
   "code": "O-DATA-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=data-filter]",
+   "#d-frows",
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "named query not in the hook layer: data_query",
   "setup": null
  },
  {
   "code": "O-DATA-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=data-filter]",
+   "#d-frows",
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook names no second role for O-DATA-01.R1",
   "setup": null
  },
  {
   "code": "O-DATA-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=data-filter]",
+   "#d-frows",
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R1",
   "setup": null
  },
  {
   "code": "O-DATA-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=data-filter]"
+   "#d-frows"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
   "setup": null
  },
  {
   "code": "O-DATA-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=data-filter]"
+   "#d-frows"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook names no boundary value for O-DATA-01.R2",
   "setup": null
  },
  {
   "code": "O-DATA-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=data-filter]"
+   "#d-frows"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook names no refusal path for O-DATA-01.R2",
   "setup": null
  },
  {
   "code": "O-DATA-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=data-filter]"
+   "#d-frows"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
   "setup": null
  },
  {
   "code": "O-DATA-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=data-filter]"
+   "#d-frows"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook names no second role for O-DATA-01.R2",
   "setup": null
  },
  {
   "code": "O-DATA-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=data-filter]"
+   "#d-frows"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R2",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=filter-save]"
+   "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save]",
+  "rb": {
+   "table": "saved_filters",
+   "column": "payload",
+   "raw": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected."
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=filter-save]"
+   "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save]",
+  "skip": "the hook names no boundary value for O-DATA-02.R1",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=filter-save]"
+   "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save]",
+  "skip": "the hook names no refusal path for O-DATA-02.R1",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=filter-save]"
+   "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save]",
+  "rb": {
+   "table": "saved_filters",
+   "column": "payload",
+   "raw": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected."
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=filter-save]"
+   "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save]",
+  "skip": "the hook names no second role for O-DATA-02.R1",
   "setup": null
  },
  {
   "code": "O-DATA-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=filter-save]"
+   "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R1",
   "setup": null
  },
  {
   "code": "O-DATA-02.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=filter-clear]"
+   "#d-clear"
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
   "setup": null
  },
  {
   "code": "O-DATA-02.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=filter-clear]"
+   "#d-clear"
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "skip": "the hook names no boundary value for O-DATA-02.R2",
   "setup": null
  },
  {
   "code": "O-DATA-02.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=filter-clear]"
+   "#d-clear"
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "skip": "the hook names no refusal path for O-DATA-02.R2",
   "setup": null
  },
  {
   "code": "O-DATA-02.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=filter-clear]"
+   "#d-clear"
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
   "setup": null
  },
  {
   "code": "O-DATA-02.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=filter-clear]"
+   "#d-clear"
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "skip": "the hook names no second role for O-DATA-02.R2",
   "setup": null
  },
  {
   "code": "O-DATA-02.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=filter-clear]"
+   "#d-clear"
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R2",
   "setup": null
  },
  {
@@ -287,11 +295,11 @@ const ROWS = [
   "kind": "happy",
   "hook": [
    "[data-testid=sort]",
-   "[data-testid=page-next]"
+   "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=page-next]",
+  "skip": "named query not in the hook layer: data_page",
   "setup": null
  },
  {
@@ -299,11 +307,11 @@ const ROWS = [
   "kind": "boundary",
   "hook": [
    "[data-testid=sort]",
-   "[data-testid=page-next]"
+   "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=page-next]",
+  "skip": "the hook names no boundary value for O-DATA-03.R1",
   "setup": null
  },
  {
@@ -311,11 +319,11 @@ const ROWS = [
   "kind": "refusal",
   "hook": [
    "[data-testid=sort]",
-   "[data-testid=page-next]"
+   "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=page-next]",
+  "skip": "the hook names no refusal path for O-DATA-03.R1",
   "setup": null
  },
  {
@@ -323,11 +331,11 @@ const ROWS = [
   "kind": "read-back",
   "hook": [
    "[data-testid=sort]",
-   "[data-testid=page-next]"
+   "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=page-next]",
+  "skip": "named query not in the hook layer: data_page",
   "setup": null
  },
  {
@@ -335,11 +343,11 @@ const ROWS = [
   "kind": "second-role",
   "hook": [
    "[data-testid=sort]",
-   "[data-testid=page-next]"
+   "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=page-next]",
+  "skip": "the hook names no second role for O-DATA-03.R1",
   "setup": null
  },
  {
@@ -347,77 +355,77 @@ const ROWS = [
   "kind": "idempotence",
   "hook": [
    "[data-testid=sort]",
-   "[data-testid=page-next]"
+   "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=page-next]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R1",
   "setup": null
  },
  {
   "code": "O-DATA-03.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=col-pick]"
+   "#d-cols"
   ],
   "call": "`saveCols()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pick]",
+  "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
   "setup": null
  },
  {
   "code": "O-DATA-03.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=col-pick]"
+   "#d-cols"
   ],
   "call": "`saveCols()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pick]",
+  "skip": "the hook names no boundary value for O-DATA-03.R2",
   "setup": null
  },
  {
   "code": "O-DATA-03.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=col-pick]"
+   "#d-cols"
   ],
   "call": "`saveCols()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pick]",
+  "skip": "the hook names no refusal path for O-DATA-03.R2",
   "setup": null
  },
  {
   "code": "O-DATA-03.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=col-pick]"
+   "#d-cols"
   ],
   "call": "`saveCols()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pick]",
+  "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
   "setup": null
  },
  {
   "code": "O-DATA-03.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=col-pick]"
+   "#d-cols"
   ],
   "call": "`saveCols()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pick]",
+  "skip": "the hook names no second role for O-DATA-03.R2",
   "setup": null
  },
  {
   "code": "O-DATA-03.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=col-pick]"
+   "#d-cols"
   ],
   "call": "`saveCols()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pick]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R2",
   "setup": null
  },
  {

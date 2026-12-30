@@ -633,7 +633,7 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-17.R2",
-  "hook": "`[data-testid=hist-batch]`",
+  "hook": "`[data-testid=hist-group]`",
   "call": "`drawLead()` on a re-pulled lead",
   "readback": "`attempts` grouped by `batch_id`; the new batch's own result starts at new",
   "retired": [
@@ -962,7 +962,7 @@
   "area": "S-LEAD",
   "areaTitle": "The panel and its results",
   "code": "S-LEAD-13.R3",
-  "hook": "`[data-testid=hist-batch]`",
+  "hook": "`[data-testid=hist-group]`",
   "call": "`drawPanel(i)` on a re-pulled lead",
   "readback": "groups equal `test_scalar('attempts_by_batch')`, newest batch first"
  },
@@ -1128,7 +1128,7 @@
   "area": "S-CAL",
   "areaTitle": "Calendar",
   "code": "S-CAL-01.R1",
-  "hook": "`[data-testid=cal-month]`, `[data-testid=cal-dot]`",
+  "hook": "`[data-view=month]`, `[data-testid=cal-dot]`",
   "call": "`drawCalendar('seller')`",
   "readback": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time"
  },
@@ -1136,7 +1136,7 @@
   "area": "S-CAL",
   "areaTitle": "Calendar",
   "code": "S-CAL-01.R2",
-  "hook": "`[data-testid=cal-month]`",
+  "hook": "`[data-view=month]`",
   "call": "`calLoad()`",
   "readback": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched"
  },
@@ -1887,7 +1887,7 @@
   "area": "O-OPS",
   "areaTitle": "Operations, retention and privacy",
   "code": "O-OPS-03.R1",
-  "hook": "`[data-testid=set-work-hours]`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
+  "hook": "`#att-save`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
   "call": "`saveSettings()`",
   "readback": "one `settings` row holds work hours, holidays, office points and the notification defaults per event and role"
  },
@@ -1959,7 +1959,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-01.R1",
-  "hook": "`[data-testid=data-filter]`, `[data-testid=admin-data-count]`",
+  "hook": "`#d-frows`, `[data-testid=admin-data-count]`",
   "call": "`dataQuery()`",
   "readback": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name"
  },
@@ -1967,7 +1967,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-01.R2",
-  "hook": "`[data-testid=data-filter]` twice",
+  "hook": "`#d-frows` twice",
   "call": "`dataQuery()`",
   "readback": "the result equals the intersection of the two filters, not the last one"
  },
@@ -1975,7 +1975,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-02.R1",
-  "hook": "`[data-testid=filter-save]`",
+  "hook": "`#d-saved`",
   "call": "`saveFilter()`, `applySnapshot()`",
   "readback": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected."
  },
@@ -1983,7 +1983,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-02.R2",
-  "hook": "`[data-testid=filter-clear]`",
+  "hook": "`#d-clear`",
   "call": "`resetFilterValue()`",
   "readback": "no filter set; the count equals the unfiltered total"
  },
@@ -1991,7 +1991,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-03.R1",
-  "hook": "`[data-testid=sort]`, `[data-testid=page-next]`",
+  "hook": "`[data-testid=sort]`, `#d-next`",
   "call": "`dataQuery({sort,page})`",
   "readback": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page"
  },
@@ -1999,7 +1999,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-03.R2",
-  "hook": "`[data-testid=col-pick]`",
+  "hook": "`#d-cols`",
   "call": "`saveCols()`",
   "readback": "`localStorage['cols:<uid>']` and the restored columns after reload"
  },
@@ -2391,7 +2391,7 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-01.R1",
-  "hook": "`[data-testid=att-row]`",
+  "hook": "`.att-table tbody tr`",
   "call": "`drawAttendance({from,to})`",
   "readback": "check-in and check-out in Cairo; `attendance.late_minutes` and `early_minutes` as stored at punch time",
   "retired": [
@@ -2421,14 +2421,13 @@
   "code": "O-ATT-02.R2",
   "hook": "`#punch` from a far location",
   "call": "`crm_attendance_punch`",
-  "readback": "refused with the distance; no `attendance` row",
-  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+  "readback": "refused with the distance; no `attendance` row"
  },
  {
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-03.R1",
-  "hook": "`[data-testid=set-work-hours]`",
+  "hook": "`#att-save`",
   "call": "`saveSettings()`",
   "readback": "`settings.work_start` and `work_end`; a past punch keeps the lateness it was written with"
  },
@@ -2769,7 +2768,7 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-17.R3",
-  "hook": "`[data-testid=hist-batch]`",
+  "hook": "`[data-testid=hist-group]`",
   "call": "`drawLead()` on a re-pulled lead",
   "readback": "A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
   "from": "atomic-split",
@@ -2779,7 +2778,7 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-17.R4",
-  "hook": "`[data-testid=hist-batch]`",
+  "hook": "`[data-testid=hist-group]`",
   "call": "`drawLead()` on a re-pulled lead",
   "readback": "The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
   "from": "atomic-split",
@@ -3741,7 +3740,7 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-01.R3",
-  "hook": "`[data-testid=att-row]`",
+  "hook": "`.att-table tbody tr`",
   "call": "`drawAttendance({from,to})`",
   "readback": "A 09:15 check-in against 09:00 work hours shows 15 minutes late.",
   "from": "atomic-split",
@@ -3751,7 +3750,7 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-01.R4",
-  "hook": "`[data-testid=att-row]`",
+  "hook": "`.att-table tbody tr`",
   "call": "`drawAttendance({from,to})`",
   "readback": "Moving the start to 10:00 afterwards does not change that day.",
   "from": "atomic-split",

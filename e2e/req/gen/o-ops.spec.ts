@@ -346,78 +346,78 @@ const ROWS = [
   "code": "O-OPS-03.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=set-work-hours]",
+   "#att-save",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+  "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
  {
   "code": "O-OPS-03.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=set-work-hours]",
+   "#att-save",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+  "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
  {
   "code": "O-OPS-03.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=set-work-hours]",
+   "#att-save",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+  "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
  {
   "code": "O-OPS-03.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=set-work-hours]",
+   "#att-save",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+  "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
  {
   "code": "O-OPS-03.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=set-work-hours]",
+   "#att-save",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+  "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
  {
   "code": "O-OPS-03.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=set-work-hours]",
+   "#att-save",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+  "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
  {

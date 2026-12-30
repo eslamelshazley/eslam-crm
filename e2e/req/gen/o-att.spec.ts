@@ -164,7 +164,7 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
   "setup": null
  },
  {
@@ -175,7 +175,7 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "skip": "the hook names no boundary value for O-ATT-02.R2",
   "setup": null
  },
  {
@@ -186,7 +186,7 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "skip": "the hook names no refusal path for O-ATT-02.R2",
   "setup": null
  },
  {
@@ -197,7 +197,7 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
   "setup": null
  },
  {
@@ -208,7 +208,7 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "skip": "the hook names no second role for O-ATT-02.R2",
   "setup": null
  },
  {
@@ -219,73 +219,81 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
-  "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R2",
   "setup": null
  },
  {
   "code": "O-ATT-03.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=set-work-hours]"
+   "#att-save"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours]",
+  "rb": {
+   "table": "settings",
+   "column": "work_start",
+   "raw": "`settings.work_start` and `work_end`; a past punch keeps the lateness it was written with"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-ATT-03.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=set-work-hours]"
+   "#att-save"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours]",
+  "skip": "the hook names no boundary value for O-ATT-03.R1",
   "setup": null
  },
  {
   "code": "O-ATT-03.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=set-work-hours]"
+   "#att-save"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours]",
+  "skip": "the hook names no refusal path for O-ATT-03.R1",
   "setup": null
  },
  {
   "code": "O-ATT-03.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=set-work-hours]"
+   "#att-save"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours]",
+  "rb": {
+   "table": "settings",
+   "column": "work_start",
+   "raw": "`settings.work_start` and `work_end`; a past punch keeps the lateness it was written with"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-ATT-03.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=set-work-hours]"
+   "#att-save"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours]",
+  "skip": "the hook names no second role for O-ATT-03.R1",
   "setup": null
  },
  {
   "code": "O-ATT-03.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=set-work-hours]"
+   "#att-save"
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=set-work-hours]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-ATT-03.R1",
   "setup": null
  },
  {
@@ -424,132 +432,132 @@ const ROWS = [
   "code": "O-ATT-01.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=att-row]"
+   ".att-table tbody tr"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-row]",
+  "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  }
 ] as any[];

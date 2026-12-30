@@ -3878,132 +3878,132 @@ const ROWS = [
   "code": "S-PIPE-17.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no boundary value for S-PIPE-17.R3",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no refusal path for S-PIPE-17.R3",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no second role for S-PIPE-17.R3",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R3",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no boundary value for S-PIPE-17.R4",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no refusal path for S-PIPE-17.R4",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no second role for S-PIPE-17.R4",
   "setup": null
  },
  {
   "code": "S-PIPE-17.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R4",
   "setup": null
  },
  {

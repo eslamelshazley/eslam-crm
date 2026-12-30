@@ -1116,66 +1116,66 @@ const ROWS = [
   "code": "S-LEAD-13.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawPanel(i)` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "named query not in the hook layer: attempts_by_batch",
   "setup": null
  },
  {
   "code": "S-LEAD-13.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawPanel(i)` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no boundary value for S-LEAD-13.R3",
   "setup": null
  },
  {
   "code": "S-LEAD-13.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawPanel(i)` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no refusal path for S-LEAD-13.R3",
   "setup": null
  },
  {
   "code": "S-LEAD-13.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawPanel(i)` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "named query not in the hook layer: attempts_by_batch",
   "setup": null
  },
  {
   "code": "S-LEAD-13.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawPanel(i)` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook names no second role for S-LEAD-13.R3",
   "setup": null
  },
  {
   "code": "S-LEAD-13.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=hist-batch]"
+   "[data-testid=hist-group]"
   ],
   "call": "`drawPanel(i)` on a re-pulled lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist-batch]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R3",
   "setup": null
  },
  {

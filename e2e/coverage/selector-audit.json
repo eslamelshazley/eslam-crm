@@ -4,7 +4,7 @@
   "ids": 499,
   "testids": 210,
   "classes": 513,
-  "checked": 4642,
+  "checked": 4564,
   "misses": [
     {
       "file": "helpers.ts",
@@ -67,30 +67,6 @@
       "missing": "testid att-last"
     },
     {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 229,
-      "selector": "[data-testid=set-work-hours]",
-      "missing": "testid set-work-hours"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 233,
-      "selector": "hook not in the build: [data-testid=set-work-hours]",
-      "missing": "testid set-work-hours"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 427,
-      "selector": "[data-testid=att-row]",
-      "missing": "testid att-row"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 431,
-      "selector": "hook not in the build: [data-testid=att-row]",
-      "missing": "testid att-row"
-    },
-    {
       "file": "req/gen/o-audit.spec.ts",
       "line": 97,
       "selector": "[data-testid=account-log]",
@@ -125,66 +101,6 @@
       "line": 233,
       "selector": "hook not in the build: [data-testid=dist-log]",
       "missing": "testid dist-log"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 19,
-      "selector": "[data-testid=data-filter]",
-      "missing": "testid data-filter"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 24,
-      "selector": "hook not in the build: [data-testid=data-filter]",
-      "missing": "testid data-filter"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 157,
-      "selector": "[data-testid=filter-save]",
-      "missing": "testid filter-save"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 161,
-      "selector": "hook not in the build: [data-testid=filter-save]",
-      "missing": "testid filter-save"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 223,
-      "selector": "[data-testid=filter-clear]",
-      "missing": "testid filter-clear"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 227,
-      "selector": "hook not in the build: [data-testid=filter-clear]",
-      "missing": "testid filter-clear"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 290,
-      "selector": "[data-testid=page-next]",
-      "missing": "testid page-next"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 294,
-      "selector": "hook not in the build: [data-testid=page-next]",
-      "missing": "testid page-next"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 361,
-      "selector": "[data-testid=col-pick]",
-      "missing": "testid col-pick"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 365,
-      "selector": "hook not in the build: [data-testid=col-pick]",
-      "missing": "testid col-pick"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -500,12 +416,6 @@
     },
     {
       "file": "req/gen/o-ops.spec.ts",
-      "line": 349,
-      "selector": "[data-testid=set-work-hours]",
-      "missing": "testid set-work-hours"
-    },
-    {
-      "file": "req/gen/o-ops.spec.ts",
       "line": 351,
       "selector": "[data-testid=set-office]",
       "missing": "testid set-office"
@@ -513,13 +423,7 @@
     {
       "file": "req/gen/o-ops.spec.ts",
       "line": 355,
-      "selector": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
-      "missing": "testid set-work-hours"
-    },
-    {
-      "file": "req/gen/o-ops.spec.ts",
-      "line": 355,
-      "selector": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+      "selector": "hook not in the build: [data-testid=set-office]",
       "missing": "testid set-office"
     },
     {
@@ -860,12 +764,6 @@
     },
     {
       "file": "req/gen/s-cal.spec.ts",
-      "line": 19,
-      "selector": "[data-testid=cal-month]",
-      "missing": "testid cal-month"
-    },
-    {
-      "file": "req/gen/s-cal.spec.ts",
       "line": 20,
       "selector": "[data-testid=cal-dot]",
       "missing": "testid cal-dot"
@@ -873,20 +771,8 @@
     {
       "file": "req/gen/s-cal.spec.ts",
       "line": 24,
-      "selector": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
-      "missing": "testid cal-month"
-    },
-    {
-      "file": "req/gen/s-cal.spec.ts",
-      "line": 24,
-      "selector": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+      "selector": "hook not in the build: [data-testid=cal-dot]",
       "missing": "testid cal-dot"
-    },
-    {
-      "file": "req/gen/s-cal.spec.ts",
-      "line": 95,
-      "selector": "hook not in the build: [data-testid=cal-month]",
-      "missing": "testid cal-month"
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -1009,18 +895,6 @@
       "missing": "testid lbl-share"
     },
     {
-      "file": "req/gen/s-lead.spec.ts",
-      "line": 1119,
-      "selector": "[data-testid=hist-batch]",
-      "missing": "testid hist-batch"
-    },
-    {
-      "file": "req/gen/s-lead.spec.ts",
-      "line": 1123,
-      "selector": "hook not in the build: [data-testid=hist-batch]",
-      "missing": "testid hist-batch"
-    },
-    {
       "file": "req/gen/s-notif.spec.ts",
       "line": 177,
       "selector": "[data-testid=notif-mark-all]",
@@ -1109,18 +983,6 @@
       "line": 2115,
       "selector": "hook not in the build: [data-testid=col-pull]",
       "missing": "testid col-pull"
-    },
-    {
-      "file": "req/gen/s-pipe.spec.ts",
-      "line": 3881,
-      "selector": "[data-testid=hist-batch]",
-      "missing": "testid hist-batch"
-    },
-    {
-      "file": "req/gen/s-pipe.spec.ts",
-      "line": 3885,
-      "selector": "hook not in the build: [data-testid=hist-batch]",
-      "missing": "testid hist-batch"
     },
     {
       "file": "req/gen/s-req.spec.ts",

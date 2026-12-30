@@ -1599,12 +1599,15 @@
 
     body.querySelectorAll('[data-cilift]').forEach(function (b) {
       b.addEventListener('click', async function () {
-        var id = b.getAttribute('data-cilift');
         var phone = b.getAttribute('data-phone');
         b.disabled = true;
         var res = { missing: true };
-        if (/^[0-9a-f-]{36}$/i.test(id)) {
-          res = await callFn('crm_lift_block', { p_suppression_id: id });
+        if (phone) {
+          /* 0119 settled the signature: crm_lift_block takes the phone, not a
+             suppression id, because public.suppression has no id column. The
+             phone below is the row's stored phone_e164, which is the value the
+             function matches on; the id the button carries is no longer sent. */
+          res = await callFn('crm_lift_block', { p_phone: phone });
         }
         if (res.missing || res.error) {
           /* the live path: clear the flag on the lead, then the block row */

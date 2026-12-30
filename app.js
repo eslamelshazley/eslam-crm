@@ -4679,6 +4679,18 @@ async function exportCsv(btn) {
   if (btn) { btn.disabled = true; btn.dataset.lbl = btn.textContent; btn.textContent = 'بيتصدر…'; }
   try {
     const rows = await fetchAllDataRows();
+    /* LLD-1222 / O-DATA-04.R3: the file counts the attempts that still stand. leads.attempt_count
+       is only ever incremented, so a lead whose one attempt was voided still reads 1 there. */
+    try {
+      const live = new Map();
+      const ids = rows.map((r) => r.id);
+      for (let i = 0; i < ids.length; i += 100) {
+        const { data: at, error: ae } = await sb.from('attempts').select('lead_id, voided_at').in('lead_id', ids.slice(i, i + 100));
+        if (ae) throw ae;
+        (at || []).forEach((a) => { if (!a.voided_at) live.set(a.lead_id, (live.get(a.lead_id) || 0) + 1); });
+      }
+      rows.forEach((r) => { r.attempt_count = live.get(r.id) || 0; });
+    } catch (_) { /* the column stands if the attempts cannot be read */ }
     const csv = buildCsv(rows);
     const name = 'crm-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
     if (typeof window.__csvHook === 'function') {

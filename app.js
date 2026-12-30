@@ -5017,7 +5017,7 @@ function dataCell(k, l, names) {
   }
   if (k === 'phone') return `<td class="dphone">${esc(l.phone_e164 || '')}</td>`;
   if (k === 'project') return `<td>${esc(l.project || '—')}</td>`;
-  if (k === 'owner') return `<td>${esc(names.get(l.owner_id) || '—')}</td>`;
+  if (k === 'owner') return `<td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>`;
   if (k === 'status') return `<td><span class="chip mini${l.is_dnc ? ' dnc' : ''}${code === 'future_potential' ? ' future' : ''}">${esc(stt.name_ar)}</span></td>`;
   if (k === 'attempt_count') return `<td class="num">${l.attempt_count || 0}</td>`;
   if (k === 'pull_count') return `<td class="num" data-t="pull-count">${l.pull_count || 0}</td>`;
@@ -5390,6 +5390,16 @@ async function drawLongTermSeller() {
   wireLongTerm(el, rows, () => drawLongTermSeller());
 }
 
+/* LLD-873 / O-USERS-05.R2: a manager sees whose account is not active, beside the seller's
+   name, so a list of leads belonging to a stopped account is not read as live work. It is a
+   mark, not a filter and not a block: the rows stay exactly where they are. */
+function sellerStateBadge(id) {
+  if (!id) return '';
+  const s = (ownerState.sellers || []).find((x) => x.id === id);
+  if (!s || s.active !== false) return '';
+  return ` <span class="chip mini dnc" data-t="account-state">${esc(tr('حساب موقوف'))}</span>`;
+}
+
 function leadScopePeople() {
   const wide = me.role_code === 'owner' || me.role_code === 'head_of_sales';
   return (ownerState.sellers || []).filter((s) =>
@@ -5513,7 +5523,7 @@ async function drawLeadsAdminFollow(body) {
     return `<tr data-lead="${esc(l.id)}">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
-      <td>${esc(names.get(l.owner_id) || '—')}</td>
+      <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
       <td>${esc(l.project || '—')}</td>
       <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(cdText(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
@@ -5763,7 +5773,7 @@ async function drawLeadsAdminCampaign(body) {
       <td class="dbox"><input type="checkbox" data-camp-lead="${l.id}" ${campState.sel.has(l.id) ? 'checked' : ''}></td>
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
-      <td>${l.owner_id ? esc(names.get(l.owner_id) || '—') : '<span class="chip mini dnc">مش موزع</span>'}</td>
+      <td>${l.owner_id ? esc(names.get(l.owner_id) || '—') + sellerStateBadge(l.owner_id) : '<span class="chip mini dnc">مش موزع</span>'}</td>
       <td>${esc(l.project || '—')}</td>
       <td><span class="chip mini">${esc(nameOfLabel.get(campOf.get(l.id)) || '—')}</span></td>
       <td>${esc(stName(stByLead.get(l.id) || 'new'))}</td>
@@ -6049,7 +6059,7 @@ async function drawLongTermAdmin(body) {
                 <tr>
                   <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
                   <td class="dphone">${esc(l.phone_e164 || '')}</td>
-                  <td>${esc(names.get(l.owner_id) || '—')}</td>
+                  <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
                   <td>${esc(l.project || '—')}</td>
                   <td>${esc(l.state.interest_area || '—')}</td>
                   <td>${esc(BUD_TXT(l.state) || '—')}</td>

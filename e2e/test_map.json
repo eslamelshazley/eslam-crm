@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-30T20:22:40.474Z",
+  "generated_at": "2026-12-30T20:22:49.103Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 76,
-    "partial": 272,
+    "covered": 79,
+    "partial": 269,
     "none": 3,
     "not_testable": 4,
-    "blocked": 268,
+    "blocked": 265,
     "no_hook": 3,
     "reqs_only_in_suite": 11,
     "suite_only_ids": [
@@ -39,9 +39,9 @@
       "S-PIPE-18.R1"
     ],
     "reqs_only_in_json": 3,
-    "cases_total": 2232,
-    "cases_mapped": 2189,
-    "cases_runnable": 183,
+    "cases_total": 2236,
+    "cases_mapped": 2193,
+    "cases_runnable": 187,
     "cases_skipped_at_collection": 2006,
     "orphan_cases": 32,
     "cases_for_unknown_requirement": 11,
@@ -51,11 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 192
+        "requirements": 191
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 74
+        "requirements": 72
       },
       {
         "reason": "named query not in the hook layer",
@@ -9651,9 +9651,9 @@
       "area": "S-CAL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-cal.spec.ts",
@@ -9696,6 +9696,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
           "source": "generated"
+        },
+        {
+          "file": "req/p8-calendar-notifs.spec.ts",
+          "name": "S-CAL-01.R1-a · the month grid draws a cell per day, a dot on a day with an event, and the legend",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9816,9 +9823,9 @@
       "area": "S-CAL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-cal.spec.ts",
@@ -9861,6 +9868,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=cal-event]",
           "source": "generated"
+        },
+        {
+          "file": "req/p8-calendar-notifs.spec.ts",
+          "name": "S-CAL-03.R1-a · a calendar event opens the lead behind it and marks its own tab",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9871,9 +9885,9 @@
       "area": "S-CAL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-cal.spec.ts",
@@ -9916,6 +9930,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-CAL-04.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p8-calendar-notifs.spec.ts",
+          "name": "S-CAL-04.R1-a · one press steps one month, and the grid reloads that month",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -10081,6 +10102,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p8-calendar-notifs.spec.ts",
+          "name": "S-NOTIF-01.R1-a · the list renders, and the unread count is the number of unread items",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -15731,48 +15759,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         },
         {
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
+          "skip": "hook not in the build: [data-testid=load-more]",
           "source": "generated"
         }
       ]
@@ -24854,37 +24882,37 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · happy · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · boundary · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook names no boundary value for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · refusal · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook names no refusal path for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · read-back · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · second-role · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook names no second role for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · idempotence · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2"
+      "skip": "hook not in the build: [data-testid=load-more]"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
@@ -33014,6 +33042,30 @@
       "file": "req/p7-manager-screens.spec.ts",
       "name": "O-PIPE-04.R1-a · a manager\\'s held-meetings screen lists only meetings marked held",
       "requirement": "O-PIPE-04.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p8-calendar-notifs.spec.ts",
+      "name": "S-CAL-01.R1-a · the month grid draws a cell per day, a dot on a day with an event, and the legend",
+      "requirement": "S-CAL-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p8-calendar-notifs.spec.ts",
+      "name": "S-CAL-03.R1-a · a calendar event opens the lead behind it and marks its own tab",
+      "requirement": "S-CAL-03.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p8-calendar-notifs.spec.ts",
+      "name": "S-CAL-04.R1-a · one press steps one month, and the grid reloads that month",
+      "requirement": "S-CAL-04.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p8-calendar-notifs.spec.ts",
+      "name": "S-NOTIF-01.R1-a · the list renders, and the unread count is the number of unread items",
+      "requirement": "S-NOTIF-01.R1",
       "skip": null
     },
     {

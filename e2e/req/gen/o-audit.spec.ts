@@ -94,132 +94,132 @@ const ROWS = [
   "code": "O-AUDIT-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=account-log]"
+   "[data-testid=admin-audit-account]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=account-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-account]",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=account-log]"
+   "[data-testid=admin-audit-account]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=account-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-account]",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=account-log]"
+   "[data-testid=admin-audit-account]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=account-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-account]",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=account-log]"
+   "[data-testid=admin-audit-account]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=account-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-account]",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=account-log]"
+   "[data-testid=admin-audit-account]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=account-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-account]",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=account-log]"
+   "[data-testid=admin-audit-account]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=account-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-account]",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=export-log]"
+   "[data-testid=admin-audit-export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=export-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-export]",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=export-log]"
+   "[data-testid=admin-audit-export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=export-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-export]",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=export-log]"
+   "[data-testid=admin-audit-export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=export-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-export]",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=export-log]"
+   "[data-testid=admin-audit-export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=export-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-export]",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=export-log]"
+   "[data-testid=admin-audit-export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=export-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-export]",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=export-log]"
+   "[data-testid=admin-audit-export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=export-log]",
+  "skip": "hook not in the build: [data-testid=admin-audit-export]",
   "setup": null
  },
  {

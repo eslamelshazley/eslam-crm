@@ -1803,7 +1803,7 @@
   "area": "O-AUDIT",
   "areaTitle": "Audit and logs",
   "code": "O-AUDIT-02.R1",
-  "hook": "`[data-testid=account-log]`",
+  "hook": "`[data-testid=admin-audit-account]`",
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "readback": "one log row each with who, when, old and new"
  },
@@ -1811,7 +1811,7 @@
   "area": "O-AUDIT",
   "areaTitle": "Audit and logs",
   "code": "O-AUDIT-03.R1",
-  "hook": "`[data-testid=export-log]`",
+  "hook": "`[data-testid=admin-audit-export]`",
   "call": "`exportCsv()`",
   "readback": "one log row with who, when and the filter set or range used"
  },
@@ -2244,7 +2244,7 @@
   "area": "O-FREE",
   "areaTitle": "Freelancers",
   "code": "O-FREE-01.R1",
-  "hook": "`[data-testid=free-save]`, `[data-testid=free-term]`",
+  "hook": "`[data-act=save-freelancer]`, `[data-testid=free-term]`",
   "call": "`saveFreelancer()`",
   "readback": "`freelancers` row with name, phone and one term kind and value",
   "retired": [
@@ -2302,7 +2302,7 @@
   "area": "O-FREE",
   "areaTitle": "Freelancers",
   "code": "O-FREE-06.R1",
-  "hook": "`[data-testid=free-save]`, then `[data-testid=login-user]` with that phone",
+  "hook": "`[data-act=save-freelancer]`, then `[data-testid=login-user]` with that phone",
   "call": "`saveFreelancer()`; sign-in attempt",
   "readback": "no `profiles` row and no auth user for a freelancer; sign-in refused"
  },
@@ -3549,7 +3549,7 @@
   "area": "O-FREE",
   "areaTitle": "Freelancers",
   "code": "O-FREE-01.R2",
-  "hook": "`[data-testid=free-save]`, `[data-testid=free-term]`",
+  "hook": "`[data-act=save-freelancer]`, `[data-testid=free-term]`",
   "call": "`saveFreelancer()`",
   "readback": "The register holds a freelancer on a percentage and another on a fixed amount.",
   "from": "atomic-split",
@@ -3559,7 +3559,7 @@
   "area": "O-FREE",
   "areaTitle": "Freelancers",
   "code": "O-FREE-01.R3",
-  "hook": "`[data-testid=free-save]`, `[data-testid=free-term]`",
+  "hook": "`[data-act=save-freelancer]`, `[data-testid=free-term]`",
   "call": "`saveFreelancer()`",
   "readback": "A team lead and a seller are refused, and each change leaves an audit row.",
   "from": "atomic-split",

@@ -57,26 +57,26 @@
     {
       "file": "req/gen/o-audit.spec.ts",
       "line": 97,
-      "selector": "[data-testid=account-log]",
-      "missing": "testid account-log"
+      "selector": "[data-testid=admin-audit-account]",
+      "missing": "testid admin-audit-account"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "line": 101,
-      "selector": "hook not in the build: [data-testid=account-log]",
-      "missing": "testid account-log"
+      "selector": "hook not in the build: [data-testid=admin-audit-account]",
+      "missing": "testid admin-audit-account"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "line": 163,
-      "selector": "[data-testid=export-log]",
-      "missing": "testid export-log"
+      "selector": "[data-testid=admin-audit-export]",
+      "missing": "testid admin-audit-export"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "line": 167,
-      "selector": "hook not in the build: [data-testid=export-log]",
-      "missing": "testid export-log"
+      "selector": "hook not in the build: [data-testid=admin-audit-export]",
+      "missing": "testid admin-audit-export"
     },
     {
       "file": "req/gen/o-audit.spec.ts",

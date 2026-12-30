@@ -75,5 +75,8 @@
  "[data-testid=att-row]": ".att-table tbody tr",
  "[data-testid=set-work-hours]": "#att-save",
  "[data-testid=hist-batch]": "[data-testid=hist-group]",
- "[data-testid=att-last]": "[data-att-last=\"1\"]"
+ "[data-testid=att-last]": "[data-att-last=\"1\"]",
+ "[data-testid=export-log]": "[data-testid=admin-audit-export]",
+ "[data-testid=account-log]": "[data-testid=admin-audit-account]",
+ "[data-testid=free-save]": "[data-act=save-freelancer]"
 }

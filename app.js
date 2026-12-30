@@ -5405,6 +5405,35 @@ async function drawLongTermSeller() {
   wireLongTerm(el, rows, () => drawLongTermSeller());
 }
 
+/* LLD-1328 / LLD-1329 / LLD-1330: the field help. The dictionary lives beside the interface
+   dictionary (FIELD_HELP in i18n.js, read through fieldHelp), so a field the design does not
+   define has no entry and gets no marker. The marker is one per field, inside the field's own
+   label, carrying only the key: no tabindex, no role, no handler of its own, so it cannot take
+   focus, cannot submit and cannot change the value. */
+function fieldHelpOf(key) {
+  try { return (typeof window.fieldHelp === 'function' && window.fieldHelp(key)) || ''; } catch (_) { return ''; }
+}
+
+function fieldMarks(root) {
+  const scope = root || document;
+  scope.querySelectorAll('label[for]').forEach((lb) => {
+    if (lb.querySelector('[data-mark]')) return;
+    const ctl = document.getElementById(lb.getAttribute('for'));
+    if (!ctl || !ctl.dataset || !ctl.dataset.f) return;
+    const key = ctl.dataset.f;
+    if (!fieldHelpOf(key)) return;
+    const m = document.createElement('span');
+    m.className = 'fhelp-mark';
+    m.setAttribute('data-mark', key);
+    m.setAttribute('aria-hidden', 'true');
+    m.textContent = '؟';
+    m.style.cssText = 'display:inline-block;margin-inline-start:4px;width:14px;height:14px;line-height:14px;'
+      + 'text-align:center;border-radius:50%;border:1px solid currentColor;font-size:10px;opacity:.65;cursor:help;'
+      + 'vertical-align:middle;user-select:none';
+    lb.appendChild(m);
+  });
+}
+
 /* LLD-873 / O-USERS-05.R2: a manager sees whose account is not active, beside the seller's
    name, so a list of leads belonging to a stopped account is not read as live work. It is a
    mark, not a filter and not a block: the rows stay exactly where they are. */
@@ -5414,6 +5443,12 @@ function sellerStateBadge(id) {
   if (!s || s.active !== false) return '';
   return ` <span class="chip mini dnc" data-t="account-state">${esc(tr('حساب موقوف'))}</span>`;
 }
+
+/* every paint that adds a field gets its marker, and a field the dictionary does not know
+   gets none, so this runs on new nodes rather than at every call site */
+try {
+  new MutationObserver(() => fieldMarks(document)).observe(document.body, { childList: true, subtree: true });
+} catch (_) { /* an old browser without it still marks what the first pass saw */ }
 
 function leadScopePeople() {
   const wide = me.role_code === 'owner' || me.role_code === 'head_of_sales';

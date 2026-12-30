@@ -10038,23 +10038,39 @@ function pvStop() {
 
 
 /* ============ 0575: الإشعارات ============ */
+/* 0642: قايمة إشعارات واحدة، والقايمة بتاعة كل دور بتتبني منها.
+   S-NOTIF-03.R1: السيلز والتيم ليدر بيشوفوا الثمانية بتوع السيلز، والهيد أوف
+   سيلز بيشوف مجموعة المدير، والمالك بيشوف مجموعة المدير + اللي للمالك بس —
+   يعني عمره ما بيشوف أقل من الهيد أوف سيلز. القايمة مابتتكتبش مرتين. */
+const SELLER_EVENTS = ['lead_new', 'lead_moved', 'meeting_soon', 'request_waiting', 'request_reply', 'reminder_due', 'broadcast', 'label_change'];
+const MANAGER_EVENTS = ['batch_open', 'request_waiting', 'broadcast', 'lead_new', 'lead_moved', 'meeting_soon', 'reminder_due', 'label_change'];
+const OWNER_ONLY_EVENTS = [];
+function notifRolesFor(ev) {
+  const roles = [];
+  if (SELLER_EVENTS.indexOf(ev) >= 0) roles.push('seller', 'team_lead');
+  if (MANAGER_EVENTS.indexOf(ev) >= 0) roles.push('head_of_sales');
+  if (MANAGER_EVENTS.indexOf(ev) >= 0 || OWNER_ONLY_EVENTS.indexOf(ev) >= 0) roles.push('owner');
+  return roles;
+}
 const NOTIF_CAT = [
-  ['lead_new', 'ليد جديد وصل ليك', 'أول ما حد يسندلك ليد أو تنزلك شحنة جديدة', ['seller', 'team_lead']],
-  ['lead_moved', 'ليد اتسحب منك', 'المالك رجّعه للبول أو حوّله لسيلز تاني', ['seller', 'team_lead']],
-  ['meeting_soon', 'ميعاد الميتنج قرّب', 'قبل الميتنج بـ 30 دقيقة', ['seller', 'team_lead']],
-  ['request_waiting', 'ريكوست مستني موافقتك', 'حد طالب يتكلم على وحدة من وحداتك', ['seller', 'team_lead', 'owner']],
-  ['request_reply', 'رد على ريكوستك', 'اتوافق أو اترفض', ['seller', 'team_lead']],
-  ['reminder_due', 'تذكير مستحق', 'فولو-أب أو كول باك ميعاده جه', ['seller', 'team_lead']],
-  ['broadcast', 'برودكاست من التيم ليدر', 'رسالة للتيم كله', ['seller', 'team_lead', 'owner']],
-  ['label_change', 'ليبل اتضاف على ليد بتاعك', 'من المالك أو التيم ليدر', ['seller', 'team_lead']],
-  ['batch_open', 'شحنة جديدة نزلت للفريق', 'شحنة اتفتحت والناس بتسحب', ['owner', 'team_lead']]
+  ['lead_new', 'ليد جديد وصل ليك', 'أول ما حد يسندلك ليد أو تنزلك شحنة جديدة'],
+  ['lead_moved', 'ليد اتسحب منك', 'المالك رجّعه للبول أو حوّله لسيلز تاني'],
+  ['meeting_soon', 'ميعاد الميتنج قرّب', 'قبل الميتنج بـ 30 دقيقة'],
+  ['request_waiting', 'ريكوست مستني موافقتك', 'حد طالب يتكلم على وحدة من وحداتك'],
+  ['request_reply', 'رد على ريكوستك', 'اتوافق أو اترفض'],
+  ['reminder_due', 'تذكير مستحق', 'فولو-أب أو كول باك ميعاده جه'],
+  ['broadcast', 'برودكاست من التيم ليدر', 'رسالة للتيم كله'],
+  ['label_change', 'ليبل اتضاف على ليد بتاعك', 'من المالك أو التيم ليدر'],
+  ['batch_open', 'شحنة جديدة نزلت للفريق', 'شحنة اتفتحت والناس بتسحب']
 ];
 const notifState = { items: [], push: {}, loaded: false, pop: null };
 
 function notifRole() { return (me && me.role_code) || 'seller'; }
-function notifCat() { return NOTIF_CAT.filter((e) => e[3].indexOf(notifRole()) >= 0); }
+function notifCat() { const r = notifRole(); return NOTIF_CAT.filter((e) => notifRolesFor(e[0]).indexOf(r) >= 0); }
 function notifDefaults(role) {
-  const on = role === 'owner' ? ['request_waiting', 'broadcast'] : ['lead_new', 'meeting_soon', 'request_waiting', 'broadcast'];
+  const on = (role === 'owner' || role === 'head_of_sales')
+    ? ['request_waiting', 'broadcast', 'batch_open']
+    : ['lead_new', 'meeting_soon', 'request_waiting', 'broadcast'];
   const o = {};
   NOTIF_CAT.forEach((e) => { o[e[0]] = on.indexOf(e[0]) >= 0; });
   return o;

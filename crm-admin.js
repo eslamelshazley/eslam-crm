@@ -339,7 +339,9 @@
   var RPC_READY = {};
   var RPC_MAP = {
     overview: { fn: 'crm_overview', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
-    kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },
+    /* LLD-573: crm_kpi_seller(p_from, p_to, p_scope, p_id) declares no p_seller, so
+       the call answered PGRST202 and the key always fell back to the screen. */
+    kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     kpiCompany: { fn: 'crm_kpi_company', args: function (a) { return { p_from: a.from, p_to: a.to }; } },
     funnel: { fn: 'crm_kpi_funnel', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },

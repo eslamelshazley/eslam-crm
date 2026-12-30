@@ -342,7 +342,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('O-PERF · Speed, concurrency and failure (generated)', () => {
   /* a generated case leaves no seeded lead behind */

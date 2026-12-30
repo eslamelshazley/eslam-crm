@@ -498,7 +498,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('S-DEAL · Sales, split and closed deals (generated)', () => {
   /* a generated case leaves no seeded lead behind */

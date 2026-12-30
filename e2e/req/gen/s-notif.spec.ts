@@ -890,7 +890,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('S-NOTIF · Notifications and reminders (generated)', () => {
   /* a generated case leaves no seeded lead behind */

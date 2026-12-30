@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T20:16:29.680Z",
+  "generated_at": "2026-12-30T20:19:19.701Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
-    "reqs_total": 349,
-    "reqs_in_json": 349,
-    "covered": 54,
-    "partial": 292,
+    "reqs_total": 351,
+    "reqs_in_json": 351,
+    "covered": 66,
+    "partial": 282,
     "none": 3,
     "not_testable": 0,
     "no_hook": 3,
@@ -38,9 +38,9 @@
       "S-PIPE-18.R1"
     ],
     "reqs_only_in_json": 3,
-    "cases_total": 2201,
-    "cases_mapped": 2158,
-    "cases_runnable": 152,
+    "cases_total": 2222,
+    "cases_mapped": 2179,
+    "cases_runnable": 173,
     "cases_skipped_at_collection": 2006,
     "orphan_cases": 32,
     "cases_for_unknown_requirement": 11,
@@ -50,19 +50,19 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 204
+        "requirements": 199
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 78
+        "requirements": 77
       },
       {
         "reason": "the hook names no selector",
-        "requirements": 7
+        "requirements": 4
       },
       {
         "reason": "named query not in the hook layer",
-        "requirements": 3
+        "requirements": 2
       }
     ],
     "requirements_with_no_test": [
@@ -1033,9 +1033,9 @@
       "area": "A-AUTH",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the hook names no selector",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
@@ -1078,6 +1078,13 @@
           "kind": "idempotence",
           "skip": "the hook names no selector for A-AUTH-08.R4",
           "source": "generated"
+        },
+        {
+          "file": "req/p4-permissions.spec.ts",
+          "name": "A-AUTH-08.R4-a · a seller\\'s direct read never crosses into another seller\\'s rows",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1088,9 +1095,9 @@
       "area": "A-AUTH",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the hook names no selector",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
@@ -1133,6 +1140,13 @@
           "kind": "idempotence",
           "skip": "the hook names no selector for A-AUTH-08.R5",
           "source": "generated"
+        },
+        {
+          "file": "req/p4-permissions.spec.ts",
+          "name": "A-AUTH-08.R5-a · a seller forcing a manager function is refused by the function",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1143,9 +1157,9 @@
       "area": "A-AUTH",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the hook names no selector",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
@@ -1188,6 +1202,13 @@
           "kind": "idempotence",
           "skip": "the hook names no selector for A-AUTH-08.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/p4-permissions.spec.ts",
+          "name": "A-AUTH-08.R2-a · a seller\\'s distribution and account deletion are refused by the database",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2300,9 +2321,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "named query not in the hook layer",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2345,6 +2366,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-UI-01.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p1-lead-panel.spec.ts",
+          "name": "A-UI-01.R1-a · every visible field of a follow-up panel sits inside exactly one titled box",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2355,9 +2383,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2400,6 +2428,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=box]",
           "source": "generated"
+        },
+        {
+          "file": "req/p1-lead-panel.spec.ts",
+          "name": "A-UI-02.R1-a · the boxes keep one fixed order whatever the stored result is",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2410,9 +2445,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2455,6 +2490,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/p1-lead-panel.spec.ts",
+          "name": "A-UI-03.R2-a · the box set follows the stored result alone, and the others hide in place",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2465,9 +2507,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2510,6 +2552,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/p1-lead-panel.spec.ts",
+          "name": "A-UI-03.R3-a · the result box and its picker stay on a lead outside any batch",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2785,6 +2834,102 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-UI-08.R1",
           "source": "generated"
+        }
+      ]
+    },
+    {
+      "id": "A-UI-09.R1",
+      "name": "Screen protection while the window is away",
+      "module": "H1",
+      "area": "A-UI",
+      "inJson": true,
+      "inSuite": true,
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
+      "cases": [
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-a · a signed-in screen covers itself when the window is away, and clears on return",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-b · the cover carries no message, no spinner and announces nothing",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-c · copy inside the app and outside a field is refused and the clipboard is emptied",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-d · copy inside a field the seller is typing in is not refused",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-e · PrintScreen raises the cover, and the keystroke itself is not prevented",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-f · Ctrl+P is refused and covers the screen for the life of the print",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-g · the context menu is refused inside the app and left alone in a field",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R1-h · a signed-out screen is never covered",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        }
+      ]
+    },
+    {
+      "id": "A-UI-09.R2",
+      "name": "The cover is not a security boundary",
+      "module": "H1",
+      "area": "A-UI",
+      "inJson": true,
+      "inSuite": true,
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
+      "cases": [
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R2-a · the cover hides the screen, it does not remove the data",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p5-screen-protection.spec.ts",
+          "name": "A-UI-09.R2-b · no case in this suite claims a phone screenshot is prevented",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3560,9 +3705,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -3605,6 +3750,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=row-chip-dnd]",
           "source": "generated"
+        },
+        {
+          "file": "req/p2-pool-batch.spec.ts",
+          "name": "S-PIPE-05.R1-a · a blocked lead carries the DND chip with its reason in the row",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3780,9 +3932,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -3825,6 +3977,20 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-06.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p2-pool-batch.spec.ts",
+          "name": "S-PIPE-06.R1-a · ticking «مردش» records a no-answer attempt and offers the undo",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p2-pool-batch.spec.ts",
+          "name": "S-PIPE-06.R1-b · the undo voids the attempt and puts the row back",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3945,9 +4111,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -3990,6 +4156,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #list-search",
           "source": "generated"
+        },
+        {
+          "file": "req/p2-pool-batch.spec.ts",
+          "name": "S-PIPE-07.R1-a · search narrows the list to the rows carrying the fragment, and the count agrees",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -32588,6 +32761,132 @@
       "file": "req/h2-working-the-pipeline.spec.ts",
       "name": "S-PIPE-01.R4-e · the seller keeps the batch on screen after a refused pull",
       "requirement": "S-PIPE-01.R4",
+      "skip": null
+    },
+    {
+      "file": "req/p1-lead-panel.spec.ts",
+      "name": "A-UI-01.R1-a · every visible field of a follow-up panel sits inside exactly one titled box",
+      "requirement": "A-UI-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p1-lead-panel.spec.ts",
+      "name": "A-UI-02.R1-a · the boxes keep one fixed order whatever the stored result is",
+      "requirement": "A-UI-02.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p1-lead-panel.spec.ts",
+      "name": "A-UI-03.R2-a · the box set follows the stored result alone, and the others hide in place",
+      "requirement": "A-UI-03.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p1-lead-panel.spec.ts",
+      "name": "A-UI-03.R3-a · the result box and its picker stay on a lead outside any batch",
+      "requirement": "A-UI-03.R3",
+      "skip": null
+    },
+    {
+      "file": "req/p2-pool-batch.spec.ts",
+      "name": "S-PIPE-05.R1-a · a blocked lead carries the DND chip with its reason in the row",
+      "requirement": "S-PIPE-05.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p2-pool-batch.spec.ts",
+      "name": "S-PIPE-06.R1-a · ticking «مردش» records a no-answer attempt and offers the undo",
+      "requirement": "S-PIPE-06.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p2-pool-batch.spec.ts",
+      "name": "S-PIPE-06.R1-b · the undo voids the attempt and puts the row back",
+      "requirement": "S-PIPE-06.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p2-pool-batch.spec.ts",
+      "name": "S-PIPE-07.R1-a · search narrows the list to the rows carrying the fragment, and the count agrees",
+      "requirement": "S-PIPE-07.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p4-permissions.spec.ts",
+      "name": "A-AUTH-08.R4-a · a seller\\'s direct read never crosses into another seller\\'s rows",
+      "requirement": "A-AUTH-08.R4",
+      "skip": null
+    },
+    {
+      "file": "req/p4-permissions.spec.ts",
+      "name": "A-AUTH-08.R5-a · a seller forcing a manager function is refused by the function",
+      "requirement": "A-AUTH-08.R5",
+      "skip": null
+    },
+    {
+      "file": "req/p4-permissions.spec.ts",
+      "name": "A-AUTH-08.R2-a · a seller\\'s distribution and account deletion are refused by the database",
+      "requirement": "A-AUTH-08.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-a · a signed-in screen covers itself when the window is away, and clears on return",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-b · the cover carries no message, no spinner and announces nothing",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-c · copy inside the app and outside a field is refused and the clipboard is emptied",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-d · copy inside a field the seller is typing in is not refused",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-e · PrintScreen raises the cover, and the keystroke itself is not prevented",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-f · Ctrl+P is refused and covers the screen for the life of the print",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-g · the context menu is refused inside the app and left alone in a field",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R1-h · a signed-out screen is never covered",
+      "requirement": "A-UI-09.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R2-a · the cover hides the screen, it does not remove the data",
+      "requirement": "A-UI-09.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p5-screen-protection.spec.ts",
+      "name": "A-UI-09.R2-b · no case in this suite claims a phone screenshot is prevented",
+      "requirement": "A-UI-09.R2",
       "skip": null
     },
     {

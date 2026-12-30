@@ -2810,7 +2810,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('S-LEAD · The panel and its results (generated)', () => {
   /* a generated case leaves no seeded lead behind */

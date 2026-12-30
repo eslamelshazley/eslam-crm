@@ -876,7 +876,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('O-USERS · Accounts and the org chart (generated)', () => {
   /* a generated case leaves no seeded lead behind */

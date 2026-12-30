@@ -1,18 +1,18 @@
 {
  "build": "20261230-0690",
  "generated": "2026-12-30",
- "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. This is the atomicity pass of 30 December 2026 over the 275-requirement set (build 20261230-0680). Every one of the 275 was read for four things: atomic, designable, feasible, testable, and each verdict is recorded on its row. The 56 compound requirements were split: each part is a clause taken from the original's own text, carries the original id as parent, and inherits the original's module, area, roles, coverage and cites. The original id is retired and never reused, and retired lists it with the parts that replace it. The 12 requirements that are atomic but not testable as written are listed in untestable for the owner to settle; the duplicates and subsets are in duplicates; the requirements that are not designable and not feasible are in notDesignable and notFeasible. Nothing was deleted, nothing was added to the scope, and no requirement's module, area, roles or coverage was changed.",
+ "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. This is the atomicity pass of 30 December 2026 over the 275-requirement set (build 20261230-0680). Every one of the 275 was read for four things: atomic, designable, feasible, testable, and each verdict is recorded on its row. The 56 compound requirements were split: each part is a clause taken from the original's own text, carries the original id as parent, and inherits the original's module, area, roles, coverage and cites. The original id is retired and never reused, and retired lists it with the parts that replace it. The 12 requirements that are atomic but not testable as written are listed in untestable for the owner to settle; the duplicates and subsets are in duplicates; the requirements that are not designable and not feasible are in notDesignable and notFeasible. Nothing was deleted, nothing was added to the scope, and no requirement's module, area, roles or coverage was changed. Two requirements added on 30 December 2026 from the design chain that already carried them: A-UI-09.R1 and A-UI-09.R2 (screen protection), which were in HLD-521 to HLD-524 and LLD-1311 to LLD-1322 and in traceability.json but in no requirement set, so no count included them.",
  "counts": {
-  "features": 162,
-  "requirements": 349,
+  "features": 163,
+  "requirements": 351,
   "areas": 27,
   "modules": 8,
   "covered": 31,
   "partial": 23,
-  "uncovered": 295,
+  "uncovered": 297,
   "reqCovered": 31,
   "reqPartial": 23,
-  "reqUncovered": 295,
+  "reqUncovered": 297,
   "requirementsBefore": 275,
   "split": 56,
   "newParts": 130
@@ -4469,6 +4469,80 @@
    "accept": "A lead with a result, DND and two labels shows four chips together and the row keeps one line of text.",
    "cites": [
     "D8"
+   ],
+   "verdict": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   }
+  },
+  {
+   "id": "A-UI-09.R1",
+   "feature": "A-UI-09",
+   "featureName": "Screen protection while the window is away",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Run a client-side protection for the signed-in session only, and for nothing else: a plain white full-viewport cover with no text, no spinner and no live region, raised when the window loses focus, when the document is hidden, on PrintScreen, on Ctrl/Cmd+P and for the life of a print, and cleared at once on return or on any interaction except the keystroke that raised it. Copy and cut are refused inside the app and outside every input, textarea, select and contenteditable, and so are the context menu and a drag, so typing, pasting, selecting and dragging inside a field behave as the browser does.",
+   "accept": "Leaving the window covers the screen with plain white and returning clears it; copying a lead's phone from the page is refused while copying from a field still works; PrintScreen raises the cover and is never cancelled.",
+   "cites": [
+    "HLD-521",
+    "HLD-522",
+    "HLD-523",
+    "LLD-1311",
+    "LLD-1312",
+    "LLD-1313",
+    "LLD-1314",
+    "LLD-1315",
+    "LLD-1316",
+    "LLD-1317",
+    "LLD-1318",
+    "LLD-1319",
+    "LLD-1320",
+    "LLD-1321"
+   ],
+   "verdict": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   }
+  },
+  {
+   "id": "A-UI-09.R2",
+   "feature": "A-UI-09",
+   "featureName": "The cover is not a security boundary",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Keep the cover a client-side layer and not a boundary: which rows a user may read is decided by the policies, and the cover only shortens the window in which a capture is possible. Nothing in the app or in the suite may claim that a screenshot, a phone's screen capture or an operating-system capture is prevented.",
+   "accept": "The covered page still carries its data underneath, the access it grants is unchanged while covered, and no case claims a capture is prevented.",
+   "cites": [
+    "HLD-524",
+    "LLD-1322"
    ],
    "verdict": {
     "atomic": true,

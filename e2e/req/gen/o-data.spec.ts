@@ -882,7 +882,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('O-DATA · The data table and export (generated)', () => {
   /* a generated case leaves no seeded lead behind */

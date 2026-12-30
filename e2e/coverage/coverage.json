@@ -1,8 +1,8 @@
 {
-  "reqs_total": 349,
-  "reqs_in_json": 349,
-  "covered": 54,
-  "partial": 292,
+  "reqs_total": 351,
+  "reqs_in_json": 351,
+  "covered": 66,
+  "partial": 282,
   "none": 3,
   "not_testable": 0,
   "no_hook": 3,
@@ -34,9 +34,9 @@
     "S-PIPE-18.R1"
   ],
   "reqs_only_in_json": 3,
-  "cases_total": 2201,
-  "cases_mapped": 2158,
-  "cases_runnable": 152,
+  "cases_total": 2222,
+  "cases_mapped": 2179,
+  "cases_runnable": 173,
   "cases_skipped_at_collection": 2006,
   "orphan_cases": 32,
   "cases_for_unknown_requirement": 11,
@@ -46,19 +46,19 @@
   "blocked_by_reason": [
     {
       "reason": "hook not in the build",
-      "requirements": 204
+      "requirements": 199
     },
     {
       "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 78
+      "requirements": 77
     },
     {
       "reason": "the hook names no selector",
-      "requirements": 7
+      "requirements": 4
     },
     {
       "reason": "named query not in the hook layer",
-      "requirements": 3
+      "requirements": 2
     }
   ],
   "requirements_with_no_test": [

@@ -276,7 +276,7 @@ import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = ${JSON.stringify(rows, null, 1)} as any[];
-const SLOW = new Set(${JSON.stringify(slow)});
+const SLOW = new Set<string>(${JSON.stringify(slow)});
 
 test.describe('${area} · ${title.replace(/'/g, "\\'")} (generated)', () => {
   /* a generated case leaves no seeded lead behind */

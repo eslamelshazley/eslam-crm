@@ -824,7 +824,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('O-DIST · Distribution and the load cap (generated)', () => {
   /* a generated case leaves no seeded lead behind */

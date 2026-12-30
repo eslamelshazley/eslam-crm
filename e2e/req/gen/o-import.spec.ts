@@ -776,7 +776,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set([]);
+const SLOW = new Set<string>([]);
 
 test.describe('O-IMPORT · Import and what a list produced (generated)', () => {
   /* a generated case leaves no seeded lead behind */

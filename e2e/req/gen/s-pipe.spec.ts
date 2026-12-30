@@ -4990,7 +4990,7 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set(["S-PIPE-03.R3"]);
+const SLOW = new Set<string>(["S-PIPE-03.R3"]);
 
 test.describe('S-PIPE · Lead pool, batches and pipeline (generated)', () => {
   /* a generated case leaves no seeded lead behind */

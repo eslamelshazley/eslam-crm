@@ -4068,9 +4068,9 @@ async function paintCal() {
         <button type="button" data-view="week" data-act="view-week" class="${view === 'week' ? 'on' : ''}">أسبوعي</button>
       </div>
       <div class="cal-head">
-        <button type="button" class="ghost cal-nav" id="cal-prev" data-testid="cal-prev">›</button>
+        <button type="button" class="ghost cal-nav" id="cal-prev" data-act="prev" data-testid="cal-prev">›</button>
         <b>${headTitle}</b>
-        <button type="button" class="ghost cal-nav" id="cal-next" data-testid="cal-next">‹</button>
+        <button type="button" class="ghost cal-nav" id="cal-next" data-act="next" data-testid="cal-next">‹</button>
       </div>
       ${(isOwner && me.role_code !== 'team_lead') ? `
       <div class="kfilters">

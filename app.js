@@ -4833,7 +4833,7 @@ async function loadDataRows() {
     <div class="card">
       <div class="dbar">
         <div class="tag" data-testid="data-count" data-t="result-count"><b>${total}</b> نتيجة</div>
-        <button class="ghost" id="d-cols" data-testid="col-pick">الأعمدة</button>
+        <button class="ghost" id="d-cols" data-act="columns" data-testid="col-pick">الأعمدة</button>
         <button class="ghost" id="d-csv" data-testid="export">تصدير CSV</button>
         <select id="d-sort" data-testid="sort" class="dsort">
           <option value="entered_at" ${dataState.sort === 'entered_at' ? 'selected' : ''}>الأحدث دخول</option>

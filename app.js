@@ -5831,7 +5831,7 @@ function openResalePopup(lead) {
     </div>
     <div class="row" id="rlp-dpamt" hidden>
       <div><label for="rlp-dpmin">أقل مقدم (بالجنيه)</label><input id="rlp-dpmin" type="number" min="0" step="1000" placeholder="500000"></div>
-      <div><label for="rlp-remain">الباقي (بالجنيه)</label><input id="rlp-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده"></div>
+      <div><label for="rlp-remain">الباقي (بالجنيه)</label><input id="rlp-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده" readonly></div>
     </div>
     <div class="row">
       <div><label for="rlp-finish">التشطيب</label>
@@ -5876,12 +5876,12 @@ function openResalePopup(lead) {
     const price = Number(d.querySelector('#rlp-price').value || 0);
     const min = Number(d.querySelector('#rlp-dpmin').value || 0);
     const rem = d.querySelector('#rlp-remain');
-    if (!rem || rem.dataset.touched) return;
+    if (!rem) return;
     rem.value = price > 0 ? String(Math.max(0, price - min)) : '';
   };
   d.querySelector('#rlp-dpmin').addEventListener('input', rlpRemain);
   d.querySelector('#rlp-price').addEventListener('input', rlpRemain);
-  d.querySelector('#rlp-remain').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
+  /* S-RESALE-06.R1: the remaining amount is computed from the price, never typed */
   d.querySelector('#rlp-pay').addEventListener('change', (e) => {
     const inst = e.target.value === 'installment';
     d.querySelector('#rlp-dpwrap').hidden = !inst;
@@ -6386,12 +6386,12 @@ async function drawResale(which, body) {
       const price = Number($('rl-price').value || 0);
       const min = Number($('rl-dpmin').value || 0);
       const rem = $('rl-remain');
-      if (!rem || rem.dataset.touched) return;
+      if (!rem) return;
       rem.value = price > 0 ? String(Math.max(0, price - min)) : '';
     };
     $('rl-dpmin').addEventListener('input', rlRemain);
     $('rl-price').addEventListener('input', rlRemain);
-    $('rl-remain').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
+    /* S-RESALE-06.R1: computed, never typed */
     rlPay.addEventListener('change', (e) => {
       const inst = e.target.value === 'installment';
       $('rl-dpwrap').hidden = !inst;

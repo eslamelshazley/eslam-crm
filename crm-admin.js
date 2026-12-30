@@ -813,6 +813,11 @@
       (canEdit ? '<div><label>' + T('النطاق') + '</label><select data-t="scope" data-testid="admin-targets-scope"><option value="company">' + T('الشركة كلها') + '</option>' +
         (S.sellers || []).filter(function (x) { return x.role_code === 'seller'; }).map(function (x) {
           return '<option value="' + esc(x.id) + '">' + esc(x.full_name || x.username) + '</option>';
+        }).join('') +
+        /* 2.3.13 / LLD-684: a team's target is the row whose seller is the team
+           lead, so a team is offered as that row and written with scope seller. */
+        (S.sellers || []).filter(function (x) { return x.role_code === 'team_lead'; }).map(function (x) {
+          return '<option value="' + esc(x.id) + '">' + T('تيم') + ' · ' + esc(x.full_name || x.username) + '</option>';
         }).join('') + '</select></div>' +
         '<div><label>' + T('المقياس') + '</label><select data-t="metric" data-testid="admin-targets-metric">' +
         metrics.map(function (m) { return '<option value="' + m[0] + '">' + esc(T(m[1])) + '</option>'; }).join('') + '</select></div>' +

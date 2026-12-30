@@ -11287,7 +11287,7 @@ function installRowHTML() {
   const sub = canPrompt
     ? 'يفتح أسرع، وبيفضل شغال من غير ما تدور على المتصفح'
     : 'من سفاري: زرار المشاركة تحت ← «إضافة إلى الشاشة الرئيسية»';
-  return `<div class="installrow" id="inst-row">
+  return `<div class="installrow" id="inst-row" data-t="install-row">
       <div class="txt"><b>ثبّت البرنامج على الشاشة الرئيسية</b><span>${esc(sub)}</span></div>
       <button class="primary" type="button" id="inst-go"${canPrompt ? '' : ' hidden'}>تثبيت</button>
       <button class="icon-btn" type="button" id="inst-x" aria-label="إخفاء">✕</button>

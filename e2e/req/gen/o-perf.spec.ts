@@ -87,7 +87,7 @@ const ROWS = [
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=load-more]",
+  "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
   "setup": null
  },
  {
@@ -99,7 +99,7 @@ const ROWS = [
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=load-more]",
+  "skip": "the hook names no boundary value for O-PERF-01.R2",
   "setup": null
  },
  {
@@ -111,7 +111,7 @@ const ROWS = [
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=load-more]",
+  "skip": "the hook names no refusal path for O-PERF-01.R2",
   "setup": null
  },
  {
@@ -123,7 +123,7 @@ const ROWS = [
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=load-more]",
+  "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
   "setup": null
  },
  {
@@ -135,7 +135,7 @@ const ROWS = [
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=load-more]",
+  "skip": "the hook names no second role for O-PERF-01.R2",
   "setup": null
  },
  {
@@ -147,7 +147,7 @@ const ROWS = [
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=load-more]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
   "setup": null
  },
  {

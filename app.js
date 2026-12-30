@@ -5915,12 +5915,14 @@ async function drawLeadsAdminCampaign(body) {
       out.textContent = 'مفيش جديد: كلهم مكررين أو محظورين.';
       return;
     }
+    /* S-PIPE-14: leads.logged_by is not null, and it is the caller who imported them */
     const rows = clean.map((r) => ({
       full_name: r.name || null,
       phone_e164: r.phone_e164,
       phone_raw: r.phone,
       project: r.project || null,
       source_text: labelName,
+      logged_by: me.id,
     }));
     let inserted = null, error = null;
     ({ data: inserted, error } = await sb.from('leads').insert(rows).select('id, phone_e164'));
@@ -10059,6 +10061,7 @@ ${leadAddFields('nl')}
     }
 
     for (let i = 0; i < fresh.length; i += 200) {
+      /* S-PIPE-14: the caller is logged_by on every imported row, and the list is the source */
       const chunk = fresh.slice(i, i + 200).map((r) => ({
         full_name: r.name || null,
         phone_e164: r.phone_e164,
@@ -10066,6 +10069,7 @@ ${leadAddFields('nl')}
         project: r.project || null,
         list_id: list.id,
         source_text: listName,
+        logged_by: me.id,
       }));
       let inserted = null;
       let error = null;

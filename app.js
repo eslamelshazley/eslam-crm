@@ -1726,7 +1726,14 @@ async function pullBatch() {
   if (btn) { btn.disabled = true; btn.textContent = 'بيسحب…'; }
   const { error } = await sb.rpc('pull_batch');
   if (error) {
-    toast(error.message || 'مش عارف أسحب', true);
+    const raw = error.message || '';
+    /* S-PIPE-01.R4: an open batch is the refusal the seller can act on, so it gets its own
+       sentence and code; anything else keeps the database's text. */
+    if (/batch_open/.test(raw)) {
+      toast(tr('اقفل السحبة الأول'), true, 'err.pull_open_batch');
+    } else {
+      toast(raw || 'مش عارف أسحب', true);
+    }
     if (btn) { btn.disabled = false; btn.textContent = 'اسحب سحبة'; }
     /* O-OPS-02.R2: a refused pull is only logged; the failed close is the one that notifies */
     if (window.CRM_OPS) window.CRM_OPS.fault('pull', error.message, { screen: 'pipeline', code: (error.code || '') }, 'info');

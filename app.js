@@ -3779,12 +3779,31 @@ async function saveAttempt() {
   if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
 }
 
+/* LLD-1039: the refusal names the untouched leads, so the screen keeps them on display
+   instead of losing them with the toast. */
+function showBlockingLeads(msg) {
+  const host = $('seller') || $('owner-body');
+  if (!host) return;
+  const pane = host.querySelector('.panel') || host;
+  let box = pane.querySelector('[data-t="blocking"]');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'card msg err';
+    box.setAttribute('data-t', 'blocking');
+    pane.insertBefore(box, pane.firstChild);
+  }
+  box.textContent = msg;
+}
+
 async function closeBatch() {
   if (!sellerState.batch) return;
   if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
   if (error) {
-    toast(error.message || 'مش عارف أقفل السحبة', true);
+    /* close_batch refuses with «لسه فيه N ليد من غير نتيجة» and names them */
+    const open = /لسه فيه/.test(error.message || '');
+    toast(error.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : undefined);
+    if (open) showBlockingLeads(error.message);
     if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
     return;
   }

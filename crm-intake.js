@@ -342,8 +342,10 @@
     adjustment_zero: 'قيمة التسوية مش ينفع تكون صفر',
     nothing_due: 'مفيش مستحقات جديدة في الشهر ده',
     sale_in_payout_month: 'البيعة دي متضمنة في مستخلص شهر سابق. اعكس المستخلص الأول وبعدين انقلها',
-    meeting_required: 'حدد معاد الاجتماع الأول',
-    sale_required: 'البيعة محتاجة ميتنج اتعمل'
+    meeting_required: 'حدد معاد الميتنج الأول',
+    /* LLD-480: sale_required is "there is no sale on this lead", not a missing
+       meeting; the meeting code is meeting_required (LLD-458). */
+    sale_required: 'مفيش بيعة على الليد ده'
   };
   /* LLD-037: one place the words for a code live. i18n.js's err.<code> first,
      then the Arabic the LLD names in 4.0; another module asks for a code's words

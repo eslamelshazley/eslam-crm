@@ -782,7 +782,12 @@
       host.innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; return;
     }
     await sellers();
-    var metrics = [['calls', 'مكالمات'], ['qualified', 'متأهل'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'], ['units', 'وحدات'], ['revenue', 'إيراد']];
+    /* O-KPI-06.R1 / LLD-273: the three names the rule carries — calls (leads
+       worked, M1), meetings (M5) and sales (M8) — are the screen's default; the
+       other four sit behind «مقاييس تانية». */
+    var CORE_METRICS = [['calls', 'مكالمات'], ['meetings', 'ميتنجز'], ['sales', 'بيعة']];
+    var EXTRA_METRICS = [['qualified', 'متأهل'], ['held', 'ميتنجز حصلت'], ['units', 'وحدات'], ['revenue', 'إيراد']];
+    var metrics = S.targetMore ? CORE_METRICS.concat(EXTRA_METRICS) : CORE_METRICS.slice();
     var metricName = {}; metrics.forEach(function (m) { metricName[m[0]] = m[1]; });
     var rows = (F.targets || []).map(function (t) {
       var act = t.scope === 'company' ? F.actualCompany : (F.actualSeller[t.seller_id] || {});

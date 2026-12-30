@@ -169,6 +169,10 @@ function statusBlocks(code) {
   return code === 'not_interested' || code === 'broker';
 }
 
+/* LLD-997: a panel title lives in one place, so the box that carries it and the menu that
+   names it cannot drift apart */
+const PANEL_TITLES = { result: 'النتيجة والرول بلاي', sale: 'البيعة' };
+
 /* LLD-112: the table carries both names, so the picker follows the interface language */
 function statusName(s) {
   const en = !!(window.crmLang && window.crmLang() === 'en');
@@ -2109,7 +2113,7 @@ function drawList(hostEl, opts) {
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('النتيجة'))}</legend>
         <select id="f-status-${i}" data-f="result">
           ${statuses.filter((x) => pickable(x, code || 'new')).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(statusName(x))}</option>`).join('')}
-          ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
+          ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr(PANEL_TITLES.sale))}</option>` : ''}
         </select>
         <label class="dnc-toggle" for="dnc-${i}"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="is_dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
       </fieldset>
@@ -2225,7 +2229,7 @@ function drawList(hostEl, opts) {
       </fieldset>
 
       ${tab === 'follow' ? `<div class="fld rpbox">
-        <h3 class="dhead">النتيجة والرول بلاي</h3>
+        <h3 class="dhead">${esc(tr(PANEL_TITLES.result))}</h3>
         <p class="muted">نتيجة الرول بلاي مع المطور، والرول بلاي مع أجنت تاني (بيتشير معاه ويشوفها من حسابه).</p>
         <label for="rp-dev-${i}">رول بلاي مع المطور</label>
         <div class="notebox">
@@ -2246,7 +2250,7 @@ function drawList(hostEl, opts) {
       </div>` : ''}
 
       <div class="fld salebox" id="salebox-${i}" ${(l.meeting && l.meeting.held) ? '' : 'hidden'}>
-        <h3 class="dhead">${esc(tr('البيعة'))}</h3>
+        <h3 class="dhead">${esc(tr(PANEL_TITLES.sale))}</h3>
         <div id="salebody-${i}" data-dlg="sale"><button class="ghost small" type="button" data-saleload="${i}" data-act="open-sale">${esc(tr('اعرض أو سجّل البيعة'))}</button></div>
       </div>
 

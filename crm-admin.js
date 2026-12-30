@@ -612,7 +612,7 @@
 
     var rows = {};
     function slot(k) {
-      rows[k] = rows[k] || { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
+      rows[k] = rows[k] || { calls: 0, batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
       return rows[k];
     }
     batches.forEach(function (x) { slot(x.seller_id).batches++; });

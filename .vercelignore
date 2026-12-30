@@ -1,0 +1,22 @@
+# Files the site does not load. Keep them out of the Vercel deployment so the
+# public site serves the app and nothing else. Nothing listed here is referenced
+# by index.html or app.js; the 19 site files, the vendor libraries, the icons,
+# the backgrounds, the manifest and sw.js all stay deployed.
+
+# Documentation and requirements
+docs/
+requirements.json
+FEATURES.md
+CHANGE-NOTE.md
+ARCHITECTURE.md
+README*
+render_features.py
+
+# Database migrations and tests
+sql/
+e2e/
+tests/
+req/
+
+# Rollback snapshots
+builds/

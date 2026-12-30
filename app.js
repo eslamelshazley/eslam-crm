@@ -4761,7 +4761,9 @@ function csvCell(v) {
 function buildCsv(rows) {
   const T = (s) => (window.crmTr ? window.crmTr(s) : s);
   const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
-  const out = [['العميل', 'التليفون', 'المشروع', 'السيلز', 'الحالة', 'محاولات', 'آخر مكالمة', 'داخل من', 'DND'].map((h) => csvCell(T(h))).join(',')];
+  /* S-PIPE-19.R2: the row below writes ten values, and the pull count is the one the header
+     was missing, so every column after «محاولات» was landing one place to the left. */
+  const out = [['العميل', 'التليفون', 'المشروع', 'السيلز', 'الحالة', 'محاولات', 'مرات السحب', 'آخر مكالمة', 'داخل من', 'DND'].map((h) => csvCell(T(h))).join(',')];
   rows.forEach((l) => {
     const s = l.lead_state || {};
     const code = s.status_code || 'new';

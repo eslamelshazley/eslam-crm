@@ -1607,7 +1607,7 @@
     var canLift = boss();
 
     var r = await sb.from('suppression')
-      .select('id, phone_e164, reason, source, created_at, created_by')
+      .select('id, phone_e164, reason, source, created_at, created_by, blocked_by, blocked_at')
       .order('created_at', { ascending: false }).limit(500);
     if (r.error) {
       r = await sb.from('suppression')

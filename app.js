@@ -5053,7 +5053,7 @@ function ltControls(l, i) {
   return `<div class="ltctl">
     <div>
       <label for="lt-st-${i}">الحالة</label>
-      <select id="lt-st-${i}" data-lt-status="${i}">
+      <select id="lt-st-${i}" data-lt-status="${i}" data-f="status">
         ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(s.name_ar)}</option>`).join('')}
       </select>
     </div>
@@ -5806,7 +5806,7 @@ async function drawLongTermAdmin(body) {
       </select>
       ${searchRowHtml('ltadmin-search', 'ltadmin-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
     </div>
-    <div class="card">
+    <div class="card" data-sub="future">
       ${error ? `<p class="msg err">${esc(error.message)}</p>` : (rows.length ? `
         <div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div></div>
         <div class="dwrap">

@@ -49914,7 +49914,8 @@
    "code": {
     "file": "app.js",
     "symbol": "i18n",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "no-line"
    }
   },
   {
@@ -50011,12 +50012,15 @@
    "code": {
     "file": "app.js",
     "symbol": "SELLER_TABS / TL_TABS / OWNER_TABS / HOS_TABS",
-    "line": "751-759",
-    "read_at": "745be45"
+    "line": "751-760",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:751-759",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
+   "code_verdict": "rule-stale",
    "code_gap": "the head-of-sales list (758-759) is not the ten the LLD names: it has sv and tools, and lacks overview and bcast",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "HEAD 639e7f1 gives a team lead 10 rail tabs: TL_TABS at 752 adds a data tab (البيانات) to the seven seller tabs plus resale and labels, and a team lead's rail is TL_TABS (853). A-AUTH-06.R1 names 9 and this rule repeats that count, so the rail has grown past the requirement. Either the tab comes off the rail or the requirement needs a new version; the row cannot stand as it was."
   },
   {
    "id": "LLD-019",
@@ -50045,12 +50049,15 @@
    "code": {
     "file": "app.js",
     "symbol": "SELLER_TABS / TL_TABS / OWNER_TABS / HOS_TABS",
-    "line": "751-759",
-    "read_at": "745be45"
+    "line": "751-760",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:751-759",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
+   "code_verdict": "rule-stale",
    "code_gap": "same deviation as LLD-018 in the head-of-sales list",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "a team lead's rail at HEAD 639e7f1 is TL_TABS (752, used at 853) with 10 entries, not the 9 this rule and A-AUTH-06.R1 name; the tenth is the data tab added at 752."
   },
   {
    "id": "LLD-020",
@@ -50283,8 +50290,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawAttendance work-hours card; office points card; loadNotifDefaults/saveNotifDefault",
-    "line": "7939; 7903; 10592/10601",
-    "read_at": "745be45"
+    "line": "7983; 7947; 10678/10687",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7939; 7903; 10592/10601",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "three of the four things are live; the holiday list is absent and settings.holidays does not exist in the database",
@@ -53768,8 +53777,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pool-count read in drawList",
-    "line": 2017,
-    "read_at": "745be45"
+    "line": "2032",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2017",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Ready = unowned, not DND, not QA, pool_clock_at null or past (2014-2016). pull_batch excludes the same cooling at 0105:140, so a lead returns by comparison alone.",
@@ -54384,8 +54395,10 @@
    "code": {
     "file": "app.js",
     "symbol": "SHOW (pickable results)",
-    "line": 1693,
-    "read_at": "745be45"
+    "line": "1708",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1693",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The picker is a literal that excludes no_answer, so a seller cannot choose it. The row's behaviour='return'/active=false half is only written by 0121:45-64, which is not deployed.",
@@ -57637,7 +57650,8 @@
     "file": "app.js",
     "symbol": "isCompanyWide",
     "line": "147",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "rates are written by a direct settings update at app.js:6818, guarded by the settings UPDATE policy, which lives in the live database where this project keeps its policies; the repo shows the check at 0114:48 and the audit trigger at 0110:87",
@@ -58289,8 +58303,10 @@
    "code": {
     "file": "app.js",
     "symbol": "renderLeadAudit (select)",
-    "line": "1505",
-    "read_at": "745be45"
+    "line": "1515",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1505",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "lead_events.id is the row key every reader selects (crm-admin.js:1024); the DDL is now stated at 0120:206-214.",
@@ -58354,8 +58370,10 @@
    "code": {
     "file": "app.js",
     "symbol": "renderLeadAudit (select)",
-    "line": "1505",
-    "read_at": "745be45"
+    "line": "1515",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1505",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "event_type read at 1505 and written at migrations/0100:124; DDL stated at 0120:209.",
@@ -59898,11 +59916,13 @@
    "code": {
     "file": "app.js",
     "symbol": "openLabelDist / labelDistMode / TL_TABS",
-    "line": "8150 / 8122 / 752",
-    "read_at": "745be45"
+    "line": "8194, 8166, 752",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8150 / 8122 / 752",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "One overlay changes mode, seller, priority, cap and shares together. TL_TABS (752) includes 'labels', so a team lead reaches the same overlay: the split the rule requires (shares TL+, mode/priority/caps head of sales and owner) is not enforced anywhere.",
+   "code_note": "the label and campaign pointers moved by exact match; 752 is still the TL_TABS line and gained a data tab, which does not touch this rule's subject.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -59962,8 +59982,10 @@
    "code": {
     "file": "app.js",
     "symbol": "loadNotifDefaults",
-    "line": "10592",
-    "read_at": "745be45"
+    "line": "10678",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10592",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Defaults are read and written on settings.notif_defaults, which is not live; the design column settings.notification_defaults lands in 0121:31. The per-user override half works today (loadNotifSettings 10621, saveNotifSetting 10628).",
@@ -61897,8 +61919,10 @@
    "code": {
     "file": "app.js",
     "symbol": "markNoAnswer",
-    "line": 3017,
-    "read_at": "745be45"
+    "line": "3039",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3017",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Attempt insert at 3027, routing at 3043, undo toast at 3061.",
@@ -61919,8 +61943,10 @@
    "code": {
     "file": "app.js",
     "symbol": "markNoAnswer",
-    "line": 3017,
-    "read_at": "745be45"
+    "line": "3039",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3017",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Same rule text as LLD-325; same code.",
@@ -65443,7 +65469,8 @@
     "file": "app.js",
     "symbol": "toast(msg, isErr, code)",
     "line": "66-75",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -66390,7 +66417,8 @@
     "file": "app.js",
     "symbol": "login submit / afterLogin",
     "line": "253, 317, 331",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -69851,8 +69879,10 @@
    "code": {
     "file": "app.js",
     "symbol": "markNoAnswer",
-    "line": 3017,
-    "read_at": "745be45"
+    "line": "3039",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3017",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Same rule text as LLD-325; same code.",
@@ -69996,7 +70026,8 @@
     "file": "app.js",
     "symbol": "toastUndo",
     "line": 79,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "The 8000ms timer (default at 79-100) only removes the button; nothing in the client refuses an undo by the clock.",
@@ -74264,8 +74295,10 @@
    "code": {
     "file": "app.js",
     "symbol": "campAutoRoute -> routeTo",
-    "line": "5133 -> 5295-5304",
-    "read_at": "745be45"
+    "line": "5178-5198",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5133 -> 5295-5304",
+    "match": "re-read"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "partial",
@@ -74502,7 +74535,12 @@
     "file": "app.js",
     "symbol": "drawTools batch-size card",
     "line": "6828",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     6833,
+     6872
+    ]
    },
    "was": "`S-PIPE-16.R2` names the batch size as the head of sales' and the owner's, and `O-OPS-03.R1` names the settings as the owner's.",
    "code_verdict": "partial",
@@ -81680,7 +81718,8 @@
     "file": "app.js",
     "symbol": "global search into dataState.q; forced q filter row",
     "line": "586",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "The carried term is written to dataState.q at 586, the input renders that value (4209), and the filter row is forced visible at 4279.",
@@ -87873,12 +87912,15 @@
    "code": {
     "file": "app.js",
     "symbol": "SELLER_TABS / TL_TABS / OWNER_TABS / HOS_TABS",
-    "line": "751-759",
-    "read_at": "745be45"
+    "line": "751-760",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:751-759",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
+   "code_verdict": "rule-stale",
    "code_gap": "same head-of-sales deviation as LLD-018",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "a role's tab count is not what A-AUTH-06.R1 names at HEAD: the team lead rail at 752 carries 10 entries against the 9 the requirement fixes."
   },
   {
    "id": "LLD-713",
@@ -87907,11 +87949,14 @@
    "code": {
     "file": "app.js",
     "symbol": "the four tab lists",
-    "line": "751-759",
-    "read_at": "745be45"
+    "line": "751-760",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:751-759",
+    "match": "re-read"
    },
-   "code_verdict": "works",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_verdict": "rule-stale",
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "the nesting still holds for the owner (16 = head of sales 10 + six owner-only), but the team lead's side no longer: TL_TABS at 752 is 10, not the seller's 7 plus resale and labels."
   },
   {
    "id": "LLD-714",
@@ -87941,7 +87986,8 @@
     "file": "app.js",
     "symbol": "HOS_TABS",
     "line": "758-759",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_gap": "live ten: leads, cal, sv, resale, requests, notifs, tools, labels, kpi, data. LLD ten: overview, kpi, data, pipeline, calendar, labels, resale, requests, broadcasts, notifications",
@@ -88020,7 +88066,8 @@
     "file": "app.js",
     "symbol": "LEAD_SUBS / SUB_ALIAS",
     "line": 764,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "The six sub-tabs, with data-sub aliased to batch|campaign|future|follow|meeting|held at 767-772.",
@@ -88088,8 +88135,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawDist",
-    "line": "9587",
-    "read_at": "745be45"
+    "line": "9631",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:9587",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the owner's rail tab 'dist' (753) paints the distribution screen; crm-intake.js:2162 adds the pipeline sub-tab for the team lead and the head",
@@ -88121,8 +88170,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawData, #data-table",
-    "line": "4156",
-    "read_at": "745be45"
+    "line": "4183",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4156",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The owner (753) and head of sales (758) have the data tab and the table renders; TL_TABS (752) still has no data entry, so a team lead has no team data table.",
@@ -88399,8 +88450,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openLabelDist + routing upserts",
-    "line": "8150 / 8251 / 8615",
-    "read_at": "745be45"
+    "line": "8194 / 8295 / 8659",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8150 / 8251 / 8615",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Mode, priority, cap and shares are editable in the labels sub-tab. No role split, and mode lives on labels.dist_mode (8142) because routing.mode is only in migrations/0121_missing_columns.sql, status pending deploy.",
@@ -88481,8 +88534,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminBatch/Follow/Meet/Done/Campaign + drawLongTermAdmin",
-    "line": "4902, 4948, 5002, 5049, 5156, 5418 (wired 7560-7565)",
-    "read_at": "745be45"
+    "line": "4943, 4992, 5046, 5093, 5200, 5462 (wired 7604-7609)",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4902, 4948, 5002, 5049, 5156, 5418 (wired 7560-7565)",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "All six manager screens exist and a team lead reaches them (role check at 294-300, scope at 4888 leadScopePeople). What is missing is the data-sub hooks the rule's cases select on.",
@@ -88597,8 +88652,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openLabelDist",
-    "line": "8147",
-    "read_at": "745be45"
+    "line": "8191",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8147",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the labels sub-tab a team lead, head of sales and owner reach; drawLabels at 8395",
@@ -88719,7 +88776,8 @@
     "file": "app.js",
     "symbol": "clearUserCache / openFromSearch",
     "line": "445-483, 579-594",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "partial",
@@ -88759,11 +88817,14 @@
    "code": {
     "file": "app.js",
     "symbol": "installRow",
-    "line": "11053-11078",
-    "read_at": "745be45"
+    "line": "11139-11161",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:11053-11078",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "the 745be45 pointer ran three lines past the end of the file (11053-11078 against 11,075 lines); matched on the lines that exist and re-pointed to the installRow IIFE at 11139-11161, still gated on display-mode."
   },
   {
    "id": "LLD-736",
@@ -88824,7 +88885,8 @@
     "file": "app.js",
     "symbol": "boot()",
     "line": "178-215",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_gap": "the guard retries once (184-188) before it shows the card, so the worst case is about 14s, not 7",
@@ -88863,8 +88925,10 @@
    "code": {
     "file": "app.js",
     "symbol": "savedTab restore",
-    "line": "289-300, 1186, 7513",
-    "read_at": "745be45"
+    "line": "289-300, 1186, 7557",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:289-300, 1186, 7513",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -88911,7 +88975,8 @@
     "file": "app.js",
     "symbol": "draftSet / bindFieldDrafts",
     "line": "205-243",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "was": "A draft is written per user, screen and field as it is typed and restored on redraw.",
    "code_verdict": "works",
@@ -88934,7 +88999,8 @@
     "file": "app.js",
     "symbol": "draftsAll / draftSet",
     "line": "206-213",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_gap": "no timestamp, so the 30-day drop cannot be computed; a note draft is not dropped when its lead is lost",
@@ -89504,8 +89570,10 @@
    "code": {
     "file": "app.js",
     "symbol": "CIL chip",
-    "line": 1741,
-    "read_at": "745be45"
+    "line": "1756",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1741",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Two states on the row (data-chip=\"cil\", 'ok' when sent_at). «CIL اتبعت» is the sent button at 1581, handler at 2525.",
@@ -89528,7 +89596,8 @@
     "file": "app.js",
     "symbol": "loadSellerTabInner",
     "line": 1204,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "Rows are read per load and nothing is patched from a stream: no .channel( / realtime subscription exists in app.js or any crm-*.js (0 matches).",
@@ -89655,8 +89724,10 @@
    "code": {
     "file": "app.js",
     "symbol": "showReminderPopup",
-    "line": "10193",
-    "read_at": "745be45"
+    "line": "10237",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10193",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The popup reads and writes device state only (crm_reminded, crm_snooze) and is absent when nothing is due.",
@@ -89678,8 +89749,10 @@
    "code": {
     "file": "app.js",
     "symbol": "paintCal view switch",
-    "line": "3902",
-    "read_at": "745be45"
+    "line": "3928",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3902",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The switch sets calState.day = null (3904) and week view renders no #cal-day at all, so the day the user picked is not kept.",
@@ -89700,8 +89773,10 @@
    "code": {
     "file": "app.js",
     "symbol": "notifOpen",
-    "line": "10677",
-    "read_at": "745be45"
+    "line": "10763",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10677",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "target_type routes a request, a broadcast, a meeting or a lead notice to its screen and everything else to the notification list.",
@@ -89766,7 +89841,12 @@
     "file": "app.js",
     "symbol": "readBackCode",
     "line": "5649",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     5693,
+     6197
+    ]
    },
    "code_verdict": "partial",
    "code_note": "code read back after the insert and never sent by the client (5601-5628); the generator is not in the repo, 0120:246 declares resale_units.code as plain text with no default",
@@ -89891,8 +89971,10 @@
    "code": {
     "file": "app.js",
     "symbol": "resaleLoad",
-    "line": "5749",
-    "read_at": "745be45"
+    "line": "5793",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5749",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the status filter narrows the list (5936) but the screen shows no count at all, so there is nothing for the count to stay on",
@@ -89914,7 +89996,8 @@
     "file": "app.js",
     "symbol": "markReqBadge",
     "line": "857",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_note": "The badge exists but counts unread notifications (862), not the pending contact_requests for that viewer.",
@@ -90076,8 +90159,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pinList",
-    "line": "7094",
-    "read_at": "745be45"
+    "line": "7138",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7094",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "data-kgo buttons call map.setView and open the popup (7095-7100)",
@@ -90106,8 +90191,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLeadLabels",
-    "line": "3330",
-    "read_at": "745be45"
+    "line": "3352",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3330",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "setLeadLabels 3310, redrawLeadLabels 3314, chips repaint from the write",
@@ -90679,11 +90766,13 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminBatch",
-    "line": "4902-4946",
-    "read_at": "745be45"
+    "line": "4943-4990",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4902-4946",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "Lists open batches only (no closed row, no state column), no row expansion to its leads, empty state reads «مفيش سحبات مفتوحة دلوقتي.» at 4944.",
+   "code_note": "at HEAD the list is no longer open-only: 4947-4988 reads closed_at and status, 4975 shows a state chip, 4977 the closed date, and the empty state reads «مفيش سحبات» (4988). The row still does not expand to its leads: data-ref is set at 4970 and nothing in the file listens for a click on it.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -90721,8 +90810,10 @@
    "code": {
     "file": "app.js",
     "symbol": "d-clear handler; loadCols/saveCols; openColPick; paintRowLbls",
-    "line": "4270",
-    "read_at": "745be45"
+    "line": "4308",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4270",
+    "match": "exact-moved"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "works",
@@ -90751,8 +90842,10 @@
    "code": {
     "file": "app.js",
     "symbol": "exportCsv",
-    "line": "4376",
-    "read_at": "745be45"
+    "line": "4417",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4376",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the filters are the only scope (dataQuery at 4286 has no role scope) and nothing writes an audit_log row for an export",
@@ -90948,11 +91041,13 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminBatch",
-    "line": "4902-4946",
-    "read_at": "745be45"
+    "line": "4943-4990",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4902-4946",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "Same screen as LLD-805; the Serves row is satisfied only as far as that screen goes.",
+   "code_note": "same screen as LLD-805: closed rows, the state column and the corrected empty state are there at HEAD; what is still missing is the expansion to a batch's leads.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -91109,11 +91204,13 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminBatch",
-    "line": "4902-4946",
-    "read_at": "745be45"
+    "line": "4943-4990",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4902-4946",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "Nothing on the screen writes; there is no refusal path to be missing.",
+   "code_note": "nothing on this screen writes at HEAD either; re-read at 4943-4990.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -91148,8 +91245,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminFollow + leadScopePeople",
-    "line": "4948 / 4888",
-    "read_at": "745be45"
+    "line": "4992 / 4929",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4948 / 4888",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Read only for all three roles: no input, select or button writes a callback.",
@@ -91187,8 +91286,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminFollow",
-    "line": "4948-5000",
-    "read_at": "745be45"
+    "line": "4992-5044",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4948-5000",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Lists interested leads in scope with callback time, seller, attempts, result.",
@@ -91368,8 +91469,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminFollow empty state",
-    "line": "4997",
-    "read_at": "745be45"
+    "line": "5041",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4997",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Empty state reads «مفيش ليدز عليها متابعة دلوقتي.»; the design's «مفيش متابعات» exists only in the seller pipeline.",
@@ -91393,8 +91496,10 @@
    "code": {
     "file": "app.js",
     "symbol": "follow row chips",
-    "line": "4976-4986",
-    "read_at": "745be45"
+    "line": "5020-5030",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4976-4986",
+    "match": "exact-moved"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "partial",
@@ -91433,8 +91538,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminMeet",
-    "line": "5002-5046",
-    "read_at": "745be45"
+    "line": "5046-5090",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5002-5046",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Time, seller, held state, saved result (5032), late flag for a past unheld meeting (5024).",
@@ -91720,8 +91827,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminDone",
-    "line": "5049-5093",
-    "read_at": "745be45"
+    "line": "5093-5137",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5049-5093",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Newest first with seller and two details from meetExtras (place, developer). The rule's three detail rows and the sale amount are not shown.",
@@ -92160,8 +92269,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the meeting box",
-    "line": "1885-1912",
-    "read_at": "745be45"
+    "line": "1900-1927",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1885-1912",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_gap": "an empty field is an empty input, not a dash",
@@ -92355,8 +92466,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminCampaign",
-    "line": "5156-5415",
-    "read_at": "745be45"
+    "line": "5200-5459",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5156-5415",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Upload, paste, new or existing campaign label, dedupe and blocked filtering at 5369-5385, distribution at 5295-5304.",
@@ -92411,8 +92524,10 @@
    "code": {
     "file": "app.js",
     "symbol": "campaign upload handler",
-    "line": "5369-5412",
-    "read_at": "745be45"
+    "line": "5413-5456",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5369-5412",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Duplicates and blocked numbers are dropped, but the report says only how many were uploaded (5412): no count of what was dropped.",
@@ -92599,8 +92714,10 @@
    "code": {
     "file": "app.js",
     "symbol": "campaign auto-routing card",
-    "line": "5259",
-    "read_at": "745be45"
+    "line": "5303",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5259",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "«مفيش كامبينات مسجلة لسه.» with the i18n entry at i18n.js:695.",
@@ -92738,8 +92855,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLongTermAdmin",
-    "line": "5418-5477",
-    "read_at": "745be45"
+    "line": "5462-5521",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5418-5477",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Future-interest list with status, date and note controls, wired through wireLongTerm (4765).",
@@ -93223,8 +93342,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLongTermSeller and drawLongTermAdmin empty states",
-    "line": "4850; 5461",
-    "read_at": "745be45"
+    "line": "4891; 5505",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4850; 5461",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the empty state exists in other words; the status control is data-lt-status, not data-f=status",
@@ -93272,8 +93393,10 @@
    "code": {
     "file": "app.js",
     "symbol": "wireLongTerm (status write); saveLead",
-    "line": "4765 (write at 4779); 2844",
-    "read_at": "745be45"
+    "line": "4806 (write at 4820); 2859",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4765 (write at 4779); 2844",
+    "match": "exact-moved"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "partial",
@@ -93468,8 +93591,10 @@
    "code": {
     "file": "app.js",
     "symbol": "longTermRows",
-    "line": "4705-4738",
-    "read_at": "745be45"
+    "line": "4746-4779",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4705-4738",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Reads future_potential leads for any seller filter, with no team scoping: a team lead opening the tab sees every team's future leads (O-PIPE-07.R2).",
@@ -93896,7 +94021,8 @@
     "file": "app.js",
     "symbol": "doPunch",
     "line": "945",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "an unreadable location writes nothing and says so: the no_location branch at :972 and the geolocation failure at :985-986. The literal token err.location_unreadable is used nowhere in the repo.",
@@ -94021,7 +94147,8 @@
     "file": "app.js",
     "symbol": "afterLogin",
     "line": "249",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_note": "an inactive seller cannot sign in, so pulls stop there; past numbers stay in the team tables marked with the account's state (crm-report.js:791, :988). Nothing flags an inactive seller's late follow-ups: crm-report.js:461-520 lists them with the seller's name and no account state.",
@@ -94296,8 +94423,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the eight panel boxes",
-    "line": "1796-1960",
-    "read_at": "745be45"
+    "line": "1811-1975",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1796-1960",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_gap": "its fields are inputs, not a dash per field",
@@ -94589,7 +94718,12 @@
     "file": "app.js",
     "symbol": "batch branch of loadSellerTabInner",
     "line": 1270,
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     1280,
+     9711
+    ]
    },
    "code_verdict": "partial",
    "code_note": "Union of the open batch's links and owned leads at 1264-1292 and the 300 cap at 1288. The server paging the rule names now exists (crm_lead_page, 0119:1289), but there is still no [data-act=\"load-more\"] in the client, so a 320-lead list stops at 300.",
@@ -94691,8 +94825,10 @@
    "code": {
     "file": "app.js",
     "symbol": "batch-moved-on card / batch-count",
-    "line": 1672,
-    "read_at": "745be45"
+    "line": "1687",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1672",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Empty batch with links says no lead is waiting and names the moved-on count (1672-1680); data-t=\"batch-count\" counts the batch's own open links at 2036-2039.",
@@ -94713,8 +94849,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pullBatch",
-    "line": 1615,
-    "read_at": "745be45"
+    "line": "1625",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1615",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "On error the tab is not repainted and the server's message is toasted (1618-1620).",
@@ -94735,8 +94873,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pullBatch",
-    "line": 1615,
-    "read_at": "745be45"
+    "line": "1625",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1615",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "No paint and no clear before the RPC returns; the redraw is after success (1622).",
@@ -94794,8 +94934,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the panel render",
-    "line": "1796-1960",
-    "read_at": "745be45"
+    "line": "1811-1975",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1796-1960",
+    "match": "exact-moved"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "works",
@@ -94833,8 +94975,10 @@
    "code": {
     "file": "app.js",
     "symbol": "renderLeadData",
-    "line": "1457",
-    "read_at": "745be45"
+    "line": "1467",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1457",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "name, phone, source text, source seller, source campaign, logged by and freelancer are read-only at 1479-1487; labels are not in بيانات الليد at all, only the row chips at 4525",
@@ -94859,8 +95003,10 @@
    "code": {
     "file": "app.js",
     "symbol": "actionLinks",
-    "line": 1805,
-    "read_at": "745be45"
+    "line": "1820",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1805",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "tel: on phone_e164 at 1805, wa.me at 1806.",
@@ -94888,8 +95034,10 @@
    "code": {
     "file": "app.js",
     "symbol": "actionLinks",
-    "line": 1805,
-    "read_at": "745be45"
+    "line": "1820",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1805",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "both are plain anchors with no click handler; the only writer on the panel is saveLead at 2844.",
@@ -94921,8 +95069,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyResultVis",
-    "line": 2704,
-    "read_at": "745be45"
+    "line": "2719",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2704",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "repaints the box set from the chosen result; bound to the picker's change at 2331.",
@@ -95023,8 +95173,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead",
-    "line": 2903,
-    "read_at": "745be45"
+    "line": "2918",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2903",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "collapseLeadPanel 2903, then toast('اتسجل') 2904.",
@@ -95124,8 +95276,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the result box",
-    "line": "1809-1829",
-    "read_at": "745be45"
+    "line": "1824-1844",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1809-1829",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -95144,8 +95298,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead",
-    "line": 2858,
-    "read_at": "745be45"
+    "line": "2873",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2858",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the client refuses with data-code err.callback_required and writes nothing. refused:callback_required does exist as a server refusal, but in crm_add_lead (migrations/0119_lld_functions.sql:252, the add-client path); crm_save_result (sql/58) has no callback guard, so the panel's save is not refused by the server. Missing: the guard in the save function.",
@@ -95197,8 +95353,10 @@
    "code": {
     "file": "app.js",
     "symbol": "checkMeetings",
-    "line": "10353",
-    "read_at": "745be45"
+    "line": "10397",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10353",
+    "match": "exact-moved"
    },
    "was": "The reminder pops inside its window while the app is open, once per event, with snooze and dismiss.",
    "code_verdict": "works",
@@ -95223,8 +95381,10 @@
    "code": {
     "file": "app.js",
     "symbol": "checkMeetings guard",
-    "line": "10373",
-    "read_at": "745be45"
+    "line": "10417",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10373",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "A past event returns without marking (10373) and the query window is one hour back, so a window that passed while closed never replays.",
@@ -95368,8 +95528,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead",
-    "line": 2859,
-    "read_at": "745be45"
+    "line": "2874",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2859",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the meeting time is required at 2859; the upsert happens in the same call at sql/58:89-98.",
@@ -95397,8 +95559,10 @@
    "code": {
     "file": "app.js",
     "symbol": "meeting box lock + runMeetDone",
-    "line": "1884",
-    "read_at": "745be45"
+    "line": "1899",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1884",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "locked = !held; the six detail fields stay hidden until «الميتنج تم» writes meetings.held and unlocks them (2611).",
@@ -95423,8 +95587,10 @@
    "code": {
     "file": "app.js",
     "symbol": "meetings held toggle + done tab read",
-    "line": 2617,
-    "read_at": "745be45"
+    "line": "2632",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2617",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "held is written at 2617 and the held list is read at 1332-1333 (one row per lead, newest first).",
@@ -95597,8 +95763,10 @@
    "code": {
     "file": "app.js",
     "symbol": "sale figures",
-    "line": "2125",
-    "read_at": "745be45"
+    "line": "2140",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2125",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the sale view paints amount, closing commission, TL, freelancer and the net, with the settings rates hinted at 2152",
@@ -95921,8 +96089,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawDist",
-    "line": "9603",
-    "read_at": "745be45"
+    "line": "9647",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:9603",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "data-t=\"selected-count\" at 9603, «اختار الكل» ticking the visible bucket at 9610, per-bucket counts at 9690",
@@ -96191,8 +96361,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openResalePopup",
-    "line": 5475,
-    "read_at": "745be45"
+    "line": "5519",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5475",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "opened from the save at 2907, inserts into resale_units at 5601, no review step.",
@@ -96216,7 +96388,12 @@
     "file": "app.js",
     "symbol": "insertUnit",
     "line": "5601",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     5645,
+     6141
+    ]
    },
    "code_verdict": "partial",
    "code_note": "two saves get two codes because no code is ever sent; same missing generator as 774",
@@ -96367,8 +96544,10 @@
    "code": {
     "file": "app.js",
     "symbol": "refreshNotifBadge",
-    "line": "10650",
-    "read_at": "745be45"
+    "line": "10736",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10650",
+    "match": "exact-moved"
    },
    "was": "The bell and the rail badge read the unread count.",
    "code_verdict": "works",
@@ -96456,8 +96635,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveNotifSetting",
-    "line": "10628",
-    "read_at": "745be45"
+    "line": "10714",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10628",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Optimistic notification_settings upsert, reverted with an error toast when the write fails.",
@@ -96505,8 +96686,10 @@
    "code": {
     "file": "app.js",
     "symbol": "NOTIF_CAT",
-    "line": "10554",
-    "read_at": "745be45"
+    "line": "10640",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10554",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Recipient, priority and action are shown per event, but priority and action are code constants; only the per-role boolean is writable, and its column is not live.",
@@ -96713,7 +96896,8 @@
     "file": "app.js",
     "symbol": "login submit",
     "line": "308-345",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96754,7 +96938,8 @@
     "file": "app.js",
     "symbol": "login submit",
     "line": "331-333",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96773,7 +96958,8 @@
     "file": "app.js",
     "symbol": "login submit",
     "line": "316-318",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96792,7 +96978,8 @@
     "file": "app.js",
     "symbol": "the logout handler",
     "line": "484-500",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96830,7 +97017,8 @@
     "file": "app.js",
     "symbol": "clearUserCache",
     "line": "445-483",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96854,7 +97042,8 @@
     "file": "app.js",
     "symbol": "afterLogin",
     "line": "244-256",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96887,7 +97076,8 @@
     "file": "app.js",
     "symbol": "rail()",
     "line": "841-846",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_gap": "buttons carry data-stab and the cases query data-tab; the head-of-sales list differs (LLD-714)",
@@ -96908,7 +97098,8 @@
     "file": "app.js",
     "symbol": "savedTab",
     "line": "289-300",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96928,7 +97119,8 @@
     "file": "app.js",
     "symbol": "sellerState.tab",
     "line": "690",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96949,7 +97141,8 @@
     "file": "app.js",
     "symbol": "boot()",
     "line": "178-215",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -96970,7 +97163,8 @@
     "file": "app.js",
     "symbol": "the boot guard",
     "line": "184-190",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_gap": "after one retry, so the worst case is ~14s",
@@ -97089,7 +97283,8 @@
     "file": "app.js",
     "symbol": "bindHeaderSearch",
     "line": "656-680",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -97122,7 +97317,8 @@
     "file": "app.js",
     "symbol": "runSearch",
     "line": "630-655",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -97142,7 +97338,8 @@
     "file": "app.js",
     "symbol": "openFromSearch",
     "line": "579-594",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_gap": "as a peek card, or the data tab for a boss; not #lead-panel with the owning [data-sub] marked",
@@ -97164,7 +97361,8 @@
     "file": "app.js",
     "symbol": "saveMyAccount",
     "line": "409-443",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_gap": "the refusal is a toast with no data-code, and the surface is #ma-pop / #ma-phone, not #screen-account [data-f=phone]",
@@ -97184,8 +97382,10 @@
    "code": {
     "file": "app.js",
     "symbol": "normalizePhone",
-    "line": "8697-8710",
-    "read_at": "745be45"
+    "line": "8741-8754",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8697-8710",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -97283,11 +97483,14 @@
    "code": {
     "file": "app.js",
     "symbol": "installRow",
-    "line": "11057-11078",
-    "read_at": "745be45"
+    "line": "11139-11161",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:11057-11078",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "the 745be45 pointer ran three lines past the end of the file (11057-11078); re-pointed to the installRow IIFE at 11139-11161, still gated on display-mode."
   },
   {
    "id": "LLD-987",
@@ -97325,8 +97528,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawTools",
-    "line": "6773-6780",
-    "read_at": "745be45"
+    "line": "6817-6824",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6773-6780",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_gap": "no toast, and no jump to the pipeline",
@@ -97349,7 +97554,8 @@
     "file": "app.js",
     "symbol": "bindFieldDrafts",
     "line": "223-237",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -97370,7 +97576,8 @@
     "file": "app.js",
     "symbol": "crmDay / crmDT / cairoHHMM",
     "line": "882-895",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -97394,8 +97601,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the eight panel boxes",
-    "line": "1796-1960",
-    "read_at": "745be45"
+    "line": "1811-1975",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1796-1960",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -97418,8 +97627,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the panel order",
-    "line": "1796-1960",
-    "read_at": "745be45"
+    "line": "1811-1975",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1796-1960",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645"
@@ -97442,8 +97653,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the panel order",
-    "line": "1796-1960",
-    "read_at": "745be45"
+    "line": "1811-1975",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1796-1960",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_gap": "two boxes the design does not name ride along: past_deals (1777) and audit (1947)",
@@ -97493,8 +97706,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the savebar",
-    "line": "1880",
-    "read_at": "745be45"
+    "line": "1895",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1880",
+    "match": "exact-moved"
    },
    "code_verdict": "unverified",
    "code_gap": "whether it is in the first viewport at 390x844 needs a browser; I did not render it",
@@ -97517,8 +97732,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the meeting box",
-    "line": "1885-1912",
-    "read_at": "745be45"
+    "line": "1900-1927",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1885-1912",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_gap": "it is one fieldset of labelled inputs (approach, developer, project, place, direct sales, feedback), not three rows who / what / outcome with the feedback last",
@@ -97548,8 +97765,10 @@
    "code": {
     "file": "app.js",
     "symbol": "panel title 1886 / calendar day line 3856",
-    "line": "1886, 3856",
-    "read_at": "745be45"
+    "line": "1901, 3882",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1886, 3856",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_gap": "the day list says «ميتنج» / «فولو» where the panel says «تفاصيل الميتنج»",
@@ -97572,8 +97791,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the interest box",
-    "line": "1830-1863",
-    "read_at": "745be45"
+    "line": "1845-1878",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1830-1863",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_gap": "its fields are empty inputs, not a dash per field",
@@ -97600,8 +97821,10 @@
    "code": {
     "file": "app.js",
     "symbol": "the row chips",
-    "line": "1733-1775",
-    "read_at": "745be45"
+    "line": "1748-1790",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1733-1775",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_gap": "labels sit in their own .lrowlbls wrapper while the result, DND and CIL chips are its siblings",
@@ -97647,7 +97870,8 @@
     "file": "app.js",
     "symbol": "toast",
     "line": 65,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_note": "toast accepts a code and sets data-code (66-72), but pullBatch calls it without one (1620), so a refused pull shows no data-code.",
@@ -97702,8 +97926,10 @@
    "code": {
     "file": "app.js",
     "symbol": "batch action control",
-    "line": 1999,
-    "read_at": "745be45"
+    "line": "2014",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1999",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "With an open batch the control reads «اقفل السحبة»; without one it is the pull.",
@@ -97743,8 +97969,10 @@
    "code": {
     "file": "app.js",
     "symbol": "batch-count tag + close control",
-    "line": 1981,
-    "read_at": "745be45"
+    "line": "1996",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1981",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "«السحبة» figure at 1981 and the close control at 1999.",
@@ -97778,8 +98006,10 @@
    "code": {
     "file": "app.js",
     "symbol": "closeBatch",
-    "line": 3609,
-    "read_at": "745be45"
+    "line": "3631",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3609",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The client close and its repaint exist at 3609-3618; the function that actually closes and releases is live-only (no close_batch source in the repo).",
@@ -97842,8 +98072,10 @@
    "code": {
     "file": "app.js",
     "symbol": "owned-leads read in the batch branch",
-    "line": 1288,
-    "read_at": "745be45"
+    "line": "1298",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1288",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "300 rows read at 1288; crm_lead_page (0119:1289) could page them but nothing in the client asks for the next page: no load-more control exists.",
@@ -97872,8 +98104,10 @@
    "code": {
     "file": "app.js",
     "symbol": "batch-count / owned-count",
-    "line": 1981,
-    "read_at": "745be45"
+    "line": "1996",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1981",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Two figures with their own labels at 1981-1983, filled at 2036-2046.",
@@ -97896,8 +98130,10 @@
    "code": {
     "file": "app.js",
     "symbol": "DND chip",
-    "line": 1770,
-    "read_at": "745be45"
+    "line": "1785",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1770",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "data-chip=\"dnd\" with dnc_reason in the row.",
@@ -97918,8 +98154,10 @@
    "code": {
     "file": "app.js",
     "symbol": "CIL chip + sent button",
-    "line": 1741,
-    "read_at": "745be45"
+    "line": "1756",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1741",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Chip at 1741, «CIL اتبعت» at 1581 writing sent_at through lead_cil at 2525-2545.",
@@ -97945,8 +98183,10 @@
    "code": {
     "file": "app.js",
     "symbol": "lead row template",
-    "line": 1733,
-    "read_at": "745be45"
+    "line": "1748",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1733",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Name, phone, project, last call, last result and last update are on the row (1733-1775) and the pull count at 1751, but the attempt count is not: attempt_count is read in every query and shown only in the wizard (3478), never on the row.",
@@ -97969,7 +98209,8 @@
     "file": "app.js",
     "symbol": "loadSellerTabInner",
     "line": 1204,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "No realtime anywhere, so another user's DND change appears only on the next load; the chip is painted from the read row at 1768.",
@@ -98008,8 +98249,10 @@
    "code": {
     "file": "app.js",
     "symbol": "cb-no change handler",
-    "line": 2296,
-    "read_at": "745be45"
+    "line": "2311",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2296",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "A recorded no-answer cannot be unticked (2296-2299), so a second one cannot be ticked in the same batch.",
@@ -98030,8 +98273,10 @@
    "code": {
     "file": "app.js",
     "symbol": "cb-no change handler",
-    "line": 2296,
-    "read_at": "745be45"
+    "line": "2311",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2296",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Same rule text as LLD-1015; same code.",
@@ -98074,7 +98319,8 @@
     "file": "app.js",
     "symbol": "bindSearch",
     "line": 1006,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "Case-normalised match over data-search (name, phone, project) with a match count, wired at 1987.",
@@ -98106,8 +98352,10 @@
    "code": {
     "file": "app.js",
     "symbol": "label picker",
-    "line": 1988,
-    "read_at": "745be45"
+    "line": "2003",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1988",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The picker renders only when lblOpts is non-empty (1988).",
@@ -98139,8 +98387,10 @@
    "code": {
     "file": "app.js",
     "symbol": "label filter + «كل الليبلز»",
-    "line": 1989,
-    "read_at": "745be45"
+    "line": "2004",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1989",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The empty option restores; the change handler runs the same filter (bindSearch 1031).",
@@ -98174,7 +98424,31 @@
     "file": "app.js",
     "symbol": "campaign branch",
     "line": 1341,
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     174,
+     185,
+     569,
+     874,
+     978,
+     1088,
+     1157,
+     1200,
+     1225,
+     1233,
+     1244,
+     1253,
+     1257,
+     1293,
+     1311,
+     1329,
+     1340,
+     1351,
+     1366,
+     1397
+    ],
+    "candidate_count": 131
    },
    "code_verdict": "works",
    "code_note": "Campaign labels read at 1341-1355, rows carry their campaign name.",
@@ -98202,8 +98476,10 @@
    "code": {
     "file": "app.js",
     "symbol": "batch-moved-on card",
-    "line": 1672,
-    "read_at": "745be45"
+    "line": "1687",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1672",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Both saved as follow-ups: no empty-batch card, the moved-on count is named, the figure counts the batch's own links (2036-2039) and the close control stays.",
@@ -98225,8 +98501,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLongTermSeller",
-    "line": 4821,
-    "read_at": "745be45"
+    "line": "4862",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4821",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Future-interest tab renders rows or its empty message.",
@@ -98249,8 +98527,10 @@
    "code": {
     "file": "app.js",
     "symbol": "future note field + save",
-    "line": 1818,
-    "read_at": "745be45"
+    "line": "1833",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1818",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Field at 1818-1822, saved to leads.future_note at 2660.",
@@ -98298,8 +98578,10 @@
    "code": {
     "file": "app.js",
     "symbol": "empty list message",
-    "line": 1684,
-    "read_at": "745be45"
+    "line": "1699",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1684",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The follow tab's own empty message; no error card.",
@@ -98320,7 +98602,8 @@
     "file": "app.js",
     "symbol": "followCountsHtml",
     "line": 1046,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "Late / due today / coming computed from the rows' callback_at (1046-1065), painted above the list.",
@@ -98350,8 +98633,10 @@
    "code": {
     "file": "app.js",
     "symbol": "meeting sort",
-    "line": 1364,
-    "read_at": "745be45"
+    "line": "1374",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1364",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Sorted by meeting_at with an unknown time last (Infinity at 1364-1368); one row per lead because rows come from lead_state, not from meetings.",
@@ -98375,8 +98660,10 @@
    "code": {
     "file": "app.js",
     "symbol": "done tab read",
-    "line": 1332,
-    "read_at": "745be45"
+    "line": "1342",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1332",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Held meetings read newest first, one row per lead (1332-1333, de-duplicated at 1367-1372).",
@@ -98452,8 +98739,10 @@
    "code": {
     "file": "app.js",
     "symbol": "lead info block",
-    "line": 1485,
-    "read_at": "745be45"
+    "line": "1495",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1485",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "«اللي دخّل الليد» renders logged_by read-only (1485).",
@@ -98478,8 +98767,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead",
-    "line": 2889,
-    "read_at": "745be45"
+    "line": "2904",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2889",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "One crm_save_result call at 2889, then the tab is re-read at 2908, so a kept result lands in its own tab.",
@@ -98651,8 +98942,10 @@
    "code": {
     "file": "app.js",
     "symbol": "closeBatch error path",
-    "line": 3614,
-    "read_at": "745be45"
+    "line": "3640",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3614",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The refusal is toasted (3614) but there is no [data-t=\"blocking\"] element anywhere in app.js, so the leads named in err.close_open_leads are never shown; the refusal itself is live-only.",
@@ -98711,7 +99004,12 @@
     "file": "app.js",
     "symbol": "attempt history groups",
     "line": 1716,
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     1731,
+     9432
+    ]
    },
    "code_verdict": "works",
    "code_note": "History grouped by attempts.batch_id, newest group first (1716-1730), so a lead pulled twice shows two groups.",
@@ -98738,8 +99036,10 @@
    "code": {
     "file": "app.js",
     "symbol": "history grouping key",
-    "line": 1720,
-    "read_at": "745be45"
+    "line": "1735",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1720",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The per-batch grouping exists, but on attempts.batch_id, not on the rule's batch_leads.result, which does not exist (see LLD-048).",
@@ -98838,8 +99138,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pull-count chip",
-    "line": 1751,
-    "read_at": "745be45"
+    "line": "1766",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1751",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "One pull-count chip on the row (1751) and the same figure in the data table (9720); both read leads.pull_count.",
@@ -98883,8 +99185,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pool-count read",
-    "line": 2017,
-    "read_at": "745be45"
+    "line": "2032",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2017",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "A lead whose clock passed overnight is counted ready with no job having run (2014-2016).",
@@ -98914,8 +99218,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pool-count read",
-    "line": 2010,
-    "read_at": "745be45"
+    "line": "2025",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2010",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The pool figure counts only ready leads: unowned, not DND, not QA, clock null or past (2010-2016).",
@@ -99159,8 +99465,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openLead",
-    "line": 10321,
-    "read_at": "745be45"
+    "line": "10365",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10321",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "one panel at a time does work (10325-10329), but the design's #lead-panel does not exist: the panel is .ldetail[data-panel=\"lead\"] at 1776, one element per row.",
@@ -99183,8 +99491,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyResultVis",
-    "line": 2704,
-    "read_at": "745be45"
+    "line": "2719",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2704",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "new keeps the note box and the result box with the DND tick; the eight pickable results at 1693.",
@@ -99240,8 +99550,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyResultVis",
-    "line": 2704,
-    "read_at": "745be45"
+    "line": "2719",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2704",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "RESULT_RICH at 2703; the markup for budget, payment, type, area, CIL, note and المتابعة at 1830-1876.",
@@ -99266,8 +99578,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyResultVis",
-    "line": 2704,
-    "read_at": "745be45"
+    "line": "2719",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2704",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "same box set, painted from the stored lead_state row at 1835-1871.",
@@ -99288,8 +99602,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead",
-    "line": 2858,
-    "read_at": "745be45"
+    "line": "2873",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2858",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the refusal toast carries the code; toast() at 66-73 sets and clears dataset.code.",
@@ -99312,8 +99628,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead",
-    "line": 2860,
-    "read_at": "745be45"
+    "line": "2875",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2860",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the meeting row goes through crm_save_result, the meet tab reads it at 1320 and the calendar at 3653 with #cal-day at 3852, but the design's #screen-calendar does not exist: the screen is #cal-wrap at 3661.",
@@ -99334,8 +99652,10 @@
    "code": {
     "file": "app.js",
     "symbol": "runMeetDone",
-    "line": 2610,
-    "read_at": "745be45"
+    "line": "2625",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2610",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the box stays, mfields is shown and the lock message hidden at 2621-2626.",
@@ -99383,8 +99703,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLongTermSeller",
-    "line": 4821,
-    "read_at": "745be45"
+    "line": "4862",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4821",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "note-only set at 2704; the lead is reachable in the longterm tab (1217, tab list at 764).",
@@ -99409,8 +99731,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openResalePopup",
-    "line": 5475,
-    "read_at": "745be45"
+    "line": "5519",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5475",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "data-act=\"new-unit\" at 1827 opens the same unit form, saved at 5601 with no review step, but the design's #dlg-unit does not exist: the popup is #rl-pop at 5480.",
@@ -99434,8 +99758,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyResultVis",
-    "line": 2704,
-    "read_at": "745be45"
+    "line": "2719",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2704",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "wrong_number keeps the note box only.",
@@ -99464,8 +99790,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawList",
-    "line": 1770,
-    "read_at": "745be45"
+    "line": "1785",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1770",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the option is in the picker at 1693 and the chip paints at 1770; release and block come from 0122:110 (pending deploy).",
@@ -99514,8 +99842,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead",
-    "line": 2903,
-    "read_at": "745be45"
+    "line": "2918",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2903",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the panel closes and «اتسجل» shows at 2903-2904 and the list repaints, but the rows are div.lrow[data-lead] at 1733, not tr[data-lead].",
@@ -99536,8 +99866,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyResultVis",
-    "line": 2704,
-    "read_at": "745be45"
+    "line": "2719",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2704",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the payment change handler at 2313 hides and clears the down-payment picker when it is not تقسيط.",
@@ -99558,8 +99890,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyResultVis",
-    "line": 2753,
-    "read_at": "745be45"
+    "line": "2768",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2753",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the free-text down-payment box shows only for «أخرى».",
@@ -99580,8 +99914,10 @@
    "code": {
     "file": "app.js",
     "symbol": "SAVE_FIELDS",
-    "line": 2780,
-    "read_at": "745be45"
+    "line": "2795",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2780",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "painted from the stored row at 1835-1851 and compared on save at 2780-2793.",
@@ -99602,8 +99938,10 @@
    "code": {
     "file": "app.js",
     "symbol": "cilBoxHtml",
-    "line": 1555,
-    "read_at": "745be45"
+    "line": "1565",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1555",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the answer comes back selected at 1560-1567; the upsert into lead_cil is at 2510.",
@@ -99648,7 +99986,8 @@
     "file": "app.js",
     "symbol": "loadSellerTab",
     "line": 1140,
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "works",
    "code_note": "the attempts query is .is('voided_at', null) at 1140; the list is built at 1708 and the count at 1958.",
@@ -99670,8 +100009,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawList",
-    "line": 1755,
-    "read_at": "745be45"
+    "line": "1770",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1755",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the three times, last call / last result / last update, at 1755-1767.",
@@ -99697,8 +100038,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawList",
-    "line": 1708,
-    "read_at": "745be45"
+    "line": "1723",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1708",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "grouped by batch_id, newest batch first, one group per pull, at 1708-1733.",
@@ -99719,8 +100062,10 @@
    "code": {
     "file": "app.js",
     "symbol": "dncTick",
-    "line": 2357,
-    "read_at": "745be45"
+    "line": "2372",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2357",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the tick saves on change and the toast «اتسجل: DND» is at 2398.",
@@ -99741,8 +100086,10 @@
    "code": {
     "file": "app.js",
     "symbol": "dncTick",
-    "line": 2357,
-    "read_at": "745be45"
+    "line": "2372",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2357",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the tick and the lead are both reverted in the catch at 2400-2404.",
@@ -99782,8 +100129,10 @@
    "code": {
     "file": "app.js",
     "symbol": "actionLinks",
-    "line": 1805,
-    "read_at": "745be45"
+    "line": "1820",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1805",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "tel: on phone_e164, which is stored in +20 form.",
@@ -99852,8 +100201,10 @@
    "code": {
     "file": "app.js",
     "symbol": "actionLinks",
-    "line": 1806,
-    "read_at": "745be45"
+    "line": "1821",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1806",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "wa.me on the digits, target=_blank, no message body.",
@@ -99875,8 +100226,10 @@
    "code": {
     "file": "app.js",
     "symbol": "meetBoxHtml",
-    "line": 1885,
-    "read_at": "745be45"
+    "line": "1900",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1885",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the locked class and the mlock message at 1889; unlocked by runMeetDone at 2610.",
@@ -99901,8 +100254,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveMeetingExtras",
-    "line": 8646,
-    "read_at": "745be45"
+    "line": "8690",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8646",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "feedback goes to the meetings.result blob today and to meetings.feedback once 0121:87-92 deploys; the line under the event is the mtgsum block at 3858-3862.",
@@ -99924,8 +100279,10 @@
    "code": {
     "file": "app.js",
     "symbol": "roleplayAdd",
-    "line": 2423,
-    "read_at": "745be45"
+    "line": "2438",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2423",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "developer roleplay at 2423 and the shared one at 2439, one row each.",
@@ -99948,8 +100305,10 @@
    "code": {
     "file": "app.js",
     "symbol": "roleplayDel",
-    "line": 2410,
-    "read_at": "745be45"
+    "line": "2425",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2410",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the button shows for the author or a boss at 1937 and deletes that one row at 2413.",
@@ -99975,8 +100334,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openLblPicker",
-    "line": 3355,
-    "read_at": "745be45"
+    "line": "3377",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3355",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the chips repaint from redrawLeadLabels at 3314.",
@@ -100000,8 +100361,10 @@
    "code": {
     "file": "app.js",
     "symbol": "canLabelLeads",
-    "line": 1631,
-    "read_at": "745be45"
+    "line": "1646",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1631",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "a seller gets no control at 1800 and the handler refuses as well at 3450.",
@@ -100025,8 +100388,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openLblPicker",
-    "line": 3331,
-    "read_at": "745be45"
+    "line": "3353",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3331",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the exact sentence, also at 3356, 3430, 3450 and 3454.",
@@ -100100,8 +100465,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saleForm",
-    "line": "2155",
-    "read_at": "745be45"
+    "line": "2170",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2155",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the button [data-act=save-sale] and the crm_create_sale call at 2169 are real; the literal #dlg-sale is not, because the form container is #salebody-${i} with data-dlg=sale at 1943 and its id is index-scoped inside each lead row",
@@ -100127,8 +100494,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveSale handler",
-    "line": "2169",
-    "read_at": "745be45"
+    "line": "2184",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2169",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the only client caller of crm_create_sale; 0114:56 is the only creator",
@@ -100160,8 +100529,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saleFigures",
-    "line": "2127",
-    "read_at": "745be45"
+    "line": "2142",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2127",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "data-t=commission-closing at 2127, data-t=split at 2134, isCompanyWide guard at 2130, crm_set_sale_split handler at 2231-2260",
@@ -100241,8 +100612,10 @@
    "code": {
     "file": "app.js",
     "symbol": "isCompanyWide guard",
-    "line": "2130",
-    "read_at": "745be45"
+    "line": "2145",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2130",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "the split block renders only for the owner and the head of sales; a team lead gets no control at all rather than a disabled one",
@@ -100262,8 +100635,10 @@
    "code": {
     "file": "app.js",
     "symbol": "calKey",
-    "line": "3740",
-    "read_at": "745be45"
+    "line": "3766",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3740",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "calKey is Africa/Cairo, so a 23:30 Cairo meeting dots its Cairo day; the legend renders at 3848. Month cell keys are device-local (3837), so an event just after Cairo midnight can miss its cell.",
@@ -100283,8 +100658,10 @@
    "code": {
     "file": "app.js",
     "symbol": "calRange",
-    "line": "3641",
-    "read_at": "745be45"
+    "line": "3667",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3641",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "calLoad reads only the visible range from meetings and lead_state.callback_at.",
@@ -100304,8 +100681,10 @@
    "code": {
     "file": "app.js",
     "symbol": "paintCal view switch",
-    "line": "3874",
-    "read_at": "745be45"
+    "line": "3900",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3874",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Buttons are data-view, not data-act, and the switch drops the selection (3904); week view has no day list.",
@@ -100326,8 +100705,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openCalLead",
-    "line": "10334",
-    "read_at": "745be45"
+    "line": "10378",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10334",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Day rows are clickable only when calState.which === 'seller' (3854) and openCalLead drives loadSellerTab, so a team lead on the team calendar gets no panel.",
@@ -100347,8 +100728,10 @@
    "code": {
     "file": "app.js",
     "symbol": "cal-prev / cal-next handlers",
-    "line": "3908",
-    "read_at": "745be45"
+    "line": "3934",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3908",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Week steps seven days, month steps a month, and the title and range move with each press.",
@@ -100372,8 +100755,10 @@
    "code": {
     "file": "app.js",
     "symbol": "calLoad scope",
-    "line": "3676",
-    "read_at": "745be45"
+    "line": "3702",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3676",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Team lead gets team + self through the 3678 branch; a head of sales is caught by that same branch before the picker branch at 3681, so the picker changes nothing.",
@@ -100397,8 +100782,10 @@
    "code": {
     "file": "app.js",
     "symbol": "calLoad scope",
-    "line": "3678",
-    "read_at": "745be45"
+    "line": "3704",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3678",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Same as 1107: the owner can pick any seller, the head of sales cannot.",
@@ -100421,8 +100808,10 @@
    "code": {
     "file": "app.js",
     "symbol": "day list chip + mtgsum",
-    "line": "3857",
-    "read_at": "745be45"
+    "line": "3883",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3857",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The held chip and the feedback line render under the event; the summary shows only when a detail exists (3858).",
@@ -100445,8 +100834,10 @@
    "code": {
     "file": "app.js",
     "symbol": "mtgsum condition",
-    "line": "3858",
-    "read_at": "745be45"
+    "line": "3884",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3858",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "No details, no summary line.",
@@ -100469,8 +100860,10 @@
    "code": {
     "file": "app.js",
     "symbol": "loadNotifs / drawNotifPopBody",
-    "line": "10641",
-    "read_at": "745be45"
+    "line": "10727",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10641",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The list is the bell popover: newest first, badge on both, drops as read. #screen-notifs does not exist because the notifs tab renders the switches at 10824.",
@@ -100491,8 +100884,10 @@
    "code": {
     "file": "app.js",
     "symbol": "notifOpen",
-    "line": "10677",
-    "read_at": "745be45"
+    "line": "10763",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10677",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The routing works from the popover; there is no #screen-notifs list and no data-target attribute.",
@@ -100513,8 +100908,10 @@
    "code": {
     "file": "app.js",
     "symbol": "markAllNotifsRead",
-    "line": "10695",
-    "read_at": "745be45"
+    "line": "10781",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10695",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "read_at written on every unread row and both badges repainted; the button is [data-nread] at 10714.",
@@ -100548,8 +100945,10 @@
    "code": {
     "file": "app.js",
     "symbol": "notifCat",
-    "line": "10573",
-    "read_at": "745be45"
+    "line": "10659",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10573",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Seller 8, team lead 8, head of sales 8, owner 8, no repeat (the owner set has no owner-only members today).",
@@ -100569,8 +100968,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveNotifSetting",
-    "line": "10628",
-    "read_at": "745be45"
+    "line": "10714",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10628",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "A failed write shows the error and puts the switch back to its old state.",
@@ -100596,8 +100997,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawNotifSettings meta row",
-    "line": "10838",
-    "read_at": "745be45"
+    "line": "10924",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10838",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Each row carries recipient, priority and whether it needs an action.",
@@ -100631,8 +101034,10 @@
    "code": {
     "file": "app.js",
     "symbol": "loadNotifSettings",
-    "line": "10621",
-    "read_at": "745be45"
+    "line": "10707",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10621",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "One notification_settings row per user, upserted on user_id and read on every open.",
@@ -100656,8 +101061,10 @@
    "code": {
     "file": "app.js",
     "symbol": "enablePush",
-    "line": "10754",
-    "read_at": "745be45"
+    "line": "10840",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10754",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "The push_subscriptions row is upserted and a toast confirms, but no state is shown or restored, so the screen never reports subscribed.",
@@ -100678,8 +101085,10 @@
    "code": {
     "file": "app.js",
     "symbol": "enablePush guards",
-    "line": "10755",
-    "read_at": "745be45"
+    "line": "10841",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10755",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Three distinct messages: unsupported (10755), no key (10757), denied (10760).",
@@ -100700,8 +101109,10 @@
    "code": {
     "file": "app.js",
     "symbol": "showReminderPopup",
-    "line": "10193",
-    "read_at": "745be45"
+    "line": "10237",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10193",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Pops once, returns at the snooze time, and a dismissed one does not return.",
@@ -100724,8 +101135,10 @@
    "code": {
     "file": "app.js",
     "symbol": "checkMeetings guard",
-    "line": "10373",
-    "read_at": "745be45"
+    "line": "10417",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10373",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Same guard as 914: a window that passed while the app was closed never replays.",
@@ -100749,8 +101162,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawResale",
-    "line": "5899",
-    "read_at": "745be45"
+    "line": "5943",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5899",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "#screen-resale, [data-t=count] and .unit-card are absent; the list is newest first (order at 5752) and the cards are .rl-item (5835)",
@@ -100772,8 +101187,10 @@
    "code": {
     "file": "app.js",
     "symbol": "statusFilter",
-    "line": "5936",
-    "read_at": "745be45"
+    "line": "5980",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5936",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the filter is #rl-filter; [data-t=status-filter] is absent",
@@ -100803,8 +101220,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openResalePopup",
-    "line": "5475",
-    "read_at": "745be45"
+    "line": "5519",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5475",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the dialog id is rl-pop (5480) and #dlg-unit is absent; both entry points insert the same field set (5601, 6097)",
@@ -100825,8 +101244,10 @@
    "code": {
     "file": "app.js",
     "symbol": "uploadResalePhotos",
-    "line": "5725",
-    "read_at": "745be45"
+    "line": "5769",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5725",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "input #rlp-photos at 5535, strip at 5737, order kept by push at 5606; [data-t=unit-photos] is absent",
@@ -100849,8 +101270,10 @@
    "code": {
     "file": "app.js",
     "symbol": "unitCode",
-    "line": "5838",
-    "read_at": "745be45"
+    "line": "5882",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5838",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "span.tag.rl-code painted from the server code; [data-t=unit-code] is absent",
@@ -100880,7 +101303,12 @@
     "file": "app.js",
     "symbol": "linkInterest",
     "line": "5637",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     5681,
+     6184
+    ]
    },
    "code_verdict": "works",
    "code_note": "resale_interests insert links the lead as an interested client (also at 6140)",
@@ -100926,7 +101354,12 @@
     "file": "app.js",
     "symbol": "resaleLoad",
     "line": "5755",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     4751,
+     5799
+    ]
    },
    "code_verdict": "works",
    "code_note": ".eq(status) keeps a sold unit out of the available view",
@@ -100947,8 +101380,10 @@
    "code": {
     "file": "app.js",
     "symbol": "rlpRemain",
-    "line": "5558",
-    "read_at": "745be45"
+    "line": "5602",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5558",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "remaining is recomputed from price and down payment, but 5517 is an editable input and 5567 lets a typed value stick",
@@ -101038,8 +101473,10 @@
    "code": {
     "file": "app.js",
     "symbol": "canSeeOwner",
-    "line": "5806",
-    "read_at": "745be45"
+    "line": "5850",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5806",
+    "match": "exact-moved"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "works",
@@ -101085,7 +101522,8 @@
     "file": "app.js",
     "symbol": "markReqBadge",
     "line": "857",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_note": "The popup works (6278, once per page load); the badge counts notifications, not pending requests (857); the popup id is rq-pop, not req-popup.",
@@ -101106,8 +101544,10 @@
    "code": {
     "file": "app.js",
     "symbol": "maybeShowReqPopup",
-    "line": "6278",
-    "read_at": "745be45"
+    "line": "6322",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6278",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "reqPopupShown (6276) shows the pending popup once per page load.",
@@ -101199,8 +101639,10 @@
    "code": {
     "file": "app.js",
     "symbol": "markBcastBadge",
-    "line": "7259",
-    "read_at": "745be45"
+    "line": "7303",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7259",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the badge is painted as .rail-badge on the [data-stab=bcast] rail button; [data-tab=broadcasts] .badge is absent",
@@ -101222,8 +101664,10 @@
    "code": {
     "file": "app.js",
     "symbol": "roiCalc",
-    "line": "6890",
-    "read_at": "745be45"
+    "line": "6934",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6890",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "3 years at 10% on 10,000,000 gives 13,310,000 and 33.1% by the formula at 6900-6906; [data-t=roi-end] and [data-t=roi-cum] are absent (tiles at 6942-6947)",
@@ -101244,8 +101688,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawRoi",
-    "line": "6924",
-    "read_at": "745be45"
+    "line": "6968",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6924",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "per-year rate input data-roirate at 6924, handler at 7001, roiSave at 6871; [data-f=year-rate] is absent",
@@ -101266,8 +101712,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawKmap",
-    "line": "7092",
-    "read_at": "745be45"
+    "line": "7136",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7092",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "markers are .kpin (7050), the caption is at 7092 and the Egypt bounds check at 7196; [data-t=pin-count] is absent",
@@ -101292,8 +101740,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pinList",
-    "line": "7094",
-    "read_at": "745be45"
+    "line": "7138",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7094",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "same list; [data-t=pin-list] is absent",
@@ -101313,8 +101763,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawSellerView",
-    "line": "7208",
-    "read_at": "745be45"
+    "line": "7252",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7208",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "nested levels at 7225-7226 and an honest empty state at 7230; the buttons carry data-svkey, not data-node",
@@ -101339,8 +101791,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openPointForm",
-    "line": "7145",
-    "read_at": "745be45"
+    "line": "7189",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7145",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "#kmap-add at 7229 reveals it for managers and the insert is at 7194; [data-act=pin-add] is absent",
@@ -101365,8 +101819,10 @@
    "code": {
     "file": "app.js",
     "symbol": "canEditMap",
-    "line": "6409",
-    "read_at": "745be45"
+    "line": "6453",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6409",
+    "match": "exact-moved"
    },
    "note": "one rule with several citations; the citations are not separate rules",
    "code_verdict": "works",
@@ -101388,8 +101844,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLabels",
-    "line": "8395",
-    "read_at": "745be45"
+    "line": "8439",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8395",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "create at 8540, rename at 8415/8514, delete at 8447",
@@ -101417,8 +101875,10 @@
    "code": {
     "file": "app.js",
     "symbol": "deleteLabel",
-    "line": "8450",
-    "read_at": "745be45"
+    "line": "8494",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8450",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the only count of leads per label sits inside the delete confirm; the list row (8434-8438) shows none, so [data-t=label-count] has no home",
@@ -101448,8 +101908,10 @@
    "code": {
     "file": "app.js",
     "symbol": "deleteLabel",
-    "line": "8447",
-    "read_at": "745be45"
+    "line": "8491",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8447",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "three statements (lead_labels, routing, labels) with no transaction, so a failure between them loses the links; no before-delete trigger in any migration, 0123 included",
@@ -101478,8 +101940,10 @@
    "code": {
     "file": "app.js",
     "symbol": "applyLabelDist",
-    "line": "8352",
-    "read_at": "745be45"
+    "line": "8396",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8352",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "applies and routes labels to chosen leads; callers at 3402, 5407, 8847; no control named [data-act=label-apply]",
@@ -101521,8 +101985,10 @@
    "code": {
     "file": "app.js",
     "symbol": "assignByShare",
-    "line": "8298",
-    "read_at": "745be45"
+    "line": "8342",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8298",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "largest-deficit fill, so 60/40 over ten leads lands six and four; share inputs at 8188",
@@ -101545,8 +102011,10 @@
    "code": {
     "file": "app.js",
     "symbol": "shareTotal",
-    "line": "8244",
-    "read_at": "745be45"
+    "line": "8288",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8244",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "a total that is not 100 is refused before any write",
@@ -101589,11 +102057,13 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminBatch",
-    "line": "4902-4946",
-    "read_at": "745be45"
+    "line": "4943-4990",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4902-4946",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
-   "code_note": "In scope with size yes; state no, because the query filters status = open (4905) and the table has no state column.",
+   "code_verdict": "works",
+   "code_note": "size and state are both on the list at HEAD: the query no longer filters to open batches (4950) and the state chip is at 4975.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -101618,8 +102088,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminFollow rows",
-    "line": "4976-4986",
-    "read_at": "745be45"
+    "line": "5020-5030",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4976-4986",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Late flag exists (4983) without the delay text; no tr[data-lead], no [data-t=\"late-count\"], no per-seller count.",
@@ -101643,8 +102115,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminMeet rows",
-    "line": "5024-5033",
-    "read_at": "745be45"
+    "line": "5068-5077",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5024-5033",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Held with its result and late for a past unheld meeting, but no [data-chip] hooks and no tr[data-lead].",
@@ -101667,8 +102141,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLeadsAdminDone rows",
-    "line": "5068-5080",
-    "read_at": "745be45"
+    "line": "5112-5124",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5068-5080",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Newest first with seller (5074) and two details (5077-5078); no tr[data-lead], no [data-sub=\"held\"].",
@@ -101697,8 +102173,10 @@
    "code": {
     "file": "app.js",
     "symbol": "campaign upload block",
-    "line": "5241-5260, 5353-5412",
-    "read_at": "745be45"
+    "line": "5285-5304, 5397-5456",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5241-5260, 5353-5412",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Paste and file upload under a campaign label with dedupe and blocked numbers dropped; the screen is inside the campaign sub-tab, not #screen-import, and the report does not count what was dropped.",
@@ -101739,8 +102217,10 @@
    "code": {
     "file": "app.js",
     "symbol": "campAutoRoute + routing upsert + labelDistMode",
-    "line": "5133 / 8615 / 8122",
-    "read_at": "745be45"
+    "line": "5178-5198, 8615, 8122",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5133 / 8615 / 8122",
+    "match": "re-read"
    },
    "code_verdict": "partial",
    "code_note": "Round robin by priority up to each cap exists and routes through crm_route_leads; the control is the labels overlay, and no [data-f=\"route-mode\"] hook exists.",
@@ -101811,8 +102291,10 @@
    "code": {
     "file": "app.js",
     "symbol": "routeTo",
-    "line": "5295-5304",
-    "read_at": "745be45"
+    "line": "5339-5348",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5295-5304",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Hands leads to one named seller through crm_route_leads(p_leads, p_to), which increments pull_count server-side. No crm_distribute call, no [data-act=\"distribute\"].",
@@ -101878,8 +102360,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawLongTermAdmin + wireLongTerm",
-    "line": "5418-5477 / 4765-4800",
-    "read_at": "745be45"
+    "line": "5462-5521 / 4806-4841",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:5418-5477 / 4765-4800",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Status, date and note controls exist as data-lt-status/date/note and write lead_state directly at 4779, not through crm_save_result, so no attempt and no pool clock move.",
@@ -101914,11 +102398,13 @@
    "code": {
     "file": "app.js",
     "symbol": "the six manager screens + leadScopePeople",
-    "line": "4902-5418 / 4888",
-    "read_at": "745be45"
+    "line": "4992-5045",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4902-5418 / 4888",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "Phone, result, attempts and dates are on the rows; the note is not on the batch, follow or meeting lists; no [data-sub] on any of them.",
+   "code_note": "the team follow list at 4992-5045 carries phone, attempts, follow-up date and state (5039) but no note column and no [data-sub]; the only data-sub on these screens is the batches card at 4981.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -101936,8 +102422,10 @@
    "code": {
     "file": "app.js",
     "symbol": "leadScopePeople vs longTermRows",
-    "line": "4888 / 4705",
-    "read_at": "745be45"
+    "line": "4929 / 4746",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4888 / 4705",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Five screens are team-scoped through leadScopePeople; the future-interest screen is not, so a seller from another team does appear there.",
@@ -102539,8 +103027,10 @@
    "code": {
     "file": "app.js",
     "symbol": "renderLeadAudit",
-    "line": "1496",
-    "read_at": "745be45"
+    "line": "1506",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1496",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Newest first (1507), person filter (1509), date bounds sent as instants (1512-1513), three facts per row (1525-1531); crm_lead_trail now exists at 0119:2744, and the [data-t=trail] attribute is still absent from the list at 1955.",
@@ -102696,8 +103186,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawBackup jobs list and export row",
-    "line": "6562; 6570; 6650",
-    "read_at": "745be45"
+    "line": "6606; 6614; 6694",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6562; 6570; 6650",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "lists the last twenty; no seven-day completeness check",
@@ -102719,8 +103211,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawBackup restore-test insert",
-    "line": "6716-6720",
-    "read_at": "745be45"
+    "line": "6760-6764",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6716-6720",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "date, tables, rows and status are recorded; duration, photos counted and passwords reset are absent",
@@ -102740,8 +103234,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawBackup restore test",
-    "line": "6667",
-    "read_at": "745be45"
+    "line": "6711",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:6667",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the drill runs; the plan window is not checked",
@@ -102898,8 +103394,10 @@
    "code": {
     "file": "app.js",
     "symbol": "notifDefaults / loadNotifDefaults / saveNotifDefault",
-    "line": "10574; 10592; 10601",
-    "read_at": "745be45"
+    "line": "10660; 10678; 10687",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:10574; 10592; 10601",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the per-role default exists and is what a user with no own switch starts from; no element with id=settings exists anywhere",
@@ -102927,8 +103425,10 @@
    "code": {
     "file": "app.js",
     "symbol": "same as LLD-027",
-    "line": "7939; 7903; 10592",
-    "read_at": "745be45"
+    "line": "7983; 7947; 10678",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:7939; 7903; 10592",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the holiday list is absent",
@@ -103017,8 +103517,10 @@
    "code": {
     "file": "app.js",
     "symbol": "exportCsv and the d-csv button",
-    "line": "4376; 4624",
-    "read_at": "745be45"
+    "line": "4417; 4665",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4376; 4624",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the button carries data-testid=export, not data-act=export, and the log has no scope",
@@ -103108,8 +103610,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawData paging (d-prev/d-next)",
-    "line": "4659-4661; 4698-4699",
-    "read_at": "745be45"
+    "line": "4700-4702; 4739-4740",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4659-4661; 4698-4699",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the data table pages; no data-act=load-more, and other lists cap at a fixed number (crm-intake.js:1541, crm-admin.js:634)",
@@ -103173,8 +103677,10 @@
    "code": {
     "file": "app.js",
     "symbol": "saveLead busy guard and failure path",
-    "line": "2844-2906",
-    "read_at": "745be45"
+    "line": "2859-2921",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:2844-2906",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "one save per click and the panel only collapses on success",
@@ -103194,8 +103700,10 @@
    "code": {
     "file": "app.js",
     "symbol": "loadDataRows count tag",
-    "line": "4622",
-    "read_at": "745be45"
+    "line": "4663",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4622",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The count is the same query's count: exact (4612, from dataQuery 4286-4324), so it matches the rows the filter selects; the [data-t=result-count] attribute is absent.",
@@ -103216,8 +103724,10 @@
    "code": {
     "file": "app.js",
     "symbol": "controlHtml dnd and seller; dataQuery",
-    "line": "4205",
-    "read_at": "745be45"
+    "line": "4243",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4205",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Seller (4182, 4297-4298) and DND (4205, 4306-4307) narrow the same query, so seller plus DND returns that seller's blocked leads; the [data-f] attributes are absent.",
@@ -103241,8 +103751,10 @@
    "code": {
     "file": "app.js",
     "symbol": "openSavedFilters, saveFilterKeys",
-    "line": "4100",
-    "read_at": "745be45"
+    "line": "4127",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4100",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "Save, list, apply and delete exist (4100-4150, 4029) but the saved_filters table has no migration in the repo; the code's own message names 42_saved_filters.sql (4123), which is absent.",
@@ -103263,8 +103775,10 @@
    "code": {
     "file": "app.js",
     "symbol": "d-clear handler",
-    "line": "4270",
-    "read_at": "745be45"
+    "line": "4308",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4270",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Every filter key is reset and the table reloaded in one press; the [data-act=clear-filters] attribute is absent.",
@@ -103285,8 +103799,10 @@
    "code": {
     "file": "app.js",
     "symbol": "head() data-sort, the [data-sort] handler, dataQuery order",
-    "line": "4684",
-    "read_at": "745be45"
+    "line": "4725",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4684",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Sort and direction live in dataState (4617 header, 4684 handler) and every page read reuses them (4320), so the order survives paging in both directions.",
@@ -103306,8 +103822,10 @@
    "code": {
     "file": "app.js",
     "symbol": "loadCols, saveCols, openColPick",
-    "line": "4529",
-    "read_at": "745be45"
+    "line": "4570",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4529",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The chosen set and its order are written to localStorage (4429) and read back on load (4419); the [data-act=columns] attribute is absent.",
@@ -103336,8 +103854,10 @@
    "code": {
     "file": "app.js",
     "symbol": "exportCsv, buildCsv",
-    "line": "4376",
-    "read_at": "745be45"
+    "line": "4417",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4376",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "BOM with the blob, header holds the Arabic client and phone words (4352), file name crm-leads-YYYY-MM-DD.csv (4381).",
@@ -103360,8 +103880,10 @@
    "code": {
     "file": "app.js",
     "symbol": "csvCell",
-    "line": "4341",
-    "read_at": "745be45"
+    "line": "4382",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4341",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "A cell starting with = + - @ (and tab, CR) is prefixed with an apostrophe.",
@@ -103384,8 +103906,10 @@
    "code": {
     "file": "app.js",
     "symbol": "csvCell",
-    "line": "4341",
-    "read_at": "745be45"
+    "line": "4382",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4341",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The same test, with plain numbers exempted by the second regex.",
@@ -103441,8 +103965,10 @@
    "code": {
     "file": "app.js",
     "symbol": "paintRowLbls, [data-lbladmin] handler",
-    "line": "3411",
-    "read_at": "745be45"
+    "line": "3433",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:3411",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The label is written and only that row's chip cell is repainted, no reload (3411, 3442); the [data-act=label-apply] attribute is absent.",
@@ -103488,8 +104014,10 @@
    "code": {
     "file": "app.js",
     "symbol": "controlHtml('q')",
-    "line": "4209",
-    "read_at": "745be45"
+    "line": "4247",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4209",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The search box renders its value from state and is always present, because a carried term forces the row visible (4279); the [data-f=q] attribute is absent.",
@@ -103508,8 +104036,10 @@
    "code": {
     "file": "app.js",
     "symbol": "forced q filter row",
-    "line": "4279",
-    "read_at": "745be45"
+    "line": "4317",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4279",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "Same lines: the carried term is shown in the box rather than filtering invisibly.",
@@ -103860,8 +104390,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawDist bucket tabs",
-    "line": "9726",
-    "read_at": "745be45"
+    "line": "9770",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:9726",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the bucket tabs carry their counts and drive the filter, but the attribute is data-distbucket, not the data-bucket the rule names",
@@ -103892,7 +104424,12 @@
     "file": "app.js",
     "symbol": "drawDist route handler",
     "line": "9789",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "ambiguous",
+    "candidates": [
+     5343,
+     9833
+    ]
    },
    "code_verdict": "works",
    "code_note": "data-act=\"assign\" at 9609 sends the ticks to crm_route_leads; crm-intake.js:1466 prefers crm_distribute (0119:935)",
@@ -104319,8 +104856,10 @@
    "code": {
     "file": "app.js",
     "symbol": "renderLeadData",
-    "line": "1486",
-    "read_at": "745be45"
+    "line": "1496",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1486",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "the freelancer shows read-only in lead_info, but the span is data-t=\"freelancer\", not the data-f the rule names",
@@ -104705,8 +105244,10 @@
    "code": {
     "file": "app.js",
     "symbol": "pullBatch",
-    "line": "1615",
-    "read_at": "745be45"
+    "line": "1625",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1615",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "[data-act=\"pull\"] is at :1662 and pull_batch (0105:103) checks the role only, never the account's state; the refusal is at sign-in (:249). [data-case] appears nowhere in the repository.",
@@ -104795,10 +105336,12 @@
     "file": "app.js",
     "symbol": "doPunch",
     "line": "970",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:970",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "a punch outside the radius is refused with the distance and the radius at :970; [data-act=\"punch\"] appears nowhere, the control is index.html:37 with id=\"punch\".",
+   "code_note": "the refusal at 970 now passes 'err.outside_radius' as its code; [data-act=\"punch\"] still appears nowhere in app.js, so the hook half of the rule is unmet.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -104836,7 +105379,8 @@
     "file": "app.js",
     "symbol": "doPunch",
     "line": "945",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_note": "renderPunchButton at 912 drives «تسجيل حضور» then «تسجيل انصراف» then the time and disabled; the element is #punch (index.html:37), not [data-act=punch]",
@@ -104858,7 +105402,8 @@
     "file": "app.js",
     "symbol": "doPunch",
     "line": "967",
-    "read_at": "745be45"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "match": "exact"
    },
    "code_verdict": "partial",
    "code_note": "every refusal is mapped (already_in, no_in, already_out, far, no_office, no_location) plus the geolocation-denied branch at 985; no err.location_unreadable key exists in i18n.js",
@@ -104977,7 +105522,8 @@
    "code": {
     "file": "app.js",
     "symbol": "crm_claim_leads",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "no-line"
    }
   },
   {
@@ -105345,8 +105891,10 @@
    "code": {
     "file": "app.js",
     "symbol": "drawList",
-    "line": 1980,
-    "read_at": "745be45"
+    "line": "1995",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:1980",
+    "match": "exact-moved"
    },
    "code_verdict": "partial",
    "code_note": "two figures at 1980, follow-up counts at 1046, history grouped at 1708, three times at 1765. Paging exists server-side: crm_lead_page takes p_cursor and p_limit 300 at migrations/0119_lld_functions.sql:1289-1295. The UI has no load-more control anywhere in app.js, so the 300 is still a hard cap.",
@@ -105869,7 +106417,8 @@
    "code": {
     "file": "app.js",
     "symbol": "source_campaign_id",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "no-line"
    }
   },
   {
@@ -105974,8 +106523,10 @@
    "code": {
     "file": "app.js",
     "symbol": "meetExtras",
-    "line": "8636",
-    "read_at": "745be45"
+    "line": "8680",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:8636",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "meetExtras reads meetings.result and saveMeetingExtras writes it, plus the six columns when they exist.",
@@ -105998,7 +106549,8 @@
    "code": {
     "file": "app.js",
     "symbol": "update",
-    "read_at": "745be45"
+    "read_at": "745be45",
+    "match": "no-line"
    }
   },
   {
@@ -106066,8 +106618,10 @@
    "code": {
     "file": "app.js",
     "symbol": "fetchAllDataRows, exportCsv",
-    "line": "4328",
-    "read_at": "745be45"
+    "line": "4369",
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
+    "moved_from": "745be45:4328",
+    "match": "exact-moved"
    },
    "code_verdict": "works",
    "code_note": "The export pages through every filtered row (1000 at a time) instead of the current page, and the same predicate builds each page.",
@@ -106414,7 +106968,7 @@
     "file": "app.js",
     "symbol": "pvStart / pvStop and their call sites",
     "line": "278, 487, 522, 10609-10617",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106434,7 +106988,7 @@
     "file": "styles.css",
     "symbol": "#wout",
     "line": "2565-2566",
-    "read_at": "745be45 (styles.css); 20261230-0704 (app.js pvOutEl 10486-10495)"
+    "read_at": "745be45 (styles.css); 639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b) for app.js pvOutEl 10486-10495"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106454,7 +107008,7 @@
     "file": "app.js",
     "symbol": "pvBind (blur, focus, visibilitychange, pagehide, beforeunload)",
     "line": "10567-10571",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106474,7 +107028,7 @@
     "file": "app.js",
     "symbol": "pvBack",
     "line": "10517-10524, 10579-10585",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "code_note": "the one-second hold is gone as of build 20261230-0704: pvBack clears at once and the interaction listener at 10583 clears at once, so the row and the code now agree",
@@ -106495,7 +107049,7 @@
     "file": "app.js",
     "symbol": "pvBind (PrintScreen)",
     "line": "10546-10558, 10561-10565, 10581-10582",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "code_note": "the interaction listener at 10582 skips the event that raised the cover (pvState.raiseEv), so the PrintScreen cover survives its own keystroke as of build 20261230-0704",
@@ -106516,7 +107070,7 @@
     "file": "app.js",
     "symbol": "pvBind (print shortcuts)",
     "line": "10554-10557",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106536,7 +107090,7 @@
     "file": "app.js",
     "symbol": "pvBind (beforeprint, afterprint)",
     "line": "10572-10575",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106556,7 +107110,7 @@
     "file": "app.js",
     "symbol": "pvCopyGuard",
     "line": "10531-10541",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106576,7 +107130,7 @@
     "file": "app.js",
     "symbol": "pvCopyGuard (toast throttle)",
     "line": "10539-10540",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106596,7 +107150,7 @@
     "file": "app.js",
     "symbol": "pvBind (contextmenu)",
     "line": "10593-10596",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -106616,7 +107170,7 @@
     "file": "app.js",
     "symbol": "pvBind (dragstart)",
     "line": "10600-10603",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "code_note": "the dragstart handler at 10602 now exempts PV_INPUT, the same set the copy and contextmenu handlers use, so a seller can drag text inside the field they are typing in",
@@ -106635,7 +107189,7 @@
     "file": "app.js",
     "symbol": "pvOutEl",
     "line": "10486-10495",
-    "read_at": "20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
+    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)"
    },
    "code_verdict": "works",
    "origin": "written for the screen-protection feature"
@@ -113091,14 +113645,21 @@
   "note": "The map's own counts block says 1,757 testing rows; the case rows in this file number 2,537 and partition exactly into the three groups above. I counted the file, not the summary line."
  },
  "code_read_at": {
-  "what": "The revision each pointer's line numbers were read at, carried on every row as `code.read_at`, so a reader can tell how stale a pointer is without asking. It dates the read, not the code: a line number is only as current as its `read_at`.",
+  "what": "The revision each pointer's line numbers were read at, carried on every row as `code.read_at`, so a reader can tell how stale a pointer is without asking. It dates the read, not the code.",
   "map_head": "745be45",
-  "map_head_note": "The ten slice maps were cut at this head and every pointer was copied from one of them, so 745be45 is the read date of every row that does not say otherwise. That head is now behind the app. Measured against the only copy I hold, build 20261230-0666, build 20261230-0704 replaces 95 blocks of lines and inserts 122, so a line number read at 745be45 can land on a different statement today and the rule it carries can describe code that has since changed. The 745be45 file itself was not available to compare against, so no pointer outside the screen-protection block was re-anchored in this pass; each still carries its 745be45 read.",
+  "map_head_note": "The ten slice maps were cut at this head. Every app.js pointer has since been re-anchored against HEAD 639e7f1 by exact statement match and now carries that head; pointers into files other than app.js still carry 745be45 because no later copy of those files was available to re-anchor against.",
   "re_read": {
    "build": "20261230-0704",
+   "commit": "639e7f1",
    "app_js_md5": "d2fa34e2c1cf946dd0b3713de1c7a13b",
    "app_js_bytes": 566528,
    "ids": [
+    "LLD-018",
+    "LLD-019",
+    "LLD-1155",
+    "LLD-1160",
+    "LLD-1165",
+    "LLD-1272",
     "LLD-1311",
     "LLD-1312",
     "LLD-1313",
@@ -113110,13 +113671,129 @@
     "LLD-1319",
     "LLD-1320",
     "LLD-1321",
-    "LLD-1322"
+    "LLD-1322",
+    "LLD-279",
+    "LLD-565",
+    "LLD-712",
+    "LLD-713",
+    "LLD-735",
+    "LLD-805",
+    "LLD-814",
+    "LLD-817",
+    "LLD-986"
    ],
-   "note": "re-read line by line from the build's own app.js; every pointer in this list resolves inside the screen-protection block at 10472-10617"
+   "note": "the screen-protection twelve were read line by line from this build; the fifteen re-read rows were read because their 745be45 statement no longer existed verbatim"
   }
  },
+ "code_reanchor": {
+  "what": "What happened when every app.js pointer was re-anchored from HEAD 745be45 to HEAD 639e7f1. The method was exact statement match and nothing looser: the lines a pointer named in 745be45 were taken as one block and searched for in 639e7f1 as whole lines. One occurrence meant a move, more than one was left alone as ambiguous, none meant the statement was gone and the rule was re-read rather than re-pointed.",
+  "old_head": {
+   "commit": "745be45",
+   "app_js_md5": "67de28337c108daae675ebfe77876e17",
+   "app_js_bytes": 560661,
+   "app_js_lines": 11075
+  },
+  "new_head": {
+   "commit": "639e7f1",
+   "build": "20261230-0704",
+   "app_js_md5": "d2fa34e2c1cf946dd0b3713de1c7a13b",
+   "app_js_bytes": 566528,
+   "app_js_lines": 11161
+  },
+  "app_js_rows": 273,
+  "with_a_line_number": 269,
+  "no_line_number": {
+   "count": 4,
+   "ids": [
+    "LLD-014",
+    "LLD-1278",
+    "LLD-1295",
+    "LLD-1300"
+   ],
+   "note": "the map gave a symbol and no line, so there was nothing to match"
+  },
+  "already_right": {
+   "count": 40,
+   "note": "every line the pointer named still held the same statement at the same number"
+  },
+  "moved": {
+   "count": 205,
+   "note": "each row carries code.moved_from with its 745be45 line spec"
+  },
+  "ambiguous": {
+   "count": 9,
+   "ids": [
+    "LLD-1021",
+    "LLD-1041",
+    "LLD-1127",
+    "LLD-1129",
+    "LLD-1241",
+    "LLD-569",
+    "LLD-774",
+    "LLD-892",
+    "LLD-942"
+   ],
+   "note": "the statement appears more than once in 639e7f1 and no candidate was picked; code.candidates lists the lines, capped at 20 with candidate_count for the full number"
+  },
+  "gone": {
+   "count": 11,
+   "ids": [
+    "LLD-018",
+    "LLD-019",
+    "LLD-279",
+    "LLD-712",
+    "LLD-713",
+    "LLD-805",
+    "LLD-814",
+    "LLD-817",
+    "LLD-1155",
+    "LLD-1165",
+    "LLD-1272"
+   ],
+   "note": "the statement no longer exists verbatim; each was re-read at 639e7f1 and re-pointed by hand, and the verdict follows what the code now does"
+  },
+  "past_end_of_file": {
+   "count": 2,
+   "ids": [
+    "LLD-735",
+    "LLD-986"
+   ],
+   "note": "the 745be45 pointer ran three lines past the end of an 11,075-line file; matched on the lines that exist and re-pointed"
+  },
+  "blank_line_token": {
+   "count": 2,
+   "ids": [
+    "LLD-565",
+    "LLD-1160"
+   ],
+   "note": "one token of each spec pointed at an empty line in 745be45, so that half of the pointer was meaningless before this pass; re-read to the function it meant"
+  },
+  "verdicts_changed": {
+   "count": 5,
+   "to_rule_stale": [
+    "LLD-018",
+    "LLD-019",
+    "LLD-712",
+    "LLD-713"
+   ],
+   "to_works": [
+    "LLD-1155"
+   ],
+   "note": "four rows assert the role tab counts that A-AUTH-06.R1 fixes and the team lead rail now carries 10 entries at 752 against the 9 the requirement names; LLD-1155's two gaps closed in this build"
+  },
+  "notes_rewritten_verdict_unchanged": [
+   "LLD-279",
+   "LLD-735",
+   "LLD-805",
+   "LLD-814",
+   "LLD-817",
+   "LLD-986",
+   "LLD-1165",
+   "LLD-1272"
+  ]
+ },
  "code_verdicts": {
-  "what": "One bucket per verdict, counted and listed by id, and the buckets are rebuilt from the rows so the two cannot disagree. The ten slice maps were read at HEAD 745be45, and that is the revision every pointer carries in `code.read_at`. The twelve screen-protection rules were re-read at build 20261230-0704 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b) and carry that instead. works = the code exists and does what the rule says; partial = a pointer exists and something is missing, named on the row; nothing = no code; rule-stale = the rule no longer matches the code; unverified = the map could not settle it.",
+  "what": "One bucket per verdict, counted and listed by id, and the buckets are rebuilt from the rows so the two cannot disagree. The ten slice maps were read at HEAD 745be45, and every app.js pointer was then re-anchored against HEAD 639e7f1 (build 20261230-0704, app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b): see `code_reanchor` for what moved, what was already right, and what had to be re-read. works = the code exists and does what the rule says; partial = a pointer exists and something is missing, named on the row; nothing = no code; rule-stale = the rule no longer matches the code; unverified = the map could not settle it.",
   "buckets": {
    "works": {
     "count": 356,
@@ -113224,6 +113901,7 @@
      "LLD-1151",
      "LLD-1152",
      "LLD-1153",
+     "LLD-1155",
      "LLD-1168",
      "LLD-1169",
      "LLD-1171",
@@ -113390,7 +114068,6 @@
      "LLD-687",
      "LLD-691",
      "LLD-694",
-     "LLD-713",
      "LLD-715",
      "LLD-717",
      "LLD-719",
@@ -113480,11 +114157,9 @@
     ]
    },
    "partial": {
-    "count": 171,
+    "count": 167,
     "ids": [
      "LLD-003",
-     "LLD-018",
-     "LLD-019",
      "LLD-027",
      "LLD-050",
      "LLD-065",
@@ -113526,7 +114201,6 @@
      "LLD-1146",
      "LLD-1149",
      "LLD-1150",
-     "LLD-1155",
      "LLD-1156",
      "LLD-1157",
      "LLD-1158",
@@ -113599,7 +114273,6 @@
      "LLD-581",
      "LLD-684",
      "LLD-693",
-     "LLD-712",
      "LLD-714",
      "LLD-718",
      "LLD-722",
@@ -113694,9 +114367,13 @@
     ]
    },
    "rule-stale": {
-    "count": 1,
+    "count": 5,
     "ids": [
-     "LLD-1283"
+     "LLD-018",
+     "LLD-019",
+     "LLD-1283",
+     "LLD-712",
+     "LLD-713"
     ]
    },
    "unverified": {
@@ -113709,9 +114386,9 @@
   },
   "totals": {
    "works": 356,
-   "partial": 171,
+   "partial": 167,
    "nothing": 33,
-   "rule-stale": 1,
+   "rule-stale": 5,
    "unverified": 2
   },
   "deployment": {

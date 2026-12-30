@@ -42,8 +42,13 @@ comment on column public.settings.pool_days is
 -- D4, S-LEAD-21.R1. The live table has code, name_ar and sort only, so the routing
 -- result of a status is a literal list inside the live crm_lead_result_routing.
 alter table public.lead_status
-  add column if not exists behaviour text not null default 'return',
+  add column if not exists behaviour text default 'return',
   add column if not exists active    boolean not null default true;
+
+-- behaviour is nullable on purpose: a code the design names no behaviour for carries
+-- null rather than a guess, and the routing coalesces it to 'return' if one is ever
+-- reached. D4's nine codes all carry a value from the seed below.
+alter table public.lead_status alter column behaviour drop not null;
 
 do $$
 begin
@@ -57,11 +62,22 @@ end $$;
 -- The seed is the design's own table (2.3.3), not a value invented here: without it the
 -- column would say 'return' for «رقم غلط» and «مش مهتم» and the routing would keep a
 -- lead it must block, which is exactly the empty-column trap. Only the new column is
--- written; a code the document does not name keeps 'return'.
+-- written. The four statements immediately below are the document's table, unchanged.
+-- A live code the document does not name keeps the default 'return' and is handled by
+-- the block after them.
 update public.lead_status set behaviour = 'block'  where code in ('wrong_number', 'not_interested', 'broker');
 update public.lead_status set behaviour = 'keep'   where code in ('interested', 'meeting_set', 'future_potential');
 update public.lead_status set behaviour = 'return' where code in ('new', 'has_resale', 'no_answer');
 update public.lead_status set active = false       where code = 'no_answer';
+
+-- The seven live codes the design does not name. The owner ruled on 2026-12-30 that
+-- these results are not wanted and that nothing is remapped: they stay as rows, because
+-- history may reference them and a deleted row would leave a dangling reference, but
+-- they are switched off and carry no behaviour, so nothing can be routed onto a result
+-- the design does not define. No lead sits on any of the seven today.
+update public.lead_status
+   set active = false, behaviour = null
+ where code in ('busy', 'not_now', 'callback', 'qualified', 'meeting_held', 'won', 'lost');
 
 -- ---- meetings: the six details the design reads off the jsonb ------------------
 -- D8, S-LEAD-17.R2, S-CAL-06.R1. Today the details are a jsonb blob in meetings.result,
@@ -151,16 +167,15 @@ end $$;
 commit;
 
 -- ============================================================================
--- The two the design also specifies, and why they are not here
+-- The two the design also specifies, and where they are instead
 --
 -- attempts.voided and attempts.voided_by. The live table has voided_at and voided_by is
 -- absent; every count in 0119 reads `voided_at is null` for that reason. Adding
--- `voided boolean not null default false` would say false on every attempt that already
--- carries voided_at, so a count that read the flag would count voided attempts again —
--- an empty column a rule depends on, which is the one thing worse than the gap. Making
--- it true needs one statement the owner has not authorised:
---   update public.attempts set voided = true where voided_at is not null;
--- Until he says yes, the rule stays open and the counts stay on voided_at.
+-- `voided boolean not null default false` here would say false on every attempt that
+-- already carries voided_at, so a count that read the flag would count voided attempts
+-- again — an empty column a rule depends on, which is the one thing worse than the gap.
+-- The owner authorised the backfill on 2026-12-30, so the column and the statement that
+-- fills it from voided_at are both in 0122_backfill.sql, which runs after this file.
 -- ============================================================================
 
 -- reverse

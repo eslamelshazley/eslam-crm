@@ -1,15 +1,15 @@
 {
  "what": "The whole chain by id: requirement to HLD rule to LLD rule to code pointer. Nothing is keyed by a section number or a container.",
  "counts": {
-  "requirements": 352,
-  "requirements_with_hld": 351,
-  "requirements_with_lld": 351,
-  "requirements_with_both": 351,
-  "hld_ids": 524,
-  "hld_with_lld": 524,
-  "lld_ids": 1326,
-  "lld_with_hld": 1326,
-  "lld_with_code_pointer": 1293,
+  "requirements": 353,
+  "requirements_with_hld": 352,
+  "requirements_with_lld": 352,
+  "requirements_with_both": 352,
+  "hld_ids": 527,
+  "hld_with_lld": 527,
+  "lld_ids": 1331,
+  "lld_with_hld": 1331,
+  "lld_with_code_pointer": 1295,
   "lld_open": 0,
   "lld_one_rule_many_citations": 54,
   "hld_open": 0,
@@ -20,7 +20,7 @@
    "hld": 330,
    "lld": 637
   },
-  "requirements_live": 351,
+  "requirements_live": 352,
   "requirements_superseded": 1
  },
  "selectors": {
@@ -5966,6 +5966,8 @@
     "HLD-360"
    ],
    "lld": [
+    "LLD-1131",
+    "LLD-1331",
     "LLD-278",
     "LLD-384",
     "LLD-385",
@@ -5980,8 +5982,7 @@
     "LLD-831",
     "LLD-931",
     "LLD-932",
-    "LLD-944",
-    "LLD-1131"
+    "LLD-944"
    ],
    "status": "both"
   },
@@ -13019,6 +13020,22 @@
     "LLD-1322"
    ],
    "status": "both"
+  },
+  {
+   "id": "A-UI-10.R1",
+   "hld": [
+    "HLD-525",
+    "HLD-526",
+    "HLD-527"
+   ],
+   "lld": [
+    "LLD-1327",
+    "LLD-1328",
+    "LLD-1329",
+    "LLD-1330"
+   ],
+   "status": "both",
+   "state": "live"
   }
  ],
  "requirement_changes": {
@@ -24553,7 +24570,8 @@
     "LLD-829",
     "LLD-845",
     "LLD-950",
-    "LLD-1326"
+    "LLD-1326",
+    "LLD-1331"
    ]
   },
   {
@@ -49494,6 +49512,34 @@
    "implemented_by": [
     "LLD-1322"
    ]
+  },
+  {
+   "id": "HLD-525",
+   "serves": [
+    "A-UI-10.R1"
+   ],
+   "implemented_by": [
+    "LLD-1327"
+   ]
+  },
+  {
+   "id": "HLD-526",
+   "serves": [
+    "A-UI-10.R1"
+   ],
+   "implemented_by": [
+    "LLD-1328",
+    "LLD-1329"
+   ]
+  },
+  {
+   "id": "HLD-527",
+   "serves": [
+    "A-UI-10.R1"
+   ],
+   "implemented_by": [
+    "LLD-1330"
+   ]
   }
  ],
  "lld": [
@@ -50386,15 +50432,14 @@
     "O-OPS-03.R1"
    ],
    "code": {
-    "file": "app.js",
-    "symbol": "drawAttendance work-hours card; office points card; loadNotifDefaults/saveNotifDefault",
-    "line": "7983; 7947; 10678/10687",
-    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
-    "moved_from": "745be45:7939; 7903; 10592/10601",
-    "match": "exact-moved"
+    "file": "crm-people-6f3b161f.js",
+    "symbol": "hoursHtml work-hours card; pointsHtml office points card; app.js loadNotifDefaults/saveNotifDefault",
+    "line": "1150-1163; 1085-1240; app.js 10987/10996",
+    "read_at": "crm-people-6f3b161f.js (md5 6bf24ba838568c753aec0de20b3c5d75)",
+    "match": "statement"
    },
    "code_verdict": "partial",
-   "code_note": "three of the four things are live; the holiday list is absent and settings.holidays does not exist in the database",
+   "code_note": "Three of the four are live: the work hours card at 1150 with its save at 1162, the office points card at 1085, and the notification defaults in app.js at 10987/10996. The holiday list is absent everywhere: no file carries the word and no table has the column. app.js drawAttendance at 8138 keeps the same two cards as the documented fallback when crm-people is not loaded; see surface_pairs.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -52876,7 +52921,7 @@
   },
   {
    "id": "LLD-063",
-   "rule": "`distance_m` pending | H8 | 0116 live, 80 pending | `O-ATT`, `S-ATT` |",
+   "rule": "`check_in_m`, `check_out_m` live | H8 | 0116 live | `O-ATT`, `S-ATT` |",
    "implements": [
     "HLD-083",
     "HLD-137",
@@ -52893,7 +52938,8 @@
     "file": null,
     "symbol": "distance_m",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "corrected: the attendance distance is two live columns, check_in_m and check_out_m, not a pending distance_m. The distance_m that 0121 would add is a third column nothing reads."
   },
   {
    "id": "LLD-064",
@@ -53039,8 +53085,8 @@
     "line": "1225",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "Deletes the suppression row, clears is_dnc and dnc_reason, one lead_events row per affected lead, refuses a seller and a team lead with seller_cannot_lift (1241-1243); the argument is p_phone because suppression's key is phone_e164 (0120:200), not the rule's p_suppression_id.",
+   "code_verdict": "pending",
+   "code_note": "Deletes the suppression row, clears is_dnc and dnc_reason, one lead_events row per affected lead, refuses a seller and a team lead with seller_cannot_lift (1241-1243); the argument is p_phone because suppression's key is phone_e164 (0120:200), not the rule's p_suppression_id. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -58554,7 +58600,7 @@
   },
   {
    "id": "LLD-248",
-   "rule": "| + `lead_events.old_value`, `new_value` | text | yes | | | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
+   "rule": "| + nothing: `lead_events` already carries `from_value` and `to_value` | text | yes | | | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -58580,7 +58626,8 @@
     "file": null,
     "symbol": "new_value",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "corrected against the live catalogue: lead_events has from_value and to_value (and batch_id, event_type, at, actor_id, note, meta) and has no old_value or new_value. The rule was asking for a second pair of columns to say what the live pair already says."
   },
   {
    "id": "LLD-249",
@@ -59110,9 +59157,10 @@
     "line": "2799-2836 (insert at 2816-2818)",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
+   "code_verdict": "pending",
    "code_gap": "no client calls crm_fault anywhere in app.js or the modules, so the client's build stamp still never reaches the row",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed."
   },
   {
    "id": "LLD-268",
@@ -60127,7 +60175,7 @@
   },
   {
    "id": "LLD-283",
-   "rule": "`attendance.distance_m integer` is the design's and still pending (migration 80), written at punch time (`O-ATT-01.R3`, `O-ATT-01.R4`, `O-ATT-03.R1`).",
+   "rule": "`attendance.check_in_m` and `attendance.check_out_m` carry the distance of the punch in metres, the first written at check-in and the second at check-out, and neither is recomputed afterwards (`O-ATT-01.R3`, `O-ATT-01.R4`, `O-ATT-03.R1`).",
    "implements": [
     "HLD-144",
     "HLD-222",
@@ -60141,8 +60189,8 @@
     "O-ATT-03.R1"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "nothing writes attendance.distance_m: 0121:163 adds the column and is pending, and crm_attendance_punch has no source in the repository (named only in comments at 0116:21 and 0121:157). The distance shown today is the RPC's return value landing in check_in_m/check_out_m (crm-people.js:1011).",
+   "code_verdict": "works",
+   "code_note": "closed on proof rather than on reading: the live crm_attendance_punch_legacy inserts check_in_m and check_out_m with the distance in metres from the nearest active office_points row, haversine in the same statement, and returns reason 'far' with the distance and the radius when the punch is outside. A punch 0.001 degrees from a 500-metre office wrote check_in_m = 147 and recorded the point. So the code needed nothing and the rule was wrong to ask for a distance_m column. The screen reads both columns at crm-people.js 1018-1019 and 1060-1061.",
    "deploy": "pending",
    "code_source": "users-att-map-fb031c24"
   },
@@ -60185,7 +60233,7 @@
   },
   {
    "id": "LLD-285",
-   "rule": "`suppression` carries `reason`, `blocked_by` and `blocked_at` from migration 71, so every block records why it was made, who made it and when.",
+   "rule": "`suppression` carries `reason`, `created_by` and `created_at` live, so every block records why it was made, who made it and when.",
    "implements": [
     "HLD-215",
     "HLD-387",
@@ -60203,7 +60251,7 @@
    },
    "was": "`suppression.reason text`, `blocked_by uuid`, `blocked_at timestamptz` (migration 71), for `O-DND-01.R1`.",
    "code_verdict": "works",
-   "code_note": "reason was already live and is read at crm-intake.js:1542; the two names land in 0121, pending deploy",
+   "code_note": "corrected against the live catalogue: suppression has reason, source, created_at and created_by. blocked_by and blocked_at, which migration 71 would add, are the same facts under other names and should not land.",
    "deploy": "pending",
    "code_source": "map-ops-745be45-5f723aa9"
   },
@@ -61085,7 +61133,7 @@
   },
   {
    "id": "LLD-318",
-   "rule": "| 71 | none | pending | `lead_status.behaviour` and `active`, the six meeting detail columns, `suppression.reason` / `blocked_by` / `blocked_at` |",
+   "rule": "| 71 | none | pending | `lead_status.behaviour` and `active`, the six meeting detail columns, `suppression.reason` only; `created_by` and `created_at` are live and already record who and when |",
    "implements": [
     "HLD-013",
     "HLD-033",
@@ -61120,7 +61168,8 @@
     "file": null,
     "symbol": "active",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "corrected: two of the three columns this row listed as pending are already live under other names."
   },
   {
    "id": "LLD-319",
@@ -61232,7 +61281,7 @@
   },
   {
    "id": "LLD-321",
-   "rule": "the six meeting detail columns and the backfill from `meetings.result`; `suppression.reason`, `blocked_by`, `blocked_at` | yes for the columns; the backfill is one-way |",
+   "rule": "the six meeting detail columns and the backfill from `meetings.result`; `suppression.reason` (the block columns themselves are live as created_by and created_at) | yes for the columns; the backfill is one-way |",
    "implements": [
     "HLD-013",
     "HLD-033",
@@ -61268,7 +61317,8 @@
     "symbol": "blocked_by",
     "read_at": "745be45"
    },
-   "note": "one rule with several citations; the citations are not separate rules"
+   "note": "one rule with several citations; the citations are not separate rules",
+   "code_note": "corrected: the block's who and when are live as created_by and created_at."
   },
   {
    "id": "LLD-322",
@@ -61633,7 +61683,7 @@
   },
   {
    "id": "LLD-323",
-   "rule": "the four select policies on `audit_log.action`; `lead_events.field`, `old_value`, `new_value`, `reason` | yes |",
+   "rule": "the four select policies on `audit_log.action`; `lead_events.event_type`, `from_value`, `to_value`, `note` | yes |",
    "implements": [
     "HLD-001",
     "HLD-005",
@@ -61991,7 +62041,8 @@
     "symbol": "old_value",
     "read_at": "745be45"
    },
-   "note": "one rule with several citations; the citations are not separate rules"
+   "note": "one rule with several citations; the citations are not separate rules",
+   "code_note": "corrected against the live catalogue: the columns are event_type, from_value, to_value and note; field, old_value and new_value do not exist on lead_events."
   },
   {
    "id": "LLD-324",
@@ -62287,8 +62338,8 @@
     "line": "2928",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "source in repo, pending deploy; policy seeded at 0115:89",
+   "code_verdict": "pending",
+   "code_note": "source in repo, pending deploy; policy seeded at 0115:89 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-ops-745be45-5f723aa9"
   },
@@ -63020,7 +63071,7 @@
   },
   {
    "id": "LLD-361",
-   "rule": "| `lists` | select, insert, update, delete | `is_owner()` | `O-IMPORT-01.R1` |",
+   "rule": "| `lists` | select, insert, update, delete | `is_owner()`, except `select`, which is `is_company_wide()`: the list report is the head of sales' (`O-IMPORT-05.R1`) and every import path is the owner's (`O-IMPORT-01` to `O-IMPORT-04`) | `O-IMPORT-01.R1`, `O-IMPORT-05.R1` |",
    "implements": [
     "HLD-007",
     "HLD-049",
@@ -63494,7 +63545,7 @@
   },
   {
    "id": "LLD-377",
-   "rule": "| `resale_units` | select | `auth.uid() is not null` | `S-RESALE-01.R1` |",
+   "rule": "| `resale_units` | select | `created_by = auth.uid()` or (`is_team_lead()` and `same_team(created_by)`) or `is_company_wide()`: a seller has no units list, and another team's units are not theirs to read | `S-RESALE-01.R1`, `S-RESALE-05.R1` |",
    "implements": [
     "HLD-081",
     "HLD-083",
@@ -64009,7 +64060,7 @@
   },
   {
    "id": "LLD-399",
-   "rule": "| `profiles` | update | `id = auth.uid()` and only the contact columns change (a trigger refuses a role, manager, active or deleted change), or `is_owner()` | `A-SHELL-02.R3`, `A-SHELL-02.R4`, `O-USERS-02.R3`, `O-USERS-02.R4` |",
+   "rule": "| `profiles` | update | `id = auth.uid()` and only the contact columns change (a trigger refuses a role, manager, active or deleted change), or `is_owner()` | `A-SHELL-02.R3`, `A-SHELL-02.R4`, `O-USERS-02.R3`, `O-USERS-02.R4` | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-045",
     "HLD-097",
@@ -64106,11 +64157,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "createUser",
-    "line": "788",
-    "read_at": "745be45"
+    "line": "769",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "the client writes profiles only through the admin-users edge function (:788 create, :754 delete), which matches the rule; the policy itself is in no file, 0120 carries tables only and defines no policy on public.profiles.",
+   "code_note": "the client writes profiles only through the admin-users edge function (:788 create, :754 delete), which matches the rule; the policy itself is in no file, 0120 carries tables only and defines no policy on public.profiles. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -64136,7 +64188,7 @@
   },
   {
    "id": "LLD-403",
-   "rule": "| `profile_phone_history` | insert | `is_owner()` or `profile_id = auth.uid()` | `A-SHELL-02.R3`, `A-SHELL-02.R4` |",
+   "rule": "| `profile_phone_history` | insert | `is_owner()` or `profile_id = auth.uid()` | `A-SHELL-02.R3`, `A-SHELL-02.R4` | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -64750,7 +64802,7 @@
   },
   {
    "id": "LLD-427",
-   "rule": "Permissive policies are OR-ed, and each one is restricted by `kind`, so a row of one kind can only be reached through its own policy.",
+   "rule": "Permissive policies are OR-ed, and each one is restricted by `action`, so a row of one action can only be reached through its own policy.",
    "implements": [
     "HLD-007",
     "HLD-013",
@@ -65196,7 +65248,7 @@
   },
   {
    "id": "LLD-441",
-   "rule": "The one place the head of sales differs from the owner is written as its own predicate rather than as an exception inside a policy: `is_company_wide()` is true for both, `is_owner()` only for the owner, and the four owner-only tables (`lists`, `office_points`, `retention_policy`'s writers, `audit_log` of kind `account`) call `is_owner()` (`O-IMPORT-01.R1`, `O-ATT-02.R1`, `O-AUDIT-02.R1`).",
+   "rule": "The one place the head of sales differs from the owner is written as its own predicate rather than as an exception inside a policy: `is_company_wide()` is true for both, `is_owner()` only for the owner, and the four owner-only writers (`lists`' writes, `office_points`, `retention_policy`'s writers, `audit_log` of action `account`) call `is_owner()` (`O-IMPORT-01.R1`, `O-ATT-02.R1`, `O-AUDIT-02.R1`).",
    "implements": [
     "HLD-007",
     "HLD-049",
@@ -65638,7 +65690,7 @@
   },
   {
    "id": "LLD-454",
-   "rule": "| `phone_taken` | الرقم ده مستخدم على حساب تاني | `A-SHELL-02.R3`, `A-SHELL-02.R4` |",
+   "rule": "| `phone_taken` | الرقم ده مستخدم على حساب تاني | `A-SHELL-02.R3`, `A-SHELL-02.R4` | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -66862,7 +66914,7 @@
   },
   {
    "id": "LLD-492",
-   "rule": "| Writes | one `leads` row (`logged_by = auth.uid()`, `source_*` as passed, `owner_id` per the rule below), `lead_labels`, and through `crm_assign_lead` when `p_assign_to` is set.",
+   "rule": "| Writes | one `leads` row (`logged_by = auth.uid()`, `source_*` as passed, `owner_id` per the rule below), `lead_labels`, and through `crm_assign_lead` when `p_to_seller` is set.",
    "implements": [
     "HLD-001",
     "HLD-007",
@@ -67134,7 +67186,8 @@
     "file": null,
     "symbol": "leads",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "corrected against the live signature: crm_assign_lead(p_lead_id, p_to_seller, p_kind, p_reason). There is no p_assign_to. live behaviour, not the design's intent: log_lead_owner_change writes the suppression row when a DND is set, rather than leaving that to the routing. Recorded so a later reader does not read the suppression write as a stray side effect."
   },
   {
    "id": "LLD-493",
@@ -67757,12 +67810,13 @@
     "line": "0119:130-137, 392, 476; 0105:161-165",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_verdict": "pending",
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed."
   },
   {
    "id": "LLD-497",
-   "rule": "one `audit_log` row of kind `distribution` |",
+   "rule": "one `audit_log` row whose action is `distribution` |",
    "implements": [
     "HLD-013",
     "HLD-016",
@@ -67992,8 +68046,8 @@
     "line": "470",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "The update list is owner_id, pull_count, pool_flag, pool_entered_at, pool_clock_at, private_pool_until, updated_at (470-477) and no source_* column appears in it.",
+   "code_verdict": "pending",
+   "code_note": "The update list is owner_id, pull_count, pool_flag, pool_entered_at, pool_clock_at, private_pool_until, updated_at (470-477) and no source_* column appears in it. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -68777,8 +68831,8 @@
     "read_at": "745be45"
    },
    "note": "one rule with several citations; the citations are not separate rules",
-   "code_verdict": "works",
-   "code_note": "the claim now has source; the smaller-result selection was already at 0105:140",
+   "code_verdict": "pending",
+   "code_note": "the claim now has source; the smaller-result selection was already at 0105:140 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -70022,8 +70076,8 @@
     "line": 545,
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "The per-batch rule now has a server home: refused:second_no_answer at 0119:545 (batch check at 539). The cross-batch cap is still unenforced: attempt_cap appears only in crm_settings_update (0119:1140, 1145, 1185), in no attempt path.",
+   "code_verdict": "pending",
+   "code_note": "The per-batch rule now has a server home: refused:second_no_answer at 0119:545 (batch check at 539). The cross-batch cap is still unenforced: attempt_cap appears only in crm_settings_update (0119:1140, 1145, 1185), in no attempt path. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -71800,7 +71854,7 @@
   },
   {
    "id": "LLD-538",
-   "rule": "one `audit_log` row of kind `account` with the old and new term |",
+   "rule": "one `audit_log` row whose action is `account` with the old and new term |",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -73261,8 +73315,8 @@
     "line": 583,
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "crm_pool_sweep(p_limit int default 500) at 0119:583: pg_try_advisory_lock at 596, one set-based pass ordered by private_pool_until at 606-608, returns {scanned,released,skipped} at 633. A second run finds nothing, exactly as the rule says.",
+   "code_verdict": "pending",
+   "code_note": "crm_pool_sweep(p_limit int default 500) at 0119:583: pg_try_advisory_lock at 596, one set-based pass ordered by private_pool_until at 606-608, returns {scanned,released,skipped} at 633. A second run finds nothing, exactly as the rule says. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -73804,7 +73858,7 @@
   },
   {
    "id": "LLD-556",
-   "rule": "| Returns | `{read, added, dup_in_file, dup_in_db, bad_number, blocked, lead_ids}` where the five categories add to `read` |",
+   "rule": "| Returns | `{read, added, dup_in_file, dup_in_db, bad_number, blocked, lead_ids}` where the five categories add to `read` | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-001",
     "HLD-007",
@@ -73958,8 +74012,8 @@
     "line": "875",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "A duplicate in the file is tested at 875 before a bad number at 882, so a row that is both counts once as the duplicate.",
+   "code_verdict": "pending",
+   "code_note": "A duplicate in the file is tested at 875 before a bad number at 882, so a row that is both counts once as the duplicate. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -74067,7 +74121,7 @@
   },
   {
    "id": "LLD-561",
-   "rule": "Both are thin: scope check, then `crm_claim_leads` (or `crm_release_lead` per lead when `p_to_seller` is null), then one `audit_log` row of kind `distribution` carrying `from`, `to`, the count and the reason.",
+   "rule": "Both are thin: scope check, then `crm_claim_leads` (or `crm_release_lead` per lead when there is no target seller), then one `audit_log` row whose action is `distribution` carrying `from`, `to`, the count and the reason.",
    "implements": [
     "HLD-013",
     "HLD-016",
@@ -74123,7 +74177,8 @@
     "file": null,
     "symbol": "crm_claim_leads",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "corrected against the live signature: crm_release_lead(p_lead_id, p_kind, p_reason) takes no target-seller parameter, so the condition cannot name one. crm_claim_leads is not in the live catalogue at all."
   },
   {
    "id": "LLD-562",
@@ -74172,8 +74227,8 @@
     "read_at": "745be45"
    },
    "note": "one rule with several citations; the citations are not separate rules",
-   "code_verdict": "works",
-   "code_note": "Both are thin: scope check, then crm_claim_leads (or crm_release_lead per lead when p_to_seller is null, 954-959), then the distribution row inside crm_claim_leads; neither opens or commits a transaction (935-1005). crm_route_leads still has no body in the repo, only a mention at 417.",
+   "code_verdict": "pending",
+   "code_note": "Both are thin: scope check, then crm_claim_leads (or crm_release_lead per lead when p_to_seller is null, 954-959), then the distribution row inside crm_claim_leads; neither opens or commits a transaction (935-1005). crm_route_leads still has no body in the repo, only a mention at 417. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -74414,7 +74469,7 @@
   },
   {
    "id": "LLD-566",
-   "rule": "Both write one `audit_log` row of kind `settings` with the old and new value, and both refuse `refused:not_my_team` and `refused:not_yours` (`O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4`, `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `O-AUDIT-05.R1`).",
+   "rule": "Both write one `audit_log` row whose action is `settings` with the old and new value, and both refuse `refused:not_my_team` and `refused:not_yours` (`O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4`, `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `O-AUDIT-05.R1`).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -74545,7 +74600,7 @@
   },
   {
    "id": "LLD-568",
-   "rule": "| Writes | the patched columns, one `audit_log` row of kind `settings` per changed column with old and new, and, when `batch_size` changes, nothing else, because an open batch keeps its own size |",
+   "rule": "| Writes | the patched columns, one `audit_log` row whose action is `settings` per changed column with old and new, and, when `batch_size` changes, nothing else, because an open batch keeps its own size |",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -74756,8 +74811,8 @@
     "line": "1225",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "refusal raised at 1242; client message map at crm-intake.js:317",
+   "code_verdict": "pending",
+   "code_note": "refusal raised at 1242; client message map at crm-intake.js:317 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -74788,8 +74843,8 @@
     "line": "1289, 1699, 1903, 2029, 2159",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "Two separate arithmetic homes with different definitions (crm-admin: leads/answered/fu; crm-report: pulled/called/follow/late). The rule is the opposite of what the code does. RE-CHECKED at 745be45: the six readers exist (1289, 1699, 1903, 2029, 2159); crm-admin.js:336-339 probes them, crm-report.js:597-712 still computes its own.",
+   "code_verdict": "pending",
+   "code_note": "Two separate arithmetic homes with different definitions (crm-admin: leads/answered/fu; crm-report: pulled/called/follow/late). The rule is the opposite of what the code does. RE-CHECKED at 745be45: the six readers exist (1289, 1699, 1903, 2029, 2159); crm-admin.js:336-339 probes them, crm-report.js:597-712 still computes its own. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -74981,9 +75036,10 @@
     "line": "3060, 128, 2862",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
+   "code_verdict": "pending",
    "code_gap": "crm_lead_result_routing keeps the old 'not_allowed' text by the owner's decision at 0122:107-109",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed."
   },
   {
    "id": "LLD-581",
@@ -75041,8 +75097,8 @@
     "line": "1777-1809",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "Zero-filled rows for every seller in scope with the active flag: correct here. crm-admin.js:546-631 builds rows only from activity, so an empty scope there is a missing row. RE-CHECKED at 745be45: crm_kpi_seller rows built from people over every seller in scope, zero subselects.",
+   "code_verdict": "pending",
+   "code_note": "Zero-filled rows for every seller in scope with the active flag: correct here. crm-admin.js:546-631 builds rows only from activity, so an empty scope there is a missing row. RE-CHECKED at 745be45: crm_kpi_seller rows built from people over every seller in scope, zero subselects. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -76107,8 +76163,8 @@
     "line": "1289",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "No such function in sql/ or migrations/, and no client reader with that role: each manager screen queries leads/lead_state/meetings directly. RE-CHECKED at 745be45: crm_lead_page (tabs at 1340-1404).",
+   "code_verdict": "pending",
+   "code_note": "No such function in sql/ or migrations/, and no client reader with that role: each manager screen queries leads/lead_state/meetings directly. RE-CHECKED at 745be45: crm_lead_page (tabs at 1340-1404). pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -77140,7 +77196,7 @@
   },
   {
    "id": "LLD-615",
-   "rule": "`is_team_lead()` and `p_id` in the caller's team for `team`; `refused:not_yours` otherwise |",
+   "rule": "`is_team_lead()` and the lead in the caller's team for `team`; `refused:not_yours` otherwise |",
    "implements": [
     "HLD-001",
     "HLD-005",
@@ -77391,7 +77447,8 @@
     "symbol": "is_team_lead",
     "read_at": "745be45"
    },
-   "note": "one rule with several citations; the citations are not separate rules"
+   "note": "one rule with several citations; the citations are not separate rules",
+   "code_note": "corrected against the live signature: is_team_lead() takes no arguments, so p_id is not one of its parameters."
   },
   {
    "id": "LLD-616",
@@ -77801,8 +77858,8 @@
     "line": "1699",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "crm_kpi_seller is named as an RPC to try and probed at 350-362; the function is absent, so LOCAL.kpi answers. RE-CHECKED at 745be45: crm_kpi_seller.",
+   "code_verdict": "pending",
+   "code_note": "crm_kpi_seller is named as an RPC to try and probed at 350-362; the function is absent, so LOCAL.kpi answers. RE-CHECKED at 745be45: crm_kpi_seller. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -77822,8 +77879,8 @@
     "line": "1748, 1777-1809",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "One row per seller in scope, zeros when idle, on the team screen only. RE-CHECKED at 745be45: crm_kpi_seller rows and state.",
+   "code_verdict": "pending",
+   "code_note": "One row per seller in scope, zeros when idle, on the team screen only. RE-CHECKED at 745be45: crm_kpi_seller rows and state. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -77860,8 +77917,8 @@
     "line": "1748",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "«موقوف» chip with the period's numbers, team screen. crm-admin.js:778 prints the company table with no state mark. RE-CHECKED at 745be45: row carries state active/inactive; the mark renders at crm-report.js:988 only.",
+   "code_verdict": "pending",
+   "code_note": "«موقوف» chip with the period's numbers, team screen. crm-admin.js:778 prints the company table with no state mark. RE-CHECKED at 745be45: row carries state active/inactive; the mark renders at crm-report.js:988 only. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -79176,8 +79233,8 @@
     "line": "1903, 1925-1938",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "Distinct company total computed in LOCAL.kpi; crm_kpi_company absent. RE-CHECKED at 745be45: crm_kpi_company distinct company row.",
+   "code_verdict": "pending",
+   "code_note": "Distinct company total computed in LOCAL.kpi; crm_kpi_company absent. RE-CHECKED at 745be45: crm_kpi_company distinct company row. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -80657,8 +80714,8 @@
     "line": "2159, 2206-2216",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "The mix counts lead_state rows by current status for the company, not attempts per seller. Nothing counts attempt outcomes per seller. RE-CHECKED at 745be45: crm_kpi_mix, attempts per seller by outcome, voided excluded.",
+   "code_verdict": "pending",
+   "code_note": "The mix counts lead_state rows by current status for the company, not attempts per seller. Nothing counts attempt outcomes per seller. RE-CHECKED at 745be45: crm_kpi_mix, attempts per seller by outcome, voided excluded. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -81254,8 +81311,8 @@
     "line": "1485",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "The design's data reader now exists with p_filters, p_sort, p_dir, p_cursor and p_limit; the screen that shows the table is app.js drawData (4156) and still reads the table through PostgREST (4286) rather than calling it.",
+   "code_verdict": "pending",
+   "code_note": "The design's data reader now exists with p_filters, p_sort, p_dir, p_cursor and p_limit; the screen that shows the table is app.js drawData (4156) and still reads the table through PostgREST (4286) rather than calling it. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -82259,11 +82316,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "drawLogs, #screen-audit, loadLog",
-    "line": "1252",
-    "read_at": "745be45"
+    "line": "1292",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "Four kinds, one reader each, with settings through crm_settings_log (1321); the audience scoping the rule names is now also in crm_audit_page (0119:2630).",
+   "code_note": "Four kinds, one reader each, with settings through crm_settings_log (1321); the audience scoping the rule names is now also in crm_audit_page (0119:2630). re-anchored at 0705: the earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -82937,8 +82995,8 @@
     "line": "2326",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "five cases with count and filter at 2377-2414; crm-admin.js:487 still derives them in JS and no screen calls the RPC",
+   "code_verdict": "pending",
+   "code_note": "five cases with count and filter at 2377-2414; crm-admin.js:487 still derives them in JS and no screen calls the RPC pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -84071,8 +84129,8 @@
     "line": "2429, 2459",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "Membership by lead_labels, so a campaign's numbers do not move when a lead is handed over: the attribution rule holds. crm_campaign_report is absent. RE-CHECKED at 745be45: crm_campaign_report, attributed by source_campaign_id.",
+   "code_verdict": "pending",
+   "code_note": "Membership by lead_labels, so a campaign's numbers do not move when a lead is handed over: the attribution rule holds. crm_campaign_report is absent. RE-CHECKED at 745be45: crm_campaign_report, attributed by source_campaign_id. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -85127,8 +85185,8 @@
     "line": "2799",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "source in repo, pending deploy",
+   "code_verdict": "pending",
+   "code_note": "source in repo, pending deploy pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-ops-745be45-5f723aa9"
   },
@@ -85176,7 +85234,7 @@
   },
   {
    "id": "LLD-681",
-   "rule": "`p_kind` is one of `save`, `pull`, `close`, `export`, `import`, `job`, `screen`, and `p_context` carries the facts: the screen, the lead id and the refusal code.",
+   "rule": "`p_kind` is one of `save`, `pull`, `close`, `export`, `import`, `job`, `screen`, and `p_context` carries the facts: the screen, the lead id and the refusal code. The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-007",
     "HLD-008",
@@ -86391,9 +86449,10 @@
     "line": "0119:2841-2844, 2895-2899; crm-admin.js:697",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
+   "code_verdict": "pending",
    "code_gap": "nothing reads a team's target as the team lead's row; crm-admin.js:697 reads every target row for the month",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed."
   },
   {
    "id": "LLD-685",
@@ -86479,8 +86538,8 @@
     "line": "2928",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "same function as LLD-333",
+   "code_verdict": "pending",
+   "code_note": "same function as LLD-333 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -86893,13 +86952,14 @@
     "line": "3048-3101 (write at 3088-3090)",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
+   "code_verdict": "pending",
    "code_gap": "no screen calls it: grep of app.js and every crm-*.js for crm_account_delete returns nothing",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed."
   },
   {
    "id": "LLD-692",
-   "rule": "through `crm_release_lead` for each owned lead; one `audit_log` row of kind `account` |",
+   "rule": "through `crm_release_lead` for each owned lead; one `audit_log` row whose action is `account` |",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -87047,8 +87107,8 @@
     "line": "3048",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "sets deleted_at and active=false and keeps the row so batches, roleplays and audit keep the name; the users screen still calls the edge function's delete (crm-people.js:754) instead, so the rule is not reached from the screen.",
+   "code_verdict": "pending",
+   "code_note": "sets deleted_at and active=false and keeps the row so batches, roleplays and audit keep the name; the users screen still calls the edge function's delete (crm-people.js:754) instead, so the rule is not reached from the screen. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "users-att-map-fb031c24"
   },
@@ -88201,7 +88261,7 @@
    ],
    "code": null,
    "code_verdict": "unverified",
-   "code_note": "moved out of nothing on the build report and the user's own observation: closed deals shipped in build 0711 and painted a real sale for the head of sales. My copy of crm-deals.js is 0705 and still says in its own header that the deal screens do not ship, so I cannot point at the statement yet. Send crm-deals.js at 0711 and this becomes works with a pointer.",
+   "code_note": "moved out of nothing on the build report and the user's own observation, but not to works yet. crm-deals.js at 0712 (md5 cf6f99a5d92d7bf15e86094eba37b218) has TABS = [['bc','برودكاست']] and nothing else, and its own header says the hand-entered deal and a flat knowledge list are deliberately absent until a requirement and a design section exist. So if closed deals shipped in 0711 and painted a sale for the head of sales, the screen is not in crm-deals.js: name the file it was seen in, or send crm-deals-resale.js at 0712, and this closes with a pointer.",
    "code_source": "map-deals-resale-ee20b0f1"
   },
   {
@@ -88240,15 +88300,14 @@
     "O-DIST-04.R1"
    ],
    "code": {
-    "file": "app.js",
-    "symbol": "drawDist",
-    "line": "9631",
-    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
-    "moved_from": "745be45:9587",
-    "match": "exact-moved"
+    "file": "crm-intake-8ada7c37.js",
+    "symbol": "renderDist (the designed screen); the owner's tab still opens app.js drawDist",
+    "line": "1250; app.js 7770",
+    "read_at": "crm-intake-8ada7c37.js (build 20261230-0718, md5 36f86bfccc02ae0012c7ae1e5f2bfa1f)",
+    "match": "statement"
    },
-   "code_verdict": "works",
-   "code_note": "the owner's rail tab 'dist' (753) paints the distribution screen; crm-intake.js:2162 adds the pipeline sub-tab for the team lead and the head",
+   "code_verdict": "partial",
+   "code_note": "The owner's distribution tab exists (app.js 730) and opens drawDist, which the design's X11 bucket rule rules out. The pipeline sub-tab the row names does not exist: LEAD_SUBS at app.js 746 has seven entries and none is distribution. The designed screen is the intake view at 1250 and its only door today is tools then الاستقبال والتوزيع then التوزيع, which the design does not name. See surface_pairs.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -88346,11 +88405,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "renderLogs (data sub-tab), drawLogs",
-    "line": "1252",
-    "read_at": "745be45"
+    "line": "1471",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "The module's public-surface comment names it as a data sub-tab and it renders #screen-audit with the four kinds (1266, 1269-1270).",
+   "code_note": "The module's public-surface comment names it as a data sub-tab and it renders #screen-audit with the four kinds (1266, 1269-1270). re-anchored at 0705: the earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -88395,12 +88455,13 @@
    ],
    "code": {
     "file": "crm-freelancers.js",
-    "symbol": "injectDataEntry",
-    "line": "686",
-    "read_at": "745be45"
+    "symbol": "the data sub-tab strip",
+    "line": "482",
+    "read_at": "build 20261230-0705 (crm-freelancers.js md5 31947360)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "the data sub-tab data-sub=\"freelancers\" at 651, on its own strip above the data table",
+   "code_note": "the strip is mounted as data-sub=\"freelancers\" at 482 on the data screen's own sub-tab row, which is what the row asks for. The earlier note pointed at 651, a line from a different revision.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -88442,11 +88503,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "drawAttendance",
-    "line": "972",
-    "read_at": "745be45"
+    "line": "965",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "the attendance tab carries the log, the last movement, the office points and the work hours (mounted at :358, wired by app.js:7584); company settings are not on this tab, the batch size sits at app.js:6846.",
+   "code_note": "the attendance tab carries the log, the last movement, the office points and the work hours (mounted at :358, wired by app.js:7584); company settings are not on this tab, the batch size sits at app.js:6846. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -88477,13 +88539,14 @@
     "O-KPI-06.R2"
    ],
    "code": {
-    "file": "crm-admin.js",
-    "symbol": "targetsCard inside drawKpi",
-    "line": "701 / 781",
-    "read_at": "745be45"
+    "file": "crm-admin-2d3538cd.js",
+    "symbol": "targetsCard",
+    "line": "754-790",
+    "read_at": "crm-admin-2d3538cd.js (md5 cc4d2874ed477b582972e4f5cd250d5b)",
+    "match": "statement"
    },
    "code_verdict": "partial",
-   "code_note": "Targets are a kpi sub-tab. The two-period comparison is not built.",
+   "code_note": "Targets are a card in the admin kpi view and the two-period comparison is compareCard at 909-970, so both halves of the row now exist. The card writes the targets table directly at 806-808 and never calls crm_target_upsert, which is defined only in 0119 and not live: the designed writer and its audit row are pending, the screen is not.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -88893,7 +88956,7 @@
   },
   {
    "id": "LLD-734",
-   "rule": "| My account (`#screen-account`) | card > name, phone, email, save | `profiles` | save calls `crm_update_my_contact` | n/a | `err.phone_taken` shows الرقم ده مستخدم على حساب تاني (`A-SHELL-02.R3`, `A-SHELL-02.R4`) |",
+   "rule": "| My account (`#screen-account`) | card > name, phone, email, save | `profiles` | save calls `crm_update_my_contact` | n/a | `err.phone_taken` shows الرقم ده مستخدم على حساب تاني (`A-SHELL-02.R3`, `A-SHELL-02.R4`) | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -89683,7 +89746,7 @@
     "match": "exact-moved"
    },
    "code_verdict": "works",
-   "code_note": "Two states on the row (data-chip=\"cil\", 'ok' when sent_at). «CIL اتبعت» is the sent button at 1581, handler at 2525.",
+   "code_note": "Two states on the row (data-chip=\"cil\", 'ok' when sent_at). «CIL اتبعت» is the sent button at 1581, handler at 2525. the chip carries both data-chip=\"cil\" and data-testid=\"row-chip-cil\" (app.js 1860 at 0719), so a case can use either and the testid is the one that survives a class or id change.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -90741,8 +90804,8 @@
     "line": "420",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "one statement writes owner_id for the whole set, so no lead can end with two owners; crm_reassign at 969 only takes leads held by the from-seller (994)",
+   "code_verdict": "pending",
+   "code_note": "one statement writes owner_id for the whole set, so no lead can end with two owners; crm_reassign at 969 only takes leads held by the from-seller (994) pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -90894,9 +90957,15 @@
    "serves": [
     "O-KPI-06.R2"
    ],
-   "code": null,
-   "code_verdict": "nothing",
-   "code_note": "No comparison of two periods, two teams or two sellers anywhere in app.js or the crm-*.js modules.",
+   "code": {
+    "file": "crm-admin-2d3538cd.js",
+    "symbol": "compareCard/paintCompare",
+    "line": "909-970",
+    "read_at": "crm-admin-2d3538cd.js (md5 cc4d2874ed477b582972e4f5cd250d5b)",
+    "match": "statement"
+   },
+   "code_verdict": "works",
+   "code_note": "Two months, and a seller on each side against the company, side by side with the change and the percent at 948-963. Both sides read through the same figure('kpi') call at 942-943, which is what the rule asks: one metric definition on both sides. The verdict this row carried, nothing, was wrong against this file.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -91422,7 +91491,7 @@
   },
   {
    "id": "LLD-821",
-   "rule": "| «افتح» | the panel in `read` mode (5.9) | nothing |",
+   "rule": "| «افتح» | the panel in `read` mode (5.9) | nothing | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-001",
     "HLD-007",
@@ -92223,7 +92292,7 @@
   },
   {
    "id": "LLD-829",
-   "rule": "| «افتح» | the panel in `read` mode | nothing |",
+   "rule": "| «افتح» | the panel in `read` mode | nothing | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-001",
     "HLD-007",
@@ -92777,8 +92846,8 @@
     "line": "359-360, 447-448, 988-990",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "The picker is scoped to the caller's team, so a team lead can only name their own sellers. A forced write from outside the team is not refused. RE-CHECKED at 745be45: crm_claim_leads / crm_assign_lead / crm_reassign refuse not_my_team for a team lead.",
+   "code_verdict": "pending",
+   "code_note": "The picker is scoped to the caller's team, so a team lead can only name their own sellers. A forced write from outside the team is not refused. RE-CHECKED at 745be45: crm_claim_leads / crm_assign_lead / crm_reassign refuse not_my_team for a team lead. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -93221,7 +93290,7 @@
   },
   {
    "id": "LLD-844",
-   "rule": "| Save a changed result, date or note | `crm_save_result` with the lead's own fields and `p_expected_updated_at` | `lead_state`, one attempt, the pool clock, `lead_events`.",
+   "rule": "| Save a changed result, date or note | `crm_save_result` with the lead's own fields | `lead_state`, one attempt, the pool clock, `lead_events`.",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -93251,11 +93320,12 @@
     "file": null,
     "symbol": "crm_save_result",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "corrected against the live signature: crm_save_result takes the lead's fields and no p_expected_updated_at, so the stale-save guard the requirement asks for is not in the function. That is a code gap, not a naming one. live behaviour, not the design's intent: log_lead_state_change also writes next_action_at and updated_at on the lead on every state change, so a state update touches a second table. Recorded so a later reader does not read the second write as a defect."
   },
   {
    "id": "LLD-845",
-   "rule": "| «افتح» | the panel in `read` mode for a team lead, `edit` for the other two | nothing |",
+   "rule": "| «افتح» | the panel in `read` mode for a team lead, `edit` for the other two | nothing | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-001",
     "HLD-007",
@@ -94200,11 +94270,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "savePass",
-    "line": "721",
-    "read_at": "745be45"
+    "line": "728",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "password set through the admin-users edge function; the phone is savePhone at :697 with the taken-number refusal naming the other account at :705.",
+   "code_note": "password set through the admin-users edge function; the phone is savePhone at :697 with the taken-number refusal naming the other account at :705. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -94222,11 +94293,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "orgChartHtml",
-    "line": "813",
-    "read_at": "745be45"
+    "line": "820",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "every user drawn under their manager; wireOrg at :854 and setMgr at :875 save a dragged manager to profiles.team_lead_id with a loop refusal at :869-870.",
+   "code_note": "every user drawn under their manager; wireOrg at :854 and setMgr at :875 save a dragged manager to profiles.team_lead_id with a loop refusal at :869-870. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -94459,7 +94531,8 @@
     "file": null,
     "symbol": "meeting",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "the six fields are all in the box at 1906-1918 (approach m-app, developer m-dev, project m-proj, place m-place, direct sales m-ds, feedback m-fb), but they are flat: the three labelled rows are not built. A-UI-05.R1 requires exactly that grouping, in that order, and D8 names the three rows, so this is a screen to build rather than a rule that over-specifies. One correction to the selector when it is built: [data-row] already means the lead row's index (app.js 1748), so the rows inside the meeting box should carry their own attribute, data-mrow, and the rule should name that."
   },
   {
    "id": "LLD-881",
@@ -96194,15 +96267,14 @@
     "O-DIST-01.R1"
    ],
    "code": {
-    "file": "app.js",
-    "symbol": "drawDist",
-    "line": "9647",
-    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
-    "moved_from": "745be45:9603",
-    "match": "exact-moved"
+    "file": "crm-intake-8ada7c37.js",
+    "symbol": "renderDist bucketOf/buckets/bucketTabs",
+    "line": "1281-1316",
+    "read_at": "crm-intake-8ada7c37.js (build 20261230-0718, md5 36f86bfccc02ae0012c7ae1e5f2bfa1f)",
+    "match": "statement"
    },
    "code_verdict": "works",
-   "code_note": "data-t=\"selected-count\" at 9603, «اختار الكل» ticking the visible bucket at 9610, per-bucket counts at 9690",
+   "code_note": "Source buckets in the designed screen: one per list, one per campaign label, «إدخال يدوي», «رجع من البول» at 1281-1300, each with its count and «اختار الكل» at 1379-1385. app.js drawDist keys its buckets by lifecycle state instead (10029), which X11 rules out; recorded in surface_pairs. The cooling line the row names is absent from both surfaces.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -96306,8 +96378,8 @@
     "read_at": "745be45"
    },
    "was": "A seller at or over the cap receives nothing from any path.",
-   "code_verdict": "works",
-   "code_note": "over_cap refused once against the target before any write, in the one function distribution and reassignment call",
+   "code_verdict": "pending",
+   "code_note": "over_cap refused once against the target before any write, in the one function distribution and reassignment call pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -96415,8 +96487,8 @@
     "line": "448",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "refused:not_my_team when a team lead targets outside their team; the screen renders the code at crm-intake.js:315",
+   "code_verdict": "pending",
+   "code_note": "refused:not_my_team when a team lead targets outside their team; the screen renders the code at crm-intake.js:315 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -96844,13 +96916,14 @@
     "O-KPI-01.R1"
    ],
    "code": {
-    "file": "crm-report.js",
-    "symbol": "rangeSince",
-    "line": "972-976",
-    "read_at": "745be45"
+    "file": "crm-report.js, crm-admin.js",
+    "symbol": "rangeSince / rangeBounds",
+    "line": "991-1001, crm-admin 228-233",
+    "read_at": "build 20261230-0705 (crm-report.js md5 b0b19efe; crm-admin.js md5 2d3538cd)",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
-   "code_note": "daysAgo(7) is exactly 168 hours before now, so the rule holds on the team screen; crm-admin.js:229-230 counts calendar days, so it does not on the KPI screen.",
+   "code_verdict": "works",
+   "code_note": "both screens now count the same way. crm-report's rangeSince returns daysAgo(7) at 993, 168 hours back, and crm-admin's rangeBounds returns Date.now() - 7*86400000 at 232 with its own comment recording that it used to count calendar days. The requirement says the windows count back from now rather than from a calendar week, and both do. The earlier note said crm-admin still counted calendar days at 229-230; that was true of a revision before 0705.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -96874,8 +96947,8 @@
     "line": "1816, 1940, 2099, 2213",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "voided_at is null in both readers (crm-report.js:294). The SQL functions the rule is about do not exist. RE-CHECKED at 745be45: voided_at is null in every reader; the predicate is voided_at, not the voided flag, because attempts.voided is not live (0120 header).",
+   "code_verdict": "pending",
+   "code_note": "voided_at is null in both readers (crm-report.js:294). The SQL functions the rule is about do not exist. RE-CHECKED at 745be45: voided_at is null in every reader; the predicate is voided_at, not the voided flag, because attempts.voided is not live (0120 header). pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -96907,8 +96980,8 @@
     "line": "1925-1938, 1839-1877",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "Company figure is a distinct set, seller rows are a separate table, never summed. The company cell is not labelled as distinct, which the rule asks for. RE-CHECKED at 745be45: crm_kpi_company distinct row, separate from the seller rows.",
+   "code_verdict": "pending",
+   "code_note": "Company figure is a distinct set, seller rows are a separate table, never summed. The company cell is not labelled as distinct, which the rule asks for. RE-CHECKED at 745be45: crm_kpi_company distinct row, separate from the seller rows. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -96928,8 +97001,8 @@
     "line": "2029, 2079-2100",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "Each rate is pct(numerator, denominator) from the one range being shown. RE-CHECKED at 745be45: crm_kpi_funnel counts from one range.",
+   "code_verdict": "pending",
+   "code_note": "Each rate is pct(numerator, denominator) from the one range being shown. RE-CHECKED at 745be45: crm_kpi_funnel counts from one range. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -96985,7 +97058,7 @@
   },
   {
    "id": "LLD-961",
-   "rule": "| `A-AUTH-01.R1` | `#username`, `#password`, `#login-form` | submit with a valid pair | `#login` hidden, `#screen-pipeline` visible |",
+   "rule": "| `A-AUTH-01.R1` | `[data-testid=\"login-user\"]`, `[data-testid=\"login-pass\"]`, `#login-form` | submit with a valid pair | `#screen-login` hidden, `#screen-pipeline` visible | The app's own field ids are `#username` and `#password`; the testids sit on those same inputs, so a case never names an id the app may rename.",
    "implements": [
     "HLD-013",
     "HLD-041",
@@ -97007,7 +97080,8 @@
     "match": "exact"
    },
    "code_verdict": "works",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "the login card is #screen-login, because show() maps login to screen-login at app.js 131; the form is #login-form and the message line #login-msg. #login never existed, and a helper waiting on it found null on a page that was working. The build adds data-testid login-user and login-pass to the two inputs and leaves the ids alone."
   },
   {
    "id": "LLD-962",
@@ -97032,7 +97106,7 @@
   },
   {
    "id": "LLD-963",
-   "rule": "| `A-AUTH-02.R1` | `#login-msg` | submit an unknown username, then a wrong password | both `data-code=\"err.login_failed\"`, `#login` still visible |",
+   "rule": "| `A-AUTH-02.R1` | `#login-msg` | submit an unknown username, then a wrong password | both `data-code=\"err.login_failed\"`, `#screen-login` still visible |",
    "implements": [
     "HLD-053",
     "HLD-140",
@@ -97073,7 +97147,7 @@
   },
   {
    "id": "LLD-965",
-   "rule": "| `A-AUTH-03.R1` | `[data-act=\"logout\"]` | click | `#login` visible, `#seller` hidden, session null |",
+   "rule": "| `A-AUTH-03.R1` | `[data-act=\"logout\"]` | click | `#screen-login` visible, `#seller` hidden, session null |",
    "implements": [
     "HLD-059",
     "HLD-185"
@@ -97234,7 +97308,7 @@
   },
   {
    "id": "LLD-972",
-   "rule": "| `A-AUTH-07.R1` | `#screen-pipeline` | reload with a live session | no `#login` at any frame |",
+   "rule": "| `A-AUTH-07.R1` | `#screen-pipeline` | reload with a live session | no `#screen-login` at any frame |",
    "implements": [
     "HLD-041",
     "HLD-056",
@@ -97454,7 +97528,7 @@
   },
   {
    "id": "LLD-980",
-   "rule": "| `A-SHELL-02.R3`, `A-SHELL-02.R4` | `#screen-account [data-f=\"phone\"]`, `[data-act=\"save\"]` | save a phone another account holds | `data-code=\"err.phone_taken\"`, `db.profiles` unchanged |",
+   "rule": "| `A-SHELL-02.R3`, `A-SHELL-02.R4` | `#screen-account [data-f=\"phone\"]`, `[data-act=\"save\"]` | save a phone another account holds | `data-code=\"err.phone_taken\"`, `db.profiles` unchanged | The account panel's fields are #ma-phone, #ma-email and #ma-save (app.js 382, 384, 391).",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -97514,7 +97588,8 @@
     "read_at": "745be45"
    },
    "code_verdict": "works",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "The control exists: two buttons in the avatar menu, #ma-theme-light at 383 and #ma-theme-dark at 384, bound at 393-394 to setTheme, which writes crm_theme and the html[data-theme] attribute (350-365). A grep for a caller of setTheme finds them; a grep of index.html alone does not, which is how the control looked absent."
   },
   {
    "id": "LLD-983",
@@ -97824,7 +97899,7 @@
   },
   {
    "id": "LLD-996",
-   "rule": "| `A-UI-05.R1` | `[data-box=\"meeting\"] [data-row]` | open a held meeting | three labelled rows in order who, what, the outcome, feedback last |",
+   "rule": "| `A-UI-05.R1` | `[data-box=\"meeting\"] [data-mrow]` | open a held meeting | three labelled rows in order who, what, the outcome, feedback last |",
    "implements": [
     "HLD-008",
     "HLD-087",
@@ -97846,7 +97921,8 @@
    },
    "code_verdict": "partial",
    "code_gap": "it is one fieldset of labelled inputs (approach, developer, project, place, direct sales, feedback), not three rows who / what / outcome with the feedback last",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "the six fields are all in the box at 1906-1918 (approach m-app, developer m-dev, project m-proj, place m-place, direct sales m-ds, feedback m-fb), but they are flat: the three labelled rows are not built. A-UI-05.R1 requires exactly that grouping, in that order, and D8 names the three rows, so this is a screen to build rather than a rule that over-specifies. One correction to the selector when it is built: [data-row] already means the lead row's index (app.js 1748), so the rows inside the meeting box should carry their own attribute, data-mrow, and the rule should name that."
   },
   {
    "id": "LLD-997",
@@ -98248,7 +98324,7 @@
   },
   {
    "id": "LLD-1011",
-   "rule": "| `S-PIPE-05.R2` | `[data-chip=\"cil\"]` | before and after «CIL اتبعت» | unmarked then marked |",
+   "rule": "| `S-PIPE-05.R2` | `[data-chip=\"cil\"]`, `[data-testid=\"row-chip-cil\"]` | before and after «CIL اتبعت» | unmarked then marked |",
    "implements": [
     "HLD-195",
     "HLD-196",
@@ -98267,7 +98343,7 @@
     "match": "exact-moved"
    },
    "code_verdict": "works",
-   "code_note": "Chip at 1741, «CIL اتبعت» at 1581 writing sent_at through lead_cil at 2525-2545.",
+   "code_note": "Chip at 1741, «CIL اتبعت» at 1581 writing sent_at through lead_cil at 2525-2545. the chip carries both data-chip=\"cil\" and data-testid=\"row-chip-cil\" (app.js 1860 at 0719), so a case can use either and the testid is the one that survives a class or id change.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -98822,8 +98898,8 @@
     "line": 248,
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "The server now raises refused:dup_phone at 0119:248 (and checks suppression). The client half is unchanged: app.js:8774 prints its own sentence and sets no data-code, so the test row's data-code=\"err.dup_phone\" is still not produced.",
+   "code_verdict": "pending",
+   "code_note": "The server now raises refused:dup_phone at 0119:248 (and checks suppression). The client half is unchanged: app.js:8774 prints its own sentence and sets no data-code, so the test row's data-code=\"err.dup_phone\" is still not produced. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -99216,8 +99292,8 @@
     "line": 388,
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "pull (0105:163), crm_claim_leads (0119:472) and crm_assign_lead (0119:388) each +1; crm_distribute (0119:935) and crm_reassign (0119:969) contain no pull_count write of their own, so 'each of the three' is still two of three.",
+   "code_verdict": "pending",
+   "code_note": "pull (0105:163), crm_claim_leads (0119:472) and crm_assign_lead (0119:388) each +1; crm_distribute (0119:935) and crm_reassign (0119:969) contain no pull_count write of their own, so 'each of the three' is still two of three. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -99367,8 +99443,8 @@
     "line": 328,
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "assign (0119:328, write at 386-397) and claim (0119:420, write at 469-480) each set one owner, pull_count+1, pool_flag=false, pool_entered_at null, pool_clock_at now, private_pool_until; distribute (0119:935) and reassign (0119:969) cover the rest. No path writes source_text/source_seller_id/source_campaign_id.",
+   "code_verdict": "pending",
+   "code_note": "assign (0119:328, write at 386-397) and claim (0119:420, write at 469-480) each set one owner, pull_count+1, pool_flag=false, pool_entered_at null, pool_clock_at now, private_pool_until; distribute (0119:935) and reassign (0119:969) cover the rest. No path writes source_text/source_seller_id/source_campaign_id. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -99469,8 +99545,8 @@
     "line": 583,
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "The sweep exists (0119:583) and private_pool_until is set at assignment (0119:392, 0119:476) and cleared on release (0119:137). The callback half is missing: nothing moves private_pool_until to a callback time, so 'a callback 3 weeks out keeps it owned' is not implemented anywhere.",
+   "code_verdict": "pending",
+   "code_note": "The sweep exists (0119:583) and private_pool_until is set at assignment (0119:392, 0119:476) and cleared on release (0119:137). The callback half is missing: nothing moves private_pool_until to a callback time, so 'a callback 3 weeks out keeps it owned' is not implemented anywhere. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -100057,7 +100133,7 @@
   },
   {
    "id": "LLD-1076",
-   "rule": "| `S-LEAD-12.R3`, `S-LEAD-12.R4` | `[data-act=\"cil-sent\"]`, `[data-chip=\"cil\"]` | tick yes, upload a photo, send | mail text offered, photo in the `cil` bucket, chip marked |",
+   "rule": "| `S-LEAD-12.R3`, `S-LEAD-12.R4` | `[data-act=\"cil-sent\"]`, `[data-chip=\"cil\"]`, `[data-testid=\"row-chip-cil\"]` | tick yes, upload a photo, send | mail text offered, photo in the `cil` bucket, chip marked |",
    "implements": [
     "HLD-046",
     "HLD-195",
@@ -100072,7 +100148,8 @@
     "file": null,
     "symbol": "cil",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "the chip carries both data-chip=\"cil\" and data-testid=\"row-chip-cil\" (app.js 1860 at 0719), so a case can use either and the testid is the one that survives a class or id change."
   },
   {
    "id": "LLD-1077",
@@ -101435,13 +101512,14 @@
     "S-RESALE-04.R1"
    ],
    "code": {
-    "file": "crm-deals.js",
-    "symbol": "paintRequests",
-    "line": "408",
-    "read_at": "745be45"
+    "file": "crm-intake.js",
+    "symbol": "the waiting list and the decide handler",
+    "line": "1979, 1968",
+    "read_at": "build 20261230-0718 (crm-intake.js md5 36f86bfccc02ae0012c7ae1e5f2bfa1f, index.html md5 d8747695017a65b06eb92536c06ca794)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "reqListHtml writes data-list=waiting (399), the decide handler is at 421, and crm_decide_request now has source at 0119:640",
+   "code_note": "read at 0718: the waiting list is data-list=\"waiting\" at 1979 and the decide buttons carry data-act=\"decide\" at 1968-1969, wired to the handler that removes the row from waiting and stamps the author and time.",
    "deploy": "deployed",
    "code_source": "map-deals-resale-ee20b0f1"
   },
@@ -101499,7 +101577,7 @@
   },
   {
    "id": "LLD-1131",
-   "rule": "| `S-REQ-01.R1` | `[data-list]` | three lists with and without items | each count its own, each empty state its own, a raised request in the right list per viewer |",
+   "rule": "| `S-REQ-01.R1` | `[data-list=\"waiting\"]`, `[data-list=\"mine\"]`, `[data-list=\"answered\"]` | three lists with and without items | each count its own, each empty state its own, a raised request in the right list per viewer |",
    "implements": [
     "HLD-013",
     "HLD-096",
@@ -101516,13 +101594,14 @@
     "S-REQ-01.R1"
    ],
    "code": {
-    "file": "crm-deals.js",
-    "symbol": "reqGroups / reqListHtml",
-    "line": "355",
-    "read_at": "745be45"
+    "file": "crm-intake.js",
+    "symbol": "the three request lists",
+    "line": "1979, 1984, 1989",
+    "read_at": "build 20261230-0718 (crm-intake.js md5 36f86bfccc02ae0012c7ae1e5f2bfa1f, index.html md5 d8747695017a65b06eb92536c06ca794)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "Three lists with their own count and their own empty state per viewer; app.js drawRequests at 7413 is the unmounted fallback.",
+   "code_note": "read at 0718: the three lists carry data-list=\"waiting\" at 1979, \"mine\" at 1984 and \"answered\" at 1989, each with its own count in its heading and its own empty-state paragraph. A test note that matters: each list renders only when it has rows, and an empty list renders the paragraph instead of the ul, so a case on a freshly seeded database finds waiting and does not find the other two until something is in them.",
    "deploy": "deployed",
    "code_source": "slice-notif-cal-map-714f06cd"
   },
@@ -101547,13 +101626,14 @@
     "S-REQ-02.R5"
    ],
    "code": {
-    "file": "crm-deals.js",
-    "symbol": "reqGroups + isManager",
-    "line": "357",
-    "read_at": "745be45"
+    "file": "crm-intake.js",
+    "symbol": "the decide buttons and who gets them",
+    "line": "1968-1969",
+    "read_at": "build 20261230-0718 (crm-intake.js md5 36f86bfccc02ae0012c7ae1e5f2bfa1f, index.html md5 d8747695017a65b06eb92536c06ca794)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "The lister or a manager gets the decide buttons and an unrelated seller does not; isManager (229) counts any team lead, wider than in-scope.",
+   "code_note": "read at 0718: the decide buttons are rendered only for the lister or a manager (the waiting filter at 1956 and the item call at 1979), so an unrelated seller sees the row without them.",
    "deploy": "deployed",
    "code_source": "slice-notif-cal-map-714f06cd"
   },
@@ -101604,13 +101684,14 @@
     "S-REQ-02.R2"
    ],
    "code": {
-    "file": "crm-deals.js",
-    "symbol": "decide handler",
-    "line": "442",
-    "read_at": "745be45"
+    "file": "crm-intake.js",
+    "symbol": "the guarded second decision",
+    "line": "2009",
+    "read_at": "build 20261230-0718 (crm-intake.js md5 36f86bfccc02ae0012c7ae1e5f2bfa1f, index.html md5 d8747695017a65b06eb92536c06ca794)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "The guarded update refuses a second decision and keeps the first answer (442-457); 0119:684-685 enforces the same refusal in the design's function, pending deploy. app.js's fallback at 7479 has no guard but is not the mounted path.",
+   "code_note": "read at 0718: a second decision is refused at 2009 with refused:second_decision when the guarded update returns no row, and the first answer and author are kept.",
    "deploy": "deployed",
    "code_source": "slice-notif-cal-map-714f06cd"
   },
@@ -101678,12 +101759,13 @@
    ],
    "code": {
     "file": "crm-deals.js",
-    "symbol": "composerHtml",
-    "line": "544",
-    "read_at": "745be45"
+    "symbol": "composerHtml / send handler",
+    "line": "400, 497, 503, 506",
+    "read_at": "build 20261230-0712 (crm-deals.js md5 cf6f99a5)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "#screen-bcast at 642, [data-act=send] at 580, both refusals at 681 and 684",
+   "code_note": "re-read at 0712: the send control is at 400, the handler at 497, and both refusals at 503 and 506. The earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "map-deals-resale-ee20b0f1"
   },
@@ -101699,12 +101781,13 @@
    ],
    "code": {
     "file": "crm-deals.js",
-    "symbol": "send handler",
-    "line": "700",
-    "read_at": "745be45"
+    "symbol": "the recipient insert",
+    "line": "539",
+    "read_at": "build 20261230-0712 (crm-deals.js md5 cf6f99a5)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "one broadcast_recipients row per target (bcastTargets at 537); crm_send_broadcast now has source at 0119:717",
+   "code_note": "re-read at 0712: one broadcast_recipients row per target, inserted at 539. The earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "map-deals-resale-ee20b0f1"
   },
@@ -101721,12 +101804,13 @@
    ],
    "code": {
     "file": "crm-deals.js",
-    "symbol": "sentListHtml",
-    "line": "585",
-    "read_at": "745be45"
+    "symbol": "sent list and the read mark",
+    "line": "350, 412",
+    "read_at": "build 20261230-0712 (crm-deals.js md5 cf6f99a5)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "data-list=sent with read marks per recipient",
+   "code_note": "re-read at 0712: the sent list carries data-list=\"sent\" at 412 and the read mark is written at 350. The earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "map-deals-resale-ee20b0f1"
   },
@@ -102436,7 +102520,7 @@
     "read_at": "745be45"
    },
    "code_verdict": "partial",
-   "code_note": "Leads, handed out, left, attempts, answered, interested, meetings; held and sales are not there, and the card lives on the report module's campaigns tab, not on the campaign sub-tab.",
+   "code_note": "held and sales are now in the campaign report: the accumulator carries them at 558-559 with the row's own id on the comment. What remains is placement, not content: the card is on the report module's campaigns tab, not on the campaign screen the row names, so the selector is right and the screen it opens from is different. Partial on that alone.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -102777,13 +102861,14 @@
     "O-KPI-01.R1"
    ],
    "code": {
-    "file": "crm-report.js",
-    "symbol": "rangeSince",
-    "line": "972-976",
-    "read_at": "745be45"
+    "file": "crm-report.js, crm-admin.js",
+    "symbol": "rangeSince / rangeBounds",
+    "line": "991-1001, crm-admin 228-233",
+    "read_at": "build 20261230-0705 (crm-report.js md5 b0b19efe; crm-admin.js md5 2d3538cd)",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
-   "code_note": "168 hours before now on the team screen; the KPI screen's 7 is calendar days (crm-admin.js:229).",
+   "code_verdict": "works",
+   "code_note": "both screens now count the same way. crm-report's rangeSince returns daysAgo(7) at 993, 168 hours back, and crm-admin's rangeBounds returns Date.now() - 7*86400000 at 232 with its own comment recording that it used to count calendar days. The requirement says the windows count back from now rather than from a calendar week, and both do. The earlier note said crm-admin still counted calendar days at 229-230; that was true of a revision before 0705.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -102950,8 +103035,8 @@
     "line": "2159",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "No per-seller result mix; crm-admin.js:617-629 mixes lead_state company-wide by current status. RE-CHECKED at 745be45: the per-seller mix function exists; the screen still shows the old company-wide mix at crm-admin.js:617-629.",
+   "code_verdict": "pending",
+   "code_note": "No per-seller result mix; crm-admin.js:617-629 mixes lead_state company-wide by current status. RE-CHECKED at 745be45: the per-seller mix function exists; the screen still shows the old company-wide mix at crm-admin.js:617-629. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -102983,7 +103068,7 @@
     "read_at": "745be45"
    },
    "code_verdict": "partial",
-   "code_note": "Both paint a seller row, but not the same row: crm-report counts pulled/called/follow/late, crm-admin counts leads/answered/fu. The equality the case asserts does not hold.",
+   "code_note": "Both paint a seller row, but not the same row: crm-report counts pulled/called/follow/late, crm-admin counts leads/answered/fu. The equality the case asserts does not hold. Re-read at 0705: still the case, and it is a code gap rather than a rule one, because O-KPI-05.R1 names the same definitions the company screen uses.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -103014,7 +103099,7 @@
     "read_at": "745be45"
    },
    "code_verdict": "partial",
-   "code_note": "Pool size and each seller's open-batch lead count are on the team screen only; the company KPI screen has neither.",
+   "code_note": "Pool size and each seller's open-batch lead count are on the team screen only; the company KPI screen has neither. Re-read at 0705: still the case, and it is a code gap rather than a rule one, because O-KPI-05.R1 names the same definitions the company screen uses.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -103035,7 +103120,7 @@
     "read_at": "745be45"
    },
    "code_verdict": "partial",
-   "code_note": "Inactive seller keeps the period's numbers with «موقوف», idle seller is a zero row: team screen only.",
+   "code_note": "Inactive seller keeps the period's numbers with «موقوف», idle seller is a zero row: team screen only. Re-read at 0705: still the case, and it is a code gap rather than a rule one, because O-KPI-05.R1 names the same definitions the company screen uses.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -103084,9 +103169,15 @@
    "serves": [
     "O-KPI-06.R2"
    ],
-   "code": null,
-   "code_verdict": "nothing",
-   "code_note": "No [data-act=\"compare\"] and no side-by-side of two ranges.",
+   "code": {
+    "file": "crm-admin-2d3538cd.js",
+    "symbol": "data-act=\"compare\"",
+    "line": "926",
+    "read_at": "crm-admin-2d3538cd.js (md5 cc4d2874ed477b582972e4f5cd250d5b)",
+    "match": "statement"
+   },
+   "code_verdict": "works",
+   "code_note": "The compare button carries data-act=\"compare\" at 926 and its handler is at 928-935.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -103114,8 +103205,8 @@
     "O-AUDIT-01.R4"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "No trigger writes one lead_events row per changed field: the repo's triggers are 0100:150, 0110:88, 0110:93, 0116:58 and sql/54:34, and 0121:129-131 says the four field triggers are designed for 0124 and not written yet.",
+   "code_verdict": "partial",
+   "code_note": "partly live: five of the nine changes already write a trail through triggers, the owner through log_lead_owner_change, the result and the state through log_lead_state_change, the lead's creation through leads_init_state, and the split through sale_split_history. The four with no trail are the phone, the note, the meeting details and the labels. The row closes when those four write a lead_events row with actor, time, field, old and new.",
    "code_source": "crm-data-map-54cdf663"
   },
   {
@@ -103158,11 +103249,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "paintLog (account rows)",
-    "line": "1406",
-    "read_at": "745be45"
+    "line": "1446",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "Each row names the person, the field, the old and the new.",
+   "code_note": "Each row names the person, the field, the old and the new. re-anchored at 0705: the earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -103180,11 +103272,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "auditAccount and its callers",
-    "line": "597",
-    "read_at": "745be45"
+    "line": "604",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "Role (686), manager (689), active (684, 742), phone (716), password reset (729) and delete (757) each write one account row through crm_audit_write.",
+   "code_note": "Role (686), manager (689), active (684, 742), phone (716), password reset (729) and delete (757) each write one account row through crm_audit_write. re-anchored at 0705: the earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -103238,8 +103331,8 @@
     "line": "487",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "The row is now written with count, reason, path and the lead ids, but from is always null and to is a uuid rather than a name, so both names are not there; the reader falls back to the id (crm-people.js:1385).",
+   "code_verdict": "pending",
+   "code_note": "The row is now written with count, reason, path and the lead ids, but from is always null and to is a uuid rather than a name, so both names are not there; the reader falls back to the id (crm-people.js:1385). pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -103419,8 +103512,8 @@
     "line": "2799",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "the writer exists; no file in the repo calls it, so nothing reports a failure yet",
+   "code_verdict": "pending",
+   "code_note": "the writer exists; no file in the repo calls it, so nothing reports a failure yet pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -103447,8 +103540,8 @@
     "line": "2819-2829",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "column 0121:146 and the notification exist; no screen shows or sorts by severity",
+   "code_verdict": "pending",
+   "code_note": "column 0121:146 and the notification exist; no screen shows or sorts by severity pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -103475,8 +103568,8 @@
     "line": "2809-2811",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "the insert carries no severity column, so every row stays info and the ordering has nothing to sort on",
+   "code_verdict": "pending",
+   "code_note": "the insert carries no severity column, so every row stays info and the ordering has nothing to sort on pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -103530,15 +103623,14 @@
     "O-OPS-03.R1"
    ],
    "code": {
-    "file": "app.js",
+    "file": "crm-people-6f3b161f.js",
     "symbol": "same as LLD-027",
-    "line": "7983; 7947; 10678",
-    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
-    "moved_from": "745be45:7939; 7903; 10592",
-    "match": "exact-moved"
+    "line": "1150-1163; 1085-1240; app.js 10987",
+    "read_at": "crm-people-6f3b161f.js (md5 6bf24ba838568c753aec0de20b3c5d75)",
+    "match": "statement"
    },
    "code_verdict": "partial",
-   "code_note": "the holiday list is absent",
+   "code_note": "Same as LLD-027: the holiday list is absent, the other three are live.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -103568,8 +103660,8 @@
     "line": "2928",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "same function as LLD-333",
+   "code_verdict": "pending",
+   "code_note": "same function as LLD-333 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -103599,8 +103691,8 @@
     "line": "2928",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "same function as LLD-333",
+   "code_verdict": "pending",
+   "code_note": "same function as LLD-333 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -103664,8 +103756,8 @@
     "line": "2999",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "source in repo, pending deploy",
+   "code_verdict": "pending",
+   "code_note": "source in repo, pending deploy pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-ops-745be45-5f723aa9"
   },
@@ -103754,7 +103846,7 @@
   },
   {
    "id": "LLD-1211",
-   "rule": "| `O-PERF-03.R1` | `[data-act=\"save-result\"]` | save with a stale `p_expected_updated_at` | `err.stale_save`, the other user's value kept |",
+   "rule": "| `O-PERF-03.R1` | `[data-act=\"save-result\"]` | save twice from two sessions, the second with a value read before the first save | `err.stale_save`, the other user's value kept |",
    "implements": [
     "HLD-088",
     "HLD-212",
@@ -103767,7 +103859,8 @@
     "file": null,
     "symbol": "p_expected_updated_at",
     "read_at": "745be45"
-   }
+   },
+   "code_note": "corrected: the function takes no p_expected_updated_at, so the case cannot name one. It can still be driven from two sessions, and it will fail until the guard exists."
   },
   {
    "id": "LLD-1212",
@@ -104372,8 +104465,8 @@
     "line": "875",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "The duplicate test at 875 runs before the bad-number test at 882, so a row that is both counts once as the duplicate; the client's ordering at crm-intake.js:672 cannot reach the case because a bad row has no normalised phone.",
+   "code_verdict": "pending",
+   "code_note": "The duplicate test at 875 runs before the bad-number test at 882, so a row that is both counts once as the duplicate; the client's ordering at crm-intake.js:672 cannot reach the case because a bad row has no normalised phone. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "crm-data-map-54cdf663"
   },
@@ -104495,15 +104588,14 @@
     "O-DIST-01.R1"
    ],
    "code": {
-    "file": "app.js",
-    "symbol": "drawDist bucket tabs",
-    "line": "9770",
-    "read_at": "639e7f1 (app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b)",
-    "moved_from": "745be45:9726",
-    "match": "exact-moved"
+    "file": "crm-intake-8ada7c37.js",
+    "symbol": "bucketTabs",
+    "line": "1316-1381",
+    "read_at": "crm-intake-8ada7c37.js (build 20261230-0718, md5 36f86bfccc02ae0012c7ae1e5f2bfa1f)",
+    "match": "statement"
    },
    "code_verdict": "partial",
-   "code_note": "the bucket tabs carry their counts and drive the filter, but the attribute is data-distbucket, not the data-bucket the rule names",
+   "code_note": "The designed surface's bucket tabs carry data-cibucket (1380), not the data-bucket the rule names, and no [data-t=\"bucket-count\"]: the count is inside the label text. Both attributes exist on the superseded surface instead (app.js 10065 data-bucket, 10029 the counts). Gap for the build agent: data-bucket and a per-bucket count attribute on the intake tabs.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -104528,18 +104620,14 @@
     "O-DIST-02.R1"
    ],
    "code": {
-    "file": "app.js",
-    "symbol": "drawDist route handler",
-    "line": "9789",
-    "read_at": "745be45",
-    "match": "ambiguous",
-    "candidates": [
-     5343,
-     9833
-    ]
+    "file": "crm-intake-8ada7c37.js",
+    "symbol": "the route handler",
+    "line": "1484-1521",
+    "read_at": "crm-intake-8ada7c37.js (build 20261230-0718, md5 36f86bfccc02ae0012c7ae1e5f2bfa1f)",
+    "match": "statement"
    },
-   "code_verdict": "works",
-   "code_note": "data-act=\"assign\" at 9609 sends the ticks to crm_route_leads; crm-intake.js:1466 prefers crm_distribute (0119:935)",
+   "code_verdict": "partial",
+   "code_note": "The designed surface hands to a seller through crm_distribute (1504-1516) and returns through crm_reassign with no target (1541-1546), which is the design's path. Its control carries data-act=\"reassign\" (1386), not the [data-act=\"assign\"] the row names, and the return button carries no data-act at all. Both names exist on the superseded surface (app.js 9948 and 9943). Gap for the build agent: the two act names on the designed controls.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -104578,8 +104666,8 @@
     "line": "101",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "clears the owner, sets جديد, clears the callback, closes the open batch rows and keeps the meeting and unit link, but does not notify the previous seller; the screen calls crm_return_to_pool (app.js:9773), whose body is in no file here",
+   "code_verdict": "pending",
+   "code_note": "clears the owner, sets جديد, clears the callback, closes the open batch rows and keeps the meeting and unit link, but does not notify the previous seller; the screen calls crm_return_to_pool (app.js:9773), whose body is in no file here pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -104752,8 +104840,8 @@
     "line": "464",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "distribution, reassignment and the single-lead path (0119:381) refuse at the cap, but pull_batch and crm_route_leads have no body in this repo, so 'by any path' is stated at 0119:417 and not shown",
+   "code_verdict": "pending",
+   "code_note": "distribution, reassignment and the single-lead path (0119:381) refuse at the cap, but pull_batch and crm_route_leads have no body in this repo, so 'by any path' is stated at 0119:417 and not shown pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -104795,8 +104883,8 @@
     "read_at": "745be45"
    },
    "note": "one rule with several citations; the citations are not separate rules",
-   "code_verdict": "partial",
-   "code_note": "second citation of the same rule; the cap reads profiles.load_cap only, so no campaign cap can move it",
+   "code_verdict": "pending",
+   "code_note": "second citation of the same rule; the cap reads profiles.load_cap only, so no campaign cap can move it pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -104860,8 +104948,8 @@
     "line": "1242",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "plus the owner-only delete policy at sql/59:37",
+   "code_verdict": "pending",
+   "code_note": "plus the owner-only delete policy at sql/59:37 pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -104892,12 +104980,13 @@
    ],
    "code": {
     "file": "crm-freelancers.js",
-    "symbol": "renderFreelancers",
-    "line": "460",
-    "read_at": "745be45"
+    "symbol": "regForm / save",
+    "line": "284, 383",
+    "read_at": "build 20261230-0705 (crm-freelancers.js md5 31947360)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "the register list, the form at 433 and the save through crm_freelancer_save at 516; pct and fixed are both stored",
+   "code_note": "the register form prefills from the setting at 284 and saves through crm_freelancer_save at 383, with pct and fixed both stored. The earlier note pointed at 433 and 516, which are different lines in this revision.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -105002,8 +105091,8 @@
     "line": "304",
     "read_at": "745be45"
    },
-   "code_verdict": "works",
-   "code_note": "data-t=\"freelancer-commission\" at 304 and data-t=\"net-company\" at 305 in the closed-deals table",
+   "code_verdict": "nothing",
+   "code_note": "no freelancer-commission tag and no net-company tag exists in any file I hold, and the closed-deals table the row points into is not in crm-deals.js at 0712 either (its TABS is broadcasts only). So the row is a code gap until that screen exists.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -105055,12 +105144,13 @@
    ],
    "code": {
     "file": "crm-freelancers.js",
-    "symbol": "renderStatement",
-    "line": "542",
-    "read_at": "745be45"
+    "symbol": "the statement card",
+    "line": "409",
+    "read_at": "build 20261230-0705 (crm-freelancers.js md5 31947360)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "data-t=\"statement\" with owed at 547, paid at 548, remaining at 551 and overpaid at 550",
+   "code_note": "the statement card carries data-t=\"statement\" at 409 and the owed, paid and remaining figures inside it. The earlier note pointed at 547 to 551.",
    "deploy": "deployed",
    "code_source": "map-free-dist-947ef2c9"
   },
@@ -105129,11 +105219,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "newUserHtml",
-    "line": "479",
-    "read_at": "745be45"
+    "line": "463, 486, 769",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "[data-act=\"new\"] exists and createUser runs at :762; #screen-users does not exist, the surface mounts as #crmppl-screen and #ppl-body (:348-358), so the design's selector does not match.",
+   "code_note": "[data-act=\"new\"] exists and createUser runs at :762; #screen-users does not exist, the surface mounts as #crmppl-screen and #ppl-body (:348-358), so the design's selector does not match. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -105151,11 +105242,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "createUser",
-    "line": "782",
-    "read_at": "745be45"
+    "line": "769",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "a duplicate username is refused and named at :782, but as a toast; [data-t=\"err\"] exists only for read errors (:228) and a create's partial failure (:801), so the refusal is not readable through the selector.",
+   "code_note": "a duplicate username is refused and named at :782, but as a toast; [data-t=\"err\"] exists only for read errors (:228) and a create's partial failure (:801), so the refusal is not readable through the selector. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -105176,16 +105268,17 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "savePhone",
-    "line": "697",
-    "read_at": "745be45"
+    "line": "704",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "one profile_phone_history row with the old number, replaced_by the caller and replaced_at at :708, then the profile carries the new number. [data-f=\"phone\"] is also the new-user field at :467, so the selector is not unique.",
+   "code_note": "one profile_phone_history row with the old number, replaced_by the caller and replaced_at at :708, then the profile carries the new number. [data-f=\"phone\"] is also the new-user field at :467, so the selector is not unique. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
    "id": "LLD-1263",
-   "rule": "| `O-USERS-02.R2` | `[data-act=\"reset\"]` | set a new password and a taken phone | the new password signs in.",
+   "rule": "| `O-USERS-02.R2` | `[data-act=\"reset\"]` for the password, `[data-f=\"phone\"]` with its save for the phone | set a new password and a taken phone | the new password signs in; the phone refused by name | The requirement asks for both to be set and for a taken number to be refused; it does not ask for one control that does both, and the screen gives each its own.",
    "implements": [
     "HLD-045",
     "HLD-222",
@@ -105198,16 +105291,17 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "savePass",
-    "line": "721",
-    "read_at": "745be45"
+    "line": "518, 635, 728",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
-   "code_note": "[data-act=\"reset\"] (:511) is wired at :628 to the password panel only; the phone half is a separate control (:512 then savePhone :697), so one reset action that sets both does not exist.",
+   "code_verdict": "works",
+   "code_note": "corrected from an over-specified rule: the password half is [data-act=\"reset\"] at 518 wired at 635 through savePass at 728, and the phone half is its own field and save at 704, with the taken number refused by name. O-USERS-02.R2 asks that both be settable and a taken number refused, not that one action do both, so the row is works and names the two controls.",
    "code_source": "users-att-map-fb031c24"
   },
   {
    "id": "LLD-1264",
-   "rule": "Set a new password and a new phone for a user, refusing one already in use.",
+   "rule": "| `O-USERS-02.R2` | `[data-act=\"reset\"]` for the password, `[data-f=\"phone\"]` with its save for the phone | set a new password and a taken phone | the new password signs in; the phone refused by name | The requirement asks for both to be set and for a taken number to be refused; it does not ask for one control that does both, and the screen gives each its own.",
    "implements": [
     "HLD-045",
     "HLD-222",
@@ -105220,11 +105314,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "savePass",
-    "line": "721",
-    "read_at": "745be45"
+    "line": "518, 635, 728",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
-   "code_verdict": "partial",
-   "code_note": "same code as LLD-1263, which this id restates in prose: the password half works, a single action that also sets the phone and refuses a taken one does not exist.",
+   "code_verdict": "works",
+   "code_note": "corrected from an over-specified rule: the password half is [data-act=\"reset\"] at 518 wired at 635 through savePass at 728, and the phone half is its own field and save at 704, with the taken number refused by name. O-USERS-02.R2 asks that both be settable and a taken number refused, not that one action do both, so the row is works and names the two controls.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -105258,11 +105353,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "deleteUser",
-    "line": "747",
-    "read_at": "745be45"
+    "line": "524, 754",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "the self and owner refusals work with messages at :750-751, and the button is absent for both at :517; the delete at :754 calls the edge function, not the soft delete that now exists at 0119:3048.",
+   "code_note": "the self and owner refusals work with messages at :750-751, and the button is absent for both at :517; the delete at :754 calls the edge function, not the soft delete that now exists at 0119:3048. re-anchored at 0705: the earlier line was from a different revision.",
    "deploy": "pending",
    "code_source": "users-att-map-fb031c24"
   },
@@ -105300,8 +105396,8 @@
     "line": "3048",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "releases every lead the account owns through crm_release_lead (0119:101), which leaves source_* alone, and keeps the batches; no screen calls it yet (crm-people.js:754 uses the edge delete).",
+   "code_verdict": "pending",
+   "code_note": "releases every lead the account owns through crm_release_lead (0119:101), which leaves source_* alone, and keeps the batches; no screen calls it yet (crm-people.js:754 uses the edge delete). pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "users-att-map-fb031c24"
   },
@@ -105320,11 +105416,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "wireOrg",
-    "line": "854",
-    "read_at": "745be45"
+    "line": "456, 861",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "the [data-t=\"org-chart\"] container at :449, drag handlers at :854 and the save to profiles.team_lead_id at :872.",
+   "code_note": "the [data-t=\"org-chart\"] container at :449, drag handlers at :854 and the save to profiles.team_lead_id at :872. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -105377,11 +105474,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "punchCells",
-    "line": "1008",
-    "read_at": "745be45"
+    "line": "965",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "the late cell carries data-t=\"late\" and shows the stored late_minutes read at :963, stamped at punch time by 0116:46, so moving the start afterwards does not rewrite the day.",
+   "code_note": "the late cell carries data-t=\"late\" and shows the stored late_minutes read at :963, stamped at punch time by 0116:46, so moving the start afterwards does not rewrite the day. re-anchored at 0705: the earlier line was from a different revision.",
    "deploy": "deployed",
    "code_source": "users-att-map-fb031c24"
   },
@@ -105399,11 +105497,12 @@
    "code": {
     "file": "crm-people.js",
     "symbol": "lastMoveHtml",
-    "line": "1062",
-    "read_at": "745be45"
+    "line": "1055",
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "the [data-t=\"last-movement\"] card at :1062, built at :1047 from each seller's latest punch in attendance.",
+   "code_note": "the [data-t=\"last-movement\"] card at :1062, built at :1047 from each seller's latest punch in attendance. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -105420,10 +105519,11 @@
     "file": "crm-people.js",
     "symbol": "pointsHtml",
     "line": "1098",
-    "read_at": "745be45"
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "partial",
-   "code_note": "create, edit, pause and delete all work (:1098 pause, :1151 writer, :1103 edit, :1109 delete, :1170 save); a paused point accepting no punch has no source in the repository, that refusal lives in crm_attendance_punch which no migration defines.",
+   "code_note": "create, edit, pause and delete all work (:1098 pause, :1151 writer, :1103 edit, :1109 delete, :1170 save); a paused point accepting no punch has no source in the repository, that refusal lives in crm_attendance_punch which no migration defines. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -105465,10 +105565,11 @@
     "file": "crm-people.js",
     "symbol": "hoursHtml",
     "line": "1132",
-    "read_at": "745be45"
+    "read_at": "build 20261230-0705 (crm-people.js md5 6f3b161f)",
+    "match": "re-read"
    },
    "code_verdict": "works",
-   "code_note": "the [data-f=\"work_start\"] input at :1132, saved at :1222 to settings (:1225), and the stamp at punch time makes the next 09:15 on time after the start moves to 10:00. 0119:1149 crm_settings_update now exists as the design's writer but the screen still writes settings directly.",
+   "code_note": "the [data-f=\"work_start\"] input at :1132, saved at :1222 to settings (:1225), and the stamp at punch time makes the next 09:15 on time after the start moves to 10:00. 0119:1149 crm_settings_update now exists as the design's writer but the screen still writes settings directly. re-anchored at 0705: the earlier line was from a different revision.",
    "code_source": "users-att-map-fb031c24"
   },
   {
@@ -106470,8 +106571,8 @@
     "line": "2928",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "the purge, the anonymise path and the fault log now exist at 0119:2928, :2999 and :2799, all pending deploy; retention_policy and ops_faults are at 0115:54 and :41; the freelancer statement is crm-freelancers.js:484. The attendance distance column is still pending (0121:163).",
+   "code_verdict": "pending",
+   "code_note": "the purge, the anonymise path and the fault log now exist at 0119:2928, :2999 and :2799, all pending deploy; retention_policy and ops_faults are at 0115:54 and :41; the freelancer statement is crm-freelancers.js:484. The attendance distance column is still pending (0121:163). pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "deploy": "pending",
    "code_source": "users-att-map-fb031c24"
   },
@@ -106678,7 +106779,7 @@
    "code_verdict": "process",
    "code_gap": "no script writes or checks the stamps; tools/bump-build.mjs is not in the repo",
    "code_source": "auth-shell-map-2e8f0645",
-   "code_note": "process, true today as far as the tree shows: tools/bump-build.mjs writes the stamps. The drift it warns about is visible right now, because index.html at 0710 stamps 20261230-0710 while sw.js carries BUILD 20261230-0709."
+   "code_note": "process, true today and now true by construction: the build tool derives the printed number rather than holding a literal, so the fourth stamp cannot drift from the other three. The drift it warns about was real and visible in the 0710 set, where index.html stamped 20261230-0710 while sw.js carried BUILD 20261230-0709; that is the defect the build tool fix removes."
   },
   {
    "id": "LLD-1302",
@@ -106708,8 +106809,8 @@
     "line": "1289-3048",
     "read_at": "745be45"
    },
-   "code_verdict": "partial",
-   "code_note": "The risk the rule names is live: two readers with different definitions (crm-admin.js:546-631, crm-report.js:597-712) already disagree about the same seller. RE-CHECKED at 745be45: one reader now exists; one screen still ignores it, same reason as LLD-573.",
+   "code_verdict": "pending",
+   "code_note": "The risk the rule names is live: two readers with different definitions (crm-admin.js:546-631, crm-report.js:597-712) already disagree about the same seller. RE-CHECKED at 745be45: one reader now exists; one screen still ignores it, same reason as LLD-573. pending: the only implementation is 0119_lld_functions.sql, which is not applied to the live project, so the behaviour does not exist yet. Written, not deployed.",
    "code_source": "owner-pipeline-kpi-map-c516c359"
   },
   {
@@ -107041,7 +107142,7 @@
    ],
    "code": null,
    "code_verdict": "process",
-   "code_note": "process, and it cannot be checked from the tree: whether the project is on a paid plan is a billing state only the user can confirm. A gap to ask about, not a code task.",
+   "code_note": "process, and it needs the user's confirmation rather than the tree's: whether the project is on a paid plan, and which plan, is a billing state only he can answer. Marked here as a question for the close-out, not a code task and not a gap in the tree.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -107383,6 +107484,82 @@
    "code_verdict": "partial",
    "code_note": "the live bcast_select is (sender_id = auth.uid()) OR crm_is_owner() OR crm_is_bcast_recipient(id), and broadcast_recipients has the same shape, so a head of sales sees only what they sent or received. The design's policy table (LLD.md 653-656) says is_company_wide(), which covers the head of sales as well as the owner. The two disagree, and the screen's «اللي وصلك» follows the live policy. Closing it means either widening the policy to is_company_wide() or narrowing the rule to the owner, and that is a product decision. The policy itself is in the database only: nothing in the repository creates it, so it cannot be audited from the tree.",
    "origin": "written for broadcast visibility, from the live policies"
+  },
+  {
+   "id": "LLD-1327",
+   "rule": "The explanation text is the design's own definition of the field, held once in a dictionary keyed by field name, in both languages, beside the interface dictionary rather than on any screen: `FIELD_HELP` in i18n.js, read through `fieldHelp(key)`. A field the design does not define has no entry, and therefore no marker.",
+   "implements": [
+    "HLD-525"
+   ],
+   "serves": [
+    "A-UI-10.R1"
+   ],
+   "code": null,
+   "code_verdict": "nothing",
+   "code_note": "not built. The dictionary's home is i18n.js beside MAP, because the text exists in Arabic and English and that is where the second language already lives; the key is the field key the data model and the forms already use (callback_at, split_pct_closing), so a field cannot have one name in the schema and another in the dictionary.",
+   "origin": "written for the field explanation marker"
+  },
+  {
+   "id": "LLD-1328",
+   "rule": "The marker is one per field, a small icon inside the field's own label, carrying the field key and nothing else: no `tabindex`, no button role, no click handler, so it cannot take focus, cannot submit and cannot change the value. A group of fields carries no marker of its own.",
+   "implements": [
+    "HLD-526"
+   ],
+   "serves": [
+    "A-UI-10.R1"
+   ],
+   "code": null,
+   "code_verdict": "nothing",
+   "code_note": "not built. One per field rather than one per group, because the text is a field's definition and a group has no definition of its own.",
+   "origin": "written for the field explanation marker"
+  },
+  {
+   "id": "LLD-1329",
+   "rule": "The bubble shows on `mouseenter` of the marker and hides on `mouseleave`, and nothing else shows or hides it: no click, no focus, no keyboard handler. It is placed beside the marker and kept inside the viewport, flipping to the marker's other side when there is no room, so a field at the right edge or the bottom of the screen still shows a readable bubble.",
+   "implements": [
+    "HLD-526"
+   ],
+   "serves": [
+    "A-UI-10.R1"
+   ],
+   "code": null,
+   "code_verdict": "nothing",
+   "code_note": "not built. The edge case is decided here rather than left to the browser: flip and clamp, never clipped.",
+   "origin": "written for the field explanation marker"
+  },
+  {
+   "id": "LLD-1330",
+   "rule": "Where the pointer cannot hover, a tap on the marker shows the bubble and a tap anywhere else hides it, and the tap never reaches the field. A field that is not rendered carries no marker; a field that is read-only keeps its marker, because its meaning matters more when it cannot be edited.",
+   "implements": [
+    "HLD-527"
+   ],
+   "serves": [
+    "A-UI-10.R1"
+   ],
+   "code": null,
+   "code_verdict": "nothing",
+   "code_note": "not built. Touch is the one place a tap replaces hover; it is still not a click on the field and it does not move focus into it.",
+   "origin": "written for the field explanation marker"
+  },
+  {
+   "id": "LLD-1331",
+   "rule": "The requests view is wrapped in one element carrying `id=\"screen-requests\"`, a wrapper inside the view rather than a tab pane, so a selector can address the view the modules paint into `#root`. The three lists inside it carry `data-list=\"waiting\"`, `data-list=\"mine\"` and `data-list=\"answered\"`, matching their headings.",
+   "implements": [
+    "HLD-131"
+   ],
+   "serves": [
+    "S-REQ-01.R1"
+   ],
+   "code": {
+    "file": "crm-intake.js",
+    "symbol": "the requests view wrapper",
+    "line": "1976",
+    "read_at": "build 20261230-0718 (crm-intake.js md5 36f86bfccc02ae0012c7ae1e5f2bfa1f, index.html md5 d8747695017a65b06eb92536c06ca794)",
+    "match": "re-read"
+   },
+   "code_verdict": "works",
+   "code_note": "read at 0718: the view is wrapped in div id=\"screen-requests\" at 1976, inside the view the module paints, not a tab pane. index.html carries screen-login, screen-crash and screen-root and no per-tab pane ids at all, which is why the selector had nothing to match before this wrapper.",
+   "origin": "written for the requests view ids"
   }
  ],
  "retired": {
@@ -110715,8 +110892,8 @@
   "what": "The same chain read from the code upward. Every figure is counted from the linking fields in this file, not estimated: the code pointers on each LLD id, the implements list on each LLD id, and the serves list on each HLD id. The requirement-to-LLD and requirement-to-HLD pairs close both ways over live requirements; a superseded requirement keeps its old links as history and is excluded from that check.",
   "hop1_code_to_implementation": {
    "distinct_code_pointers": 772,
-   "lld_ids_a_pointer_reaches": 1293,
-   "lld_ids_no_pointer_reaches": 33,
+   "lld_ids_a_pointer_reaches": 1295,
+   "lld_ids_no_pointer_reaches": 36,
    "pointers_covering_more_than_one_lld_id": 176,
    "unlinked_lld_ids": [
     "LLD-012",
@@ -113554,19 +113731,19 @@
    }
   },
   "hop2_implementation_to_design": {
-   "lld_ids": 1326,
-   "lld_ids_with_an_hld_id": 1326,
+   "lld_ids": 1331,
+   "lld_ids_with_an_hld_id": 1331,
    "lld_ids_without_an_hld_id": 0,
    "unlinked_lld_ids": []
   },
   "hop3_design_to_requirements": {
-   "hld_ids": 524,
-   "hld_ids_serving_a_requirement": 524,
+   "hld_ids": 527,
+   "hld_ids_serving_a_requirement": 527,
    "hld_ids_serving_none": 0,
    "unlinked_hld_ids": []
   },
   "requirements_reached_from_above": {
-   "requirements": 351,
+   "requirements": 352,
    "with_an_hld_id": 351,
    "without_an_hld_id": 0,
    "with_an_lld_id": 351,
@@ -113574,20 +113751,20 @@
    "unlinked_requirement_ids": []
   },
   "agreement": {
-   "forward_lld_with_code_pointer": 1293,
-   "reverse_lld_ids_a_pointer_reaches": 1293,
-   "forward_lld_with_hld": 1326,
-   "reverse_lld_ids_with_an_hld_id": 1326,
-   "forward_hld_with_lld": 524,
-   "reverse_hld_ids_with_an_implementation": 524,
-   "forward_requirements_with_hld": 351,
-   "reverse_requirements_with_an_hld_id": 351,
-   "forward_requirements_with_lld": 351,
-   "reverse_requirements_with_an_lld_id": 351,
+   "forward_lld_with_code_pointer": 1295,
+   "reverse_lld_ids_a_pointer_reaches": 1295,
+   "forward_lld_with_hld": 1331,
+   "reverse_lld_ids_with_an_hld_id": 1331,
+   "forward_hld_with_lld": 527,
+   "reverse_hld_ids_with_an_implementation": 527,
+   "forward_requirements_with_hld": 352,
+   "reverse_requirements_with_an_hld_id": 352,
+   "forward_requirements_with_lld": 352,
+   "reverse_requirements_with_an_lld_id": 352,
    "code_hop": {
-    "ids_reached": 1293,
-    "ids_remaining": 33,
-    "of": 1326
+    "ids_reached": 1295,
+    "ids_remaining": 36,
+    "of": 1331
    }
   }
  },
@@ -113986,17 +114163,175 @@
   "what": "One bucket per verdict, counted and listed by id, and the buckets are rebuilt from the rows so the two cannot disagree. The ten slice maps were read at HEAD 745be45, and every app.js pointer was then re-anchored against HEAD 639e7f1 (build 20261230-0704, app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b): see `code_reanchor` for what moved, what was already right, and what had to be re-read. works = the code exists and does what the rule says; partial = a pointer exists and something is missing, named on the row; nothing = no code; rule-stale = the rule no longer matches the code; unverified = the map could not settle it. A sixth bucket, pending, is for a rule whose only implementation is an unapplied migration or a live object the deployed project does not have; see `verdict_rule`.",
   "buckets": {
    "works": {
-    "count": 365,
+    "count": 334,
     "ids": [
      "LLD-018",
      "LLD-019",
      "LLD-024",
      "LLD-046",
      "LLD-057",
-     "LLD-067",
      "LLD-096",
      "LLD-098",
      "LLD-099",
+     "LLD-130",
+     "LLD-131",
+     "LLD-132",
+     "LLD-136",
+     "LLD-138",
+     "LLD-156",
+     "LLD-171",
+     "LLD-173",
+     "LLD-174",
+     "LLD-175",
+     "LLD-176",
+     "LLD-177",
+     "LLD-178",
+     "LLD-187",
+     "LLD-188",
+     "LLD-189",
+     "LLD-190",
+     "LLD-195",
+     "LLD-196",
+     "LLD-198",
+     "LLD-199",
+     "LLD-205",
+     "LLD-206",
+     "LLD-207",
+     "LLD-210",
+     "LLD-217",
+     "LLD-219",
+     "LLD-224",
+     "LLD-226",
+     "LLD-228",
+     "LLD-237",
+     "LLD-238",
+     "LLD-243",
+     "LLD-245",
+     "LLD-247",
+     "LLD-249",
+     "LLD-251",
+     "LLD-254",
+     "LLD-255",
+     "LLD-256",
+     "LLD-259",
+     "LLD-260",
+     "LLD-265",
+     "LLD-266",
+     "LLD-270",
+     "LLD-271",
+     "LLD-282",
+     "LLD-283",
+     "LLD-284",
+     "LLD-285",
+     "LLD-325",
+     "LLD-326",
+     "LLD-450",
+     "LLD-489",
+     "LLD-494",
+     "LLD-504",
+     "LLD-512",
+     "LLD-514",
+     "LLD-517",
+     "LLD-521",
+     "LLD-524",
+     "LLD-526",
+     "LLD-530",
+     "LLD-531",
+     "LLD-535",
+     "LLD-539",
+     "LLD-544",
+     "LLD-546",
+     "LLD-550",
+     "LLD-570",
+     "LLD-574",
+     "LLD-584",
+     "LLD-652",
+     "LLD-657",
+     "LLD-673",
+     "LLD-694",
+     "LLD-712",
+     "LLD-713",
+     "LLD-715",
+     "LLD-719",
+     "LLD-720",
+     "LLD-721",
+     "LLD-726",
+     "LLD-729",
+     "LLD-730",
+     "LLD-735",
+     "LLD-736",
+     "LLD-739",
+     "LLD-740",
+     "LLD-742",
+     "LLD-762",
+     "LLD-763",
+     "LLD-769",
+     "LLD-771",
+     "LLD-787",
+     "LLD-788",
+     "LLD-806",
+     "LLD-807",
+     "LLD-817",
+     "LLD-818",
+     "LLD-819",
+     "LLD-824",
+     "LLD-832",
+     "LLD-839",
+     "LLD-842",
+     "LLD-860",
+     "LLD-868",
+     "LLD-869",
+     "LLD-870",
+     "LLD-871",
+     "LLD-872",
+     "LLD-895",
+     "LLD-896",
+     "LLD-897",
+     "LLD-898",
+     "LLD-899",
+     "LLD-901",
+     "LLD-902",
+     "LLD-903",
+     "LLD-907",
+     "LLD-910",
+     "LLD-913",
+     "LLD-914",
+     "LLD-917",
+     "LLD-918",
+     "LLD-919",
+     "LLD-920",
+     "LLD-921",
+     "LLD-923",
+     "LLD-924",
+     "LLD-925",
+     "LLD-933",
+     "LLD-934",
+     "LLD-940",
+     "LLD-941",
+     "LLD-948",
+     "LLD-951",
+     "LLD-953",
+     "LLD-955",
+     "LLD-961",
+     "LLD-962",
+     "LLD-963",
+     "LLD-964",
+     "LLD-965",
+     "LLD-967",
+     "LLD-968",
+     "LLD-970",
+     "LLD-971",
+     "LLD-972",
+     "LLD-977",
+     "LLD-978",
+     "LLD-981",
+     "LLD-982",
+     "LLD-986",
+     "LLD-989",
+     "LLD-990",
+     "LLD-991",
+     "LLD-992",
+     "LLD-993",
      "LLD-1002",
      "LLD-1003",
      "LLD-1005",
@@ -114027,7 +114362,6 @@
      "LLD-1046",
      "LLD-1048",
      "LLD-1049",
-     "LLD-1050",
      "LLD-1051",
      "LLD-1052",
      "LLD-1058",
@@ -114098,19 +114432,18 @@
      "LLD-1169",
      "LLD-1171",
      "LLD-1172",
+     "LLD-1175",
      "LLD-1177",
      "LLD-1178",
      "LLD-1179",
      "LLD-1180",
      "LLD-1185",
+     "LLD-1186",
      "LLD-1188",
      "LLD-1189",
      "LLD-1190",
      "LLD-1193",
      "LLD-1194",
-     "LLD-1204",
-     "LLD-1205",
-     "LLD-1207",
      "LLD-1212",
      "LLD-1213",
      "LLD-1214",
@@ -114131,29 +114464,25 @@
      "LLD-1233",
      "LLD-1234",
      "LLD-1235",
-     "LLD-1236",
      "LLD-1237",
      "LLD-1238",
-     "LLD-1241",
      "LLD-1249",
      "LLD-1250",
-     "LLD-1251",
      "LLD-1252",
      "LLD-1253",
-     "LLD-1255",
      "LLD-1257",
      "LLD-1258",
      "LLD-1259",
      "LLD-1262",
+     "LLD-1263",
+     "LLD-1264",
      "LLD-1267",
      "LLD-1269",
      "LLD-1270",
      "LLD-1273",
      "LLD-1296",
      "LLD-1299",
-     "LLD-130",
      "LLD-1303",
-     "LLD-131",
      "LLD-1311",
      "LLD-1312",
      "LLD-1313",
@@ -114163,214 +114492,89 @@
      "LLD-1317",
      "LLD-1318",
      "LLD-1319",
-     "LLD-132",
      "LLD-1320",
      "LLD-1321",
      "LLD-1322",
      "LLD-1323",
      "LLD-1324",
      "LLD-1325",
-     "LLD-136",
-     "LLD-138",
-     "LLD-156",
-     "LLD-171",
-     "LLD-173",
-     "LLD-174",
-     "LLD-175",
-     "LLD-176",
-     "LLD-177",
-     "LLD-178",
-     "LLD-187",
-     "LLD-188",
-     "LLD-189",
-     "LLD-190",
-     "LLD-195",
-     "LLD-196",
-     "LLD-198",
-     "LLD-199",
-     "LLD-205",
-     "LLD-206",
-     "LLD-207",
-     "LLD-210",
-     "LLD-217",
-     "LLD-219",
-     "LLD-224",
-     "LLD-226",
-     "LLD-228",
-     "LLD-237",
-     "LLD-238",
-     "LLD-243",
-     "LLD-245",
-     "LLD-247",
-     "LLD-249",
-     "LLD-251",
-     "LLD-254",
-     "LLD-255",
-     "LLD-256",
-     "LLD-259",
-     "LLD-260",
-     "LLD-265",
-     "LLD-266",
-     "LLD-270",
-     "LLD-271",
-     "LLD-282",
-     "LLD-284",
-     "LLD-285",
-     "LLD-325",
-     "LLD-326",
-     "LLD-333",
-     "LLD-450",
-     "LLD-489",
-     "LLD-494",
-     "LLD-496",
-     "LLD-499",
-     "LLD-504",
-     "LLD-507",
-     "LLD-512",
-     "LLD-514",
-     "LLD-517",
-     "LLD-521",
-     "LLD-524",
-     "LLD-526",
-     "LLD-530",
-     "LLD-531",
-     "LLD-535",
-     "LLD-539",
-     "LLD-544",
-     "LLD-546",
-     "LLD-550",
-     "LLD-553",
-     "LLD-557",
-     "LLD-562",
-     "LLD-570",
-     "LLD-572",
-     "LLD-574",
-     "LLD-580",
-     "LLD-582",
-     "LLD-584",
-     "LLD-601",
-     "LLD-617",
-     "LLD-618",
-     "LLD-620",
-     "LLD-633",
-     "LLD-647",
-     "LLD-650",
-     "LLD-652",
-     "LLD-657",
-     "LLD-663",
-     "LLD-671",
-     "LLD-673",
-     "LLD-678",
-     "LLD-687",
-     "LLD-691",
-     "LLD-694",
-     "LLD-712",
-     "LLD-713",
-     "LLD-715",
-     "LLD-717",
-     "LLD-719",
-     "LLD-720",
-     "LLD-721",
-     "LLD-726",
-     "LLD-729",
-     "LLD-730",
-     "LLD-735",
-     "LLD-736",
-     "LLD-739",
-     "LLD-740",
-     "LLD-742",
-     "LLD-762",
-     "LLD-763",
-     "LLD-769",
-     "LLD-771",
-     "LLD-787",
-     "LLD-788",
-     "LLD-801",
-     "LLD-807",
-     "LLD-817",
-     "LLD-818",
-     "LLD-819",
-     "LLD-824",
-     "LLD-832",
-     "LLD-838",
-     "LLD-839",
-     "LLD-842",
-     "LLD-860",
-     "LLD-868",
-     "LLD-869",
-     "LLD-870",
-     "LLD-871",
-     "LLD-872",
-     "LLD-895",
-     "LLD-896",
-     "LLD-897",
-     "LLD-898",
-     "LLD-899",
-     "LLD-901",
-     "LLD-902",
-     "LLD-903",
-     "LLD-907",
-     "LLD-910",
-     "LLD-913",
-     "LLD-914",
-     "LLD-917",
-     "LLD-918",
-     "LLD-919",
-     "LLD-920",
-     "LLD-921",
-     "LLD-923",
-     "LLD-924",
-     "LLD-925",
-     "LLD-933",
-     "LLD-934",
-     "LLD-936",
-     "LLD-939",
-     "LLD-940",
-     "LLD-941",
-     "LLD-948",
-     "LLD-951",
-     "LLD-953",
-     "LLD-956",
-     "LLD-957",
-     "LLD-958",
-     "LLD-961",
-     "LLD-962",
-     "LLD-963",
-     "LLD-964",
-     "LLD-965",
-     "LLD-967",
-     "LLD-968",
-     "LLD-970",
-     "LLD-971",
-     "LLD-972",
-     "LLD-977",
-     "LLD-978",
-     "LLD-981",
-     "LLD-982",
-     "LLD-986",
-     "LLD-989",
-     "LLD-990",
-     "LLD-991",
-     "LLD-992",
-     "LLD-993"
+     "LLD-1331"
     ]
    },
    "partial": {
-    "count": 167,
+    "count": 147,
     "ids": [
      "LLD-003",
      "LLD-027",
      "LLD-050",
      "LLD-065",
+     "LLD-120",
+     "LLD-279",
+     "LLD-281",
+     "LLD-401",
+     "LLD-490",
+     "LLD-547",
+     "LLD-565",
+     "LLD-569",
+     "LLD-581",
+     "LLD-714",
+     "LLD-717",
+     "LLD-718",
+     "LLD-722",
+     "LLD-723",
+     "LLD-724",
+     "LLD-725",
+     "LLD-733",
+     "LLD-737",
+     "LLD-738",
+     "LLD-741",
+     "LLD-743",
+     "LLD-770",
+     "LLD-774",
+     "LLD-779",
+     "LLD-780",
+     "LLD-791",
+     "LLD-805",
+     "LLD-808",
+     "LLD-814",
+     "LLD-822",
+     "LLD-823",
+     "LLD-826",
+     "LLD-830",
+     "LLD-834",
+     "LLD-846",
+     "LLD-847",
+     "LLD-848",
+     "LLD-853",
+     "LLD-873",
+     "LLD-883",
+     "LLD-887",
+     "LLD-892",
+     "LLD-900",
+     "LLD-911",
+     "LLD-932",
+     "LLD-942",
+     "LLD-954",
+     "LLD-969",
+     "LLD-973",
+     "LLD-975",
+     "LLD-976",
+     "LLD-979",
+     "LLD-980",
+     "LLD-983",
+     "LLD-985",
+     "LLD-987",
+     "LLD-988",
+     "LLD-996",
+     "LLD-997",
+     "LLD-998",
+     "LLD-999",
      "LLD-1001",
      "LLD-1006",
      "LLD-1008",
      "LLD-1012",
-     "LLD-1031",
      "LLD-1039",
      "LLD-1042",
-     "LLD-1045",
-     "LLD-1053",
      "LLD-1057",
      "LLD-1059",
      "LLD-1063",
@@ -114413,21 +114617,15 @@
      "LLD-1167",
      "LLD-1173",
      "LLD-1174",
-     "LLD-1175",
      "LLD-1176",
-     "LLD-1181",
      "LLD-1182",
      "LLD-1183",
      "LLD-1184",
+     "LLD-1187",
      "LLD-1191",
-     "LLD-1192",
      "LLD-1195",
      "LLD-1196",
      "LLD-1198",
-     "LLD-1199",
-     "LLD-120",
-     "LLD-1200",
-     "LLD-1201",
      "LLD-1202",
      "LLD-1203",
      "LLD-1206",
@@ -114435,20 +114633,15 @@
      "LLD-1210",
      "LLD-1215",
      "LLD-1240",
-     "LLD-1242",
+     "LLD-1241",
      "LLD-1243",
      "LLD-1244",
      "LLD-1245",
      "LLD-1246",
-     "LLD-1247",
-     "LLD-1248",
      "LLD-1254",
      "LLD-1260",
      "LLD-1261",
-     "LLD-1263",
-     "LLD-1264",
      "LLD-1265",
-     "LLD-1266",
      "LLD-1268",
      "LLD-1271",
      "LLD-1272",
@@ -114457,99 +114650,33 @@
      "LLD-1286",
      "LLD-1287",
      "LLD-1288",
-     "LLD-1293",
-     "LLD-1302",
-     "LLD-1326",
-     "LLD-267",
-     "LLD-279",
-     "LLD-281",
-     "LLD-401",
-     "LLD-490",
-     "LLD-522",
-     "LLD-547",
-     "LLD-565",
-     "LLD-569",
-     "LLD-573",
-     "LLD-581",
-     "LLD-684",
-     "LLD-693",
-     "LLD-714",
-     "LLD-718",
-     "LLD-722",
-     "LLD-723",
-     "LLD-724",
-     "LLD-725",
-     "LLD-733",
-     "LLD-737",
-     "LLD-738",
-     "LLD-741",
-     "LLD-743",
-     "LLD-770",
-     "LLD-774",
-     "LLD-779",
-     "LLD-780",
-     "LLD-791",
-     "LLD-805",
-     "LLD-808",
-     "LLD-814",
-     "LLD-822",
-     "LLD-823",
-     "LLD-826",
-     "LLD-830",
-     "LLD-834",
-     "LLD-846",
-     "LLD-847",
-     "LLD-848",
-     "LLD-853",
-     "LLD-873",
-     "LLD-883",
-     "LLD-887",
-     "LLD-892",
-     "LLD-900",
-     "LLD-911",
-     "LLD-932",
-     "LLD-942",
-     "LLD-954",
-     "LLD-955",
-     "LLD-969",
-     "LLD-973",
-     "LLD-975",
-     "LLD-976",
-     "LLD-979",
-     "LLD-980",
-     "LLD-983",
-     "LLD-985",
-     "LLD-987",
-     "LLD-988",
-     "LLD-996",
-     "LLD-997",
-     "LLD-998",
-     "LLD-999"
+     "LLD-1326"
     ]
    },
    "nothing": {
-    "count": 20,
+    "count": 21,
     "ids": [
      "LLD-048",
+     "LLD-330",
+     "LLD-509",
+     "LLD-525",
+     "LLD-836",
+     "LLD-841",
+     "LLD-861",
      "LLD-1017",
      "LLD-1040",
      "LLD-1082",
      "LLD-1154",
      "LLD-1161",
-     "LLD-1186",
-     "LLD-1187",
      "LLD-1222",
      "LLD-1223",
      "LLD-1225",
      "LLD-1239",
-     "LLD-283",
-     "LLD-330",
-     "LLD-509",
-     "LLD-525",
-     "LLD-806",
-     "LLD-836",
-     "LLD-841",
-     "LLD-861"
+     "LLD-1255",
+     "LLD-1327",
+     "LLD-1328",
+     "LLD-1329",
+     "LLD-1330"
     ]
    },
    "rule-stale": {
@@ -114567,15 +114694,71 @@
     ]
    },
    "pending": {
-    "count": 1,
+    "count": 56,
     "ids": [
-     "LLD-095"
+     "LLD-067",
+     "LLD-095",
+     "LLD-267",
+     "LLD-333",
+     "LLD-496",
+     "LLD-499",
+     "LLD-507",
+     "LLD-522",
+     "LLD-553",
+     "LLD-557",
+     "LLD-562",
+     "LLD-572",
+     "LLD-573",
+     "LLD-580",
+     "LLD-582",
+     "LLD-601",
+     "LLD-617",
+     "LLD-618",
+     "LLD-620",
+     "LLD-633",
+     "LLD-647",
+     "LLD-650",
+     "LLD-663",
+     "LLD-671",
+     "LLD-678",
+     "LLD-684",
+     "LLD-687",
+     "LLD-691",
+     "LLD-693",
+     "LLD-801",
+     "LLD-838",
+     "LLD-936",
+     "LLD-939",
+     "LLD-956",
+     "LLD-957",
+     "LLD-958",
+     "LLD-1031",
+     "LLD-1045",
+     "LLD-1050",
+     "LLD-1053",
+     "LLD-1181",
+     "LLD-1192",
+     "LLD-1199",
+     "LLD-1200",
+     "LLD-1201",
+     "LLD-1204",
+     "LLD-1205",
+     "LLD-1207",
+     "LLD-1236",
+     "LLD-1242",
+     "LLD-1247",
+     "LLD-1248",
+     "LLD-1251",
+     "LLD-1266",
+     "LLD-1293",
+     "LLD-1302"
     ]
    },
    "process": {
     "count": 11,
     "ids": [
      "LLD-012",
+     "LLD-324",
      "LLD-1197",
      "LLD-1208",
      "LLD-1276",
@@ -114584,18 +114767,17 @@
      "LLD-1307",
      "LLD-1308",
      "LLD-1309",
-     "LLD-1310",
-     "LLD-324"
+     "LLD-1310"
     ]
    }
   },
   "totals": {
-   "works": 365,
-   "partial": 167,
-   "nothing": 20,
+   "works": 334,
+   "partial": 145,
+   "nothing": 23,
    "rule-stale": 1,
    "unverified": 3,
-   "pending": 1,
+   "pending": 56,
    "process": 11
   },
   "deployment": {
@@ -114633,6 +114815,12 @@
     "rule_it_breaks": "S-RESALE-01.R2 says the filter does not lose the count, and LLD-779 says the count stays where it was",
     "fix": "count the unfiltered set in a second query and print that number in the heading",
     "evidence": "app.js 5797, 6059 at 639e7f1"
+   },
+   {
+    "id": "DEF-AUDIT-PKIND",
+    "what": "crm-admin calls crm_audit_page with p_kind while the design's signature is p_action",
+    "evidence": "crm-admin-2d3538cd.js RPC_MAP.audit passes {p_kind: a.kind}; LLD 4.29.7 names p_action. A live call with the wrong argument name fails, so the audit list falls back to the local figure.",
+    "owner": "build agent"
    }
   ]
  },
@@ -114673,5 +114861,253 @@
    "LLD-939",
    "LLD-953"
   ]
+ },
+ "live_behaviour_notes": {
+  "what": "Behaviour that is live and deliberate on the database side, recorded so it is not re-discovered as a defect. Neither is the design's intent and neither is being changed.",
+  "items": [
+   {
+    "id": "LIVE-001",
+    "where": "log_lead_state_change",
+    "behaviour": "writes next_action_at and updated_at on the lead on every state change, so a state update touches a second table",
+    "rows": [
+     "LLD-844"
+    ],
+    "kind": "live behaviour, not design intent"
+   },
+   {
+    "id": "LIVE-002",
+    "where": "log_lead_owner_change",
+    "behaviour": "writes the suppression row when a DND is set, rather than leaving that to the routing",
+    "rows": [
+     "LLD-492"
+    ],
+    "kind": "live behaviour, not design intent"
+   }
+  ]
+ },
+ "hook_audit": {
+  "what": "The test suite's hook names, checked against the source rather than against the design. For each name: the element that answers it, the rule applied, and what follows. The rule, as given: an element that is a real part of a described screen means the design is thin and the rule names it; an element that exists but no rule needs means the hook is over-specification and the suite drops it; an element that does not exist at all is a code gap for the build agent.",
+  "items": [
+   [
+    "data-count",
+    "admin-data-count at crm-admin 1026",
+    "element exists under a declared testid",
+    "suite uses admin-data-count"
+   ],
+   [
+    "data-lbl",
+    "data-lblrow at app.js 1917",
+    "element exists under a declared attribute",
+    "suite uses data-lblrow"
+   ],
+   [
+    "data-row",
+    "data-row at app.js 1852",
+    "element exists, the attribute is the lead row index",
+    "suite uses data-row"
+   ],
+   [
+    "user-new",
+    "data-act=\"new\" at crm-people 486",
+    "element exists and the rule already names data-act=\"new\"",
+    "suite uses data-act=\"new\""
+   ],
+   [
+    "search-input",
+    "#lead-search at app.js 2117",
+    "element exists as the search row input",
+    "suite uses #lead-search"
+   ],
+   [
+    "search-results",
+    "#lead-search-count at app.js 2117",
+    "element exists as the count line the search binds to",
+    "suite uses #lead-search-count"
+   ],
+   [
+    "dnd-lift",
+    "data-cilift at crm-intake 1627",
+    "element exists as the lift control",
+    "suite uses data-cilift"
+   ],
+   [
+    "acct-phone",
+    "#ma-phone at app.js 382",
+    "element exists; the design described the panel but never named the fields",
+    "design now names the three fields, suite uses the ids"
+   ],
+   [
+    "acct-email",
+    "#ma-email at app.js 384",
+    "same panel",
+    "design now names it, suite uses the id"
+   ],
+   [
+    "acct-save",
+    "#ma-save at app.js 391",
+    "same panel",
+    "design now names it, suite uses the id"
+   ],
+   [
+    "set-work-hours",
+    "data-act=\"hours-save\" at crm-people 1162 (app.js 8273 #att-save in the fallback copy)",
+    "the element exists and the design named only the two inputs, so the rule is thin",
+    "design names the save control in O-ATT-03.R1; suite uses data-act=\"hours-save\""
+   ],
+   [
+    "punch-in",
+    "[data-act=\"punch\"] on the one header button at index 38",
+    "the element exists and the design already names it; one control, two states",
+    "over-specification, suite uses [data-act=\"punch\"]"
+   ],
+   [
+    "punch-out",
+    "the same control after a check-in",
+    "S-ATT-01.R1 is the same button reading «تسجيل انصراف»",
+    "over-specification, dropped"
+   ],
+   [
+    "att-row",
+    "data-att=\"<id>\" on each attendance row at crm-people 1010",
+    "the element exists and no rule names the row attribute",
+    "design names the row in O-ATT-01.R1; suite uses data-att"
+   ],
+   [
+    "att-last",
+    "[data-t=\"last-movement\"] at crm-people 1070",
+    "the element exists and the design already names the hook",
+    "suite uses [data-t=\"last-movement\"]"
+   ],
+   [
+    "kpi-row",
+    "data-testid=\"admin-kpi-row\" on the seller table at crm-admin 857, with [data-t=\"seller-state\"] and [data-t=\"open-batch-leads\"] per row at 863-866",
+    "the element exists under a declared testid; the design's [data-col] per column is the piece that is missing",
+    "suite uses admin-kpi-row; [data-col] is a code gap"
+   ]
+  ],
+  "code_gaps": [],
+  "held_with_the_attendance_and_kpi_merge": [],
+  "not_settled_this_pass": [
+   "hist-batch",
+   "free-save",
+   "cal-month",
+   "data-filter",
+   "dist-bucket",
+   "dist-log",
+   "account-log",
+   "export-log",
+   "filter-save",
+   "filter-apply",
+   "filter-clear",
+   "page-next",
+   "col-pick"
+  ],
+  "retired": "held_with_the_attendance_and_kpi_merge is empty and stays empty: there is no merge and nothing was in flight. The six hooks it named are settled above, and the attendance and kpi rows are verdicted against the build as it stands in surface_pairs."
+ },
+ "surface_pairs": {
+  "what": "Every screen that exists twice: an app.js draw* function and a module renderer. One rule, three instances. Written because the same question will be asked about every screen with two implementations, and three separate rulings would let the next person pick the wrong one again.",
+  "rule": [
+   "The surface the design's own rules describe is the designed one. Which surface that is decided by the design's words, never by which file is newer or which one the rail happens to open.",
+   "The other surface then holds exactly one of two standings, and the branch that reaches it decides which:",
+   "Fallback: the branch tests the module's renderer and calls it first, so the app.js function is reachable only when the module is not loaded. The condition is a runtime condition, written in the branch. It keeps the screen's shape and gains no features. Keep it, and record the condition.",
+   "Superseded: the branch calls the app.js function with no module test. Both surfaces are live and the rail reaches the older one, so there is no condition under which the app.js function is the right answer. It is a second truth, not a fallback: remove it once the rail points at the designed surface. A fallback no code reaches by a stated condition is a copy that will drift.",
+   "The door: the rail tab A-AUTH-06.R1 counts, or the sub-tab the design's home table names, opens the designed surface. A designed surface reachable only through another module's nav bar is not reachable by the design's door, and a rail tab that opens the superseded surface is a defect even when both screens work."
+  ],
+  "instances": [
+   {
+    "screen": "attendance",
+    "designed": "crm-people renderAttendance (mount at 1470, attendance view 932-1100): the design's own hooks are on it, [data-t=\"last-movement\"] at 1070 for O-ATT-01.R2 and [data-f=\"work_start\"] at 1158 for O-ATT-03.R1, the per-user log rows carry data-att at 1010, the work hours card is hoursHtml at 1150 and the office points card is pointsHtml at 1085.",
+    "other": "app.js drawAttendance at 8138.",
+    "standing": "fallback",
+    "condition": "window.CRM_PEOPLE.renderAttendance is absent, tested at app.js 7797 (owner) and 7804 (the second path). The app.js copy is reached only when crm-people.js is not loaded.",
+    "action": "keep; the guard is the documented condition. The work-hours save has two names (data-act=\"hours-save\" at crm-people 1162, #att-save at app.js 8273); the module's name is the one the design should carry.",
+    "read_at": [
+     "crm-people-6f3b161f.js (md5 6bf24ba838568c753aec0de20b3c5d75)",
+     "app-8db7f486.js (build 20261230-0719, md5 c055401efaf6dc64cc4a4e51566588d6, 11377 lines)"
+    ]
+   },
+   {
+    "screen": "kpi",
+    "designed": "crm-admin's kpi view (825-847): the pool at [data-t=\"pool\"] 835-836, the per-seller table at 855-866 with [data-t=\"seller-state\"] and [data-t=\"open-batch-leads\"], the company total, the funnel at 838, the mix at 839, the targets card at 754-790 and the comparison card at 909-970 carrying [data-act=\"compare\"] at 926. It reads crm_kpi_seller, crm_kpi_company, crm_kpi_funnel and crm_kpi_mix through RPC_MAP at 342-345, and each falls back to a local figure when the function is absent.",
+    "other": "app.js drawKpi at 7978: a range picker and a per-seller table of batches, pulled, answered, follow-ups and meetings, computed from tables by kpiCompute at 7817. No pool, no funnel, no mix, no company column, no targets, no comparison.",
+    "standing": "superseded",
+    "condition": "none. The branch at app.js 7759 calls drawKpi with no module test, so the rail's kpi tab opens it whether or not crm-admin is loaded, and crm-admin's kpi view is reachable only through tools then the admin module.",
+    "action": "the rail kpi tab mounts the crm-admin kpi view; drawKpi and kpiCompute go with it. Neither surface carries #screen-kpi, which is one of the twelve missing screen ids.",
+    "read_at": [
+     "crm-admin-2d3538cd.js (md5 cc4d2874ed477b582972e4f5cd250d5b)",
+     "app-8db7f486.js (build 20261230-0719, md5 c055401efaf6dc64cc4a4e51566588d6, 11377 lines)"
+    ]
+   },
+   {
+    "screen": "distribution",
+    "designed": "crm-intake renderDist at 1250: source buckets per X11 (one per list, one per campaign label, «إدخال يدوي», «رجع من البول») built at 1277-1316, the three load figures per seller at [data-t=\"load\"] 1260 with the cap editor, the reason field at 1402, the count before a move at [data-t=\"move-count\"] 1403, the handover calling crm_distribute and crm_reassign at 1504-1516 and the return through crm_reassign with no target at 1541-1546.",
+    "other": "app.js drawDist at 9926: buckets keyed by lifecycle state, not by source (all, batch, follow, meet, future at 10029 and 10065), which is the bucket key X11 rules out; the handover and the return call crm_route_leads and crm_return_to_pool, the live pair the design replaces.",
+    "standing": "superseded",
+    "condition": "none. The branch at app.js 7770 calls drawDist with no module test.",
+    "action": "the rail distribution tab mounts the intake dist view; drawDist goes. The design's hooks sit on drawDist today, not on the designed surface: [data-bucket] at 10065, [data-t=\"selected-count\"] at 9942, [data-act=\"assign\"] at 9948, [data-act=\"return\"] at 9943. They have to move with the screen.",
+    "read_at": [
+     "crm-intake-8ada7c37.js (build 20261230-0718, md5 36f86bfccc02ae0012c7ae1e5f2bfa1f)",
+     "app-8db7f486.js (build 20261230-0719, md5 c055401efaf6dc64cc4a4e51566588d6, 11377 lines)"
+    ]
+   }
+  ],
+  "door": {
+   "attendance": "the rail's attendance tab is the design's door (LLD-717's home table) and it already opens the designed surface through the guard at app.js 7797.",
+   "kpi": "the rail's kpi tab is the design's door and it opens the superseded surface. crm-admin registers with rail:false at 1517, so the designed kpi is reachable only as tools then إدارة then أرقام.",
+   "distribution": "the design names two doors at LLD-717: the pipeline sub-tab for T, H and O, and the owner's distribution tab. The pipeline sub-tab does not exist: LEAD_SUBS at app.js 746 has seven entries (batch, campaign, longterm, follow, meet, done, closed) and none is distribution. The owner's tab exists at 730 and opens drawDist. crm-intake registers with rail:false at 2271 and its own nav carries التوزيع for a manager at 262, so the designed screen's only door today is tools then الاستقبال والتوزيع then التوزيع, which the design does not name."
+  },
+  "hook_placement": "The three instances show one more thing worth stating: the design's test hooks and the design's rules can end up on different surfaces. For distribution they are on opposite ones, the hooks on drawDist and the rules in the intake view, so a suite that passes against the hooks today is testing the screen the design rules out. A hook is part of the rule it belongs to, so it moves with the rule.",
+  "note_older_build": "The crm-intake file read here is the 0718 build (md5 36f86bfc). The build agent's newest intake, which the parent says now carries the dist-bucket testid, is a file this page does not hold; the hook finding above is about the 0718 file and the design, not about that newer file."
+ },
+ "permission_rulings": {
+  "what": "Six matrix-versus-policy conflicts found by the permission test. Two were ruled by the parent and recorded here; four were ruled here from the design's own rules. Each entry names the cell or row changed, so the design and the live policies now say the same thing, or the difference is named as a code change to make.",
+  "read_at": "requirements-atomic-25c5d637.json (the permission matrix, 14 data kinds by 8 operations), LLD.md at this write, app-8db7f486.js (build 20261230-0719, md5 c055401efaf6dc64cc4a4e51566588d6)",
+  "rulings": [
+   {
+    "data": "User account",
+    "ruling": "the policy is right and the matrix was wrong",
+    "sentence": "A person always reads their own account row: the shell, the My account screen and every role check read it, so a seller reading their own row is not an exposure and the matrix's «no» was reading the row as someone else's account.",
+    "row_changed": "permissionMatrix row «User account», Read: no / team / company / company to own / team / company / company, plus a note. LLD 3.2.5's profiles select row already carries `id = auth.uid()` and did not change.",
+    "ruled_by": "parent"
+   },
+   {
+    "data": "DND and the blocked-number list",
+    "ruling": "the policy is right and the matrix was wrong",
+    "sentence": "A seller reads the whole blocked-number list, because a seller who cannot check a number against it will call a blocked number, which is the worse outcome than a seller seeing the list; lifting a block stays a manager's.",
+    "row_changed": "permissionMatrix row «DND and the blocked-number list», Read: own / team / company / company to company for all four, plus the reason in a note; LLD 3.2.2's suppression select row changed from `is_staff()` to `auth.uid() is not null` so the design matches the live policy.",
+    "ruled_by": "parent"
+   },
+   {
+    "data": "Import list and its metadata",
+    "ruling": "the policy is right on read; the matrix and the LLD row were both wrong on read; nothing changes on import",
+    "sentence": "The head of sales reads a list because the list report is theirs, and imports none because every import path is the owner's.",
+    "row_changed": "permissionMatrix row «Import list and its metadata», Read: no / no / no / yes to no / no / yes / yes, Add, Change, Delete and Import unchanged; LLD 3.2.2's lists row changed so select is `is_company_wide()` and the three writes stay `is_owner()`. The campaign upload does not create a list row: it creates leads under a label (app.js 5458-5460, and the only `lists` insert is the owner's import at 9661).",
+    "ruled_by": "task agent"
+   },
+   {
+    "data": "Resale unit",
+    "ruling": "the policy is the wrong one and the matrix is right",
+    "sentence": "A seller has no units list and reads only the unit they listed, so another team's units is a leak with no screen behind it.",
+    "row_changed": "LLD 3.2.3's `resale_units` select row, from `auth.uid() is not null` to `created_by = auth.uid()` or a team lead on the same team or company-wide. The matrix row is unchanged: own / team / company / company.",
+    "ruled_by": "task agent",
+    "evidence": "SELLER_TABS at app.js 728 has no resale tab, so a seller never opens the list; S-RESALE-01.R1 is T, H and O; a seller's only resale_units reads are the unit they create from a lead (5814, 6309) and its code (5862)."
+   },
+   {
+    "data": "Campaign routing settings",
+    "ruling": "the matrix is right and the read policy was too wide",
+    "sentence": "A team lead does not see campaign routing: the settings are the head of sales' and the owner's, a team lead changes none of them, and the surface is the labels sub-tab for H and O; the same table carries label shares, which a team lead does read.",
+    "row_changed": "LLD 3.2.2's `routing` select row, from `is_staff()` to `is_staff() and (is_campaign = false or is_company_wide())`, the same split the write rows already use. The matrix row is unchanged: Read no / no / yes / yes.",
+    "ruled_by": "task agent",
+    "evidence": "O-PIPE-05.R7 and the home table at LLD 1477 give campaign routing to H and O; S-LABEL-03.R1 gives label shares to T and above; `routing` holds both in one table, which is why the predicate branches on is_campaign."
+   },
+   {
+    "data": "Company settings",
+    "ruling": "the live behaviour is the design and the matrix was wrong",
+    "sentence": "Every role reads the settings row and none writes it, because the seller's own sale form shows the three commission rates by design and only crm_settings_update writes a column.",
+    "row_changed": "permissionMatrix row «Company settings», Read: no / no / yes / yes to yes for all four, plus the reason in a note. LLD 3.2.5's settings select row already says `auth.uid() is not null` and did not change.",
+    "ruled_by": "parent"
+   }
+  ],
+  "audit_correction": "audit_log's discriminator is `action`, never `kind`, and the lead trail is `lead_events` rows with event_type, not audit_log rows. The two places in the design that said `kind` were the policy prose in 3.2.5 and the audit screen row; both are corrected in LLD.md and in the rows that mirror them (LLD-441 among them). The function parameter name in crm_audit_page is p_action; crm-admin passes p_kind to it, which is a code-side naming difference recorded in code_defects."
  }
 }

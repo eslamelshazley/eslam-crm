@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0696";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0696">
+<script>window.CRM_BUILD="20261230-0697";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0697">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -38,6 +38,24 @@
   .tr-row.rev { border-style: dashed; }
   .tr-row.rev .tr-row-h { opacity: .7; }
   .tr-rev h3 { margin: 14px 0 6px; }
+  .tr-verdicts { margin: 16px 0 4px; }
+  .tr-verdicts > h3 { margin: 0 0 8px; font-size: 14px; opacity: .85; }
+  .vd-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,.12); }
+  .vd-row.works { border-color: rgba(94,214,150,.6); background: rgba(94,214,150,.08); }
+  .vd-row.partial { border-color: rgba(240,190,90,.6); background: rgba(240,190,90,.08); }
+  .vd-row.nothing { border-color: rgba(255,120,130,.6); background: rgba(255,120,130,.08); }
+  .vd-row.minor { opacity: .72; padding: 7px 12px; }
+  .vd-n { font-size: 24px; font-weight: 700; min-width: 66px; }
+  .vd-row.minor .vd-n { font-size: 16px; }
+  .vd-lab { font-size: 13px; opacity: .85; min-width: 78px; }
+  .vd-bar { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .vd-bar i { display: block; height: 100%; }
+  .vd-row.works .vd-bar i { background: #5ed696; }
+  .vd-row.partial .vd-bar i { background: #f0be5a; }
+  .vd-row.nothing .vd-bar i { background: #ff7882; }
+  .vd-row.minor .vd-bar { height: 4px; }
+  .vd-row.minor .vd-bar i { background: rgba(255,255,255,.35); }
+  .vd-deploy { font-size: 12.5px; opacity: .78; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.16); }
   .tr-rev ul { margin: 0; columns: 3; column-gap: 18px; font-size: 12.5px; }
   .tr-rev li { break-inside: avoid; margin-bottom: 3px; }
   .tr-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
@@ -83,13 +101,14 @@
   <main class="card status-card">
     <h1>Platform status</h1>
     <p class="sub">Read from traceability.json at load. Every figure is counted from the file, never typed.</p>
-    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0696</b> <i>the only figure on this page that is not counted from the file</i></p>
+    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0697</b> <i>the only figure on this page that is not counted from the file</i></p>
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
       <div class="tr-rows" id="tr-rows-wrap"></div>
       <p class="status-err info" id="tr-note" hidden></p>
       <div class="tr-cnf" id="tr-cnf" hidden></div>
+      <div class="tr-verdicts" id="tr-verdicts" hidden></div>
       <div class="tr-cnf tr-rev" id="tr-rev" hidden></div>
       <div class="tr-cnf tr-tests" id="tr-tests" hidden></div>
       <div id="tr-controls">
@@ -339,6 +358,38 @@
           }).join('') + '</ul></details>');
       }
       if (tbits.length) { tBox.innerHTML = tbits.join(''); tBox.hidden = false; } else { tBox.hidden = true; }
+    }
+
+    var vBox = document.getElementById('tr-verdicts');
+    if (vBox) {
+      var cv = (ch && ch.code_verdicts) || null;
+      var bk = (cv && cv.buckets) || null;
+      if (bk) {
+        var totalIds = (cv.totals && Object.keys(cv.totals).reduce(function (a, k) { return a + (cv.totals[k] || 0); }, 0)) || 0;
+        var mk = function (key, cls, label) {
+          var b = bk[key]; if (!b) return '';
+          var ids = b.ids || [];
+          var pct = totalIds ? Math.round((b.count / totalIds) * 100) : 0;
+          return '<div class="vd-row ' + cls + '"><b class="vd-n">' + figNum(b.count) + '</b>' +
+            '<span class="vd-lab">' + label + '</span>' +
+            '<span class="vd-bar"><i style="width:' + pct + '%"></i></span>' +
+            '<span class="vd-lab">' + pct + '%</span>' +
+            (ids.length ? '<details class="tr-retired"><summary>' + ids.length + ' ids</summary><ul>' +
+              ids.map(function (i) { return '<li><b dir="ltr">' + esc(i) + '</b></li>'; }).join('') + '</ul></details>' : '') +
+            '</div>';
+        };
+        var dep = (cv.deployment && cv.deployment.counted_separately_from_the_verdict) || null;
+        vBox.innerHTML = '<h3>Code hop verdicts, one bucket per verdict \u2014 ' + figNum(totalIds) + ' LLD ids carry a verdict in this file</h3>' +
+          mk('works', 'works', 'works') +
+          mk('partial', 'partial', 'partial') +
+          mk('nothing', 'nothing', 'nothing') +
+          mk('rule-stale', 'minor', 'rule-stale') +
+          mk('unverified', 'minor', 'unverified') +
+          (dep ? '<p class="vd-deploy">Deployment, counted separately from the verdict and not folded into it: ' +
+            figNum(dep.deployed) + ' rows deployed, ' + figNum(dep.pending) + ' pending deploy. ' +
+            'A pointer whose code is a migration not yet applied still counts as a pointer and its verdict does not change.</p>' : '');
+        vBox.hidden = false;
+      } else { vBox.hidden = true; }
     }
 
     var ret = document.getElementById('tr-retired');

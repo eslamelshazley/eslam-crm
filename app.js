@@ -1975,6 +1975,7 @@ function drawList(hostEl, opts) {
       <div class="lcounts" data-testid="list-counts">
         <span class="tag" data-testid="batch-count-box">${esc(tr('السحبة'))} <b id="batch-count" data-testid="batch-count" data-t="batch-count">—</b></span>
         <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count" data-t="owned-count">—</b></span>
+        <span class="tag" data-testid="pool-count-box" title="${esc(tr('جاهز للسحب'))}">${esc(tr('في البول'))} <b id="pool-count" data-t="pool-count">—</b></span>
         <span class="tag">${tab === 'batch' ? 'سحبة ' + leads.length + ' ليد' : (tab === 'follow' ? 'متابعة · ' + leads.length : (tab === 'done' ? 'ميتنج تم · ' + leads.length : (tab === 'campaign' ? 'كامبين · ' + leads.length : 'ميتنج · ' + leads.length)))}</span>
       </div>
       ${tab === 'follow' ? followCountsHtml(leads) : ''}
@@ -1997,6 +1998,21 @@ function drawList(hostEl, opts) {
 
   /* 0635: الرقمين منفصلين — عدد السحبة المفتوحة، وعدد ليدز السيلز في كل التابات.
      واحد مابيقفش مكان التاني، وكل واحد جنبه اسمه. */
+  /* 0691: S-PIPE-20 — the pool figure on the seller's screen, read with the same three
+     conditions the overview and pull_batch use: unowned, not DND, not a QA row, and its
+     cooling clock either absent or already passed. Cooling leads are not counted. */
+  (async () => {
+    const pEl = $('pool-count');
+    if (!pEl) return;
+    try {
+      const nowIso = new Date().toISOString();
+      const { count } = await sb.from('leads').select('id', { count: 'exact', head: true })
+        .is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %')
+        .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso);
+      pEl.textContent = count == null ? '—' : String(count);
+    } catch (_) { pEl.textContent = '—'; }
+  })();
+
   (async () => {
     const bEl = $('batch-count');
     const oEl = $('owned-count');

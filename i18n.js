@@ -1057,6 +1057,8 @@
     "السحبة فاضية": "The batch is empty",
     "مفيش ليدز فى المتابعة": "No leads in follow-up",
     "مفيش متابعات": "No follow-ups yet",
+    "في البول": "In pool",
+    "جاهز للسحب": "Ready to pull",
     "مفيش ميتنجات اتعملت لسه": "No meetings held yet",
     "مفيش ليدز جايين من كامبين": "No leads from a campaign yet",
     "مفيش ميتنجات": "No meetings",

@@ -1643,7 +1643,7 @@
         '<td>' + day(b.created_at) + '</td>' +
         '<td>' + esc(l ? nameOf(l.owner_id) : '—') + '</td>' +
         '<td>' + (canLift
-          ? '<button class="ghost small" type="button" data-cilift="' + esc(b.id || b.phone_e164) + '" data-phone="' + esc(b.phone_e164 || '') + '">' + T('شيل الحظر') + '</button>'
+          ? '<button class="ghost small" type="button" data-act="lift" data-cilift="' + esc(b.id || b.phone_e164) + '" data-phone="' + esc(b.phone_e164 || '') + '">' + T('شيل الحظر') + '</button>'
           : '') + '</td>' +
         '</tr>';
     }).join('');

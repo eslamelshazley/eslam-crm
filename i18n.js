@@ -1246,7 +1246,43 @@
   ];
 
   window.crmLang = function () { return lang; };
-  window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : text; };
+  /* LLD-472: an err.* key is a code, not an Arabic sentence, so in Arabic it
+     used to come back as the literal key. The code's own Arabic lives here, in
+     one place, and crmTr answers it in both directions. */
+  var ERR_AR = {
+    "err.pool_blocked": "ليد محظور جه في السحبة — رجع للبول",
+    "err.split_not_yours": "التوجيه لصاحب الشركة والهيد أوف سيلز، مش ليك",
+    "err.routing_not_yours": "التوجيه لصاحب الشركة والهيد أوف سيلز، مش ليك",
+    "err.attempt_cap": "الليد وصل الحد الأقصى للمحاولات",
+    "err.stale_save": "حد تاني عدّل الليد، حدّث وشوف",
+    "err.not_yours": "مش مسموح",
+    "err.not_my_team": "خارج نطاق فريقك",
+    "err.over_cap": "وصلت للحد بتاعك، اقفل شغل الأول",
+    "err.batch_open": "فيه سحبة مفتوحة، اقفلها الأول",
+    "err.pull_open_batch": "فيه سحبة مفتوحة، اقفلها الأول",
+    "err.sale_required": "البيعة محتاجة ميتنج اتعمل",
+    "err.seller_cannot_lift": "فك الحظر للإدارة بس",
+    "err.not_authenticated": "لازم تسجل دخول الأول",
+    "err.meeting_required": "حدد معاد الاجتماع الأول",
+    "err.dup_phone": "موجود بالفعل",
+    "err.phone_taken": "الرقم ده مستخدم على حساب تاني",
+    "err.second_decision": "الريكوست ده اترد عليه خلاص",
+    "err.second_sale": "فيه بيعة متسجلة على الليد ده",
+    "err.cooling": "الليد في فترة تبريد، جرّب بعدين",
+    "err.import_no_phone": "ظبط عمود الموبايل الأول",
+    "err.callback_required": "حدد معاد المكالمة الجاية الأول",
+    "err.undo_window": "وقت الرجوع خلص",
+    "err.too_late": "فات الوقت",
+    "err.login_failed": "اسم المستخدم أو الباسورد غلط.",
+    "err.short_password": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل.",
+    "err.inactive": "الحساب ده مش مفعّل. كلم صاحب الشركة.",
+    "err.label_edit": "تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس",
+    "err.location_unreadable": "مقدرتش أجيب موقعك، جرّب تاني.",
+    "err.outside_radius": "انت بعيد عن المكتب",
+    "err.close_open_leads": "اقفل ليدز السحبة الأول"
+  };
+  window.crmErrText = function (code) { return ERR_AR[code] || ""; };
+  window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : (ERR_AR[text] || text); };
 
   var ATTRS = ["placeholder", "aria-label", "title"];
   var lang = localStorage.getItem("crm_lang") === "en" ? "en" : "ar";

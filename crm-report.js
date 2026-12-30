@@ -978,7 +978,7 @@
     if (r.capped) notes.push(T('الحملة أكبر من الحد اللي الشاشة بتقراه في مرة واحدة، الأرقام عن أول') + ' ' + n(ROW_CAP) + ' ' + T('ليد') + '.');
     if (r.attemptCapped) notes.push(T('قراءة المحاولات اتقصّت عند') + ' ' + n(ROW_CAP) + ' ' + T('صف') + '.');
 
-    return '<div class="card">' +
+    return '<div class="card" data-t="campaign-report">' +
       '<div class="repbar">' +
         '<button type="button" class="ghost small" data-rep="back">' + T('رجوع') + '</button>' +
         '<h2 style="margin:0">' + esc(c.name) + '</h2>' +

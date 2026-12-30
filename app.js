@@ -8005,7 +8005,8 @@ async function drawRequests(which, body) {
     <div class="card" data-list="answered">
       <h2>اللي اترد عليها (${answered.length})</h2>
       ${answered.length ? `<ul class="plain">${answered.map((r) => item(r, false)).join('')}</ul>` : '<p class="muted">مفيش طلبات اترد عليها.</p>'}
-    </div>`);
+    </div>
+   </div>`);
 
   const decide = async (id, status) => {
     const { error: e } = await sb.from('contact_requests').update({

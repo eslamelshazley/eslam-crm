@@ -1,0 +1,1905 @@
+{
+ "generated": "2026-12-30",
+ "build": "20261230-0677",
+ "scan_method": "every entry checked against the file and symbol it names: a symbol counts as found when it is defined or referenced in that file. found means the code exists where the entry points, never that the requirement is met. no-pointer means the claim names nothing a scan can check. unplaced means the scan looked and could not find it.",
+ "counts": {
+  "entries": 71,
+  "found": 62,
+  "no_pointer": 6,
+  "not_found": 0,
+  "unplaced": 4,
+  "claimed_not_found": 3,
+  "unclaimed_requirements": 204,
+  "requirements": 275
+ },
+ "claimed_not_found": [
+  {
+   "id": "O-PERF-02.R1",
+   "status": "covered",
+   "scan": "unplaced",
+   "why": "the one-assignment guarantee was not located: pull_batch exists in 105, no unique index or guard found that stops two sellers at the same instant"
+  },
+  {
+   "id": "O-PERF-03.R1",
+   "status": "covered",
+   "scan": "unplaced",
+   "why": "no version guard found: the only conflict path in app.js is owner_conflict on a void, which is a different thing"
+  },
+  {
+   "id": "O-PIPE-07.R2",
+   "status": "covered",
+   "scan": "unplaced",
+   "why": "no policy or query found that refuses the team lead's client read for a seller outside the team"
+  }
+ ],
+ "unclaimed": [
+  {
+   "id": "A-AUTH-01.R1",
+   "feature": "Sign in with username and password"
+  },
+  {
+   "id": "A-AUTH-01.R2",
+   "feature": "Sign in with username and password"
+  },
+  {
+   "id": "A-AUTH-02.R1",
+   "feature": "Reject wrong credentials"
+  },
+  {
+   "id": "A-AUTH-02.R2",
+   "feature": "Reject wrong credentials"
+  },
+  {
+   "id": "A-AUTH-03.R1",
+   "feature": "Sign out from the avatar menu"
+  },
+  {
+   "id": "A-AUTH-04.R1",
+   "feature": "Sign-out clears the device"
+  },
+  {
+   "id": "A-AUTH-04.R2",
+   "feature": "Sign-out clears the device"
+  },
+  {
+   "id": "A-AUTH-05.R1",
+   "feature": "Block a disabled account"
+  },
+  {
+   "id": "A-AUTH-06.R1",
+   "feature": "Role decides the screens and the landing tab"
+  },
+  {
+   "id": "A-AUTH-06.R2",
+   "feature": "Role decides the screens and the landing tab"
+  },
+  {
+   "id": "A-AUTH-07.R1",
+   "feature": "Session survives a reload"
+  },
+  {
+   "id": "A-AUTH-07.R2",
+   "feature": "Session survives a reload"
+  },
+  {
+   "id": "A-AUTH-08.R1",
+   "feature": "Access is enforced by the database, not the screen"
+  },
+  {
+   "id": "A-AUTH-08.R2",
+   "feature": "Access is enforced by the database, not the screen"
+  },
+  {
+   "id": "A-SHELL-01.R1",
+   "feature": "Header search"
+  },
+  {
+   "id": "A-SHELL-01.R2",
+   "feature": "Header search"
+  },
+  {
+   "id": "A-SHELL-02.R1",
+   "feature": "My account"
+  },
+  {
+   "id": "A-SHELL-02.R2",
+   "feature": "My account"
+  },
+  {
+   "id": "A-SHELL-03.R1",
+   "feature": "Light and dark theme"
+  },
+  {
+   "id": "A-SHELL-04.R1",
+   "feature": "Language switch AR / EN"
+  },
+  {
+   "id": "A-SHELL-04.R2",
+   "feature": "Language switch AR / EN"
+  },
+  {
+   "id": "A-SHELL-05.R1",
+   "feature": "Language coverage outside the seller screens"
+  },
+  {
+   "id": "A-SHELL-06.R1",
+   "feature": "Install as a home-screen app"
+  },
+  {
+   "id": "A-SHELL-07.R1",
+   "feature": "Update to a new build by itself"
+  },
+  {
+   "id": "A-SHELL-08.R1",
+   "feature": "Screen crash recovery"
+  },
+  {
+   "id": "A-SHELL-09.R1",
+   "feature": "Drafts never lose typed work"
+  },
+  {
+   "id": "A-SHELL-10.R1",
+   "feature": "One clock for every screen"
+  },
+  {
+   "id": "A-UI-01.R1",
+   "feature": "Fields sit in one titled box each"
+  },
+  {
+   "id": "A-UI-02.R1",
+   "feature": "A fixed box order"
+  },
+  {
+   "id": "A-UI-03.R1",
+   "feature": "A box shows only when the result asks for it"
+  },
+  {
+   "id": "A-UI-04.R1",
+   "feature": "The required field and the save stay in view"
+  },
+  {
+   "id": "A-UI-05.R1",
+   "feature": "The meeting box groups its details in three rows"
+  },
+  {
+   "id": "A-UI-06.R1",
+   "feature": "One set of titles on every screen"
+  },
+  {
+   "id": "A-UI-07.R1",
+   "feature": "An empty box keeps its title"
+  },
+  {
+   "id": "A-UI-08.R1",
+   "feature": "The row's chips sit together"
+  },
+  {
+   "id": "S-PIPE-01.R1",
+   "feature": "Pull a batch"
+  },
+  {
+   "id": "S-PIPE-01.R2",
+   "feature": "Pull a batch"
+  },
+  {
+   "id": "S-PIPE-01.R3",
+   "feature": "Pull a batch"
+  },
+  {
+   "id": "S-PIPE-01.R4",
+   "feature": "Pull a batch"
+  },
+  {
+   "id": "S-PIPE-02.R1",
+   "feature": "Open batch header and close button"
+  },
+  {
+   "id": "S-PIPE-03.R1",
+   "feature": "Close a batch"
+  },
+  {
+   "id": "S-PIPE-03.R3",
+   "feature": "Close a batch"
+  },
+  {
+   "id": "S-PIPE-04.R1",
+   "feature": "Own leads outside a batch stay visible"
+  },
+  {
+   "id": "S-PIPE-04.R2",
+   "feature": "Own leads outside a batch stay visible"
+  },
+  {
+   "id": "S-PIPE-05.R1",
+   "feature": "Lead row anatomy"
+  },
+  {
+   "id": "S-PIPE-05.R2",
+   "feature": "Lead row anatomy"
+  },
+  {
+   "id": "S-PIPE-05.R3",
+   "feature": "Lead row anatomy"
+  },
+  {
+   "id": "S-PIPE-05.R4",
+   "feature": "Lead row anatomy"
+  },
+  {
+   "id": "S-PIPE-06.R1",
+   "feature": "Tick «رد» and «مردش» on a row"
+  },
+  {
+   "id": "S-PIPE-06.R2",
+   "feature": "Tick «رد» and «مردش» on a row"
+  },
+  {
+   "id": "S-PIPE-06.R3",
+   "feature": "Tick «رد» and «مردش» on a row"
+  },
+  {
+   "id": "S-PIPE-07.R1",
+   "feature": "Search inside a lead list"
+  },
+  {
+   "id": "S-PIPE-08.R1",
+   "feature": "Filter a lead list by label"
+  },
+  {
+   "id": "S-PIPE-09.R1",
+   "feature": "Campaign leads tab"
+  },
+  {
+   "id": "S-PIPE-10.R1",
+   "feature": "Future interest tab"
+  },
+  {
+   "id": "S-PIPE-10.R2",
+   "feature": "Future interest tab"
+  },
+  {
+   "id": "S-PIPE-11.R1",
+   "feature": "Follow-up tab"
+  },
+  {
+   "id": "S-PIPE-11.R2",
+   "feature": "Follow-up tab"
+  },
+  {
+   "id": "S-PIPE-11.R3",
+   "feature": "Follow-up tab"
+  },
+  {
+   "id": "S-PIPE-12.R1",
+   "feature": "Meeting tab"
+  },
+  {
+   "id": "S-PIPE-13.R1",
+   "feature": "Held-meetings tab"
+  },
+  {
+   "id": "S-PIPE-14.R1",
+   "feature": "Add a client from the pipeline"
+  },
+  {
+   "id": "S-PIPE-14.R2",
+   "feature": "Add a client from the pipeline"
+  },
+  {
+   "id": "S-PIPE-14.R3",
+   "feature": "Logged by on every lead"
+  },
+  {
+   "id": "S-PIPE-15.R1",
+   "feature": "Where a lead goes after a result"
+  },
+  {
+   "id": "S-PIPE-15.R2",
+   "feature": "Where a lead goes after a result"
+  },
+  {
+   "id": "S-PIPE-15.R3",
+   "feature": "Where a lead goes after a result"
+  },
+  {
+   "id": "S-PIPE-16.R1",
+   "feature": "Batch size is configurable by the head of sales"
+  },
+  {
+   "id": "S-PIPE-16.R2",
+   "feature": "Batch size is configurable by the head of sales"
+  },
+  {
+   "id": "S-PIPE-17.R1",
+   "feature": "A batch closes only when every lead has a result"
+  },
+  {
+   "id": "S-PIPE-17.R2",
+   "feature": "A batch closes only when every lead has a result"
+  },
+  {
+   "id": "S-PIPE-18.R1",
+   "feature": "A no-answer lead goes back to the pool"
+  },
+  {
+   "id": "S-PIPE-18.R2",
+   "feature": "A no-answer lead goes back to the pool"
+  },
+  {
+   "id": "S-PIPE-19.R1",
+   "feature": "How many times a lead was pulled"
+  },
+  {
+   "id": "S-PIPE-19.R2",
+   "feature": "How many times a lead was pulled"
+  },
+  {
+   "id": "S-PIPE-20.R1",
+   "feature": "Attempt policy for a lead"
+  },
+  {
+   "id": "S-PIPE-20.R4",
+   "feature": "Attempt policy for a lead"
+  },
+  {
+   "id": "S-PIPE-20.R5",
+   "feature": "Attempt policy for a lead"
+  },
+  {
+   "id": "S-PIPE-21.R1",
+   "feature": "Manual distribution by a team lead"
+  },
+  {
+   "id": "S-PIPE-21.R2",
+   "feature": "Manual distribution by a team lead"
+  },
+  {
+   "id": "S-PIPE-21.R3",
+   "feature": "Manual distribution by a team lead"
+  },
+  {
+   "id": "S-PIPE-22.R1",
+   "feature": "A lead with no attempt goes back into play"
+  },
+  {
+   "id": "S-PIPE-22.R2",
+   "feature": "A lead with no attempt goes back into play"
+  },
+  {
+   "id": "S-PIPE-22.R3",
+   "feature": "A lead with no attempt goes back into play"
+  },
+  {
+   "id": "S-LEAD-01.R1",
+   "feature": "Open and collapse the lead panel"
+  },
+  {
+   "id": "S-LEAD-02.R1",
+   "feature": "Result: جديد"
+  },
+  {
+   "id": "S-LEAD-03.R1",
+   "feature": "Result: مش مهتم"
+  },
+  {
+   "id": "S-LEAD-04.R1",
+   "feature": "Result: مهتم ومتابعة (follow-up)"
+  },
+  {
+   "id": "S-LEAD-04.R2",
+   "feature": "Result: مهتم ومتابعة (follow-up)"
+  },
+  {
+   "id": "S-LEAD-05.R1",
+   "feature": "Result: الالتزام بالميتنج"
+  },
+  {
+   "id": "S-LEAD-05.R2",
+   "feature": "Result: الالتزام بالميتنج"
+  },
+  {
+   "id": "S-LEAD-05.R3",
+   "feature": "Result: الالتزام بالميتنج"
+  },
+  {
+   "id": "S-LEAD-06.R1",
+   "feature": "Result: اهتمام مستقبلي"
+  },
+  {
+   "id": "S-LEAD-07.R1",
+   "feature": "Result: ريسيل"
+  },
+  {
+   "id": "S-LEAD-08.R1",
+   "feature": "Result: رقم غلط"
+  },
+  {
+   "id": "S-LEAD-09.R1",
+   "feature": "Result: بروكر"
+  },
+  {
+   "id": "S-LEAD-10.R1",
+   "feature": "Save a result in one transaction"
+  },
+  {
+   "id": "S-LEAD-10.R2",
+   "feature": "Save a result in one transaction"
+  },
+  {
+   "id": "S-LEAD-11.R1",
+   "feature": "Budget, payment and down-payment fields"
+  },
+  {
+   "id": "S-LEAD-11.R2",
+   "feature": "Budget, payment and down-payment fields"
+  },
+  {
+   "id": "S-LEAD-12.R1",
+   "feature": "CIL question, mail text and proof"
+  },
+  {
+   "id": "S-LEAD-12.R2",
+   "feature": "CIL question, mail text and proof"
+  },
+  {
+   "id": "S-LEAD-13.R1",
+   "feature": "Call history"
+  },
+  {
+   "id": "S-LEAD-13.R2",
+   "feature": "Call history"
+  },
+  {
+   "id": "S-LEAD-13.R3",
+   "feature": "Call history"
+  },
+  {
+   "id": "S-LEAD-14.R1",
+   "feature": "Do Not Call from the panel"
+  },
+  {
+   "id": "S-LEAD-14.R2",
+   "feature": "Do Not Call from the panel"
+  },
+  {
+   "id": "S-LEAD-15.R1",
+   "feature": "Call button"
+  },
+  {
+   "id": "S-LEAD-15.R3",
+   "feature": "Call button"
+  },
+  {
+   "id": "S-LEAD-16.R1",
+   "feature": "WhatsApp button"
+  },
+  {
+   "id": "S-LEAD-17.R1",
+   "feature": "Meeting details"
+  },
+  {
+   "id": "S-LEAD-17.R2",
+   "feature": "Meeting details"
+  },
+  {
+   "id": "S-LEAD-18.R1",
+   "feature": "Roleplay on a follow-up"
+  },
+  {
+   "id": "S-LEAD-18.R2",
+   "feature": "Roleplay on a follow-up"
+  },
+  {
+   "id": "S-LEAD-19.R1",
+   "feature": "Labels on a lead (managers only)"
+  },
+  {
+   "id": "S-LEAD-19.R2",
+   "feature": "Labels on a lead (managers only)"
+  },
+  {
+   "id": "S-LEAD-20.R1",
+   "feature": "رقم غلط blocks the number"
+  },
+  {
+   "id": "S-LEAD-21.R1",
+   "feature": "Final states and how a lead comes back"
+  },
+  {
+   "id": "S-DEAL-01.R1",
+   "feature": "Record a sale and a commission"
+  },
+  {
+   "id": "S-DEAL-01.R2",
+   "feature": "Record a sale and a commission"
+  },
+  {
+   "id": "S-DEAL-02.R1",
+   "feature": "Closed deals and the seller share"
+  },
+  {
+   "id": "S-DEAL-02.R2",
+   "feature": "Closed deals and the seller share"
+  },
+  {
+   "id": "S-CAL-01.R1",
+   "feature": "Month calendar"
+  },
+  {
+   "id": "S-CAL-01.R2",
+   "feature": "Month calendar"
+  },
+  {
+   "id": "S-CAL-02.R1",
+   "feature": "Week view"
+  },
+  {
+   "id": "S-CAL-03.R1",
+   "feature": "Open a lead from the calendar"
+  },
+  {
+   "id": "S-CAL-04.R1",
+   "feature": "Move between months and weeks"
+  },
+  {
+   "id": "S-CAL-05.R1",
+   "feature": "Calendar for a chosen seller"
+  },
+  {
+   "id": "S-CAL-06.R1",
+   "feature": "Meeting summary in the day list"
+  },
+  {
+   "id": "S-NOTIF-01.R1",
+   "feature": "Notifications list and badge"
+  },
+  {
+   "id": "S-NOTIF-01.R2",
+   "feature": "Notifications list and badge"
+  },
+  {
+   "id": "S-NOTIF-02.R1",
+   "feature": "Mark all read"
+  },
+  {
+   "id": "S-NOTIF-03.R1",
+   "feature": "Per-event notification settings"
+  },
+  {
+   "id": "S-NOTIF-03.R2",
+   "feature": "Per-event notification settings"
+  },
+  {
+   "id": "S-NOTIF-03.R3",
+   "feature": "Per-event notification settings"
+  },
+  {
+   "id": "S-NOTIF-03.R5",
+   "feature": "Per-event notification settings"
+  },
+  {
+   "id": "S-NOTIF-04.R1",
+   "feature": "Turn on phone notifications"
+  },
+  {
+   "id": "S-NOTIF-04.R2",
+   "feature": "Turn on phone notifications"
+  },
+  {
+   "id": "S-NOTIF-05.R1",
+   "feature": "Due reminders"
+  },
+  {
+   "id": "S-NOTIF-05.R2",
+   "feature": "Due reminders"
+  },
+  {
+   "id": "S-RESALE-01.R1",
+   "feature": "Resale units list and filter"
+  },
+  {
+   "id": "S-RESALE-01.R2",
+   "feature": "Resale units list and filter"
+  },
+  {
+   "id": "S-RESALE-02.R1",
+   "feature": "Put a unit up for sale"
+  },
+  {
+   "id": "S-RESALE-02.R2",
+   "feature": "Put a unit up for sale"
+  },
+  {
+   "id": "S-RESALE-02.R3",
+   "feature": "Put a unit up for sale"
+  },
+  {
+   "id": "S-RESALE-03.R1",
+   "feature": "Unit card and interested clients"
+  },
+  {
+   "id": "S-RESALE-04.R1",
+   "feature": "Approve a unit contact request"
+  },
+  {
+   "id": "S-RESALE-05.R1",
+   "feature": "Change a unit's status"
+  },
+  {
+   "id": "S-RESALE-06.R1",
+   "feature": "Unit money fields"
+  },
+  {
+   "id": "S-REQ-01.R1",
+   "feature": "Requests screen"
+  },
+  {
+   "id": "S-REQ-02.R1",
+   "feature": "Approve or refuse a request"
+  },
+  {
+   "id": "S-REQ-02.R2",
+   "feature": "Approve or refuse a request"
+  },
+  {
+   "id": "S-REQ-03.R1",
+   "feature": "Requests badge and popup"
+  },
+  {
+   "id": "S-BCAST-01.R1",
+   "feature": "Send a broadcast"
+  },
+  {
+   "id": "S-BCAST-01.R2",
+   "feature": "Send a broadcast"
+  },
+  {
+   "id": "S-BCAST-02.R1",
+   "feature": "Broadcast history and read receipts"
+  },
+  {
+   "id": "S-BCAST-03.R1",
+   "feature": "Broadcast badge"
+  },
+  {
+   "id": "S-TOOLS-01.R1",
+   "feature": "ROI calculator"
+  },
+  {
+   "id": "S-TOOLS-01.R2",
+   "feature": "ROI calculator"
+  },
+  {
+   "id": "S-KNOW-01.R1",
+   "feature": "Knowledge map"
+  },
+  {
+   "id": "S-KNOW-01.R2",
+   "feature": "Knowledge map"
+  },
+  {
+   "id": "S-KNOW-02.R1",
+   "feature": "Knowledge sections"
+  },
+  {
+   "id": "S-KNOW-03.R1",
+   "feature": "Add a map point (managers)"
+  },
+  {
+   "id": "S-LABEL-01.R1",
+   "feature": "Label management"
+  },
+  {
+   "id": "S-LABEL-01.R2",
+   "feature": "Label management"
+  },
+  {
+   "id": "S-LABEL-01.R3",
+   "feature": "Label management"
+  },
+  {
+   "id": "S-LABEL-02.R1",
+   "feature": "Assign labels from the labels screen"
+  },
+  {
+   "id": "S-LABEL-03.R1",
+   "feature": "Label distribution to sellers"
+  },
+  {
+   "id": "S-LABEL-03.R2",
+   "feature": "Label distribution to sellers"
+  },
+  {
+   "id": "O-PIPE-07.R3",
+   "feature": "A team lead reads their team's client data"
+  },
+  {
+   "id": "O-IMPORT-01.R1",
+   "feature": "Import list details"
+  },
+  {
+   "id": "O-IMPORT-01.R2",
+   "feature": "Import list details"
+  },
+  {
+   "id": "O-IMPORT-02.R1",
+   "feature": "Excel or CSV upload with column mapping"
+  },
+  {
+   "id": "O-IMPORT-02.R2",
+   "feature": "Excel or CSV upload with column mapping"
+  },
+  {
+   "id": "O-IMPORT-02.R3",
+   "feature": "Excel or CSV upload with column mapping"
+  },
+  {
+   "id": "O-IMPORT-03.R1",
+   "feature": "Paste rows and drop duplicates"
+  },
+  {
+   "id": "O-IMPORT-03.R2",
+   "feature": "Paste rows and drop duplicates"
+  },
+  {
+   "id": "O-IMPORT-03.R5",
+   "feature": "Paste rows and drop duplicates"
+  },
+  {
+   "id": "O-IMPORT-04.R1",
+   "feature": "Owner adds a client by hand"
+  },
+  {
+   "id": "O-IMPORT-05.R1",
+   "feature": "What a bought list produced"
+  },
+  {
+   "id": "O-IMPORT-05.R2",
+   "feature": "What a bought list produced"
+  },
+  {
+   "id": "O-DIST-01.R1",
+   "feature": "Pick leads to distribute"
+  },
+  {
+   "id": "O-DIST-02.R1",
+   "feature": "Route to a seller or return to the pool"
+  },
+  {
+   "id": "O-DIST-02.R2",
+   "feature": "Route to a seller or return to the pool"
+  },
+  {
+   "id": "O-DIST-03.R1",
+   "feature": "Reassign a seller's owned leads"
+  },
+  {
+   "id": "O-DIST-03.R2",
+   "feature": "Reassign a seller's owned leads"
+  },
+  {
+   "id": "O-DIST-04.R1",
+   "feature": "Manual distribution for a team lead"
+  },
+  {
+   "id": "O-DIST-05.R1",
+   "feature": "Workload before handing out work"
+  },
+  {
+   "id": "O-DIST-06.R1",
+   "feature": "The load cap"
+  },
+  {
+   "id": "O-DND-01.R1",
+   "feature": "Review and lift a block"
+  },
+  {
+   "id": "O-DND-01.R2",
+   "feature": "Review and lift a block"
+  },
+  {
+   "id": "O-FREE-01.R1",
+   "feature": "Register a freelancer"
+  },
+  {
+   "id": "O-FREE-02.R1",
+   "feature": "A freelancer on a lead"
+  },
+  {
+   "id": "O-FREE-03.R1",
+   "feature": "The freelancer's commission on a sale"
+  },
+  {
+   "id": "O-FREE-04.R1",
+   "feature": "Changing a freelancer's terms"
+  },
+  {
+   "id": "O-FREE-05.R1",
+   "feature": "The freelancer's payout"
+  },
+  {
+   "id": "O-FREE-06.R1",
+   "feature": "A freelancer is never a user"
+  },
+  {
+   "id": "O-USERS-05.R1",
+   "feature": "An inactive seller"
+  },
+  {
+   "id": "O-ATT-02.R2",
+   "feature": "Office locations (geofence)"
+  },
+  {
+   "id": "S-ATT-01.R1",
+   "feature": "Punch in and out from the site"
+  },
+  {
+   "id": "S-ATT-01.R2",
+   "feature": "Punch in and out from the site"
+  },
+  {
+   "id": "O-DATA-07.R1",
+   "feature": "Search row on the data table"
+  },
+  {
+   "id": "S-PIPE-02.R2",
+   "feature": "Open batch header and close button"
+  },
+  {
+   "id": "S-PIPE-15.R4",
+   "feature": "Where a lead goes after a result"
+  }
+ ],
+ "entries": [
+  {
+   "id": "O-OVER-01.R1",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadOverview",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-OVER-01.R2",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadOverview",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-OVER-01.R3",
+   "module": "crm-report.js",
+   "code": "crm-report.js · openBatchCounts",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-OVER-01.R4",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadPoolAge",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-OVER-03.R1",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadExceptions, exceptionBlock, batchAlertHours",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-KPI-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI, §4.29",
+   "code": "crm-admin.js · rangeBounds, rangeBar, drawKpi",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-049"
+   ]
+  },
+  {
+   "id": "O-KPI-01.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI (company column)",
+   "code": "crm-admin.js · LOCAL.kpi (total vs rows)",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-049"
+   ]
+  },
+  {
+   "id": "O-KPI-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI, §4.29 crm_kpi_seller",
+   "code": "crm-admin.js · LOCAL.kpi (perSeller)",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-049"
+   ]
+  },
+  {
+   "id": "O-KPI-02.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §8 D2, §7.8",
+   "lld": "LLD §5.7 KPI, §4.29",
+   "code": "crm-admin.js · LOCAL.kpi (voided_at is null)",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-049",
+    "HLD-050"
+   ]
+  },
+  {
+   "id": "O-KPI-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI (funnel), §4.29 crm_kpi_funnel",
+   "code": "crm-admin.js · LOCAL.kpi (funnel)",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-049"
+   ]
+  },
+  {
+   "id": "O-KPI-03.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI (mix), §4.29 crm_kpi_mix",
+   "code": "crm-admin.js · LOCAL.kpi (mix)",
+   "status": "partial",
+   "note": "partial: mix is company-wide current state, not per seller",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-049"
+   ]
+  },
+  {
+   "id": "O-KPI-05.R1",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadTeamKpi, htmlTeam",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-KPI-05.R2",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadTeamKpi, openBatchCounts, htmlTeam",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-KPI-05.R3",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadTeamKpi, htmlTeam",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-KPI-06.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Targets, §4.29 crm_target_upsert",
+   "code": "crm-admin.js · LOCAL.targets, targetsCard",
+   "status": "covered",
+   "note": "built (writes the table directly; crm_target_upsert absent)",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-KPI-06.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Targets",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: compare two periods or two sellers",
+   "scan": "no-pointer",
+   "scan_note": "the claim names no file and no symbol",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data, §4.29 crm_data_page",
+   "code": "crm-admin.js · leadsQuery, drawData/loadRows (count exact)",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · leadsQuery",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (saved filters)",
+   "code": "crm-admin.js · drawData save handler (localStorage)",
+   "status": "partial",
+   "note": "deviation: saved per browser, saved_filters table unused",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-02.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · drawData clear handler",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data, §4.29 crm_data_page",
+   "code": "crm-admin.js · drawData (order + range paging)",
+   "status": "partial",
+   "note": "partial: paging built, no sort control in the UI",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-03.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (column picker)",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: column chooser and per-user memory",
+   "scan": "no-pointer",
+   "scan_note": "the claim names no file and no symbol",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (export), §4.32 Export log",
+   "code": "crm-admin.js · exportCsv",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-085",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-04.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (export)",
+   "code": "crm-admin.js · csvCell",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-04.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · exportCsv",
+   "status": "partial",
+   "note": "deviation: attempt count comes from leads.attempt_count, voided attempts not re-checked",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-049"
+   ]
+  },
+  {
+   "id": "O-DATA-04.R4",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data, §3.2",
+   "code": "crm-admin.js · leadsQuery scope + RLS",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-026",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-05.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · drawData label handler",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-DATA-06.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · scopeLeads / leadsQuery",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-AUDIT-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §4.32 (triggers)",
+   "code": "not this module (live lead_events triggers)",
+   "status": "missing",
+   "note": "not implemented here",
+   "scan": "no-pointer",
+   "scan_note": "the claim is prose, not a symbol",
+   "lld_ids": [
+    "LLD-085"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-AUDIT-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Audit, §4.29 crm_lead_trail",
+   "code": "crm-admin.js · LOCAL.trail, drawAudit",
+   "status": "covered",
+   "note": "built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-AUDIT-02.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawLogs, loadLog, paintLog, auditAccount",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-AUDIT-03.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · paintLog export branch",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-AUDIT-04.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · paintLog distribution branch",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-AUDIT-05.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · loadLog settings branch",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-OPS-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7 (backup), O-OPS-01",
+   "code": "crm-admin.js · drawOps (backup_jobs)",
+   "status": "partial",
+   "note": "partial: shows the job rows; the plan and restore write-up are not code",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-030"
+   ]
+  },
+  {
+   "id": "O-OPS-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "app.js · drawBackup",
+   "status": "covered",
+   "note": "not this module",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-030"
+   ]
+  },
+  {
+   "id": "O-OPS-01.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: no scheduled dump",
+   "scan": "no-pointer",
+   "scan_note": "the claim names no file and no symbol",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-030"
+   ]
+  },
+  {
+   "id": "O-OPS-01.R4",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: bucket export",
+   "scan": "no-pointer",
+   "scan_note": "the claim names no file and no symbol",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-030"
+   ]
+  },
+  {
+   "id": "O-OPS-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §4.30 crm_fault, §5.7",
+   "code": "crm-admin.js · LOCAL.faults, drawOps",
+   "status": "partial",
+   "note": "partial: read side built; crm_fault writer absent on live",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-083",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-OPS-02.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §4.30",
+   "code": "crm-admin.js · drawOps (faults newest first)",
+   "status": "partial",
+   "note": "partial: no severity grouping until the writer sets severity",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-083"
+   ],
+   "hld_ids": [
+    "HLD-028"
+   ]
+  },
+  {
+   "id": "O-OPS-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.6",
+   "lld": "LLD §5.7 Settings, §4.27 crm_settings_update",
+   "code": "crm-admin.js · drawOps (settings values, read only)",
+   "status": "partial",
+   "note": "partial: editing lives in app.js settings; crm_settings_update absent",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-066",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-027"
+   ]
+  },
+  {
+   "id": "O-OPS-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9, D7",
+   "lld": "LLD §4.30 crm_purge_retention",
+   "code": "crm-admin.js · drawOps (retention line)",
+   "status": "partial",
+   "note": "partial: display only; purge function absent",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-083"
+   ],
+   "hld_ids": [
+    "HLD-030"
+   ]
+  },
+  {
+   "id": "O-OPS-04.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "crm-admin.js · exportCsv (scope)",
+   "status": "missing",
+   "note": "partial: export scope built, print not built",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-030"
+   ]
+  },
+  {
+   "id": "O-OPS-04.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §4.30 crm_anonymize_lead",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: function absent on live",
+   "scan": "no-pointer",
+   "scan_note": "the claim names no file and no symbol",
+   "lld_ids": [
+    "LLD-083"
+   ],
+   "hld_ids": [
+    "HLD-030"
+   ]
+  },
+  {
+   "id": "O-PERF-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §8.1",
+   "lld": "LLD §5.7, §4.29 paging",
+   "code": "crm-admin.js · fetchAll caps, data paging",
+   "status": "covered",
+   "note": "not this module's screen; paging caps only",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068",
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-060"
+   ]
+  },
+  {
+   "id": "O-PERF-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §8.1",
+   "lld": "LLD §4.29",
+   "code": "crm-admin.js · fetchAll HARD_CAP",
+   "status": "partial",
+   "note": "partial: no fixed ceiling, capped reads",
+   "scan": "found",
+   "lld_ids": [
+    "LLD-068"
+   ],
+   "hld_ids": [
+    "HLD-060"
+   ]
+  },
+  {
+   "id": "O-PERF-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD D5",
+   "lld": "LLD §4.4 crm_claim_leads",
+   "code": "—",
+   "status": "covered",
+   "note": "not this module",
+   "scan": "unplaced",
+   "scan_note": "the one-assignment guarantee was not located: pull_batch exists in 105, no unique index or guard found that stops two sellers at the same instant",
+   "lld_ids": [
+    "LLD-041"
+   ],
+   "hld_ids": []
+  },
+  {
+   "id": "O-PERF-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §4.3",
+   "lld": "LLD §4.8 crm_save_result",
+   "code": "—",
+   "status": "covered",
+   "note": "not this module",
+   "scan": "unplaced",
+   "scan_note": "no version guard found: the only conflict path in app.js is owner_conflict on a void, which is a different thing",
+   "lld_ids": [
+    "LLD-045"
+   ],
+   "hld_ids": [
+    "HLD-015"
+   ]
+  },
+  {
+   "id": "O-PERF-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §4.3",
+   "lld": "LLD §5.3",
+   "code": "app.js · DRAFT_KEY, draftSet, draftGet",
+   "status": "covered",
+   "note": "not this module",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [
+    "LLD-091"
+   ],
+   "hld_ids": [
+    "HLD-015"
+   ]
+  },
+  {
+   "id": "O-PIPE-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN (LLD §5.7 has no manager batch screen)",
+   "code": "app.js · drawLeadsAdminBatch",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [
+    "LLD-095"
+   ],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "app.js · drawLeadsAdminFollow",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "app.js · drawLeadsAdminMeet",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "app.js · drawLeadsAdminDone",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-05.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN (only crm_campaign_report, LLD §4.29)",
+   "code": "app.js · drawLeadsAdminCampaign",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [
+    "LLD-068"
+   ],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-05.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "app.js · campAutoRoute, crm_route_leads",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-05.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "app.js · drawLeadsAdminCampaign, crm_route_leads",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-05.R4",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadCampaigns, loadCampaignReport, htmlCampaigns, htmlCampaignReport",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-PIPE-06.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "app.js · drawLongTermAdmin",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-07.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "app.js · drawData",
+   "status": "covered",
+   "note": "undefined",
+   "source": "scan",
+   "scan": "found",
+   "scan_note": "pointer placed by the scan: the symbol exists in that file; the claim it covers is still the module agent's",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-PIPE-07.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined",
+   "scan": "unplaced",
+   "scan_note": "no policy or query found that refuses the team lead's client read for a seller outside the team",
+   "lld_ids": [],
+   "hld_ids": [
+    "HLD-032"
+   ]
+  },
+  {
+   "id": "O-USERS-01.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawUsers, newUserHtml, createUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-USERS-01.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawUsers, newUserHtml, createUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-USERS-02.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · savePhone, phonePanelHtml, userItemHtml",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-USERS-02.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · savePass, savePhone",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-USERS-03.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · deleteUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-USERS-03.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · deleteUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-USERS-04.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · orgChartHtml, wireOrg",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-ATT-01.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawAttendance, punchCells",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-ATT-01.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · lastMoveHtml",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-ATT-02.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · pointsHtml, wireAttendance",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  },
+  {
+   "id": "O-ATT-03.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · hoursHtml, wireAttendance",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim",
+   "scan": "found",
+   "lld_ids": [],
+   "hld_ids": []
+  }
+ ],
+ "excluded": [
+  {
+   "id": "O-PIPE-07.R3",
+   "why": "the team lead rights are written down in design 5.7.7, not coded: a documentation requirement, kept out of the code map"
+  }
+ ]
+}

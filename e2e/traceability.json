@@ -5,6 +5,10 @@
   "hld": "docs/HLD.md",
   "lld": "docs/LLD.md"
  },
+ "authority": {
+  "ids": "authoritative",
+  "sections": "navigation"
+ },
  "counts": {
   "requirements": 275,
   "req_hld_covered": 155,
@@ -13,12 +17,14 @@
   "req_lld_covered": 239,
   "req_lld_partial": 35,
   "req_lld_missing": 1,
-  "hld_sections": 63,
-  "hld_sections_with_requirement": 57,
+  "hld_ids": 74,
+  "hld_ids_with_requirement": 59,
   "hld_orphans": 6,
-  "lld_sections": 126,
-  "lld_sections_with_requirement": 122,
-  "lld_orphans": 4
+  "lld_ids": 143,
+  "lld_ids_with_requirement": 127,
+  "lld_orphans": 5,
+  "hld_containers": 9,
+  "lld_containers": 15
  },
  "levels": {
   "1_reqs_to_hld": {
@@ -26,15 +32,15 @@
    "covered_from": 155,
    "partial_from": 120,
    "missing_from": 0,
-   "total_to": 63,
-   "to_with_from": 57,
+   "total_to": 74,
+   "to_with_from": 59,
    "orphans_to": [
-    "2.1",
-    "2.2",
-    "4.2",
-    "5.1",
-    "9.2",
-    "9.3"
+    "HLD-003",
+    "HLD-004",
+    "HLD-014",
+    "HLD-022",
+    "HLD-068",
+    "HLD-069"
    ],
    "covered_from_list": [
     "A-AUTH-01.R1",
@@ -318,84 +324,87 @@
    "missing_from_list": []
   },
   "2_hld_to_lld": {
-   "total_from": 63,
-   "covered_from": 26,
-   "partial_from": 31,
+   "total_from": 59,
+   "covered_from": 27,
+   "partial_from": 32,
    "missing_from": 0,
-   "total_to": 126,
-   "to_with_from": 122,
+   "total_to": 143,
+   "to_with_from": 127,
    "orphans_to": [
-    "2.1",
-    "3.1",
-    "9.1",
-    "9.3"
+    "LLD-005",
+    "LLD-025",
+    "LLD-138",
+    "LLD-140",
+    "LLD-143"
    ],
    "covered_from_list": [
-    "3.3",
-    "3.5",
-    "4.3",
-    "4.5",
-    "4.8",
-    "5.3",
-    "5.4",
-    "5.6",
-    "5.7",
-    "5.8",
-    "5.10",
-    "7.1",
-    "7.4",
-    "7.6",
-    "7.8",
-    "8.1",
-    "8.3",
-    "8.4",
-    "8.5",
-    "8.6",
-    "10.1",
-    "D1",
-    "D2",
-    "D6",
-    "D8",
-    "D9"
+    "HLD-001",
+    "HLD-009",
+    "HLD-011",
+    "HLD-015",
+    "HLD-017",
+    "HLD-020",
+    "HLD-024",
+    "HLD-025",
+    "HLD-027",
+    "HLD-028",
+    "HLD-029",
+    "HLD-031",
+    "HLD-042",
+    "HLD-045",
+    "HLD-047",
+    "HLD-049",
+    "HLD-051",
+    "HLD-052",
+    "HLD-056",
+    "HLD-058",
+    "HLD-059",
+    "HLD-060",
+    "HLD-062",
+    "HLD-063",
+    "HLD-064",
+    "HLD-065",
+    "HLD-072"
    ],
    "partial_from_list": [
-    "2.3",
-    "3.1",
-    "3.2",
-    "3.4",
-    "4.1",
-    "4.4",
-    "4.6",
-    "4.7",
-    "5.2",
-    "5.5",
-    "5.9",
-    "7.2",
-    "7.3",
-    "7.5",
-    "7.7",
-    "8.2",
-    "9.1",
-    "9.4",
-    "10.2",
-    "H1",
-    "H2",
-    "H3",
-    "H4",
-    "H5",
-    "H6",
-    "H7",
-    "H8",
-    "D3",
-    "D4",
-    "D5",
-    "D7"
+    "HLD-005",
+    "HLD-007",
+    "HLD-008",
+    "HLD-010",
+    "HLD-013",
+    "HLD-016",
+    "HLD-018",
+    "HLD-019",
+    "HLD-023",
+    "HLD-026",
+    "HLD-030",
+    "HLD-033",
+    "HLD-034",
+    "HLD-035",
+    "HLD-036",
+    "HLD-037",
+    "HLD-038",
+    "HLD-039",
+    "HLD-040",
+    "HLD-043",
+    "HLD-044",
+    "HLD-046",
+    "HLD-048",
+    "HLD-053",
+    "HLD-054",
+    "HLD-055",
+    "HLD-057",
+    "HLD-061",
+    "HLD-067",
+    "HLD-070",
+    "HLD-073",
+    "HLD-074"
    ],
    "missing_from_list": []
   },
   "3_lld_to_code": {
    "owner": "build",
-   "total_from": 126,
+   "total_from": 143,
    "covered_from": null,
    "partial_from": null,
    "missing_from": null,
@@ -425,6 +434,13 @@
    "id": "A-AUTH-01.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-01",
+   "hld_ids": [
+    "HLD-016"
+   ],
+   "lld_ids": [
+    "LLD-017",
+    "LLD-115"
+   ],
    "hld": [
     "4.4"
    ],
@@ -441,6 +457,16 @@
    "id": "A-AUTH-01.R2",
    "area": "A-AUTH",
    "feature": "A-AUTH-01",
+   "hld_ids": [
+    "HLD-013",
+    "HLD-016",
+    "HLD-072",
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-090",
+    "LLD-115"
+   ],
    "hld": [
     "4.1",
     "4.4",
@@ -460,6 +486,14 @@
    "id": "A-AUTH-02.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-02",
+   "hld_ids": [
+    "HLD-016"
+   ],
+   "lld_ids": [
+    "LLD-037",
+    "LLD-090",
+    "LLD-115"
+   ],
    "hld": [
     "4.4"
    ],
@@ -477,6 +511,14 @@
    "id": "A-AUTH-02.R2",
    "area": "A-AUTH",
    "feature": "A-AUTH-02",
+   "hld_ids": [
+    "HLD-016"
+   ],
+   "lld_ids": [
+    "LLD-037",
+    "LLD-090",
+    "LLD-115"
+   ],
    "hld": [
     "4.4"
    ],
@@ -494,6 +536,12 @@
    "id": "A-AUTH-03.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-03",
+   "hld_ids": [
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-115"
+   ],
    "hld": [
     "H1"
    ],
@@ -509,6 +557,15 @@
    "id": "A-AUTH-04.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-04",
+   "hld_ids": [
+    "HLD-016",
+    "HLD-073",
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-090",
+    "LLD-115"
+   ],
    "hld": [
     "4.4",
     "10.2",
@@ -527,6 +584,13 @@
    "id": "A-AUTH-04.R2",
    "area": "A-AUTH",
    "feature": "A-AUTH-04",
+   "hld_ids": [
+    "HLD-016"
+   ],
+   "lld_ids": [
+    "LLD-090",
+    "LLD-115"
+   ],
    "hld": [
     "4.4"
    ],
@@ -543,6 +607,14 @@
    "id": "A-AUTH-05.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-05",
+   "hld_ids": [
+    "HLD-016"
+   ],
+   "lld_ids": [
+    "LLD-017",
+    "LLD-037",
+    "LLD-115"
+   ],
    "hld": [
     "4.4"
    ],
@@ -560,6 +632,19 @@
    "id": "A-AUTH-06.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-06",
+   "hld_ids": [
+    "HLD-007",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-017",
+    "LLD-031",
+    "LLD-033",
+    "LLD-089",
+    "LLD-115",
+    "LLD-134"
+   ],
    "hld": [
     "3.1",
     "10.2"
@@ -582,6 +667,13 @@
    "id": "A-AUTH-06.R2",
    "area": "A-AUTH",
    "feature": "A-AUTH-06",
+   "hld_ids": [
+    "HLD-007"
+   ],
+   "lld_ids": [
+    "LLD-115",
+    "LLD-134"
+   ],
    "hld": [
     "3.1"
    ],
@@ -598,6 +690,12 @@
    "id": "A-AUTH-07.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-07",
+   "hld_ids": [
+    "HLD-016"
+   ],
+   "lld_ids": [
+    "LLD-115"
+   ],
    "hld": [
     "4.4"
    ],
@@ -613,6 +711,12 @@
    "id": "A-AUTH-07.R2",
    "area": "A-AUTH",
    "feature": "A-AUTH-07",
+   "hld_ids": [
+    "HLD-016"
+   ],
+   "lld_ids": [
+    "LLD-115"
+   ],
    "hld": [
     "4.4"
    ],
@@ -628,6 +732,23 @@
    "id": "A-AUTH-08.R1",
    "area": "A-AUTH",
    "feature": "A-AUTH-08",
+   "hld_ids": [
+    "HLD-001",
+    "HLD-007",
+    "HLD-008",
+    "HLD-010",
+    "HLD-013",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-027",
+    "LLD-032",
+    "LLD-037",
+    "LLD-069",
+    "LLD-115",
+    "LLD-134"
+   ],
    "hld": [
     "1",
     "3.1",
@@ -654,6 +775,15 @@
    "id": "A-AUTH-08.R2",
    "area": "A-AUTH",
    "feature": "A-AUTH-08",
+   "hld_ids": [
+    "HLD-008"
+   ],
+   "lld_ids": [
+    "LLD-102",
+    "LLD-115",
+    "LLD-133",
+    "LLD-134"
+   ],
    "hld": [
     "3.2"
    ],
@@ -672,6 +802,14 @@
    "id": "A-SHELL-01.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-01",
+   "hld_ids": [
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-090",
+    "LLD-116"
+   ],
    "hld": [
     "H1"
    ],
@@ -689,6 +827,13 @@
    "id": "A-SHELL-01.R2",
    "area": "A-SHELL",
    "feature": "A-SHELL-01",
+   "hld_ids": [
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-090",
+    "LLD-116"
+   ],
    "hld": [
     "H1"
    ],
@@ -705,6 +850,15 @@
    "id": "A-SHELL-02.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-02",
+   "hld_ids": [
+    "HLD-074"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-037",
+    "LLD-090",
+    "LLD-116"
+   ],
    "hld": [
     "11"
    ],
@@ -723,6 +877,15 @@
    "id": "A-SHELL-02.R2",
    "area": "A-SHELL",
    "feature": "A-SHELL-02",
+   "hld_ids": [
+    "HLD-074"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-008",
+    "LLD-038",
+    "LLD-116"
+   ],
    "hld": [
     "11"
    ],
@@ -741,6 +904,12 @@
    "id": "A-SHELL-03.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-03",
+   "hld_ids": [
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-116"
+   ],
    "hld": [
     "H1"
    ],
@@ -756,6 +925,15 @@
    "id": "A-SHELL-04.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-04",
+   "hld_ids": [
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-010",
+    "LLD-037",
+    "LLD-116"
+   ],
    "hld": [
     "H1"
    ],
@@ -774,6 +952,12 @@
    "id": "A-SHELL-04.R2",
    "area": "A-SHELL",
    "feature": "A-SHELL-04",
+   "hld_ids": [
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-116"
+   ],
    "hld": [
     "H1"
    ],
@@ -789,6 +973,12 @@
    "id": "A-SHELL-05.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-05",
+   "hld_ids": [
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-116"
+   ],
    "hld": [
     "10.2"
    ],
@@ -804,6 +994,14 @@
    "id": "A-SHELL-06.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-06",
+   "hld_ids": [
+    "HLD-005",
+    "HLD-017"
+   ],
+   "lld_ids": [
+    "LLD-090",
+    "LLD-116"
+   ],
    "hld": [
     "2.3",
     "4.5"
@@ -821,6 +1019,17 @@
    "id": "A-SHELL-07.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-07",
+   "hld_ids": [
+    "HLD-013",
+    "HLD-017"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-020",
+    "LLD-090",
+    "LLD-116",
+    "LLD-141"
+   ],
    "hld": [
     "4.1",
     "4.5"
@@ -841,6 +1050,13 @@
    "id": "A-SHELL-08.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-08",
+   "hld_ids": [
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-090",
+    "LLD-116"
+   ],
    "hld": [
     "H1"
    ],
@@ -857,6 +1073,13 @@
    "id": "A-SHELL-09.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-09",
+   "hld_ids": [
+    "HLD-057",
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-116"
+   ],
    "hld": [
     "D7",
     "H1"
@@ -873,6 +1096,17 @@
    "id": "A-SHELL-10.R1",
    "area": "A-SHELL",
    "feature": "A-SHELL-10",
+   "hld_ids": [
+    "HLD-020",
+    "HLD-060"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-003",
+    "LLD-014",
+    "LLD-069",
+    "LLD-116"
+   ],
    "hld": [
     "4.8",
     "8.1"
@@ -893,6 +1127,16 @@
    "id": "A-UI-01.R1",
    "area": "A-UI",
    "feature": "A-UI-01",
+   "hld_ids": [
+    "HLD-058",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-107",
+    "LLD-117",
+    "LLD-135"
+   ],
    "hld": [
     "D8",
     "H2"
@@ -912,6 +1156,16 @@
    "id": "A-UI-02.R1",
    "area": "A-UI",
    "feature": "A-UI-02",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-058",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-107",
+    "LLD-117"
+   ],
    "hld": [
     "7.2",
     "D8",
@@ -931,6 +1185,18 @@
    "id": "A-UI-03.R1",
    "area": "A-UI",
    "feature": "A-UI-03",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-072",
+    "HLD-034",
+    "HLD-058"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-104",
+    "LLD-107",
+    "LLD-117"
+   ],
    "hld": [
     "7.2",
     "10.1",
@@ -952,6 +1218,14 @@
    "id": "A-UI-04.R1",
    "area": "A-UI",
    "feature": "A-UI-04",
+   "hld_ids": [
+    "HLD-058",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-117"
+   ],
    "hld": [
     "D8",
     "H2"
@@ -969,6 +1243,16 @@
    "id": "A-UI-05.R1",
    "area": "A-UI",
    "feature": "A-UI-05",
+   "hld_ids": [
+    "HLD-033",
+    "HLD-058"
+   ],
+   "lld_ids": [
+    "LLD-099",
+    "LLD-104",
+    "LLD-117",
+    "LLD-135"
+   ],
    "hld": [
     "H1",
     "D8"
@@ -988,6 +1272,18 @@
    "id": "A-UI-06.R1",
    "area": "A-UI",
    "feature": "A-UI-06",
+   "hld_ids": [
+    "HLD-074",
+    "HLD-033",
+    "HLD-058"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-092",
+    "LLD-099",
+    "LLD-104",
+    "LLD-117"
+   ],
    "hld": [
     "11",
     "H1",
@@ -1009,6 +1305,15 @@
    "id": "A-UI-07.R1",
    "area": "A-UI",
    "feature": "A-UI-07",
+   "hld_ids": [
+    "HLD-058"
+   ],
+   "lld_ids": [
+    "LLD-091",
+    "LLD-099",
+    "LLD-104",
+    "LLD-117"
+   ],
    "hld": [
     "D8"
    ],
@@ -1027,6 +1332,17 @@
    "id": "A-UI-08.R1",
    "area": "A-UI",
    "feature": "A-UI-08",
+   "hld_ids": [
+    "HLD-005",
+    "HLD-073",
+    "HLD-058",
+    "HLD-033"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-117",
+    "LLD-135"
+   ],
    "hld": [
     "2.3",
     "10.2",
@@ -1047,6 +1363,20 @@
    "id": "S-PIPE-01.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-01",
+   "hld_ids": [
+    "HLD-001",
+    "HLD-010",
+    "HLD-042",
+    "HLD-055",
+    "HLD-051"
+   ],
+   "lld_ids": [
+    "LLD-012",
+    "LLD-027",
+    "LLD-043",
+    "LLD-106",
+    "LLD-118"
+   ],
    "hld": [
     "1",
     "3.4",
@@ -1070,6 +1400,17 @@
    "id": "S-PIPE-01.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-01",
+   "hld_ids": [
+    "HLD-001",
+    "HLD-010",
+    "HLD-042",
+    "HLD-072",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-091",
+    "LLD-118"
+   ],
    "hld": [
     "1",
     "3.4",
@@ -1090,6 +1431,13 @@
    "id": "S-PIPE-01.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-01",
+   "hld_ids": [
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-043",
+    "LLD-118"
+   ],
    "hld": [
     "7.1"
    ],
@@ -1106,6 +1454,19 @@
    "id": "S-PIPE-01.R4",
    "area": "S-PIPE",
    "feature": "S-PIPE-01",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-012",
+    "LLD-022",
+    "LLD-032",
+    "LLD-037",
+    "LLD-091",
+    "LLD-106",
+    "LLD-118"
+   ],
    "hld": [
     "3.4",
     "7.1"
@@ -1128,6 +1489,14 @@
    "id": "S-PIPE-02.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-02",
+   "hld_ids": [
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-012",
+    "LLD-027",
+    "LLD-118"
+   ],
    "hld": [
     "7.1"
    ],
@@ -1145,6 +1514,16 @@
    "id": "S-PIPE-03.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-03",
+   "hld_ids": [
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-012",
+    "LLD-037",
+    "LLD-044",
+    "LLD-106",
+    "LLD-118"
+   ],
    "hld": [
     "7.1"
    ],
@@ -1164,6 +1543,18 @@
    "id": "S-PIPE-03.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-03",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-042",
+    "HLD-043",
+    "HLD-062"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-106",
+    "LLD-107",
+    "LLD-118"
+   ],
    "hld": [
     "3.4",
     "7.1",
@@ -1185,6 +1576,22 @@
    "id": "S-PIPE-04.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-04",
+   "hld_ids": [
+    "HLD-042",
+    "HLD-061",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-012",
+    "LLD-022",
+    "LLD-027",
+    "LLD-069",
+    "LLD-070",
+    "LLD-106",
+    "LLD-118",
+    "LLD-135"
+   ],
    "hld": [
     "7.1",
     "8.2",
@@ -1210,6 +1617,18 @@
    "id": "S-PIPE-04.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-04",
+   "hld_ids": [
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-069",
+    "LLD-070",
+    "LLD-091",
+    "LLD-106",
+    "LLD-118",
+    "LLD-135"
+   ],
    "hld": [
     "7.1"
    ],
@@ -1231,6 +1650,13 @@
    "id": "S-PIPE-05.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1247,6 +1673,12 @@
    "id": "S-PIPE-05.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1262,6 +1694,14 @@
    "id": "S-PIPE-05.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-028",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1279,6 +1719,12 @@
    "id": "S-PIPE-05.R4",
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1294,6 +1740,17 @@
    "id": "S-PIPE-06.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-06",
+   "hld_ids": [
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-010",
+    "LLD-011",
+    "LLD-048",
+    "LLD-091",
+    "LLD-107",
+    "LLD-118"
+   ],
    "hld": [
     "7.2"
    ],
@@ -1314,6 +1771,17 @@
    "id": "S-PIPE-06.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-06",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-052"
+   ],
+   "lld_ids": [
+    "LLD-037",
+    "LLD-047",
+    "LLD-091",
+    "LLD-107",
+    "LLD-118"
+   ],
    "hld": [
     "7.2",
     "D2"
@@ -1334,6 +1802,21 @@
    "id": "S-PIPE-06.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-06",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-011",
+    "LLD-027",
+    "LLD-032",
+    "LLD-037",
+    "LLD-048",
+    "LLD-091",
+    "LLD-107",
+    "LLD-118"
+   ],
    "hld": [
     "5.2",
     "7.2"
@@ -1358,6 +1841,14 @@
    "id": "S-PIPE-07.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-07",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-091",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1375,6 +1866,14 @@
    "id": "S-PIPE-08.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-08",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-028",
+    "LLD-091",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1392,6 +1891,13 @@
    "id": "S-PIPE-09.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-09",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-070",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1408,6 +1914,14 @@
    "id": "S-PIPE-10.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-10",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-070",
+    "LLD-091",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1425,6 +1939,13 @@
    "id": "S-PIPE-10.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-10",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1441,6 +1962,15 @@
    "id": "S-PIPE-11.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-11",
+   "hld_ids": [
+    "HLD-044"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-070",
+    "LLD-108",
+    "LLD-118"
+   ],
    "hld": [
     "7.3"
    ],
@@ -1459,6 +1989,13 @@
    "id": "S-PIPE-11.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-11",
+   "hld_ids": [
+    "HLD-044"
+   ],
+   "lld_ids": [
+    "LLD-091",
+    "LLD-118"
+   ],
    "hld": [
     "7.3"
    ],
@@ -1475,6 +2012,15 @@
    "id": "S-PIPE-11.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-11",
+   "hld_ids": [
+    "HLD-044"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-108",
+    "LLD-118",
+    "LLD-135"
+   ],
    "hld": [
     "7.3"
    ],
@@ -1493,6 +2039,13 @@
    "id": "S-PIPE-12.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-12",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-070",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1509,6 +2062,16 @@
    "id": "S-PIPE-13.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-13",
+   "hld_ids": [
+    "HLD-045"
+   ],
+   "lld_ids": [
+    "LLD-013",
+    "LLD-022",
+    "LLD-070",
+    "LLD-109",
+    "LLD-118"
+   ],
    "hld": [
     "7.4"
    ],
@@ -1528,6 +2091,19 @@
    "id": "S-PIPE-14.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-14",
+   "hld_ids": [
+    "HLD-072",
+    "HLD-073",
+    "HLD-053"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-027",
+    "LLD-038",
+    "LLD-039",
+    "LLD-118",
+    "LLD-134"
+   ],
    "hld": [
     "10.1",
     "10.2",
@@ -1550,6 +2126,16 @@
    "id": "S-PIPE-14.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-14",
+   "hld_ids": [
+    "HLD-074"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-022",
+    "LLD-037",
+    "LLD-091",
+    "LLD-118"
+   ],
    "hld": [
     "11"
    ],
@@ -1569,6 +2155,26 @@
    "id": "S-PIPE-14.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-14",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-043",
+    "HLD-073",
+    "HLD-074",
+    "HLD-053",
+    "HLD-058"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-008",
+    "LLD-022",
+    "LLD-027",
+    "LLD-102",
+    "LLD-104",
+    "LLD-107",
+    "LLD-118",
+    "LLD-134",
+    "LLD-139"
+   ],
    "hld": [
     "5.2",
     "7.2",
@@ -1598,6 +2204,17 @@
    "id": "S-PIPE-15.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-15",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-044",
+    "HLD-054"
+   ],
+   "lld_ids": [
+    "LLD-044",
+    "LLD-106",
+    "LLD-118",
+    "LLD-135"
+   ],
    "hld": [
     "7.2",
     "7.3",
@@ -1618,6 +2235,17 @@
    "id": "S-PIPE-15.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-15",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-054"
+   ],
+   "lld_ids": [
+    "LLD-034",
+    "LLD-045",
+    "LLD-087",
+    "LLD-107",
+    "LLD-118"
+   ],
    "hld": [
     "7.2",
     "D4"
@@ -1638,6 +2266,15 @@
    "id": "S-PIPE-15.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-15",
+   "hld_ids": [
+    "HLD-044",
+    "HLD-056"
+   ],
+   "lld_ids": [
+    "LLD-042",
+    "LLD-108",
+    "LLD-118"
+   ],
    "hld": [
     "7.3",
     "D6"
@@ -1656,6 +2293,15 @@
    "id": "S-PIPE-16.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-16",
+   "hld_ids": [
+    "HLD-042",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-018",
+    "LLD-031",
+    "LLD-118"
+   ],
    "hld": [
     "7.1",
     "10.2"
@@ -1674,6 +2320,19 @@
    "id": "S-PIPE-16.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-16",
+   "hld_ids": [
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-012",
+    "LLD-018",
+    "LLD-031",
+    "LLD-032",
+    "LLD-066",
+    "LLD-085",
+    "LLD-087",
+    "LLD-118"
+   ],
    "hld": [
     "10.2"
    ],
@@ -1696,6 +2355,21 @@
    "id": "S-PIPE-17.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-17",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-042",
+    "HLD-073",
+    "HLD-052"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-032",
+    "LLD-037",
+    "LLD-044",
+    "LLD-091",
+    "LLD-106",
+    "LLD-118"
+   ],
    "hld": [
     "3.4",
     "7.1",
@@ -1720,6 +2394,17 @@
    "id": "S-PIPE-17.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-17",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-042",
+    "HLD-052"
+   ],
+   "lld_ids": [
+    "LLD-011",
+    "LLD-012",
+    "LLD-022",
+    "LLD-118"
+   ],
    "hld": [
     "5.2",
     "7.1",
@@ -1740,6 +2425,16 @@
    "id": "S-PIPE-18.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-18",
+   "hld_ids": [
+    "HLD-051",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-045",
+    "LLD-047",
+    "LLD-107",
+    "LLD-118"
+   ],
    "hld": [
     "D1",
     "H2"
@@ -1759,6 +2454,13 @@
    "id": "S-PIPE-18.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-18",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-043",
+    "LLD-118"
+   ],
    "hld": [
     "H2"
    ],
@@ -1775,6 +2477,19 @@
    "id": "S-PIPE-19.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-19",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-042",
+    "HLD-073",
+    "HLD-034",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-106",
+    "LLD-118",
+    "LLD-134"
+   ],
    "hld": [
     "5.2",
     "7.1",
@@ -1797,6 +2512,13 @@
    "id": "S-PIPE-19.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-19",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-118"
+   ],
    "hld": [
     "5.2",
     "10.2"
@@ -1813,6 +2535,16 @@
    "id": "S-PIPE-20.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-20",
+   "hld_ids": [
+    "HLD-073",
+    "HLD-052",
+    "HLD-051"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-037",
+    "LLD-118"
+   ],
    "hld": [
     "10.2",
     "D2",
@@ -1832,6 +2564,19 @@
    "id": "S-PIPE-20.R4",
    "area": "S-PIPE",
    "feature": "S-PIPE-20",
+   "hld_ids": [
+    "HLD-019",
+    "HLD-051"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-008",
+    "LLD-022",
+    "LLD-023",
+    "LLD-059",
+    "LLD-118",
+    "LLD-136"
+   ],
    "hld": [
     "4.7",
     "D1"
@@ -1854,6 +2599,17 @@
    "id": "S-PIPE-20.R5",
    "area": "S-PIPE",
    "feature": "S-PIPE-20",
+   "hld_ids": [
+    "HLD-073",
+    "HLD-051"
+   ],
+   "lld_ids": [
+    "LLD-006",
+    "LLD-022",
+    "LLD-043",
+    "LLD-106",
+    "LLD-118"
+   ],
    "hld": [
     "10.2",
     "D1"
@@ -1874,6 +2630,17 @@
    "id": "S-PIPE-21.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-21",
+   "hld_ids": [
+    "HLD-046",
+    "HLD-053",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-102",
+    "LLD-110",
+    "LLD-118",
+    "LLD-134"
+   ],
    "hld": [
     "7.5",
     "D3",
@@ -1894,6 +2661,15 @@
    "id": "S-PIPE-21.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-21",
+   "hld_ids": [
+    "HLD-046",
+    "HLD-053",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-118",
+    "LLD-136"
+   ],
    "hld": [
     "7.5",
     "D3",
@@ -1912,6 +2688,15 @@
    "id": "S-PIPE-21.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-21",
+   "hld_ids": [
+    "HLD-046",
+    "HLD-053"
+   ],
+   "lld_ids": [
+    "LLD-110",
+    "LLD-118",
+    "LLD-136"
+   ],
    "hld": [
     "7.5",
     "D3"
@@ -1930,6 +2715,33 @@
    "id": "S-PIPE-22.R1",
    "area": "S-PIPE",
    "feature": "S-PIPE-22",
+   "hld_ids": [
+    "HLD-009",
+    "HLD-013",
+    "HLD-019",
+    "HLD-023",
+    "HLD-029",
+    "HLD-044",
+    "HLD-073",
+    "HLD-074",
+    "HLD-052",
+    "HLD-053",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-008",
+    "LLD-017",
+    "LLD-018",
+    "LLD-022",
+    "LLD-032",
+    "LLD-034",
+    "LLD-059",
+    "LLD-065",
+    "LLD-086",
+    "LLD-108",
+    "LLD-118"
+   ],
    "hld": [
     "3.3",
     "4.1",
@@ -1966,6 +2778,18 @@
    "id": "S-PIPE-22.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-22",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-072",
+    "HLD-053",
+    "HLD-058"
+   ],
+   "lld_ids": [
+    "LLD-039",
+    "LLD-104",
+    "LLD-107",
+    "LLD-118"
+   ],
    "hld": [
     "7.2",
     "10.1",
@@ -1987,6 +2811,16 @@
    "id": "S-PIPE-22.R3",
    "area": "S-PIPE",
    "feature": "S-PIPE-22",
+   "hld_ids": [
+    "HLD-044",
+    "HLD-053",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-108",
+    "LLD-118"
+   ],
    "hld": [
     "7.3",
     "D3",
@@ -2006,6 +2840,16 @@
    "id": "S-LEAD-01.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-01",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-009",
+    "LLD-027",
+    "LLD-104",
+    "LLD-119"
+   ],
    "hld": [
     "7.2",
     "H2"
@@ -2025,6 +2869,15 @@
    "id": "S-LEAD-02.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-02",
+   "hld_ids": [
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-010",
+    "LLD-027",
+    "LLD-107",
+    "LLD-119"
+   ],
    "hld": [
     "7.2"
    ],
@@ -2043,6 +2896,14 @@
    "id": "S-LEAD-03.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-03",
+   "hld_ids": [
+    "HLD-054",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-028",
+    "LLD-119"
+   ],
    "hld": [
     "D4",
     "H2"
@@ -2060,6 +2921,14 @@
    "id": "S-LEAD-04.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-04",
+   "hld_ids": [
+    "HLD-044"
+   ],
+   "lld_ids": [
+    "LLD-009",
+    "LLD-104",
+    "LLD-119"
+   ],
    "hld": [
     "7.3"
    ],
@@ -2077,6 +2946,17 @@
    "id": "S-LEAD-04.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-04",
+   "hld_ids": [
+    "HLD-044"
+   ],
+   "lld_ids": [
+    "LLD-009",
+    "LLD-037",
+    "LLD-091",
+    "LLD-097",
+    "LLD-108",
+    "LLD-119"
+   ],
    "hld": [
     "7.3"
    ],
@@ -2097,6 +2977,18 @@
    "id": "S-LEAD-05.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-05",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-045"
+   ],
+   "lld_ids": [
+    "LLD-013",
+    "LLD-027",
+    "LLD-037",
+    "LLD-107",
+    "LLD-109",
+    "LLD-119"
+   ],
    "hld": [
     "7.2",
     "7.4"
@@ -2118,6 +3010,15 @@
    "id": "S-LEAD-05.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-05",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-043",
+    "HLD-045"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-119"
+   ],
    "hld": [
     "5.2",
     "7.2",
@@ -2136,6 +3037,18 @@
    "id": "S-LEAD-05.R3",
    "area": "S-LEAD",
    "feature": "S-LEAD-05",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-009",
+    "LLD-013",
+    "LLD-027",
+    "LLD-107",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "5.2",
     "7.2"
@@ -2157,6 +3070,14 @@
    "id": "S-LEAD-06.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-06",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-107",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2174,6 +3095,13 @@
    "id": "S-LEAD-07.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-07",
+   "hld_ids": [
+    "HLD-047"
+   ],
+   "lld_ids": [
+    "LLD-111",
+    "LLD-119"
+   ],
    "hld": [
     "7.6"
    ],
@@ -2190,6 +3118,13 @@
    "id": "S-LEAD-08.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-08",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2206,6 +3141,14 @@
    "id": "S-LEAD-09.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-09",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-054"
+   ],
+   "lld_ids": [
+    "LLD-107",
+    "LLD-119"
+   ],
    "hld": [
     "7.2",
     "D4"
@@ -2223,6 +3166,21 @@
    "id": "S-LEAD-10.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-10",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-015",
+    "HLD-043",
+    "HLD-062",
+    "HLD-072"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-032",
+    "LLD-045",
+    "LLD-107",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "3.4",
     "4.3",
@@ -2247,6 +3205,13 @@
    "id": "S-LEAD-10.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-10",
+   "hld_ids": [
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-107",
+    "LLD-119"
+   ],
    "hld": [
     "7.2"
    ],
@@ -2263,6 +3228,14 @@
    "id": "S-LEAD-11.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-11",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-009",
+    "LLD-104",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2280,6 +3253,13 @@
    "id": "S-LEAD-11.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-11",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-009",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2296,6 +3276,14 @@
    "id": "S-LEAD-12.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-12",
+   "hld_ids": [
+    "HLD-013"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-104",
+    "LLD-119"
+   ],
    "hld": [
     "4.1"
    ],
@@ -2313,6 +3301,16 @@
    "id": "S-LEAD-12.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-12",
+   "hld_ids": [
+    "HLD-013"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-035",
+    "LLD-091",
+    "LLD-104",
+    "LLD-119"
+   ],
    "hld": [
     "4.1"
    ],
@@ -2332,6 +3330,17 @@
    "id": "S-LEAD-13.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-13",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-011",
+    "LLD-022",
+    "LLD-027",
+    "LLD-119"
+   ],
    "hld": [
     "5.2",
     "7.1"
@@ -2352,6 +3361,15 @@
    "id": "S-LEAD-13.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-13",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "5.2",
     "7.1"
@@ -2370,6 +3388,16 @@
    "id": "S-LEAD-13.R3",
    "area": "S-LEAD",
    "feature": "S-LEAD-13",
+   "hld_ids": [
+    "HLD-023",
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-091",
+    "LLD-104",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "5.2",
     "7.1"
@@ -2389,6 +3417,15 @@
    "id": "S-LEAD-14.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-14",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-087",
+    "LLD-091",
+    "LLD-102",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2407,6 +3444,13 @@
    "id": "S-LEAD-14.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-14",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-043",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2423,6 +3467,15 @@
    "id": "S-LEAD-15.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-15",
+   "hld_ids": [
+    "HLD-005",
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-091",
+    "LLD-107",
+    "LLD-119"
+   ],
    "hld": [
     "2.3",
     "7.2"
@@ -2441,6 +3494,16 @@
    "id": "S-LEAD-15.R3",
    "area": "S-LEAD",
    "feature": "S-LEAD-15",
+   "hld_ids": [
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-011",
+    "LLD-091",
+    "LLD-107",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "7.2"
    ],
@@ -2460,6 +3523,15 @@
    "id": "S-LEAD-16.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-16",
+   "hld_ids": [
+    "HLD-005",
+    "HLD-043"
+   ],
+   "lld_ids": [
+    "LLD-091",
+    "LLD-107",
+    "LLD-119"
+   ],
    "hld": [
     "2.3",
     "7.2"
@@ -2478,6 +3550,15 @@
    "id": "S-LEAD-17.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-17",
+   "hld_ids": [
+    "HLD-045"
+   ],
+   "lld_ids": [
+    "LLD-104",
+    "LLD-109",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "7.4"
    ],
@@ -2496,6 +3577,18 @@
    "id": "S-LEAD-17.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-17",
+   "hld_ids": [
+    "HLD-045",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-013",
+    "LLD-027",
+    "LLD-109",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "7.4",
     "10.2"
@@ -2517,6 +3610,13 @@
    "id": "S-LEAD-18.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-18",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2533,6 +3633,14 @@
    "id": "S-LEAD-18.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-18",
+   "hld_ids": [
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-091",
+    "LLD-119"
+   ],
    "hld": [
     "H2"
    ],
@@ -2550,6 +3658,14 @@
    "id": "S-LEAD-19.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-19",
+   "hld_ids": [
+    "HLD-008"
+   ],
+   "lld_ids": [
+    "LLD-028",
+    "LLD-102",
+    "LLD-119"
+   ],
    "hld": [
     "3.2"
    ],
@@ -2567,6 +3683,16 @@
    "id": "S-LEAD-19.R2",
    "area": "S-LEAD",
    "feature": "S-LEAD-19",
+   "hld_ids": [
+    "HLD-008",
+    "HLD-074"
+   ],
+   "lld_ids": [
+    "LLD-028",
+    "LLD-037",
+    "LLD-091",
+    "LLD-119"
+   ],
    "hld": [
     "3.2",
     "11"
@@ -2586,6 +3712,14 @@
    "id": "S-LEAD-20.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-20",
+   "hld_ids": [
+    "HLD-054",
+    "HLD-034"
+   ],
+   "lld_ids": [
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "D4",
     "H2"
@@ -2603,6 +3737,17 @@
    "id": "S-LEAD-21.R1",
    "area": "S-LEAD",
    "feature": "S-LEAD-21",
+   "hld_ids": [
+    "HLD-054"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-006",
+    "LLD-010",
+    "LLD-046",
+    "LLD-119",
+    "LLD-135"
+   ],
    "hld": [
     "D4"
    ],
@@ -2623,6 +3768,23 @@
    "id": "S-DEAL-01.R1",
    "area": "S-DEAL",
    "feature": "S-DEAL-01",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-023",
+    "HLD-045"
+   ],
+   "lld_ids": [
+    "LLD-014",
+    "LLD-027",
+    "LLD-032",
+    "LLD-058",
+    "LLD-037",
+    "LLD-050",
+    "LLD-091",
+    "LLD-109",
+    "LLD-120",
+    "LLD-134"
+   ],
    "hld": [
     "3.4",
     "5.2",
@@ -2649,6 +3811,32 @@
    "id": "S-DEAL-01.R2",
    "area": "S-DEAL",
    "feature": "S-DEAL-01",
+   "hld_ids": [
+    "HLD-005",
+    "HLD-008",
+    "HLD-010",
+    "HLD-023",
+    "HLD-045",
+    "HLD-053"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-003",
+    "LLD-006",
+    "LLD-014",
+    "LLD-015",
+    "LLD-018",
+    "LLD-027",
+    "LLD-032",
+    "LLD-037",
+    "LLD-049",
+    "LLD-052",
+    "LLD-069",
+    "LLD-091",
+    "LLD-109",
+    "LLD-120",
+    "LLD-134"
+   ],
    "hld": [
     "2.3",
     "3.2",
@@ -2684,6 +3872,22 @@
    "id": "S-DEAL-02.R1",
    "area": "S-DEAL",
    "feature": "S-DEAL-02",
+   "hld_ids": [
+    "HLD-045",
+    "HLD-053"
+   ],
+   "lld_ids": [
+    "LLD-014",
+    "LLD-027",
+    "LLD-037",
+    "LLD-051",
+    "LLD-087",
+    "LLD-089",
+    "LLD-091",
+    "LLD-109",
+    "LLD-120",
+    "LLD-134"
+   ],
    "hld": [
     "7.4",
     "D3"
@@ -2709,6 +3913,15 @@
    "id": "S-DEAL-02.R2",
    "area": "S-DEAL",
    "feature": "S-DEAL-02",
+   "hld_ids": [
+    "HLD-008",
+    "HLD-045"
+   ],
+   "lld_ids": [
+    "LLD-109",
+    "LLD-120",
+    "LLD-134"
+   ],
    "hld": [
     "3.2",
     "7.4"
@@ -2727,6 +3940,14 @@
    "id": "S-CAL-01.R1",
    "area": "S-CAL",
    "feature": "S-CAL-01",
+   "hld_ids": [
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-013",
+    "LLD-027",
+    "LLD-121"
+   ],
    "hld": [
     "H3"
    ],
@@ -2744,6 +3965,14 @@
    "id": "S-CAL-01.R2",
    "area": "S-CAL",
    "feature": "S-CAL-01",
+   "hld_ids": [
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-092",
+    "LLD-121"
+   ],
    "hld": [
     "H3"
    ],
@@ -2761,6 +3990,12 @@
    "id": "S-CAL-02.R1",
    "area": "S-CAL",
    "feature": "S-CAL-02",
+   "hld_ids": [
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-121"
+   ],
    "hld": [
     "H3"
    ],
@@ -2776,6 +4011,13 @@
    "id": "S-CAL-03.R1",
    "area": "S-CAL",
    "feature": "S-CAL-03",
+   "hld_ids": [
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-092",
+    "LLD-121"
+   ],
    "hld": [
     "H3"
    ],
@@ -2792,6 +4034,12 @@
    "id": "S-CAL-04.R1",
    "area": "S-CAL",
    "feature": "S-CAL-04",
+   "hld_ids": [
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-121"
+   ],
    "hld": [
     "H3"
    ],
@@ -2807,6 +4055,14 @@
    "id": "S-CAL-05.R1",
    "area": "S-CAL",
    "feature": "S-CAL-05",
+   "hld_ids": [
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-092",
+    "LLD-121"
+   ],
    "hld": [
     "H3"
    ],
@@ -2824,6 +4080,18 @@
    "id": "S-CAL-06.R1",
    "area": "S-CAL",
    "feature": "S-CAL-06",
+   "hld_ids": [
+    "HLD-045"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-013",
+    "LLD-092",
+    "LLD-109",
+    "LLD-121",
+    "LLD-135",
+    "LLD-139"
+   ],
    "hld": [
     "7.4"
    ],
@@ -2845,6 +4113,15 @@
    "id": "S-NOTIF-01.R1",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-01",
+   "hld_ids": [
+    "HLD-048"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-030",
+    "LLD-112",
+    "LLD-122"
+   ],
    "hld": [
     "7.7"
    ],
@@ -2863,6 +4140,13 @@
    "id": "S-NOTIF-01.R2",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-01",
+   "hld_ids": [
+    "HLD-048",
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-122"
+   ],
    "hld": [
     "7.7",
     "H3"
@@ -2879,6 +4163,15 @@
    "id": "S-NOTIF-02.R1",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-02",
+   "hld_ids": [
+    "HLD-048"
+   ],
+   "lld_ids": [
+    "LLD-030",
+    "LLD-092",
+    "LLD-112",
+    "LLD-122"
+   ],
    "hld": [
     "7.7"
    ],
@@ -2897,6 +4190,17 @@
    "id": "S-NOTIF-03.R1",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-03",
+   "hld_ids": [
+    "HLD-026",
+    "HLD-048",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-030",
+    "LLD-112",
+    "LLD-122",
+    "LLD-136"
+   ],
    "hld": [
     "5.5",
     "7.7",
@@ -2917,6 +4221,15 @@
    "id": "S-NOTIF-03.R2",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-03",
+   "hld_ids": [
+    "HLD-048"
+   ],
+   "lld_ids": [
+    "LLD-030",
+    "LLD-092",
+    "LLD-112",
+    "LLD-122"
+   ],
    "hld": [
     "7.7"
    ],
@@ -2935,6 +4248,17 @@
    "id": "S-NOTIF-03.R3",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-03",
+   "hld_ids": [
+    "HLD-008",
+    "HLD-018",
+    "HLD-026",
+    "HLD-048",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-122",
+    "LLD-136"
+   ],
    "hld": [
     "3.2",
     "4.6",
@@ -2955,6 +4279,21 @@
    "id": "S-NOTIF-03.R5",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-03",
+   "hld_ids": [
+    "HLD-008",
+    "HLD-018",
+    "HLD-026",
+    "HLD-048",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-018",
+    "LLD-021",
+    "LLD-030",
+    "LLD-112",
+    "LLD-122",
+    "LLD-136"
+   ],
    "hld": [
     "3.2",
     "4.6",
@@ -2979,6 +4318,17 @@
    "id": "S-NOTIF-04.R1",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-04",
+   "hld_ids": [
+    "HLD-013",
+    "HLD-019",
+    "HLD-048"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-030",
+    "LLD-112",
+    "LLD-122"
+   ],
    "hld": [
     "4.1",
     "4.7",
@@ -2999,6 +4349,14 @@
    "id": "S-NOTIF-04.R2",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-04",
+   "hld_ids": [
+    "HLD-018",
+    "HLD-048"
+   ],
+   "lld_ids": [
+    "LLD-112",
+    "LLD-122"
+   ],
    "hld": [
     "4.6",
     "7.7"
@@ -3016,6 +4374,14 @@
    "id": "S-NOTIF-05.R1",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-05",
+   "hld_ids": [
+    "HLD-018",
+    "HLD-044"
+   ],
+   "lld_ids": [
+    "LLD-108",
+    "LLD-122"
+   ],
    "hld": [
     "4.6",
     "7.3"
@@ -3033,6 +4399,16 @@
    "id": "S-NOTIF-05.R2",
    "area": "S-NOTIF",
    "feature": "S-NOTIF-05",
+   "hld_ids": [
+    "HLD-018",
+    "HLD-044",
+    "HLD-035"
+   ],
+   "lld_ids": [
+    "LLD-092",
+    "LLD-108",
+    "LLD-122"
+   ],
    "hld": [
     "4.6",
     "7.3",
@@ -3052,6 +4428,14 @@
    "id": "S-RESALE-01.R1",
    "area": "S-RESALE",
    "feature": "S-RESALE-01",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-093",
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3069,6 +4453,12 @@
    "id": "S-RESALE-01.R2",
    "area": "S-RESALE",
    "feature": "S-RESALE-01",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3084,6 +4474,17 @@
    "id": "S-RESALE-02.R1",
    "area": "S-RESALE",
    "feature": "S-RESALE-02",
+   "hld_ids": [
+    "HLD-047",
+    "HLD-073",
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-091",
+    "LLD-111",
+    "LLD-123"
+   ],
    "hld": [
     "7.6",
     "10.2",
@@ -3104,6 +4505,13 @@
    "id": "S-RESALE-02.R2",
    "area": "S-RESALE",
    "feature": "S-RESALE-02",
+   "hld_ids": [
+    "HLD-013"
+   ],
+   "lld_ids": [
+    "LLD-035",
+    "LLD-123"
+   ],
    "hld": [
     "4.1"
    ],
@@ -3120,6 +4528,15 @@
    "id": "S-RESALE-02.R3",
    "area": "S-RESALE",
    "feature": "S-RESALE-02",
+   "hld_ids": [
+    "HLD-025",
+    "HLD-047"
+   ],
+   "lld_ids": [
+    "LLD-093",
+    "LLD-111",
+    "LLD-123"
+   ],
    "hld": [
     "5.4",
     "7.6"
@@ -3138,6 +4555,18 @@
    "id": "S-RESALE-03.R1",
    "area": "S-RESALE",
    "feature": "S-RESALE-03",
+   "hld_ids": [
+    "HLD-047",
+    "HLD-073",
+    "HLD-056",
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-091",
+    "LLD-111",
+    "LLD-123"
+   ],
    "hld": [
     "7.6",
     "10.2",
@@ -3159,6 +4588,14 @@
    "id": "S-RESALE-04.R1",
    "area": "S-RESALE",
    "feature": "S-RESALE-04",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-061",
+    "LLD-093",
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3176,6 +4613,14 @@
    "id": "S-RESALE-05.R1",
    "area": "S-RESALE",
    "feature": "S-RESALE-05",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-093",
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3193,6 +4638,13 @@
    "id": "S-RESALE-06.R1",
    "area": "S-RESALE",
    "feature": "S-RESALE-06",
+   "hld_ids": [
+    "HLD-025"
+   ],
+   "lld_ids": [
+    "LLD-093",
+    "LLD-123"
+   ],
    "hld": [
     "5.4"
    ],
@@ -3209,6 +4661,15 @@
    "id": "S-REQ-01.R1",
    "area": "S-REQ",
    "feature": "S-REQ-01",
+   "hld_ids": [
+    "HLD-047"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-093",
+    "LLD-111",
+    "LLD-123"
+   ],
    "hld": [
     "7.6"
    ],
@@ -3227,6 +4688,20 @@
    "id": "S-REQ-02.R1",
    "area": "S-REQ",
    "feature": "S-REQ-02",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-047",
+    "HLD-073",
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-061",
+    "LLD-093",
+    "LLD-102",
+    "LLD-111",
+    "LLD-123"
+   ],
    "hld": [
     "3.4",
     "7.6",
@@ -3250,6 +4725,19 @@
    "id": "S-REQ-02.R2",
    "area": "S-REQ",
    "feature": "S-REQ-02",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-047"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-032",
+    "LLD-037",
+    "LLD-061",
+    "LLD-093",
+    "LLD-111",
+    "LLD-123"
+   ],
    "hld": [
     "3.4",
     "7.6"
@@ -3272,6 +4760,12 @@
    "id": "S-REQ-03.R1",
    "area": "S-REQ",
    "feature": "S-REQ-03",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3287,6 +4781,15 @@
    "id": "S-BCAST-01.R1",
    "area": "S-BCAST",
    "feature": "S-BCAST-01",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-037",
+    "LLD-093",
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3305,6 +4808,13 @@
    "id": "S-BCAST-01.R2",
    "area": "S-BCAST",
    "feature": "S-BCAST-01",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-062",
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3321,6 +4831,13 @@
    "id": "S-BCAST-02.R1",
    "area": "S-BCAST",
    "feature": "S-BCAST-02",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3337,6 +4854,13 @@
    "id": "S-BCAST-03.R1",
    "area": "S-BCAST",
    "feature": "S-BCAST-03",
+   "hld_ids": [
+    "HLD-036"
+   ],
+   "lld_ids": [
+    "LLD-029",
+    "LLD-123"
+   ],
    "hld": [
     "H4"
    ],
@@ -3353,6 +4877,15 @@
    "id": "S-TOOLS-01.R1",
    "area": "S-TOOLS",
    "feature": "S-TOOLS-01",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-089",
+    "LLD-094",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3371,6 +4904,15 @@
    "id": "S-TOOLS-01.R2",
    "area": "S-TOOLS",
    "feature": "S-TOOLS-01",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-089",
+    "LLD-094",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3389,6 +4931,13 @@
    "id": "S-KNOW-01.R1",
    "area": "S-KNOW",
    "feature": "S-KNOW-01",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3405,6 +4954,12 @@
    "id": "S-KNOW-01.R2",
    "area": "S-KNOW",
    "feature": "S-KNOW-01",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3420,6 +4975,13 @@
    "id": "S-KNOW-02.R1",
    "area": "S-KNOW",
    "feature": "S-KNOW-02",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-094",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3436,6 +4998,14 @@
    "id": "S-KNOW-03.R1",
    "area": "S-KNOW",
    "feature": "S-KNOW-03",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-094",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3453,6 +5023,13 @@
    "id": "S-LABEL-01.R1",
    "area": "S-LABEL",
    "feature": "S-LABEL-01",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-028",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3469,6 +5046,13 @@
    "id": "S-LABEL-01.R2",
    "area": "S-LABEL",
    "feature": "S-LABEL-01",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-094",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3485,6 +5069,13 @@
    "id": "S-LABEL-01.R3",
    "area": "S-LABEL",
    "feature": "S-LABEL-01",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-094",
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3501,6 +5092,12 @@
    "id": "S-LABEL-02.R1",
    "area": "S-LABEL",
    "feature": "S-LABEL-02",
+   "hld_ids": [
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-124"
+   ],
    "hld": [
     "H5"
    ],
@@ -3516,6 +5113,19 @@
    "id": "S-LABEL-03.R1",
    "area": "S-LABEL",
    "feature": "S-LABEL-03",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-024",
+    "HLD-073",
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-021",
+    "LLD-028",
+    "LLD-064",
+    "LLD-089",
+    "LLD-124"
+   ],
    "hld": [
     "3.4",
     "5.3",
@@ -3538,6 +5148,19 @@
    "id": "S-LABEL-03.R2",
    "area": "S-LABEL",
    "feature": "S-LABEL-03",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-013",
+    "HLD-024",
+    "HLD-073",
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-028",
+    "LLD-064",
+    "LLD-094",
+    "LLD-124"
+   ],
    "hld": [
     "3.4",
     "4.1",
@@ -3560,6 +5183,17 @@
    "id": "O-PIPE-01.R1",
    "area": "O-PIPE",
    "feature": "O-PIPE-01",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-069",
+    "LLD-070",
+    "LLD-095",
+    "LLD-096",
+    "LLD-125"
+   ],
    "hld": [
     "H6"
    ],
@@ -3580,6 +5214,15 @@
    "id": "O-PIPE-02.R1",
    "area": "O-PIPE",
    "feature": "O-PIPE-02",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-070",
+    "LLD-097",
+    "LLD-125"
+   ],
    "hld": [
     "H6"
    ],
@@ -3598,6 +5241,15 @@
    "id": "O-PIPE-03.R1",
    "area": "O-PIPE",
    "feature": "O-PIPE-03",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-070",
+    "LLD-095",
+    "LLD-098",
+    "LLD-125"
+   ],
    "hld": [
     "H6"
    ],
@@ -3616,6 +5268,15 @@
    "id": "O-PIPE-04.R1",
    "area": "O-PIPE",
    "feature": "O-PIPE-04",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-070",
+    "LLD-095",
+    "LLD-099",
+    "LLD-125"
+   ],
    "hld": [
     "H6"
    ],
@@ -3634,6 +5295,19 @@
    "id": "O-PIPE-05.R1",
    "area": "O-PIPE",
    "feature": "O-PIPE-05",
+   "hld_ids": [
+    "HLD-007",
+    "HLD-010",
+    "HLD-013",
+    "HLD-024",
+    "HLD-029",
+    "HLD-073",
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-100",
+    "LLD-125"
+   ],
    "hld": [
     "3.1",
     "3.4",
@@ -3656,6 +5330,24 @@
    "id": "O-PIPE-05.R2",
    "area": "O-PIPE",
    "feature": "O-PIPE-05",
+   "hld_ids": [
+    "HLD-007",
+    "HLD-008",
+    "HLD-010",
+    "HLD-013",
+    "HLD-024",
+    "HLD-073",
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-021",
+    "LLD-028",
+    "LLD-064",
+    "LLD-089",
+    "LLD-094",
+    "LLD-100",
+    "LLD-125"
+   ],
    "hld": [
     "3.1",
     "3.2",
@@ -3683,6 +5375,23 @@
    "id": "O-PIPE-05.R3",
    "area": "O-PIPE",
    "feature": "O-PIPE-05",
+   "hld_ids": [
+    "HLD-007",
+    "HLD-010",
+    "HLD-013",
+    "HLD-024",
+    "HLD-029",
+    "HLD-073",
+    "HLD-055",
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-064",
+    "LLD-100",
+    "LLD-102",
+    "LLD-125",
+    "LLD-136"
+   ],
    "hld": [
     "3.1",
     "3.4",
@@ -3709,6 +5418,23 @@
    "id": "O-PIPE-05.R4",
    "area": "O-PIPE",
    "feature": "O-PIPE-05",
+   "hld_ids": [
+    "HLD-007",
+    "HLD-010",
+    "HLD-013",
+    "HLD-024",
+    "HLD-029",
+    "HLD-073",
+    "HLD-037"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-069",
+    "LLD-079",
+    "LLD-100",
+    "LLD-125",
+    "LLD-136"
+   ],
    "hld": [
     "3.1",
     "3.4",
@@ -3735,6 +5461,18 @@
    "id": "O-PIPE-06.R1",
    "area": "O-PIPE",
    "feature": "O-PIPE-06",
+   "hld_ids": [
+    "HLD-008",
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-070",
+    "LLD-095",
+    "LLD-101",
+    "LLD-102",
+    "LLD-125"
+   ],
    "hld": [
     "3.2",
     "H6"
@@ -3756,6 +5494,20 @@
    "id": "O-PIPE-07.R1",
    "area": "O-PIPE",
    "feature": "O-PIPE-07",
+   "hld_ids": [
+    "HLD-008"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-031",
+    "LLD-069",
+    "LLD-096",
+    "LLD-097",
+    "LLD-098",
+    "LLD-099",
+    "LLD-102",
+    "LLD-125"
+   ],
    "hld": [
     "3.2"
    ],
@@ -3779,6 +5531,14 @@
    "id": "O-PIPE-07.R2",
    "area": "O-PIPE",
    "feature": "O-PIPE-07",
+   "hld_ids": [
+    "HLD-008"
+   ],
+   "lld_ids": [
+    "LLD-096",
+    "LLD-102",
+    "LLD-125"
+   ],
    "hld": [
     "3.2"
    ],
@@ -3796,6 +5556,20 @@
    "id": "O-PIPE-07.R3",
    "area": "O-PIPE",
    "feature": "O-PIPE-07",
+   "hld_ids": [
+    "HLD-007",
+    "HLD-008",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-095",
+    "LLD-096",
+    "LLD-097",
+    "LLD-101",
+    "LLD-102",
+    "LLD-125"
+   ],
    "hld": [
     "3.1",
     "3.2",
@@ -3819,6 +5593,14 @@
    "id": "O-OVER-01.R1",
    "area": "O-OVER",
    "feature": "O-OVER-01",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-095",
+    "LLD-126"
+   ],
    "hld": [
     "H6"
    ],
@@ -3836,6 +5618,14 @@
    "id": "O-OVER-01.R2",
    "area": "O-OVER",
    "feature": "O-OVER-01",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-069",
+    "LLD-126"
+   ],
    "hld": [
     "H6"
    ],
@@ -3853,6 +5643,14 @@
    "id": "O-OVER-01.R3",
    "area": "O-OVER",
    "feature": "O-OVER-01",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-072",
+    "LLD-126"
+   ],
    "hld": [
     "H6"
    ],
@@ -3870,6 +5668,15 @@
    "id": "O-OVER-01.R4",
    "area": "O-OVER",
    "feature": "O-OVER-01",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-018",
+    "LLD-069",
+    "LLD-089",
+    "LLD-126"
+   ],
    "hld": [
     "H6"
    ],
@@ -3888,6 +5695,18 @@
    "id": "O-OVER-03.R1",
    "area": "O-OVER",
    "feature": "O-OVER-03",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-018",
+    "LLD-069",
+    "LLD-078",
+    "LLD-089",
+    "LLD-095",
+    "LLD-096",
+    "LLD-126"
+   ],
    "hld": [
     "H6"
    ],
@@ -3909,6 +5728,15 @@
    "id": "O-KPI-01.R1",
    "area": "O-KPI",
    "feature": "O-KPI-01",
+   "hld_ids": [
+    "HLD-049"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-095",
+    "LLD-113",
+    "LLD-126"
+   ],
    "hld": [
     "7.8"
    ],
@@ -3927,6 +5755,16 @@
    "id": "O-KPI-01.R3",
    "area": "O-KPI",
    "feature": "O-KPI-01",
+   "hld_ids": [
+    "HLD-049",
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-072",
+    "LLD-113",
+    "LLD-126"
+   ],
    "hld": [
     "7.8",
     "H6"
@@ -3946,6 +5784,18 @@
    "id": "O-KPI-02.R1",
    "area": "O-KPI",
    "feature": "O-KPI-02",
+   "hld_ids": [
+    "HLD-031",
+    "HLD-059"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-011",
+    "LLD-022",
+    "LLD-069",
+    "LLD-071",
+    "LLD-126"
+   ],
    "hld": [
     "5.10",
     "D9"
@@ -3967,6 +5817,15 @@
    "id": "O-KPI-02.R2",
    "area": "O-KPI",
    "feature": "O-KPI-02",
+   "hld_ids": [
+    "HLD-049"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-071",
+    "LLD-113",
+    "LLD-126"
+   ],
    "hld": [
     "7.8"
    ],
@@ -3985,6 +5844,15 @@
    "id": "O-KPI-03.R1",
    "area": "O-KPI",
    "feature": "O-KPI-03",
+   "hld_ids": [
+    "HLD-049"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-073",
+    "LLD-113",
+    "LLD-126"
+   ],
    "hld": [
     "7.8"
    ],
@@ -4003,6 +5871,15 @@
    "id": "O-KPI-03.R2",
    "area": "O-KPI",
    "feature": "O-KPI-03",
+   "hld_ids": [
+    "HLD-049"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-069",
+    "LLD-074",
+    "LLD-126"
+   ],
    "hld": [
     "7.8"
    ],
@@ -4021,6 +5898,16 @@
    "id": "O-KPI-05.R1",
    "area": "O-KPI",
    "feature": "O-KPI-05",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-068",
+    "LLD-069",
+    "LLD-071",
+    "LLD-126",
+    "LLD-141"
+   ],
    "hld": [
     "H6"
    ],
@@ -4040,6 +5927,13 @@
    "id": "O-KPI-05.R2",
    "area": "O-KPI",
    "feature": "O-KPI-05",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-071",
+    "LLD-126"
+   ],
    "hld": [
     "H6"
    ],
@@ -4056,6 +5950,16 @@
    "id": "O-KPI-05.R3",
    "area": "O-KPI",
    "feature": "O-KPI-05",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-071",
+    "LLD-095",
+    "LLD-097",
+    "LLD-126"
+   ],
    "hld": [
     "H6"
    ],
@@ -4075,6 +5979,21 @@
    "id": "O-KPI-06.R1",
    "area": "O-KPI",
    "feature": "O-KPI-06",
+   "hld_ids": [
+    "HLD-028",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-020",
+    "LLD-022",
+    "LLD-031",
+    "LLD-069",
+    "LLD-082",
+    "LLD-089",
+    "LLD-095",
+    "LLD-126"
+   ],
    "hld": [
     "5.7",
     "10.2"
@@ -4099,6 +6018,14 @@
    "id": "O-KPI-06.R2",
    "area": "O-KPI",
    "feature": "O-KPI-06",
+   "hld_ids": [
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-089",
+    "LLD-095",
+    "LLD-126"
+   ],
    "hld": [
     "10.2"
    ],
@@ -4116,6 +6043,20 @@
    "id": "O-AUDIT-01.R1",
    "area": "O-AUDIT",
    "feature": "O-AUDIT-01",
+   "hld_ids": [
+    "HLD-028",
+    "HLD-073",
+    "HLD-057"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-009",
+    "LLD-014",
+    "LLD-019",
+    "LLD-027",
+    "LLD-085",
+    "LLD-127"
+   ],
    "hld": [
     "5.7",
     "10.2",
@@ -4139,6 +6080,19 @@
    "id": "O-AUDIT-01.R2",
    "area": "O-AUDIT",
    "feature": "O-AUDIT-01",
+   "hld_ids": [
+    "HLD-028",
+    "HLD-073",
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-027",
+    "LLD-069",
+    "LLD-077",
+    "LLD-085",
+    "LLD-127"
+   ],
    "hld": [
     "5.7",
     "10.2",
@@ -4161,6 +6115,20 @@
    "id": "O-AUDIT-02.R1",
    "area": "O-AUDIT",
    "feature": "O-AUDIT-02",
+   "hld_ids": [
+    "HLD-028"
+   ],
+   "lld_ids": [
+    "LLD-014",
+    "LLD-019",
+    "LLD-022",
+    "LLD-031",
+    "LLD-033",
+    "LLD-069",
+    "LLD-076",
+    "LLD-085",
+    "LLD-127"
+   ],
    "hld": [
     "5.7"
    ],
@@ -4184,6 +6152,19 @@
    "id": "O-AUDIT-03.R1",
    "area": "O-AUDIT",
    "feature": "O-AUDIT-03",
+   "hld_ids": [
+    "HLD-028",
+    "HLD-049",
+    "HLD-063"
+   ],
+   "lld_ids": [
+    "LLD-019",
+    "LLD-031",
+    "LLD-076",
+    "LLD-085",
+    "LLD-113",
+    "LLD-127"
+   ],
    "hld": [
     "5.7",
     "7.8",
@@ -4206,6 +6187,22 @@
    "id": "O-AUDIT-04.R1",
    "area": "O-AUDIT",
    "feature": "O-AUDIT-04",
+   "hld_ids": [
+    "HLD-028",
+    "HLD-046"
+   ],
+   "lld_ids": [
+    "LLD-019",
+    "LLD-022",
+    "LLD-031",
+    "LLD-040",
+    "LLD-063",
+    "LLD-076",
+    "LLD-085",
+    "LLD-110",
+    "LLD-127",
+    "LLD-136"
+   ],
    "hld": [
     "5.7",
     "7.5"
@@ -4231,6 +6228,21 @@
    "id": "O-AUDIT-05.R1",
    "area": "O-AUDIT",
    "feature": "O-AUDIT-05",
+   "hld_ids": [
+    "HLD-028"
+   ],
+   "lld_ids": [
+    "LLD-019",
+    "LLD-020",
+    "LLD-022",
+    "LLD-031",
+    "LLD-065",
+    "LLD-066",
+    "LLD-069",
+    "LLD-076",
+    "LLD-085",
+    "LLD-127"
+   ],
    "hld": [
     "5.7"
    ],
@@ -4255,6 +6267,18 @@
    "id": "O-OPS-01.R1",
    "area": "O-OPS",
    "feature": "O-OPS-01",
+   "hld_ids": [
+    "HLD-019",
+    "HLD-067",
+    "HLD-070",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-006",
+    "LLD-022",
+    "LLD-128",
+    "LLD-142"
+   ],
    "hld": [
     "4.7",
     "9.1",
@@ -4276,6 +6300,15 @@
    "id": "O-OPS-01.R2",
    "area": "O-OPS",
    "feature": "O-OPS-01",
+   "hld_ids": [
+    "HLD-067",
+    "HLD-070"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-128",
+    "LLD-142"
+   ],
    "hld": [
     "9.1",
     "9.4"
@@ -4294,6 +6327,15 @@
    "id": "O-OPS-01.R3",
    "area": "O-OPS",
    "feature": "O-OPS-01",
+   "hld_ids": [
+    "HLD-019",
+    "HLD-070",
+    "HLD-057"
+   ],
+   "lld_ids": [
+    "LLD-006",
+    "LLD-128"
+   ],
    "hld": [
     "4.7",
     "9.4",
@@ -4312,6 +6354,13 @@
    "id": "O-OPS-01.R4",
    "area": "O-OPS",
    "feature": "O-OPS-01",
+   "hld_ids": [
+    "HLD-070",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-128"
+   ],
    "hld": [
     "9.4",
     "10.2"
@@ -4328,6 +6377,19 @@
    "id": "O-OPS-02.R1",
    "area": "O-OPS",
    "feature": "O-OPS-02",
+   "hld_ids": [
+    "HLD-065",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-020",
+    "LLD-022",
+    "LLD-031",
+    "LLD-069",
+    "LLD-081",
+    "LLD-083",
+    "LLD-128"
+   ],
    "hld": [
     "8.6",
     "10.2"
@@ -4350,6 +6412,17 @@
    "id": "O-OPS-02.R2",
    "area": "O-OPS",
    "feature": "O-OPS-02",
+   "hld_ids": [
+    "HLD-065",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-020",
+    "LLD-069",
+    "LLD-081",
+    "LLD-083",
+    "LLD-128"
+   ],
    "hld": [
     "8.6",
     "10.2"
@@ -4370,6 +6443,20 @@
    "id": "O-OPS-03.R1",
    "area": "O-OPS",
    "feature": "O-OPS-03",
+   "hld_ids": [
+    "HLD-026",
+    "HLD-027",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-018",
+    "LLD-031",
+    "LLD-066",
+    "LLD-089",
+    "LLD-128",
+    "LLD-136"
+   ],
    "hld": [
     "5.5",
     "5.6",
@@ -4393,6 +6480,22 @@
    "id": "O-OPS-04.R1",
    "area": "O-OPS",
    "feature": "O-OPS-04",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-013",
+    "HLD-019",
+    "HLD-030",
+    "HLD-073",
+    "HLD-057"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-020",
+    "LLD-027",
+    "LLD-031",
+    "LLD-083",
+    "LLD-128"
+   ],
    "hld": [
     "3.4",
     "4.1",
@@ -4418,6 +6521,18 @@
    "id": "O-OPS-04.R2",
    "area": "O-OPS",
    "feature": "O-OPS-04",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-013",
+    "HLD-019",
+    "HLD-030",
+    "HLD-073",
+    "HLD-038",
+    "HLD-057"
+   ],
+   "lld_ids": [
+    "LLD-128"
+   ],
    "hld": [
     "3.4",
     "4.1",
@@ -4439,6 +6554,15 @@
    "id": "O-OPS-04.R3",
    "area": "O-OPS",
    "feature": "O-OPS-04",
+   "hld_ids": [
+    "HLD-030",
+    "HLD-073",
+    "HLD-057"
+   ],
+   "lld_ids": [
+    "LLD-083",
+    "LLD-128"
+   ],
    "hld": [
     "5.9",
     "10.2",
@@ -4457,6 +6581,12 @@
    "id": "O-PERF-01.R1",
    "area": "O-PERF",
    "feature": "O-PERF-01",
+   "hld_ids": [
+    "HLD-061"
+   ],
+   "lld_ids": [
+    "LLD-128"
+   ],
    "hld": [
     "8.2"
    ],
@@ -4472,6 +6602,15 @@
    "id": "O-PERF-01.R2",
    "area": "O-PERF",
    "feature": "O-PERF-01",
+   "hld_ids": [
+    "HLD-061",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-075",
+    "LLD-128"
+   ],
    "hld": [
     "8.2",
     "10.2"
@@ -4490,6 +6629,21 @@
    "id": "O-PERF-02.R1",
    "area": "O-PERF",
    "feature": "O-PERF-02",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-015",
+    "HLD-042",
+    "HLD-062",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-041",
+    "LLD-043",
+    "LLD-106",
+    "LLD-128",
+    "LLD-134"
+   ],
    "hld": [
     "3.4",
     "4.3",
@@ -4514,6 +6668,19 @@
    "id": "O-PERF-03.R1",
    "area": "O-PERF",
    "feature": "O-PERF-03",
+   "hld_ids": [
+    "HLD-062"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-009",
+    "LLD-032",
+    "LLD-037",
+    "LLD-091",
+    "LLD-101",
+    "LLD-128",
+    "LLD-135"
+   ],
    "hld": [
     "8.3"
    ],
@@ -4536,6 +6703,14 @@
    "id": "O-PERF-04.R1",
    "area": "O-PERF",
    "feature": "O-PERF-04",
+   "hld_ids": [
+    "HLD-062"
+   ],
+   "lld_ids": [
+    "LLD-091",
+    "LLD-128",
+    "LLD-135"
+   ],
    "hld": [
     "8.3"
    ],
@@ -4553,6 +6728,17 @@
    "id": "O-DATA-01.R1",
    "area": "O-DATA",
    "feature": "O-DATA-01",
+   "hld_ids": [
+    "HLD-049"
+   ],
+   "lld_ids": [
+    "LLD-068",
+    "LLD-069",
+    "LLD-075",
+    "LLD-095",
+    "LLD-113",
+    "LLD-129"
+   ],
    "hld": [
     "7.8"
    ],
@@ -4573,6 +6759,15 @@
    "id": "O-DATA-01.R2",
    "area": "O-DATA",
    "feature": "O-DATA-01",
+   "hld_ids": [
+    "HLD-049"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-075",
+    "LLD-113",
+    "LLD-129"
+   ],
    "hld": [
     "7.8"
    ],
@@ -4591,6 +6786,13 @@
    "id": "O-DATA-02.R1",
    "area": "O-DATA",
    "feature": "O-DATA-02",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-129"
+   ],
    "hld": [
     "H6"
    ],
@@ -4607,6 +6809,12 @@
    "id": "O-DATA-02.R2",
    "area": "O-DATA",
    "feature": "O-DATA-02",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-129"
+   ],
    "hld": [
     "H6"
    ],
@@ -4622,6 +6830,15 @@
    "id": "O-DATA-03.R1",
    "area": "O-DATA",
    "feature": "O-DATA-03",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-069",
+    "LLD-075",
+    "LLD-129"
+   ],
    "hld": [
     "H6"
    ],
@@ -4640,6 +6857,13 @@
    "id": "O-DATA-03.R2",
    "area": "O-DATA",
    "feature": "O-DATA-03",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-095",
+    "LLD-129"
+   ],
    "hld": [
     "H6"
    ],
@@ -4656,6 +6880,14 @@
    "id": "O-DATA-04.R1",
    "area": "O-DATA",
    "feature": "O-DATA-04",
+   "hld_ids": [
+    "HLD-049",
+    "HLD-063"
+   ],
+   "lld_ids": [
+    "LLD-113",
+    "LLD-129"
+   ],
    "hld": [
     "7.8",
     "8.4"
@@ -4673,6 +6905,13 @@
    "id": "O-DATA-04.R2",
    "area": "O-DATA",
    "feature": "O-DATA-04",
+   "hld_ids": [
+    "HLD-063"
+   ],
+   "lld_ids": [
+    "LLD-113",
+    "LLD-129"
+   ],
    "hld": [
     "8.4"
    ],
@@ -4689,6 +6928,16 @@
    "id": "O-DATA-04.R3",
    "area": "O-DATA",
    "feature": "O-DATA-04",
+   "hld_ids": [
+    "HLD-049",
+    "HLD-063"
+   ],
+   "lld_ids": [
+    "LLD-068",
+    "LLD-069",
+    "LLD-113",
+    "LLD-129"
+   ],
    "hld": [
     "7.8",
     "8.4"
@@ -4708,6 +6957,18 @@
    "id": "O-DATA-04.R4",
    "area": "O-DATA",
    "feature": "O-DATA-04",
+   "hld_ids": [
+    "HLD-049",
+    "HLD-063"
+   ],
+   "lld_ids": [
+    "LLD-075",
+    "LLD-085",
+    "LLD-095",
+    "LLD-113",
+    "LLD-129",
+    "LLD-141"
+   ],
    "hld": [
     "7.8",
     "8.4"
@@ -4729,6 +6990,12 @@
    "id": "O-DATA-05.R1",
    "area": "O-DATA",
    "feature": "O-DATA-05",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-129"
+   ],
    "hld": [
     "H6"
    ],
@@ -4744,6 +7011,13 @@
    "id": "O-DATA-06.R1",
    "area": "O-DATA",
    "feature": "O-DATA-06",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-089",
+    "LLD-129"
+   ],
    "hld": [
     "H6"
    ],
@@ -4760,6 +7034,17 @@
    "id": "O-IMPORT-01.R1",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-01",
+   "hld_ids": [
+    "HLD-023"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-021",
+    "LLD-028",
+    "LLD-033",
+    "LLD-130",
+    "LLD-134"
+   ],
    "hld": [
     "5.2"
    ],
@@ -4780,6 +7065,14 @@
    "id": "O-IMPORT-01.R2",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-01",
+   "hld_ids": [
+    "HLD-005",
+    "HLD-023",
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-130"
+   ],
    "hld": [
     "2.3",
     "5.2",
@@ -4797,6 +7090,12 @@
    "id": "O-IMPORT-02.R1",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-02",
+   "hld_ids": [
+    "HLD-074"
+   ],
+   "lld_ids": [
+    "LLD-130"
+   ],
    "hld": [
     "11"
    ],
@@ -4812,6 +7111,14 @@
    "id": "O-IMPORT-02.R2",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-02",
+   "hld_ids": [
+    "HLD-074"
+   ],
+   "lld_ids": [
+    "LLD-037",
+    "LLD-094",
+    "LLD-130"
+   ],
    "hld": [
     "11"
    ],
@@ -4829,6 +7136,15 @@
    "id": "O-IMPORT-02.R3",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-02",
+   "hld_ids": [
+    "HLD-074"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-008",
+    "LLD-038",
+    "LLD-130"
+   ],
    "hld": [
     "11"
    ],
@@ -4847,6 +7163,12 @@
    "id": "O-IMPORT-03.R1",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-03",
+   "hld_ids": [
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-130"
+   ],
    "hld": [
     "H7"
    ],
@@ -4862,6 +7184,13 @@
    "id": "O-IMPORT-03.R2",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-03",
+   "hld_ids": [
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-022",
+    "LLD-130"
+   ],
    "hld": [
     "H7"
    ],
@@ -4878,6 +7207,13 @@
    "id": "O-IMPORT-03.R5",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-03",
+   "hld_ids": [
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-060",
+    "LLD-130"
+   ],
    "hld": [
     "H7"
    ],
@@ -4894,6 +7230,14 @@
    "id": "O-IMPORT-04.R1",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-04",
+   "hld_ids": [
+    "HLD-005"
+   ],
+   "lld_ids": [
+    "LLD-027",
+    "LLD-103",
+    "LLD-130"
+   ],
    "hld": [
     "2.3"
    ],
@@ -4911,6 +7255,21 @@
    "id": "O-IMPORT-05.R1",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-05",
+   "hld_ids": [
+    "HLD-031",
+    "HLD-073",
+    "HLD-059",
+    "HLD-053"
+   ],
+   "lld_ids": [
+    "LLD-002",
+    "LLD-022",
+    "LLD-069",
+    "LLD-080",
+    "LLD-103",
+    "LLD-130",
+    "LLD-139"
+   ],
    "hld": [
     "5.10",
     "10.2",
@@ -4935,6 +7294,18 @@
    "id": "O-IMPORT-05.R2",
    "area": "O-IMPORT",
    "feature": "O-IMPORT-05",
+   "hld_ids": [
+    "HLD-031",
+    "HLD-073",
+    "HLD-059",
+    "HLD-053",
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-080",
+    "LLD-130"
+   ],
    "hld": [
     "5.10",
     "10.2",
@@ -4956,6 +7327,16 @@
    "id": "O-DIST-01.R1",
    "area": "O-DIST",
    "feature": "O-DIST-01",
+   "hld_ids": [
+    "HLD-046"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-022",
+    "LLD-095",
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "7.5"
    ],
@@ -4975,6 +7356,14 @@
    "id": "O-DIST-02.R1",
    "area": "O-DIST",
    "feature": "O-DIST-02",
+   "hld_ids": [
+    "HLD-046"
+   ],
+   "lld_ids": [
+    "LLD-063",
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "7.5"
    ],
@@ -4992,6 +7381,20 @@
    "id": "O-DIST-02.R2",
    "area": "O-DIST",
    "feature": "O-DIST-02",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-046",
+    "HLD-056",
+    "HLD-055",
+    "HLD-054"
+   ],
+   "lld_ids": [
+    "LLD-034",
+    "LLD-042",
+    "LLD-087",
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "3.4",
     "7.5",
@@ -5015,6 +7418,19 @@
    "id": "O-DIST-03.R1",
    "area": "O-DIST",
    "feature": "O-DIST-03",
+   "hld_ids": [
+    "HLD-008",
+    "HLD-046",
+    "HLD-073",
+    "HLD-053",
+    "HLD-055"
+   ],
+   "lld_ids": [
+    "LLD-063",
+    "LLD-102",
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "3.2",
     "7.5",
@@ -5037,6 +7453,16 @@
    "id": "O-DIST-03.R2",
    "area": "O-DIST",
    "feature": "O-DIST-03",
+   "hld_ids": [
+    "HLD-046",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-063",
+    "LLD-095",
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "7.5",
     "10.2"
@@ -5056,6 +7482,16 @@
    "id": "O-DIST-04.R1",
    "area": "O-DIST",
    "feature": "O-DIST-04",
+   "hld_ids": [
+    "HLD-046"
+   ],
+   "lld_ids": [
+    "LLD-037",
+    "LLD-063",
+    "LLD-102",
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "7.5"
    ],
@@ -5075,6 +7511,13 @@
    "id": "O-DIST-05.R1",
    "area": "O-DIST",
    "feature": "O-DIST-05",
+   "hld_ids": [
+    "HLD-046"
+   ],
+   "lld_ids": [
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "7.5"
    ],
@@ -5091,6 +7534,26 @@
    "id": "O-DIST-06.R1",
    "area": "O-DIST",
    "feature": "O-DIST-06",
+   "hld_ids": [
+    "HLD-008",
+    "HLD-010",
+    "HLD-042",
+    "HLD-046",
+    "HLD-073",
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-017",
+    "LLD-018",
+    "LLD-032",
+    "LLD-037",
+    "LLD-040",
+    "LLD-065",
+    "LLD-095",
+    "LLD-106",
+    "LLD-110",
+    "LLD-131"
+   ],
    "hld": [
     "3.2",
     "3.4",
@@ -5120,6 +7583,18 @@
    "id": "O-DND-01.R1",
    "area": "O-DND",
    "feature": "O-DND-01",
+   "hld_ids": [
+    "HLD-039",
+    "HLD-054"
+   ],
+   "lld_ids": [
+    "LLD-021",
+    "LLD-028",
+    "LLD-067",
+    "LLD-089",
+    "LLD-131",
+    "LLD-136"
+   ],
    "hld": [
     "H7",
     "D4"
@@ -5141,6 +7616,17 @@
    "id": "O-DND-01.R2",
    "area": "O-DND",
    "feature": "O-DND-01",
+   "hld_ids": [
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-032",
+    "LLD-037",
+    "LLD-067",
+    "LLD-095",
+    "LLD-131",
+    "LLD-136"
+   ],
    "hld": [
     "H7"
    ],
@@ -5161,6 +7647,22 @@
    "id": "O-FREE-01.R1",
    "area": "O-FREE",
    "feature": "O-FREE-01",
+   "hld_ids": [
+    "HLD-011",
+    "HLD-031",
+    "HLD-073",
+    "HLD-039",
+    "HLD-059"
+   ],
+   "lld_ids": [
+    "LLD-016",
+    "LLD-018",
+    "LLD-028",
+    "LLD-053",
+    "LLD-085",
+    "LLD-131",
+    "LLD-134"
+   ],
    "hld": [
     "3.5",
     "5.10",
@@ -5186,6 +7688,24 @@
    "id": "O-FREE-02.R1",
    "area": "O-FREE",
    "feature": "O-FREE-02",
+   "hld_ids": [
+    "HLD-011",
+    "HLD-023",
+    "HLD-031",
+    "HLD-043",
+    "HLD-073",
+    "HLD-053",
+    "HLD-058"
+   ],
+   "lld_ids": [
+    "LLD-008",
+    "LLD-028",
+    "LLD-087",
+    "LLD-104",
+    "LLD-107",
+    "LLD-131",
+    "LLD-134"
+   ],
    "hld": [
     "3.5",
     "5.2",
@@ -5213,6 +7733,23 @@
    "id": "O-FREE-03.R1",
    "area": "O-FREE",
    "feature": "O-FREE-03",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-011",
+    "HLD-031",
+    "HLD-045",
+    "HLD-073",
+    "HLD-059"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-014",
+    "LLD-032",
+    "LLD-050",
+    "LLD-109",
+    "LLD-131",
+    "LLD-134"
+   ],
    "hld": [
     "3.4",
     "3.5",
@@ -5239,6 +7776,18 @@
    "id": "O-FREE-04.R1",
    "area": "O-FREE",
    "feature": "O-FREE-04",
+   "hld_ids": [
+    "HLD-031",
+    "HLD-045",
+    "HLD-059"
+   ],
+   "lld_ids": [
+    "LLD-051",
+    "LLD-053",
+    "LLD-109",
+    "LLD-131",
+    "LLD-134"
+   ],
    "hld": [
     "5.10",
     "7.4",
@@ -5260,6 +7809,30 @@
    "id": "O-FREE-05.R1",
    "area": "O-FREE",
    "feature": "O-FREE-05",
+   "hld_ids": [
+    "HLD-031",
+    "HLD-045",
+    "HLD-073",
+    "HLD-074",
+    "HLD-059"
+   ],
+   "lld_ids": [
+    "LLD-006",
+    "LLD-014",
+    "LLD-016",
+    "LLD-022",
+    "LLD-028",
+    "LLD-058",
+    "LLD-037",
+    "LLD-054",
+    "LLD-055",
+    "LLD-056",
+    "LLD-085",
+    "LLD-109",
+    "LLD-131",
+    "LLD-136",
+    "LLD-141"
+   ],
    "hld": [
     "5.10",
     "7.4",
@@ -5293,6 +7866,22 @@
    "id": "O-FREE-06.R1",
    "area": "O-FREE",
    "feature": "O-FREE-06",
+   "hld_ids": [
+    "HLD-011",
+    "HLD-031",
+    "HLD-059",
+    "HLD-039"
+   ],
+   "lld_ids": [
+    "LLD-016",
+    "LLD-022",
+    "LLD-032",
+    "LLD-037",
+    "LLD-053",
+    "LLD-095",
+    "LLD-131",
+    "LLD-134"
+   ],
    "hld": [
     "3.5",
     "5.10",
@@ -5318,6 +7907,13 @@
    "id": "O-USERS-01.R1",
    "area": "O-USERS",
    "feature": "O-USERS-01",
+   "hld_ids": [
+    "HLD-064"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-132"
+   ],
    "hld": [
     "8.5"
    ],
@@ -5334,6 +7930,15 @@
    "id": "O-USERS-01.R2",
    "area": "O-USERS",
    "feature": "O-USERS-01",
+   "hld_ids": [
+    "HLD-013",
+    "HLD-064",
+    "HLD-040"
+   ],
+   "lld_ids": [
+    "LLD-017",
+    "LLD-132"
+   ],
    "hld": [
     "4.1",
     "8.5",
@@ -5352,6 +7957,14 @@
    "id": "O-USERS-02.R1",
    "area": "O-USERS",
    "feature": "O-USERS-02",
+   "hld_ids": [
+    "HLD-013"
+   ],
+   "lld_ids": [
+    "LLD-006",
+    "LLD-031",
+    "LLD-132"
+   ],
    "hld": [
     "4.1"
    ],
@@ -5369,6 +7982,12 @@
    "id": "O-USERS-02.R2",
    "area": "O-USERS",
    "feature": "O-USERS-02",
+   "hld_ids": [
+    "HLD-013"
+   ],
+   "lld_ids": [
+    "LLD-132"
+   ],
    "hld": [
     "4.1"
    ],
@@ -5384,6 +8003,20 @@
    "id": "O-USERS-03.R1",
    "area": "O-USERS",
    "feature": "O-USERS-03",
+   "hld_ids": [
+    "HLD-010",
+    "HLD-030",
+    "HLD-057",
+    "HLD-040"
+   ],
+   "lld_ids": [
+    "LLD-017",
+    "LLD-031",
+    "LLD-032",
+    "LLD-084",
+    "LLD-103",
+    "LLD-132"
+   ],
    "hld": [
     "3.4",
     "5.9",
@@ -5407,6 +8040,19 @@
    "id": "O-USERS-03.R2",
    "area": "O-USERS",
    "feature": "O-USERS-03",
+   "hld_ids": [
+    "HLD-009",
+    "HLD-010",
+    "HLD-030",
+    "HLD-053",
+    "HLD-055",
+    "HLD-040"
+   ],
+   "lld_ids": [
+    "LLD-034",
+    "LLD-084",
+    "LLD-132"
+   ],
    "hld": [
     "3.3",
     "3.4",
@@ -5429,6 +8075,12 @@
    "id": "O-USERS-04.R1",
    "area": "O-USERS",
    "feature": "O-USERS-04",
+   "hld_ids": [
+    "HLD-040"
+   ],
+   "lld_ids": [
+    "LLD-132"
+   ],
    "hld": [
     "H8"
    ],
@@ -5444,6 +8096,12 @@
    "id": "O-USERS-05.R1",
    "area": "O-USERS",
    "feature": "O-USERS-05",
+   "hld_ids": [
+    "HLD-040"
+   ],
+   "lld_ids": [
+    "LLD-132"
+   ],
    "hld": [
     "H8"
    ],
@@ -5459,6 +8117,17 @@
    "id": "O-ATT-01.R1",
    "area": "O-ATT",
    "feature": "O-ATT-01",
+   "hld_ids": [
+    "HLD-027",
+    "HLD-073"
+   ],
+   "lld_ids": [
+    "LLD-003",
+    "LLD-021",
+    "LLD-031",
+    "LLD-103",
+    "LLD-132"
+   ],
    "hld": [
     "5.6",
     "10.2"
@@ -5479,6 +8148,15 @@
    "id": "O-ATT-01.R2",
    "area": "O-ATT",
    "feature": "O-ATT-01",
+   "hld_ids": [
+    "HLD-027",
+    "HLD-073",
+    "HLD-040"
+   ],
+   "lld_ids": [
+    "LLD-103",
+    "LLD-132"
+   ],
    "hld": [
     "5.6",
     "10.2",
@@ -5497,6 +8175,14 @@
    "id": "O-ATT-02.R1",
    "area": "O-ATT",
    "feature": "O-ATT-02",
+   "hld_ids": [
+    "HLD-010"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-033",
+    "LLD-132"
+   ],
    "hld": [
     "3.4"
    ],
@@ -5514,6 +8200,14 @@
    "id": "O-ATT-02.R2",
    "area": "O-ATT",
    "feature": "O-ATT-02",
+   "hld_ids": [
+    "HLD-010"
+   ],
+   "lld_ids": [
+    "LLD-037",
+    "LLD-103",
+    "LLD-132"
+   ],
    "hld": [
     "3.4"
    ],
@@ -5531,6 +8225,13 @@
    "id": "O-ATT-03.R1",
    "area": "O-ATT",
    "feature": "O-ATT-03",
+   "hld_ids": [
+    "HLD-040"
+   ],
+   "lld_ids": [
+    "LLD-021",
+    "LLD-132"
+   ],
    "hld": [
     "H8"
    ],
@@ -5547,6 +8248,13 @@
    "id": "S-ATT-01.R1",
    "area": "O-ATT",
    "feature": "S-ATT-01",
+   "hld_ids": [
+    "HLD-010"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-132"
+   ],
    "hld": [
     "3.4"
    ],
@@ -5563,6 +8271,15 @@
    "id": "S-ATT-01.R2",
    "area": "O-ATT",
    "feature": "S-ATT-01",
+   "hld_ids": [
+    "HLD-010"
+   ],
+   "lld_ids": [
+    "LLD-031",
+    "LLD-037",
+    "LLD-103",
+    "LLD-132"
+   ],
    "hld": [
     "3.4"
    ],
@@ -5581,6 +8298,15 @@
    "id": "O-DATA-07.R1",
    "area": "O-DATA",
    "feature": "O-DATA-07",
+   "hld_ids": [
+    "HLD-038"
+   ],
+   "lld_ids": [
+    "LLD-069",
+    "LLD-075",
+    "LLD-095",
+    "LLD-129"
+   ],
    "hld": [
     "H6"
    ],
@@ -5599,6 +8325,17 @@
    "id": "S-PIPE-02.R2",
    "area": "S-PIPE",
    "feature": "S-PIPE-02",
+   "hld_ids": [
+    "HLD-042"
+   ],
+   "lld_ids": [
+    "LLD-012",
+    "LLD-027",
+    "LLD-043",
+    "LLD-044",
+    "LLD-106",
+    "LLD-118"
+   ],
    "hld": [
     "7.1"
    ],
@@ -5619,6 +8356,22 @@
    "id": "S-PIPE-15.R4",
    "area": "S-PIPE",
    "feature": "S-PIPE-15",
+   "hld_ids": [
+    "HLD-043",
+    "HLD-044"
+   ],
+   "lld_ids": [
+    "LLD-034",
+    "LLD-042",
+    "LLD-044",
+    "LLD-045",
+    "LLD-087",
+    "LLD-106",
+    "LLD-107",
+    "LLD-108",
+    "LLD-118",
+    "LLD-135"
+   ],
    "hld": [
     "7.2",
     "7.3"
@@ -5641,20 +8394,3589 @@
    "code": null
   }
  ],
+ "sections": {
+  "HLD-001": {
+   "id": "HLD-001",
+   "kind": "HLD",
+   "section": "1",
+   "heading": "1. How to read this document",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R1",
+    "S-PIPE-01.R1",
+    "S-PIPE-01.R2"
+   ]
+  },
+  "HLD-002": {
+   "id": "HLD-002",
+   "kind": "HLD",
+   "section": "2",
+   "heading": "2. Purpose and scope",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-003": {
+   "id": "HLD-003",
+   "kind": "HLD",
+   "section": "2.1",
+   "heading": "2.1 Purpose",
+   "container": false,
+   "requirements": []
+  },
+  "HLD-004": {
+   "id": "HLD-004",
+   "kind": "HLD",
+   "section": "2.2",
+   "heading": "2.2 In scope",
+   "container": false,
+   "requirements": []
+  },
+  "HLD-005": {
+   "id": "HLD-005",
+   "kind": "HLD",
+   "section": "2.3",
+   "heading": "2.3 Out of scope",
+   "container": false,
+   "requirements": [
+    "A-SHELL-06.R1",
+    "A-UI-08.R1",
+    "O-IMPORT-01.R2",
+    "O-IMPORT-04.R1",
+    "S-DEAL-01.R2",
+    "S-LEAD-15.R1",
+    "S-LEAD-16.R1"
+   ]
+  },
+  "HLD-006": {
+   "id": "HLD-006",
+   "kind": "HLD",
+   "section": "3",
+   "heading": "3. Users, roles and where access is enforced",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-007": {
+   "id": "HLD-007",
+   "kind": "HLD",
+   "section": "3.1",
+   "heading": "3.1 The four roles",
+   "container": false,
+   "requirements": [
+    "A-AUTH-06.R1",
+    "A-AUTH-06.R2",
+    "A-AUTH-08.R1",
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "O-PIPE-07.R3"
+   ]
+  },
+  "HLD-008": {
+   "id": "HLD-008",
+   "kind": "HLD",
+   "section": "3.2",
+   "heading": "3.2 The permission matrix is a database contract",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R1",
+    "A-AUTH-08.R2",
+    "O-DIST-03.R1",
+    "O-DIST-06.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-06.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R2",
+    "O-PIPE-07.R3",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R2",
+    "S-LEAD-19.R1",
+    "S-LEAD-19.R2",
+    "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5"
+   ]
+  },
+  "HLD-009": {
+   "id": "HLD-009",
+   "kind": "HLD",
+   "section": "3.3",
+   "heading": "3.3 The internal flag",
+   "container": false,
+   "requirements": [
+    "O-USERS-03.R2",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "HLD-010": {
+   "id": "HLD-010",
+   "kind": "HLD",
+   "section": "3.4",
+   "heading": "3.4 What the function-level check must cover",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R1",
+    "O-ATT-02.R1",
+    "O-ATT-02.R2",
+    "O-DIST-02.R2",
+    "O-DIST-06.R1",
+    "O-FREE-03.R1",
+    "O-OPS-04.R1",
+    "O-OPS-04.R2",
+    "O-PERF-02.R1",
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "O-USERS-03.R1",
+    "O-USERS-03.R2",
+    "S-ATT-01.R1",
+    "S-ATT-01.R2",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-LABEL-03.R1",
+    "S-LABEL-03.R2",
+    "S-LEAD-10.R1",
+    "S-PIPE-01.R1",
+    "S-PIPE-01.R2",
+    "S-PIPE-01.R4",
+    "S-PIPE-03.R3",
+    "S-PIPE-17.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2"
+   ]
+  },
+  "HLD-011": {
+   "id": "HLD-011",
+   "kind": "HLD",
+   "section": "3.5",
+   "heading": "3.5 The freelancer is not a role",
+   "container": false,
+   "requirements": [
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-06.R1"
+   ]
+  },
+  "HLD-012": {
+   "id": "HLD-012",
+   "kind": "HLD",
+   "section": "4",
+   "heading": "4. Architecture",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-013": {
+   "id": "HLD-013",
+   "kind": "HLD",
+   "section": "4.1",
+   "heading": "4.1 Components",
+   "container": false,
+   "requirements": [
+    "A-AUTH-01.R2",
+    "A-AUTH-08.R1",
+    "A-SHELL-07.R1",
+    "O-OPS-04.R1",
+    "O-OPS-04.R2",
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "O-USERS-01.R2",
+    "O-USERS-02.R1",
+    "O-USERS-02.R2",
+    "S-LABEL-03.R2",
+    "S-LEAD-12.R1",
+    "S-LEAD-12.R2",
+    "S-NOTIF-04.R1",
+    "S-PIPE-22.R1",
+    "S-RESALE-02.R2"
+   ]
+  },
+  "HLD-014": {
+   "id": "HLD-014",
+   "kind": "HLD",
+   "section": "4.2",
+   "heading": "4.2 How one call travels",
+   "container": false,
+   "requirements": []
+  },
+  "HLD-015": {
+   "id": "HLD-015",
+   "kind": "HLD",
+   "section": "4.3",
+   "heading": "4.3 Direct reads, function writes",
+   "container": false,
+   "requirements": [
+    "O-PERF-02.R1",
+    "S-LEAD-10.R1"
+   ]
+  },
+  "HLD-016": {
+   "id": "HLD-016",
+   "kind": "HLD",
+   "section": "4.4",
+   "heading": "4.4 Identity and the shell",
+   "container": false,
+   "requirements": [
+    "A-AUTH-01.R1",
+    "A-AUTH-01.R2",
+    "A-AUTH-02.R1",
+    "A-AUTH-02.R2",
+    "A-AUTH-04.R1",
+    "A-AUTH-04.R2",
+    "A-AUTH-05.R1",
+    "A-AUTH-07.R1",
+    "A-AUTH-07.R2"
+   ]
+  },
+  "HLD-017": {
+   "id": "HLD-017",
+   "kind": "HLD",
+   "section": "4.5",
+   "heading": "4.5 The service worker and the build stamp",
+   "container": false,
+   "requirements": [
+    "A-SHELL-06.R1",
+    "A-SHELL-07.R1"
+   ]
+  },
+  "HLD-018": {
+   "id": "HLD-018",
+   "kind": "HLD",
+   "section": "4.6",
+   "heading": "4.6 Push notifications",
+   "container": false,
+   "requirements": [
+    "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5",
+    "S-NOTIF-04.R2",
+    "S-NOTIF-05.R1",
+    "S-NOTIF-05.R2"
+   ]
+  },
+  "HLD-019": {
+   "id": "HLD-019",
+   "kind": "HLD",
+   "section": "4.7",
+   "heading": "4.7 Scheduled jobs",
+   "container": false,
+   "requirements": [
+    "O-OPS-01.R1",
+    "O-OPS-01.R3",
+    "O-OPS-04.R1",
+    "O-OPS-04.R2",
+    "S-NOTIF-04.R1",
+    "S-PIPE-20.R4",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "HLD-020": {
+   "id": "HLD-020",
+   "kind": "HLD",
+   "section": "4.8",
+   "heading": "4.8 The clock",
+   "container": false,
+   "requirements": [
+    "A-SHELL-10.R1"
+   ]
+  },
+  "HLD-021": {
+   "id": "HLD-021",
+   "kind": "HLD",
+   "section": "5",
+   "heading": "5. Data model at entity level",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-022": {
+   "id": "HLD-022",
+   "kind": "HLD",
+   "section": "5.1",
+   "heading": "5.1 Conventions",
+   "container": false,
+   "requirements": []
+  },
+  "HLD-023": {
+   "id": "HLD-023",
+   "kind": "HLD",
+   "section": "5.2",
+   "heading": "5.2 The lead and what hangs off it (`H2`, `H7`)",
+   "container": false,
+   "requirements": [
+    "O-FREE-02.R1",
+    "O-IMPORT-01.R1",
+    "O-IMPORT-01.R2",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-LEAD-05.R2",
+    "S-LEAD-05.R3",
+    "S-LEAD-13.R1",
+    "S-LEAD-13.R2",
+    "S-LEAD-13.R3",
+    "S-PIPE-06.R3",
+    "S-PIPE-14.R3",
+    "S-PIPE-17.R2",
+    "S-PIPE-19.R1",
+    "S-PIPE-19.R2",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "HLD-024": {
+   "id": "HLD-024",
+   "kind": "HLD",
+   "section": "5.3",
+   "heading": "5.3 Labels, lists and routing (`H5`, `H7`)",
+   "container": false,
+   "requirements": [
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "S-LABEL-03.R1",
+    "S-LABEL-03.R2"
+   ]
+  },
+  "HLD-025": {
+   "id": "HLD-025",
+   "kind": "HLD",
+   "section": "5.4",
+   "heading": "5.4 Resale and requests (`H4`)",
+   "container": false,
+   "requirements": [
+    "S-RESALE-02.R3",
+    "S-RESALE-06.R1"
+   ]
+  },
+  "HLD-026": {
+   "id": "HLD-026",
+   "kind": "HLD",
+   "section": "5.5",
+   "heading": "5.5 Notifications (`H3`)",
+   "container": false,
+   "requirements": [
+    "O-OPS-03.R1",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5"
+   ]
+  },
+  "HLD-027": {
+   "id": "HLD-027",
+   "kind": "HLD",
+   "section": "5.6",
+   "heading": "5.6 People, attendance and settings (`H8`, `H6`)",
+   "container": false,
+   "requirements": [
+    "O-ATT-01.R1",
+    "O-ATT-01.R2",
+    "O-OPS-03.R1"
+   ]
+  },
+  "HLD-028": {
+   "id": "HLD-028",
+   "kind": "HLD",
+   "section": "5.7",
+   "heading": "5.7 Reporting, audit and saved views (`H6`, `H5`)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-01.R1",
+    "O-AUDIT-01.R2",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1",
+    "O-KPI-06.R1"
+   ]
+  },
+  "HLD-029": {
+   "id": "HLD-029",
+   "kind": "HLD",
+   "section": "5.8",
+   "heading": "5.8 Pools and campaigns are views, not tables",
+   "container": false,
+   "requirements": [
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "HLD-030": {
+   "id": "HLD-030",
+   "kind": "HLD",
+   "section": "5.9",
+   "heading": "5.9 Deletion and retention",
+   "container": false,
+   "requirements": [
+    "O-OPS-04.R1",
+    "O-OPS-04.R2",
+    "O-OPS-04.R3",
+    "O-USERS-03.R1",
+    "O-USERS-03.R2"
+   ]
+  },
+  "HLD-031": {
+   "id": "HLD-031",
+   "kind": "HLD",
+   "section": "5.10",
+   "heading": "5.10 Freelancers (`H7`)",
+   "container": false,
+   "requirements": [
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-04.R1",
+    "O-FREE-05.R1",
+    "O-FREE-06.R1",
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2",
+    "O-KPI-02.R1"
+   ]
+  },
+  "HLD-032": {
+   "id": "HLD-032",
+   "kind": "HLD",
+   "section": "6",
+   "heading": "6. Module map",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-033": {
+   "id": "HLD-033",
+   "kind": "HLD",
+   "section": "H1",
+   "heading": "H1 Access and the shell (35 requirements, areas `A-AUTH`, `A-SHELL`, `A-UI`)",
+   "container": false,
+   "requirements": [
+    "A-AUTH-01.R2",
+    "A-AUTH-03.R1",
+    "A-AUTH-04.R1",
+    "A-SHELL-01.R1",
+    "A-SHELL-01.R2",
+    "A-SHELL-03.R1",
+    "A-SHELL-04.R1",
+    "A-SHELL-04.R2",
+    "A-SHELL-08.R1",
+    "A-SHELL-09.R1",
+    "A-UI-05.R1",
+    "A-UI-06.R1",
+    "A-UI-08.R1"
+   ]
+  },
+  "HLD-034": {
+   "id": "HLD-034",
+   "kind": "HLD",
+   "section": "H2",
+   "heading": "H2 Working the pipeline (87 requirements, areas `S-PIPE`, `S-LEAD`, `S-DEAL`)",
+   "container": false,
+   "requirements": [
+    "A-UI-01.R1",
+    "A-UI-02.R1",
+    "A-UI-03.R1",
+    "A-UI-04.R1",
+    "S-LEAD-01.R1",
+    "S-LEAD-03.R1",
+    "S-LEAD-06.R1",
+    "S-LEAD-08.R1",
+    "S-LEAD-11.R1",
+    "S-LEAD-11.R2",
+    "S-LEAD-14.R1",
+    "S-LEAD-14.R2",
+    "S-LEAD-18.R1",
+    "S-LEAD-18.R2",
+    "S-LEAD-20.R1",
+    "S-PIPE-01.R2",
+    "S-PIPE-05.R1",
+    "S-PIPE-05.R2",
+    "S-PIPE-05.R3",
+    "S-PIPE-05.R4",
+    "S-PIPE-07.R1",
+    "S-PIPE-08.R1",
+    "S-PIPE-09.R1",
+    "S-PIPE-10.R1",
+    "S-PIPE-10.R2",
+    "S-PIPE-12.R1",
+    "S-PIPE-18.R1",
+    "S-PIPE-18.R2",
+    "S-PIPE-19.R1"
+   ]
+  },
+  "HLD-035": {
+   "id": "HLD-035",
+   "kind": "HLD",
+   "section": "H3",
+   "heading": "H3 Calendar and notifications (18 requirements, areas `S-CAL`, `S-NOTIF`)",
+   "container": false,
+   "requirements": [
+    "S-CAL-01.R1",
+    "S-CAL-01.R2",
+    "S-CAL-02.R1",
+    "S-CAL-03.R1",
+    "S-CAL-04.R1",
+    "S-CAL-05.R1",
+    "S-NOTIF-01.R2",
+    "S-NOTIF-05.R2"
+   ]
+  },
+  "HLD-036": {
+   "id": "HLD-036",
+   "kind": "HLD",
+   "section": "H4",
+   "heading": "H4 Resale and team coordination (17 requirements, areas `S-RESALE`, `S-REQ`, `S-BCAST`)",
+   "container": false,
+   "requirements": [
+    "S-BCAST-01.R1",
+    "S-BCAST-01.R2",
+    "S-BCAST-02.R1",
+    "S-BCAST-03.R1",
+    "S-REQ-02.R1",
+    "S-REQ-03.R1",
+    "S-RESALE-01.R1",
+    "S-RESALE-01.R2",
+    "S-RESALE-02.R1",
+    "S-RESALE-03.R1",
+    "S-RESALE-04.R1",
+    "S-RESALE-05.R1"
+   ]
+  },
+  "HLD-037": {
+   "id": "HLD-037",
+   "kind": "HLD",
+   "section": "H5",
+   "heading": "H5 Labels, knowledge and tools (12 requirements, areas `S-LABEL`, `S-KNOW`, `S-TOOLS`)",
+   "container": false,
+   "requirements": [
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "S-KNOW-01.R1",
+    "S-KNOW-01.R2",
+    "S-KNOW-02.R1",
+    "S-KNOW-03.R1",
+    "S-LABEL-01.R1",
+    "S-LABEL-01.R2",
+    "S-LABEL-01.R3",
+    "S-LABEL-02.R1",
+    "S-LABEL-03.R1",
+    "S-LABEL-03.R2",
+    "S-TOOLS-01.R1",
+    "S-TOOLS-01.R2"
+   ]
+  },
+  "HLD-038": {
+   "id": "HLD-038",
+   "kind": "HLD",
+   "section": "H6",
+   "heading": "H6 Management views and reporting (61 requirements, areas `O-PIPE`, `O-OVER`, `O-KPI`, `O-DATA`, `O-AUDIT`, `O-OPS`, `O-PERF`)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-01.R2",
+    "O-DATA-02.R1",
+    "O-DATA-02.R2",
+    "O-DATA-03.R1",
+    "O-DATA-03.R2",
+    "O-DATA-05.R1",
+    "O-DATA-06.R1",
+    "O-DATA-07.R1",
+    "O-KPI-01.R3",
+    "O-KPI-05.R1",
+    "O-KPI-05.R2",
+    "O-KPI-05.R3",
+    "O-OPS-04.R2",
+    "O-OVER-01.R1",
+    "O-OVER-01.R2",
+    "O-OVER-01.R3",
+    "O-OVER-01.R4",
+    "O-OVER-03.R1",
+    "O-PIPE-01.R1",
+    "O-PIPE-02.R1",
+    "O-PIPE-03.R1",
+    "O-PIPE-04.R1",
+    "O-PIPE-06.R1"
+   ]
+  },
+  "HLD-039": {
+   "id": "HLD-039",
+   "kind": "HLD",
+   "section": "H7",
+   "heading": "H7 Lead intake and distribution (27 requirements, areas `O-IMPORT`, `O-DIST`, `O-DND`, `O-FREE`)",
+   "container": false,
+   "requirements": [
+    "O-DIST-06.R1",
+    "O-DND-01.R1",
+    "O-DND-01.R2",
+    "O-FREE-01.R1",
+    "O-FREE-06.R1",
+    "O-IMPORT-01.R2",
+    "O-IMPORT-03.R1",
+    "O-IMPORT-03.R2",
+    "O-IMPORT-03.R5",
+    "O-IMPORT-05.R2"
+   ]
+  },
+  "HLD-040": {
+   "id": "HLD-040",
+   "kind": "HLD",
+   "section": "H8",
+   "heading": "H8 People and attendance (15 requirements, areas `O-USERS`, `O-ATT`)",
+   "container": false,
+   "requirements": [
+    "O-ATT-01.R2",
+    "O-ATT-03.R1",
+    "O-USERS-01.R2",
+    "O-USERS-03.R1",
+    "O-USERS-03.R2",
+    "O-USERS-04.R1",
+    "O-USERS-05.R1"
+   ]
+  },
+  "HLD-041": {
+   "id": "HLD-041",
+   "kind": "HLD",
+   "section": "7",
+   "heading": "7. Core flows",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-042": {
+   "id": "HLD-042",
+   "kind": "HLD",
+   "section": "7.1",
+   "heading": "7.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`)",
+   "container": false,
+   "requirements": [
+    "O-DIST-06.R1",
+    "O-PERF-02.R1",
+    "S-LEAD-13.R1",
+    "S-LEAD-13.R2",
+    "S-LEAD-13.R3",
+    "S-PIPE-01.R1",
+    "S-PIPE-01.R2",
+    "S-PIPE-01.R3",
+    "S-PIPE-01.R4",
+    "S-PIPE-02.R1",
+    "S-PIPE-02.R2",
+    "S-PIPE-03.R1",
+    "S-PIPE-03.R3",
+    "S-PIPE-04.R1",
+    "S-PIPE-04.R2",
+    "S-PIPE-16.R1",
+    "S-PIPE-17.R1",
+    "S-PIPE-17.R2",
+    "S-PIPE-19.R1"
+   ]
+  },
+  "HLD-043": {
+   "id": "HLD-043",
+   "kind": "HLD",
+   "section": "7.2",
+   "heading": "7.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01`, `S-LEAD-02` to `S-LEAD-09`, `D4`, `D8`)",
+   "container": false,
+   "requirements": [
+    "A-UI-02.R1",
+    "A-UI-03.R1",
+    "O-FREE-02.R1",
+    "S-LEAD-01.R1",
+    "S-LEAD-02.R1",
+    "S-LEAD-05.R1",
+    "S-LEAD-05.R2",
+    "S-LEAD-05.R3",
+    "S-LEAD-09.R1",
+    "S-LEAD-10.R1",
+    "S-LEAD-10.R2",
+    "S-LEAD-15.R1",
+    "S-LEAD-15.R3",
+    "S-LEAD-16.R1",
+    "S-PIPE-03.R3",
+    "S-PIPE-06.R1",
+    "S-PIPE-06.R2",
+    "S-PIPE-06.R3",
+    "S-PIPE-14.R3",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R2",
+    "S-PIPE-15.R4",
+    "S-PIPE-22.R2"
+   ]
+  },
+  "HLD-044": {
+   "id": "HLD-044",
+   "kind": "HLD",
+   "section": "7.3",
+   "heading": "7.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`)",
+   "container": false,
+   "requirements": [
+    "S-LEAD-04.R1",
+    "S-LEAD-04.R2",
+    "S-NOTIF-05.R1",
+    "S-NOTIF-05.R2",
+    "S-PIPE-11.R1",
+    "S-PIPE-11.R2",
+    "S-PIPE-11.R3",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R3",
+    "S-PIPE-15.R4",
+    "S-PIPE-22.R1",
+    "S-PIPE-22.R3"
+   ]
+  },
+  "HLD-045": {
+   "id": "HLD-045",
+   "kind": "HLD",
+   "section": "7.4",
+   "heading": "7.4 Meeting commitment, held, sale (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `M5`, `M8`, `Q2`, `D9`)",
+   "container": false,
+   "requirements": [
+    "O-FREE-03.R1",
+    "O-FREE-04.R1",
+    "O-FREE-05.R1",
+    "S-CAL-06.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-DEAL-02.R2",
+    "S-LEAD-05.R1",
+    "S-LEAD-05.R2",
+    "S-LEAD-17.R1",
+    "S-LEAD-17.R2",
+    "S-PIPE-13.R1"
+   ]
+  },
+  "HLD-046": {
+   "id": "HLD-046",
+   "kind": "HLD",
+   "section": "7.5",
+   "heading": "7.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-04.R1",
+    "O-DIST-01.R1",
+    "O-DIST-02.R1",
+    "O-DIST-02.R2",
+    "O-DIST-03.R1",
+    "O-DIST-03.R2",
+    "O-DIST-04.R1",
+    "O-DIST-05.R1",
+    "O-DIST-06.R1",
+    "S-PIPE-21.R1",
+    "S-PIPE-21.R2",
+    "S-PIPE-21.R3"
+   ]
+  },
+  "HLD-047": {
+   "id": "HLD-047",
+   "kind": "HLD",
+   "section": "7.6",
+   "heading": "7.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`)",
+   "container": false,
+   "requirements": [
+    "S-LEAD-07.R1",
+    "S-REQ-01.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
+    "S-RESALE-02.R1",
+    "S-RESALE-02.R3",
+    "S-RESALE-03.R1"
+   ]
+  },
+  "HLD-048": {
+   "id": "HLD-048",
+   "kind": "HLD",
+   "section": "7.7",
+   "heading": "7.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`)",
+   "container": false,
+   "requirements": [
+    "S-NOTIF-01.R1",
+    "S-NOTIF-01.R2",
+    "S-NOTIF-02.R1",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R2",
+    "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5",
+    "S-NOTIF-04.R1",
+    "S-NOTIF-04.R2"
+   ]
+  },
+  "HLD-049": {
+   "id": "HLD-049",
+   "kind": "HLD",
+   "section": "7.8",
+   "heading": "7.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-03.R1",
+    "O-DATA-01.R1",
+    "O-DATA-01.R2",
+    "O-DATA-04.R1",
+    "O-DATA-04.R3",
+    "O-DATA-04.R4",
+    "O-KPI-01.R1",
+    "O-KPI-01.R3",
+    "O-KPI-02.R2",
+    "O-KPI-03.R1",
+    "O-KPI-03.R2"
+   ]
+  },
+  "HLD-050": {
+   "id": "HLD-050",
+   "kind": "HLD",
+   "section": "8",
+   "heading": "8. Cross-cutting design constraints",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-051": {
+   "id": "HLD-051",
+   "kind": "HLD",
+   "section": "D1",
+   "heading": "D1 The cooling period",
+   "container": false,
+   "requirements": [
+    "S-PIPE-01.R1",
+    "S-PIPE-18.R1",
+    "S-PIPE-20.R1",
+    "S-PIPE-20.R4",
+    "S-PIPE-20.R5"
+   ]
+  },
+  "HLD-052": {
+   "id": "HLD-052",
+   "kind": "HLD",
+   "section": "D2",
+   "heading": "D2 Attempts, the cap and the inactivity counter",
+   "container": false,
+   "requirements": [
+    "S-PIPE-06.R2",
+    "S-PIPE-17.R1",
+    "S-PIPE-17.R2",
+    "S-PIPE-20.R1",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "HLD-053": {
+   "id": "HLD-053",
+   "kind": "HLD",
+   "section": "D3",
+   "heading": "D3 Source attribution",
+   "container": false,
+   "requirements": [
+    "O-DIST-03.R1",
+    "O-FREE-02.R1",
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2",
+    "O-USERS-03.R2",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-PIPE-14.R1",
+    "S-PIPE-14.R3",
+    "S-PIPE-21.R1",
+    "S-PIPE-21.R2",
+    "S-PIPE-21.R3",
+    "S-PIPE-22.R1",
+    "S-PIPE-22.R2",
+    "S-PIPE-22.R3"
+   ]
+  },
+  "HLD-054": {
+   "id": "HLD-054",
+   "kind": "HLD",
+   "section": "D4",
+   "heading": "D4 Final states",
+   "container": false,
+   "requirements": [
+    "O-DIST-02.R2",
+    "O-DND-01.R1",
+    "S-LEAD-03.R1",
+    "S-LEAD-09.R1",
+    "S-LEAD-20.R1",
+    "S-LEAD-21.R1",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R2"
+   ]
+  },
+  "HLD-055": {
+   "id": "HLD-055",
+   "kind": "HLD",
+   "section": "D5",
+   "heading": "D5 Assignment of a lead to a seller",
+   "container": false,
+   "requirements": [
+    "O-DIST-02.R2",
+    "O-DIST-03.R1",
+    "O-PERF-02.R1",
+    "O-PIPE-05.R3",
+    "O-PIPE-07.R3",
+    "O-USERS-03.R2",
+    "S-PIPE-01.R1",
+    "S-PIPE-19.R1",
+    "S-PIPE-21.R1",
+    "S-PIPE-21.R2",
+    "S-PIPE-22.R1",
+    "S-PIPE-22.R3"
+   ]
+  },
+  "HLD-056": {
+   "id": "HLD-056",
+   "kind": "HLD",
+   "section": "D6",
+   "heading": "D6 The lead and its resale unit",
+   "container": false,
+   "requirements": [
+    "O-DIST-02.R2",
+    "S-PIPE-15.R3",
+    "S-RESALE-03.R1"
+   ]
+  },
+  "HLD-057": {
+   "id": "HLD-057",
+   "kind": "HLD",
+   "section": "D7",
+   "heading": "D7 Retention per data type",
+   "container": false,
+   "requirements": [
+    "A-SHELL-09.R1",
+    "O-AUDIT-01.R1",
+    "O-OPS-01.R3",
+    "O-OPS-04.R1",
+    "O-OPS-04.R2",
+    "O-OPS-04.R3",
+    "O-USERS-03.R1"
+   ]
+  },
+  "HLD-058": {
+   "id": "HLD-058",
+   "kind": "HLD",
+   "section": "D8",
+   "heading": "D8 The lead panel's boxes",
+   "container": false,
+   "requirements": [
+    "A-UI-01.R1",
+    "A-UI-02.R1",
+    "A-UI-03.R1",
+    "A-UI-04.R1",
+    "A-UI-05.R1",
+    "A-UI-06.R1",
+    "A-UI-07.R1",
+    "A-UI-08.R1",
+    "O-FREE-02.R1",
+    "S-PIPE-14.R3",
+    "S-PIPE-22.R2"
+   ]
+  },
+  "HLD-059": {
+   "id": "HLD-059",
+   "kind": "HLD",
+   "section": "D9",
+   "heading": "D9 Freelancers and their commission",
+   "container": false,
+   "requirements": [
+    "O-FREE-01.R1",
+    "O-FREE-03.R1",
+    "O-FREE-04.R1",
+    "O-FREE-05.R1",
+    "O-FREE-06.R1",
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2",
+    "O-KPI-02.R1"
+   ]
+  },
+  "HLD-060": {
+   "id": "HLD-060",
+   "kind": "HLD",
+   "section": "8.1",
+   "heading": "8.1 Time",
+   "container": false,
+   "requirements": [
+    "A-SHELL-10.R1"
+   ]
+  },
+  "HLD-061": {
+   "id": "HLD-061",
+   "kind": "HLD",
+   "section": "8.2",
+   "heading": "8.2 Volume",
+   "container": false,
+   "requirements": [
+    "O-PERF-01.R1",
+    "O-PERF-01.R2",
+    "S-PIPE-04.R1"
+   ]
+  },
+  "HLD-062": {
+   "id": "HLD-062",
+   "kind": "HLD",
+   "section": "8.3",
+   "heading": "8.3 Atomicity, concurrency and failure",
+   "container": false,
+   "requirements": [
+    "O-PERF-02.R1",
+    "O-PERF-03.R1",
+    "O-PERF-04.R1",
+    "S-LEAD-10.R1",
+    "S-PIPE-03.R3"
+   ]
+  },
+  "HLD-063": {
+   "id": "HLD-063",
+   "kind": "HLD",
+   "section": "8.4",
+   "heading": "8.4 Output that leaves the system",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-03.R1",
+    "O-DATA-04.R1",
+    "O-DATA-04.R2",
+    "O-DATA-04.R3",
+    "O-DATA-04.R4"
+   ]
+  },
+  "HLD-064": {
+   "id": "HLD-064",
+   "kind": "HLD",
+   "section": "8.5",
+   "heading": "8.5 Security posture",
+   "container": false,
+   "requirements": [
+    "O-USERS-01.R1",
+    "O-USERS-01.R2"
+   ]
+  },
+  "HLD-065": {
+   "id": "HLD-065",
+   "kind": "HLD",
+   "section": "8.6",
+   "heading": "8.6 Failure visibility",
+   "container": false,
+   "requirements": [
+    "O-OPS-02.R1",
+    "O-OPS-02.R2"
+   ]
+  },
+  "HLD-066": {
+   "id": "HLD-066",
+   "kind": "HLD",
+   "section": "9",
+   "heading": "9. Environments, deploy, rollback and backup",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-067": {
+   "id": "HLD-067",
+   "kind": "HLD",
+   "section": "9.1",
+   "heading": "9.1 What exists",
+   "container": false,
+   "requirements": [
+    "O-OPS-01.R1",
+    "O-OPS-01.R2"
+   ]
+  },
+  "HLD-068": {
+   "id": "HLD-068",
+   "kind": "HLD",
+   "section": "9.2",
+   "heading": "9.2 How a build goes out",
+   "container": false,
+   "requirements": []
+  },
+  "HLD-069": {
+   "id": "HLD-069",
+   "kind": "HLD",
+   "section": "9.3",
+   "heading": "9.3 Rollback",
+   "container": false,
+   "requirements": []
+  },
+  "HLD-070": {
+   "id": "HLD-070",
+   "kind": "HLD",
+   "section": "9.4",
+   "heading": "9.4 Backup",
+   "container": false,
+   "requirements": [
+    "O-OPS-01.R1",
+    "O-OPS-01.R2",
+    "O-OPS-01.R3",
+    "O-OPS-01.R4"
+   ]
+  },
+  "HLD-071": {
+   "id": "HLD-071",
+   "kind": "HLD",
+   "section": "10",
+   "heading": "10. Current state against the target",
+   "container": true,
+   "requirements": []
+  },
+  "HLD-072": {
+   "id": "HLD-072",
+   "kind": "HLD",
+   "section": "10.1",
+   "heading": "10.1 What is already built and must not be rebuilt",
+   "container": false,
+   "requirements": [
+    "A-AUTH-01.R2",
+    "A-UI-03.R1",
+    "S-LEAD-10.R1",
+    "S-PIPE-01.R2",
+    "S-PIPE-14.R1",
+    "S-PIPE-22.R2"
+   ]
+  },
+  "HLD-073": {
+   "id": "HLD-073",
+   "kind": "HLD",
+   "section": "10.2",
+   "heading": "10.2 The gaps",
+   "container": false,
+   "requirements": [
+    "A-AUTH-04.R1",
+    "A-AUTH-06.R1",
+    "A-AUTH-08.R1",
+    "A-SHELL-05.R1",
+    "A-UI-08.R1",
+    "O-ATT-01.R1",
+    "O-ATT-01.R2",
+    "O-AUDIT-01.R1",
+    "O-AUDIT-01.R2",
+    "O-DIST-03.R1",
+    "O-DIST-03.R2",
+    "O-DIST-06.R1",
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-05.R1",
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2",
+    "O-KPI-06.R1",
+    "O-KPI-06.R2",
+    "O-OPS-01.R1",
+    "O-OPS-01.R4",
+    "O-OPS-02.R1",
+    "O-OPS-02.R2",
+    "O-OPS-03.R1",
+    "O-OPS-04.R1",
+    "O-OPS-04.R2",
+    "O-OPS-04.R3",
+    "O-PERF-01.R2",
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "S-LABEL-03.R1",
+    "S-LABEL-03.R2",
+    "S-LEAD-17.R2",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5",
+    "S-PIPE-04.R1",
+    "S-PIPE-14.R1",
+    "S-PIPE-14.R3",
+    "S-PIPE-16.R1",
+    "S-PIPE-16.R2",
+    "S-PIPE-17.R1",
+    "S-PIPE-19.R1",
+    "S-PIPE-19.R2",
+    "S-PIPE-20.R1",
+    "S-PIPE-20.R5",
+    "S-PIPE-22.R1",
+    "S-REQ-02.R1",
+    "S-RESALE-02.R1",
+    "S-RESALE-03.R1"
+   ]
+  },
+  "HLD-074": {
+   "id": "HLD-074",
+   "kind": "HLD",
+   "section": "11",
+   "heading": "11. Decisions the LLD must make",
+   "container": false,
+   "requirements": [
+    "A-SHELL-02.R1",
+    "A-SHELL-02.R2",
+    "A-UI-06.R1",
+    "O-FREE-05.R1",
+    "O-IMPORT-02.R1",
+    "O-IMPORT-02.R2",
+    "O-IMPORT-02.R3",
+    "S-LEAD-19.R2",
+    "S-PIPE-14.R2",
+    "S-PIPE-14.R3",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-001": {
+   "id": "LLD-001",
+   "kind": "LLD",
+   "section": "1",
+   "heading": "1. Decisions",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-002": {
+   "id": "LLD-002",
+   "kind": "LLD",
+   "section": "1.1",
+   "heading": "1.1 The HLD's open decisions",
+   "container": false,
+   "requirements": [
+    "A-SHELL-02.R2",
+    "A-SHELL-04.R1",
+    "A-SHELL-07.R1",
+    "A-SHELL-10.R1",
+    "A-UI-03.R1",
+    "A-UI-06.R1",
+    "O-AUDIT-01.R1",
+    "O-IMPORT-02.R3",
+    "O-IMPORT-05.R1",
+    "O-KPI-02.R1",
+    "O-KPI-06.R1",
+    "O-OPS-01.R2",
+    "O-PERF-01.R2",
+    "O-PERF-02.R1",
+    "S-CAL-06.R1",
+    "S-DEAL-01.R2",
+    "S-LEAD-17.R2",
+    "S-LEAD-21.R1",
+    "S-PIPE-04.R1",
+    "S-PIPE-14.R2",
+    "S-PIPE-14.R3",
+    "S-PIPE-20.R4",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-003": {
+   "id": "LLD-003",
+   "kind": "LLD",
+   "section": "1.2",
+   "heading": "1.2 Decisions the HLD did not list",
+   "container": false,
+   "requirements": [
+    "A-AUTH-06.R1",
+    "A-SHELL-10.R1",
+    "O-ATT-01.R1",
+    "O-DIST-01.R1",
+    "O-FREE-03.R1",
+    "O-OPS-03.R1",
+    "O-OPS-04.R1",
+    "O-PERF-03.R1",
+    "S-DEAL-01.R2",
+    "S-LEAD-13.R1",
+    "S-PIPE-06.R3",
+    "S-TOOLS-01.R1",
+    "S-TOOLS-01.R2"
+   ]
+  },
+  "LLD-004": {
+   "id": "LLD-004",
+   "kind": "LLD",
+   "section": "2",
+   "heading": "2. Schema",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-005": {
+   "id": "LLD-005",
+   "kind": "LLD",
+   "section": "2.1",
+   "heading": "2.1 Conventions",
+   "container": false,
+   "requirements": []
+  },
+  "LLD-006": {
+   "id": "LLD-006",
+   "kind": "LLD",
+   "section": "2.2",
+   "heading": "2.2 Table inventory",
+   "container": false,
+   "requirements": [
+    "O-FREE-05.R1",
+    "O-OPS-01.R1",
+    "O-OPS-01.R3",
+    "O-USERS-02.R1",
+    "S-DEAL-01.R2",
+    "S-LEAD-21.R1",
+    "S-PIPE-20.R5"
+   ]
+  },
+  "LLD-007": {
+   "id": "LLD-007",
+   "kind": "LLD",
+   "section": "2.3",
+   "heading": "2.3 Tables, column by column",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-008": {
+   "id": "LLD-008",
+   "kind": "LLD",
+   "section": "2.3.1",
+   "heading": "2.3.1 `leads` (live, extended)",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R1",
+    "A-SHELL-02.R2",
+    "O-FREE-02.R1",
+    "O-IMPORT-01.R1",
+    "O-IMPORT-02.R3",
+    "O-OVER-01.R2",
+    "S-LEAD-13.R2",
+    "S-PIPE-05.R1",
+    "S-PIPE-05.R3",
+    "S-PIPE-10.R2",
+    "S-PIPE-14.R1",
+    "S-PIPE-14.R3",
+    "S-PIPE-19.R1",
+    "S-PIPE-20.R1",
+    "S-PIPE-20.R4",
+    "S-PIPE-22.R1",
+    "S-PIPE-22.R3"
+   ]
+  },
+  "LLD-009": {
+   "id": "LLD-009",
+   "kind": "LLD",
+   "section": "2.3.2",
+   "heading": "2.3.2 `lead_state` (live)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-01.R1",
+    "O-PERF-03.R1",
+    "S-LEAD-01.R1",
+    "S-LEAD-04.R1",
+    "S-LEAD-04.R2",
+    "S-LEAD-05.R3",
+    "S-LEAD-11.R1",
+    "S-LEAD-11.R2"
+   ]
+  },
+  "LLD-010": {
+   "id": "LLD-010",
+   "kind": "LLD",
+   "section": "2.3.3",
+   "heading": "2.3.3 `lead_status` (live, extended)",
+   "container": false,
+   "requirements": [
+    "A-SHELL-04.R1",
+    "S-LEAD-02.R1",
+    "S-LEAD-21.R1",
+    "S-PIPE-06.R1"
+   ]
+  },
+  "LLD-011": {
+   "id": "LLD-011",
+   "kind": "LLD",
+   "section": "2.3.4",
+   "heading": "2.3.4 `attempts` (live, extended)",
+   "container": false,
+   "requirements": [
+    "O-KPI-02.R1",
+    "S-LEAD-13.R1",
+    "S-LEAD-15.R3",
+    "S-PIPE-06.R1",
+    "S-PIPE-06.R3",
+    "S-PIPE-17.R2"
+   ]
+  },
+  "LLD-012": {
+   "id": "LLD-012",
+   "kind": "LLD",
+   "section": "2.3.5",
+   "heading": "2.3.5 `batches`, `batch_leads` (live, extended)",
+   "container": false,
+   "requirements": [
+    "S-PIPE-01.R1",
+    "S-PIPE-01.R4",
+    "S-PIPE-02.R1",
+    "S-PIPE-02.R2",
+    "S-PIPE-03.R1",
+    "S-PIPE-04.R1",
+    "S-PIPE-16.R2",
+    "S-PIPE-17.R2"
+   ]
+  },
+  "LLD-013": {
+   "id": "LLD-013",
+   "kind": "LLD",
+   "section": "2.3.6",
+   "heading": "2.3.6 `meetings` (live, extended)",
+   "container": false,
+   "requirements": [
+    "S-CAL-01.R1",
+    "S-CAL-06.R1",
+    "S-LEAD-05.R1",
+    "S-LEAD-05.R3",
+    "S-LEAD-17.R2",
+    "S-PIPE-13.R1"
+   ]
+  },
+  "LLD-014": {
+   "id": "LLD-014",
+   "kind": "LLD",
+   "section": "2.3.7",
+   "heading": "2.3.7 `sales` (live since 0094, three commission lines since 0114)",
+   "container": false,
+   "requirements": [
+    "A-SHELL-10.R1",
+    "O-AUDIT-01.R1",
+    "O-AUDIT-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-05.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1"
+   ]
+  },
+  "LLD-015": {
+   "id": "LLD-015",
+   "kind": "LLD",
+   "section": "2.3.8",
+   "heading": "2.3.8 `sale_split_history` (new)",
+   "container": false,
+   "requirements": [
+    "S-DEAL-01.R2"
+   ]
+  },
+  "LLD-016": {
+   "id": "LLD-016",
+   "kind": "LLD",
+   "section": "2.3.9",
+   "heading": "2.3.9 `freelancers`, `freelancer_payouts` and `freelancer_adjustments` (live since 0093 and 0113)",
+   "container": false,
+   "requirements": [
+    "O-FREE-01.R1",
+    "O-FREE-05.R1",
+    "O-FREE-06.R1"
+   ]
+  },
+  "LLD-017": {
+   "id": "LLD-017",
+   "kind": "LLD",
+   "section": "2.3.10",
+   "heading": "2.3.10 `profiles` (live, extended)",
+   "container": false,
+   "requirements": [
+    "A-AUTH-01.R1",
+    "A-AUTH-05.R1",
+    "A-AUTH-06.R1",
+    "O-DIST-06.R1",
+    "O-USERS-01.R2",
+    "O-USERS-03.R1",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-018": {
+   "id": "LLD-018",
+   "kind": "LLD",
+   "section": "2.3.11",
+   "heading": "2.3.11 `settings` (live, extended, one row)",
+   "container": false,
+   "requirements": [
+    "O-DIST-06.R1",
+    "O-FREE-01.R1",
+    "O-OPS-03.R1",
+    "O-OVER-01.R4",
+    "O-OVER-03.R1",
+    "S-DEAL-01.R2",
+    "S-NOTIF-03.R5",
+    "S-PIPE-16.R1",
+    "S-PIPE-16.R2",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-019": {
+   "id": "LLD-019",
+   "kind": "LLD",
+   "section": "2.3.12",
+   "heading": "2.3.12 `audit_log` (live, in its own shape) and `lead_events` (live, extended)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-01.R1",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1"
+   ]
+  },
+  "LLD-020": {
+   "id": "LLD-020",
+   "kind": "LLD",
+   "section": "2.3.13",
+   "heading": "2.3.13 `targets`, `retention_policy` and `ops_faults` (live since 0115)",
+   "container": false,
+   "requirements": [
+    "A-SHELL-07.R1",
+    "O-AUDIT-05.R1",
+    "O-KPI-06.R1",
+    "O-OPS-02.R1",
+    "O-OPS-02.R2",
+    "O-OPS-04.R1"
+   ]
+  },
+  "LLD-021": {
+   "id": "LLD-021",
+   "kind": "LLD",
+   "section": "2.3.14",
+   "heading": "2.3.14 Reference tables that do not change",
+   "container": false,
+   "requirements": [
+    "O-ATT-01.R1",
+    "O-ATT-03.R1",
+    "O-DND-01.R1",
+    "O-IMPORT-01.R1",
+    "O-PIPE-05.R2",
+    "S-LABEL-03.R1",
+    "S-NOTIF-03.R5"
+   ]
+  },
+  "LLD-022": {
+   "id": "LLD-022",
+   "kind": "LLD",
+   "section": "2.4",
+   "heading": "2.4 Indexes, and the query each one serves",
+   "container": false,
+   "requirements": [
+    "A-SHELL-01.R1",
+    "O-AUDIT-01.R2",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1",
+    "O-DATA-03.R1",
+    "O-DIST-01.R1",
+    "O-FREE-05.R1",
+    "O-FREE-06.R1",
+    "O-IMPORT-03.R2",
+    "O-IMPORT-05.R1",
+    "O-KPI-02.R1",
+    "O-KPI-03.R2",
+    "O-KPI-06.R1",
+    "O-OPS-01.R1",
+    "O-OPS-02.R1",
+    "O-PIPE-02.R1",
+    "O-PIPE-05.R4",
+    "S-CAL-01.R2",
+    "S-CAL-05.R1",
+    "S-LEAD-13.R1",
+    "S-NOTIF-01.R1",
+    "S-NOTIF-04.R1",
+    "S-PIPE-01.R4",
+    "S-PIPE-04.R1",
+    "S-PIPE-04.R2",
+    "S-PIPE-07.R1",
+    "S-PIPE-11.R1",
+    "S-PIPE-11.R3",
+    "S-PIPE-13.R1",
+    "S-PIPE-14.R2",
+    "S-PIPE-14.R3",
+    "S-PIPE-17.R1",
+    "S-PIPE-17.R2",
+    "S-PIPE-20.R4",
+    "S-PIPE-20.R5",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-023": {
+   "id": "LLD-023",
+   "kind": "LLD",
+   "section": "2.5",
+   "heading": "2.5 Migrations",
+   "container": false,
+   "requirements": [
+    "S-PIPE-20.R4"
+   ]
+  },
+  "LLD-024": {
+   "id": "LLD-024",
+   "kind": "LLD",
+   "section": "3",
+   "heading": "3. Row-level security",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-025": {
+   "id": "LLD-025",
+   "kind": "LLD",
+   "section": "3.1",
+   "heading": "3.1 Helper predicates",
+   "container": false,
+   "requirements": []
+  },
+  "LLD-026": {
+   "id": "LLD-026",
+   "kind": "LLD",
+   "section": "3.2",
+   "heading": "3.2 Policies, table by table",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-027": {
+   "id": "LLD-027",
+   "kind": "LLD",
+   "section": "3.2.1",
+   "heading": "3.2.1 The lead and what hangs off it",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R1",
+    "O-AUDIT-01.R1",
+    "O-AUDIT-01.R2",
+    "O-IMPORT-04.R1",
+    "O-OPS-04.R1",
+    "O-PIPE-01.R1",
+    "O-PIPE-06.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R3",
+    "S-CAL-01.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-LEAD-01.R1",
+    "S-LEAD-02.R1",
+    "S-LEAD-05.R1",
+    "S-LEAD-05.R3",
+    "S-LEAD-10.R1",
+    "S-LEAD-12.R1",
+    "S-LEAD-12.R2",
+    "S-LEAD-13.R1",
+    "S-LEAD-17.R2",
+    "S-LEAD-18.R1",
+    "S-LEAD-18.R2",
+    "S-PIPE-01.R1",
+    "S-PIPE-02.R1",
+    "S-PIPE-02.R2",
+    "S-PIPE-03.R3",
+    "S-PIPE-04.R1",
+    "S-PIPE-06.R3",
+    "S-PIPE-14.R1",
+    "S-PIPE-14.R3"
+   ]
+  },
+  "LLD-028": {
+   "id": "LLD-028",
+   "kind": "LLD",
+   "section": "3.2.2",
+   "heading": "3.2.2 Intake, labels and routing",
+   "container": false,
+   "requirements": [
+    "O-DND-01.R1",
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-05.R1",
+    "O-IMPORT-01.R1",
+    "O-PIPE-05.R2",
+    "S-LABEL-01.R1",
+    "S-LABEL-03.R1",
+    "S-LABEL-03.R2",
+    "S-LEAD-03.R1",
+    "S-LEAD-19.R1",
+    "S-LEAD-19.R2",
+    "S-PIPE-05.R3",
+    "S-PIPE-08.R1"
+   ]
+  },
+  "LLD-029": {
+   "id": "LLD-029",
+   "kind": "LLD",
+   "section": "3.2.3",
+   "heading": "3.2.3 Resale, requests and broadcasts",
+   "container": false,
+   "requirements": [
+    "S-BCAST-01.R1",
+    "S-BCAST-02.R1",
+    "S-BCAST-03.R1",
+    "S-REQ-01.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
+    "S-RESALE-01.R1",
+    "S-RESALE-02.R1",
+    "S-RESALE-03.R1",
+    "S-RESALE-05.R1"
+   ]
+  },
+  "LLD-030": {
+   "id": "LLD-030",
+   "kind": "LLD",
+   "section": "3.2.4",
+   "heading": "3.2.4 Notifications",
+   "container": false,
+   "requirements": [
+    "S-NOTIF-01.R1",
+    "S-NOTIF-02.R1",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R2",
+    "S-NOTIF-03.R5",
+    "S-NOTIF-04.R1"
+   ]
+  },
+  "LLD-031": {
+   "id": "LLD-031",
+   "kind": "LLD",
+   "section": "3.2.5",
+   "heading": "3.2.5 People, attendance, settings",
+   "container": false,
+   "requirements": [
+    "A-AUTH-06.R1",
+    "A-SHELL-02.R1",
+    "O-ATT-01.R1",
+    "O-ATT-02.R1",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1",
+    "O-DATA-02.R1",
+    "O-KPI-06.R1",
+    "O-OPS-02.R1",
+    "O-OPS-03.R1",
+    "O-OPS-04.R1",
+    "O-PIPE-07.R1",
+    "O-USERS-01.R1",
+    "O-USERS-02.R1",
+    "O-USERS-03.R1",
+    "S-ATT-01.R1",
+    "S-ATT-01.R2",
+    "S-KNOW-01.R1",
+    "S-KNOW-03.R1",
+    "S-PIPE-16.R1",
+    "S-PIPE-16.R2"
+   ]
+  },
+  "LLD-032": {
+   "id": "LLD-032",
+   "kind": "LLD",
+   "section": "3.3",
+   "heading": "3.3 Rules a policy cannot express, and the function that enforces each",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R1",
+    "O-DIST-06.R1",
+    "O-DND-01.R2",
+    "O-FREE-03.R1",
+    "O-FREE-06.R1",
+    "O-PERF-03.R1",
+    "O-USERS-03.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-LEAD-10.R1",
+    "S-PIPE-01.R4",
+    "S-PIPE-06.R3",
+    "S-PIPE-16.R2",
+    "S-PIPE-17.R1",
+    "S-PIPE-22.R1",
+    "S-REQ-02.R2"
+   ]
+  },
+  "LLD-033": {
+   "id": "LLD-033",
+   "kind": "LLD",
+   "section": "3.4",
+   "heading": "3.4 Adding the head-of-sales role without rewriting every policy",
+   "container": false,
+   "requirements": [
+    "A-AUTH-06.R1",
+    "O-ATT-02.R1",
+    "O-AUDIT-02.R1",
+    "O-IMPORT-01.R1"
+   ]
+  },
+  "LLD-034": {
+   "id": "LLD-034",
+   "kind": "LLD",
+   "section": "3.5",
+   "heading": "3.5 The internal flag",
+   "container": false,
+   "requirements": [
+    "O-DIST-02.R2",
+    "O-USERS-03.R2",
+    "S-PIPE-15.R2",
+    "S-PIPE-15.R4",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-035": {
+   "id": "LLD-035",
+   "kind": "LLD",
+   "section": "3.6",
+   "heading": "3.6 Storage",
+   "container": false,
+   "requirements": [
+    "S-LEAD-12.R2",
+    "S-RESALE-02.R2"
+   ]
+  },
+  "LLD-036": {
+   "id": "LLD-036",
+   "kind": "LLD",
+   "section": "4",
+   "heading": "4. Functions",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-037": {
+   "id": "LLD-037",
+   "kind": "LLD",
+   "section": "4.0",
+   "heading": "4.0 Refusal codes and the strings they render as",
+   "container": false,
+   "requirements": [
+    "A-AUTH-02.R1",
+    "A-AUTH-02.R2",
+    "A-AUTH-05.R1",
+    "A-AUTH-08.R1",
+    "A-SHELL-02.R1",
+    "A-SHELL-04.R1",
+    "O-ATT-02.R2",
+    "O-DIST-04.R1",
+    "O-DIST-06.R1",
+    "O-DND-01.R2",
+    "O-FREE-05.R1",
+    "O-FREE-06.R1",
+    "O-IMPORT-02.R2",
+    "O-PERF-03.R1",
+    "S-ATT-01.R2",
+    "S-BCAST-01.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-LEAD-04.R2",
+    "S-LEAD-05.R1",
+    "S-LEAD-19.R2",
+    "S-PIPE-01.R4",
+    "S-PIPE-03.R1",
+    "S-PIPE-06.R2",
+    "S-PIPE-06.R3",
+    "S-PIPE-14.R2",
+    "S-PIPE-17.R1",
+    "S-PIPE-20.R1",
+    "S-REQ-02.R2"
+   ]
+  },
+  "LLD-038": {
+   "id": "LLD-038",
+   "kind": "LLD",
+   "section": "4.1",
+   "heading": "4.1 `crm_normalize_phone(p_raw text) returns text`",
+   "container": false,
+   "requirements": [
+    "A-SHELL-02.R2",
+    "O-IMPORT-02.R3",
+    "S-PIPE-14.R1"
+   ]
+  },
+  "LLD-039": {
+   "id": "LLD-039",
+   "kind": "LLD",
+   "section": "4.2",
+   "heading": "4.2 `crm_add_lead(...) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-PIPE-14.R1",
+    "S-PIPE-22.R2"
+   ]
+  },
+  "LLD-040": {
+   "id": "LLD-040",
+   "kind": "LLD",
+   "section": "4.3",
+   "heading": "4.3 `crm_assign_lead(p_lead_id uuid, p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-04.R1",
+    "O-DIST-06.R1"
+   ]
+  },
+  "LLD-041": {
+   "id": "LLD-041",
+   "kind": "LLD",
+   "section": "4.4",
+   "heading": "4.4 `crm_claim_leads(p_lead_ids uuid[], p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-PERF-02.R1"
+   ]
+  },
+  "LLD-042": {
+   "id": "LLD-042",
+   "kind": "LLD",
+   "section": "4.5",
+   "heading": "4.5 `crm_release_lead(p_lead_id uuid, p_kind text, p_reason text default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-DIST-02.R2",
+    "S-PIPE-15.R3",
+    "S-PIPE-15.R4"
+   ]
+  },
+  "LLD-043": {
+   "id": "LLD-043",
+   "kind": "LLD",
+   "section": "4.6",
+   "heading": "4.6 `pull_batch() returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-PERF-02.R1",
+    "S-LEAD-14.R2",
+    "S-PIPE-01.R1",
+    "S-PIPE-01.R3",
+    "S-PIPE-02.R2",
+    "S-PIPE-18.R2",
+    "S-PIPE-20.R5"
+   ]
+  },
+  "LLD-044": {
+   "id": "LLD-044",
+   "kind": "LLD",
+   "section": "4.7",
+   "heading": "4.7 `close_batch(p_batch_id uuid) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-PIPE-02.R2",
+    "S-PIPE-03.R1",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R4",
+    "S-PIPE-17.R1"
+   ]
+  },
+  "LLD-045": {
+   "id": "LLD-045",
+   "kind": "LLD",
+   "section": "4.8",
+   "heading": "4.8 `crm_save_result(...) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-LEAD-10.R1",
+    "S-PIPE-15.R2",
+    "S-PIPE-15.R4",
+    "S-PIPE-18.R1"
+   ]
+  },
+  "LLD-046": {
+   "id": "LLD-046",
+   "kind": "LLD",
+   "section": "4.9",
+   "heading": "4.9 `crm_lead_result_routing(p_lead_id uuid, p_new_status text) returns boolean`",
+   "container": false,
+   "requirements": [
+    "S-LEAD-21.R1"
+   ]
+  },
+  "LLD-047": {
+   "id": "LLD-047",
+   "kind": "LLD",
+   "section": "4.10",
+   "heading": "4.10 `crm_mark_no_answer(p_lead_id uuid, p_batch_id uuid default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-PIPE-06.R2",
+    "S-PIPE-18.R1"
+   ]
+  },
+  "LLD-048": {
+   "id": "LLD-048",
+   "kind": "LLD",
+   "section": "4.11",
+   "heading": "4.11 `crm_void_attempt(p_attempt_id bigint) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-PIPE-06.R1",
+    "S-PIPE-06.R3"
+   ]
+  },
+  "LLD-049": {
+   "id": "LLD-049",
+   "kind": "LLD",
+   "section": "4.12",
+   "heading": "4.12 `crm_sale_commission(p_amount numeric, p_pct numeric) returns numeric`",
+   "container": false,
+   "requirements": [
+    "S-DEAL-01.R2"
+   ]
+  },
+  "LLD-050": {
+   "id": "LLD-050",
+   "kind": "LLD",
+   "section": "4.13",
+   "heading": "4.13 `crm_create_sale(p_lead_id uuid, p_amount numeric, p_split_pct_closing numeric default null, p_unit_id uuid default null, p_freelancer_id uuid default null, p_sale_date date default null, p_split_pct_tl numeric default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-FREE-03.R1",
+    "S-DEAL-01.R1"
+   ]
+  },
+  "LLD-051": {
+   "id": "LLD-051",
+   "kind": "LLD",
+   "section": "4.14",
+   "heading": "4.14 `crm_update_sale(p_sale_id uuid, p_amount numeric default null, p_unit_id uuid default null, p_sale_date date default null, p_closing_seller uuid default null, p_client_name text default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-FREE-04.R1",
+    "S-DEAL-02.R1"
+   ]
+  },
+  "LLD-052": {
+   "id": "LLD-052",
+   "kind": "LLD",
+   "section": "4.15",
+   "heading": "4.15 `crm_set_sale_split(p_sale_id uuid, p_split_pct_closing numeric default null, p_split_pct_tl numeric default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-DEAL-01.R2"
+   ]
+  },
+  "LLD-053": {
+   "id": "LLD-053",
+   "kind": "LLD",
+   "section": "4.16",
+   "heading": "4.16 `crm_freelancer_save(p_id uuid default null, p_name text default null, p_phone text default null, p_term_kind text default null, p_term_value numeric default null, p_active boolean default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-FREE-01.R1",
+    "O-FREE-04.R1",
+    "O-FREE-06.R1"
+   ]
+  },
+  "LLD-054": {
+   "id": "LLD-054",
+   "kind": "LLD",
+   "section": "4.17",
+   "heading": "4.17 `crm_freelancer_statement(p_freelancer_id uuid, p_period date default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-FREE-05.R1"
+   ]
+  },
+  "LLD-055": {
+   "id": "LLD-055",
+   "kind": "LLD",
+   "section": "4.18",
+   "heading": "4.18 `crm_freelancer_payout(p_freelancer_id uuid, p_period date default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-FREE-05.R1"
+   ]
+  },
+  "LLD-056": {
+   "id": "LLD-056",
+   "kind": "LLD",
+   "section": "4.19",
+   "heading": "4.19 `crm_freelancer_payout_paid(p_payout_id uuid) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-FREE-05.R1"
+   ]
+  },
+  "LLD-057": {
+   "id": "LLD-057",
+   "kind": "LLD",
+   "section": "4",
+   "heading": "4.19a `crm_freelancer_payout_reverse(p_payout_id uuid, p_reason text default null) returns jsonb`",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-058": {
+   "id": "LLD-058",
+   "kind": "LLD",
+   "section": "4",
+   "heading": "4.19b `crm_freelancer_adjustment_add(p_freelancer_id uuid, p_amount numeric, p_reason text default null, p_period date default null) returns jsonb`",
+   "container": true,
+   "requirements": [
+    "O-FREE-05.R1",
+    "S-DEAL-01.R1"
+   ]
+  },
+  "LLD-059": {
+   "id": "LLD-059",
+   "kind": "LLD",
+   "section": "4.20",
+   "heading": "4.20 `crm_pool_sweep(p_limit integer default 500) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-PIPE-20.R4",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-060": {
+   "id": "LLD-060",
+   "kind": "LLD",
+   "section": "4.21",
+   "heading": "4.21 `crm_import_rows(p_list_id uuid, p_rows jsonb, p_labels uuid[] default '{}') returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-IMPORT-03.R5"
+   ]
+  },
+  "LLD-061": {
+   "id": "LLD-061",
+   "kind": "LLD",
+   "section": "4.22",
+   "heading": "4.22 `crm_decide_request(p_request_id uuid, p_approve boolean) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
+    "S-RESALE-04.R1"
+   ]
+  },
+  "LLD-062": {
+   "id": "LLD-062",
+   "kind": "LLD",
+   "section": "4.23",
+   "heading": "4.23 `crm_send_broadcast(p_audience text, p_body text, p_user_ids uuid[] default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "S-BCAST-01.R2"
+   ]
+  },
+  "LLD-063": {
+   "id": "LLD-063",
+   "kind": "LLD",
+   "section": "4.24",
+   "heading": "4.24 `crm_distribute(p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb` and `crm_reassign(p_from_seller uuid, p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-04.R1",
+    "O-DIST-02.R1",
+    "O-DIST-03.R1",
+    "O-DIST-03.R2",
+    "O-DIST-04.R1"
+   ]
+  },
+  "LLD-064": {
+   "id": "LLD-064",
+   "kind": "LLD",
+   "section": "4.25",
+   "heading": "4.25 `crm_route_leads(p_lead_ids uuid[], p_label_id uuid) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "S-LABEL-03.R1",
+    "S-LABEL-03.R2"
+   ]
+  },
+  "LLD-065": {
+   "id": "LLD-065",
+   "kind": "LLD",
+   "section": "4.26",
+   "heading": "4.26 `crm_set_load_cap(p_seller uuid, p_cap integer) returns jsonb`, `crm_set_pool_days(p_scope text, p_id uuid, p_days integer) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-05.R1",
+    "O-DIST-06.R1",
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-066": {
+   "id": "LLD-066",
+   "kind": "LLD",
+   "section": "4.27",
+   "heading": "4.27 `crm_settings_update(p_patch jsonb) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-05.R1",
+    "O-OPS-03.R1",
+    "S-PIPE-16.R2"
+   ]
+  },
+  "LLD-067": {
+   "id": "LLD-067",
+   "kind": "LLD",
+   "section": "4.28",
+   "heading": "4.28 `crm_lift_block(p_suppression_id uuid) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-DND-01.R1",
+    "O-DND-01.R2"
+   ]
+  },
+  "LLD-068": {
+   "id": "LLD-068",
+   "kind": "LLD",
+   "section": "4.29",
+   "heading": "4.29 The read functions the reports and the lists call",
+   "container": true,
+   "requirements": [
+    "O-DATA-01.R1",
+    "O-DATA-04.R3",
+    "O-KPI-05.R1"
+   ]
+  },
+  "LLD-069": {
+   "id": "LLD-069",
+   "kind": "LLD",
+   "section": "4.29.0",
+   "heading": "4.29.0 The rules all twelve share",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R1",
+    "A-SHELL-10.R1",
+    "O-AUDIT-01.R2",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-05.R1",
+    "O-DATA-01.R1",
+    "O-DATA-01.R2",
+    "O-DATA-03.R1",
+    "O-DATA-04.R3",
+    "O-DATA-07.R1",
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2",
+    "O-KPI-01.R1",
+    "O-KPI-01.R3",
+    "O-KPI-02.R1",
+    "O-KPI-02.R2",
+    "O-KPI-03.R1",
+    "O-KPI-03.R2",
+    "O-KPI-05.R1",
+    "O-KPI-05.R3",
+    "O-KPI-06.R1",
+    "O-OPS-02.R1",
+    "O-OPS-02.R2",
+    "O-OVER-01.R1",
+    "O-OVER-01.R2",
+    "O-OVER-01.R3",
+    "O-OVER-01.R4",
+    "O-OVER-03.R1",
+    "O-PIPE-01.R1",
+    "O-PIPE-05.R4",
+    "O-PIPE-07.R1",
+    "S-DEAL-01.R2",
+    "S-PIPE-04.R1",
+    "S-PIPE-04.R2"
+   ]
+  },
+  "LLD-070": {
+   "id": "LLD-070",
+   "kind": "LLD",
+   "section": "4.29.1",
+   "heading": "4.29.1 `crm_lead_page(...) returns jsonb`: the one reader behind every pipeline tab",
+   "container": false,
+   "requirements": [
+    "O-PIPE-01.R1",
+    "O-PIPE-02.R1",
+    "O-PIPE-03.R1",
+    "O-PIPE-04.R1",
+    "O-PIPE-06.R1",
+    "S-PIPE-04.R1",
+    "S-PIPE-04.R2",
+    "S-PIPE-09.R1",
+    "S-PIPE-10.R1",
+    "S-PIPE-11.R1",
+    "S-PIPE-12.R1",
+    "S-PIPE-13.R1"
+   ]
+  },
+  "LLD-071": {
+   "id": "LLD-071",
+   "kind": "LLD",
+   "section": "4.29.2",
+   "heading": "4.29.2 `crm_kpi_seller(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-KPI-02.R1",
+    "O-KPI-02.R2",
+    "O-KPI-05.R1",
+    "O-KPI-05.R2",
+    "O-KPI-05.R3"
+   ]
+  },
+  "LLD-072": {
+   "id": "LLD-072",
+   "kind": "LLD",
+   "section": "4.29.3",
+   "heading": "4.29.3 `crm_kpi_company(p_from date, p_to date) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-KPI-01.R3",
+    "O-OVER-01.R3"
+   ]
+  },
+  "LLD-073": {
+   "id": "LLD-073",
+   "kind": "LLD",
+   "section": "4.29.4",
+   "heading": "4.29.4 `crm_kpi_funnel(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-KPI-03.R1"
+   ]
+  },
+  "LLD-074": {
+   "id": "LLD-074",
+   "kind": "LLD",
+   "section": "4.29.5",
+   "heading": "4.29.5 `crm_kpi_mix(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-KPI-03.R2"
+   ]
+  },
+  "LLD-075": {
+   "id": "LLD-075",
+   "kind": "LLD",
+   "section": "4.29.6",
+   "heading": "4.29.6 `crm_data_page(p_filters jsonb default '{}', p_sort text default 'entered_at', p_dir text default 'desc', p_cursor jsonb default null, p_limit int default 50) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-DATA-01.R1",
+    "O-DATA-01.R2",
+    "O-DATA-03.R1",
+    "O-DATA-04.R4",
+    "O-DATA-07.R1",
+    "O-PERF-01.R2"
+   ]
+  },
+  "LLD-076": {
+   "id": "LLD-076",
+   "kind": "LLD",
+   "section": "4.29.7",
+   "heading": "4.29.7 `crm_audit_page(p_action text, p_cursor jsonb default null, p_limit int default 50, p_actor uuid default null, p_from date default null, p_to date default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1"
+   ]
+  },
+  "LLD-077": {
+   "id": "LLD-077",
+   "kind": "LLD",
+   "section": "4.29.8",
+   "heading": "4.29.8 `crm_lead_trail(p_lead uuid, p_actor uuid default null, p_from date default null, p_to date default null, p_limit int default 200) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-01.R2"
+   ]
+  },
+  "LLD-078": {
+   "id": "LLD-078",
+   "kind": "LLD",
+   "section": "4.29.9",
+   "heading": "4.29.9 `crm_exceptions(p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-OVER-03.R1"
+   ]
+  },
+  "LLD-079": {
+   "id": "LLD-079",
+   "kind": "LLD",
+   "section": "4.29.10",
+   "heading": "4.29.10 `crm_campaign_report(p_label uuid, p_from date default null, p_to date default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-PIPE-05.R4"
+   ]
+  },
+  "LLD-080": {
+   "id": "LLD-080",
+   "kind": "LLD",
+   "section": "4.29.11",
+   "heading": "4.29.11 `crm_list_report(p_list uuid, p_from date default null, p_to date default null) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2"
+   ]
+  },
+  "LLD-081": {
+   "id": "LLD-081",
+   "kind": "LLD",
+   "section": "4.29.12",
+   "heading": "4.29.12 `crm_fault(p_kind text, p_message text default null, p_context jsonb default '{}', p_build text default null, p_severity text default 'info') returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-OPS-02.R1",
+    "O-OPS-02.R2"
+   ]
+  },
+  "LLD-082": {
+   "id": "LLD-082",
+   "kind": "LLD",
+   "section": "4.29.13",
+   "heading": "4.29.13 `crm_target_upsert(p_period date, p_scope text, p_seller_id uuid, p_metric text, p_value numeric) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-KPI-06.R1"
+   ]
+  },
+  "LLD-083": {
+   "id": "LLD-083",
+   "kind": "LLD",
+   "section": "4.30",
+   "heading": "4.30 `crm_purge_retention(p_dry_run boolean default false) returns jsonb`, `crm_anonymize_lead(p_lead_id uuid) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-OPS-02.R1",
+    "O-OPS-02.R2",
+    "O-OPS-04.R1",
+    "O-OPS-04.R3"
+   ]
+  },
+  "LLD-084": {
+   "id": "LLD-084",
+   "kind": "LLD",
+   "section": "4.31",
+   "heading": "4.31 `crm_account_delete(p_target uuid) returns jsonb`",
+   "container": false,
+   "requirements": [
+    "O-USERS-03.R1",
+    "O-USERS-03.R2"
+   ]
+  },
+  "LLD-085": {
+   "id": "LLD-085",
+   "kind": "LLD",
+   "section": "4.32",
+   "heading": "4.32 The four audit logs and the writer behind each",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-01.R1",
+    "O-AUDIT-01.R2",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1",
+    "O-DATA-04.R4",
+    "O-FREE-01.R1",
+    "O-FREE-05.R1",
+    "S-PIPE-16.R2"
+   ]
+  },
+  "LLD-086": {
+   "id": "LLD-086",
+   "kind": "LLD",
+   "section": "4.33",
+   "heading": "4.33 The cooling clock",
+   "container": false,
+   "requirements": [
+    "S-PIPE-22.R1"
+   ]
+  },
+  "LLD-087": {
+   "id": "LLD-087",
+   "kind": "LLD",
+   "section": "4.34",
+   "heading": "4.34 Functions kept as they are, and the live ones the first draft never named",
+   "container": false,
+   "requirements": [
+    "O-DIST-02.R2",
+    "O-FREE-02.R1",
+    "S-DEAL-02.R1",
+    "S-LEAD-14.R1",
+    "S-PIPE-15.R2",
+    "S-PIPE-15.R4",
+    "S-PIPE-16.R2"
+   ]
+  },
+  "LLD-088": {
+   "id": "LLD-088",
+   "kind": "LLD",
+   "section": "5",
+   "heading": "5. Screens",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-089": {
+   "id": "LLD-089",
+   "kind": "LLD",
+   "section": "5.1",
+   "heading": "5.1 The rail and where every surface lives",
+   "container": false,
+   "requirements": [
+    "A-AUTH-06.R1",
+    "O-DATA-06.R1",
+    "O-DND-01.R1",
+    "O-KPI-06.R1",
+    "O-KPI-06.R2",
+    "O-OPS-03.R1",
+    "O-OVER-01.R4",
+    "O-OVER-03.R1",
+    "O-PIPE-05.R2",
+    "S-DEAL-02.R1",
+    "S-LABEL-03.R1",
+    "S-TOOLS-01.R1",
+    "S-TOOLS-01.R2"
+   ]
+  },
+  "LLD-090": {
+   "id": "LLD-090",
+   "kind": "LLD",
+   "section": "5.2",
+   "heading": "5.2 H1 Access and the shell",
+   "container": false,
+   "requirements": [
+    "A-AUTH-01.R2",
+    "A-AUTH-02.R1",
+    "A-AUTH-02.R2",
+    "A-AUTH-04.R1",
+    "A-AUTH-04.R2",
+    "A-SHELL-01.R1",
+    "A-SHELL-01.R2",
+    "A-SHELL-02.R1",
+    "A-SHELL-06.R1",
+    "A-SHELL-07.R1",
+    "A-SHELL-08.R1"
+   ]
+  },
+  "LLD-091": {
+   "id": "LLD-091",
+   "kind": "LLD",
+   "section": "5.3",
+   "heading": "5.3 H2 Working the pipeline",
+   "container": false,
+   "requirements": [
+    "A-UI-07.R1",
+    "O-PERF-03.R1",
+    "O-PERF-04.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-LEAD-04.R2",
+    "S-LEAD-12.R2",
+    "S-LEAD-13.R3",
+    "S-LEAD-14.R1",
+    "S-LEAD-15.R1",
+    "S-LEAD-15.R3",
+    "S-LEAD-16.R1",
+    "S-LEAD-18.R2",
+    "S-LEAD-19.R2",
+    "S-PIPE-01.R2",
+    "S-PIPE-01.R4",
+    "S-PIPE-04.R2",
+    "S-PIPE-06.R1",
+    "S-PIPE-06.R2",
+    "S-PIPE-06.R3",
+    "S-PIPE-07.R1",
+    "S-PIPE-08.R1",
+    "S-PIPE-10.R1",
+    "S-PIPE-11.R2",
+    "S-PIPE-14.R2",
+    "S-PIPE-17.R1",
+    "S-RESALE-02.R1",
+    "S-RESALE-03.R1"
+   ]
+  },
+  "LLD-092": {
+   "id": "LLD-092",
+   "kind": "LLD",
+   "section": "5.4",
+   "heading": "5.4 H3 Calendar and notifications",
+   "container": false,
+   "requirements": [
+    "A-UI-06.R1",
+    "S-CAL-01.R2",
+    "S-CAL-03.R1",
+    "S-CAL-05.R1",
+    "S-CAL-06.R1",
+    "S-NOTIF-02.R1",
+    "S-NOTIF-03.R2",
+    "S-NOTIF-05.R2"
+   ]
+  },
+  "LLD-093": {
+   "id": "LLD-093",
+   "kind": "LLD",
+   "section": "5.5",
+   "heading": "5.5 H4 Resale and team coordination",
+   "container": false,
+   "requirements": [
+    "S-BCAST-01.R1",
+    "S-REQ-01.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
+    "S-RESALE-01.R1",
+    "S-RESALE-02.R3",
+    "S-RESALE-04.R1",
+    "S-RESALE-05.R1",
+    "S-RESALE-06.R1"
+   ]
+  },
+  "LLD-094": {
+   "id": "LLD-094",
+   "kind": "LLD",
+   "section": "5.6",
+   "heading": "5.6 H5 Labels, knowledge and tools",
+   "container": false,
+   "requirements": [
+    "O-IMPORT-02.R2",
+    "O-PIPE-05.R2",
+    "S-KNOW-02.R1",
+    "S-KNOW-03.R1",
+    "S-LABEL-01.R2",
+    "S-LABEL-01.R3",
+    "S-LABEL-03.R2",
+    "S-TOOLS-01.R1",
+    "S-TOOLS-01.R2"
+   ]
+  },
+  "LLD-095": {
+   "id": "LLD-095",
+   "kind": "LLD",
+   "section": "5.7",
+   "heading": "5.7 H6 Management views and reporting",
+   "container": true,
+   "requirements": [
+    "O-DATA-01.R1",
+    "O-DATA-03.R2",
+    "O-DATA-04.R4",
+    "O-DATA-07.R1",
+    "O-DIST-01.R1",
+    "O-DIST-03.R2",
+    "O-DIST-06.R1",
+    "O-DND-01.R2",
+    "O-FREE-06.R1",
+    "O-KPI-01.R1",
+    "O-KPI-05.R3",
+    "O-KPI-06.R1",
+    "O-KPI-06.R2",
+    "O-OVER-01.R1",
+    "O-OVER-03.R1",
+    "O-PIPE-01.R1",
+    "O-PIPE-03.R1",
+    "O-PIPE-04.R1",
+    "O-PIPE-06.R1",
+    "O-PIPE-07.R3"
+   ]
+  },
+  "LLD-096": {
+   "id": "LLD-096",
+   "kind": "LLD",
+   "section": "5.7.1",
+   "heading": "5.7.1 Manager batches (`[data-sub=\"batches\"]`)",
+   "container": false,
+   "requirements": [
+    "O-OVER-03.R1",
+    "O-PIPE-01.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R2",
+    "O-PIPE-07.R3"
+   ]
+  },
+  "LLD-097": {
+   "id": "LLD-097",
+   "kind": "LLD",
+   "section": "5.7.2",
+   "heading": "5.7.2 Manager follow-ups (`[data-sub=\"follow\"]`)",
+   "container": false,
+   "requirements": [
+    "O-KPI-05.R3",
+    "O-PIPE-02.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R3",
+    "S-LEAD-04.R2"
+   ]
+  },
+  "LLD-098": {
+   "id": "LLD-098",
+   "kind": "LLD",
+   "section": "5.7.3",
+   "heading": "5.7.3 Manager meetings (`[data-sub=\"meeting\"]`)",
+   "container": false,
+   "requirements": [
+    "O-PIPE-03.R1",
+    "O-PIPE-07.R1"
+   ]
+  },
+  "LLD-099": {
+   "id": "LLD-099",
+   "kind": "LLD",
+   "section": "5.7.4",
+   "heading": "5.7.4 Held meetings (`[data-sub=\"held\"]`)",
+   "container": false,
+   "requirements": [
+    "A-UI-05.R1",
+    "A-UI-06.R1",
+    "A-UI-07.R1",
+    "O-PIPE-04.R1",
+    "O-PIPE-07.R1"
+   ]
+  },
+  "LLD-100": {
+   "id": "LLD-100",
+   "kind": "LLD",
+   "section": "5.7.5",
+   "heading": "5.7.5 Campaign (`[data-sub=\"campaign\"]`)",
+   "container": false,
+   "requirements": [
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4"
+   ]
+  },
+  "LLD-101": {
+   "id": "LLD-101",
+   "kind": "LLD",
+   "section": "5.7.6",
+   "heading": "5.7.6 Future interest (`[data-sub=\"future\"]`)",
+   "container": false,
+   "requirements": [
+    "O-PERF-03.R1",
+    "O-PIPE-06.R1",
+    "O-PIPE-07.R3"
+   ]
+  },
+  "LLD-102": {
+   "id": "LLD-102",
+   "kind": "LLD",
+   "section": "5.7.7",
+   "heading": "5.7.7 What a team lead may and may not do",
+   "container": false,
+   "requirements": [
+    "A-AUTH-08.R2",
+    "O-DIST-03.R1",
+    "O-DIST-04.R1",
+    "O-PIPE-05.R3",
+    "O-PIPE-06.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R2",
+    "O-PIPE-07.R3",
+    "S-LEAD-14.R1",
+    "S-LEAD-19.R1",
+    "S-PIPE-14.R3",
+    "S-PIPE-21.R1",
+    "S-REQ-02.R1"
+   ]
+  },
+  "LLD-103": {
+   "id": "LLD-103",
+   "kind": "LLD",
+   "section": "5.8",
+   "heading": "5.8 H7 intake, H8 people",
+   "container": false,
+   "requirements": [
+    "O-ATT-01.R1",
+    "O-ATT-01.R2",
+    "O-ATT-02.R2",
+    "O-IMPORT-04.R1",
+    "O-IMPORT-05.R1",
+    "O-USERS-03.R1",
+    "S-ATT-01.R2"
+   ]
+  },
+  "LLD-104": {
+   "id": "LLD-104",
+   "kind": "LLD",
+   "section": "5.9",
+   "heading": "5.9 The box declaration",
+   "container": false,
+   "requirements": [
+    "A-UI-01.R1",
+    "A-UI-02.R1",
+    "A-UI-03.R1",
+    "A-UI-04.R1",
+    "A-UI-05.R1",
+    "A-UI-06.R1",
+    "A-UI-07.R1",
+    "A-UI-08.R1",
+    "O-FREE-02.R1",
+    "S-LEAD-01.R1",
+    "S-LEAD-04.R1",
+    "S-LEAD-05.R2",
+    "S-LEAD-06.R1",
+    "S-LEAD-08.R1",
+    "S-LEAD-11.R1",
+    "S-LEAD-12.R1",
+    "S-LEAD-12.R2",
+    "S-LEAD-13.R3",
+    "S-LEAD-17.R1",
+    "S-PIPE-14.R3",
+    "S-PIPE-22.R2"
+   ]
+  },
+  "LLD-105": {
+   "id": "LLD-105",
+   "kind": "LLD",
+   "section": "6",
+   "heading": "6. The flows",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-106": {
+   "id": "LLD-106",
+   "kind": "LLD",
+   "section": "6.1",
+   "heading": "6.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`)",
+   "container": false,
+   "requirements": [
+    "O-DIST-06.R1",
+    "O-PERF-02.R1",
+    "S-PIPE-01.R1",
+    "S-PIPE-01.R4",
+    "S-PIPE-02.R2",
+    "S-PIPE-03.R1",
+    "S-PIPE-03.R3",
+    "S-PIPE-04.R1",
+    "S-PIPE-04.R2",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R4",
+    "S-PIPE-17.R1",
+    "S-PIPE-19.R1",
+    "S-PIPE-20.R5"
+   ]
+  },
+  "LLD-107": {
+   "id": "LLD-107",
+   "kind": "LLD",
+   "section": "6.2",
+   "heading": "6.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01` to `S-LEAD-09`, `D4`, `D8`)",
+   "container": false,
+   "requirements": [
+    "A-UI-01.R1",
+    "A-UI-02.R1",
+    "A-UI-03.R1",
+    "O-FREE-02.R1",
+    "S-LEAD-02.R1",
+    "S-LEAD-05.R1",
+    "S-LEAD-05.R3",
+    "S-LEAD-06.R1",
+    "S-LEAD-09.R1",
+    "S-LEAD-10.R1",
+    "S-LEAD-10.R2",
+    "S-LEAD-15.R1",
+    "S-LEAD-15.R3",
+    "S-LEAD-16.R1",
+    "S-PIPE-03.R3",
+    "S-PIPE-06.R1",
+    "S-PIPE-06.R2",
+    "S-PIPE-06.R3",
+    "S-PIPE-14.R3",
+    "S-PIPE-15.R2",
+    "S-PIPE-15.R4",
+    "S-PIPE-18.R1",
+    "S-PIPE-22.R2"
+   ]
+  },
+  "LLD-108": {
+   "id": "LLD-108",
+   "kind": "LLD",
+   "section": "6.3",
+   "heading": "6.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`)",
+   "container": false,
+   "requirements": [
+    "S-LEAD-04.R2",
+    "S-NOTIF-05.R1",
+    "S-NOTIF-05.R2",
+    "S-PIPE-11.R1",
+    "S-PIPE-11.R3",
+    "S-PIPE-15.R3",
+    "S-PIPE-15.R4",
+    "S-PIPE-22.R1",
+    "S-PIPE-22.R3"
+   ]
+  },
+  "LLD-109": {
+   "id": "LLD-109",
+   "kind": "LLD",
+   "section": "6.4",
+   "heading": "6.4 Meeting, held, sale, and the freelancer's five figures (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `O-FREE-04.R1`, `M5`, `M8`, `Q2`, `D9`)",
+   "container": false,
+   "requirements": [
+    "O-FREE-03.R1",
+    "O-FREE-04.R1",
+    "O-FREE-05.R1",
+    "S-CAL-06.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-DEAL-02.R2",
+    "S-LEAD-05.R1",
+    "S-LEAD-17.R1",
+    "S-LEAD-17.R2",
+    "S-PIPE-13.R1"
+   ]
+  },
+  "LLD-110": {
+   "id": "LLD-110",
+   "kind": "LLD",
+   "section": "6.5",
+   "heading": "6.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-04.R1",
+    "O-DIST-01.R1",
+    "O-DIST-02.R1",
+    "O-DIST-02.R2",
+    "O-DIST-03.R1",
+    "O-DIST-03.R2",
+    "O-DIST-04.R1",
+    "O-DIST-05.R1",
+    "O-DIST-06.R1",
+    "S-PIPE-21.R1",
+    "S-PIPE-21.R3"
+   ]
+  },
+  "LLD-111": {
+   "id": "LLD-111",
+   "kind": "LLD",
+   "section": "6.6",
+   "heading": "6.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`)",
+   "container": false,
+   "requirements": [
+    "S-LEAD-07.R1",
+    "S-REQ-01.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
+    "S-RESALE-02.R1",
+    "S-RESALE-02.R3",
+    "S-RESALE-03.R1"
+   ]
+  },
+  "LLD-112": {
+   "id": "LLD-112",
+   "kind": "LLD",
+   "section": "6.7",
+   "heading": "6.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`)",
+   "container": false,
+   "requirements": [
+    "S-NOTIF-01.R1",
+    "S-NOTIF-02.R1",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R2",
+    "S-NOTIF-03.R5",
+    "S-NOTIF-04.R1",
+    "S-NOTIF-04.R2"
+   ]
+  },
+  "LLD-113": {
+   "id": "LLD-113",
+   "kind": "LLD",
+   "section": "6.8",
+   "heading": "6.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-03.R1",
+    "O-DATA-01.R1",
+    "O-DATA-01.R2",
+    "O-DATA-04.R1",
+    "O-DATA-04.R2",
+    "O-DATA-04.R3",
+    "O-DATA-04.R4",
+    "O-KPI-01.R1",
+    "O-KPI-01.R3",
+    "O-KPI-02.R2",
+    "O-KPI-03.R1"
+   ]
+  },
+  "LLD-114": {
+   "id": "LLD-114",
+   "kind": "LLD",
+   "section": "7",
+   "heading": "7. Test hooks",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-115": {
+   "id": "LLD-115",
+   "kind": "LLD",
+   "section": "7.1",
+   "heading": "7.1 A-AUTH (`e2e/20-auth.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "A-AUTH-01.R1",
+    "A-AUTH-01.R2",
+    "A-AUTH-02.R1",
+    "A-AUTH-02.R2",
+    "A-AUTH-03.R1",
+    "A-AUTH-04.R1",
+    "A-AUTH-04.R2",
+    "A-AUTH-05.R1",
+    "A-AUTH-06.R1",
+    "A-AUTH-06.R2",
+    "A-AUTH-07.R1",
+    "A-AUTH-07.R2",
+    "A-AUTH-08.R1",
+    "A-AUTH-08.R2"
+   ]
+  },
+  "LLD-116": {
+   "id": "LLD-116",
+   "kind": "LLD",
+   "section": "7.2",
+   "heading": "7.2 A-SHELL (`e2e/21-shell.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "A-SHELL-01.R1",
+    "A-SHELL-01.R2",
+    "A-SHELL-02.R1",
+    "A-SHELL-02.R2",
+    "A-SHELL-03.R1",
+    "A-SHELL-04.R1",
+    "A-SHELL-04.R2",
+    "A-SHELL-05.R1",
+    "A-SHELL-06.R1",
+    "A-SHELL-07.R1",
+    "A-SHELL-08.R1",
+    "A-SHELL-09.R1",
+    "A-SHELL-10.R1"
+   ]
+  },
+  "LLD-117": {
+   "id": "LLD-117",
+   "kind": "LLD",
+   "section": "7.3",
+   "heading": "7.3 A-UI (`e2e/22-ui.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "A-UI-01.R1",
+    "A-UI-02.R1",
+    "A-UI-03.R1",
+    "A-UI-04.R1",
+    "A-UI-05.R1",
+    "A-UI-06.R1",
+    "A-UI-07.R1",
+    "A-UI-08.R1"
+   ]
+  },
+  "LLD-118": {
+   "id": "LLD-118",
+   "kind": "LLD",
+   "section": "7.4",
+   "heading": "7.4 S-PIPE (`e2e/23-pipe.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "S-PIPE-01.R1",
+    "S-PIPE-01.R2",
+    "S-PIPE-01.R3",
+    "S-PIPE-01.R4",
+    "S-PIPE-02.R1",
+    "S-PIPE-02.R2",
+    "S-PIPE-03.R1",
+    "S-PIPE-03.R3",
+    "S-PIPE-04.R1",
+    "S-PIPE-04.R2",
+    "S-PIPE-05.R1",
+    "S-PIPE-05.R2",
+    "S-PIPE-05.R3",
+    "S-PIPE-05.R4",
+    "S-PIPE-06.R1",
+    "S-PIPE-06.R2",
+    "S-PIPE-06.R3",
+    "S-PIPE-07.R1",
+    "S-PIPE-08.R1",
+    "S-PIPE-09.R1",
+    "S-PIPE-10.R1",
+    "S-PIPE-10.R2",
+    "S-PIPE-11.R1",
+    "S-PIPE-11.R2",
+    "S-PIPE-11.R3",
+    "S-PIPE-12.R1",
+    "S-PIPE-13.R1",
+    "S-PIPE-14.R1",
+    "S-PIPE-14.R2",
+    "S-PIPE-14.R3",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R2",
+    "S-PIPE-15.R3",
+    "S-PIPE-15.R4",
+    "S-PIPE-16.R1",
+    "S-PIPE-16.R2",
+    "S-PIPE-17.R1",
+    "S-PIPE-17.R2",
+    "S-PIPE-18.R1",
+    "S-PIPE-18.R2",
+    "S-PIPE-19.R1",
+    "S-PIPE-19.R2",
+    "S-PIPE-20.R1",
+    "S-PIPE-20.R4",
+    "S-PIPE-20.R5",
+    "S-PIPE-21.R1",
+    "S-PIPE-21.R2",
+    "S-PIPE-21.R3",
+    "S-PIPE-22.R1",
+    "S-PIPE-22.R2",
+    "S-PIPE-22.R3"
+   ]
+  },
+  "LLD-119": {
+   "id": "LLD-119",
+   "kind": "LLD",
+   "section": "7.5",
+   "heading": "7.5 S-LEAD (`e2e/24-lead.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "S-LEAD-01.R1",
+    "S-LEAD-02.R1",
+    "S-LEAD-03.R1",
+    "S-LEAD-04.R1",
+    "S-LEAD-04.R2",
+    "S-LEAD-05.R1",
+    "S-LEAD-05.R2",
+    "S-LEAD-05.R3",
+    "S-LEAD-06.R1",
+    "S-LEAD-07.R1",
+    "S-LEAD-08.R1",
+    "S-LEAD-09.R1",
+    "S-LEAD-10.R1",
+    "S-LEAD-10.R2",
+    "S-LEAD-11.R1",
+    "S-LEAD-11.R2",
+    "S-LEAD-12.R1",
+    "S-LEAD-12.R2",
+    "S-LEAD-13.R1",
+    "S-LEAD-13.R2",
+    "S-LEAD-13.R3",
+    "S-LEAD-14.R1",
+    "S-LEAD-14.R2",
+    "S-LEAD-15.R1",
+    "S-LEAD-15.R3",
+    "S-LEAD-16.R1",
+    "S-LEAD-17.R1",
+    "S-LEAD-17.R2",
+    "S-LEAD-18.R1",
+    "S-LEAD-18.R2",
+    "S-LEAD-19.R1",
+    "S-LEAD-19.R2",
+    "S-LEAD-20.R1",
+    "S-LEAD-21.R1"
+   ]
+  },
+  "LLD-120": {
+   "id": "LLD-120",
+   "kind": "LLD",
+   "section": "7.6",
+   "heading": "7.6 S-DEAL (`e2e/25-deal.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-DEAL-02.R2"
+   ]
+  },
+  "LLD-121": {
+   "id": "LLD-121",
+   "kind": "LLD",
+   "section": "7.7",
+   "heading": "7.7 S-CAL (`e2e/26-cal.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "S-CAL-01.R1",
+    "S-CAL-01.R2",
+    "S-CAL-02.R1",
+    "S-CAL-03.R1",
+    "S-CAL-04.R1",
+    "S-CAL-05.R1",
+    "S-CAL-06.R1"
+   ]
+  },
+  "LLD-122": {
+   "id": "LLD-122",
+   "kind": "LLD",
+   "section": "7.8",
+   "heading": "7.8 S-NOTIF (`e2e/27-notif.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "S-NOTIF-01.R1",
+    "S-NOTIF-01.R2",
+    "S-NOTIF-02.R1",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R2",
+    "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5",
+    "S-NOTIF-04.R1",
+    "S-NOTIF-04.R2",
+    "S-NOTIF-05.R1",
+    "S-NOTIF-05.R2"
+   ]
+  },
+  "LLD-123": {
+   "id": "LLD-123",
+   "kind": "LLD",
+   "section": "7.9",
+   "heading": "7.9 S-RESALE and S-REQ and S-BCAST (`e2e/28-resale`, `29-req`, `30-bcast`)",
+   "container": false,
+   "requirements": [
+    "S-BCAST-01.R1",
+    "S-BCAST-01.R2",
+    "S-BCAST-02.R1",
+    "S-BCAST-03.R1",
+    "S-REQ-01.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
+    "S-REQ-03.R1",
+    "S-RESALE-01.R1",
+    "S-RESALE-01.R2",
+    "S-RESALE-02.R1",
+    "S-RESALE-02.R2",
+    "S-RESALE-02.R3",
+    "S-RESALE-03.R1",
+    "S-RESALE-04.R1",
+    "S-RESALE-05.R1",
+    "S-RESALE-06.R1"
+   ]
+  },
+  "LLD-124": {
+   "id": "LLD-124",
+   "kind": "LLD",
+   "section": "7.10",
+   "heading": "7.10 S-TOOLS, S-KNOW, S-LABEL (`e2e/31-tools`, `32-know`, `33-label`)",
+   "container": false,
+   "requirements": [
+    "S-KNOW-01.R1",
+    "S-KNOW-01.R2",
+    "S-KNOW-02.R1",
+    "S-KNOW-03.R1",
+    "S-LABEL-01.R1",
+    "S-LABEL-01.R2",
+    "S-LABEL-01.R3",
+    "S-LABEL-02.R1",
+    "S-LABEL-03.R1",
+    "S-LABEL-03.R2",
+    "S-TOOLS-01.R1",
+    "S-TOOLS-01.R2"
+   ]
+  },
+  "LLD-125": {
+   "id": "LLD-125",
+   "kind": "LLD",
+   "section": "7.11",
+   "heading": "7.11 O-PIPE (`e2e/34-opipe.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "O-PIPE-01.R1",
+    "O-PIPE-02.R1",
+    "O-PIPE-03.R1",
+    "O-PIPE-04.R1",
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "O-PIPE-06.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R2",
+    "O-PIPE-07.R3"
+   ]
+  },
+  "LLD-126": {
+   "id": "LLD-126",
+   "kind": "LLD",
+   "section": "7.12",
+   "heading": "7.12 O-OVER and O-KPI (`e2e/35-over`, `36-kpi`)",
+   "container": false,
+   "requirements": [
+    "O-KPI-01.R1",
+    "O-KPI-01.R3",
+    "O-KPI-02.R1",
+    "O-KPI-02.R2",
+    "O-KPI-03.R1",
+    "O-KPI-03.R2",
+    "O-KPI-05.R1",
+    "O-KPI-05.R2",
+    "O-KPI-05.R3",
+    "O-KPI-06.R1",
+    "O-KPI-06.R2",
+    "O-OVER-01.R1",
+    "O-OVER-01.R2",
+    "O-OVER-01.R3",
+    "O-OVER-01.R4",
+    "O-OVER-03.R1"
+   ]
+  },
+  "LLD-127": {
+   "id": "LLD-127",
+   "kind": "LLD",
+   "section": "7.13",
+   "heading": "7.13 O-AUDIT (`e2e/37-audit.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-01.R1",
+    "O-AUDIT-01.R2",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1"
+   ]
+  },
+  "LLD-128": {
+   "id": "LLD-128",
+   "kind": "LLD",
+   "section": "7.14",
+   "heading": "7.14 O-OPS and O-PERF (`e2e/38-ops`, `46-stress`)",
+   "container": false,
+   "requirements": [
+    "O-OPS-01.R1",
+    "O-OPS-01.R2",
+    "O-OPS-01.R3",
+    "O-OPS-01.R4",
+    "O-OPS-02.R1",
+    "O-OPS-02.R2",
+    "O-OPS-03.R1",
+    "O-OPS-04.R1",
+    "O-OPS-04.R2",
+    "O-OPS-04.R3",
+    "O-PERF-01.R1",
+    "O-PERF-01.R2",
+    "O-PERF-02.R1",
+    "O-PERF-03.R1",
+    "O-PERF-04.R1"
+   ]
+  },
+  "LLD-129": {
+   "id": "LLD-129",
+   "kind": "LLD",
+   "section": "7.15",
+   "heading": "7.15 O-DATA (`e2e/39-data.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "O-DATA-01.R1",
+    "O-DATA-01.R2",
+    "O-DATA-02.R1",
+    "O-DATA-02.R2",
+    "O-DATA-03.R1",
+    "O-DATA-03.R2",
+    "O-DATA-04.R1",
+    "O-DATA-04.R2",
+    "O-DATA-04.R3",
+    "O-DATA-04.R4",
+    "O-DATA-05.R1",
+    "O-DATA-06.R1",
+    "O-DATA-07.R1"
+   ]
+  },
+  "LLD-130": {
+   "id": "LLD-130",
+   "kind": "LLD",
+   "section": "7.16",
+   "heading": "7.16 O-IMPORT (`e2e/40-import.spec.ts`)",
+   "container": false,
+   "requirements": [
+    "O-IMPORT-01.R1",
+    "O-IMPORT-01.R2",
+    "O-IMPORT-02.R1",
+    "O-IMPORT-02.R2",
+    "O-IMPORT-02.R3",
+    "O-IMPORT-03.R1",
+    "O-IMPORT-03.R2",
+    "O-IMPORT-03.R5",
+    "O-IMPORT-04.R1",
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2"
+   ]
+  },
+  "LLD-131": {
+   "id": "LLD-131",
+   "kind": "LLD",
+   "section": "7.17",
+   "heading": "7.17 O-DIST, O-DND, O-FREE (`e2e/41-dist`, `42-dnd`, `43-free`)",
+   "container": false,
+   "requirements": [
+    "O-DIST-01.R1",
+    "O-DIST-02.R1",
+    "O-DIST-02.R2",
+    "O-DIST-03.R1",
+    "O-DIST-03.R2",
+    "O-DIST-04.R1",
+    "O-DIST-05.R1",
+    "O-DIST-06.R1",
+    "O-DND-01.R1",
+    "O-DND-01.R2",
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-04.R1",
+    "O-FREE-05.R1",
+    "O-FREE-06.R1"
+   ]
+  },
+  "LLD-132": {
+   "id": "LLD-132",
+   "kind": "LLD",
+   "section": "7.18",
+   "heading": "7.18 O-USERS, O-ATT, S-ATT (`e2e/44-users`, `45-att`)",
+   "container": false,
+   "requirements": [
+    "O-ATT-01.R1",
+    "O-ATT-01.R2",
+    "O-ATT-02.R1",
+    "O-ATT-02.R2",
+    "O-ATT-03.R1",
+    "O-USERS-01.R1",
+    "O-USERS-01.R2",
+    "O-USERS-02.R1",
+    "O-USERS-02.R2",
+    "O-USERS-03.R1",
+    "O-USERS-03.R2",
+    "O-USERS-04.R1",
+    "O-USERS-05.R1",
+    "S-ATT-01.R1",
+    "S-ATT-01.R2"
+   ]
+  },
+  "LLD-133": {
+   "id": "LLD-133",
+   "kind": "LLD",
+   "section": "8",
+   "heading": "8. The staged build plan",
+   "container": true,
+   "requirements": [
+    "A-AUTH-08.R2"
+   ]
+  },
+  "LLD-134": {
+   "id": "LLD-134",
+   "kind": "LLD",
+   "section": "8.1",
+   "heading": "8.1 Stage 1: the foundations",
+   "container": false,
+   "requirements": [
+    "A-AUTH-06.R1",
+    "A-AUTH-06.R2",
+    "A-AUTH-08.R1",
+    "A-AUTH-08.R2",
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-04.R1",
+    "O-FREE-06.R1",
+    "O-IMPORT-01.R1",
+    "O-PERF-02.R1",
+    "S-DEAL-01.R1",
+    "S-DEAL-01.R2",
+    "S-DEAL-02.R1",
+    "S-DEAL-02.R2",
+    "S-PIPE-14.R1",
+    "S-PIPE-14.R3",
+    "S-PIPE-19.R1",
+    "S-PIPE-21.R1"
+   ]
+  },
+  "LLD-135": {
+   "id": "LLD-135",
+   "kind": "LLD",
+   "section": "8.2",
+   "heading": "8.2 Stage 2: the panel and the result behaviour",
+   "container": false,
+   "requirements": [
+    "A-UI-01.R1",
+    "A-UI-05.R1",
+    "A-UI-08.R1",
+    "O-PERF-03.R1",
+    "O-PERF-04.R1",
+    "S-CAL-06.R1",
+    "S-LEAD-05.R3",
+    "S-LEAD-10.R1",
+    "S-LEAD-13.R2",
+    "S-LEAD-13.R3",
+    "S-LEAD-15.R3",
+    "S-LEAD-17.R1",
+    "S-LEAD-17.R2",
+    "S-LEAD-20.R1",
+    "S-LEAD-21.R1",
+    "S-PIPE-04.R1",
+    "S-PIPE-04.R2",
+    "S-PIPE-11.R3",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R4"
+   ]
+  },
+  "LLD-136": {
+   "id": "LLD-136",
+   "kind": "LLD",
+   "section": "8.3",
+   "heading": "8.3 Stage 3: distribution, reports, the logs and the settings",
+   "container": false,
+   "requirements": [
+    "O-AUDIT-04.R1",
+    "O-DND-01.R1",
+    "O-DND-01.R2",
+    "O-FREE-05.R1",
+    "O-OPS-03.R1",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5",
+    "S-PIPE-20.R4",
+    "S-PIPE-21.R2",
+    "S-PIPE-21.R3"
+   ]
+  },
+  "LLD-137": {
+   "id": "LLD-137",
+   "kind": "LLD",
+   "section": "9",
+   "heading": "9. Risks and the one-way doors",
+   "container": true,
+   "requirements": []
+  },
+  "LLD-138": {
+   "id": "LLD-138",
+   "kind": "LLD",
+   "section": "9.1",
+   "heading": "9.1 One-way doors",
+   "container": false,
+   "requirements": []
+  },
+  "LLD-139": {
+   "id": "LLD-139",
+   "kind": "LLD",
+   "section": "9.2",
+   "heading": "9.2 Data that must be backfilled",
+   "container": false,
+   "requirements": [
+    "O-IMPORT-05.R1",
+    "S-CAL-06.R1",
+    "S-PIPE-14.R3"
+   ]
+  },
+  "LLD-140": {
+   "id": "LLD-140",
+   "kind": "LLD",
+   "section": "9.3",
+   "heading": "9.3 The live app's data at each stage",
+   "container": false,
+   "requirements": []
+  },
+  "LLD-141": {
+   "id": "LLD-141",
+   "kind": "LLD",
+   "section": "9.4",
+   "heading": "9.4 The risks worth naming",
+   "container": false,
+   "requirements": [
+    "A-SHELL-07.R1",
+    "O-DATA-04.R4",
+    "O-FREE-05.R1",
+    "O-KPI-05.R1"
+   ]
+  },
+  "LLD-142": {
+   "id": "LLD-142",
+   "kind": "LLD",
+   "section": "10",
+   "heading": "10. The short list that needs the owner",
+   "container": false,
+   "requirements": [
+    "O-OPS-01.R1",
+    "O-OPS-01.R2"
+   ]
+  },
+  "LLD-143": {
+   "id": "LLD-143",
+   "kind": "LLD",
+   "section": "11",
+   "heading": "11. What the build agent reads first",
+   "container": false,
+   "requirements": []
+  }
+ },
  "orphans": {
   "hld": [
-   "2.1",
-   "2.2",
-   "4.2",
-   "5.1",
-   "9.2",
-   "9.3"
+   "HLD-003",
+   "HLD-004",
+   "HLD-014",
+   "HLD-022",
+   "HLD-068",
+   "HLD-069"
   ],
   "lld": [
-   "2.1",
-   "3.1",
-   "9.1",
-   "9.3"
+   "LLD-005",
+   "LLD-025",
+   "LLD-138",
+   "LLD-140",
+   "LLD-143"
   ]
  }
 }

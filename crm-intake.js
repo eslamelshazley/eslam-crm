@@ -1456,6 +1456,11 @@
     if (reason) reason.addEventListener('input', function () { st.reason = reason.value; });
 
     var sync = function () {
+      /* a new selection is a new handover: an old confirmation does not carry over */
+      st.loadOk = false;
+      st.loadWarn = '';
+      var w = body.querySelector('[data-t="load-warning"]');
+      if (w) w.remove();
       var n = Object.keys(st.sel).filter(function (k) { return st.sel[k]; }).length;
       var c = document.getElementById('ci-selcount');
       if (c) c.textContent = n + ' ' + T('محدد');

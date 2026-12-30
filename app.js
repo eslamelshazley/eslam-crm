@@ -1211,7 +1211,7 @@ async function enrich(rows) {
   if (!ids.length) return [];
   const [{ data: states }, { data: meets }, { data: atts }] = await Promise.all([
     sb.from('lead_state').select('lead_id, status_code, callback_at, budget_band, budget_other, down_payment_code, down_payment_other, interest_type, interest_area, payment_type, note, updated_at').in('lead_id', ids),
-    sb.from('meetings').select('id, lead_id, scheduled_at, held, result').in('lead_id', ids).order('scheduled_at'),
+    sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback').in('lead_id', ids).order('scheduled_at'),
     sb.from('attempts').select('lead_id, seller_id, outcome, attempted_at, note, channel, batch_id, voided_at').in('lead_id', ids).is('voided_at', null).order('attempted_at', { ascending: false }),
   ]);
   /* 0610: عدد مرات السحب — قراءة لوحدها، فلو العمود لسه مش موجود القوايم بتشتغل عادي */
@@ -1450,7 +1450,7 @@ async function loadSellerTabInner(tab, opts) {
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
   } else if (sellerState.tab === 'done') {
-    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, result')
+    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback')
       .eq('seller_id', me.id).eq('held', true).order('scheduled_at', { ascending: false }).order('lead_id').limit(300);
     doneMt = mt || [];
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
@@ -5942,6 +5942,13 @@ async function drawLeadsAdminCampaign(body) {
     ${moreRowsHtml('campaign', shown.length)}
   </div>
 
+  <div class="card" data-t="campaign-report">
+    <h2>تقرير الكامبين</h2>
+    <p class="muted">الليدز اللي دخلت من الكامبين ده، واتسلّم منهم كام، ووصلوا لفين.</p>
+    <div class="actions"><button class="primary small" type="button" id="camp-report">اعرض التقرير</button></div>
+    <div id="camp-report-out"></div>
+  </div>
+
   <div class="card">
     <h2>ارفع ليدز الكامبين</h2>
     <p class="muted">سطر لكل ليد: رقم الموبايل، الاسم، المشروع (الاسم والمشروع اختياريين). المكرر والمحظور بيتشالوا لوحدهم.</p>
@@ -5987,6 +5994,23 @@ async function drawLeadsAdminCampaign(body) {
     if (!lid) return toast('اختار الكامبين الأول', true);
     openLabelDist(lid, () => renderOwnerBody());
   });
+  const repBtn = $('camp-report');
+  if (repBtn) repBtn.addEventListener('click', async () => {
+    const lid = $('camp-label') ? $('camp-label').value : '';
+    if (!lid) return toast('اختار الكامبين الأول', true);
+    const outEl = $('camp-report-out');
+    repBtn.disabled = true; repBtn.textContent = 'بيجيب…';
+    /* O-PIPE-05: the campaign's report is crm_campaign_report's, not a count of the rows on
+       screen; the keys below are the ones the function returns */
+    const { data, error } = await sb.rpc('crm_campaign_report', { p_label: lid });
+    repBtn.disabled = false; repBtn.textContent = 'اعرض التقرير';
+    if (error) return toast(error.message, true);
+    const rep = data || {};
+    const LAB = [['leads', 'ليدز'], ['handed_out', 'اتسلّموا'], ['left', 'فاضل'], ['calls', 'مكالمات'],
+      ['answered', 'ردّوا'], ['interested', 'مهتمين'], ['meetings', 'ميتنجات'], ['held', 'ميتنج تم'], ['sales', 'بيعات']];
+    outEl.innerHTML = '<div class="lt-meta">' + LAB.map(([k, t]) => `<span class="tag">${esc(tr(t))}: <b>${esc(String(rep[k] == null ? 0 : rep[k]))}</b></span>`).join(' ') + '</div>';
+  });
+
   const upl = $('camp-up-label');
   if (upl) upl.addEventListener('change', () => { const w = $('camp-up-namewrap'); if (w) w.hidden = upl.value !== '__new'; });
 
@@ -9579,16 +9603,23 @@ const meetApproachName = (v) => ((MEET_APPROACH.find((x) => x[0] === v) || ['', 
 const meetExtras = (m) => {
   const out = { a: '', dev: '', proj: '', pl: '', ds: '', fb: '' };
   if (!m) return out;
-  try {
-    const j = JSON.parse(m.result || '{}');
-    if (j && typeof j === 'object') Object.keys(out).forEach((k) => { if (j[k] != null && j[k] !== '') out[k] = String(j[k]); });
-  } catch (_) {}
+  /* LLD-010: the six columns are the record. The blob is only what a row written before the
+     columns existed still carries, so it is read when the columns are empty. */
+  const col = { a: m.approach_code, dev: m.developer_name, proj: m.project_name, pl: m.place_code, ds: m.direct_sales_name, fb: m.feedback };
+  Object.keys(out).forEach((k) => { if (col[k] != null && col[k] !== '') out[k] = String(col[k]); });
+  if (Object.keys(out).some((k) => !out[k])) {
+    try {
+      const j = JSON.parse(m.result || '{}');
+      if (j && typeof j === 'object') Object.keys(out).forEach((k) => { if (!out[k] && j[k] != null && j[k] !== '') out[k] = String(j[k]); });
+    } catch (_) {}
+  }
   return out;
 };
 
 const saveMeetingExtras = async (mtg, patch) => {
   const next = { ...meetExtras(mtg), ...patch };
-  const body = { result: JSON.stringify(next) };
+  /* LLD-010: the six columns are written from the form. The blob is written only when the
+     server does not have the columns yet, so a new meeting never leaves them empty. */
   const cols = {
     approach_code: next.a || null,
     developer_name: next.dev || null,
@@ -9597,11 +9628,14 @@ const saveMeetingExtras = async (mtg, patch) => {
     direct_sales_name: next.ds || null,
     feedback: next.fb || null,
   };
-  let r = await sb.from('meetings').update({ ...body, ...cols }).eq('id', mtg.id);
+  let r = await sb.from('meetings').update(cols).eq('id', mtg.id);
   if (r.error && /PGRST204|column/i.test(r.error.message || '')) {
+    const body = { result: JSON.stringify(next) };
     r = await sb.from('meetings').update(body).eq('id', mtg.id);
+    if (!r.error) mtg.result = body.result;
+    return r;
   }
-  if (!r.error) { mtg.result = body.result; }
+  if (!r.error) Object.assign(mtg, cols);
   return r;
 };
 
@@ -11633,9 +11667,17 @@ function notifDefaults(role) {
 async function loadNotifDefaults() {
   if (!me || me.role_code !== 'owner') return;
   try {
-    const { data, error } = await sb.from('settings').select('notif_defaults').eq('id', 1).maybeSingle();
-    if (error) return;                       /* العمود لسه مش موجود — الجدول اللي في الكود */
-    notifState.defaults = (data && data.notif_defaults) || {};
+    /* LLD-1292 / S-NOTIF-03.R6: the per-role defaults live in settings.notification_defaults.
+       A server that only has the older notif_defaults is read through it, so the screen keeps
+       working either way. */
+    let { data, error } = await sb.from('settings').select('notification_defaults').eq('id', 1).maybeSingle();
+    if (error && /notification_defaults|column|PGRST204/i.test(error.message || '')) {
+      const old = await sb.from('settings').select('notif_defaults').eq('id', 1).maybeSingle();
+      data = old.data ? { notification_defaults: old.data.notif_defaults } : null;
+      error = old.error;
+    }
+    if (error) return;
+    notifState.defaults = (data && data.notification_defaults) || {};
   } catch (_) { /* نفس الحكاية */ }
 }
 
@@ -11646,10 +11688,15 @@ async function saveNotifDefault(ev, role, on) {
   row[role] = !!on;
   next[ev] = row;
   notifState.defaults = next;
-  const { error } = await sb.from('settings').update({ notif_defaults: next }).eq('id', 1);
+  let { error } = await sb.from('settings').update({ notification_defaults: next }).eq('id', 1);
+  if (error && /notification_defaults|column|PGRST204/i.test(error.message || '')) {
+    /* the same value under the name an older server knows */
+    const legacy = await sb.from('settings').update({ notif_defaults: next }).eq('id', 1);
+    error = legacy.error;
+  }
   if (error) {
     notifState.defaults = prev;
-    toast(/notif_defaults|column|PGRST204/i.test(error.message || '') ? 'لازم عمود notif_defaults يتضاف الأول' : error.message, true);
+    toast(/notification_defaults|column|PGRST204/i.test(error.message || '') ? 'لازم عمود notification_defaults يتضاف الأول' : error.message, true);
     return false;
   }
   return true;

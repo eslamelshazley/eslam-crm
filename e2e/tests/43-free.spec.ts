@@ -29,7 +29,7 @@ async function login(page: Page, who: { u: string; p: string }) {
   await page.fill('#username', who.u);
   await page.fill('#password', who.p);
   await page.click('#login-form button[type="submit"]');
-  await expect(page.locator('#login')).toBeHidden({ timeout: 20000 });
+  await expect(page.locator('#screen-login')).toBeHidden({ timeout: 20000 });
   await expect(page.locator('.rail')).toBeVisible({ timeout: 20000 });
 }
 

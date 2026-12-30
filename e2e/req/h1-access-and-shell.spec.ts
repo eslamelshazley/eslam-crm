@@ -90,7 +90,7 @@ test.describe('H1 · Access and the shell', () => {
     await login(page, 'seller');
     /* the login card stays in the DOM, hidden with the rest of the section: what matters
        is that the field and its eye are not on screen, not that the nodes are gone */
-    await expect(page.locator('#login')).toBeHidden();
+    await expect(page.locator('#screen-login')).toBeHidden();
     await expect(page.locator('#password')).toBeHidden();
     await expect(page.locator('#pw-eye')).toBeHidden();
   });

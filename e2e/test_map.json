@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:38:07.112Z",
+  "generated_at": "2026-12-30T20:41:35.553Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -51,11 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 186
+        "requirements": 185
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 69
+        "requirements": 70
       },
       {
         "reason": "named query not in the hook layer",
@@ -174,7 +174,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-pass` attribute `type` flips password/text",
+          "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text",
           "source": "generated"
         },
         {
@@ -195,7 +195,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-pass` attribute `type` flips password/text",
+          "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text",
           "source": "generated"
         },
         {
@@ -977,48 +977,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: #login-card",
+          "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
           "source": "generated"
         },
         {
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: #login-card",
+          "skip": "the hook names no boundary value for A-AUTH-07.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: #login-card",
+          "skip": "the hook names no refusal path for A-AUTH-07.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: #login-card",
+          "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
           "source": "generated"
         },
         {
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: #login-card",
+          "skip": "the hook names no second role for A-AUTH-07.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: #login-card",
+          "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R2",
           "source": "generated"
         }
       ]
@@ -20057,7 +20057,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-01.R2 · happy · recorded gap",
       "requirement": "A-AUTH-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-pass` attribute `type` flips password/text"
+      "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -20075,7 +20075,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-01.R2 · read-back · recorded gap",
       "requirement": "A-AUTH-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-pass` attribute `type` flips password/text"
+      "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -20417,37 +20417,37 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · happy · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "hook not in the build: #login-card"
+      "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · boundary · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "hook not in the build: #login-card"
+      "skip": "the hook names no boundary value for A-AUTH-07.R2"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · refusal · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "hook not in the build: #login-card"
+      "skip": "the hook names no refusal path for A-AUTH-07.R2"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · read-back · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "hook not in the build: #login-card"
+      "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · second-role · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "hook not in the build: #login-card"
+      "skip": "the hook names no second role for A-AUTH-07.R2"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · idempotence · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "hook not in the build: #login-card"
+      "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R2"
     },
     {
       "file": "req/gen/a-auth.spec.ts",

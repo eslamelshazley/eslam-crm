@@ -1,0 +1,1708 @@
+{
+  "app": "/tmp/app0718",
+  "app_files": 17,
+  "ids": 492,
+  "testids": 207,
+  "classes": 491,
+  "checked": 4864,
+  "misses": [
+    {
+      "file": "helpers.ts",
+      "line": 49,
+      "selector": "no owner account in .env",
+      "missing": "class env"
+    },
+    {
+      "file": "helpers.ts",
+      "line": 95,
+      "selector": "no seeding account in .env",
+      "missing": "class env"
+    },
+    {
+      "file": "helpers.ts",
+      "line": 440,
+      "selector": "#peek-pop",
+      "missing": "id peek-pop"
+    },
+    {
+      "file": "helpers.ts",
+      "line": 440,
+      "selector": ".peek-card",
+      "missing": "class peek-card"
+    },
+    {
+      "file": "playwright.config.ts",
+      "line": 6,
+      "selector": ".env.hos",
+      "missing": "class env"
+    },
+    {
+      "file": "playwright.config.ts",
+      "line": 6,
+      "selector": ".env.hos",
+      "missing": "class hos"
+    },
+    {
+      "file": "req/gen/a-auth.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=login-user]",
+      "missing": "testid login-user"
+    },
+    {
+      "file": "req/gen/a-auth.spec.ts",
+      "line": 20,
+      "selector": "[data-testid=login-pass]",
+      "missing": "testid login-pass"
+    },
+    {
+      "file": "req/gen/a-auth.spec.ts",
+      "line": 25,
+      "selector": "hook not in the build: [data-testid=login-user], [data-testid=login-pass]",
+      "missing": "testid login-user"
+    },
+    {
+      "file": "req/gen/a-auth.spec.ts",
+      "line": 25,
+      "selector": "hook not in the build: [data-testid=login-user], [data-testid=login-pass]",
+      "missing": "testid login-pass"
+    },
+    {
+      "file": "req/gen/a-auth.spec.ts",
+      "line": 102,
+      "selector": "hook not in the build: [data-testid=login-pass]",
+      "missing": "testid login-pass"
+    },
+    {
+      "file": "req/gen/a-auth.spec.ts",
+      "line": 769,
+      "selector": "#login-card",
+      "missing": "id login-card"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 19,
+      "selector": "#search-input",
+      "missing": "id search-input"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: #search-input",
+      "missing": "id search-input"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 85,
+      "selector": "#search-results li[data-lead-id]",
+      "missing": "id search-results"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 89,
+      "selector": "hook not in the build: #search-results li[data-lead-id]",
+      "missing": "id search-results"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 152,
+      "selector": "#acct-save",
+      "missing": "id acct-save"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 156,
+      "selector": "hook not in the build: #acct-phone, #acct-save",
+      "missing": "id acct-save"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 686,
+      "selector": "#acct-email",
+      "missing": "id acct-email"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 691,
+      "selector": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+      "missing": "id acct-email"
+    },
+    {
+      "file": "req/gen/a-shell.spec.ts",
+      "line": 691,
+      "selector": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+      "missing": "id acct-save"
+    },
+    {
+      "file": "req/gen/a-ui.spec.ts",
+      "line": 349,
+      "selector": "[data-testid=box][data-empty=1]",
+      "missing": "attr data-empty=1"
+    },
+    {
+      "file": "req/gen/a-ui.spec.ts",
+      "line": 353,
+      "selector": "hook not in the build: [data-testid=box][data-empty=1]",
+      "missing": "attr data-empty=1"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=att-last]",
+      "missing": "testid att-last"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=att-last]",
+      "missing": "testid att-last"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 163,
+      "selector": "[data-testid=punch-in]",
+      "missing": "testid punch-in"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 167,
+      "selector": "hook not in the build: [data-testid=punch-in]",
+      "missing": "testid punch-in"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 229,
+      "selector": "[data-testid=set-work-hours]",
+      "missing": "testid set-work-hours"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 233,
+      "selector": "hook not in the build: [data-testid=set-work-hours]",
+      "missing": "testid set-work-hours"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 296,
+      "selector": "[data-testid=punch-out]",
+      "missing": "testid punch-out"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 300,
+      "selector": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+      "missing": "testid punch-in"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 300,
+      "selector": "hook not in the build: [data-testid=punch-in], [data-testid=punch-out]",
+      "missing": "testid punch-out"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 439,
+      "selector": "[data-testid=att-row]",
+      "missing": "testid att-row"
+    },
+    {
+      "file": "req/gen/o-att.spec.ts",
+      "line": 443,
+      "selector": "hook not in the build: [data-testid=att-row]",
+      "missing": "testid att-row"
+    },
+    {
+      "file": "req/gen/o-audit.spec.ts",
+      "line": 97,
+      "selector": "[data-testid=account-log]",
+      "missing": "testid account-log"
+    },
+    {
+      "file": "req/gen/o-audit.spec.ts",
+      "line": 101,
+      "selector": "hook not in the build: [data-testid=account-log]",
+      "missing": "testid account-log"
+    },
+    {
+      "file": "req/gen/o-audit.spec.ts",
+      "line": 163,
+      "selector": "[data-testid=export-log]",
+      "missing": "testid export-log"
+    },
+    {
+      "file": "req/gen/o-audit.spec.ts",
+      "line": 167,
+      "selector": "hook not in the build: [data-testid=export-log]",
+      "missing": "testid export-log"
+    },
+    {
+      "file": "req/gen/o-audit.spec.ts",
+      "line": 229,
+      "selector": "[data-testid=dist-log]",
+      "missing": "testid dist-log"
+    },
+    {
+      "file": "req/gen/o-audit.spec.ts",
+      "line": 233,
+      "selector": "hook not in the build: [data-testid=dist-log]",
+      "missing": "testid dist-log"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=data-filter]",
+      "missing": "testid data-filter"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 20,
+      "selector": "[data-testid=data-count]",
+      "missing": "testid data-count"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+      "missing": "testid data-filter"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+      "missing": "testid data-count"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 95,
+      "selector": "hook not in the build: [data-testid=data-filter]",
+      "missing": "testid data-filter"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 157,
+      "selector": "[data-testid=filter-save]",
+      "missing": "testid filter-save"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 158,
+      "selector": "[data-testid=filter-apply]",
+      "missing": "testid filter-apply"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 162,
+      "selector": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+      "missing": "testid filter-save"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 162,
+      "selector": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+      "missing": "testid filter-apply"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 229,
+      "selector": "[data-testid=filter-clear]",
+      "missing": "testid filter-clear"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 233,
+      "selector": "hook not in the build: [data-testid=filter-clear]",
+      "missing": "testid filter-clear"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 296,
+      "selector": "[data-testid=page-next]",
+      "missing": "testid page-next"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 300,
+      "selector": "hook not in the build: [data-testid=page-next]",
+      "missing": "testid page-next"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 367,
+      "selector": "[data-testid=col-pick]",
+      "missing": "testid col-pick"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 371,
+      "selector": "hook not in the build: [data-testid=col-pick]",
+      "missing": "testid col-pick"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 631,
+      "selector": "[data-testid=data-lbl]",
+      "missing": "testid data-lbl"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 635,
+      "selector": "hook not in the build: [data-testid=data-lbl]",
+      "missing": "testid data-lbl"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 697,
+      "selector": "[data-testid=data-row]",
+      "missing": "testid data-row"
+    },
+    {
+      "file": "req/gen/o-data.spec.ts",
+      "line": 701,
+      "selector": "hook not in the build: [data-testid=data-row]",
+      "missing": "testid data-row"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=dist-bucket]",
+      "missing": "testid dist-bucket"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=dist-bucket]",
+      "missing": "testid dist-bucket"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 165,
+      "selector": "[data-testid=dist-return]",
+      "missing": "testid dist-return"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 169,
+      "selector": "hook not in the build: [data-testid=dist-return]",
+      "missing": "testid dist-return"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 297,
+      "selector": "[data-testid=dist-load]",
+      "missing": "testid dist-load"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 301,
+      "selector": "hook not in the build: [data-testid=dist-load]",
+      "missing": "testid dist-load"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 363,
+      "selector": "[data-testid=dist-reassign]",
+      "missing": "testid dist-reassign"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 367,
+      "selector": "hook not in the build: [data-testid=dist-reassign]",
+      "missing": "testid dist-reassign"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 495,
+      "selector": "[data-testid=dist-reason]",
+      "missing": "testid dist-reason"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 500,
+      "selector": "hook not in the build: [data-testid=dist-reason]",
+      "missing": "testid dist-reason"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 639,
+      "selector": "[data-testid=dist-cap]",
+      "missing": "testid dist-cap"
+    },
+    {
+      "file": "req/gen/o-dist.spec.ts",
+      "line": 643,
+      "selector": "hook not in the build: [data-testid=dist-cap]",
+      "missing": "testid dist-cap"
+    },
+    {
+      "file": "req/gen/o-dnd.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=dnd-lift]",
+      "missing": "testid dnd-lift"
+    },
+    {
+      "file": "req/gen/o-dnd.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=dnd-lift]",
+      "missing": "testid dnd-lift"
+    },
+    {
+      "file": "req/gen/o-dnd.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=dnd-row]",
+      "missing": "testid dnd-row"
+    },
+    {
+      "file": "req/gen/o-dnd.spec.ts",
+      "line": 90,
+      "selector": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+      "missing": "testid dnd-row"
+    },
+    {
+      "file": "req/gen/o-dnd.spec.ts",
+      "line": 90,
+      "selector": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+      "missing": "testid dnd-lift"
+    },
+    {
+      "file": "req/gen/o-free.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=free-save]",
+      "missing": "testid free-save"
+    },
+    {
+      "file": "req/gen/o-free.spec.ts",
+      "line": 86,
+      "selector": "[data-testid=login-user]",
+      "missing": "testid login-user"
+    },
+    {
+      "file": "req/gen/o-free.spec.ts",
+      "line": 90,
+      "selector": "hook not in the build: [data-testid=free-save], [data-testid=login-user]",
+      "missing": "testid free-save"
+    },
+    {
+      "file": "req/gen/o-free.spec.ts",
+      "line": 90,
+      "selector": "hook not in the build: [data-testid=free-save], [data-testid=login-user]",
+      "missing": "testid login-user"
+    },
+    {
+      "file": "req/gen/o-free.spec.ts",
+      "line": 162,
+      "selector": "hook not in the build: [data-testid=free-save]",
+      "missing": "testid free-save"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 103,
+      "selector": "[data-testid=imp-newlabel]",
+      "missing": "testid imp-newlabel"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 107,
+      "selector": "hook not in the build: [data-testid=imp-newlabel]",
+      "missing": "testid imp-newlabel"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 381,
+      "selector": "[data-testid=imp-paste]",
+      "missing": "testid imp-paste"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 385,
+      "selector": "hook not in the build: [data-testid=imp-paste]",
+      "missing": "testid imp-paste"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 513,
+      "selector": "[data-testid=imp-report]",
+      "missing": "testid imp-report"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 517,
+      "selector": "hook not in the build: [data-testid=imp-report]",
+      "missing": "testid imp-report"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 579,
+      "selector": "[data-testid=own-add]",
+      "missing": "testid own-add"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 580,
+      "selector": "[data-testid=own-seller]",
+      "missing": "testid own-seller"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 581,
+      "selector": "[data-testid=own-labels]",
+      "missing": "testid own-labels"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 585,
+      "selector": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+      "missing": "testid own-add"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 585,
+      "selector": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+      "missing": "testid own-seller"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 585,
+      "selector": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+      "missing": "testid own-labels"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 657,
+      "selector": "[data-testid=list-report]",
+      "missing": "testid list-report"
+    },
+    {
+      "file": "req/gen/o-import.spec.ts",
+      "line": 661,
+      "selector": "hook not in the build: [data-testid=list-report]",
+      "missing": "testid list-report"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 97,
+      "selector": "[data-testid=kpi-total]",
+      "missing": "testid kpi-total"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 98,
+      "selector": "[data-testid=kpi-row]",
+      "missing": "testid kpi-row"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 102,
+      "selector": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+      "missing": "testid kpi-total"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 102,
+      "selector": "hook not in the build: [data-testid=kpi-total], [data-testid=kpi-row]",
+      "missing": "testid kpi-row"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 173,
+      "selector": "hook not in the build: [data-testid=kpi-row]",
+      "missing": "testid kpi-row"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 301,
+      "selector": "[data-testid=funnel-step]",
+      "missing": "testid funnel-step"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 305,
+      "selector": "hook not in the build: [data-testid=funnel-step]",
+      "missing": "testid funnel-step"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 367,
+      "selector": "[data-testid=mix-row]",
+      "missing": "testid mix-row"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 371,
+      "selector": "hook not in the build: [data-testid=mix-row]",
+      "missing": "testid mix-row"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 433,
+      "selector": "[data-testid=tl-kpi-row]",
+      "missing": "testid tl-kpi-row"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 437,
+      "selector": "hook not in the build: [data-testid=tl-kpi-row]",
+      "missing": "testid tl-kpi-row"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 499,
+      "selector": "[data-testid=tl-pool]",
+      "missing": "testid tl-pool"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 500,
+      "selector": "[data-testid=tl-open-batch]",
+      "missing": "testid tl-open-batch"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 504,
+      "selector": "hook not in the build: [data-testid=tl-pool], [data-testid=tl-open-batch]",
+      "missing": "testid tl-pool"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 504,
+      "selector": "hook not in the build: [data-testid=tl-pool], [data-testid=tl-open-batch]",
+      "missing": "testid tl-open-batch"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 637,
+      "selector": "[data-testid=kpi-target]",
+      "missing": "testid kpi-target"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 638,
+      "selector": "[data-testid=kpi-actual]",
+      "missing": "testid kpi-actual"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 642,
+      "selector": "hook not in the build: [data-testid=kpi-target], [data-testid=kpi-actual]",
+      "missing": "testid kpi-target"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 642,
+      "selector": "hook not in the build: [data-testid=kpi-target], [data-testid=kpi-actual]",
+      "missing": "testid kpi-actual"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 709,
+      "selector": "[data-testid=kpi-compare]",
+      "missing": "testid kpi-compare"
+    },
+    {
+      "file": "req/gen/o-kpi.spec.ts",
+      "line": 713,
+      "selector": "hook not in the build: [data-testid=kpi-compare]",
+      "missing": "testid kpi-compare"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 151,
+      "selector": "[data-testid=ops-buckets]",
+      "missing": "testid ops-buckets"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 155,
+      "selector": "hook not in the build: [data-testid=ops-buckets]",
+      "missing": "testid ops-buckets"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 217,
+      "selector": "[data-testid=fault-row]",
+      "missing": "testid fault-row"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 221,
+      "selector": "hook not in the build: [data-testid=fault-row]",
+      "missing": "testid fault-row"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 349,
+      "selector": "[data-testid=set-work-hours]",
+      "missing": "testid set-work-hours"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 351,
+      "selector": "[data-testid=set-office]",
+      "missing": "testid set-office"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 355,
+      "selector": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+      "missing": "testid set-work-hours"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 355,
+      "selector": "hook not in the build: [data-testid=set-work-hours], [data-testid=set-office]",
+      "missing": "testid set-office"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 427,
+      "selector": "[data-testid=ops-purge]",
+      "missing": "testid ops-purge"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 431,
+      "selector": "hook not in the build: [data-testid=ops-purge]",
+      "missing": "testid ops-purge"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 493,
+      "selector": "[data-testid=data-export]",
+      "missing": "testid data-export"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 497,
+      "selector": "hook not in the build: [data-testid=data-export]",
+      "missing": "testid data-export"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 559,
+      "selector": "[data-testid=data-delete]",
+      "missing": "testid data-delete"
+    },
+    {
+      "file": "req/gen/o-ops.spec.ts",
+      "line": 563,
+      "selector": "hook not in the build: [data-testid=data-delete]",
+      "missing": "testid data-delete"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=ov-figure]",
+      "missing": "testid ov-figure"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=ov-figure]",
+      "missing": "testid ov-figure"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=ov-recent]",
+      "missing": "testid ov-recent"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 89,
+      "selector": "hook not in the build: [data-testid=ov-recent]",
+      "missing": "testid ov-recent"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 151,
+      "selector": "[data-testid=ov-rollup]",
+      "missing": "testid ov-rollup"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 155,
+      "selector": "hook not in the build: [data-testid=ov-rollup]",
+      "missing": "testid ov-rollup"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 217,
+      "selector": "[data-testid=ov-pool-age]",
+      "missing": "testid ov-pool-age"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 221,
+      "selector": "hook not in the build: [data-testid=ov-pool-age]",
+      "missing": "testid ov-pool-age"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 283,
+      "selector": "[data-testid=exc-row]",
+      "missing": "testid exc-row"
+    },
+    {
+      "file": "req/gen/o-over.spec.ts",
+      "line": 287,
+      "selector": "hook not in the build: [data-testid=exc-row]",
+      "missing": "testid exc-row"
+    },
+    {
+      "file": "req/gen/o-perf.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=perf-mark]",
+      "missing": "testid perf-mark"
+    },
+    {
+      "file": "req/gen/o-perf.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=perf-mark]",
+      "missing": "testid perf-mark"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=mp-batch-row]",
+      "missing": "testid mp-batch-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=mp-batch-row]",
+      "missing": "testid mp-batch-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=mp-follow-row]",
+      "missing": "testid mp-follow-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 89,
+      "selector": "hook not in the build: [data-testid=mp-follow-row]",
+      "missing": "testid mp-follow-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 151,
+      "selector": "[data-testid=mp-meet-row]",
+      "missing": "testid mp-meet-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 155,
+      "selector": "hook not in the build: [data-testid=mp-meet-row]",
+      "missing": "testid mp-meet-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 217,
+      "selector": "[data-testid=mp-done-row]",
+      "missing": "testid mp-done-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 221,
+      "selector": "hook not in the build: [data-testid=mp-done-row]",
+      "missing": "testid mp-done-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 283,
+      "selector": "[data-testid=camp-upload]",
+      "missing": "testid camp-upload"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 288,
+      "selector": "hook not in the build: [data-testid=camp-upload]",
+      "missing": "testid camp-upload"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 355,
+      "selector": "[data-testid=camp-assign]",
+      "missing": "testid camp-assign"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 359,
+      "selector": "hook not in the build: [data-testid=camp-assign]",
+      "missing": "testid camp-assign"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 421,
+      "selector": "[data-testid=camp-report]",
+      "missing": "testid camp-report"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 425,
+      "selector": "hook not in the build: [data-testid=camp-report]",
+      "missing": "testid camp-report"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 487,
+      "selector": "[data-testid=mp-lead-row]",
+      "missing": "testid mp-lead-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 491,
+      "selector": "hook not in the build: [data-testid=mp-lead-row]",
+      "missing": "testid mp-lead-row"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 607,
+      "selector": "[data-testid=camp-mode]",
+      "missing": "testid camp-mode"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 611,
+      "selector": "hook not in the build: [data-testid=camp-mode]",
+      "missing": "testid camp-mode"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 739,
+      "selector": "[data-testid=mp-future-edit]",
+      "missing": "testid mp-future-edit"
+    },
+    {
+      "file": "req/gen/o-pipe.spec.ts",
+      "line": 743,
+      "selector": "hook not in the build: [data-testid=mp-future-edit]",
+      "missing": "testid mp-future-edit"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=user-new]",
+      "missing": "testid user-new"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 20,
+      "selector": "[data-testid=user-role]",
+      "missing": "testid user-role"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+      "missing": "testid user-new"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+      "missing": "testid user-role"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 95,
+      "selector": "hook not in the build: [data-testid=user-new]",
+      "missing": "testid user-new"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 157,
+      "selector": "[data-testid=user-pass]",
+      "missing": "testid user-pass"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 158,
+      "selector": "[data-testid=user-phone]",
+      "missing": "testid user-phone"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 162,
+      "selector": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+      "missing": "testid user-pass"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 162,
+      "selector": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+      "missing": "testid user-phone"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 229,
+      "selector": "[data-testid=user-del]",
+      "missing": "testid user-del"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 233,
+      "selector": "hook not in the build: [data-testid=user-del]",
+      "missing": "testid user-del"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 295,
+      "selector": "[data-testid=user-save]",
+      "missing": "testid user-save"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 299,
+      "selector": "hook not in the build: [data-testid=user-save]",
+      "missing": "testid user-save"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 559,
+      "selector": "[data-testid=org-node]",
+      "missing": "testid org-node"
+    },
+    {
+      "file": "req/gen/o-users.spec.ts",
+      "line": 563,
+      "selector": "hook not in the build: [data-testid=org-node]",
+      "missing": "testid org-node"
+    },
+    {
+      "file": "req/gen/s-bcast.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=bcast-read]",
+      "missing": "testid bcast-read"
+    },
+    {
+      "file": "req/gen/s-bcast.spec.ts",
+      "line": 89,
+      "selector": "hook not in the build: [data-testid=bcast-read]",
+      "missing": "testid bcast-read"
+    },
+    {
+      "file": "req/gen/s-bcast.spec.ts",
+      "line": 151,
+      "selector": "[data-testid=bcast-badge]",
+      "missing": "testid bcast-badge"
+    },
+    {
+      "file": "req/gen/s-bcast.spec.ts",
+      "line": 155,
+      "selector": "hook not in the build: [data-testid=bcast-badge]",
+      "missing": "testid bcast-badge"
+    },
+    {
+      "file": "req/gen/s-bcast.spec.ts",
+      "line": 218,
+      "selector": "[data-testid=bcast-people]",
+      "missing": "testid bcast-people"
+    },
+    {
+      "file": "req/gen/s-bcast.spec.ts",
+      "line": 222,
+      "selector": "hook not in the build: [data-testid=bcast-people]",
+      "missing": "testid bcast-people"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=cal-month]",
+      "missing": "testid cal-month"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 20,
+      "selector": "[data-testid=cal-dot]",
+      "missing": "testid cal-dot"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+      "missing": "testid cal-month"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=cal-month], [data-testid=cal-dot]",
+      "missing": "testid cal-dot"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 95,
+      "selector": "hook not in the build: [data-testid=cal-month]",
+      "missing": "testid cal-month"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 157,
+      "selector": "[data-testid=cal-view-week]",
+      "missing": "testid cal-view-week"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 161,
+      "selector": "hook not in the build: [data-testid=cal-view-week]",
+      "missing": "testid cal-view-week"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 223,
+      "selector": "[data-testid=cal-event]",
+      "missing": "testid cal-event"
+    },
+    {
+      "file": "req/gen/s-cal.spec.ts",
+      "line": 227,
+      "selector": "hook not in the build: [data-testid=cal-event]",
+      "missing": "testid cal-event"
+    },
+    {
+      "file": "req/gen/s-deal.spec.ts",
+      "line": 295,
+      "selector": "[data-testid=deals-row]",
+      "missing": "testid deals-row"
+    },
+    {
+      "file": "req/gen/s-deal.spec.ts",
+      "line": 296,
+      "selector": "[data-testid=deal-edit]",
+      "missing": "testid deal-edit"
+    },
+    {
+      "file": "req/gen/s-deal.spec.ts",
+      "line": 300,
+      "selector": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+      "missing": "testid deals-row"
+    },
+    {
+      "file": "req/gen/s-deal.spec.ts",
+      "line": 300,
+      "selector": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+      "missing": "testid deal-edit"
+    },
+    {
+      "file": "req/gen/s-know.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=kmap-pin]",
+      "missing": "testid kmap-pin"
+    },
+    {
+      "file": "req/gen/s-know.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=kmap-pin]",
+      "missing": "testid kmap-pin"
+    },
+    {
+      "file": "req/gen/s-know.spec.ts",
+      "line": 157,
+      "selector": "[data-testid=kn-node]",
+      "missing": "testid kn-node"
+    },
+    {
+      "file": "req/gen/s-know.spec.ts",
+      "line": 161,
+      "selector": "hook not in the build: [data-testid=kn-node]",
+      "missing": "testid kn-node"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 20,
+      "selector": "[data-testid=lbl-del]",
+      "missing": "testid lbl-del"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 24,
+      "selector": "hook not in the build: [data-testid=lbl-del]",
+      "missing": "testid lbl-del"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 91,
+      "selector": "[data-testid=lbl-count]",
+      "missing": "testid lbl-count"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 95,
+      "selector": "hook not in the build: [data-testid=lbl-count]",
+      "missing": "testid lbl-count"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 223,
+      "selector": "[data-testid=lbl-assign]",
+      "missing": "testid lbl-assign"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 227,
+      "selector": "hook not in the build: [data-testid=lbl-assign]",
+      "missing": "testid lbl-assign"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 289,
+      "selector": "[data-testid=lbl-share]",
+      "missing": "testid lbl-share"
+    },
+    {
+      "file": "req/gen/s-label.spec.ts",
+      "line": 293,
+      "selector": "hook not in the build: [data-testid=lbl-share]",
+      "missing": "testid lbl-share"
+    },
+    {
+      "file": "req/gen/s-lead.spec.ts",
+      "line": 1119,
+      "selector": "[data-testid=hist-batch]",
+      "missing": "testid hist-batch"
+    },
+    {
+      "file": "req/gen/s-lead.spec.ts",
+      "line": 1123,
+      "selector": "hook not in the build: [data-testid=hist-batch]",
+      "missing": "testid hist-batch"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 177,
+      "selector": "[data-testid=notif-mark-all]",
+      "missing": "testid notif-mark-all"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 181,
+      "selector": "hook not in the build: [data-testid=notif-mark-all]",
+      "missing": "testid notif-mark-all"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 243,
+      "selector": "[data-testid=notif-switch]",
+      "missing": "testid notif-switch"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 247,
+      "selector": "hook not in the build: [data-testid=notif-switch]",
+      "missing": "testid notif-switch"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 441,
+      "selector": "[data-testid=push-enable]",
+      "missing": "testid push-enable"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 445,
+      "selector": "hook not in the build: [data-testid=push-enable]",
+      "missing": "testid push-enable"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 507,
+      "selector": "[data-testid=push-msg]",
+      "missing": "testid push-msg"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 511,
+      "selector": "hook not in the build: [data-testid=push-msg]",
+      "missing": "testid push-msg"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 573,
+      "selector": "[data-testid=reminder-pop]",
+      "missing": "testid reminder-pop"
+    },
+    {
+      "file": "req/gen/s-notif.spec.ts",
+      "line": 577,
+      "selector": "hook not in the build: [data-testid=reminder-pop]",
+      "missing": "testid reminder-pop"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 217,
+      "selector": "[data-testid=batch-header]",
+      "missing": "testid batch-header"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 599,
+      "selector": "[data-testid=row-chip-cil]",
+      "missing": "testid row-chip-cil"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 603,
+      "selector": "hook not in the build: [data-testid=row-chip-cil]",
+      "missing": "testid row-chip-cil"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 1011,
+      "selector": "#list-search",
+      "missing": "id list-search"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 1015,
+      "selector": "hook not in the build: #list-search",
+      "missing": "id list-search"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 2111,
+      "selector": "[data-testid=col-pull]",
+      "missing": "testid col-pull"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 2115,
+      "selector": "hook not in the build: [data-testid=col-pull]",
+      "missing": "testid col-pull"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 3881,
+      "selector": "[data-testid=hist-batch]",
+      "missing": "testid hist-batch"
+    },
+    {
+      "file": "req/gen/s-pipe.spec.ts",
+      "line": 3885,
+      "selector": "hook not in the build: [data-testid=hist-batch]",
+      "missing": "testid hist-batch"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=req-list]",
+      "missing": "testid req-list"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=req-list]",
+      "missing": "testid req-list"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=req-approve]",
+      "missing": "testid req-approve"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 87,
+      "selector": "`decideRequest(id,...)`",
+      "missing": "class "
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 87,
+      "selector": "`decideRequest(id,...)`",
+      "missing": "class )`"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 89,
+      "selector": "hook not in the build: [data-testid=req-approve]",
+      "missing": "testid req-approve"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 349,
+      "selector": "[data-testid=req-badge]",
+      "missing": "testid req-badge"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 350,
+      "selector": "[data-testid=req-popup]",
+      "missing": "testid req-popup"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 354,
+      "selector": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+      "missing": "testid req-badge"
+    },
+    {
+      "file": "req/gen/s-req.spec.ts",
+      "line": 354,
+      "selector": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+      "missing": "testid req-popup"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=unit-row]",
+      "missing": "testid unit-row"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=unit-row]",
+      "missing": "testid unit-row"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=unit-filter]",
+      "missing": "testid unit-filter"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 89,
+      "selector": "hook not in the build: [data-testid=unit-filter]",
+      "missing": "testid unit-filter"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 151,
+      "selector": "[data-testid=unit-photo]",
+      "missing": "testid unit-photo"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 155,
+      "selector": "hook not in the build: [data-testid=unit-photo]",
+      "missing": "testid unit-photo"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 217,
+      "selector": "[data-testid=unit-save]",
+      "missing": "testid unit-save"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 221,
+      "selector": "hook not in the build: [data-testid=unit-save]",
+      "missing": "testid unit-save"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 349,
+      "selector": "[data-testid=req-decide]",
+      "missing": "testid req-decide"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 353,
+      "selector": "hook not in the build: [data-testid=req-decide]",
+      "missing": "testid req-decide"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 415,
+      "selector": "[data-testid=unit-status]",
+      "missing": "testid unit-status"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 419,
+      "selector": "hook not in the build: [data-testid=unit-status]",
+      "missing": "testid unit-status"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 481,
+      "selector": "[data-testid=unit-remaining]",
+      "missing": "testid unit-remaining"
+    },
+    {
+      "file": "req/gen/s-resale.spec.ts",
+      "line": 485,
+      "selector": "hook not in the build: [data-testid=unit-remaining]",
+      "missing": "testid unit-remaining"
+    },
+    {
+      "file": "req/gen/s-tools.spec.ts",
+      "line": 19,
+      "selector": "[data-testid=roi-calc]",
+      "missing": "testid roi-calc"
+    },
+    {
+      "file": "req/gen/s-tools.spec.ts",
+      "line": 23,
+      "selector": "hook not in the build: [data-testid=roi-calc]",
+      "missing": "testid roi-calc"
+    },
+    {
+      "file": "req/gen/s-tools.spec.ts",
+      "line": 85,
+      "selector": "[data-testid=roi-year-rate]",
+      "missing": "testid roi-year-rate"
+    },
+    {
+      "file": "req/gen/s-tools.spec.ts",
+      "line": 89,
+      "selector": "hook not in the build: [data-testid=roi-year-rate]",
+      "missing": "testid roi-year-rate"
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "line": 72,
+      "selector": "[data-eye], #eye, .eye, button:has-text(\"اظهر\")",
+      "missing": "id eye"
+    },
+    {
+      "file": "req/p2-pool-batch.spec.ts",
+      "line": 149,
+      "selector": "#lead-search-count",
+      "missing": "id lead-search-count"
+    },
+    {
+      "file": "req/p7-manager-screens.spec.ts",
+      "line": 13,
+      "selector": "no manager account in .env (E2E_OWNER_* or E2E_HOS_*)",
+      "missing": "class env"
+    },
+    {
+      "file": "requirements.ts",
+      "line": 12,
+      "selector": "#seller and #owner have zero innerHTML after sign-out and stay empty after reload.",
+      "missing": "class "
+    },
+    {
+      "file": "scripts/coverage.mjs",
+      "line": 28,
+      "selector": "..",
+      "missing": "class "
+    },
+    {
+      "file": "scripts/coverage.mjs",
+      "line": 71,
+      "selector": ".git",
+      "missing": "class git"
+    },
+    {
+      "file": "scripts/coverage.mjs",
+      "line": 114,
+      "selector": "...",
+      "missing": "class "
+    },
+    {
+      "file": "scripts/coverage.mjs",
+      "line": 126,
+      "selector": ".fixme",
+      "missing": "class fixme"
+    },
+    {
+      "file": "scripts/coverage.mjs",
+      "line": 239,
+      "selector": ". ",
+      "missing": "class "
+    },
+    {
+      "file": "scripts/coverage.mjs",
+      "line": 248,
+      "selector": ".\\n",
+      "missing": "class \\n"
+    },
+    {
+      "file": "scripts/gen-cases.mjs",
+      "line": 33,
+      "selector": "..",
+      "missing": "class "
+    },
+    {
+      "file": "scripts/gen-cases.mjs",
+      "line": 120,
+      "selector": ".sql",
+      "missing": "class sql"
+    },
+    {
+      "file": "scripts/gen-cases.mjs",
+      "line": 176,
+      "selector": "[\\\\s\"\\'`.]",
+      "missing": "class ]"
+    },
+    {
+      "file": "scripts/gen-cases.mjs",
+      "line": 262,
+      "selector": ".",
+      "missing": "class "
+    },
+    {
+      "file": "tests/11-budget.spec.ts",
+      "line": 42,
+      "selector": "#lang-toggle, [data-lang-toggle], .lang-toggle",
+      "missing": "class lang-toggle"
+    },
+    {
+      "file": "tests/20-login-hardening.spec.ts",
+      "line": 19,
+      "selector": "#login-form [data-eye], #login-form .eye, #login-form button[aria-label*=\"باسورد\"], #login-form [title*=\"باسورد\"]",
+      "missing": "class eye"
+    },
+    {
+      "file": "tests/22-dnd-save.spec.ts",
+      "line": 43,
+      "selector": "no seeding account in .env",
+      "missing": "class env"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 186,
+      "selector": ".lrow[data-lead=\"${f.lead_id}\"]",
+      "missing": "class lead_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 239,
+      "selector": "[data-act=\"edit-freelancer\"][data-id=\"${f.freelancer_id}\"]",
+      "missing": "class freelancer_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 285,
+      "selector": "[data-act=\"statement\"][data-id=\"${f.freelancer_id}\"]",
+      "missing": "class freelancer_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 362,
+      "selector": "[data-act=\"fix\"][data-sale=\"${f.sale_id}\"]",
+      "missing": "class sale_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 364,
+      "selector": "[data-act=\"save-split\"][data-sale=\"${f.sale_id}\"]",
+      "missing": "class sale_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 365,
+      "selector": "tr[data-sale=\"${f.sale_id}\"] [data-t=\"split\"]",
+      "missing": "class sale_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 397,
+      "selector": "[data-act=\"save-sale\"][data-sale=\"${f.sale_id}\"]",
+      "missing": "class sale_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 398,
+      "selector": "tr[data-sale=\"${f.sale_id}\"] [data-t=\"amount\"]",
+      "missing": "class sale_id}]"
+    },
+    {
+      "file": "tests/43-free.spec.ts",
+      "line": 411,
+      "selector": "tr[data-sale=\"${f.sale_id}\"] [data-t=\"source-seller\"]",
+      "missing": "class sale_id}]"
+    }
+  ]
+}

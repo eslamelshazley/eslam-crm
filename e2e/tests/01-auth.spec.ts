@@ -9,7 +9,7 @@ test.describe('دخول وخروج', { tag: '@regression' }, () => {
   test('السيلز بيدخل ويشوف شغله وبعدين يخرج', async ({ page }) => {
     await login(page, 'seller');
     await expect(page.locator('.rail')).toBeVisible();
-    await expect(page.locator('#login')).toBeHidden();
+    await expect(page.locator('#screen-login')).toBeHidden();
     await logout(page);
     await expect(page.locator('#seller')).toBeHidden();
     await expect(page.locator('#login-form')).toBeVisible();

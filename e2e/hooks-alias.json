@@ -1,7 +1,7 @@
 {
- "#login-user": "#username",
- "#login-pass": "#password",
- "#login-card": "#login",
+ "#login-user": "[data-testid=login-user]",
+ "#login-pass": "[data-testid=login-pass]",
+ "#login-card": "#screen-login",
  "#login-err": "#login-msg",
  "[data-testid=auth-submit]": "#login-form button[type=submit]",
  "[data-testid=auth-eye]": "#pw-eye",

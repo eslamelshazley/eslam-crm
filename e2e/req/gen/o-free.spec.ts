@@ -83,7 +83,7 @@ const ROWS = [
   "kind": "happy",
   "hook": [
    "[data-testid=free-save]",
-   "#login-user"
+   "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
@@ -95,7 +95,7 @@ const ROWS = [
   "kind": "boundary",
   "hook": [
    "[data-testid=free-save]",
-   "#login-user"
+   "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
@@ -107,7 +107,7 @@ const ROWS = [
   "kind": "refusal",
   "hook": [
    "[data-testid=free-save]",
-   "#login-user"
+   "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
@@ -119,7 +119,7 @@ const ROWS = [
   "kind": "read-back",
   "hook": [
    "[data-testid=free-save]",
-   "#login-user"
+   "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
@@ -131,7 +131,7 @@ const ROWS = [
   "kind": "second-role",
   "hook": [
    "[data-testid=free-save]",
-   "#login-user"
+   "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
@@ -143,7 +143,7 @@ const ROWS = [
   "kind": "idempotence",
   "hook": [
    "[data-testid=free-save]",
-   "#login-user"
+   "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,

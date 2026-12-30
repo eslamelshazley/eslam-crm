@@ -34,6 +34,10 @@ const E2E = path.resolve(HERE, '..');
 const ROOT = path.resolve(E2E, '..');
 
 const CHECK = process.argv.includes('--check');
+/* --app DIR checks the hooks against another copy of the app (a fetched build), so the specs
+   can be regenerated for the build that is deployed rather than only for this tree. */
+const appArg = process.argv.indexOf('--app');
+const APP = appArg > -1 ? path.resolve(process.argv[appArg + 1]) : ROOT;
 
 /* A generated case has no idea what a control does, so only the two kinds whose meaning
    is "the hook is there and the read back says so" are generated as runnable rows. The
@@ -88,11 +92,11 @@ if (!Object.keys(alias).length) console.warn('gen-cases: hooks-alias.json is mis
 /* ---------- the build ---------- */
 
 const BUILD_FILES = ['app.js', 'index.html', 'i18n.js', 'config.js'];
-for (const f of fs.readdirSync(ROOT)) if (/^crm-.*\.js$/.test(f)) BUILD_FILES.push(f);
-if (!fs.existsSync(path.join(ROOT, 'app.js'))) die('app.js is not in ' + ROOT + ' — cannot check a hook against a build');
+for (const f of fs.readdirSync(APP)) if (/^crm-.*\.js$/.test(f)) BUILD_FILES.push(f);
+if (!fs.existsSync(path.join(APP, 'app.js'))) die('app.js is not in ' + APP + ' — cannot check a hook against a build');
 let build = '';
 for (const f of BUILD_FILES) {
-  const p = path.join(ROOT, f);
+  const p = path.join(APP, f);
   if (fs.existsSync(p)) build += '\n' + fs.readFileSync(p, 'utf8');
 }
 if (build.length < 1000) die('the build read is ' + build.length + ' bytes — that is not the app');

@@ -151,7 +151,7 @@ export async function gotoLogin(page: Page): Promise<void> {
      card to be gone and the login card to be the one on screen. */
   await page.waitForFunction(() => {
     const l = document.getElementById('loading');
-    const g = document.getElementById('login');
+    const g = document.getElementById('screen-login');
     return !!g && !g.hidden && (!l || l.hidden);
   }, null, { timeout: 30_000 });
   await page.waitForTimeout(300);
@@ -199,7 +199,7 @@ export async function login(page: Page, who: 'seller' | 'owner' | 'hos' | 'seed'
   if (await msg.isVisible().catch(() => false)) {
     throw new Error('login failed for "' + c.user + '": ' + ((await msg.textContent()) || '').trim());
   }
-  await expect(page.locator('#login')).toBeHidden();
+  await expect(page.locator('#screen-login')).toBeHidden();
   await shellUp();
 }
 

@@ -3,7 +3,7 @@
   "area": "A-AUTH",
   "areaTitle": "Access and session",
   "code": "A-AUTH-01.R1",
-  "hook": "`#login-user`, `#login-pass`, `[data-testid=auth-submit]`",
+  "hook": "`[data-testid=login-user]`, `[data-testid=login-pass]`, `[data-testid=auth-submit]`",
   "call": "`signIn()` → `auth.signInWithPassword`",
   "readback": "`profiles.username`; session user id"
  },
@@ -11,9 +11,9 @@
   "area": "A-AUTH",
   "areaTitle": "Access and session",
   "code": "A-AUTH-01.R2",
-  "hook": "`#login-pass`, `[data-testid=auth-eye]`",
+  "hook": "`[data-testid=login-pass]`, `[data-testid=auth-eye]`",
   "call": "`togglePass()`",
-  "readback": "`#login-pass` attribute `type` flips password/text"
+  "readback": "`[data-testid=login-pass]` attribute `type` flips password/text"
  },
  {
   "area": "A-AUTH",
@@ -2302,7 +2302,7 @@
   "area": "O-FREE",
   "areaTitle": "Freelancers",
   "code": "O-FREE-06.R1",
-  "hook": "`[data-testid=free-save]`, then `#login-user` with that phone",
+  "hook": "`[data-testid=free-save]`, then `[data-testid=login-user]` with that phone",
   "call": "`saveFreelancer()`; sign-in attempt",
   "readback": "no `profiles` row and no auth user for a freelancer; sign-in refused"
  },

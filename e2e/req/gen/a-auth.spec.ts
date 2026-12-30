@@ -16,8 +16,8 @@ const ROWS = [
   "code": "A-AUTH-01.R1",
   "kind": "happy",
   "hook": [
-   "#login-user",
-   "#login-pass",
+   "[data-testid=login-user]",
+   "[data-testid=login-pass]",
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
@@ -33,8 +33,8 @@ const ROWS = [
   "code": "A-AUTH-01.R1",
   "kind": "boundary",
   "hook": [
-   "#login-user",
-   "#login-pass",
+   "[data-testid=login-user]",
+   "[data-testid=login-pass]",
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
@@ -46,8 +46,8 @@ const ROWS = [
   "code": "A-AUTH-01.R1",
   "kind": "refusal",
   "hook": [
-   "#login-user",
-   "#login-pass",
+   "[data-testid=login-user]",
+   "[data-testid=login-pass]",
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
@@ -59,8 +59,8 @@ const ROWS = [
   "code": "A-AUTH-01.R1",
   "kind": "read-back",
   "hook": [
-   "#login-user",
-   "#login-pass",
+   "[data-testid=login-user]",
+   "[data-testid=login-pass]",
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
@@ -76,8 +76,8 @@ const ROWS = [
   "code": "A-AUTH-01.R1",
   "kind": "second-role",
   "hook": [
-   "#login-user",
-   "#login-pass",
+   "[data-testid=login-user]",
+   "[data-testid=login-pass]",
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
@@ -89,8 +89,8 @@ const ROWS = [
   "code": "A-AUTH-01.R1",
   "kind": "idempotence",
   "hook": [
-   "#login-user",
-   "#login-pass",
+   "[data-testid=login-user]",
+   "[data-testid=login-pass]",
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
@@ -102,19 +102,19 @@ const ROWS = [
   "code": "A-AUTH-01.R2",
   "kind": "happy",
   "hook": [
-   "#login-pass",
+   "[data-testid=login-pass]",
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `#login-pass` attribute `type` flips password/text",
+  "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text",
   "setup": null
  },
  {
   "code": "A-AUTH-01.R2",
   "kind": "boundary",
   "hook": [
-   "#login-pass",
+   "[data-testid=login-pass]",
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
@@ -126,7 +126,7 @@ const ROWS = [
   "code": "A-AUTH-01.R2",
   "kind": "refusal",
   "hook": [
-   "#login-pass",
+   "[data-testid=login-pass]",
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
@@ -138,19 +138,19 @@ const ROWS = [
   "code": "A-AUTH-01.R2",
   "kind": "read-back",
   "hook": [
-   "#login-pass",
+   "[data-testid=login-pass]",
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `#login-pass` attribute `type` flips password/text",
+  "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text",
   "setup": null
  },
  {
   "code": "A-AUTH-01.R2",
   "kind": "second-role",
   "hook": [
-   "#login-pass",
+   "[data-testid=login-pass]",
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
@@ -162,7 +162,7 @@ const ROWS = [
   "code": "A-AUTH-01.R2",
   "kind": "idempotence",
   "hook": [
-   "#login-pass",
+   "[data-testid=login-pass]",
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
@@ -778,7 +778,7 @@ const ROWS = [
   ],
   "call": "`boot()` with an unreadable token",
   "rb": null,
-  "skip": "hook not in the build: #login-card",
+  "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
   "setup": null
  },
  {
@@ -789,7 +789,7 @@ const ROWS = [
   ],
   "call": "`boot()` with an unreadable token",
   "rb": null,
-  "skip": "hook not in the build: #login-card",
+  "skip": "the hook names no boundary value for A-AUTH-07.R2",
   "setup": null
  },
  {
@@ -800,7 +800,7 @@ const ROWS = [
   ],
   "call": "`boot()` with an unreadable token",
   "rb": null,
-  "skip": "hook not in the build: #login-card",
+  "skip": "the hook names no refusal path for A-AUTH-07.R2",
   "setup": null
  },
  {
@@ -811,7 +811,7 @@ const ROWS = [
   ],
   "call": "`boot()` with an unreadable token",
   "rb": null,
-  "skip": "hook not in the build: #login-card",
+  "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
   "setup": null
  },
  {
@@ -822,7 +822,7 @@ const ROWS = [
   ],
   "call": "`boot()` with an unreadable token",
   "rb": null,
-  "skip": "hook not in the build: #login-card",
+  "skip": "the hook names no second role for A-AUTH-07.R2",
   "setup": null
  },
  {
@@ -833,7 +833,7 @@ const ROWS = [
   ],
   "call": "`boot()` with an unreadable token",
   "rb": null,
-  "skip": "hook not in the build: #login-card",
+  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R2",
   "setup": null
  },
  {

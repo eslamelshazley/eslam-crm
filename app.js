@@ -5259,7 +5259,7 @@ async function drawLeadsAdminMeet(body) {
     </tr>`;
   }).join('');
 
-  body.innerHTML = `<div class="card">
+  body.innerHTML = `<div class="card" data-sub="meeting">
     <h2>الميتنج</h2>
     <p class="muted">ميتنجات الفريق من آخر أسبوعين والجاي، مرتبة بالميعاد.</p>
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج</div></div>

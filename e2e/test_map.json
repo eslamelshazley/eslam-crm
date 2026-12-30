@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:25:55.825Z",
+  "generated_at": "2026-12-30T20:27:09.098Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -51,11 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 190
+        "requirements": 187
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 65
+        "requirements": 68
       },
       {
         "reason": "named query not in the hook layer",
@@ -1790,48 +1790,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-06.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=install-row]",
+          "skip": "the read back is prose, not a machine-checkable read: element hidden after the event; hidden on unsupported browsers",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-06.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=install-row]",
+          "skip": "the hook names no boundary value for A-SHELL-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-06.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=install-row]",
+          "skip": "the hook names no refusal path for A-SHELL-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-06.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=install-row]",
+          "skip": "the read back is prose, not a machine-checkable read: element hidden after the event; hidden on unsupported browsers",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-06.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=install-row]",
+          "skip": "the hook names no second role for A-SHELL-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-06.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=install-row]",
+          "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-06.R1",
           "source": "generated"
         }
       ]
@@ -1961,42 +1961,42 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=screen-crash]",
+          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=screen-crash]",
+          "skip": "the hook names no boundary value for A-SHELL-08.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=screen-crash]",
+          "skip": "the hook names no refusal path for A-SHELL-08.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=screen-crash]",
+          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=screen-crash]",
+          "skip": "the hook names no second role for A-SHELL-08.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=screen-crash]",
+          "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-08.R1",
           "source": "generated"
         },
         {
@@ -2265,48 +2265,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=cal-day]",
+          "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=cal-day]",
+          "skip": "the hook names no boundary value for A-SHELL-10.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=cal-day]",
+          "skip": "the hook names no refusal path for A-SHELL-10.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=cal-day]",
+          "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=cal-day]",
+          "skip": "the hook names no second role for A-SHELL-10.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=cal-day]",
+          "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-10.R1",
           "source": "generated"
         }
       ]
@@ -2388,42 +2388,42 @@
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=box]",
+          "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=box]",
+          "skip": "the hook names no boundary value for A-UI-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=box]",
+          "skip": "the hook names no refusal path for A-UI-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=box]",
+          "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=box]",
+          "skip": "the hook names no second role for A-UI-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=box]",
+          "skip": "the hook does not say what a second identical action should leave behind for A-UI-02.R1",
           "source": "generated"
         },
         {
@@ -2678,48 +2678,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=box-title]",
+          "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=box-title]",
+          "skip": "the hook names no boundary value for A-UI-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=box-title]",
+          "skip": "the hook names no refusal path for A-UI-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=box-title]",
+          "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=box-title]",
+          "skip": "the hook names no second role for A-UI-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=box-title]",
+          "skip": "the hook does not say what a second identical action should leave behind for A-UI-06.R1",
           "source": "generated"
         }
       ]
@@ -20813,109 +20813,109 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-06.R1 · happy · recorded gap",
       "requirement": "A-SHELL-06.R1",
-      "skip": "hook not in the build: [data-testid=install-row]"
+      "skip": "the read back is prose, not a machine-checkable read: element hidden after the event; hidden on unsupported browsers"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-06.R1 · boundary · recorded gap",
       "requirement": "A-SHELL-06.R1",
-      "skip": "hook not in the build: [data-testid=install-row]"
+      "skip": "the hook names no boundary value for A-SHELL-06.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-06.R1 · refusal · recorded gap",
       "requirement": "A-SHELL-06.R1",
-      "skip": "hook not in the build: [data-testid=install-row]"
+      "skip": "the hook names no refusal path for A-SHELL-06.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-06.R1 · read-back · recorded gap",
       "requirement": "A-SHELL-06.R1",
-      "skip": "hook not in the build: [data-testid=install-row]"
+      "skip": "the read back is prose, not a machine-checkable read: element hidden after the event; hidden on unsupported browsers"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-06.R1 · second-role · recorded gap",
       "requirement": "A-SHELL-06.R1",
-      "skip": "hook not in the build: [data-testid=install-row]"
+      "skip": "the hook names no second role for A-SHELL-06.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-06.R1 · idempotence · recorded gap",
       "requirement": "A-SHELL-06.R1",
-      "skip": "hook not in the build: [data-testid=install-row]"
+      "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-06.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · happy · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "hook not in the build: [data-testid=screen-crash]"
+      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · boundary · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "hook not in the build: [data-testid=screen-crash]"
+      "skip": "the hook names no boundary value for A-SHELL-08.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · refusal · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "hook not in the build: [data-testid=screen-crash]"
+      "skip": "the hook names no refusal path for A-SHELL-08.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · read-back · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "hook not in the build: [data-testid=screen-crash]"
+      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · second-role · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "hook not in the build: [data-testid=screen-crash]"
+      "skip": "the hook names no second role for A-SHELL-08.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · idempotence · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "hook not in the build: [data-testid=screen-crash]"
+      "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-08.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · happy · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "hook not in the build: [data-testid=cal-day]"
+      "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · boundary · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "hook not in the build: [data-testid=cal-day]"
+      "skip": "the hook names no boundary value for A-SHELL-10.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · refusal · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "hook not in the build: [data-testid=cal-day]"
+      "skip": "the hook names no refusal path for A-SHELL-10.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · read-back · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "hook not in the build: [data-testid=cal-day]"
+      "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · second-role · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "hook not in the build: [data-testid=cal-day]"
+      "skip": "the hook names no second role for A-SHELL-10.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · idempotence · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "hook not in the build: [data-testid=cal-day]"
+      "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-10.R1"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -21245,37 +21245,37 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-02.R1 · happy · recorded gap",
       "requirement": "A-UI-02.R1",
-      "skip": "hook not in the build: [data-testid=box]"
+      "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-02.R1 · boundary · recorded gap",
       "requirement": "A-UI-02.R1",
-      "skip": "hook not in the build: [data-testid=box]"
+      "skip": "the hook names no boundary value for A-UI-02.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-02.R1 · refusal · recorded gap",
       "requirement": "A-UI-02.R1",
-      "skip": "hook not in the build: [data-testid=box]"
+      "skip": "the hook names no refusal path for A-UI-02.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-02.R1 · read-back · recorded gap",
       "requirement": "A-UI-02.R1",
-      "skip": "hook not in the build: [data-testid=box]"
+      "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-02.R1 · second-role · recorded gap",
       "requirement": "A-UI-02.R1",
-      "skip": "hook not in the build: [data-testid=box]"
+      "skip": "the hook names no second role for A-UI-02.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-02.R1 · idempotence · recorded gap",
       "requirement": "A-UI-02.R1",
-      "skip": "hook not in the build: [data-testid=box]"
+      "skip": "the hook does not say what a second identical action should leave behind for A-UI-02.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -21353,37 +21353,37 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · happy · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "hook not in the build: [data-testid=box-title]"
+      "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · boundary · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "hook not in the build: [data-testid=box-title]"
+      "skip": "the hook names no boundary value for A-UI-06.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · refusal · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "hook not in the build: [data-testid=box-title]"
+      "skip": "the hook names no refusal path for A-UI-06.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · read-back · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "hook not in the build: [data-testid=box-title]"
+      "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · second-role · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "hook not in the build: [data-testid=box-title]"
+      "skip": "the hook names no second role for A-UI-06.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · idempotence · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "hook not in the build: [data-testid=box-title]"
+      "skip": "the hook does not say what a second identical action should leave behind for A-UI-06.R1"
     },
     {
       "file": "req/gen/a-ui.spec.ts",

@@ -488,7 +488,7 @@ const ROWS = [
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=install-row]",
+  "skip": "the read back is prose, not a machine-checkable read: element hidden after the event; hidden on unsupported browsers",
   "setup": null
  },
  {
@@ -499,7 +499,7 @@ const ROWS = [
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=install-row]",
+  "skip": "the hook names no boundary value for A-SHELL-06.R1",
   "setup": null
  },
  {
@@ -510,7 +510,7 @@ const ROWS = [
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=install-row]",
+  "skip": "the hook names no refusal path for A-SHELL-06.R1",
   "setup": null
  },
  {
@@ -521,7 +521,7 @@ const ROWS = [
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=install-row]",
+  "skip": "the read back is prose, not a machine-checkable read: element hidden after the event; hidden on unsupported browsers",
   "setup": null
  },
  {
@@ -532,7 +532,7 @@ const ROWS = [
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=install-row]",
+  "skip": "the hook names no second role for A-SHELL-06.R1",
   "setup": null
  },
  {
@@ -543,7 +543,7 @@ const ROWS = [
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=install-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-06.R1",
   "setup": null
  },
  {
@@ -554,7 +554,7 @@ const ROWS = [
   ],
   "call": "`test_throw()` inside a screen",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
   "setup": null
  },
  {
@@ -565,7 +565,7 @@ const ROWS = [
   ],
   "call": "`test_throw()` inside a screen",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "skip": "the hook names no boundary value for A-SHELL-08.R1",
   "setup": null
  },
  {
@@ -576,7 +576,7 @@ const ROWS = [
   ],
   "call": "`test_throw()` inside a screen",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "skip": "the hook names no refusal path for A-SHELL-08.R1",
   "setup": null
  },
  {
@@ -587,7 +587,7 @@ const ROWS = [
   ],
   "call": "`test_throw()` inside a screen",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
   "setup": null
  },
  {
@@ -598,7 +598,7 @@ const ROWS = [
   ],
   "call": "`test_throw()` inside a screen",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "skip": "the hook names no second role for A-SHELL-08.R1",
   "setup": null
  },
  {
@@ -609,7 +609,7 @@ const ROWS = [
   ],
   "call": "`test_throw()` inside a screen",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=screen-crash]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-08.R1",
   "setup": null
  },
  {
@@ -620,7 +620,7 @@ const ROWS = [
   ],
   "call": "`cairoDay(iso)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-day]",
+  "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
   "setup": null
  },
  {
@@ -631,7 +631,7 @@ const ROWS = [
   ],
   "call": "`cairoDay(iso)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-day]",
+  "skip": "the hook names no boundary value for A-SHELL-10.R1",
   "setup": null
  },
  {
@@ -642,7 +642,7 @@ const ROWS = [
   ],
   "call": "`cairoDay(iso)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-day]",
+  "skip": "the hook names no refusal path for A-SHELL-10.R1",
   "setup": null
  },
  {
@@ -653,7 +653,7 @@ const ROWS = [
   ],
   "call": "`cairoDay(iso)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-day]",
+  "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
   "setup": null
  },
  {
@@ -664,7 +664,7 @@ const ROWS = [
   ],
   "call": "`cairoDay(iso)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-day]",
+  "skip": "the hook names no second role for A-SHELL-10.R1",
   "setup": null
  },
  {
@@ -675,7 +675,7 @@ const ROWS = [
   ],
   "call": "`cairoDay(iso)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-day]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-10.R1",
   "setup": null
  },
  {

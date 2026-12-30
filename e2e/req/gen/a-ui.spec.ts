@@ -86,7 +86,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box]",
+  "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null
  },
  {
@@ -97,7 +97,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box]",
+  "skip": "the hook names no boundary value for A-UI-02.R1",
   "setup": null
  },
  {
@@ -108,7 +108,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box]",
+  "skip": "the hook names no refusal path for A-UI-02.R1",
   "setup": null
  },
  {
@@ -119,7 +119,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box]",
+  "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null
  },
  {
@@ -130,7 +130,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box]",
+  "skip": "the hook names no second role for A-UI-02.R1",
   "setup": null
  },
  {
@@ -141,7 +141,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-UI-02.R1",
   "setup": null
  },
  {
@@ -284,7 +284,7 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box-title]",
+  "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null
  },
  {
@@ -295,7 +295,7 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box-title]",
+  "skip": "the hook names no boundary value for A-UI-06.R1",
   "setup": null
  },
  {
@@ -306,7 +306,7 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box-title]",
+  "skip": "the hook names no refusal path for A-UI-06.R1",
   "setup": null
  },
  {
@@ -317,7 +317,7 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box-title]",
+  "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null
  },
  {
@@ -328,7 +328,7 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box-title]",
+  "skip": "the hook names no second role for A-UI-06.R1",
   "setup": null
  },
  {
@@ -339,7 +339,7 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=box-title]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-UI-06.R1",
   "setup": null
  },
  {

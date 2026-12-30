@@ -611,7 +611,8 @@ async function runSearch(v) {
   const box = document.getElementById('q-res');
   if (!box) return;
   const safe = String(v).replace(/[%,()]/g, ' ').trim();
-  if (!safe) return;
+  /* A-SHELL-01.R1: the search reads leads from two characters, not from the first */
+  if (safe.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
   box.innerHTML = '<div class="q-item q-muted">…</div>';
   const { data, error } = await sb.from('leads')

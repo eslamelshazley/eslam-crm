@@ -1,6 +1,13 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "روح لصفحة الليدز": "Go to the leads page",
+    "محمد عبد الله": "Mohamed Abdallah",
+    "حملة ديسمبر — بالم هيلز": "December campaign — Palm Hills",
+    "01000000001, محمد, بالم هيلز": "01000000001, Mohamed, Palm Hills",
+    "اكتب هنا الشرح، الأسعار، ملاحظات المطور...": "Write the description, prices and developer notes here...",
+    "اكتوبر": "October",
+    "إخفاء": "Hide",
     "مفيش ليدز هنا. أي ليد تحط حالته \"اهتمام مستقبلي\" هيظهر في التاب ده ويفضل معاك حتى لو مفيش سحبة مفتوحة.": "No leads here yet. Any lead you set to \"future interest\" shows in this tab and stays with you even with no open batch.",
     "(مكالمات فيها رد)": "(active calls)",
     "(مكالمات)": "(calls)",

@@ -881,8 +881,8 @@
       "newlyAdded": null,
       "currentTest": "03-batch (added client appears)",
       "currentTestFile": "tests/03-batch.spec.ts",
-      "must": "Union the open batch's leads with every lead owned by the seller, newest first, 300 at a time with a control that loads the rest.",
-      "accept": "A lead added by hand shows in the batch tab with no open batch, and a seller holding more than 300 owned leads can page to the rest."
+      "must": "Union the open batch's leads with the seller's own leads that have no result yet, newest first, 300 at a time with a control that loads the rest. A lead that reached follow-up, meeting commitment or future interest appears only in its own tab and not in the batch.",
+      "accept": "A lead added by hand with no result shows in the batch tab, a lead saved as follow-up, meeting or future interest is absent from the batch tab and present in its own tab, and a seller holding more than 300 owned leads can page to the rest."
     },
     {
       "id": "S-PIPE-04.R2",

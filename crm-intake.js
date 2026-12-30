@@ -426,7 +426,7 @@
       '<div id="ci-imp-sheets"></div>' +
       '<p class="muted" id="ci-imp-info" hidden></p>' +
       '<label for="ci-imp-text">' + T('أو الصق السطور هنا') + '</label>' +
-      '<textarea id="ci-imp-text" rows="4" placeholder="اسم, 01000000000, بالم هيلز, ملاك"></textarea>' +
+      '<textarea id="ci-imp-text" rows="4" data-f="paste" placeholder="اسم, 01000000000, بالم هيلز, ملاك"></textarea>' +
       '<div id="ci-map" data-t="mapping"></div>' +
       '<div class="actions">' +
         '<button class="primary" type="button" id="ci-imp-go" data-testid="intake-import">' + T('استورد') + '</button>' +

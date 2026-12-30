@@ -830,9 +830,12 @@ function rail(items, active) {
 function shell(active, paneHtml, which) {
   setTimeout(() => { markReqBadge(); markBcastBadge(); }, 40);
   const nav = isLeadKey(active) ? `<div class="card leads-nav" id="leads-nav">${leadsNavInner(active)}</div>` : '';
-  const tabs = which === 'owner'
-    ? ((me && me.role_code === 'head_of_sales') ? HOS_TABS : OWNER_TABS)
-    : ((me && me.role_code === 'team_lead') ? TL_TABS : SELLER_TABS);
+  /* A team lead paints inside the owner shell but owns the ten-tab management rail, not the
+     owner's sixteen: the role decides the list, the shell only decides where it paints. */
+  const tabs = (me && me.role_code === 'team_lead' && which === 'owner') ? TL_TABS
+    : which === 'owner'
+      ? ((me && me.role_code === 'head_of_sales') ? HOS_TABS : OWNER_TABS)
+      : ((me && me.role_code === 'team_lead') ? TL_TABS : SELLER_TABS);
   return `<div class="shell">${rail(tabs, active)}<div class="pane"><div class="panel">${nav}${paneHtml}</div></div></div>`;
 }
 
@@ -1625,6 +1628,33 @@ async function pullBatch() {
     if (window.CRM_OPS) window.CRM_OPS.fault('pull', error.message, { screen: 'pipeline', code: (error.code || '') }, 'fault');
     return;
   }
+  /* LLD-1082 / S-LEAD-14.R2: the pool must never hand a blocked lead to a seller. The
+     pool's own conditions are unowned, not DND, not a QA row, and its cooling clock past
+     (the same three the pool figure above reads), but the hand-out itself is pull_batch and
+     it takes no filter from here. So the guard sits at the boundary: whatever the pull
+     returned is read back, and any lead that is blocked goes back to the pool at once and
+     the seller is told. assumption: blocked is is_dnc, the flag the DND chip and the pool
+     filter both use, because the rule does not name the column. */
+  let blockedOut = 0;
+  try {
+    if (me && me.id) {
+      const { data: ob } = await sb.from('batches').select('id').eq('seller_id', me.id).eq('status', 'open').maybeSingle();
+      if (ob && ob.id) {
+        const { data: links } = await sb.from('batch_leads').select('lead_id').eq('batch_id', ob.id).is('closed_at', null);
+        const lids = (links || []).map((x) => x.lead_id).filter(Boolean);
+        if (lids.length) {
+          const { data: lds } = await sb.from('leads').select('id, is_dnc').in('id', lids).eq('is_dnc', true);
+          const bad = (lds || []).map((x) => x.id);
+          if (bad.length) {
+            const { data: back } = await sb.rpc('crm_return_to_pool', { p_leads: bad });
+            blockedOut = (back && back.returned) || bad.length;
+            if (window.CRM_OPS) window.CRM_OPS.fault('pull', 'blocked lead in pull', { screen: 'pipeline', count: blockedOut, code: 'pool_blocked' }, 'fault');
+          }
+        }
+      }
+    }
+  } catch (_) { /* the pull itself succeeded; the guard is best effort */ }
+  if (blockedOut) toast(tr('err.pool_blocked') + ' (' + blockedOut + ')', true);
   toast('تمام، السحبة نزلت');
   await renderSeller();
 }
@@ -7740,27 +7770,13 @@ async function renderOwnerBody(opts) {
   }
 }
 
-async function drawKpi(body) {
-  const range = ownerState.kpiRange || '7d';
-  const localDay = (d) => {
-    const x = new Date(d);
-    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-  };
-  const fromVal = ownerState.kpiFrom || localDay(Date.now());
-  const toVal = ownerState.kpiTo || fromVal;
-  let since = null;
-  let until = null;
-  if (range === 'today') {
-    const d = new Date(); d.setHours(0, 0, 0, 0); since = d.toISOString();
-  } else if (range === '7d') {
-    since = daysAgo(7);
-  } else if (range === '30d') {
-    since = daysAgo(30);
-  } else {
-    since = new Date(fromVal + 'T00:00:00').toISOString();
-    until = new Date(toVal + 'T23:59:59.999').toISOString();
-  }
-
+/* LLD-806 / LLD-1186: the KPI table's metric definitions in one place. The table, its total
+   row and the comparison all read this function, so a figure means the same thing on both
+   sides of a compare. Every figure is the same one the table has always shown: سحبات = the
+   batches opened in the window, ليد = the distinct leads pulled in them, رد = distinct leads
+   that answered, فولو = leads with a callback, ميتنج = leads that reached a meeting, and the
+   green/red split behind the answer figure. */
+async function kpiCompute(since, until) {
   let bq = sb.from('batches').select('id, seller_id, size, status, opened_at').gte('opened_at', since);
   let aq = sb.from('attempts').select('seller_id, lead_id, outcome').is('voided_at', null).gte('attempted_at', since);
   if (until) { bq = bq.lte('opened_at', until); aq = aq.lte('attempted_at', until); }
@@ -7846,6 +7862,109 @@ async function drawKpi(body) {
     };
   };
 
+  const out = new Map();
+  pulledOf.forEach((_, sid) => out.set(sid, stat(sid)));
+  batchesOf.forEach((_, sid) => { if (!out.has(sid)) out.set(sid, stat(sid)); });
+  return out;
+}
+
+/* LLD-1186 / LLD-806: one comparison surface. Two windows, each with its own scope — all
+   sellers, one team, or one seller — and both sides read kpiCompute, the same definitions the
+   table above uses, so a figure means the same thing in column A and column B. assumption:
+   a team is the sellers whose team_lead_id is that team lead, the same membership the data
+   screen uses for a team lead, because the rule names teams and app.js holds no team table. */
+const cmpState = { aFrom: '', aTo: '', bFrom: '', bTo: '', scopeA: 'all', scopeB: 'all' };
+function cmpDay(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function cmpDefaults() {
+  if (cmpState.aFrom) return;
+  const today = new Date();
+  const bTo = new Date(today.getTime() - 30 * 86400000);
+  const bFrom = new Date(today.getTime() - 59 * 86400000);
+  const aTo = new Date(today.getTime() - 31 * 86400000);
+  const aFrom = new Date(today.getTime() - 60 * 86400000);
+  cmpState.aFrom = cmpDay(aFrom); cmpState.aTo = cmpDay(aTo);
+  cmpState.bFrom = cmpDay(bFrom); cmpState.bTo = cmpDay(bTo);
+}
+function cmpScopeOptions(cur) {
+  const T = (x) => (window.crmTr ? window.crmTr(x) : x);
+  const all = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  const teams = all.filter((s) => s.role_code === 'team_lead');
+  const out = ['<option value="all"' + (cur === 'all' ? ' selected' : '') + '>' + T('كل البياعين') + '</option>'];
+  teams.forEach((t) => {
+    const v = 'team:' + t.id;
+    out.push('<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + T('تيم') + ' · ' + esc(t.full_name || t.username || '') + '</option>');
+  });
+  all.filter((s) => s.role_code !== 'team_lead').forEach((s) => {
+    out.push('<option value="' + s.id + '"' + (cur === s.id ? ' selected' : '') + '>' + esc(s.full_name || s.username || '') + '</option>');
+  });
+  return out.join('');
+}
+function cmpSellerIds(scope) {
+  const all = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  if (!scope || scope === 'all') return null;
+  if (scope.indexOf('team:') === 0) {
+    const tl = scope.slice(5);
+    return all.filter((s) => s.team_lead_id === tl || s.id === tl).map((s) => s.id);
+  }
+  return [scope];
+}
+function cmpSum(perSeller, ids) {
+  const zero = { batches: 0, pulled: 0, answered: 0, noAnswer: 0, meets: 0, follow: 0, green: 0, red: 0, notCalled: 0 };
+  const out = Object.assign({}, zero);
+  perSeller.forEach((v, sid) => {
+    if (ids && ids.indexOf(sid) === -1) return;
+    Object.keys(zero).forEach((k) => { out[k] += v[k]; });
+  });
+  return out;
+}
+async function runCompare() {
+  const out = $('cmp-out');
+  if (!out) return;
+  const T = (x) => (window.crmTr ? window.crmTr(x) : x);
+  out.innerHTML = '<p class="muted">' + T('بيقارن…') + '</p>';
+  const win = (f, t) => ({ since: new Date(f + 'T00:00:00').toISOString(), until: new Date(t + 'T23:59:59.999').toISOString() });
+  const A = win(cmpState.aFrom, cmpState.aTo);
+  const B = win(cmpState.bFrom, cmpState.bTo);
+  const [pa, pb] = await Promise.all([kpiCompute(A.since, A.until), kpiCompute(B.since, B.until)]);
+  const va = cmpSum(pa, cmpSellerIds(cmpState.scopeA));
+  const vb = cmpSum(pb, cmpSellerIds(cmpState.scopeB));
+  const rows = [['سحبات', 'batches'], ['ليد', 'pulled'], ['رد', 'answered'], ['فولو', 'follow'], ['ميتنج', 'meets']];
+  const delta = (n) => (n > 0 ? '+' + n : String(n));
+  out.innerHTML = '<table class="ktable kpi2" data-testid="compare-table"><thead><tr><th>' +
+    T('الرقم') + '</th><th>A</th><th>B</th><th>' + T('الفرق') + '</th></tr></thead><tbody>' +
+    rows.map(([lbl, k]) => '<tr><td class="kname">' + T(lbl) + '</td><td class="num"><b>' + va[k] +
+      '</b></td><td class="num"><b>' + vb[k] + '</b></td><td class="num">' + delta(vb[k] - va[k]) + '</td></tr>').join('') +
+    '</tbody></table>';
+}
+
+async function drawKpi(body) {
+  cmpDefaults();
+  /* the compare card's labels go through tr(), so drawKpi needs the same helper the other
+     screens use */
+  const T = (x) => (window.crmTr ? window.crmTr(x) : x);
+  const range = ownerState.kpiRange || '7d';
+  const localDay = (d) => {
+    const x = new Date(d);
+    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  };
+  const fromVal = ownerState.kpiFrom || localDay(Date.now());
+  const toVal = ownerState.kpiTo || fromVal;
+  let since = null;
+  let until = null;
+  if (range === 'today') {
+    const d = new Date(); d.setHours(0, 0, 0, 0); since = d.toISOString();
+  } else if (range === '7d') {
+    since = daysAgo(7);
+  } else if (range === '30d') {
+    since = daysAgo(30);
+  } else {
+    since = new Date(fromVal + 'T00:00:00').toISOString();
+    until = new Date(toVal + 'T23:59:59.999').toISOString();
+  }
+
+  const perSeller = await kpiCompute(since, until);
+  const zeroStat = { batches: 0, pulled: 0, answered: 0, noAnswer: 0, meets: 0, follow: 0, green: 0, red: 0, notCalled: 0 };
+  const stat = (sid) => perSeller.get(sid) || zeroStat;
   const sellers = ownerState.sellers.filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
   const sel = ownerState.kpiSeller || 'all';
   const shown = sellers.filter((s) => sel === 'all' || s.id === sel);
@@ -7925,6 +8044,23 @@ async function drawKpi(body) {
         </table>
       </div>
       <p class="muted">أعداد مش نسب. سحبات = السحبات اللي اتفتحت في الفترة، ليد = عدد الليدز المختلفة اللي نزلت فيها (الليد اللي اتسحب أكتر من مرة بيتحسب مرة واحدة، عشان كده 7 سحبات مش معناها 70 ليد). رد (مكالمات فيها رد) = عدد العملاء اللي ردّوا فعلاً مهما كانت الإجابة. فولو = اللي عليهم ميعاد متابعة. ميتنج = اللي دخلوا ميتنج. الشريط جنب الرد: الأحمر رد ومفيش وراه فولو ولا ميتنج ولا اهتمام مستقبلي، والأخضر وراه واحد منهم.</p>
+    </div>
+
+    <div class="card" id="kpi-compare-card">
+      <h2>${T('قارن فترتين')}</h2>
+      <p class="muted">${T('فترتين أو تيمين أو بياعين جنب بعض، بنفس تعريفات الأرقام اللي فوق.')}</p>
+      <div class="kdates">
+        <label>${T('أ من')}<input type="date" id="cmp-a-from" value="${cmpState.aFrom}"></label>
+        <label>${T('أ لـ')}<input type="date" id="cmp-a-to" value="${cmpState.aTo}"></label>
+        <label>${T('ب من')}<input type="date" id="cmp-b-from" value="${cmpState.bFrom}"></label>
+        <label>${T('ب لـ')}<input type="date" id="cmp-b-to" value="${cmpState.bTo}"></label>
+      </div>
+      <div class="kfilters">
+        <select id="cmp-scope-a" data-testid="cmp-scope-a">${cmpScopeOptions(cmpState.scopeA)}</select>
+        <select id="cmp-scope-b" data-testid="cmp-scope-b">${cmpScopeOptions(cmpState.scopeB)}</select>
+        <button class="primary" type="button" data-act="compare" id="cmp-run" data-testid="compare">${T('قارن')}</button>
+      </div>
+      <div id="cmp-out" data-testid="compare-out"></div>
     </div>`;
 
   $('kpi-range').addEventListener('change', (e) => {
@@ -7945,6 +8081,15 @@ async function drawKpi(body) {
     renderOwnerBody();
   });
   $('kpi-seller').addEventListener('change', (e) => { ownerState.kpiSeller = e.target.value; renderOwnerBody(); });
+  ['aFrom', 'aTo', 'bFrom', 'bTo'].forEach((key) => {
+    const id = 'cmp-' + (key === 'aFrom' ? 'a-from' : key === 'aTo' ? 'a-to' : key === 'bFrom' ? 'b-from' : 'b-to');
+    const el = $(id);
+    if (el) el.addEventListener('change', (e) => { cmpState[key] = e.target.value; });
+  });
+  const sa = $('cmp-scope-a'); if (sa) sa.addEventListener('change', (e) => { cmpState.scopeA = e.target.value; });
+  const sb2 = $('cmp-scope-b'); if (sb2) sb2.addEventListener('change', (e) => { cmpState.scopeB = e.target.value; });
+  const run = document.querySelector('[data-act="compare"]');
+  if (run) run.addEventListener('click', () => { runCompare(); });
 }
 
 /* ---------- الحضور والانصراف ---------- */
@@ -8290,6 +8435,10 @@ async function loadLabelsDist() {
 }
 
 async function openLabelDist(labelId, after) {
+  /* LLD-1161 / O-PIPE-05.R6-R7: routing a label is the owner's and the head of sales'
+     control. A team lead reaching this path is refused before anything is painted or
+     written, in the same err.* family as the split refusal. */
+  if (!isCompanyWide()) { toast(tr('err.split_not_yours'), true); return; }
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   const sellers = (ownerState.sellers || []).filter((x) => x.role_code !== 'owner' && x.role_code !== 'head_of_sales' && x.active !== false);
   const lbl = (ownerState.labels || []).find((x) => x.id === labelId) || { name: '' };
@@ -8377,6 +8526,7 @@ async function openLabelDist(labelId, after) {
     const m = $('dist-mode').value;
     btn.disabled = true;
     try {
+      if (!isCompanyWide()) { btn.disabled = false; return toast(tr('err.split_not_yours'), true); }
       if (m === 'share') {
         const picked = [];
         ov.querySelectorAll('[data-shs]').forEach((c) => {

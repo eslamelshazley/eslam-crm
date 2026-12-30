@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0712";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0712">
+<script>window.CRM_BUILD="20261230-0713";</script>
+<!-- 0713: the stylesheet's cache-buster is written from window.CRM_BUILD at parse time, so it
+     cannot drift from the printed build the way a typed ?v= did for two builds running. The
+     build id itself is stamped by bump-build.sh in one place. -->
+<script>document.write('<link rel="stylesheet" href="styles.css?v=' + (window.CRM_BUILD || '') + '">');</script>
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -247,6 +250,14 @@
     var reqSup = (typeof c.requirements_superseded === 'number') ? c.requirements_superseded : 0;
     var rv = (ch && ch.reverse) || {};
     var th0 = (ch && ch.test_hop) || {};
+    /* 0712: the testing sentence reads every figure from the map. The blocked count is the
+       sum of counts.blocked_by_reason[].requirements, so it cannot drift from the file the
+       way a typed "41 to 45" did; when the map carries no such list it falls back to the
+       partial count, which is what the earlier sentence was describing. */
+    var blockedN = 0;
+    if (tmc.blocked_by_reason && tmc.blocked_by_reason.length) {
+      blockedN = tmc.blocked_by_reason.reduce(function (a, r) { return a + (Number(r && r.requirements) || 0); }, 0);
+    } else if (typeof tmc.partial === 'number') { blockedN = tmc.partial; }
 
     wrap.innerHTML =
       rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', reqLive, null,
@@ -267,14 +278,12 @@
       rowHtml('4 \u00b7 Testing', 'requirements', tmc.reqs_total, null,
         'covered by a test', tmc.covered, tmc.reqs_total, (tmc.none === undefined ? null : (tmc.none + ' with no test')),
         tm ? ('re-cut to the ' + figNum(tmc.reqs_total) + ' \u00b7 ' + figNum(tmc.partial) + ' partial \u00b7 ' +
-              figNum(tmc.cases_total) + ' case rows' +
-              (th0 && th0.reverse_test_to_requirement
-                ? (': ' + figNum(th0.reverse_test_to_requirement.rows_naming_a_surviving_requirement) + ' name a surviving requirement, ' +
-                   figNum(th0.reverse_test_to_requirement.rows_naming_a_retired_id) + ' name a retired id, ' +
-                   figNum(th0.reverse_test_to_requirement.rows_naming_no_requirement) + ' name none')
-                : (', ' + figNum(tmc.cases_mapped) + ' mapped, ' + figNum(tmc.orphan_cases) + ' orphan')) +
-              ' \u00b7 covered moved 41 \u2192 45 because four children got a real row, ' +
-              'not because anything was recounted \u00b7 test_map.json, generated ' + esc(tm.generated_at || ''))
+              figNum(tmc.cases_total) + ' case rows \u00b7 ' +
+              figNum(tmc.cases_mapped) + ' mapped \u00b7 ' + figNum(tmc.orphan_cases) + ' orphan' +
+              ' \u00b7 covered ' + figNum(tmc.covered) + ' of ' + figNum(tmc.reqs_total) +
+              ' \u00b7 ' + figNum(blockedN) + ' blocked with a reason on the case' +
+              ' \u00b7 ' + figNum(tmc.none === undefined ? 0 : tmc.none) + ' with no case' +
+              ' \u00b7 test_map.json, generated ' + esc(tm.generated_at || ''))
            : 'test_map.json \u2014 not published yet') +
       revTestRow((ch && ch.test_hop) || null) +
       agreeLine(ch);

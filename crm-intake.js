@@ -1118,12 +1118,15 @@
           met100: n ? (metN / n) * 100 : null,
           sold100: n ? (soldN / n) * 100 : null
         };
-      }).sort(function (a, b) { return b.leads - a.leads; });
+      /* LLD-1239 / O-IMPORT-05.R2: two lists of the same size rank by answers, not by rows.
+         The sort is answers first and rows second, so equal-size lists fall in answer order
+         and unequal ones still read by size; the table carries data-t="source-rank". */
+      }).sort(function (a, b) { return (b.answered - a.answered) || (b.leads - a.leads); });
 
       var capped = leadsR.capped || attR.capped || meetR.capped || saleR.capped;
       var p100 = function (v) { return v === null ? '—' : (Math.round(v * 10) / 10) + '%'; };
       out.innerHTML = rows.length
-        ? '<div class="dtable-wrap"><table class="dtable" data-testid="intake-perf-table"><thead><tr>' +
+        ? '<div class="dtable-wrap"><table class="dtable" data-t="source-rank" data-testid="intake-perf-table"><thead><tr>' +
             '<th>' + T('اللستة') + '</th><th>' + T('البائع') + '</th><th>' + T('السعر') + '</th>' +
             '<th>' + T('ليدز') + '</th><th>' + T('اتصل') + '</th><th>' + T('رد') + '</th>' +
             '<th>' + T('ميتنج') + '</th><th>' + T('ميتنج اتعمل') + '</th><th>' + T('بيعات') + '</th>' +

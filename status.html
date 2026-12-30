@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0672";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0672">
+<script>window.CRM_BUILD="20261230-0673";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0673">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -23,6 +23,12 @@
   .status-when { font-size: 13px; opacity: .7; margin: 0; }
   .status-err { color: #FF8A92; font-size: 14px; margin: 12px 0 0; }
   .status-err.info { color: rgba(255, 255, 255, .6); }
+  .tr-rows { display: grid; gap: 8px; margin-top: 12px; }
+  .tr-row { border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 10px 12px; display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+  .tr-row-h { font-size: 13px; opacity: .8; min-width: 190px; }
+  .tr-pair span { font-size: 12px; opacity: .6; margin-inline-end: 6px; }
+  .tr-pair b { font-size: 18px; }
+  .tr-row-n { font-size: 12px; opacity: .6; flex-basis: 100%; }
   .tr-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
   .tr-btn { background: transparent; border: 1px solid rgba(255,255,255,.18); color: inherit; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
   .tr-btn.on { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
@@ -66,11 +72,7 @@
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
-      <div class="status-figs">
-        <div class="status-fig" id="fig-tr-total"><b>&mdash;</b><span>Requirements</span></div>
-        <div class="status-fig" id="fig-tr-hld"><b>&mdash;</b><span>Covered by the HLD</span></div>
-        <div class="status-fig" id="fig-tr-lld"><b>&mdash;</b><span>Covered by the LLD</span></div>
-      </div>
+      <div class="tr-rows" id="tr-rows-wrap"></div>
       <p class="status-err info" id="tr-note" hidden></p>
       <div id="tr-controls" hidden>
         <div class="tr-filter">
@@ -80,8 +82,8 @@
           <button type="button" class="tr-btn" data-tr="missing">Missing</button>
         </div>
         <div class="tr-wrap"><table class="tr-table"><thead><tr>
-          <th>Requirement</th><th>HLD</th><th>LLD</th><th>Status</th>
-        </tr></thead><tbody id="tr-rows"></tbody></table></div>
+          <th>Requirement</th><th>HLD</th><th>LLD</th><th>Code</th><th>Status</th>
+        </tr></thead><tbody id="tr-body"></tbody></table></div>
         <div id="tr-orphans"></div>
       </div>
     </section>
@@ -90,7 +92,7 @@
     <p class="status-err info" id="stale" hidden></p>
     <p class="status-err" id="err" hidden></p>
   </main>
-<script src="config.js?v=20261230-0672"></script>
+<script src="config.js?v=20261230-0673"></script>
 <script>
 (function () {
   var cfg = window.CRM_CONFIG || {};
@@ -101,92 +103,129 @@
 
   function fail(msg) { err.hidden = false; err.textContent = msg; }
 
-  /* 0664: التتبع بيقرا traceability.json اللي بيطلع من وكيل التصميم — الصفحة
-     بتعرض اللي في الملف زي ما هو، ومابتحسبش تغطية بنفسها عشان الرقم ما يبقاش رأي. */
-  var TR_PATHS = ['e2e/traceability.json', 'traceability.json'];
-  var trData = null;
+  /* 0673: أربع صفوف، كل صف اتجاهين. كل رقم بيتقري من ملف — الصفحة مابتحسبش
+     تغطية من دماغها، ولو ملف ناقص بتقول أي واحد. */
+  var FILES = { design: ['e2e/traceability.json','traceability.json'],
+                code: ['e2e/code_map.json','code_map.json'],
+                tests: ['e2e/test_map.json','test_map.json'] };
+  var D = { design: null, code: null, tests: null };
 
-  function trFig(id, v) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.querySelector('b').textContent = (v === null || v === undefined) ? '\u2014' : String(v);
-  }
-
-  function trRefs(v) {
-    if (!v) return '\u2014';
-    if (Array.isArray(v)) {
-      return v.map(function (x) { return (typeof x === 'string') ? x : (x && (x.section || x.ref || x.id)) || ''; }).filter(Boolean).join(', ') || '\u2014';
-    }
-    if (typeof v === 'object') return Object.keys(v).join(', ') || '\u2014';
-    return String(v);
-  }
-
-  function trPaint(status) {
-    if (!trData) return;
-    var rows = (trData.requirements || []).filter(function (r) {
-      if (status === 'all') return true;
-      return (r.status || '').toLowerCase() === status;
-    });
-    var body = document.getElementById('tr-rows');
-    if (!body) return;
-    body.innerHTML = rows.length ? rows.map(function (r) {
-      var st = (r.status || '').toLowerCase();
-      return '<tr><td dir="ltr">' + String(r.id || '') + '</td><td dir="ltr">' + trRefs(r.hld) + '</td><td dir="ltr">' + trRefs(r.lld) + '</td>' +
-        '<td class="tr-st ' + st + '">' + (st || '\u2014') + '</td></tr>';
-    }).join('') : '<tr><td colspan="4">Nothing in this bucket.</td></tr>';
-  }
-
-  function trLoad() {
-    var note = document.getElementById('tr-note');
+  function grab(paths) {
     var i = 0;
-    function tryNext() {
-      if (i >= TR_PATHS.length) {
-        if (note) { note.hidden = false; note.textContent = 'traceability.json is not published yet: the design agent has not sent it.'; }
-        return;
-      }
-      var path = TR_PATHS[i++];
-      fetch(path, { cache: 'no-store' }).then(function (r) {
+    function next() {
+      if (i >= paths.length) return Promise.resolve(null);
+      var p = paths[i++];
+      return fetch(p, { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error(String(r.status));
         return r.json();
-      }).then(function (data) {
-        trData = data || {};
-        var reqs = trData.requirements || [];
-        var hld = reqs.filter(function (r) { return (r.status || '').toLowerCase() !== 'missing' && trRefs(r.hld) !== '\u2014'; }).length;
-        var lld = reqs.filter(function (r) { return trRefs(r.lld) !== '\u2014'; }).length;
-        trFig('fig-tr-total', reqs.length || null);
-        trFig('fig-tr-hld', reqs.length ? hld : null);
-        trFig('fig-tr-lld', reqs.length ? lld : null);
-        var ctr = document.getElementById('tr-controls');
-        if (ctr) ctr.hidden = false;
-        trPaint('all');
-        var orphan = trData.orphan_sections || trData.orphans || [];
-        var ob = document.getElementById('tr-orphans');
-        if (ob) {
-          ob.innerHTML = orphan.length
-            ? '<p class="status-err info">Design sections with no requirement: ' + orphan.map(function (o) {
-                return (typeof o === 'string') ? o : (o.section || o.ref || '');
-              }).filter(Boolean).join(', ') + '</p>'
-            : '';
-        }
-        if (note) {
-          var pageBuild = window.CRM_BUILD || '';
-          if (trData.build && pageBuild && String(trData.build) !== String(pageBuild)) {
-            note.hidden = false;
-            note.textContent = 'التتبع ده من build ' + trData.build + '، مش من الحالى (' + pageBuild + ')';
-          } else { note.hidden = true; note.textContent = ''; }
-        }
-        document.querySelectorAll('[data-tr]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            document.querySelectorAll('[data-tr]').forEach(function (x) { x.classList.remove('on'); });
-            b.classList.add('on');
-            trPaint(b.getAttribute('data-tr'));
-          });
-        });
-      }).catch(function () { tryNext(); });
+      }).catch(next);
     }
-    tryNext();
+    return next();
   }
-  trLoad();
+
+  function refsOf(v) {
+    if (!v) return [];
+    if (Array.isArray(v)) return v.map(function (x) { return (typeof x === 'string') ? x : (x && (x.section || x.ref || x.id)) || ''; }).filter(Boolean);
+    if (typeof v === 'object') return Object.keys(v);
+    return [String(v)];
+  }
+  function figNum(n, d) { return (n === null || n === undefined) ? '\u2014' : String(n); }
+  function pctOf(a, b) { return (b ? Math.round((a / b) * 1000) / 10 + '%' : '\u2014'); }
+
+  function rowHtml(title, fromLabel, fromNum, toLabel, toNum, note) {
+    return '<div class="tr-row"><div class="tr-row-h">' + title + '</div>' +
+      '<div class="tr-pair"><span>' + fromLabel + '</span><b>' + figNum(fromNum) + '</b></div>' +
+      '<div class="tr-pair"><span>' + toLabel + '</span><b>' + figNum(toNum) + '</b></div>' +
+      (note ? '<div class="tr-row-n">' + note + '</div>' : '') + '</div>';
+  }
+
+  function renderRows() {
+    var wrap = document.getElementById('tr-rows-wrap');
+    if (!wrap) return;
+    var dz = D.design, cm = D.code, tm = D.tests;
+    var reqs = (dz && (dz.requirements || [])) || [];
+    var reqTotal = reqs.length || null;
+    var reqHld = reqs.filter(function (r) { return refsOf(r.hld).length > 0; }).length || null;
+    var hldSections = {};
+    reqs.forEach(function (r) { refsOf(r.hld).forEach(function (x) { hldSections[x] = 1; }); });
+    var hldCount = Object.keys(hldSections).length || null;
+    var hldOrphans = (dz && (dz.orphan_sections || dz.orphans) || []).length || 0;
+
+    var reqLld = reqs.filter(function (r) { return refsOf(r.lld).length > 0; }).length || null;
+    var lldSections = {};
+    reqs.forEach(function (r) {
+      refsOf(r.lld).forEach(function (x) {
+        var m = String(x).match(/§\s?[0-9]+(?:\.[0-9]+)*/g);
+        if (m) m.forEach(function (t) { lldSections[t.replace(/\s/g, '')] = 1; });
+        else lldSections[x] = 1;
+      });
+    });
+
+    var entries = (cm && (cm.entries || [])) || [];
+    var lldWithCode = {};
+    /* أرقام الأقسام في خريطة الكود مكتوبة كنص («LLD §5.7 Overview, §4.29»)،
+       فبنطلّع منها رموز §x.y عشان تتقارن بأقسام ملف التصميم. */
+    function secTokens(v) {
+      var out = [];
+      refsOf(v).forEach(function (s) { (String(s).match(/§\s?[0-9]+(?:\.[0-9]+)*/g) || []).forEach(function (m) { out.push(m.replace(/\s/g, '')); }); });
+      return out;
+    }
+    entries.forEach(function (e) { if (e.status !== 'missing') secTokens(e.lld).forEach(function (x) { lldWithCode[x] = 1; }); });
+    var lldTotal = Object.keys(lldSections).length || null;
+    var lldCoded = Object.keys(lldWithCode).filter(function (k) { return lldSections[k]; }).length || null;
+
+    var tReqs = (tm && (tm.requirements || tm.entries || [])) || [];
+    var tCovered = tReqs.filter(function (r) { return r && (r.cases || r.has_case || r.case_exists); }).length || null;
+
+    wrap.innerHTML =
+      rowHtml('1 · Requirements &rarr; HLD', 'Requirements', reqTotal, 'With an HLD section', reqHld,
+        dz ? (hldCount ? ('HLD sections referenced: ' + hldCount + ' · sections with no requirement: ' + hldOrphans) : null) : 'traceability.json not published yet') +
+      rowHtml('2 · HLD &rarr; LLD', 'HLD sections', hldCount, 'Reaching an LLD section', reqLld,
+        dz ? null : 'traceability.json not published yet') +
+      rowHtml('3 · LLD &rarr; code', 'LLD sections', lldTotal, 'Implemented in code', lldCoded,
+        cm ? null : 'code_map.json not published yet') +
+      rowHtml('4 · Testing &rarr; requirements', 'Requirements', reqTotal, 'With a test case', tCovered,
+        tm ? null : 'test_map.json not published yet');
+
+    var missing = [];
+    if (!dz) missing.push('traceability.json'); if (!cm) missing.push('code_map.json'); if (!tm) missing.push('test_map.json');
+    var note = document.getElementById('tr-note');
+    if (note) { note.hidden = !missing.length; note.textContent = missing.length ? ('Not published yet: ' + missing.join(', ')) : ''; }
+
+    if (reqs.length) {
+      var byId = {};
+      entries.forEach(function (e) { byId[e.id] = e; });
+      window.__trRows = reqs.map(function (r) {
+        var e = byId[r.id] || {};
+        var st = (e.status || r.status || '').toLowerCase();
+        return { id: r.id, hld: refsOf(r.hld).join(', ') || '\u2014', lld: refsOf(r.lld).join(', ') || '\u2014',
+                 code: e.code || '\u2014', status: st || 'missing' };
+      });
+      document.getElementById('tr-controls').hidden = false;
+      paintTr('all');
+      document.querySelectorAll('[data-tr]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-tr]').forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on'); paintTr(b.getAttribute('data-tr'));
+        });
+      });
+    }
+  }
+
+  function paintTr(which) {
+    var body = document.getElementById('tr-body');
+    if (!body || !window.__trRows) return;
+    var rows = window.__trRows.filter(function (r) { return which === 'all' || r.status === which; });
+    body.innerHTML = rows.length ? rows.map(function (r) {
+      return '<tr><td dir="ltr">' + r.id + '</td><td dir="ltr">' + r.hld + '</td><td dir="ltr">' + r.lld + '</td>' +
+             '<td dir="ltr">' + r.code + '</td><td class="tr-st ' + r.status + '">' + r.status + '</td></tr>';
+    }).join('') : '<tr><td colspan="5">Nothing in this bucket.</td></tr>';
+  }
+
+  Promise.all([grab(FILES.design), grab(FILES.code), grab(FILES.tests)]).then(function (res) {
+    D.design = res[0]; D.code = res[1]; D.tests = res[2];
+    renderRows();
+  });
 
   function num(v) {
     return (v === null || v === undefined || v === '') ? null : Number(v);

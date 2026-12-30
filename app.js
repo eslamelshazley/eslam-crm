@@ -5688,9 +5688,13 @@ async function drawLeadsAdminCampaign(body) {
     const dnc = new Set((blocked || []).map((x) => x.phone_e164));
     const seen = new Set();
     const clean = [];
+    /* LLD-834: count what is dropped so the report can say so */
+    let dupN = 0, blockedN = 0, badN = 0;
     parsed.forEach((r) => {
       const ph = normalizePhone(r.phone);
-      if (!ph || seen.has(ph) || have.has(ph) || dnc.has(ph)) return;
+      if (!ph) { badN++; return; }
+      if (dnc.has(ph)) { blockedN++; return; }
+      if (seen.has(ph) || have.has(ph)) { dupN++; return; }
       seen.add(ph);
       clean.push({ ...r, phone_e164: ph });
     });
@@ -5723,7 +5727,8 @@ async function drawLeadsAdminCampaign(body) {
       else if (dr2.capped) autoNote = ' (السيلز على الليبل وصلوا السقف، مستنيين في البول)';
     }
     up.disabled = false; up.textContent = 'ارفع الليدز';
-    out.textContent = `اترفع ${newIds.length} ليد على «${labelName}»${autoNote}.`;
+    const dropped = [dupN ? 'مكرر ' + dupN : '', blockedN ? 'محظور ' + blockedN : '', badN ? 'رقم غلط ' + badN : ''].filter(Boolean).join(' · ');
+    out.textContent = `اترفع ${newIds.length} ليد على «${labelName}»${autoNote}.` + (dropped ? ` اتشال ${dropped}.` : '');
     campState.sel = new Set();
     setTimeout(() => renderOwnerBody(), 900);
   });

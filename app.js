@@ -7356,14 +7356,14 @@ function drawTools(which, body) {
     });
   }
 
-  /* 0609: عدد ليدز السحبة — الهيد أوف سيلز أو المالك بس، ومكانه هنا لأن تاب الأدوات
-     هو اللي الاتنين بيشوفوه */
-  if (['head_of_sales', 'owner'].indexOf(me && me.role_code) !== -1 && body) {
+  /* 0609: عدد ليدز السحبة — المالك بس. تاب الأدوات بيشوفه الهيد أوف سيلز كمان، فالكارت
+     نفسه هو اللي بيتخبى عن اللي مش مالك. */
+  if ((me && me.role_code) === 'owner' && body) {
     const card = document.createElement('div');
     card.className = 'card';
     card.id = 'batch-size-card';
     card.innerHTML = `<h2>عدد ليدز السحبة</h2>
-      <p class="muted">السيلز بيسحب الرقم ده بالظبط، ومفيش زرار يغيّره معاه. الهيد أوف سيلز أو المالك بس اللي يعدّلوه.</p>
+      <p class="muted">السيلز بيسحب الرقم ده بالظبط، ومفيش زرار يغيّره معاه. المالك بس اللي يعدّله.</p>
       <div class="att-grid"><div><label for="bs-size">عدد الليدز في السحبة</label>
       <input id="bs-size" data-testid="set-batch-size" type="number" min="1" max="50" step="1" value="10"></div></div>
       <div class="actions"><button class="primary small" type="button" id="bs-save">حفظ العدد</button></div>`;
@@ -7381,7 +7381,7 @@ function drawTools(which, body) {
          migration, so this write could only fail. */
       const { error } = await sb.rpc('crm_settings_update', { p_patch: { batch_size: v } });
       btn.disabled = false;
-      if (error) return toast(/not_yours|refused|policy|permission|head_of_sales|الهيد/i.test(error.message || '') ? 'تغيير العدد للهيد أوف سيلز أو المالك بس' : (error.message || 'مش عارف أحفظ'), true);
+      if (error) return toast(/not_yours|refused|policy|permission|owner|المالك/i.test(error.message || '') ? 'تغيير العدد للمالك بس' : (error.message || 'مش عارف أحفظ'), true);
       toast('عدد الليدز في السحبة بقى ' + v);
     });
   }

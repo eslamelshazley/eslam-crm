@@ -1639,8 +1639,8 @@
         '<td>' + esc(l ? (l.project || '—') : '—') + '</td>' +
         '<td>' + esc(b.reason || '—') + '</td>' +
         '<td>' + esc(b.source || '—') + '</td>' +
-        '<td>' + esc(b.created_by ? nameOf(b.created_by) : '—') + '</td>' +
-        '<td>' + day(b.created_at) + '</td>' +
+        '<td>' + esc((b.blocked_by || b.created_by) ? nameOf(b.blocked_by || b.created_by) : '—') + '</td>' +
+        '<td>' + day(b.blocked_at || b.created_at) + '</td>' +
         '<td>' + esc(l ? nameOf(l.owner_id) : '—') + '</td>' +
         '<td>' + (canLift
           ? '<button class="ghost small" type="button" data-act="lift" data-cilift="' + esc(b.id || b.phone_e164) + '" data-phone="' + esc(b.phone_e164 || '') + '">' + T('شيل الحظر') + '</button>'

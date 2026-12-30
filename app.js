@@ -7986,6 +7986,7 @@ async function drawRequests(which, body) {
   };
 
   paint(`
+   <div id="screen-requests">
     <div class="card">
       <h1>الريكوستات</h1>
       <p class="muted">مين طلب بيانات صاحب وحدة، امتى، ومين وافق أو رفض.</p>

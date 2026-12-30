@@ -522,9 +522,9 @@
 
     html += card('انتظار البول', '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       tile('ليد في البول', num(F.poolWait.count), 'admin-over-pool-count') +
-      tile('أقدم ليد في البول', F.poolWait.oldest ? F.poolWait.oldest + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest') +
-      tile('محدش سحبهم', num(F.poolWait.neverPulled), 'admin-over-never-pulled') +
-      tile('محدش كلمهم', num(F.poolWait.neverCalled), 'admin-over-never-called') + '</div>');
+      tile('أقدم ليد في البول', F.poolWait.oldest ? F.poolWait.oldest + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest', '', 'pool-age') +
+      tile('محدش سحبهم', num(F.poolWait.neverPulled), 'admin-over-never-pulled', '', 'never-pulled') +
+      tile('محدش كلمهم', num(F.poolWait.neverCalled), 'admin-over-never-called', '', 'never-called') + '</div>');
 
     /* LLD-1173 / LLD-724: the five cases the design names, each a [data-case] with
        its own count, the rows it has, and its own empty state. Three of the five

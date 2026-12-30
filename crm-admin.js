@@ -648,9 +648,9 @@
     var seen = {};
     var perSeller = scopeSellers.map(function (p) {
       seen[p.id] = true;
-      var r = rows[p.id] || { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
+      var r = rows[p.id] || { calls: 0, batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
       return {
-        id: p.id, name: p.full_name || p.username || '—', batches: r.batches,
+        id: p.id, name: p.full_name || p.username || '—', calls: r.calls || 0, batches: r.batches,
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales,

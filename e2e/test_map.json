@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:49:40.750Z",
+  "generated_at": "2026-12-30T20:50:06.192Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -51,11 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 160
+        "requirements": 158
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 82
+        "requirements": 84
       },
       {
         "reason": "named query not in the hook layer",
@@ -18163,48 +18163,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no boundary value for O-FREE-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no refusal path for O-FREE-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no second role for O-FREE-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2",
           "source": "generated"
         }
       ]
@@ -18218,48 +18218,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no boundary value for O-FREE-01.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no refusal path for O-FREE-01.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no second role for O-FREE-01.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-01.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R3",
           "source": "generated"
         }
       ]
@@ -18781,42 +18781,42 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no boundary value for O-FREE-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no refusal path for O-FREE-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook names no second role for O-FREE-06.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=free-save]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-FREE-06.R1",
           "source": "generated"
         },
         {
@@ -23121,109 +23121,109 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · happy · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · boundary · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no boundary value for O-FREE-06.R1"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · refusal · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no refusal path for O-FREE-06.R1"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · read-back · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · second-role · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no second role for O-FREE-06.R1"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · idempotence · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-FREE-06.R1"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R2 · happy · recorded gap",
       "requirement": "O-FREE-01.R2",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount."
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R2 · boundary · recorded gap",
       "requirement": "O-FREE-01.R2",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no boundary value for O-FREE-01.R2"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R2 · refusal · recorded gap",
       "requirement": "O-FREE-01.R2",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no refusal path for O-FREE-01.R2"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R2 · read-back · recorded gap",
       "requirement": "O-FREE-01.R2",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount."
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R2 · second-role · recorded gap",
       "requirement": "O-FREE-01.R2",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no second role for O-FREE-01.R2"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R2 · idempotence · recorded gap",
       "requirement": "O-FREE-01.R2",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R3 · happy · recorded gap",
       "requirement": "O-FREE-01.R3",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row."
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R3 · boundary · recorded gap",
       "requirement": "O-FREE-01.R3",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no boundary value for O-FREE-01.R3"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R3 · refusal · recorded gap",
       "requirement": "O-FREE-01.R3",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no refusal path for O-FREE-01.R3"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R3 · read-back · recorded gap",
       "requirement": "O-FREE-01.R3",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row."
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R3 · second-role · recorded gap",
       "requirement": "O-FREE-01.R3",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook names no second role for O-FREE-01.R3"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-01.R3 · idempotence · recorded gap",
       "requirement": "O-FREE-01.R3",
-      "skip": "hook not in the build: [data-testid=free-save]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R3"
     },
     {
       "file": "req/gen/o-free.spec.ts",

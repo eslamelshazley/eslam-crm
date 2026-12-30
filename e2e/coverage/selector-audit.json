@@ -2,9 +2,9 @@
   "app": "/workspace/crm",
   "app_files": 19,
   "ids": 498,
-  "testids": 229,
+  "testids": 230,
   "classes": 513,
-  "checked": 4546,
+  "checked": 4528,
   "misses": [
     {
       "file": "helpers.ts",
@@ -161,18 +161,6 @@
       "line": 90,
       "selector": "hook not in the build: [data-testid=dnd-row]",
       "missing": "testid dnd-row"
-    },
-    {
-      "file": "req/gen/o-free.spec.ts",
-      "line": 85,
-      "selector": "[data-testid=free-save]",
-      "missing": "testid free-save"
-    },
-    {
-      "file": "req/gen/o-free.spec.ts",
-      "line": 90,
-      "selector": "hook not in the build: [data-testid=free-save]",
-      "missing": "testid free-save"
     },
     {
       "file": "req/gen/o-import.spec.ts",

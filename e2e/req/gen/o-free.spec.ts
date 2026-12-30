@@ -87,7 +87,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null
  },
  {
@@ -99,7 +99,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no boundary value for O-FREE-06.R1",
   "setup": null
  },
  {
@@ -111,7 +111,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no refusal path for O-FREE-06.R1",
   "setup": null
  },
  {
@@ -123,7 +123,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null
  },
  {
@@ -135,7 +135,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no second role for O-FREE-06.R1",
   "setup": null
  },
  {
@@ -147,7 +147,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-06.R1",
   "setup": null
  },
  {
@@ -159,7 +159,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount.",
   "setup": null
  },
  {
@@ -171,7 +171,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no boundary value for O-FREE-01.R2",
   "setup": null
  },
  {
@@ -183,7 +183,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no refusal path for O-FREE-01.R2",
   "setup": null
  },
  {
@@ -195,7 +195,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount.",
   "setup": null
  },
  {
@@ -207,7 +207,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no second role for O-FREE-01.R2",
   "setup": null
  },
  {
@@ -219,7 +219,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2",
   "setup": null
  },
  {
@@ -231,7 +231,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
   "setup": null
  },
  {
@@ -243,7 +243,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no boundary value for O-FREE-01.R3",
   "setup": null
  },
  {
@@ -255,7 +255,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no refusal path for O-FREE-01.R3",
   "setup": null
  },
  {
@@ -267,7 +267,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
   "setup": null
  },
  {
@@ -279,7 +279,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook names no second role for O-FREE-01.R3",
   "setup": null
  },
  {
@@ -291,7 +291,7 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=free-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R3",
   "setup": null
  },
  {

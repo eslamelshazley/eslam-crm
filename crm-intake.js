@@ -1990,7 +1990,7 @@
         (waiting.length ? '<ul class="plain">' + waiting.map(function (x) { return item(x, true); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات مستنية منك.') + '</p>') +
       '</div>' +
-      '<div class="card">' +
+      '<div class="card" data-list="mine">' +
         '<h2>' + T('طلباتي') + ' (' + mine.length + ')</h2>' +
         (mine.length ? '<ul class="plain">' + mine.map(function (x) { return item(x, false); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات طلبتها.') + '</p>') +

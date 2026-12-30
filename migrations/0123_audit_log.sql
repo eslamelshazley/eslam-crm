@@ -71,6 +71,33 @@ create index if not exists audit_dist_leads on public.audit_log
   using gin ((detail -> 'meta' -> 'leads'))
   where action = 'distribution';
 
+-- ---- who may read the distribution rows ---------------------------------------
+-- LLD-414 writes this policy as
+--   is_staff() and crm_scope_ok(((detail -> 'meta') ->> 'to_seller')::uuid)
+-- but the writer contract in LLD-697, and 0119, put the receiver in `meta.to`. A policy
+-- reading `meta.to_seller` would match no row that will ever exist, so the design's
+-- wording and its own writer disagree. The owner ruled on 2026-12-30 that the writer
+-- wins and the policy follows the data: it reads `meta.to`.
+--
+-- The policy is permissive and additive. The live `audit_read` policy (company-wide)
+-- stays exactly as it is; this one only widens a team lead's view to the distribution
+-- rows whose receiver is inside their scope. It is created only where the scope helper
+-- exists, because that helper is live and has no definition in this repository.
+alter table public.audit_log enable row level security;
+
+do $$
+begin
+  if to_regprocedure('public.crm_scope_ok(uuid)') is not null then
+    execute $p$drop policy if exists audit_read_distribution on public.audit_log$p$;
+    execute $p$create policy audit_read_distribution on public.audit_log for select to authenticated
+      using (action = 'distribution'
+             and public.is_staff()
+             and public.crm_scope_ok(nullif(detail -> 'meta' ->> 'to', '')::uuid))$p$;
+  else
+    raise notice 'crm_scope_ok(uuid) is not on this database: distribution read policy skipped';
+  end if;
+end $$;
+
 -- ---- who may touch the table directly -----------------------------------------
 -- The app reads this table itself as the signed-in user (crm-admin.js, crm-people.js
 -- select id, at, actor_id, action, entity, entity_id, detail), so the grant to
@@ -88,31 +115,22 @@ commit;
 --    its own would duplicate every move, diverge from the log the app reads, and make
 --    `crm_audit_page` and the KPI "pulled" counts (which read audit_log) miss it.
 --
--- 2. No row-level policy on the distribution rows. The design gives one in LLD-414:
---    `is_staff() and crm_scope_ok(((detail -> 'meta') ->> 'to_seller')::uuid)`. But the
---    design's own writer contract in LLD-697, and 0119, put the receiver in
---    `meta.to`, not `meta.to_seller`, so that policy as written matches no row either
---    writes. Choosing one of the two would be guessing; it is reported as an open
---    point instead. Reads are not blocked by leaving it out: crm_audit_page and
---    crm_settings_log are security definer and scope by audience inside the function.
---
--- 3. No change to how a distribution row is keyed. The design says one log row per
---    move (LLD-001) and also that a lead's history is the row whose entity_id is the
---    lead (LLD-308, LLD-639). One row for fifteen leads cannot carry fifteen entity_ids,
---    so 0119 writes entity_id = null and the ids in meta.leads. Which of the two the
---    design means is the owner's call; the readers in 0119 that join on entity_id will
---    miss these rows until it is made.
---
--- 4. No closed set of reasons. `p_reason` is plain text in the design (LLD-063, 4.24),
+-- 2. No closed set of reasons. `p_reason` is plain text in the design (4.24, LLD-063)
 --    and the distribution screen takes it from a free-text input, so a check constraint
 --    or an enum here would invent a list the design does not give and reject what the
---    screen sends today. Also reported as an open point.
+--    screen sends today. The owner ruled on 2026-12-30 that it stays free text.
+--
+-- 3. No change to how a distribution row is keyed. One log row per move (LLD-001), the
+--    lead ids in detail.meta.leads, the receiver in detail.meta.to. The 0119 readers
+--    that joined on entity_id now expand meta.leads instead (crm_kpi_seller,
+--    crm_kpi_company, crm_overview), which is the owner's ruling of the same date.
 -- ============================================================================
 
 -- reverse
 -- begin;
+--   drop policy if exists audit_read_distribution on public.audit_log;
 --   drop index if exists public.audit_dist_leads;
 --   drop index if exists public.audit_entity;
 -- commit;
 -- The table is never dropped by a reverse: it exists on the live database and carries
--- rows. The two revokes are not reversed either — anon never had access to it.
+-- rows. The revoke from anon is not reversed either: anon never had access to it.

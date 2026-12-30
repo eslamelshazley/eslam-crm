@@ -3684,7 +3684,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller.",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3695,7 +3695,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no boundary value for S-PIPE-16.R5",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3706,7 +3706,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no refusal path for S-PIPE-16.R5",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3717,7 +3717,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller.",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3728,7 +3728,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no second role for S-PIPE-16.R5",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3739,7 +3739,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R5",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3750,7 +3750,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size.",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3761,7 +3761,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no boundary value for S-PIPE-16.R6",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3772,7 +3772,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no refusal path for S-PIPE-16.R6",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3783,7 +3783,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size.",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3794,7 +3794,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no second role for S-PIPE-16.R6",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3805,7 +3805,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R6",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3816,7 +3816,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time.",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3827,7 +3827,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no boundary value for S-PIPE-16.R7",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3838,7 +3838,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no refusal path for S-PIPE-16.R7",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3849,7 +3849,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time.",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3860,7 +3860,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook names no second role for S-PIPE-16.R7",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {
@@ -3871,7 +3871,7 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
-  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R7",
+  "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
  {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:29:12.649Z",
+  "generated_at": "2026-12-30T22:35:55.520Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -28,11 +28,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 153
+        "requirements": 155
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 74
+        "requirements": 72
       },
       {
         "reason": "named query not in the hook layer",
@@ -5568,42 +5568,42 @@
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller.",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R5 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-16.R5",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-PIPE-16.R5",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller.",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R5 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-16.R5",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R5",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
@@ -5624,48 +5624,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size.",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R6 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-16.R6",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R6 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-PIPE-16.R6",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size.",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R6 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-16.R6",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R6",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         }
       ]
@@ -5679,48 +5679,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R7 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time.",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R7 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-16.R7",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R7 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-PIPE-16.R7",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R7 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time.",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R7 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-16.R7",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-16.R7 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R7",
+          "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
         }
       ]
@@ -31304,109 +31304,109 @@
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R5 · happy · recorded gap",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller."
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R5 · boundary · recorded gap",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the hook names no boundary value for S-PIPE-16.R5"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R5 · refusal · recorded gap",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the hook names no refusal path for S-PIPE-16.R5"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R5 · read-back · recorded gap",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller."
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R5 · second-role · recorded gap",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the hook names no second role for S-PIPE-16.R5"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R5 · idempotence · recorded gap",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R5"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R6 · happy · recorded gap",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size."
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R6 · boundary · recorded gap",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the hook names no boundary value for S-PIPE-16.R6"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R6 · refusal · recorded gap",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the hook names no refusal path for S-PIPE-16.R6"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R6 · read-back · recorded gap",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size."
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R6 · second-role · recorded gap",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the hook names no second role for S-PIPE-16.R6"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R6 · idempotence · recorded gap",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R6"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R7 · happy · recorded gap",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time."
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R7 · boundary · recorded gap",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the hook names no boundary value for S-PIPE-16.R7"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R7 · refusal · recorded gap",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the hook names no refusal path for S-PIPE-16.R7"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R7 · read-back · recorded gap",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time."
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R7 · second-role · recorded gap",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the hook names no second role for S-PIPE-16.R7"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-16.R7 · idempotence · recorded gap",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R7"
+      "skip": "hook not in the build: [data-testid=set-batch-size]"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",

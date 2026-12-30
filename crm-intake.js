@@ -2299,6 +2299,17 @@
     open('import');
   }, true);
 
+  /* LLD-719 / O-DND-01.R3: the data sub-tab strip carries the blocked numbers.
+     crm-freelancers.js puts the button in the strip it builds; this file owns the
+     screen, so it answers the press by painting into the same pane. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-sub="dnd"]') : null;
+    if (!b) return;
+    e.preventDefault();
+    var pane = document.querySelector('.pane .panel');
+    if (pane) renderInto(pane, 'dnd');
+  }, true);
+
   function boot() {
     loadMe().then(function () { injectTab(); });
     var pending = false;

@@ -1577,6 +1577,8 @@
       var moved = (res.data && (res.data.assigned || res.data.routed || res.data.moved || res.data.claimed)) || ids.length;
       var note = await noteMove(ids, why, 'route', to);
       st.sel = {};
+      st.loadOk = false;
+      st.loadWarn = '';
       toast(T('اتحوّل') + ' ' + moved + ' ' + T('ليد') + (note ? '' : ' · ' + T('السبب مش اتسجل')));
       renderDist(body);
     });

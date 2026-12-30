@@ -8642,7 +8642,7 @@ async function openLabelDist(labelId, after) {
       <h3>${T('التوزيع')} — ${esc(lbl.name)}</h3>
       <p class="muted">${T('أي ليد ياخد الليبل ده يتعمل فيه إيه على طول.')}</p>
       <label for="dist-mode">${T('الوضع')}</label>
-      <select id="dist-mode">
+      <select id="dist-mode" data-f="route-mode" data-testid="dist-mode">
         <option value="none" ${mode === 'none' ? 'selected' : ''}>${T('مفيش — يفضل من غير سيلز')}</option>
         <option value="seller" ${mode === 'seller' ? 'selected' : ''}>${T('سيلز معين — ينزل عليه على طول')}</option>
         <option value="route" ${mode === 'route' ? 'selected' : ''}>${T('روت بالترتيب — حسب أولويات الليبل')}</option>

@@ -1,6 +1,11 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "بنجهز شغلك…": "Getting your work ready…",
+    "بيحمّل…": "Loading…",
+    "الجلسة مش جاهزة، جرّب تاني": "The session is not ready yet, try again",
+    "مش عارف أقرا الليدز دلوقتي": "Could not read the leads right now",
+    "جرّب تاني": "Try again",
     "عمل ديل قبل كدا": "Has done a deal before",
     "ديل سابق": "Past deal",
     "أضف ديل قديم": "Add a past deal",

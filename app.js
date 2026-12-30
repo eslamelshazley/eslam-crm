@@ -4325,9 +4325,30 @@ function wireLongTerm(root, rows, reload) {
 async function drawLongTermSeller() {
   const el = $('seller');
   const paint = (html) => { el.innerHTML = shell('longterm', html, 'seller'); bindRail((k) => loadSellerTab(k)); };
+  /* 0631: the strip says this tab is the open one before anything is read. Two things went
+     wrong here: a click that landed before the session was in place threw on me.id and the
+     strip never took its active class, and a failed read painted an error card whose text
+     was empty when the error carried no message. Both are gone: the tab paints first, the
+     session is waited for, and a failure always shows a real sentence with a retry. */
+  if (!me || !me.id) {
+    paint(`<div class="card"><p class="muted">${esc(tr('بنجهز شغلك…'))}</p></div>`);
+    for (let i = 0; i < 20 && (!me || !me.id); i++) await new Promise((r) => setTimeout(r, 150));
+    if (!me || !me.id) {
+      paint(`<div class="card"><p class="msg err">${esc(tr('الجلسة مش جاهزة، جرّب تاني'))}</p></div>`);
+      return;
+    }
+  }
+  paint(`<div class="card"><p class="muted">${esc(tr('بيحمّل…'))}</p></div>`);
   await loadStatuses();
   const { rows, error } = await longTermRows(me.id);
-  if (error) { paint(`<div class="card"><p class="msg err">${esc(error.message)}</p></div>`); return; }
+  if (error) {
+    const msg = (error && (error.message || error.details || error.hint)) || tr('مش عارف أقرا الليدز دلوقتي');
+    paint(`<div class="card"><p class="msg err">${esc(msg)}</p>
+      <div class="actions"><button class="ghost small" type="button" data-lt-retry="1">${esc(tr('جرّب تاني'))}</button></div></div>`);
+    const rb = el.querySelector('[data-lt-retry]');
+    if (rb) rb.addEventListener('click', () => drawLongTermSeller());
+    return;
+  }
   if (!rows.length) {
     paint(`<div class="card"><h1>اهتمام مستقبلي</h1>
       <p class="muted">مفيش ليدز هنا. أي ليد تحط حالته "اهتمام مستقبلي" هيظهر في التاب ده ويفضل معاك حتى لو مفيش سحبة مفتوحة.</p></div>`);

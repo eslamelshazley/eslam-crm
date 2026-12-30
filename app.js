@@ -212,8 +212,58 @@ function draftsAll() {
   try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}'); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; }
 }
 function draftsSave(d) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } }
-function draftGet(k) { const d = draftsAll(); return typeof d[k] === 'string' ? d[k] : ''; }
-function draftSet(k, v) { const d = draftsAll(); if (v) d[k] = v; else delete d[k]; draftsSave(d); }
+/* A-SHELL-09.R4: a draft is 30 days old at most. A-SHELL-09.R5: one whose lead is no
+   longer visible to that user is dropped at the next load. Both need the write time, so a
+   draft is {v, t}; a bare string is one written before this and is read as it is. */
+const DRAFT_TTL_MS = 30 * 86400000;
+function draftGet(k) {
+  const d = draftsAll();
+  const e = d[k];
+  if (e === undefined) return '';
+  if (typeof e === 'string') return e;
+  if (!e || !e.v) return '';
+  if (Date.now() - Number(e.t || 0) > DRAFT_TTL_MS) { delete d[k]; draftsSave(d); return ''; }
+  return String(e.v);
+}
+function draftSet(k, v) { const d = draftsAll(); if (v) d[k] = { v: String(v), t: Date.now() }; else delete d[k]; draftsSave(d); }
+/* the lead a draft belongs to, or '' when the draft is not about a lead */
+function draftLeadOf(k) {
+  const m = String(k).match(/\|note:([0-9a-fA-F-]{36})$/) || String(k).match(/\|unsaved:([0-9a-fA-F-]{36}):/);
+  return m ? m[1] : '';
+}
+/* A-SHELL-09.R4, A-SHELL-09.R5: sweep at load — the 30-day ones go by age, the rest by
+   whether the lead behind them is still in this user's scope. */
+async function draftSweep() {
+  if (!me) return;
+  const d = draftsAll();
+  const keys = Object.keys(d);
+  if (!keys.length) return;
+  let dirty = false;
+  const mine = new Set();
+  keys.forEach((k) => { if (k.indexOf('u:' + me.id + '|') !== 0) return; mine.add(k); });
+  const leadIds = new Set();
+  keys.forEach((k) => { const id = draftLeadOf(k); if (id) leadIds.add(id); });
+  let visible = null;
+  if (leadIds.size) {
+    const ids = Array.from(leadIds);
+    visible = new Set();
+    for (let i = 0; i < ids.length; i += 100) {
+      const part = ids.slice(i, i + 100);
+      const { data } = await sb.from('leads').select('id, owner_id').in('id', part);
+      (data || []).forEach((l) => {
+        if (isBossRole() || l.owner_id === me.id || (me.role_code === 'team_lead' && ownerState.sellers.some((s) => s.id === l.owner_id && s.team_lead_id === me.id))) visible.add(l.id);
+      });
+    }
+  }
+  keys.forEach((k) => {
+    const e = d[k];
+    const age = (e && typeof e === 'object' && e.t) ? (Date.now() - Number(e.t)) : 0;
+    const id = draftLeadOf(k);
+    const gone = id && visible ? !visible.has(id) : false;
+    if (age > DRAFT_TTL_MS || gone) { delete d[k]; dirty = true; }
+  });
+  if (dirty) draftsSave(d);
+}
 function draftClear(k) { draftSet(k, ''); }
 function noteDraftKey(leadId) { return 'u:' + (me ? me.id : '') + '|note:' + leadId; }
 function draftScope() { const on = document.querySelector('.rail button.on'); return on ? on.dataset.stab : 'main'; }
@@ -261,6 +311,8 @@ async function afterLogin(uid) {
 
   window.__boot && window.__boot.push('profile-ok');
   me = p;
+  /* A-SHELL-09.R4/R5: the sweep is part of the load, so a stale draft never comes back */
+  try { draftSweep(); } catch (e) { /* a draft that cannot be swept is still only a draft */ }
   /* 0622: the module mounts itself into the seller pipeline strip, or into its own strip at
      the top of البيانات for the owner and the head of sales. Their body paints after this
      point, so the first look finds nothing: re-check a few times after the paint. The
@@ -334,6 +386,8 @@ $('login-form').addEventListener('submit', async (e) => {
     msg.hidden = false;
     msg.dataset.code = 'err.login_failed';
     msg.textContent = 'اسم المستخدم أو الباسورد غلط.';
+    /* O-OPS-02.R1: a wrong password is info, never a fault */
+    if (window.CRM_OPS) { try { window.CRM_OPS.fault('login', 'login_failed', { screen: 'login', user: username }, 'info'); } catch (_) {} }
     return;
   }
   $('password').value = '';
@@ -399,6 +453,12 @@ async function openMyAccount() {
   }
   m.hidden = false;
   setTheme(themeNow());
+  /* LLD-845: «افتح» is the panel in read mode for a team lead and in edit mode for the
+     other two roles. */
+  const maRo = !!(me && me.role_code === 'team_lead');
+  ['#ma-phone', '#ma-email'].forEach((sel) => { const el = m.querySelector(sel); if (el) el.readOnly = maRo; });
+  const maSave = m.querySelector('#ma-save');
+  if (maSave) maSave.hidden = maRo;
   m.querySelector('#ma-name').value = me.full_name || me.username || '';
   m.querySelector('#ma-phone').value = '';
   m.querySelector('#ma-email').value = '';
@@ -427,7 +487,7 @@ async function saveMyAccount() {
   const res = data || {};
   if (res.ok === false) {
     if (res.error === 'email_taken') return toast('الإيميل ده مستخدم على حساب تاني: ' + (res.who || ''), true);
-    if (res.error === 'phone_taken') return toast('الرقم ده مستخدم على حساب تاني: ' + (res.who || ''), true);
+    if (res.error === 'phone_taken') return toast('الرقم ده مستخدم على حساب تاني', true, 'err.phone_taken');
     if (res.error === 'email_invalid') return toast('الإيميل مش صح', true);
     if (res.error === 'phone_invalid') return toast('الرقم مش صح', true);
     return toast(res.error || 'مش اتحفظ، جرب تاني', true);
@@ -611,7 +671,8 @@ async function runSearch(v) {
   const box = document.getElementById('q-res');
   if (!box) return;
   const safe = String(v).replace(/[%,()]/g, ' ').trim();
-  if (!safe) return;
+  /* A-SHELL-01.R1: the search reads leads from two characters, not from the first */
+  if (safe.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
   box.innerHTML = '<div class="q-item q-muted">…</div>';
   const { data, error } = await sb.from('leads')
@@ -742,15 +803,15 @@ const HOS_TABS = ['overview', 'leads', 'cal', 'sv', 'resale', 'requests', 'bcast
 /* الليدز: تاب واحد في الريل وجواه أربع تابات فرعية */
 /* LLD-716: the design's pipeline carries seven sub-tabs, the six the earlier rules name
    plus «مقفولة». The key is the app's, the alias below is the design's. */
-const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign', 'closed'];
-const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['closed', 'مقفولة']];
+const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign', 'closed', 'dist'];
+const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['closed', 'مقفولة'], ['dist', 'التوزيع']];
 /* 0685: S-PIPE — the rules name the sub-tabs [data-sub="batch|campaign|future|follow|meeting|held"].
    The app's own keys stay as they are; each tab carries both. */
 const SUB_ALIAS = { batch: 'batch', campaign: 'campaign', longterm: 'future', follow: 'follow', meet: 'meeting', done: 'held', closed: 'closed' };
 function leadsNavInner(active) {
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
   return `<div class="leads-strip">
-    <div class="sub-tabs leads-subs">${LEAD_SUBS.map(([k, l]) =>
+    <div class="sub-tabs leads-subs">${LEAD_SUBS.filter(([k]) => k !== 'dist' || isBossRole()).map(([k, l]) =>
       `<button type="button" class="sub-tab ${k === active ? 'on' : ''}" data-leadtab="${k}" data-sub="${SUB_ALIAS[k] || k}" data-testid="tab-${k === 'longterm' ? 'future' : k}">${l}</button>`).join('')}</div>
     <button type="button" class="primary lead-add" data-leadadd="1" data-testid="add-client">+ ${T('إضافة عميل')}</button>
   </div>`;
@@ -784,6 +845,11 @@ function openLeadAddPopup() {
     });
   });
 }
+/* LLD-1085: the two links write nothing; they set the channel the next save records. */
+document.addEventListener('click', (e) => {
+  const ch = e.target && e.target.closest ? e.target.closest('[data-act="call"], [data-act="whatsapp"]') : null;
+  if (ch) sellerState.channel = ch.dataset.act === 'whatsapp' ? 'whatsapp' : 'call';
+});
 document.addEventListener('click', (e) => {
   const op = e.target && e.target.closest ? e.target.closest('[data-open-lead]') : null;
   if (op) { e.preventDefault(); openLeadPanelForBoss(op.dataset.openLead); return; }
@@ -859,7 +925,7 @@ async function markReqBadge() {
       if (old) old.remove();
       if (pendingReqs > 0) {
         const sp = document.createElement('span');
-        sp.className = 'rail-badge';
+        sp.className = 'rail-badge badge';
         sp.textContent = String(pendingReqs);
         btn.appendChild(sp);
       }
@@ -1117,6 +1183,7 @@ document.addEventListener('click', (e) => {
   if (!b || !me) return;
   const k = b.dataset.leadtab;
   if (!isLeadKey(k)) return;
+  if (k === 'dist' && !isBossRole()) return;
   if (isBossRole()) {
     ownerState.leadSub = k;
     ownerState.tab = k;
@@ -1309,7 +1376,7 @@ async function loadSellerTabInner(tab, opts) {
       ids.forEach((id) => inBatch.add(id));
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids);
         const order = new Map(ids.map((id, i) => [id, i]));
         rows = (ls || []).slice().sort((x, y) => order.get(x.id) - order.get(y.id));
       }
@@ -1317,7 +1384,7 @@ async function loadSellerTabInner(tab, opts) {
     /* 0601: كل ليد ملك البياع لازم يكون له طريق — اللي مش في سحبة مفتوحة
        (ليد اتضاف من «إضافة عميل» أو سحبة اتقفلت) بيظهر هنا بدل ما يفضل مستخبي. */
     const { data: mine } = await sb.from('leads')
-      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at')
+      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at')
       .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(sellerState.limit || 300);
     const shown = new Set(rows.map((r) => r.id));
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
@@ -1333,6 +1400,8 @@ async function loadSellerTabInner(tab, opts) {
       (moved || []).forEach((x) => movedOn.add(x.lead_id));
     }
     rows = rows.filter((r) => !movedOn.has(r.id));
+    /* LLD-892: one list, newest entered first, batch leads and owned leads alike */
+    rows.sort((a, b) => new Date(b.entered_at || 0) - new Date(a.entered_at || 0));
     sellerState.batchTodo = rows.length;
   } else if (sellerState.tab === 'follow') {
     const { data: states } = await sb.from('lead_state').select('lead_id, callback_at')
@@ -1354,10 +1423,17 @@ async function loadSellerTabInner(tab, opts) {
     /* 0591: تاب الميتنج = الليدز اللي نتيجتها «الالتزام بالميتنج» بس */
     const { data: states } = await sb.from('lead_state').select('lead_id')
       .eq('status_code', 'meeting_set');
-    const ids = (states || []).map((x) => x.lead_id);
+    let ids = (states || []).map((x) => x.lead_id);
+    /* S-PIPE-13.R1: a meeting marked held moves its lead to the held tab, so this tab keeps
+       only the meetings that have not been held. */
+    if (ids.length) {
+      const { data: heldRows } = await sb.from('meetings').select('lead_id').in('lead_id', ids).eq('held', true);
+      const heldIds = new Set((heldRows || []).map((m) => m.lead_id));
+      ids = ids.filter((id) => !heldIds.has(id));
+    }
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids).eq('owner_id', me.id);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids).eq('owner_id', me.id);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1368,7 +1444,7 @@ async function loadSellerTabInner(tab, opts) {
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1383,7 +1459,7 @@ async function loadSellerTabInner(tab, opts) {
       const ids = Array.from(campOf.keys());
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at').in('id', ids).eq('owner_id', me.id);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids).eq('owner_id', me.id);
         rows = (ls || []).map((l) => ({ ...l, camp: campOf.get(l.id) || '' }));
       }
     }
@@ -1516,7 +1592,7 @@ async function renderLeadData(i) {
     ${row('مصدر الليد (سيلز)', who(data.source_seller_id), 'source_seller')}
     ${row('الكامبين', camp, 'source_campaign')}
     ${row('اللي دخّل الليد', who(data.logged_by), 'logged_by')}
-    ${row('الفريلانسر', fl, 'freelancer')}
+    <li class="ldata-row"><b>${esc(tr('الفريلانسر'))}</b><span data-t="freelancer" data-f="freelancer">${esc(fl || '—')}</span></li>
     ${row('صاحب الليد', who(lead.owner_id), 'owner')}
   </ul>`;
   box.dataset.done = '1';
@@ -1594,7 +1670,7 @@ function cilBoxHtml(i) {
   return `<div class="fld cilbox" id="cilbox-${i}">
         <label for="cil-q-${i}">CIL</label>
         <p class="cilq-txt" id="cil-q-${i}">المشروع دا محتاج CIL؟</p>
-        <div class="seg seg-wide" role="group" aria-labelledby="cil-q-${i}">
+        <div class="seg seg-wide" role="group" aria-labelledby="cil-q-${i}" data-f="needs_cil" data-testid="cil-need">
           <button class="${need ? 'on' : ''}" type="button" data-cil-need="yes" data-i="${i}" data-testid="cil-yes">آه</button>
           <button class="${c && !c.needs_cil ? 'on' : ''}" type="button" data-cil-need="no" data-i="${i}">لأ</button>
         </div>
@@ -1611,7 +1687,7 @@ function cilBoxHtml(i) {
           </div>
           ${c.photo_path ? `<a href="#" class="cil-thumb" data-cil-photo="${esc(c.photo_path)}" data-testid="cil-photo"><img alt="CIL" data-cil-img="${esc(c.photo_path)}"></a>` : ''}
           <input type="file" accept="image/*" id="cil-file-${i}">
-          <button class="primary small" type="button" data-cil-sent="${i}" data-testid="cil-sent">CIL اتبعت</button>
+          <button class="primary small" type="button" data-cil-sent="${i}" data-act="cil-sent" data-testid="cil-sent">CIL اتبعت</button>
         </div>` : ''}
       </div>`;
 }
@@ -1858,6 +1934,8 @@ function drawList(hostEl, opts) {
     <div class="lrow${rowClass}" data-testid="lead-row" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}" data-search="${esc([l.full_name, l.phone_e164, l.project, l.camp].filter(Boolean).join(' '))}">
       <div class="lcell lname" data-open="${i}">
         <b>${esc(l.full_name || 'بدون اسم')}</b>
+        ${l.project ? `<span class="chip mini" data-t="row-project">${esc(l.project)}</span>` : ''}
+        <span class="chip mini" data-t="attempt-count" title="${esc(tr('عدد المحاولات'))}">${esc(tr('محاولات') + ' ×' + (l.attempt_count || 0))}</span>
         ${tab === 'follow' && s.callback_at ? `<span class="when">${esc(fmtDate(s.callback_at))}${new Date(s.callback_at).getTime() > Date.now() ? '' : cdHtml(s.callback_at)}</span>` : ''}
         ${tab === 'meet' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}${cdHtml(l.meeting_at)}</span>` : ''}
         ${tab === 'done' && l.meeting_at ? `<span class="when">${esc(fmtDate(l.meeting_at))}</span>` : ''}
@@ -1873,7 +1951,7 @@ function drawList(hostEl, opts) {
             .map((x) => `<span class="chip mini">${esc(x.name)}</span>`).join('');
           return mark + rest;
         })()}</span>
-        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
+        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" data-t="pull-count" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
         ${(l.past_deal && l.past_deal.has_deal) ? `<span class="chip mini deal-before" data-chip="past-deal" title="${esc(tr('عمل ديل قبل كدا'))}">${esc(tr('ديل سابق'))}${l.past_deal.deal_count > 1 ? ' ×' + l.past_deal.deal_count : ''}</span>` : ''}
         ${l.closed_at ? `<span class="chip mini closed" data-chip="closed">${esc(tr('مقفول'))}</span>` : ''}
         ${(() => {
@@ -1892,7 +1970,7 @@ function drawList(hostEl, opts) {
             + `<i data-t="last-update" title="${esc(tr('آخر تحديث'))}">${esc(fmt(lastUpdate))}</i>`
             + `</span>`;
         })()}
-        ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd" data-chip="dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
+        ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd" data-chip="dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}" data-chip="result" data-testid="row-chip-result"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
       </div>
       <div class="lcell lphone">${esc(l.phone_e164 || '')}</div>
       <div class="lcell lbox yes"><span class="lbox-lbl">رد</span><input type="checkbox" class="cb-yes" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome && ((l.inBatch || []).slice(-1)[0] || {}).outcome !== 'no_answer' ? 'checked' : ''}></div>
@@ -2085,7 +2163,7 @@ function drawList(hostEl, opts) {
           <div><label for="au-from-${i}">${esc(tr('من'))}</label><input id="au-from-${i}" type="date" data-testid="lead-audit-from"></div>
           <div><label for="au-to-${i}">${esc(tr('إلى'))}</label><input id="au-to-${i}" type="date" data-testid="lead-audit-to"></div>
         </div>
-        <ul class="plain audit-list" id="lead-audit-${i}" data-testid="lead-audit"></ul>
+        <ul class="plain audit-list" id="lead-audit-${i}" data-t="trail" data-testid="lead-audit"></ul>
       </fieldset>
       <fieldset class="pbox" data-testid="box" id="pbox-history-${i}" data-box="history">
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>
@@ -2906,12 +2984,15 @@ function applyResultVis(i) {
      asks for it, and the box decides, not the individual field: a field inside a shown box
      keeps its own rule (the budget detail only for «أخرى», and so on). */
   const heldMtg = !!(mb && mb.dataset.held === '1');
-  show('pbox-interest-' + i, rich);
+  const bare = code === 'wrong_number';
+  show('pbox-interest-' + i, rich && !bare);
   show('pbox-cil-' + i, code === 'interested' || isMeet);
   show('pbox-when-' + i, code === 'interested' || code === 'future_potential' || isMeet);
   show('pbox-meeting-' + i, isMeet || heldMtg);
   show('pbox-note-' + i, true);
-  show('pbox-history-' + i, true);
+  /* LLD-1058 and LLD-1068: «جديد» shows the note and the DND tick alone, and «رقم غلط»
+     shows the note box alone, so neither carries the call history box. */
+  show('pbox-history-' + i, code !== 'new' && code !== 'wrong_number');
   const wl = $('whenlbl-' + i);
   if (wl) wl.textContent = tr(isMeet ? 'الميتنج' : 'المتابعة');
 }
@@ -3024,7 +3105,7 @@ async function saveLead(i, btn) {
     p_dnc: !!($('dnc-' + i) && $('dnc-' + i).checked) || statusVal === 'not_interested' || statusVal === 'broker',
     p_dnc_reason: (statuses.find((x) => x.code === statusVal) || {}).name_ar || statusVal,
     p_batch_id: sellerState.batch ? sellerState.batch.id : null,
-    p_channel: 'call',
+    p_channel: sellerState.channel || 'call',
   };
   let rpcOk = false;
   let rpcNote = null;
@@ -3047,6 +3128,7 @@ async function saveLead(i, btn) {
     } catch (_) { /* مسودة مش موجودة — مش مشكلة */ }
     collapseLeadPanel(i);
     toast('اتسجل');
+    sellerState.channel = 'call';
     if (statusVal === 'has_resale') { btn.disabled = false; btn.textContent = 'سجّل'; await openResaleForLead(lead); return; }
     if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
     return;
@@ -3526,7 +3608,7 @@ async function saveLeadLabels(i, wantedIds) {
 }
 
 async function openLblPickerFor(leadId, onSaved) {
-  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; }
+  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; }
   const all = await loadLblsAll();
   if (!all.length) return toast('مفيش ليبلز لسه — اعملها من «الليبلز»', true);
   const { data: links } = await sb.from('lead_labels').select('label_id').eq('lead_id', leadId);
@@ -3600,7 +3682,7 @@ async function paintRowLblsMany(leadIds) {
 }
 
 async function openLblPicker(i) {
-  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; }
+  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; }
   const l = (sellerState.leads || [])[i];
   if (!l) return;
   await openLblPickerFor(l.id, (ids) => {
@@ -3624,7 +3706,7 @@ document.addEventListener('click', (e) => {
   const del = e.target.closest ? e.target.closest('[data-lbldel]') : null;
   if (del) {
     e.preventDefault();
-    if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; }
+    if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; }
     const i = Number(del.dataset.lblrowi);
     const l = (sellerState.leads || [])[i];
     if (!l) return;
@@ -3779,12 +3861,31 @@ async function saveAttempt() {
   if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
 }
 
+/* LLD-1039: the refusal names the untouched leads, so the screen keeps them on display
+   instead of losing them with the toast. */
+function showBlockingLeads(msg) {
+  const host = $('seller') || $('owner-body');
+  if (!host) return;
+  const pane = host.querySelector('.panel') || host;
+  let box = pane.querySelector('[data-t="blocking"]');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'card msg err';
+    box.setAttribute('data-t', 'blocking');
+    pane.insertBefore(box, pane.firstChild);
+  }
+  box.textContent = msg;
+}
+
 async function closeBatch() {
   if (!sellerState.batch) return;
   if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
   if (error) {
-    toast(error.message || 'مش عارف أقفل السحبة', true);
+    /* close_batch refuses with «لسه فيه N ليد من غير نتيجة» and names them */
+    const open = /لسه فيه/.test(error.message || '');
+    toast(error.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : undefined);
+    if (open) showBlockingLeads(error.message);
     if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
     return;
   }
@@ -3854,9 +3955,11 @@ async function calLoad() {
   let ids = null;
   if (calState.which === 'seller') {
     ids = [me.id];
-  } else if (me.role_code === 'team_lead' || me.role_code === 'head_of_sales') {
+  } else if (me.role_code === 'team_lead') {
     const { data: team } = await sb.from('profiles').select('id').eq('team_lead_id', me.id);
     ids = [me.id].concat((team || []).map((t) => t.id));
+    /* S-CAL-05.R1: a team lead's picker only narrows within the team and themselves */
+    if (calState.seller && calState.seller !== 'all' && ids.includes(calState.seller)) ids = [calState.seller];
   } else if (calState.seller && calState.seller !== 'all') {
     ids = [calState.seller];
   }
@@ -3881,6 +3984,15 @@ async function calLoad() {
     leadMap = new Map((ls || []).map((l) => [l.id, l]));
   }
   const nameOf = new Map((profs || []).map((p) => [p.id, p.full_name || p.username || '']));
+
+  /* LLD-883: the day list renders a lead's history as a count in read mode, not as a list */
+  const histCount = new Map();
+  if (leadIds.length) {
+    for (let i = 0; i < leadIds.length; i += 100) {
+      const { data: at } = await sb.from('attempts').select('lead_id, voided_at').in('lead_id', leadIds.slice(i, i + 100));
+      (at || []).forEach((a) => { if (!a.voided_at) histCount.set(a.lead_id, (histCount.get(a.lead_id) || 0) + 1); });
+    }
+  }
 
   const ev = [];
   (mtg || []).forEach((x) => {
@@ -3962,7 +4074,7 @@ async function paintCal() {
              not only for a seller. A manager opens the same panel the data table gives them. */
           const openable = !!e.leadId;
           return `
-          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
+          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span><span class="tag" data-t="history-count" data-count="${histCount.get(e.leadId) || 0}">${esc(tr('مكالمات') + ' ' + (histCount.get(e.leadId) || 0))}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
@@ -4054,7 +4166,7 @@ async function paintCal() {
       : null;
     const dayList = dayKey ? (byDay.get(dayKey) || []) : [];
     bodyHtml = `<div class="cal-grid">${WD.join('')}${cells.join('')}</div>
-      <div class="cal-legend">
+      <div class="cal-legend" data-t="legend">
         <span><i class="dot meeting" data-testid="cal-dot"></i> ميتنج</span>
         <span><i class="dot follow" data-testid="cal-dot"></i> فولو</span>
       </div>
@@ -4065,18 +4177,18 @@ async function paintCal() {
     <div class="card">
       <div class="seg">
         <button type="button" data-view="month" data-testid="cal-month" class="${view === 'month' ? 'on' : ''}">شهري</button>
-        <button type="button" data-view="week" class="${view === 'week' ? 'on' : ''}">أسبوعي</button>
+        <button type="button" data-view="week" data-act="view-week" class="${view === 'week' ? 'on' : ''}">أسبوعي</button>
       </div>
       <div class="cal-head">
-        <button type="button" class="ghost cal-nav" id="cal-prev" data-testid="cal-prev">›</button>
+        <button type="button" class="ghost cal-nav" id="cal-prev" data-act="prev" data-testid="cal-prev">›</button>
         <b>${headTitle}</b>
-        <button type="button" class="ghost cal-nav" id="cal-next" data-testid="cal-next">‹</button>
+        <button type="button" class="ghost cal-nav" id="cal-next" data-act="next" data-testid="cal-next">‹</button>
       </div>
-      ${(isOwner && me.role_code !== 'team_lead') ? `
+      ${isOwner ? `
       <div class="kfilters">
-        <select id="cal-seller" data-testid="cal-seller">
-          <option value="all" ${calState.seller === 'all' ? 'selected' : ''}>كل البياعين</option>
-          ${sellers.map((s) => `<option value="${s.id}" ${calState.seller === s.id ? 'selected' : ''}>${esc(s.full_name || s.username || '')}</option>`).join('')}
+        <select id="cal-seller" data-testid="cal-seller" data-t="seller-picker">
+          <option value="all" ${calState.seller === 'all' ? 'selected' : ''}>${me.role_code === 'team_lead' ? 'الفريق وأنا' : 'كل البياعين'}</option>
+          ${(me.role_code === 'team_lead' ? sellers.filter((s) => s.team_lead_id === me.id) : sellers).map((s) => `<option value="${s.id}" ${calState.seller === s.id ? 'selected' : ''}>${esc(s.full_name || s.username || '')}</option>`).join('')}
         </select>
       </div>` : ''}
       ${bodyHtml}
@@ -4416,7 +4528,7 @@ async function drawData(body) {
     }
     if (k === 'from') return `<input id="d-from" type="date" value="${esc(dataState.from || '')}">`;
     if (k === 'to') return `<input id="d-to" type="date" value="${esc(dataState.to || '')}">`;
-    if (k === 'q') return `<input id="d-q" type="text" placeholder="${T('اسم أو 01...')}" autocomplete="off" autocapitalize="none" value="${esc(dataState.q || '')}">`;
+    if (k === 'q') return `<input id="d-q" data-f="q" type="text" placeholder="${T('اسم أو 01...')}" autocomplete="off" autocapitalize="none" value="${esc(dataState.q || '')}">`;
     return '';
   };
 
@@ -4446,17 +4558,19 @@ async function drawData(body) {
     const box = $('d-frows');
     if (!box) return;
     const keys = dataState.filters || [];
-    box.innerHTML = keys.length
-      ? keys.map((k) => {
-        const lbl = (DATA_FILTERS.find((f) => f[0] === k) || ['', k])[1];
-        return `<div class="frow" data-fk="${k}">
+    /* O-DATA-07.R1: the search row is on screen at every step, so a profile that never
+       saved a filter still gets the box, and a term carried in from the global search is
+       visible in it. */
+    const shown = keys.includes('q') ? keys : ['q', ...keys];
+    box.innerHTML = shown.map((k) => {
+      const lbl = (DATA_FILTERS.find((f) => f[0] === k) || ['', k])[1];
+      return `<div class="frow" data-fk="${k}">
             <label>${T(lbl)}</label>
             <div class="fctl">${controlHtml(k)}</div>
             <button class="ghost small fx" type="button" data-fdel="${k}" title="${T('شيل')}">×</button>
           </div>`;
-      }).join('')
-      : `<p class="muted fhint">${T('مفيش فلاتر ظاهرة. اضغط «أضف فلتر» واختار اللي عايزه.')}</p>`;
-    keys.forEach(bindCtl);
+    }).join('') + (keys.length ? '' : `<p class="muted fhint">${T('مفيش فلاتر ظاهرة. اضغط «أضف فلتر» واختار اللي عايزه.')}</p>`);
+    shown.forEach(bindCtl);
     box.querySelectorAll('[data-fdel]').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.fdel;
       resetFilterValue(k);
@@ -4586,10 +4700,98 @@ function buildCsv(rows) {
   return out.join('\r\n') + '\r\n';
 }
 
+/* O-AUDIT-03.R1: one audit row per export and per print, naming the scope, the filters and
+   the row count. Both paths go through it, so the two cannot disagree about the scope. */
+async function logExport(rows, via) {
+  const au = await sb.rpc('crm_audit_write', {
+    p_kind: 'export',
+    p_target_table: 'leads',
+    p_target_id: null,
+    p_field: via || 'export',
+    p_old: null,
+    p_new: null,
+    p_meta: {
+      rows: rows.length,
+      scope: (me && me.role_code) || '',
+      via: via || 'export',
+      filters: { seller: dataState.seller, status: dataState.status, project: dataState.project, budget: dataState.budget, pay: dataState.pay, dnd: dataState.dnd, touched: dataState.touched, q: dataState.q, from: dataState.from, to: dataState.to, lbls: dataState.lbls || [], team: dataState.teamIds || null },
+    },
+  });
+  if (au && au.error && !/does not exist|schema cache|PGRST202|42883/i.test(au.error.message || '')) throw au.error;
+}
+
+/* O-OPS-04.R2: the print is scoped exactly as the export is — it reads the same query and
+   writes the same audit row — so a team lead prints their team and nothing else. */
+async function printLeads(btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const rows = await fetchAllDataRows();
+    await logExport(rows, 'print');
+    const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
+    const head = ['العميل', 'التليفون', 'المشروع', 'السيلز', 'الحالة', 'محاولات', 'مرات السحب', 'آخر مكالمة', 'داخل من', 'DND'];
+    const body = rows.map((l) => {
+      const s = l.lead_state || {};
+      const code = s.status_code || 'new';
+      const st = statuses.find((x) => x.code === code) || { name_ar: 'جديد' };
+      const cells = [
+        l.full_name || 'بدون اسم',
+        l.phone_e164 || '',
+        l.project || '',
+        names.get(l.owner_id) || '',
+        st.name_ar,
+        l.attempt_count || 0,
+        l.pull_count || 0,
+        l.last_attempt_at ? fmtDate(l.last_attempt_at) : '',
+        fmtDate(l.entered_at),
+        l.is_dnc ? '✓' : '',
+      ];
+      return '<tr>' + cells.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>';
+    }).join('');
+    const w = window.open('', '_blank');
+    if (!w) { toast('المتصفح منع نافذة الطباعة', true); return; }
+    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
+      + '<title>ليدز · ' + esc(String(rows.length)) + '</title>'
+      + '<style>body{font-family:system-ui,sans-serif;padding:16px}h1{font-size:16px;margin:0 0 4px}'
+      + 'p{color:#555;font-size:12px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:11px}'
+      + 'th,td{border:1px solid #ccc;padding:4px 6px;text-align:right}thead th{background:#eee}'
+      + '@media print{thead{display:table-header-group}}</style></head><body>'
+      + '<h1>ليدز</h1><p>' + esc(String(rows.length)) + ' صف · ' + esc(fmtDate(new Date().toISOString())) + '</p>'
+      + '<table><thead><tr>' + head.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>'
+      + '</body></html>');
+    w.document.close();
+    w.focus();
+    w.print();
+  } catch (e) {
+    toast((e && e.message) || 'مش عارف أطبع', true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function exportCsv(btn) {
   if (btn) { btn.disabled = true; btn.dataset.lbl = btn.textContent; btn.textContent = 'بيتصدر…'; }
   try {
     const rows = await fetchAllDataRows();
+    /* LLD-1222 / O-DATA-04.R3: the file counts the attempts that still stand. leads.attempt_count
+       is only ever incremented, so a lead whose one attempt was voided still reads 1 there. */
+    try {
+      const live = new Map();
+      const ids = rows.map((r) => r.id);
+      for (let i = 0; i < ids.length; i += 100) {
+        const { data: at, error: ae } = await sb.from('attempts').select('lead_id, voided_at').in('lead_id', ids.slice(i, i + 100));
+        if (ae) throw ae;
+        (at || []).forEach((a) => { if (!a.voided_at) live.set(a.lead_id, (live.get(a.lead_id) || 0) + 1); });
+      }
+      rows.forEach((r) => { r.attempt_count = live.get(r.id) || 0; });
+    } catch (_) { /* the column stands if the attempts cannot be read */ }
+    /* O-AUDIT-03.R1: one audit row per export, written before the file, naming the scope,
+       the filters and the row count. */
+    try {
+      await logExport(rows, 'export');
+    } catch (e) {
+      toast((e && e.message) || 'مش عارف أسجل التصدير', true);
+      return;
+    }
     const csv = buildCsv(rows);
     const name = 'crm-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
     if (typeof window.__csvHook === 'function') {
@@ -4731,7 +4933,7 @@ function dataCell(k, l, names) {
   if (k === 'owner') return `<td>${esc(names.get(l.owner_id) || '—')}</td>`;
   if (k === 'status') return `<td><span class="chip mini${l.is_dnc ? ' dnc' : ''}${code === 'future_potential' ? ' future' : ''}">${esc(stt.name_ar)}</span></td>`;
   if (k === 'attempt_count') return `<td class="num">${l.attempt_count || 0}</td>`;
-  if (k === 'pull_count') return `<td class="num">${l.pull_count || 0}</td>`;
+  if (k === 'pull_count') return `<td class="num" data-t="pull-count">${l.pull_count || 0}</td>`;
   if (k === 'last_attempt_at') return `<td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>`;
   if (k === 'entered_at') return `<td>${esc(fmtDate(l.entered_at))}</td>`;
   if (k === 'dnd') return `<td>${l.is_dnc ? '✓' : ''}</td>`;
@@ -4832,9 +5034,10 @@ async function loadDataRows() {
   out.innerHTML = `
     <div class="card">
       <div class="dbar">
-        <div class="tag" data-testid="data-count"><b>${total}</b> نتيجة</div>
-        <button class="ghost" id="d-cols" data-testid="col-pick">الأعمدة</button>
-        <button class="ghost" id="d-csv" data-testid="export">تصدير CSV</button>
+        <div class="tag" data-testid="data-count" data-t="result-count"><b>${total}</b> نتيجة</div>
+        <button class="ghost" id="d-cols" data-act="columns" data-testid="col-pick">الأعمدة</button>
+        <button class="ghost" id="d-csv" data-act="export" data-testid="export">تصدير CSV</button>
+        <button class="ghost" id="d-print" data-act="print" data-testid="print">طباعة</button>
         <select id="d-sort" data-testid="sort" class="dsort">
           <option value="entered_at" ${dataState.sort === 'entered_at' ? 'selected' : ''}>الأحدث دخول</option>
           <option value="last_attempt_at" ${dataState.sort === 'last_attempt_at' ? 'selected' : ''}>آخر مكالمة</option>
@@ -4877,6 +5080,8 @@ async function loadDataRows() {
 
   const colsBtn = $('d-cols');
   if (colsBtn) colsBtn.addEventListener('click', () => openColPick(() => loadDataRows()));
+  const printBtn = $('d-print');
+  if (printBtn) printBtn.addEventListener('click', () => printLeads(printBtn));
 
   paintRowLblsMany(rows.map((l) => l.id));
 
@@ -4964,7 +5169,7 @@ function ltControls(l, i) {
   return `<div class="ltctl">
     <div>
       <label for="lt-st-${i}">الحالة</label>
-      <select id="lt-st-${i}" data-lt-status="${i}">
+      <select id="lt-st-${i}" data-lt-status="${i}" data-f="status">
         ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(s.name_ar)}</option>`).join('')}
       </select>
     </div>
@@ -5060,7 +5265,7 @@ async function drawLongTermSeller() {
   }
   if (!rows.length) {
     paint(`<div class="card"><h1>اهتمام مستقبلي</h1>
-      <p class="muted">مفيش ليدز هنا. أي ليد تحط حالته "اهتمام مستقبلي" هيظهر في التاب ده ويفضل معاك حتى لو مفيش سحبة مفتوحة.</p></div>`);
+      <p class="muted">مفيش اهتمام مستقبلي. أي ليد تحط حالته "اهتمام مستقبلي" هيظهر في التاب ده ويفضل معاك حتى لو مفيش سحبة مفتوحة.</p></div>`);
     return;
   }
   paint(`
@@ -5114,37 +5319,30 @@ function chunkIds(arr, n) {
 
 async function drawLeadsAdminBatch(body) {
   const people = leadScopePeople();
-  const ids = people.map((p) => p.id);
   const names = new Map(people.map((p) => [p.id, p.full_name || p.username || '']));
-  let rowsB = [];
-  if (ids.length) {
-    const { data } = await sb.from('batches')
-      .select('id, seller_id, size, opened_at, closed_at, status')
-      .in('seller_id', ids)
-      .order('opened_at', { ascending: false }).limit(200);
-    rowsB = data || [];
-  }
-  const counts = new Map();
-  if (rowsB.length) {
-    for (const part of chunkIds(rowsB.map((b) => b.id), 100)) {
-      const { data: links } = await sb.from('batch_leads').select('batch_id, closed_at').in('batch_id', part);
-      (links || []).forEach((l) => {
-        const c = counts.get(l.batch_id) || { total: 0, left: 0 };
-        c.total++;
-        if (!l.closed_at) c.left++;
-        counts.set(l.batch_id, c);
-      });
-    }
-  }
+  /* LLD-816: the limit is the owner's setting, not a constant on the screen */
+  const { data: bcfg } = await sb.from('settings').select('batch_age_alert_hours').eq('id', 1).maybeSingle();
+  const ageH = (bcfg && bcfg.batch_age_alert_hours) || 48;
+  /* LLD-505 / LLD-815: one call carries the batches with their worked and left figures, so the
+     joins to suppression, lead_state and attempts happen once, in the database, and the screen
+     does not count them a second time. The columns map one to one: size from batches.size,
+     worked and left already carrying the joins. */
+  const { data: page, error } = await sb.rpc('crm_lead_page', {
+    p_tab: 'batches',
+    p_scope: isCompanyWide() ? 'company' : 'team',
+  });
+  const rowsB = (page && Array.isArray(page.rows)) ? page.rows : [];
+
   const rowsHtml = rowsB.map((b) => {
-    const c = counts.get(b.id) || { total: 0, left: 0 };
-    const isOpen = b.status !== 'closed';
-    return `<tr data-ref="${esc(b.id)}">
-      <td class="dname" data-t="batch-seller"><b>${esc(names.get(b.seller_id) || '—')}</b></td>
+    const isOpen = (b.state || '') !== 'closed';
+    const hoursOpen = b.opened_at ? (Date.now() - new Date(b.opened_at).getTime()) / 3600000 : 0;
+    const tooOld = isOpen && hoursOpen > ageH;
+    return `<tr data-ref="${esc(b.batch_id)}" data-act="expand-batch">
+      <td class="dname" data-t="batch-seller"><b>${esc(b.seller_name || names.get(b.seller_id) || '—')}</b></td>
       <td class="num" data-t="batch-size">${b.size || 0}</td>
-      <td class="num">${c.total}</td>
-      <td class="num">${c.left}</td>
-      <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span></td>
+      <td class="num" data-t="batch-worked">${b.worked || 0}</td>
+      <td class="num" data-t="batch-left">${b.left || 0}</td>
+      <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
       <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>
     </tr>`;
@@ -5152,13 +5350,41 @@ async function drawLeadsAdminBatch(body) {
 
   body.innerHTML = `<div class="card" data-sub="batches">
     <h2>الباتش</h2>
-    <p class="muted">السحبات في نطاقك: الحجم، وعدد الليدز اللي فيها، وفاضل كام لسه مفتوح، وحالة كل سحبة.</p>
-    ${rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
+    <p class="muted">السحبات في نطاقك: الحجم، والليدز اللي اشتغل عليها، وفاضل كام لسه، وحالة كل سحبة.</p>
+    ${error ? `<p class="msg err">${esc(error.message)}</p>` : (rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>السيلز</th><th>الحجم</th><th>الليدز</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
+        <thead><tr><th>السيلز</th><th>الحجم</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
-      : '<p class="muted">مفيش سحبات</p>'}
+      : '<p class="muted">مفيش سحبات</p>')}
+    ${moreRowsHtml('batches', rowsB.length)}
   </div>`;
+
+  /* LLD-805: the row opens the batch's leads under itself, one line each */
+  body.querySelectorAll('tr[data-ref]').forEach((row) => row.addEventListener('click', async () => {
+    const id = row.dataset.ref;
+    const next = row.nextElementSibling;
+    if (next && next.classList.contains('batch-expand')) { next.remove(); return; }
+    const det = document.createElement('tr');
+    det.className = 'batch-expand';
+    det.innerHTML = `<td colspan="7" class="muted">بيجيب ليدز السحبة…</td>`;
+    row.after(det);
+    const { data: links, error: lerr } = await sb.from('batch_leads').select('lead_id, closed_at').eq('batch_id', id);
+    if (lerr) { det.innerHTML = `<td colspan="7" class="msg err">${esc(lerr.message)}</td>`; return; }
+    const lids = (links || []).map((x) => x.lead_id);
+    let leads = [];
+    for (const part of chunkIds(lids, 100)) {
+      const { data: ls } = await sb.from('leads').select('id, full_name, phone_e164').in('id', part);
+      leads = leads.concat(ls || []);
+    }
+    const byId = new Map(leads.map((l) => [l.id, l]));
+    const closed = new Set((links || []).filter((x) => x.closed_at).map((x) => x.lead_id));
+    det.innerHTML = `<td colspan="7">${lids.length
+      ? `<ul class="plain">${lids.map((lid) => {
+        const l = byId.get(lid) || {};
+        return `<li class="item" data-lead="${esc(lid)}"><b>${esc(l.full_name || 'بدون اسم')}</b> · ${esc(l.phone_e164 || '')}${closed.has(lid) ? '' : ' · <span class="chip mini">مفتوح</span>'}</li>`;
+      }).join('')}</ul>`
+      : '<span class="muted">السحبة دي مفيش فيها ليدز</span>'}</td>`;
+  }));
 }
 
 async function drawLeadsAdminFollow(body) {
@@ -5170,16 +5396,17 @@ async function drawLeadsAdminFollow(body) {
   let rows = [];
   if (ids.length) {
     const { data: sts } = await sb.from('lead_state')
-      .select('lead_id, status_code, callback_at')
+      .select('lead_id, status_code, callback_at, note')
       .eq('status_code', 'interested')
-      .order('callback_at', { ascending: true, nullsFirst: false });
+      .order('callback_at', { ascending: true, nullsFirst: false })
+      .limit(adminCap.follow);
     const lids = (sts || []).map((x) => x.lead_id);
     const stMap = new Map((sts || []).map((x) => [x.lead_id, x]));
     if (lids.length) {
       const found = [];
       for (const part of chunkIds(lids, 100)) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, owner_id, attempt_count, is_dnc')
+          .select('id, full_name, phone_e164, project, owner_id, attempt_count, last_attempt_at, is_dnc')
           .in('id', part).in('owner_id', ids);
         (ls || []).forEach((l) => found.push(l));
       }
@@ -5189,28 +5416,37 @@ async function drawLeadsAdminFollow(body) {
     }
   }
   const now = Date.now();
+  const lateCount = new Map();
+  rows.forEach(({ l, st }) => {
+    if (!(st.callback_at && new Date(st.callback_at).getTime() < now)) return;
+    lateCount.set(l.owner_id, (lateCount.get(l.owner_id) || 0) + 1);
+  });
   const rowsHtml = rows.map(({ l, st }) => {
     const late = st.callback_at && new Date(st.callback_at).getTime() < now;
-    return `<tr>
+    return `<tr data-lead="${esc(l.id)}">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(l.owner_id) || '—')}</td>
       <td>${esc(l.project || '—')}</td>
-      <td>${st.callback_at ? `<span class="chip mini${late ? ' dnc' : ' ok'}">${esc(fmtDate(st.callback_at))}</span>` : '—'}</td>
+      <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(cdText(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
+      <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
+      <td>${esc(String(st.note || '').slice(0, 120) || '—')}</td>
       <td>${esc(stName(st.status_code))}</td>
+      <td><button class="ghost small" type="button" data-open-lead="${esc(l.id)}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
-  body.innerHTML = `<div class="card">
+  body.innerHTML = `<div class="card" data-sub="follow">
     <h2>الفولو اب</h2>
     <p class="muted">الليدز المهتمة اللي عليها ميعاد متابعة، مرتبة بالأقرب. الأحمر يعني الميعاد عدّى.</p>
-    ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div></div>
+    ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div>${people.map((p) => `<div class="tag" data-t="late-count" data-seller="${esc(p.id)}">${esc(p.full_name || p.username || '')}: <b>${lateCount.get(p.id) || 0}</b></div>`).join('')}</div>
       ${searchRowHtml('follow-search', 'follow-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>الحالة</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ليدز عليها متابعة دلوقتي.</p>'}
+    ${moreRowsHtml('follow', rows.length)}
   </div>`;
   bindSearch('follow-search', '.dtable tbody tr', 'follow-search-count', body);
 }
@@ -5224,7 +5460,7 @@ async function drawLeadsAdminMeet(body) {
     const { data } = await sb.from('meetings')
       .select('id, lead_id, seller_id, scheduled_at, held, result')
       .in('seller_id', ids).gte('scheduled_at', daysAgo(14))
-      .order('scheduled_at', { ascending: true }).limit(400);
+      .order('scheduled_at', { ascending: true }).limit(adminCap.meet);
     mt = data || [];
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
@@ -5249,7 +5485,7 @@ async function drawLeadsAdminMeet(body) {
     </tr>`;
   }).join('');
 
-  body.innerHTML = `<div class="card">
+  body.innerHTML = `<div class="card" data-sub="meeting">
     <h2>الميتنج</h2>
     <p class="muted">ميتنجات الفريق من آخر أسبوعين والجاي، مرتبة بالميعاد.</p>
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج</div></div>
@@ -5258,6 +5494,7 @@ async function drawLeadsAdminMeet(body) {
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>الميعاد</th><th>الحالة</th><th>النتيجة</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات في الفترة دي.</p>'}
+    ${moreRowsHtml('meet', mt.length)}
   </div>`;
   bindSearch('meet-search', '.dtable tbody tr', 'meet-search-count', body);
 }
@@ -5272,7 +5509,7 @@ async function drawLeadsAdminDone(body) {
       .select('id, lead_id, seller_id, scheduled_at, held, result')
       .in('seller_id', ids).eq('held', true)
       .gte('scheduled_at', daysAgo(60))
-      .order('scheduled_at', { ascending: false }).limit(400);
+      .order('scheduled_at', { ascending: false }).limit(adminCap.done);
     mt = data || [];
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
@@ -5290,25 +5527,47 @@ async function drawLeadsAdminDone(body) {
       <td>${esc(names.get(m.seller_id) || '—')}</td>
       <td>${esc(l.project || '—')}</td>
       <td><span class="chip mini ok">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
-      <td>${esc(meetPlaceName(x.pl) || '—')}</td>
-      <td>${esc(x.dev || '—')}</td>
+      <td class="mtdetails">${[
+        `<div data-mrow="who"><b>${esc(tr('مين'))}</b> · ${esc(tr('الطريقة'))}: ${esc(meetApproachName(x.a) || '—')} · ${esc(tr('المطور'))}: ${esc(x.dev || '—')}</div>`,
+        `<div data-mrow="what"><b>${esc(tr('إيه'))}</b> · ${esc(tr('المشروع'))}: ${esc(x.proj || '—')} · ${esc(tr('المكان'))}: ${esc(meetPlaceName(x.pl) || '—')}</div>`,
+        `<div data-mrow="outcome"><b>${esc(tr('النتيجة'))}</b> · ${esc(tr('الدايركت سيلز'))}: ${esc(x.ds || '—')} · ${esc(tr('الفيدباك'))}: ${esc(x.fb || '—')}</div>`,
+      ].join('')}</td>
+      <td><button class="ghost small" type="button" data-open-lead="${esc(m.lead_id)}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
-  body.innerHTML = `<div class="card">
+  body.innerHTML = `<div class="card" data-sub="held">
     <h2>ميتنج تم</h2>
     <p class="muted">الميتنجات اللي السيلز أكد إنها اتعملت، من آخر 60 يوم، الأحدث الأول.</p>
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج تم</div></div>
       ${searchRowHtml('done-search', 'done-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>المكان</th><th>المطور</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات اتعملت في الفترة دي.</p>'}
+    ${moreRowsHtml('done', mt.length)}
   </div>`;
   bindSearch('done-search', '.dtable tbody tr', 'done-search-count', body);
 }
 
 const campState = { label: '', sel: new Set() };
+
+/* O-PERF-01.R2: every list pages, none truncates. The manager lists read a cap and raise it
+   with the same control the seller list carries, so a list of 25,000 leads is reachable. */
+const adminCap = { batches: 200, follow: 500, meet: 400, done: 400, campaign: 2000 };
+function moreRowsHtml(key, shownN) {
+  const cap = adminCap[key] || 0;
+  if (!cap || shownN < cap) return '';
+  return `<div class="actions"><button class="ghost small" type="button" data-act="load-more" data-more="${esc(key)}">${esc(tr('هات كذا كمان'))}</button></div>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-more]') : null;
+  if (!b) return;
+  const k = b.dataset.more;
+  if (!k || !(k in adminCap)) return;
+  adminCap[k] += 300;
+  try { if (isBossRole()) renderOwnerBody({ force: true }); } catch (_) { /* the list repaints on the next open */ }
+});
 
 function campParseLines(text) {
   const out = [];
@@ -5387,7 +5646,7 @@ async function drawLeadsAdminCampaign(body) {
 
   let links = [];
   if (campIds.length) {
-    const { data } = await sb.from('lead_labels').select('lead_id, label_id').in('label_id', campIds).limit(2000);
+    const { data } = await sb.from('lead_labels').select('lead_id, label_id').in('label_id', campIds).limit(adminCap.campaign);
     links = data || [];
   }
   const campOf = new Map();
@@ -5443,10 +5702,11 @@ async function drawLeadsAdminCampaign(body) {
       </div>
     </div>
     <div class="actions">
-      <button class="primary small" type="button" id="camp-route-sel">وزّع المختار</button>
-      <button class="ghost small" type="button" id="camp-route-all">وزّع الكل غير الموزع</button>
-      <span class="tag">${shown.length} ليد · ${unassigned} مش موزع</span>
+      <button class="primary small" type="button" id="camp-route-sel" data-act="distribute">وزّع المختار</button>
+      <button class="ghost small" type="button" id="camp-route-all" data-act="distribute"${unassigned ? '' : ' disabled'}>وزّع الكل غير الموزع</button>
+      <span class="tag" data-t="camp-left">${shown.length} ليد · فاضل <b>${unassigned}</b></span>
     </div>
+    ${moreRowsHtml('campaign', shown.length)}
   </div>
 
   <div class="card">
@@ -5592,9 +5852,13 @@ async function drawLeadsAdminCampaign(body) {
     const dnc = new Set((blocked || []).map((x) => x.phone_e164));
     const seen = new Set();
     const clean = [];
+    /* LLD-834: count what is dropped so the report can say so */
+    let dupN = 0, blockedN = 0, badN = 0;
     parsed.forEach((r) => {
       const ph = normalizePhone(r.phone);
-      if (!ph || seen.has(ph) || have.has(ph) || dnc.has(ph)) return;
+      if (!ph) { badN++; return; }
+      if (dnc.has(ph)) { blockedN++; return; }
+      if (seen.has(ph) || have.has(ph)) { dupN++; return; }
       seen.add(ph);
       clean.push({ ...r, phone_e164: ph });
     });
@@ -5625,9 +5889,11 @@ async function drawLeadsAdminCampaign(body) {
       const dr2 = await applyLabelDist(newIds, [labelId]);
       if (dr2.assigned) autoNote = ` واتوزّع ${dr2.assigned} منهم على طول`;
       else if (dr2.capped) autoNote = ' (السيلز على الليبل وصلوا السقف، مستنيين في البول)';
+      if (dr2.left) autoNote += ` و${dr2.left} مستنيين في البول مفيش سيلز مؤهل خدهم`;
     }
     up.disabled = false; up.textContent = 'ارفع الليدز';
-    out.textContent = `اترفع ${newIds.length} ليد على «${labelName}»${autoNote}.`;
+    const dropped = [dupN ? 'مكرر ' + dupN : '', blockedN ? 'محظور ' + blockedN : '', badN ? 'رقم غلط ' + badN : ''].filter(Boolean).join(' · ');
+    out.textContent = `اترفع ${newIds.length} ليد على «${labelName}»${autoNote}.` + (dropped ? ` اتشال ${dropped}.` : '');
     campState.sel = new Set();
     setTimeout(() => renderOwnerBody(), 900);
   });
@@ -5651,7 +5917,7 @@ async function drawLongTermAdmin(body) {
       </select>
       ${searchRowHtml('ltadmin-search', 'ltadmin-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
     </div>
-    <div class="card">
+    <div class="card" data-sub="future">
       ${error ? `<p class="msg err">${esc(error.message)}</p>` : (rows.length ? `
         <div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div></div>
         <div class="dwrap">
@@ -5735,7 +6001,7 @@ function openResalePopup(lead) {
     </div>
     <div class="row" id="rlp-dpamt" hidden>
       <div><label for="rlp-dpmin">أقل مقدم (بالجنيه)</label><input id="rlp-dpmin" type="number" min="0" step="1000" placeholder="500000"></div>
-      <div><label for="rlp-remain">الباقي (بالجنيه)</label><input id="rlp-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده"></div>
+      <div><label for="rlp-remain">الباقي (بالجنيه)</label><input id="rlp-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده" readonly></div>
     </div>
     <div class="row">
       <div><label for="rlp-finish">التشطيب</label>
@@ -5780,12 +6046,12 @@ function openResalePopup(lead) {
     const price = Number(d.querySelector('#rlp-price').value || 0);
     const min = Number(d.querySelector('#rlp-dpmin').value || 0);
     const rem = d.querySelector('#rlp-remain');
-    if (!rem || rem.dataset.touched) return;
+    if (!rem) return;
     rem.value = price > 0 ? String(Math.max(0, price - min)) : '';
   };
   d.querySelector('#rlp-dpmin').addEventListener('input', rlpRemain);
   d.querySelector('#rlp-price').addEventListener('input', rlpRemain);
-  d.querySelector('#rlp-remain').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
+  /* S-RESALE-06.R1: the remaining amount is computed from the price, never typed */
   d.querySelector('#rlp-pay').addEventListener('change', (e) => {
     const inst = e.target.value === 'installment';
     d.querySelector('#rlp-dpwrap').hidden = !inst;
@@ -6123,6 +6389,10 @@ async function drawResale(which, body) {
     else el.innerHTML = html;
   };
   const { units, ints, owners, reqs, dps, error } = await resaleLoad();
+  /* LLD-1122 and LLD-779: the figure is the whole inventory and does not move when the
+     status filter narrows the list, so a filtered view never reads as a smaller inventory. */
+  const { count: unitTotal } = await sb.from('resale_units').select('id', { count: 'exact', head: true });
+  const inventory = (unitTotal === null || unitTotal === undefined) ? units.length : unitTotal;
   if (error) {
     paint(`<div class="card"><p class="msg err">${esc(error.message)}</p></div>`);
     return;
@@ -6158,6 +6428,7 @@ async function drawResale(which, body) {
             ${RESALE_STATUS.map(([v, t]) => `<option value="${v}"${resaleState.status === v ? ' selected' : ''}>${t}</option>`).join('')}
           </select>
         </div>
+        <div class="tag" data-t="count"><b>${inventory}</b> وحدة${resaleState.status === 'all' ? '' : ' · ' + units.length + ' معروضين'}${resaleState.status === 'all' ? '' : ' من ' + inventory}</div>
       </div>
     </div>
 
@@ -6205,7 +6476,7 @@ async function drawResale(which, body) {
       </div>
       <div class="row" id="rl-dpamt" hidden>
         <div><label for="rl-dpmin">أقل مقدم (بالجنيه)</label><input id="rl-dpmin" type="number" min="0" step="1000" placeholder="500000"></div>
-        <div><label for="rl-remain">الباقي (بالجنيه)</label><input id="rl-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده"></div>
+        <div><label for="rl-remain">الباقي (بالجنيه)</label><input id="rl-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده" readonly></div>
       </div>
       <div class="row">
         <div><label for="rl-finish">التشطيب</label>
@@ -6285,12 +6556,12 @@ async function drawResale(which, body) {
       const price = Number($('rl-price').value || 0);
       const min = Number($('rl-dpmin').value || 0);
       const rem = $('rl-remain');
-      if (!rem || rem.dataset.touched) return;
+      if (!rem) return;
       rem.value = price > 0 ? String(Math.max(0, price - min)) : '';
     };
     $('rl-dpmin').addEventListener('input', rlRemain);
     $('rl-price').addEventListener('input', rlRemain);
-    $('rl-remain').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
+    /* S-RESALE-06.R1: computed, never typed */
     rlPay.addEventListener('change', (e) => {
       const inst = e.target.value === 'installment';
       $('rl-dpwrap').hidden = !inst;
@@ -7063,10 +7334,13 @@ function drawTools(which, body) {
     btn.addEventListener('click', async () => {
       const v = Number((card.querySelector('#bs-size') || {}).value || 10);
       btn.disabled = true;
-      const { data: got, error } = await sb.rpc('crm_set_batch_size', { p_size: v });
+      /* 4.27: the settings screen writes through crm_settings_update, which refuses a column
+         the caller's role may not change. crm_set_batch_size was never defined in any
+         migration, so this write could only fail. */
+      const { error } = await sb.rpc('crm_settings_update', { p_patch: { batch_size: v } });
       btn.disabled = false;
-      if (error) return toast(/policy|permission|head_of_sales|الهيد/i.test(error.message || '') ? 'تغيير العدد للهيد أوف سيلز أو المالك بس' : (error.message || 'مش عارف أحفظ'), true);
-      toast('عدد الليدز في السحبة بقى ' + (got || v));
+      if (error) return toast(/not_yours|refused|policy|permission|head_of_sales|الهيد/i.test(error.message || '') ? 'تغيير العدد للهيد أوف سيلز أو المالك بس' : (error.message || 'مش عارف أحفظ'), true);
+      toast('عدد الليدز في السحبة بقى ' + v);
     });
   }
 }
@@ -7129,6 +7403,11 @@ function roiMoney(n) {
   const v = Math.round(Number(n) || 0);
   return v.toLocaleString('en-US');
 }
+
+/* LLD-728: the head of sales reaches the calculator as a sub-tab of kpi, and the kpi module
+   is another file, so the renderer is exposed by the name that module mounts. */
+window.CRM_TOOLS = window.CRM_TOOLS || {};
+window.CRM_TOOLS.roi = function (host) { return drawRoi(host); };
 
 function drawRoi(body) {
   if (!roiState.loaded) { roiLoad(); roiState.loaded = true; }
@@ -7487,7 +7766,7 @@ async function markBcastBadge() {
     const n = error ? 0 : (count || 0);
     if (n > 0) {
       const sp = document.createElement('span');
-      sp.className = 'rail-badge';
+      sp.className = 'rail-badge badge';
       sp.textContent = String(n);
       btn.appendChild(sp);
     }
@@ -8510,12 +8789,15 @@ async function loadLabelsDist() {
 }
 
 async function openLabelDist(labelId, after) {
-  /* LLD-1161 / O-PIPE-05.R6-R7: routing a label is the owner's and the head of sales'
-     control. A team lead reaching this path is refused before anything is painted or
-     written, in the same err.* family as the split refusal. */
-  if (!isCompanyWide()) { toast(tr('err.split_not_yours'), true); return; }
+  /* S-LABEL-03.R6 and O-PIPE-05.R7: one dialog, two roles. A label's shares belong to a team
+     lead and above; the campaign's mode, priority and caps stay with the head of sales and
+     the owner. A team lead gets the shares and nothing else, and a forced campaign write is
+     refused err.split_not_yours. */
+  const tlOnly = !!(me && me.role_code === 'team_lead');
+  if (!isCompanyWide() && !tlOnly) { toast(tr('err.split_not_yours'), true); return; }
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
-  const sellers = (ownerState.sellers || []).filter((x) => x.role_code !== 'owner' && x.role_code !== 'head_of_sales' && x.active !== false);
+  const sellers = (ownerState.sellers || []).filter((x) => x.role_code !== 'owner' && x.role_code !== 'head_of_sales' && x.active !== false)
+    .filter((x) => !tlOnly || x.team_lead_id === me.id || x.id === me.id);
   const lbl = (ownerState.labels || []).find((x) => x.id === labelId) || { name: '' };
   const { data: row } = await sb.from('labels').select('id, dist_mode, dist_seller_id, auto').eq('id', labelId).maybeSingle();
   const cur = row || {};
@@ -8533,22 +8815,24 @@ async function openLabelDist(labelId, after) {
   ov.innerHTML = `<div class="pop-card lbl-pop">
       <h3>${T('التوزيع')} — ${esc(lbl.name)}</h3>
       <p class="muted">${T('أي ليد ياخد الليبل ده يتعمل فيه إيه على طول.')}</p>
+      <div id="dist-mode-wrap" ${tlOnly ? 'hidden' : ''}>
       <label for="dist-mode">${T('الوضع')}</label>
-      <select id="dist-mode">
+      <select id="dist-mode" data-f="route-mode" data-testid="dist-mode">
         <option value="none" ${mode === 'none' ? 'selected' : ''}>${T('مفيش — يفضل من غير سيلز')}</option>
         <option value="seller" ${mode === 'seller' ? 'selected' : ''}>${T('سيلز معين — ينزل عليه على طول')}</option>
         <option value="route" ${mode === 'route' ? 'selected' : ''}>${T('روت بالترتيب — حسب أولويات الليبل')}</option>
         <option value="share" ${mode === 'share' ? 'selected' : ''}>${T('نسب % — يتقسم بين السيلز بالنسبة')}</option>
       </select>
+      </div>
 
-      <div id="dist-seller-wrap" ${mode === 'seller' ? '' : 'hidden'}>
+      <div id="dist-seller-wrap" ${(!tlOnly && mode === 'seller') ? '' : 'hidden'}>
         <label for="dist-seller">${T('السيلز')}</label>
         <select id="dist-seller" data-testid="dist-seller"><option value="">${T('اختار سيلز…')}</option>
         ${sellers.map((x) => `<option value="${x.id}" ${cur.dist_seller_id === x.id ? 'selected' : ''}>${esc(x.full_name || x.username || '')}</option>`).join('')}
         </select>
       </div>
 
-      <div id="dist-share-wrap" ${mode === 'share' ? '' : 'hidden'}>
+      <div id="dist-share-wrap" ${(tlOnly || mode === 'share') ? '' : 'hidden'}>
         <p class="muted">${T('حدّد نسبة كل سيلز. المجموع لازم يكون 100%.')}</p>
         <div class="share-list">
           ${sellers.map((x) => {
@@ -8598,10 +8882,10 @@ async function openLabelDist(labelId, after) {
 
   $('dist-save').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
-    const m = $('dist-mode').value;
+    const m = tlOnly ? 'share' : $('dist-mode').value;
     btn.disabled = true;
     try {
-      if (!isCompanyWide()) { btn.disabled = false; return toast(tr('err.split_not_yours'), true); }
+      if (!isCompanyWide() && !tlOnly) { btn.disabled = false; return toast(tr('err.split_not_yours'), true, 'err.split_not_yours'); }
       if (m === 'share') {
         const picked = [];
         ov.querySelectorAll('[data-shs]').forEach((c) => {
@@ -8612,16 +8896,20 @@ async function openLabelDist(labelId, after) {
         const total = picked.reduce((a, b) => a + b.pct, 0);
         if (!picked.length) { btn.disabled = false; return toast(T('اختار سيلز'), true); }
         if (total !== 100) { btn.disabled = false; return toast(T('المجموع لازم 100% — دلوقتي ') + total + '%', true); }
-        const { error: e0 } = await sb.from('labels').update({ dist_mode: 'share', dist_seller_id: null, auto: false }).eq('id', labelId);
-        if (e0) { btn.disabled = false; return toast(/dist_mode|column|PGRST204/i.test(e0.message || '') ? T('محتاج تشغيل ملف 43_label_dist.sql الأول') : e0.message, true); }
+        /* O-PIPE-05.R6: the label's own mode is the head of sales' and the owner's, so a
+           team lead's save writes the shares and leaves dist_mode where it was. */
+        if (!tlOnly) {
+          const { error: e0 } = await sb.from('labels').update({ dist_mode: 'share', dist_seller_id: null, auto: false }).eq('id', labelId);
+          if (e0) { btn.disabled = false; return toast(/dist_mode|column|PGRST204/i.test(e0.message || '') ? T('محتاج تشغيل ملف 43_label_dist.sql الأول') : e0.message, true); }
+        }
         let failed = null;
         for (let i = 0; i < picked.length; i++) {
           const s = picked[i];
           const keep = shareOf.get(s.id) || {};
-          const { error } = await sb.from('routing').upsert({
-            label_id: labelId, seller_id: s.id, priority: i + 1,
-            share_pct: s.pct, daily_cap: keep.daily_cap || null, active: true,
-          }, { onConflict: 'label_id,seller_id' });
+          const rowShare = { label_id: labelId, seller_id: s.id, share_pct: s.pct, active: true };
+          /* O-PIPE-05.R7: priority and the daily cap stay with the head of sales and the owner */
+          if (!tlOnly) { rowShare.priority = i + 1; rowShare.daily_cap = keep.daily_cap || null; }
+          const { error } = await sb.from('routing').upsert(rowShare, { onConflict: 'label_id,seller_id' });
           if (error) { failed = error; break; }
         }
         if (!failed) {
@@ -8637,6 +8925,7 @@ async function openLabelDist(labelId, after) {
         return;
       }
 
+      if (tlOnly) { btn.disabled = false; return toast(tr('err.split_not_yours'), true, 'err.split_not_yours'); }
       let patch;
       if (m === 'seller') {
         const sid = $('dist-seller').value;
@@ -8716,13 +9005,13 @@ async function assignByShare(labelId, leadIds) {
     const { error: e } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: sid });
     if (!e) assigned += list.length;
   }
-  return { assigned, capped };
+  return { assigned, capped, left: 0 };
 }
 
 async function applyLabelDist(leadIds, labelIds) {
   const ids = (leadIds || []).filter(Boolean);
   const lids = (labelIds || []).filter(Boolean);
-  const out = { assigned: 0, capped: 0 };
+  const out = { assigned: 0, capped: 0, left: 0 };
   if (!ids.length || !lids.length) return out;
   const { data: lbls, error } = await sb.from('labels').select('id, name, auto, dist_mode, dist_seller_id').in('id', lids);
   if (error) return out;
@@ -8753,6 +9042,8 @@ async function applyLabelDist(leadIds, labelIds) {
       }
     }
   }
+  /* O-PIPE-05.R3: what nobody eligible could take stays in the pool, and the caller says so */
+  out.left = free.length;
   return out;
 }
 
@@ -8804,6 +9095,7 @@ async function drawLabels(body, refresh) {
     } else txt = T('مفيش');
     return `<li class="item lbrow">
       <b>${esc(l.name)}</b> <span class="tag">${esc(l.kind)}</span>
+      <span class="tag" data-t="label-count" data-label="${esc(l.id)}">…</span>
       <span class="lbspace"></span>
       <span class="tag lbdist ${mode}">${esc(txt)}</span>
       <span class="lbbtns">
@@ -8823,10 +9115,13 @@ async function drawLabels(body, refresh) {
       ? T('الليبل «') + l.name + T('» مستخدم على ') + n + T(' ليد. لو مسحته هيتشال من عليهم كلهم. أكمل؟')
       : T('تمسح الليبل «') + l.name + T('»؟');
     if (!window.confirm(msg)) return;
+    /* S-LABEL-01.R3: the routing rows and the links go before the label, and the first
+       failure stops the delete rather than leaving half of it done. One transaction needs an
+       RPC in the database; this is the client's half of it. */
+    const { error: e3 } = await sb.from('routing').delete().eq('label_id', id);
+    if (e3) return toast(e3.message, true);
     const { error: e1 } = await sb.from('lead_labels').delete().eq('label_id', id);
     if (e1) return toast(e1.message, true);
-    const { error: e3 } = await sb.from('routing').delete().eq('label_id', id);
-    if (e3) { /* الأولويات مش حرجة */ }
     const { error: e2 } = await sb.from('labels').delete().eq('id', id);
     if (e2) return toast(e2.message, true);
     ownerState.labels = ownerState.labels.filter((x) => x.id !== id);
@@ -8846,7 +9141,7 @@ async function drawLabels(body, refresh) {
         <input id="lb-name" placeholder="${T('ملاك بالم هيلز')}">
         <label for="lb-kind">${T('نوعه')}</label>
         <select id="lb-kind">${kindOpts('list')}</select>
-        <button class="primary" id="lb-add">${T('أضف الليبل')}</button>
+        <button class="primary" id="lb-add" data-act="label-create">${T('أضف الليبل')}</button>
 
         <h2 class="lbl-rt-h">${T('مين بياخد الليبل الأول')}</h2>
         <ul class="plain" id="rt-list">
@@ -8862,8 +9157,8 @@ async function drawLabels(body, refresh) {
         <label for="rt-label">${T('الليبل')}</label>
         <select id="rt-label">${ownerState.labels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
         <div class="row">
-          <div><label for="rt-priority">${T('الأولوية (1 أعلى)')}</label><input id="rt-priority" type="number" min="1" value="1"></div>
-          <div><label for="rt-cap">${T('سقف يومي')}</label><input id="rt-cap" type="number" min="1" placeholder="${T('اختياري')}"></div>
+          <div><label for="rt-priority">${T('الأولوية (1 أعلى)')}</label><input id="rt-priority" data-f="route-priority" type="number" min="1" value="1"></div>
+          <div><label for="rt-cap">${T('سقف يومي')}</label><input id="rt-cap" data-f="route-cap" type="number" min="1" placeholder="${T('اختياري')}"></div>
         </div>
         <button class="primary" id="rt-add">${T('حفظ')}</button>
       </div>
@@ -8906,6 +9201,16 @@ async function drawLabels(body, refresh) {
     }
     if (dl) await deleteLabel(dl.dataset.lbdel);
   });
+
+  /* LLD-1149: the count of leads carrying a label belongs on the row, not only inside the
+     delete confirmation. One exact count per label, filled in after the list paints. */
+  (async () => {
+    for (const l of (ownerState.labels || [])) {
+      const { count } = await sb.from('lead_labels').select('id', { count: 'exact', head: true }).eq('label_id', l.id);
+      const cell = body.querySelector('[data-t="label-count"][data-label="' + l.id + '"]');
+      if (cell) cell.textContent = String(count || 0);
+    }
+  })();
 
   $('lb-add').addEventListener('click', async () => {
     const name = $('lb-name').value.trim();
@@ -9175,13 +9480,17 @@ function leadAddFields(prefix) {
       /* 0616: الليد بيتعمل من مكان واحد — crm_add_lead — اللي بيكتب logged_by من
          الجلسة ويرفض رقم غلط. لو الدالة لسه مش موجودة على السيرفر بنرجع للطريق القديم. */
       const ownerId = isSeller ? me.id : (sellerEl ? (sellerEl.value || null) : null);
+      /* S-PIPE-14.R1: a lead added under a campaign label is attributed to that campaign */
+      const addLblEl = document.getElementById(prefix + '-label');
+      const addLblId = addLblEl ? addLblEl.value : '';
+      const addLblKind = addLblId ? ((ownerState.labels || []).find((x) => x.id === addLblId) || {}).kind : '';
       const viaRpc = await sb.rpc('crm_add_lead', {
         p_full_name: name || phone,
         p_phone_e164: phone,
         p_project: leadBody.project,
         p_source_text: leadBody.source_text,
         p_source_seller: null,
-        p_source_campaign: null,
+        p_source_campaign: addLblKind === 'campaign' ? addLblId : null,
         p_list_id: null,
         p_owner: ownerId,
       });
@@ -10114,7 +10423,7 @@ async function drawDist(body) {
         <span class="chip mini${code === 'new' || code === 'no_answer' ? '' : ' ok'}">${esc(stName(code))}</span>
         ${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}
         ${locked ? '<span class="chip mini">مقفول</span>' : ''}
-        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
+        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" data-t="pull-count">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
       </span>
     </label>`;
   }).join('');
@@ -11114,7 +11423,7 @@ async function refreshNotifBadge() {
   const nb = document.querySelector('.rail button[data-stab="notifs"]');
   if (nb && n > 0) {
     const sp = document.createElement('span');
-    sp.className = 'rail-badge';
+    sp.className = 'rail-badge badge';
     sp.textContent = String(n);
     nb.appendChild(sp);
   }
@@ -11287,7 +11596,7 @@ function installRowHTML() {
   const sub = canPrompt
     ? 'يفتح أسرع، وبيفضل شغال من غير ما تدور على المتصفح'
     : 'من سفاري: زرار المشاركة تحت ← «إضافة إلى الشاشة الرئيسية»';
-  return `<div class="installrow" id="inst-row">
+  return `<div class="installrow" id="inst-row" data-t="install-row">
       <div class="txt"><b>ثبّت البرنامج على الشاشة الرئيسية</b><span>${esc(sub)}</span></div>
       <button class="primary" type="button" id="inst-go"${canPrompt ? '' : ' hidden'}>تثبيت</button>
       <button class="icon-btn" type="button" id="inst-x" aria-label="إخفاء">✕</button>

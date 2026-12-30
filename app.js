@@ -2113,7 +2113,7 @@ function drawList(hostEl, opts) {
 
       <div class="fld" id="dpwrap-${i}" ${s.payment_type === 'installment' ? '' : 'hidden'}>
         <label for="f-dp-${i}">المقدم</label>
-        <select id="f-dp-${i}" data-dp="${i}" data-f="down_payment_code">${DOWN_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.down_payment_code || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        <select id="f-dp-${i}" data-dp="${i}" data-f="down_payment_code" data-help="down_payment">${DOWN_OPTS.map(([v, t]) => `<option value="${v}" ${v === (s.down_payment_code || '') ? 'selected' : ''}>${t}</option>`).join('')}</select>
       </div>
 
       <div class="fld" id="dpotherwrap-${i}" ${(s.payment_type === 'installment' && s.down_payment_code === 'other') ? '' : 'hidden'}>
@@ -2169,12 +2169,12 @@ function drawList(hostEl, opts) {
           <label for="m-proj-${i}">اسم المشروع</label>
           <input id="m-proj-${i}" type="text" value="${esc(x.proj || l.project || '')}" placeholder="مثال: بالم هيلز 2">
           <label for="m-place-${i}">مكان الميتنج</label>
-          <select id="m-place-${i}">${MEET_PLACE.map(([v, t]) => `<option value="${v}" ${v === x.pl ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <select id="m-place-${i}" data-f="meeting_place">${MEET_PLACE.map(([v, t]) => `<option value="${v}" ${v === x.pl ? 'selected' : ''}>${t}</option>`).join('')}</select>
           <label for="m-ds-${i}">اسم الدايركت سيلز اللي عمل الميتنج</label>
           <input id="m-ds-${i}" type="text" value="${esc(x.ds)}" placeholder="اسم الشخص من المطور">
           <label for="m-fb-${i}">فيدباك الميتنج</label>
           <div class="notebox">
-            <textarea id="m-fb-${i}" data-f="feedback" rows="3" placeholder="العميل قال إيه في الميتنج">${esc(x.fb)}</textarea>
+            <textarea id="m-fb-${i}" data-f="feedback" data-help="meeting_feedback" rows="3" placeholder="العميل قال إيه في الميتنج">${esc(x.fb)}</textarea>
             <button class="ghost small" type="button" data-msave="${i}">حفظ تفاصيل الميتنج</button>
           </div>
           </div>
@@ -2196,11 +2196,11 @@ function drawList(hostEl, opts) {
         <p class="muted">نتيجة الرول بلاي مع المطور، والرول بلاي مع أجنت تاني (بيتشير معاه ويشوفها من حسابه).</p>
         <label for="rp-dev-${i}">رول بلاي مع المطور</label>
         <div class="notebox">
-          <textarea id="rp-dev-${i}" rows="3" placeholder="النتيجة">${esc(((l.roleplays || []).find((r) => r.kind === 'developer' && r.author_id === me.id) || {}).result || '')}</textarea>
+          <textarea id="rp-dev-${i}" data-f="roleplay" rows="3" placeholder="النتيجة">${esc(((l.roleplays || []).find((r) => r.kind === 'developer' && r.author_id === me.id) || {}).result || '')}</textarea>
           <button class="ghost small" type="button" data-rpdev="${i}" data-act="roleplay-add" data-testid="rp-dev">حفظ رول بلاي المطور</button>
         </div>
         <label for="rp-with-${i}">رول بلاي مع أجنت تاني</label>
-        <select id="rp-with-${i}"><option value="">اختار أجنت…</option>
+        <select id="rp-with-${i}" data-f="roleplay"><option value="">اختار أجنت…</option>
           ${(sellerState.people || []).filter((p) => p.id !== me.id && p.role_code !== 'owner').map((p) => `<option value="${p.id}">${esc(p.full_name || p.username || '')}</option>`).join('')}
         </select>
         <div class="notebox">
@@ -5419,8 +5419,11 @@ function fieldMarks(root) {
   scope.querySelectorAll('label[for]').forEach((lb) => {
     if (lb.querySelector('[data-mark]')) return;
     const ctl = document.getElementById(lb.getAttribute('for'));
-    if (!ctl || !ctl.dataset || !ctl.dataset.f) return;
-    const key = ctl.dataset.f;
+    if (!ctl || !ctl.dataset) return;
+    /* the design's name wins where it is given; data-f keeps its own meaning where it is
+       already taken by a behaviour, and data-help carries the dictionary key beside it */
+    const key = ctl.dataset.help || ctl.dataset.f;
+    if (!key) return;
     if (!fieldHelpOf(key)) return;
     const m = document.createElement('span');
     m.className = 'fhelp-mark';
@@ -9634,7 +9637,7 @@ function leadAddFields(prefix) {
   return `
 
       <div class="row">
-        <div><label for="${p}-name">الاسم</label><input id="${p}-name" data-testid="box-lead" placeholder="أحمد محمد"></div>
+        <div><label for="${p}-name">الاسم</label><input id="${p}-name" data-f="lead_name" data-testid="box-lead" placeholder="أحمد محمد"></div>
         <div><label for="${p}-phone">الموبايل</label><input id="${p}-phone" type="tel" inputmode="tel" placeholder="01..." autocapitalize="none"></div>
       </div>
       <div class="row">

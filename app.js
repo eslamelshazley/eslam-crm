@@ -5905,7 +5905,6 @@ async function drawLeadsAdminCampaign(body) {
       phone_raw: r.phone,
       project: r.project || null,
       source_text: labelName,
-      case_owner_id: me.id,
     }));
     let inserted = null, error = null;
     ({ data: inserted, error } = await sb.from('leads').insert(rows).select('id, phone_e164'));
@@ -9529,7 +9528,7 @@ function leadAddFields(prefix) {
       if (!viaRpc.error && viaRpc.data && viaRpc.data.lead_id) {
         made = { id: viaRpc.data.lead_id };
       } else if (viaRpc.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(viaRpc.error.message || '')) {
-        ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId, case_owner_id: me.id }).select('id').single());
+        ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId }).select('id').single());
         if (error && /case_owner_id|PGRST204|column/i.test(error.message || '')) {
           ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId }).select('id').single());
         }
@@ -10069,7 +10068,6 @@ ${leadAddFields('nl')}
         project: r.project || null,
         list_id: list.id,
         source_text: listName,
-        case_owner_id: me.id,
       }));
       let inserted = null;
       let error = null;

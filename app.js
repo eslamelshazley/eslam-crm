@@ -5300,8 +5300,11 @@ async function drawLeadsAdminDone(body) {
       <td>${esc(names.get(m.seller_id) || '—')}</td>
       <td>${esc(l.project || '—')}</td>
       <td><span class="chip mini ok">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
-      <td>${esc(meetPlaceName(x.pl) || '—')}</td>
-      <td>${esc(x.dev || '—')}</td>
+      <td class="mtdetails">${[
+        `<div data-mrow="who"><b>${esc(tr('الطريقة'))}</b> ${esc(meetApproachName(x.a) || '—')} · <b>${esc(tr('المطور'))}</b> ${esc(x.dev || '—')}</div>`,
+        `<div data-mrow="what"><b>${esc(tr('المشروع'))}</b> ${esc(x.proj || '—')} · <b>${esc(tr('المكان'))}</b> ${esc(meetPlaceName(x.pl) || '—')}</div>`,
+        `<div data-mrow="outcome"><b>${esc(tr('الدايركت سيلز'))}</b> ${esc(x.ds || '—')} · <b>${esc(tr('الفيدباك'))}</b> ${esc(x.fb || '—')}</div>`,
+      ].join('')}</td>
     </tr>`;
   }).join('');
 
@@ -5311,7 +5314,7 @@ async function drawLeadsAdminDone(body) {
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج تم</div></div>
       ${searchRowHtml('done-search', 'done-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>المكان</th><th>المطور</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات اتعملت في الفترة دي.</p>'}
   </div>`;

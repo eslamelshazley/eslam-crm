@@ -6627,6 +6627,34 @@ async function drawBackup(holder) {
   });
 }
 
+/* 0660: نقطة تسجيل واحدة للوحدات اللي بتيجي في ملفات برّه app.js
+   (crm-admin / crm-intake / crm-people / crm-deals / crm-report).
+   كل ملف بينادي CRM_REGISTER_MODULE مرة واحدة على التحميل:
+     CRM_REGISTER_MODULE({ key:'admin', label:'الإدارة', icon:'bars',
+                           scope:'owner'|'seller'|'both', rail:false|true,
+                           render: function(host){ ... } })
+   الشل بيعرضها: sub-tab جوه «أدوات» لو rail مش متحدد، أو مدخل في الشريط
+   لو rail:true. لو الملف مش محمّل، مفيش حاجة بتتغير ومفيش خطأ. */
+window.CRM_MODULES = window.CRM_MODULES || [];
+window.CRM_REGISTER_MODULE = function (def) {
+  if (!def || !def.key || typeof def.render !== 'function') return false;
+  if (window.CRM_MODULES.some((m) => m.key === def.key)) return false;
+  window.CRM_MODULES.push(def);
+  try { if (window.CRM_ON_MODULE) window.CRM_ON_MODULE(def); } catch (_) {}
+  return true;
+};
+function modulesFor(scope) {
+  const role = (me && me.role_code) || '';
+  return (window.CRM_MODULES || []).filter((m) => {
+    if (m.scope === 'both' || !m.scope) return true;
+    if (m.scope === 'owner') return role === 'owner' || role === 'head_of_sales';
+    if (m.scope === 'seller') return role !== 'owner';
+    return true;
+  });
+}
+function moduleTools() { return modulesFor().filter((m) => !m.rail); }
+function moduleRail() { return modulesFor().filter((m) => m.rail); }
+
 function drawTools(which, body) {
   if (which === 'seller') {
     const el = $('seller');
@@ -6638,7 +6666,7 @@ function drawTools(which, body) {
   body.innerHTML = `<div class="card tools-head">
     <h1>أدوات</h1>
     <p class="muted">حاسبات سريعة تستخدمها في الشغل.</p>
-    <div class="sub-tabs">${TOOLS_TABS.map(([k, l]) => `<button type="button" class="sub-tab ${k === key ? 'on' : ''}" data-tool="${k}">${l}</button>`).join('')}</div>
+    <div class="sub-tabs">${TOOLS_TABS.concat(moduleTools().map((m) => [m.key, m.label])).map(([k, l]) => `<button type="button" class="sub-tab ${k === key ? 'on' : ''}" data-tool="${k}">${l}</button>`).join('')}</div>
   </div><div id="tool-holder"></div>`;
   body.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => {
     toolsState.key = b.dataset.tool;
@@ -6647,6 +6675,11 @@ function drawTools(which, body) {
   const holder = $('tool-holder');
   if (key === 'roi' && holder) drawRoi(holder);
   if (key === 'backup' && holder) drawBackup(holder);
+  const mod = moduleTools().find((m) => m.key === key);
+  if (mod && holder) {
+    holder.innerHTML = '<div class="card"><p class="muted">لحظة…</p></div>';
+    try { mod.render(holder); } catch (e) { holder.innerHTML = '<div class="card"><p class="msg err">' + esc((e && e.message) || 'الوحدة وقعت') + '</p></div>'; }
+  }
 
   /* 0654: معدلات العمولة — المالك أو الهيد بس. النِسب على سعر البيعة مش حصص. */
   if (['head_of_sales', 'owner'].indexOf(me && me.role_code) !== -1 && body) {

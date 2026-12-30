@@ -5208,6 +5208,7 @@ async function drawLeadsAdminFollow(body) {
       <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
       <td>${esc(String(st.note || '').slice(0, 120) || '—')}</td>
       <td>${esc(stName(st.status_code))}</td>
+      <td><button class="ghost small" type="button" data-open-lead="${esc(l.id)}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
@@ -5217,7 +5218,7 @@ async function drawLeadsAdminFollow(body) {
     ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div>${people.map((p) => `<div class="tag" data-t="late-count" data-seller="${esc(p.id)}">${esc(p.full_name || p.username || '')}: <b>${lateCount.get(p.id) || 0}</b></div>`).join('')}</div>
       ${searchRowHtml('follow-search', 'follow-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ليدز عليها متابعة دلوقتي.</p>'}
   </div>`;

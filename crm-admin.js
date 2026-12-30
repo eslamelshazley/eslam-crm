@@ -862,8 +862,43 @@
     });
   }
 
+  /* LLD-728: the head of sales has no tools tab inside the ten tabs A-AUTH-06.R3
+     fixes, so the calculator is a sub-tab of the numbers screen rather than a
+     place of its own. The arithmetic stays the tools tab's: this screen only
+     hosts it, so there is one calculator and not a second set of figures. */
+  function kpiSubTabs(sub) {
+    if (S.role !== 'head_of_sales') return '';
+    return '<div class="sub-tabs" data-t="kpi-sub">' +
+      [['numbers', 'الأرقام'], ['calc', 'حاسبة']].map(function (x) {
+        return '<button type="button" class="sub-tab' + (sub === x[0] ? ' on' : '') + '" data-kpi-sub="' + x[0] + '" data-testid="admin-kpi-sub-' + x[0] + '">' + T(x[1]) + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function wireKpiSubTabs(host) {
+    host.querySelectorAll('[data-kpi-sub]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        S.kpiSub = btn.getAttribute('data-kpi-sub');
+        drawKpi(host);
+      });
+    });
+  }
+
+  function paintCalc(host) {
+    host.innerHTML = '<div data-testid="admin-kpi" id="screen-kpi">' + kpiSubTabs('calc') +
+      '<div class="card" data-t="calc"><div data-slot="calc"><p class="muted">' + T('لحظة…') + '</p></div></div>' +
+      '</div>';
+    wireKpiSubTabs(host);
+    var slot = host.querySelector('[data-slot="calc"]');
+    if (!slot) return;
+    if (window.CRM_TOOLS && typeof window.CRM_TOOLS.roi === 'function') {
+      try { window.CRM_TOOLS.roi(slot); return; } catch (e) { /* the line below says so */ }
+    }
+    slot.innerHTML = '<p class="muted" data-t="calc-missing">' + T('الحاسبة بتتفتح من تاب الأدوات، والشل لسه مش بيعرضها هنا.') + '</p>';
+  }
+
   async function drawKpi(host) {
     var b = rangeBounds(S.range.key, S.range.from, S.range.to);
+    if (S.role === 'head_of_sales' && S.kpiSub === 'calc') { paintCalc(host); return; }
     host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
     var F = await figure('kpi', b);
     var t = F.total, rows = F.rows || [];

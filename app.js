@@ -1270,7 +1270,7 @@ function drawList() {
     return;
   }
 
-  const SHOW = ['new', 'interested', 'has_resale', 'showing', 'meeting_set', 'future_potential', 'broker', 'not_interested', 'wrong_number'];
+  const SHOW = ['new', 'interested', 'has_resale', 'meeting_set', 'future_potential', 'broker', 'not_interested', 'wrong_number'];
 
   const rows = leads.map((l, i) => {
     const s = l.state || {};
@@ -1280,8 +1280,8 @@ function drawList() {
     const inB = l.inBatch || [];
     const lastOutcome = inB.length ? inB[inB.length - 1].outcome : null;
     const positive = lastOutcome
-      ? (lastOutcome === 'interested' || lastOutcome === 'meeting_set' || lastOutcome === 'showing')
-      : (tab !== 'batch' && (code === 'interested' || code === 'meeting_set' || code === 'showing'));
+      ? (lastOutcome === 'interested' || lastOutcome === 'meeting_set')
+      : (tab !== 'batch' && (code === 'interested' || code === 'meeting_set'));
     const rowClass = positive ? ' pos' : (lastOutcome ? ' done' : '');
     const histRows = (l.attempts || []).map((at) => {
       const stn = (statuses.find((x) => x.code === at.outcome) || {}).name_ar || at.outcome;
@@ -1289,7 +1289,7 @@ function drawList() {
       const when = at.attempted_at ? new Date(at.attempted_at).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) : '';
       return `<li class="item hist-row"><b>${esc(stn)}</b> <span class="tag">${esc(when)}</span><br><span class="tag">${esc(who)}${at.note ? ' · ' + esc(at.note) : ''}</span></li>`;
     }).join('');
-    const isMeet = code === 'meeting_set' || code === 'showing';
+    const isMeet = code === 'meeting_set';
     return `
     <div class="lrow${rowClass}" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}">
       <div class="lcell lname" data-open="${i}">
@@ -1350,7 +1350,7 @@ function drawList() {
       </div>
 
       <div class="fld" id="mtgwrap-${i}" ${isMeet ? '' : 'hidden'}>
-        <label for="f-mtg-${i}"><span id="mtglbl-${i}">${code === 'showing' ? 'معاد المعاينة' : 'معاد الاجتماع'}</span></label>
+        <label for="f-mtg-${i}"><span id="mtglbl-${i}">معاد الاجتماع</span></label>
         <input id="f-mtg-${i}" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
       </div>
 
@@ -1863,13 +1863,13 @@ async function ensureMeeting(i, lead) {
 }
 
 /* 0593: الرسمة المعتمدة — كل نتيجة بتفتح بوكساتها هي بس */
-const RESULT_RICH = ['interested', 'meeting_set', 'showing'];
+const RESULT_RICH = ['interested', 'meeting_set'];
 function applyResultVis(i) {
   const sel = $('f-status-' + i);
   if (!sel) return;
   const code = sel.value;
   const rich = RESULT_RICH.indexOf(code) !== -1;
-  const isMeet = code === 'meeting_set' || code === 'showing';
+  const isMeet = code === 'meeting_set';
   const show = (id, on) => { const e = $(id); if (e) e.hidden = !on; };
   show('bpr-' + i, rich);
   show('typelbl-' + i, rich);
@@ -1879,7 +1879,7 @@ function applyResultVis(i) {
   show('cilbox-' + i, rich);
   show('notewrap-' + i, true);
   show('fnwrap-' + i, false);
-  show('cbwrap-' + i, rich);
+  show('cbwrap-' + i, code === 'interested');
   show('mtgwrap-' + i, isMeet);
   show('rlwrap-' + i, code === 'has_resale');
   const b = $('f-budget-' + i);
@@ -1895,7 +1895,7 @@ function applyResultVis(i) {
     mb.hidden = !(isMeet || held);
   }
   const lbl = $('mtglbl-' + i);
-  if (lbl) lbl.textContent = code === 'showing' ? 'معاد المعاينة' : 'معاد الاجتماع';
+  if (lbl) lbl.textContent = 'معاد الاجتماع';
 }
 
 async function saveLead(i, btn) {
@@ -1905,7 +1905,7 @@ async function saveLead(i, btn) {
   const statusVal = $('f-status-' + i).value;
   const cbVal = $('f-callback-' + i).value;
   const mtgVal = $('f-mtg-' + i).value;
-  const isMeetNow = statusVal === 'meeting_set' || statusVal === 'showing';
+  const isMeetNow = statusVal === 'meeting_set';
   /* 0593: فولو وميتنج ليهم حقل إجباري واحد على الأقل */
   if (statusVal === 'interested' && !cbVal) return toast('حدد معاد المكالمة الجاية الأول', true);
   if (isMeetNow && !mtgVal) return toast('حدد معاد الاجتماع الأول', true);
@@ -1924,7 +1924,7 @@ async function saveLead(i, btn) {
   const dpval = pval === 'installment' ? ($('f-dp-' + i).value || null) : null;
   const patch = {
     status_code: statusVal,
-    callback_at: ((statusVal === 'interested' || isMeetNow) && cbVal) ? new Date(cbVal).toISOString() : null,
+    callback_at: (statusVal === 'interested' && cbVal) ? new Date(cbVal).toISOString() : null,
     budget_band: bval || null,
     budget_other: bval === 'other' ? ($('f-budget-other-' + i).value.trim() || null) : null,
     payment_type: pval || null,
@@ -1956,9 +1956,9 @@ async function saveLead(i, btn) {
     else { lead.is_dnc = false; lead.dnc_reason = null; }
   }
 
-  if ((statusVal === 'meeting_set' || statusVal === 'showing') && mtgVal) {
+  if (statusVal === 'meeting_set' && mtgVal) {
     const iso = new Date(mtgVal).toISOString();
-    const noteVal = statusVal === 'showing' ? 'showing' : null;
+    const noteVal = null;
     const { data: ex, error: exErr } = await sb.from('meetings').select('id').eq('lead_id', lead.id).limit(1);
     if (exErr) warn.push('ميعاد الميتنج');
     else if (ex && ex.length) {
@@ -2642,10 +2642,9 @@ async function calLoad() {
 
   const ev = [];
   (mtg || []).forEach((x) => {
-    const showing = (x.note || '') === 'showing' || (x.kind || '') === 'showing';
     ev.push({
       at: x.scheduled_at,
-      type: showing ? 'showing' : 'meeting',
+      type: 'meeting',
       lead: (leadMap.get(x.lead_id) || {}).full_name || 'عميل',
       phone: (leadMap.get(x.lead_id) || {}).phone_e164 || '',
       leadId: x.lead_id,
@@ -2739,7 +2738,7 @@ async function paintCal() {
         const dur = e.type === 'follow' ? 30 : 60;
         const top = ((startMin - minH * 60) / 60) * HOUR_H;
         const height = Math.max(26, (dur / 60) * HOUR_H - 4);
-        const typeName = { meeting: 'ميتنج', showing: 'معاينة', follow: 'فولو' }[e.type];
+        const typeName = { meeting: 'ميتنج', follow: 'فولو' }[e.type];
         const time = dt.toLocaleTimeString(locale(), { timeStyle: 'short' });
         const who = calState.which !== 'seller' && e.seller ? ' · ' + esc(e.seller) : '';
         const short = height < 40;
@@ -2779,14 +2778,13 @@ async function paintCal() {
     bodyHtml = `<div class="cal-grid">${WD.join('')}${cells.join('')}</div>
       <div class="cal-legend">
         <span><i class="dot meeting"></i> ميتنج</span>
-        <span><i class="dot showing"></i> معاينة</span>
         <span><i class="dot follow"></i> فولو</span>
       </div>
       <div id="cal-day">
         ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
           const openable = calState.which === 'seller' && !!e.leadId;
           return `
-          <li class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${new Date(e.at).toLocaleTimeString(locale(), { timeStyle: 'short' })}</b> · ${e.type === 'showing' ? 'معاينة' : (e.type === 'meeting' ? 'ميتنج' : 'فولو')} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
+          <li class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${new Date(e.at).toLocaleTimeString(locale(), { timeStyle: 'short' })}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
@@ -3596,6 +3594,15 @@ function ltControls(l, i) {
 }
 
 function wireLongTerm(root, rows, reload) {
+  /* 0598: الكارت مش بيتفتح لوحده — التعديل بيبان لما تدوس «تعديل» */
+  root.querySelectorAll('[data-lt-edit]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const box = $('lt-edit-' + b.dataset.ltEdit);
+      if (!box) return;
+      box.hidden = !box.hidden;
+      b.textContent = box.hidden ? 'تعديل' : 'قفل';
+    });
+  });
   root.querySelectorAll('[data-lt-status]').forEach((sel) => {
     sel.addEventListener('change', async () => {
       const l = rows[Number(sel.dataset.ltStatus)];
@@ -3669,15 +3676,18 @@ async function drawLongTermSeller() {
               <span class="tag">محاولات: ${l.attempt_count || 0}</span>
               ${l.last_attempt_at ? `<span class="tag">آخر مكالمة: ${esc(fmtDate(l.last_attempt_at))}</span>` : ''}
             </div>
-            ${l.state.note ? `<p class="muted">${esc(l.state.note)}</p>` : ''}
-            <div class="lt-note">
-              <label for="lt-note-${i}">نوت</label>
-              <div class="notebox">
-                <textarea id="lt-note-${i}" rows="2" placeholder="اكتب نوت عن العميل ده" data-lt-note="${i}">${esc(l.future_note || '')}</textarea>
-                <button class="ghost small" type="button" data-lt-notesave="${i}">حفظ النوت</button>
+            ${(l.future_note || l.state.note) ? `<p class="muted lt-note-txt">${esc(l.future_note || l.state.note)}</p>` : ''}
+            <div class="actions" style="margin-top:6px"><button class="ghost small" type="button" data-lt-edit="${i}">تعديل</button></div>
+            <div class="lt-edit" id="lt-edit-${i}" hidden>
+              <div class="lt-note">
+                <label for="lt-note-${i}">نوت</label>
+                <div class="notebox">
+                  <textarea id="lt-note-${i}" rows="2" placeholder="اكتب نوت عن العميل ده" data-lt-note="${i}">${esc(l.future_note || '')}</textarea>
+                  <button class="ghost small" type="button" data-lt-notesave="${i}">حفظ النوت</button>
+                </div>
               </div>
+              ${ltControls(l, i)}
             </div>
-            ${ltControls(l, i)}
           </li>`).join('')}
       </ul>
     </div>`);
@@ -8602,11 +8612,10 @@ function popWhen(at) {
 function showReminderPopup(opts) {
   const old = document.getElementById('mtg-pop');
   if (old) old.remove();
-  const isShowing = opts.type === 'showing';
   const isFollow = opts.type === 'follow';
-  const isMeet = opts.type === 'meeting' || isShowing;
-  const kind = isShowing ? 'معاينة' : isMeet ? 'ميتنج' : 'فولو';
-  const title = isShowing ? 'عندك معاينة' : isMeet ? 'عندك ميتنج' : 'عندك مكالمة متابعة';
+  const isMeet = opts.type === 'meeting';
+  const kind = isMeet ? 'ميتنج' : 'فولو';
+  const title = isMeet ? 'عندك ميتنج' : 'عندك مكالمة متابعة';
   const mins = opts.minutes || 15;
   const left = mins <= 0 ? 'الميعاد حان'
     : mins === 1 ? 'فاضل دقيقة'
@@ -8783,7 +8792,7 @@ async function checkMeetings() {
     if (mins <= 0 && mode !== 'snooze') return;
     if (mins <= -60) return;
     markReminded(key);
-    due.push({ key, mtgId: m.id, type: (m.note === 'showing') ? 'showing' : 'meeting', leadId: m.lead_id, at: m.scheduled_at, mins });
+    due.push({ key, mtgId: m.id, type: 'meeting', leadId: m.lead_id, at: m.scheduled_at, mins });
   });
 
   if (!boss) {

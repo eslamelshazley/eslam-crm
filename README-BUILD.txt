@@ -1,8 +1,8 @@
-Build 20261230-0595 (live).
-Deploy target: Vercel static site, project eslam-crm.
+Build 20261230-0598 (live at https://eslam-crm.vercel.app).
 Backend: Supabase project bhwslmccrrywpxkggnlf.
+Migrations applied in order: 46,47,48,49,50,51,52,53,54,55,56,57 (sql/ holds 53-57).
 Rules for anyone editing this source:
 - Start from this exact folder, never from an older copy.
 - Bump CRM_BUILD in index.html, the BUILD constant in sw.js, and every ?v= query string in index.html on each build.
 - One deployer only. Send changed files with md5s; do not deploy over the live project.
-- The five lead-result states are approved and locked: see the drawings in the design folder.
+- The five lead-result states are approved and locked.

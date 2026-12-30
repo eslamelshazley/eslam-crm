@@ -63,6 +63,13 @@
     rp_with: 'rp-with'
   };
 
+  /* the data-f a field carries where the design's selector is not the column
+     key: O-KPI/A-UI-03 name [data-f="result"] for the status picker, whose
+     column is status_code. The id and the key underneath do not change. */
+  var DATA_F = {
+    status_code: 'result'
+  };
+
   function esc(v) {
     return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -79,6 +86,9 @@
   function installment(lead) { return !!lead && !!lead.state && lead.state.payment_type === 'installment'; }
   function downOther(lead) { return installment(lead) && !!lead.state && lead.state.down_payment_code === 'other'; }
   function followSurface(lead, ctx) { return !!ctx && ctx.surface === 'follow'; }
+  /* the meeting details are locked until the meeting is marked held, which is
+     what the template's `locked` class says and what the mlock line explains */
+  function meetingLocked(lead) { return !heldMeeting(lead); }
   function wantsCallback(lead) {
     var c = codeOf(lead);
     return c === 'interested' || c === 'future_potential';
@@ -190,7 +200,13 @@
     {
       n: 6, id: 'meeting', titleAr: 'تفاصيل الميتنج', titleEn: 'Meeting details',
       showsFor: ['meeting_set'], alsoWhen: heldMeeting, custom: 'meeting',
-      wrapAll: { id: 'meetbox', cls: 'fld meetbox-in', attrs: function (lead) { return { 'data-held': heldMeeting(lead) ? '1' : '0' }; } },
+      testid: 'meetbox',
+      cls: function (lead) { return 'meetbox' + (meetingLocked(lead) ? ' locked' : ''); },
+      wrapAll: {
+        id: 'meetbox',
+        cls: function (lead) { return 'fld meetbox-in' + (meetingLocked(lead) ? ' locked' : ''); },
+        attrs: function (lead) { return { 'data-held': heldMeeting(lead) ? '1' : '0' }; }
+      },
       fields: [
         { key: 'approach_code', labelAr: 'الطريقة', labelEn: 'Approach', kind: 'select', from: 'meeting', options: 'approach' },
         { key: 'developer_name', labelAr: 'اسم المطور', labelEn: 'Developer name', kind: 'text', from: 'meeting' },
@@ -316,40 +332,41 @@
     var lang = opts.lang === 'en' ? 'en' : 'ar';
     var label = labelOf(field, lang);
     var id = idOf(field, i);
+    var df = DATA_F[field.key] || field.key;
     var v = valueOf(field, lead);
     var readOnly = mode === 'read' || !!field.readOnly || !!opts.readOnly;
 
     if (field.kind === 'labels') {
       var chips = opts.labels ? opts.labels(lead) : '';
-      return '<div class="ldata-row" data-f="' + escFn(field.key) + '"><b>' + escFn(label) + '</b> <span>' + (chips || '—') + '</span></div>';
+      return '<div class="ldata-row" data-f="' + escFn(df) + '"><b>' + escFn(label) + '</b> <span>' + (chips || '—') + '</span></div>';
     }
     if (readOnly) {
       var shown = v === null || v === '' ? '—' : escFn(v);
-      return '<div class="ldata-row" data-f="' + escFn(field.key) + '"><b>' + escFn(label) + '</b> <span>' + shown + '</span></div>';
+      return '<div class="ldata-row" data-f="' + escFn(df) + '"><b>' + escFn(label) + '</b> <span>' + shown + '</span></div>';
     }
     if (field.kind === 'check') {
-      return '<label class="dnc-toggle"><input type="checkbox" id="' + escFn(id) + '" data-f="' + escFn(field.key) + '"' + (v ? ' checked' : '') + '> ' + escFn(label) + '</label>';
+      return '<label class="dnc-toggle"><input type="checkbox" id="' + escFn(id) + '" data-f="' + escFn(df) + '"' + (v ? ' checked' : '') + '> ' + escFn(label) + '</label>';
     }
     if (field.kind === 'select') {
       var list = (opts.options || {})[field.options] || [];
       var extra = typeof field.attrs === 'function' ? field.attrs(i) : (field.attrs || {});
       return labelHtml(field, id, i, label, escFn) +
-        '<select id="' + escFn(id) + '" data-f="' + escFn(field.key) + '"' + attrsHtml(extra, escFn) + '>' + optionHtml(list, v, lang, escFn) + '</select>';
+        '<select id="' + escFn(id) + '" data-f="' + escFn(df) + '"' + attrsHtml(extra, escFn) + '>' + optionHtml(list, v, lang, escFn) + '</select>';
     }
     if (field.kind === 'textarea') {
       return labelHtml(field, id, i, label, escFn) +
-        '<textarea id="' + escFn(id) + '" data-f="' + escFn(field.key) + '">' + escFn(v) + '</textarea>';
+        '<textarea id="' + escFn(id) + '" data-f="' + escFn(df) + '">' + escFn(v) + '</textarea>';
     }
     if (field.kind === 'datetime') {
       return labelHtml(field, id, i, label, escFn) +
-        '<input id="' + escFn(id) + '" data-f="' + escFn(field.key) + '" type="datetime-local" value="' + escFn(opts.toLocalInput ? opts.toLocalInput(v) : v) + '">';
+        '<input id="' + escFn(id) + '" data-f="' + escFn(df) + '" type="datetime-local" value="' + escFn(opts.toLocalInput ? opts.toLocalInput(v) : v) + '">';
     }
     if (field.kind === 'date') {
       return labelHtml(field, id, i, label, escFn) +
-        '<input id="' + escFn(id) + '" data-f="' + escFn(field.key) + '" type="date" value="' + escFn(v) + '">';
+        '<input id="' + escFn(id) + '" data-f="' + escFn(df) + '" type="date" value="' + escFn(v) + '">';
     }
     return labelHtml(field, id, i, label, escFn) +
-      '<input id="' + escFn(id) + '" data-f="' + escFn(field.key) + '" type="' + (field.kind === 'number' ? 'number' : 'text') + '" value="' + escFn(v) + '">';
+      '<input id="' + escFn(id) + '" data-f="' + escFn(df) + '" type="' + (field.kind === 'number' ? 'number' : 'text') + '" value="' + escFn(v) + '">';
   }
 
   /* fields that share one wrapper id (budget and payment) stay in one div, in
@@ -406,11 +423,14 @@
       if (box.wrapAll && box.wrapAll.id) {
         var wa = box.wrapAll;
         var wattrs = typeof wa.attrs === 'function' ? wa.attrs(lead) : (wa.attrs || {});
-        body = '<div class="' + (wa.cls || 'fld') + '" id="' + escFn(wa.id) + '-' + i + '"' + attrsHtml(wattrs, escFn) + '>' + body + '</div>';
+        var wcls = typeof wa.cls === 'function' ? wa.cls(lead) : (wa.cls || 'fld');
+        body = '<div class="' + wcls + '" id="' + escFn(wa.id) + '-' + i + '"' + attrsHtml(wattrs, escFn) + '>' + body + '</div>';
       }
 
       var after = typeof box.after === 'function' ? box.after(lead, mode, opts, i) : '';
-      return '<fieldset class="pbox" data-testid="box" id="pbox-' + escFn(box.id) + '-' + i + '" data-box="' + escFn(box.id) + '"' + (vis ? '' : ' hidden') + '>' +
+      var bcls = 'pbox' + (typeof box.cls === 'function' ? ' ' + box.cls(lead) : '');
+      var btestid = box.testid || 'box';
+      return '<fieldset class="' + bcls + '" data-testid="' + escFn(btestid) + '" id="pbox-' + escFn(box.id) + '-' + i + '" data-box="' + escFn(box.id) + '"' + (vis ? '' : ' hidden') + '>' +
         '<legend class="pbox-t" data-testid="box-title" data-box-title>' + escFn(titleOf(box, lead, lang)) + '</legend>' +
         body +
         '</fieldset>' + after;

@@ -418,7 +418,7 @@
           '<option value="list">لستة</option><option value="campaign">حملة</option>' +
           '<option value="project">مشروع</option><option value="segment">شريحة</option>' +
         '</select>' +
-        '<button class="ghost small" type="button" id="ci-lbl-add">+ ليبل جديد</button>' +
+        '<button class="ghost small" type="button" id="ci-lbl-add" data-act="label-create-inline">+ ليبل جديد</button>' +
       '</div>' +
       '<div id="ci-imp-labels">' + labelBoxes([]) + '</div>' +
       '<label for="ci-imp-file">' + T('ملف Excel أو CSV') + '</label>' +

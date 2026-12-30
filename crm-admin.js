@@ -857,10 +857,14 @@
         /* O-KPI-06 / LLD-792: the write goes through the function the design
            names, which owns the one-row-per-scope-month-metric rule. The direct
            upsert stays as the fallback for a database that does not have it. */
-        var res = await callFn('crm_target_upsert', {
-          p_period: month, p_scope: scope, p_seller_id: sellerId, p_metric: metric, p_value: value
-        });
-        if (res.missing || res.error) {
+        var res = { data: null };
+        try {
+          await rpc('crm_target_upsert', {
+            p_period: month, p_scope: scope, p_seller_id: sellerId, p_metric: metric, p_value: value
+          });
+        } catch (e1) {
+          if (!/PGRST202|Could not find the function|does not exist|schema cache/i.test(String((e1 && e1.message) || e1))) throw e1;
+          res = { missing: true };
           var found = (F.targets || []).filter(function (t) {
             return t.scope === scope && (scope === 'company' ? true : t.seller_id === sellerId) && t.metric === metric;
           })[0];

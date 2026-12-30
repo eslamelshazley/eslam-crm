@@ -305,14 +305,47 @@
       (hint ? '<p class="muted" style="margin:0;font-size:12px">' + esc(hint) + '</p>' : '') + '</div>';
   }
 
+  /* ---- the figure layer -------------------------------------------------
+     Every figure the screens show goes through one call: figure(key, args).
+     Today each key computes from the tables; when the design's read functions
+     land (crm_overview, crm_kpi_*, crm_data_page, crm_audit_page,
+     crm_lead_trail, crm_exceptions) the same key calls the RPC and the screens
+     do not change. A PGRST202 turns that key off for the session and the local
+     path answers, so a half-applied migration never blanks a screen. */
+  var RPC_READY = {};
+  var RPC_MAP = {
+    overview: { fn: 'crm_overview', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
+    kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },
+    kpiCompany: { fn: 'crm_kpi_company', args: function (a) { return { p_from: a.from, p_to: a.to }; } },
+    funnel: { fn: 'crm_kpi_funnel', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
+    mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_seller: null }; } },
+    exceptions: { fn: 'crm_exceptions', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
+    audit: { fn: 'crm_audit_page', args: function (a) { return { p_kind: a.kind, p_cursor: null, p_limit: 100 }; } },
+    trail: { fn: 'crm_lead_trail', args: function (a) { return { p_lead: a.lead, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null }; } },
+    /* no single design function yet: crm_kpi_seller + crm_kpi_company +
+       crm_kpi_funnel + crm_kpi_mix answer this key when they land */
+    kpi: { fn: null }
+  };
+  var LOCAL = {};
+  async function figure(key, a) {
+    a = a || {};
+    var m = RPC_MAP[key];
+    if (m && m.fn && RPC_READY[key] !== false) {
+      try {
+        var r = await sb.rpc(m.fn, m.args(a));
+        if (!r.error) { RPC_READY[key] = true; return r.data; }
+        if (/PGRST202|Could not find the function/i.test(r.error.message || '')) RPC_READY[key] = false;
+      } catch (e) { RPC_READY[key] = false; }
+    }
+    return LOCAL[key](a);
+  }
+
   /* ---- O-OVER: the overview -------------------------------------------- */
-  async function drawOverview(host) {
-    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+  LOCAL.overview = async function () {
     var b = rangeBounds('7');
     var todayStart = ymdStart(cairoYmd(new Date()));
     var sellerList = await sellers();
     var teamFilter = isCompany() ? null : (S.teamIds || []);
-
     function leadQ(q) { return teamFilter ? q.in('owner_id', teamFilter) : q; }
 
     var poolCount = await countOf('leads', function (q) { return leadQ(q).eq('pool_flag', true); });
@@ -330,7 +363,6 @@
     });
     var ownedLeads = await countOf('leads', function (q) { return leadQ(q).not('owner_id', 'is', null); });
 
-    /* qualified this week: result events that landed on a qualified status */
     var QUAL = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
     var evq = await fetchAll('lead_events', 'id, lead_id, at, event_type, to_value, actor_id', function (q) {
       return q.gte('at', b.from).lt('at', b.to);
@@ -341,13 +373,10 @@
       if (teamFilter && e.actor_id && teamFilter.indexOf(e.actor_id) < 0) return;
       qualifiedLeads[e.lead_id] = true;
     });
-    var qualifiedCount = Object.keys(qualifiedLeads).length;
 
     var newestR = await leadQ(sb.from('leads').select('id, full_name, phone_e164, entered_at, owner_id, project, pool_flag'))
       .order('entered_at', { ascending: false }).limit(5);
-    var newest = newestR.data || [];
 
-    /* rollup: by team, by seller, and the general pool */
     var att = await fetchAll('attempts', 'id, lead_id, seller_id, attempted_at, outcome, voided_at', function (q) {
       q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
       return teamFilter ? q.in('seller_id', teamFilter) : q;
@@ -360,38 +389,35 @@
       bySeller[k].leads[a.lead_id] = true;
       if (a.outcome && a.outcome !== 'no_answer') bySeller[k].answered[a.lead_id] = true;
     });
-    var rollupRows = Object.keys(bySeller).map(function (k) {
+    var rollup = Object.keys(bySeller).map(function (k) {
       return [sellerName(k), bySeller[k].calls, Object.keys(bySeller[k].leads).length, Object.keys(bySeller[k].answered).length];
     }).sort(function (a, c) { return c[1] - a[1]; });
 
-    /* teams, for the owner and head of sales */
-    var teamRows = [];
+    var teams = [];
     if (isCompany()) {
-      var leads = await fetchAll('leads', 'id, owner_id, entered_at, pool_flag', null);
+      var leads = await fetchAll('leads', 'id, owner_id', null);
       var byTeam = {};
       leads.forEach(function (l) {
-        var s = sellerList.filter(function (x) { return x.id === l.owner_id; })[0];
-        var k = s && s.team_lead_id ? s.team_lead_id : 'pool';
-        byTeam[k] = byTeam[k] || { leads: {}, calls: 0, answered: 0 };
+        var sv = sellerList.filter(function (x) { return x.id === l.owner_id; })[0];
+        var k = sv && sv.team_lead_id ? sv.team_lead_id : 'pool';
+        byTeam[k] = byTeam[k] || { leads: {}, calls: 0 };
         byTeam[k].leads[l.id] = true;
       });
       att.forEach(function (a) {
-        var s = sellerList.filter(function (x) { return x.id === a.seller_id; })[0];
-        var k = s && s.team_lead_id ? s.team_lead_id : 'pool';
-        if (!byTeam[k]) byTeam[k] = { leads: {}, calls: 0, answered: 0 };
+        var sv = sellerList.filter(function (x) { return x.id === a.seller_id; })[0];
+        var k = sv && sv.team_lead_id ? sv.team_lead_id : 'pool';
+        if (!byTeam[k]) byTeam[k] = { leads: {}, calls: 0 };
         byTeam[k].calls++;
       });
-      teamRows = Object.keys(byTeam).map(function (k) {
+      teams = Object.keys(byTeam).map(function (k) {
         return [k === 'pool' ? T('البول العام') : sellerName(k), Object.keys(byTeam[k].leads).length, byTeam[k].calls];
       }).sort(function (a, c) { return c[1] - a[1]; });
     }
 
-    /* pool waiting (O-OVER-01.R4) */
     var poolLeads = await fetchAll('leads', 'id, entered_at, pool_entered_at, pull_count, attempt_count, pool_flag', function (q) {
       return leadQ(q).eq('pool_flag', true);
     });
-    var now = Date.now();
-    var oldest = 0, neverPulled = 0, neverCalled = 0;
+    var now = Date.now(), oldest = 0, neverPulled = 0, neverCalled = 0;
     poolLeads.forEach(function (l) {
       var t = l.pool_entered_at || l.entered_at;
       if (t) { var age = (now - new Date(t).getTime()) / 86400000; if (age > oldest) oldest = age; }
@@ -399,17 +425,18 @@
       if (!l.attempt_count) neverCalled++;
     });
 
-    /* exceptions (O-OVER-03.R1) */
     var late = await fetchAll('lead_state', 'lead_id, callback_at, status_code', function (q) {
       return q.lt('callback_at', new Date().toISOString()).not('callback_at', 'is', null);
     });
-    var lateInScope = [];
+    var lateRows = [];
     if (late.length) {
       var ids = late.map(function (x) { return x.lead_id; }).slice(0, 200);
       var owners = await fetchAll('leads', 'id, owner_id, full_name', function (q) { return leadQ(q).in('id', ids); });
       var ownMap = {};
       owners.forEach(function (o) { ownMap[o.id] = o; });
-      late.forEach(function (x) { if (ownMap[x.lead_id]) lateInScope.push([ownMap[x.lead_id].full_name, sellerName(ownMap[x.lead_id].owner_id), dt(x.callback_at)]); });
+      late.forEach(function (x) {
+        if (ownMap[x.lead_id]) lateRows.push([ownMap[x.lead_id].full_name, sellerName(ownMap[x.lead_id].owner_id), dt(x.callback_at)]);
+      });
     }
     var todayCalls = await fetchAll('attempts', 'seller_id', function (q) {
       q = q.gte('attempted_at', todayStart).is('voided_at', null);
@@ -417,50 +444,61 @@
     });
     var calledToday = {};
     todayCalls.forEach(function (a) { calledToday[a.seller_id] = true; });
-    var silent = sellerList.filter(function (s) {
-      if (s.role_code !== 'seller' || s.active === false) return false;
-      if (teamFilter && teamFilter.indexOf(s.id) < 0) return false;
-      return !calledToday[s.id];
-    }).map(function (s) { return s.full_name || s.username; });
+    var silent = sellerList.filter(function (sv) {
+      if (sv.role_code !== 'seller' || sv.active === false) return false;
+      if (teamFilter && teamFilter.indexOf(sv.id) < 0) return false;
+      return !calledToday[sv.id];
+    }).map(function (sv) { return sv.full_name || sv.username; });
     var pastMeetings = await fetchAll('meetings', 'id, lead_id, scheduled_at, held, seller_id', function (q) {
       q = q.lt('scheduled_at', new Date().toISOString()).eq('held', false);
       return teamFilter ? q.in('seller_id', teamFilter) : q;
     });
-    var settings = (await sb.from('settings').select('lock_hours').limit(1)).data || [];
-    var lockHours = (settings[0] && settings[0].lock_hours) || 48;
+    var st = (await sb.from('settings').select('lock_hours').limit(1)).data || [];
+    var lockHours = (st[0] && st[0].lock_hours) || 48;
     var longOpen = await fetchAll('batches', 'id, seller_id, opened_at, size', function (q) {
       q = q.is('closed_at', null).lt('opened_at', new Date(Date.now() - lockHours * 3600000).toISOString());
       return teamFilter ? q.in('seller_id', teamFilter) : q;
     });
 
+    return {
+      pool: poolCount, calls: callsWeek, qualified: Object.keys(qualifiedLeads).length, meetings: meetingsWeek,
+      openBatches: openBatches, owned: ownedLeads, newest: newestR.data || [], rollup: rollup, teams: teams,
+      poolWait: { count: poolLeads.length, oldest: Math.round(oldest * 10) / 10, neverPulled: neverPulled, neverCalled: neverCalled },
+      exceptions: { late: lateRows, silent: silent, pastMeetings: pastMeetings.length, longOpen: longOpen.length, lockHours: lockHours }
+    };
+  };
+
+  async function drawOverview(host) {
+    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    var F = await figure('overview');
     var html = '';
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-      tile('البول', num(poolCount), 'admin-over-pool') +
-      tile('مكالمات الأسبوع', num(callsWeek), 'admin-over-calls') +
-      tile('متأهلين الأسبوع', num(qualifiedCount), 'admin-over-qualified') +
-      tile('ميتنجز الأسبوع', num(meetingsWeek), 'admin-over-meetings') +
-      tile('باتشات مفتوحة', num(openBatches), 'admin-over-open-batches') +
-      tile('ليدز متوزعة', num(ownedLeads), 'admin-over-owned') + '</div>';
+      tile('البول', num(F.pool), 'admin-over-pool') +
+      tile('مكالمات الأسبوع', num(F.calls), 'admin-over-calls') +
+      tile('متأهلين الأسبوع', num(F.qualified), 'admin-over-qualified') +
+      tile('ميتنجز الأسبوع', num(F.meetings), 'admin-over-meetings') +
+      tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches') +
+      tile('ليدز متوزعة', num(F.owned), 'admin-over-owned') + '</div>';
 
-    html += card('أحدث 5 ليدز', tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], newest.map(function (l) {
+    html += card('أحدث 5 ليدز', tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
       return [l.full_name, l.phone_e164, l.project || (l.pool_flag ? T('البول') : '—'), dt(l.entered_at)];
     }), 'admin-over-newest') + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
 
-    html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], rollupRows, 'admin-over-rollup'));
-    if (teamRows.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], teamRows, 'admin-over-teams'));
+    html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], F.rollup || [], 'admin-over-rollup'));
+    if (F.teams && F.teams.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], F.teams, 'admin-over-teams'));
 
     html += card('انتظار البول', '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      tile('ليد في البول', num(poolLeads.length), 'admin-over-pool-count') +
-      tile('أقدم ليد في البول', oldest ? (Math.round(oldest * 10) / 10) + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest') +
-      tile('محدش سحبهم', num(neverPulled), 'admin-over-never-pulled') +
-      tile('محدش كلمهم', num(neverCalled), 'admin-over-never-called') + '</div>');
+      tile('ليد في البول', num(F.poolWait.count), 'admin-over-pool-count') +
+      tile('أقدم ليد في البول', F.poolWait.oldest ? F.poolWait.oldest + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest') +
+      tile('محدش سحبهم', num(F.poolWait.neverPulled), 'admin-over-never-pulled') +
+      tile('محدش كلمهم', num(F.poolWait.neverCalled), 'admin-over-never-called') + '</div>');
 
     html += card('الاستثناءات',
-      '<p class="muted" style="margin:0 0 6px">' + T('متابعات متأخرة') + ': ' + num(lateInScope.length) + '</p>' +
-      tableHtml(['الليد', 'البائع', 'الوقت'], lateInScope.slice(0, 15), 'admin-exceptions-late') +
-      '<p class="muted" style="margin:8px 0 6px">' + T('بائعين من غير مكالمات النهاردة') + ': ' + num(silent.length) + '</p>' +
-      (silent.length ? '<ul class="xlist">' + silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="muted">' + T('مفيش بيانات') + '</p>') +
-      '<p class="muted" style="margin:8px 0 6px">' + T('ميتنجز فاتت من غير تسجيل') + ': ' + num(pastMeetings.length) + ' · ' + T('باتشات مفتوحة أطول من') + ' ' + lockHours + 'h: ' + num(longOpen.length) + '</p>',
+      '<p class="muted" style="margin:0 0 6px">' + T('متابعات متأخرة') + ': ' + num(F.exceptions.late.length) + '</p>' +
+      tableHtml(['الليد', 'البائع', 'الوقت'], F.exceptions.late.slice(0, 15), 'admin-exceptions-late') +
+      '<p class="muted" style="margin:8px 0 6px">' + T('بائعين من غير مكالمات النهاردة') + ': ' + num(F.exceptions.silent.length) + '</p>' +
+      (F.exceptions.silent.length ? '<ul class="xlist">' + F.exceptions.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="muted">' + T('مفيش بيانات') + '</p>') +
+      '<p class="muted" style="margin:8px 0 6px">' + T('ميتنجز فاتت من غير تسجيل') + ': ' + num(F.exceptions.pastMeetings) + ' · ' + T('باتشات مفتوحة أطول من') + ' ' + F.exceptions.lockHours + 'h: ' + num(F.exceptions.longOpen) + '</p>',
       ' data-testid="admin-exceptions"');
 
     host.innerHTML = html;
@@ -482,7 +520,11 @@
           '<button type="button" class="primary small" data-kpi="apply" data-testid="' + idPrefix + '-apply">' + T('تطبيق') + '</button></div>'
         : '');
   }
-  async function kpiData(b) {
+  /* one figure: per-seller rows, the company total, the funnel, the mix.
+     Tomorrow the design's four functions answer this key and the screen is
+     untouched. */
+  LOCAL.kpi = async function (a) {
+    var b = a;
     var teamFilter = isCompany() ? null : (S.teamIds || []);
     var att = await fetchAll('attempts', 'id, lead_id, seller_id, attempted_at, outcome, voided_at', function (q) {
       q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
@@ -500,34 +542,32 @@
       return q.gte('at', b.from).lt('at', b.to);
     }, 20000);
     var QUAL = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
-    var FU = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
     var sales = await fetchAll('sales', 'id, lead_id, closing_seller_id, sale_date, amount, commission_closing, commission_tl, split_pct_tl, voided_at', function (q) {
       return q.gte('sale_date', b.from.slice(0, 10)).lt('sale_date', b.to.slice(0, 10)).is('voided_at', null);
     });
-    return { att: att, meet: meet, batches: batches, ev: ev, sales: sales, QUAL: QUAL, FU: FU, teamFilter: teamFilter };
-  }
-  function perSeller(d) {
+
     var rows = {};
     function slot(k) {
       rows[k] = rows[k] || { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
       return rows[k];
     }
-    d.batches.forEach(function (x) { slot(x.seller_id).batches++; });
-    d.att.forEach(function (a) {
-      var s = slot(a.seller_id);
-      s.leads[a.lead_id] = true;
-      if (a.outcome && a.outcome !== 'no_answer') s.answered[a.lead_id] = true;
+    batches.forEach(function (x) { slot(x.seller_id).batches++; });
+    att.forEach(function (x) {
+      var r = slot(x.seller_id);
+      r.leads[x.lead_id] = true;
+      if (x.outcome && x.outcome !== 'no_answer') r.answered[x.lead_id] = true;
     });
-    d.ev.forEach(function (e) {
-      if (d.QUAL.indexOf(String(e.to_value || '')) < 0) return;
+    ev.forEach(function (e) {
+      if (QUAL.indexOf(String(e.to_value || '')) < 0) return;
       var k = e.actor_id || '—';
-      if (d.teamFilter && k !== '—' && d.teamFilter.indexOf(k) < 0) return;
+      if (teamFilter && k !== '—' && teamFilter.indexOf(k) < 0) return;
       slot(k).qualified[e.lead_id] = true;
       slot(k).fu[e.lead_id] = true;
     });
-    d.meet.forEach(function (m) { var s = slot(m.seller_id); s.meetings++; if (m.held) s.held++; });
-    d.sales.forEach(function (x) { slot(x.closing_seller_id).sales++; });
-    return Object.keys(rows).map(function (k) {
+    meet.forEach(function (m) { var r = slot(m.seller_id); r.meetings++; if (m.held) r.held++; });
+    sales.forEach(function (x) { slot(x.closing_seller_id).sales++; });
+
+    var perSeller = Object.keys(rows).map(function (k) {
       var r = rows[k];
       return {
         id: k, name: sellerName(k), batches: r.batches,
@@ -535,78 +575,62 @@
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales
       };
-    }).sort(function (a, c) { return c.leads - a.leads; });
-  }
-  async function drawKpi(host) {
-    var b = rangeBounds(S.range.key, S.range.from, S.range.to);
-    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
-    var d = await kpiData(b);
-    var rows = perSeller(d);
-    var total = { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
-    d.batches.forEach(function () { total.batches++; });
-    d.att.forEach(function (a) {
-      total.leads[a.lead_id] = true;
-      if (a.outcome && a.outcome !== 'no_answer') total.answered[a.lead_id] = true;
-    });
-    d.ev.forEach(function (e) { if (d.QUAL.indexOf(String(e.to_value || '')) >= 0) { total.qualified[e.lead_id] = true; total.fu[e.lead_id] = true; } });
-    total.meetings = d.meet.length;
-    total.held = d.meet.filter(function (m) { return m.held; }).length;
-    total.sales = d.sales.length;
+    }).sort(function (x, y) { return y.leads - x.leads; });
 
-    var html = '<div data-testid="admin-kpi">' + rangeBar('admin-kpi') +
-      '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>';
-
-    html += card('الإجمالي', tableHtml(['', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'], [[
-      T('الشركة'), total.batches, Object.keys(total.leads).length, Object.keys(total.answered).length,
-      Object.keys(total.qualified).length, Object.keys(total.fu).length, total.meetings, total.held, total.sales
-    ]], 'admin-kpi-total'));
-
-    html += card('البائع', tableHtml(['البائع', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'],
-      rows.map(function (r) { return [r.name, r.batches, r.leads, r.answered, r.qualified, r.fu, r.meetings, r.held, r.sales]; }), 'admin-kpi-row'));
-
-    /* funnel (O-KPI-03.R1) */
-    var pulled = Object.keys(total.leads).length;
-    var answered = Object.keys(total.answered).length;
-    var fu = Object.keys(total.fu).length;
-    var met = total.meetings, held = total.held, sold = total.sales;
+    var allLeads = {}, allAns = {}, allQual = {}, allFu = {};
+    att.forEach(function (x) { allLeads[x.lead_id] = true; if (x.outcome && x.outcome !== 'no_answer') allAns[x.lead_id] = true; });
+    ev.forEach(function (e) { if (QUAL.indexOf(String(e.to_value || '')) >= 0) { allQual[e.lead_id] = true; allFu[e.lead_id] = true; } });
+    var total = {
+      batches: batches.length, leads: Object.keys(allLeads).length, answered: Object.keys(allAns).length,
+      qualified: Object.keys(allQual).length, fu: Object.keys(allFu).length,
+      meetings: meet.length, held: meet.filter(function (m) { return m.held; }).length, sales: sales.length
+    };
     var funnel = [
-      ['سحب', pulled, '—'],
-      ['اتجاوب عليهم', answered, pct(answered, pulled)],
-      ['متابعات', fu, pct(fu, answered)],
-      ['ميتنج', met, pct(met, fu)],
-      ['ميتنجز حصلت', held, pct(held, met)],
-      ['بيعة', sold, pct(sold, held)]
+      ['سحب', total.leads, '—'],
+      ['اتجاوب عليهم', total.answered, pct(total.answered, total.leads)],
+      ['متابعات', total.fu, pct(total.fu, total.answered)],
+      ['ميتنج', total.meetings, pct(total.meetings, total.fu)],
+      ['ميتنجز حصلت', total.held, pct(total.held, total.meetings)],
+      ['بيعة', total.sales, pct(total.sales, total.held)]
     ];
-    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], funnel, 'admin-funnel'));
 
-    /* result mix per seller from the current state */
     var states = await fetchAll('lead_state', 'lead_id, status_code', null, 40000);
     var statusNames = {};
     try {
-      var st = await sb.from('lead_status').select('code, name_ar, kind');
-      (st.data || []).forEach(function (x) { statusNames[x.code] = x.name_ar; });
+      var stq = await sb.from('lead_status').select('code, name_ar');
+      (stq.data || []).forEach(function (x) { statusNames[x.code] = x.name_ar; });
     } catch (e) {}
-    var inRange = {};
-    d.att.forEach(function (a) { inRange[a.lead_id] = true; });
     var mix = {};
-    states.forEach(function (s) {
-      if (!inRange[s.lead_id]) return;
-      var n = statusNames[s.status_code] || s.status_code;
+    states.forEach(function (x) {
+      if (!allLeads[x.lead_id]) return;
+      var n = statusNames[x.status_code] || x.status_code;
       mix[n] = (mix[n] || 0) + 1;
     });
-    var mixRows = Object.keys(mix).sort(function (a, c) { return mix[c] - mix[a]; }).map(function (k) { return [k, mix[k]]; });
-    html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], mixRows, 'admin-mix'));
+    var mixRows = Object.keys(mix).sort(function (x, y) { return mix[y] - mix[x]; }).map(function (k) { return [k, mix[k]]; });
+    return { rows: perSeller, total: total, funnel: funnel, mix: mixRows };
+  };
 
+  async function drawKpi(host) {
+    var b = rangeBounds(S.range.key, S.range.from, S.range.to);
+    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    var F = await figure('kpi', b);
+    var t = F.total, rows = F.rows || [];
+    var html = '<div data-testid="admin-kpi">' + rangeBar('admin-kpi') +
+      '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>';
+    html += card('الإجمالي', tableHtml(['', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'], [[
+      T('الشركة'), t.batches, t.leads, t.answered, t.qualified, t.fu, t.meetings, t.held, t.sales
+    ]], 'admin-kpi-total'));
+    html += card('البائع', tableHtml(['البائع', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'],
+      rows.map(function (r) { return [r.name, r.batches, r.leads, r.answered, r.qualified, r.fu, r.meetings, r.held, r.sales]; }), 'admin-kpi-row'));
+    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'));
+    html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
     html += '<p class="muted" data-testid="admin-kpi-note">' + T('محتاج جدول أهداف على السيرفر') + '</p></div>';
     host.innerHTML = html;
     wireRange(host, function () { drawKpi(host); });
   }
   function wireRange(host, redraw) {
     host.querySelectorAll('[data-range]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        S.range.key = b.getAttribute('data-range');
-        redraw();
-      });
+      b.addEventListener('click', function () { S.range.key = b.getAttribute('data-range'); redraw(); });
     });
     var ap = host.querySelector('[data-kpi="apply"]');
     if (ap) ap.addEventListener('click', function () {
@@ -833,13 +857,34 @@
     html += '</div>';
     host.innerHTML = html;
 
-    async function auditRows(action, extra) {
+    LOCAL.trail = async function (a) {
+      var aq = sb.from('audit_log').select('id, at, actor_id, action, entity, entity_id, detail')
+        .eq('entity_id', a.lead).order('at', { ascending: false }).limit(200);
+      if (a.actor) aq = aq.eq('actor_id', a.actor);
+      if (a.from) aq = aq.gte('at', ymdStart(a.from));
+      if (a.to) aq = aq.lt('at', ymdStart(ymdAdd(a.to, 1)));
+      var ar = await aq;
+      var er = await sb.from('lead_events').select('id, at, event_type, actor_id, from_value, to_value, note')
+        .eq('lead_id', a.lead).order('at', { ascending: false }).limit(200);
+      return { audit: ar.data || [], events: er.data || [] };
+    };
+    LOCAL.audit = async function (a) {
       var q = sb.from('audit_log').select('id, at, actor_id, action, entity, entity_id, detail').order('at', { ascending: false }).limit(100);
-      if (action) q = q.eq('action', action);
-      if (extra) q = extra(q);
+      if (a && a.kind) q = q.eq('action', a.kind);
       var r = await q;
       if (r.error) throw r.error;
       return r.data || [];
+    };
+    async function auditRows(action, extra) {
+      if (extra) {
+        var q = sb.from('audit_log').select('id, at, actor_id, action, entity, entity_id, detail').order('at', { ascending: false }).limit(100);
+        if (action) q = q.eq('action', action);
+        var r2 = await extra(q);
+        if (r2.error) throw r2.error;
+        return r2.data || [];
+      }
+      var out = await figure('audit', { kind: action });
+      return out || [];
     }
     function detailOf(d) {
       var o = d || {};
@@ -911,18 +956,12 @@
         b.addEventListener('click', async function () {
           var id = b.getAttribute('data-lead');
           trail.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
-          var aq = sb.from('audit_log').select('id, at, actor_id, action, entity, entity_id, detail').eq('entity_id', id).order('at', { ascending: false }).limit(200);
-          if (who) aq = aq.eq('actor_id', who);
-          if (from) aq = aq.gte('at', ymdStart(from));
-          if (to) aq = aq.lt('at', ymdStart(ymdAdd(to, 1)));
-          var ar = await aq;
-          var rowsA = (ar.data || []).map(function (x) {
+          var TR = await figure('trail', { lead: id, actor: who, from: from, to: to });
+          var rowsA = ((TR && TR.audit) || []).map(function (x) {
             var d2 = detailOf(x.detail);
             return [dt(x.at), sellerName(x.actor_id), d2[0], d2[1], d2[2]];
           });
-          var eq = sb.from('lead_events').select('id, at, event_type, actor_id, from_value, to_value, note').eq('lead_id', id).order('at', { ascending: false }).limit(200);
-          var er = await eq;
-          var rowsE = (er.data || []).map(function (x) {
+          var rowsE = ((TR && TR.events) || []).map(function (x) {
             return [dt(x.at), sellerName(x.actor_id), x.event_type, x.from_value || '—', x.to_value || '—'];
           });
           trail.innerHTML = '<h3 class="dhead">' + T('سجل الليد') + '</h3>' +

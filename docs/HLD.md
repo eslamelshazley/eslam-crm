@@ -3,17 +3,16 @@
 Status: draft for review, 30 December 2026. No code, no deploy.
 Audience: the person who will write the low-level design, then the build.
 
-## 1. How to read this document `HLD-001`
-
+## 1. How to read this document
 Three inputs sit behind every statement here, and they are kept apart on purpose.
 
 | Input | What it is | Where it comes from |
 | --- | --- | --- |
-| Requirements | What the system must do. Codes such as `S-PIPE-01.R1` are cited on every design statement. | `requirements.json` at the requirements head: 275 requirements, 163 sub-features, 27 areas, 8 modules `H1`-`H8`, definitions `D1`-`D9`, the permission matrix, and decisions `Q1`-`Q5` |
+| Requirements | What the system must do. Codes such as `S-PIPE-01.R1` are cited on every design statement. | `requirements.json` at the requirements head: 349 requirements, 162 sub-features, 27 areas, 8 modules `H1`-`H8`, definitions `D1`-`D9`, the permission matrix, and decisions `Q1`-`Q5` |
 | The system as built | What exists today: schema, functions, screens. | `github.com/eslamelshazley/eslam-crm` at commit `67149a2`, the SQL in `sql/53`-`sql/59`, `app.js`, `sw.js`, `index.html`, `config.js`; the live app at https://eslam-crm.vercel.app |
 | This design | The target the LLD is written against. | Sections 3 to 9 |
 
-Every section carries a stable id beside its heading, `HLD-001` upward in document order. The traceability map links requirements, code and tests on that id, never on the section number: an id never changes once issued, and a deleted section's id is retired rather than reused.
+Section numbers are navigation only. The design unit is the rule id in `traceability.json`: every rule there has an HLD or LLD id of its own, and the ids are what the page, the code map and the test map key on. No section number in this document is an id.
 
 Conventions:
 
@@ -26,17 +25,15 @@ Conventions:
 
 **What is in scope.**
 
-- The eight modules `H1`-`H8` as the requirement set defines them, covering 275 requirements in 27 areas.
+- The eight modules `H1`-`H8` as the requirement set defines them, covering 349 requirements in 27 areas.
 - The database, its access rules, its functions and its scheduled jobs.
 - The web application, its install and cache behaviour, and its device storage.
 - The operating surface: deploy, rollback, backup, retention.
 
-## 2. Purpose and scope `HLD-002`
-
+## 2. Purpose and scope
 The purpose and what is in scope are stated in section 1; this section holds what the document leaves out.
 
-### 2.3 Out of scope `HLD-005`
-
+### 2.3 Out of scope
 - Native iOS and Android apps. The installable web app is the delivery model (`A-SHELL-06.R1`).
 - Telephony. The app opens a `tel:` link and a `wa.me` link and records what the seller did; it does not carry the call (`S-LEAD-15.R1`, `S-LEAD-16.R1`).
 - Payroll and commission payout. Commission is computed and shown (`S-DEAL-01.R2`); moving money is not in the requirement set.
@@ -45,10 +42,8 @@ The purpose and what is in scope are stated in section 1; this section holds wha
 - Data migration from any other CRM. The only intake is import and manual entry (`O-IMPORT-01` to `O-IMPORT-04`).
 - The visual design system beyond the lead panel. The panel's boxes are specified (`D8`, `A-UI-01` to `A-UI-08`) and are designed here because they decide what the seller can reach without scrolling. The rest of the visual language is not.
 
-## 3. Users, roles and where access is enforced `HLD-006`
-
-### 3.1 The four roles `HLD-007`
-
+## 3. Users, roles and where access is enforced
+### 3.1 The four roles
 | Code | Role | Scope of their data | Home | Notes |
 | --- | --- | --- | --- | --- |
 | `S` | Seller | Own leads only | Pipeline, batch tab | Works a batch, records results, holds a private pool |
@@ -60,8 +55,7 @@ The role lives on the profile row and decides three things: the screens the rail
 
 **Live:** three role codes only, `seller`, `team_lead`, `owner`, with the owner seeing everything. There is no head-of-sales role and no separate management rail for it. **Target:** four roles, `H` distinct from `O` (`A-AUTH-06.R1`).
 
-### 3.2 The permission matrix is a database contract `HLD-008`
-
+### 3.2 The permission matrix is a database contract
 The matrix in the requirement set (14 data kinds by 8 operations, each cell read as seller / team lead / head of sales / owner) is the contract. Its acceptance rule is that a cell holds when it is forced, not when it is hidden (`A-AUTH-08.R2`).
 
 The design enforces it in three layers, and each layer has a job the others cannot do.
@@ -94,16 +88,14 @@ Three rules make this hold as the schema grows.
 
 A team lead reads every client of their team: contact data, the result, the note, the attempt count, follow-ups and meetings, on the team pipeline screens (`O-PIPE-07.R1`). The same data for a seller outside the team is refused (`O-PIPE-07.R2`).
 
-### 3.3 The internal flag `HLD-009`
-
+### 3.3 The internal flag
 Some writes are the system's, not the user's: the routing function clearing an owner when a result releases a lead, a deleted account returning its leads to the pool (`O-USERS-03.R2`), a sweep returning a stale lead to the pool (`S-PIPE-22.R1`). Those writes must pass an ownership policy that would refuse a seller doing the same thing by hand.
 
 The mechanism is a transaction-local setting, `crm.internal`, set to `on` around the write and back to `off` after (`sql/57`, `sql/59`). The ownership policy admits the write when the flag is on. The flag is set only inside a `security definer` function, is scoped to the transaction, and is never reachable from the client.
 
 The LLD must keep this as the only bypass, name it once, and forbid any new use of it outside a function that a requirement authorises.
 
-### 3.4 What the function-level check must cover `HLD-010`
-
+### 3.4 What the function-level check must cover
 Every operation below is a state change with a rule attached. Each one is a function, not a table write from the app. The last column is the code that makes it a function.
 
 | Operation | Rule the function enforces | Serves |
@@ -123,16 +115,13 @@ Every operation below is a state change with a rule attached. Each one is a func
 
 **Live:** the first five exist as functions (`crm_save_result`, `pull_batch`, `close_batch`, `crm_lead_result_routing`, `crm_return_to_pool`, `crm_route_leads`). A request decision is a direct table update from the app, guarded by policy only. There is no assignment function that every path calls, no sale function, no freelancer commission, no purge function, and no per-seller load cap. **Target:** one assignment function behind every path (`D5`), and a function behind each row of the table above.
 
-### 3.5 The freelancer is not a role `HLD-011`
-
+### 3.5 The freelancer is not a role
 A freelancer brings leads from outside the company and exists in one register: a name, a phone, and one commission term, either a percentage of the sale or a fixed amount per closed sale (`O-FREE-01.R1`). They never have an account, never sign in, hold no lead and record no attempt. The register and `profiles` do not overlap: a freelancer is never a user and a user is never a freelancer, and the permission matrix does not mention them (`O-FREE-06.R1`).
 
 They are recorded on the lead at intake, shown read only in بيانات الليد beside the source and who logged it, and carried through to the sale, where the commission is computed once (`O-FREE-02.R1`, `O-FREE-03.R1`). They are therefore a fact about a lead and about a sale, not a party who acts in the system.
 
-## 4. Architecture `HLD-012`
-
-### 4.1 Components `HLD-013`
-
+## 4. Architecture
+### 4.1 Components
 | Component | What it is | What it owns | Serves |
 | --- | --- | --- | --- |
 | Web app | One static single-page app: `index.html`, `app.js`, `styles.css`, `i18n.js`, `config.js`, `sw.js`, `manifest.webmanifest`, three vendor libraries, icons | Screens, drafts, language, theme, the saved tab, the build number | `A-SHELL`, all seller and manager screens |
@@ -149,8 +138,7 @@ They are recorded on the lead at intake, shown read only in بيانات الل�
 
 There is no API server of our own. The app talks to PostgREST and to functions over one origin, with the signed-in user's token. That is why the access rules sit in the database and why the LLD has no server tier to design.
 
-### 4.2 How one call travels `HLD-014`
-
+### 4.2 How one call travels
 The path a seller's save takes, which is the path most writes take:
 
 1. The app calls `crm_save_result` with the lead id and the panel's fields.
@@ -162,8 +150,7 @@ The path a seller's save takes, which is the path most writes take:
 
 Every write in the system has this shape or is a plain table write that a policy already decides.
 
-### 4.3 Direct reads, function writes `HLD-015`
-
+### 4.3 Direct reads, function writes
 | Operation | Path | Why |
 | --- | --- | --- |
 | Read a lead list, a calendar range, a KPI page, the data table | Direct query | Row-level security decides the rows; the app filters and pages |
@@ -178,8 +165,7 @@ Every write in the system has this shape or is a plain table write that a policy
 
 The rule behind the table: **one row and one field is a direct write; more than one table, or a rule that depends on the old value, is a function.** The LLD must apply it to every screen it cuts, and it must not let a screen assemble a multi-table change out of direct writes. `crm_save_result` exists because the live app used to do exactly that, and a failure halfway left a lead with a result and no attempt.
 
-### 4.4 Identity and the shell `HLD-016`
-
+### 4.4 Identity and the shell
 - The login card takes a username and a password. The app maps the username to `username@crm.local` and signs in through Supabase Auth (`A-AUTH-01.R1`).
 - A wrong username and a wrong password give one message (`A-AUTH-02.R1`). A password under six characters is refused before the call (`A-AUTH-02.R2`). The project's minimum is eight, set on the auth project, which is the stricter of the two.
 - After sign-in the app reads the profile row: name, username, role, manager, active flag. `active = false` signs the user out with the blocked message (`A-AUTH-05.R1`).
@@ -192,8 +178,7 @@ The password field is masked, with an eye toggle that reveals what was typed (`A
 
 «خروج» in the avatar menu ends the session, and that menu is the only place the control lives (`A-AUTH-03.R1`).
 
-### 4.5 The service worker and the build stamp `HLD-017`
-
+### 4.5 The service worker and the build stamp
 The app installs as a home-screen app and updates itself (`A-SHELL-06.R1`, `A-SHELL-07.R1`). The mechanism, live today:
 
 | Piece | Behaviour |
@@ -209,8 +194,7 @@ The target keeps this design and adds one rule the live code does not have: **th
 
 The install row is offered only where the browser supports the prompt and is hidden once the app runs standalone (`A-SHELL-06.R1`).
 
-### 4.6 Push notifications `HLD-018`
-
+### 4.6 Push notifications
 | Step | What happens |
 | --- | --- |
 | Key | A VAPID public key sits in `config.js`; the private key sits with the sender, never in the repo or the app |
@@ -222,8 +206,7 @@ The install row is offered only where the browser supports the prompt and is hid
 
 In-app reminders are a separate mechanism and stay on the device: a reminder pops only while the app is open, between 15 minutes before and 60 minutes after the time, once per event, and a window that passed while the app was closed is not replayed (`S-NOTIF-05.R1`, `S-NOTIF-05.R2`).
 
-### 4.7 Scheduled jobs `HLD-019`
-
+### 4.7 Scheduled jobs
 | Job | What it does | Serves | State |
 | --- | --- | --- | --- |
 | Private pool sweep | Returns a lead whose clock ran out to the general pool, unowned and flagged | `S-PIPE-22.R1`, `S-PIPE-20.R4` | Function `release_stale_leads` exists in the database; the app never calls it |
@@ -234,22 +217,19 @@ In-app reminders are a separate mechanism and stay on the device: a reminder pop
 
 Two design rules for this table. **Every job is idempotent and safe to run twice**, because a scheduled job that overlaps itself is normal, not an error. **Every job writes through the same functions the screens use**, so a lead released by the sweep and a lead released by a seller produce the same row state and the same history.
 
-### 4.8 The clock `HLD-020`
-
+### 4.8 The clock
 Every screen reads time in Cairo (`A-SHELL-10.R1`): the calendar day, the follow-up time, the meeting time, the notice time, the report ranges, the attendance day.
 
 The design is one conversion point. The database stores `timestamptz`. The app renders through one helper that formats in `Africa/Cairo`, and one helper that derives a day key in `Africa/Cairo`. Nothing else is allowed to build a date string. A day column that a report groups by (`attendance.work_day`) is written at punch time in Cairo, not derived at read time.
 
-## 5. Data model at entity level `HLD-021`
-
+## 5. Data model at entity level
 - Primary keys are `uuid`, except `attempts` (a bigint id) and `profiles` (the auth user id).
 - Every table carries `created_at`; rows that people edit carry `updated_at` and `updated_by`.
 - Every table has row-level security on. No table is readable by `anon`.
 - Deletion is soft where history matters, and hard only through the purge. The rule is in 5.9.
 - A column marked **New** does not exist yet; the LLD decides its exact type and default.
 
-### 5.2 The lead and what hangs off it (`H2`, `H7`) `HLD-023`
-
+### 5.2 The lead and what hangs off it (`H2`, `H7`)
 Owned by `H2`. `leads.list_id` is the one `H7` pointer into this group.
 
 | Entity | Purpose and key columns | Relationships | State |
@@ -279,8 +259,7 @@ Two structural decisions are settled by the requirement set and must not be re-l
 
 A roleplay belongs to a lead and an author: a developer's roleplay is his own, and a shared one names the other agent and shows for both under «رول بلاي مشترك معاك» (`S-LEAD-18.R1`). The author or a manager deletes it, and the delete takes that roleplay only: the lead and its other roleplays are untouched (`S-LEAD-18.R2`).
 
-### 5.3 Labels, lists and routing (`H5`, `H7`) `HLD-024`
-
+### 5.3 Labels, lists and routing (`H5`, `H7`)
 `labels`, `lead_labels` and `routing` belong to `H5`. `lists` and `suppression` belong to `H7`.
 
 | Entity | Purpose and key columns | Relationships | State |
@@ -299,8 +278,9 @@ A label is created, renamed and deleted with its kind by a team lead and above; 
 
 Each label shows the number of leads carrying it, read from `lead_labels`, and that figure moves by exactly the number of leads an assignment adds or removes (`S-LABEL-01.R2`, `S-LABEL-02.R1`). A label is added to or removed from the leads chosen on the labels screen in one operation that writes `lead_labels` and repaints those rows' chips (`S-LABEL-02.R1`).
 
-### 5.4 Resale and requests (`H4`) `HLD-025`
+A team lead and above add or remove a label on any lead they can see, and the row's chips repaint from the write (`S-LEAD-19.R1`). A seller has no label control, and a forced write is refused with `err.label_edit` (`S-LEAD-19.R2`).
 
+### 5.4 Resale and requests (`H4`)
 All six tables and the `resale` bucket belong to `H4`.
 
 | Entity | Purpose and key columns | Relationships | State |
@@ -314,8 +294,7 @@ All six tables and the `resale` bucket belong to `H4`.
 
 The unit code is generated on the server so two simultaneous saves cannot collide (`S-RESALE-02.R3`), and the remaining amount is derived, never typed (`S-RESALE-06.R1`).
 
-### 5.5 Notifications (`H3`) `HLD-026`
-
+### 5.5 Notifications (`H3`)
 All three tables belong to `H3`. The defaults the switches start from belong to `H6` because they are company settings.
 
 | Entity | Purpose and key columns | Relationships | State |
@@ -341,8 +320,7 @@ The event set is one list of nine codes, and each role's screen is a filter over
 
 The four columns above are the **seed**, and nothing more. `settings.notif_defaults` holds, per event code, a boolean per role plus `priority` (`high`, `normal`, `low`) and `action`, and the owner edits any of the three: the recipient list, the priority and the action flag are settings, not constants of the design (`O-OPS-03.R1`, `S-NOTIF-03.R3`). A user's `notification_settings.push` row is their own override of the boolean for themselves, and neither level may remove an event from the list, only turn it off for a role or a person (`S-NOTIF-03.R5`). Every change to the defaults writes one settings-log row with the old and the new value (`O-AUDIT-05.R1`).
 
-### 5.6 People, attendance and settings (`H8`, `H6`) `HLD-027`
-
+### 5.6 People, attendance and settings (`H8`, `H6`)
 `profiles`, `profile_phone_history`, `office_points` and `attendance` belong to `H8`. `settings` belongs to `H6` (`O-OPS-03.R1`); the attendance screens read two of its columns and write none of the company values.
 
 | Entity | Purpose and key columns | Relationships | State |
@@ -357,13 +335,12 @@ Lateness is stored on the punch when it is written, so a later change to the wor
 
 The company settings live in one place the owner controls: the work hours, the holiday list, the office points, and the notification defaults per event and per role that each user's own switches start from (`O-OPS-03.R1`, `S-NOTIF-03.R5`).
 
-### 5.7 Reporting, audit and saved views (`H6`, `H5`) `HLD-028`
-
+### 5.7 Reporting, audit and saved views (`H6`, `H5`)
 `targets`, the four logs and `saved_filters` belong to `H6`. The knowledge tables belong to `H5` and are listed here only because they are reference data with no flow of their own.
 
 | Entity | Purpose and key columns | Relationships | State |
 | --- | --- | --- | --- |
-| `lead_events` | The lead's audit trail: `lead_id`, `actor_id`, `at`, and per the target `field`, `old_value`, `new_value`, `reason` | To `leads` | Live; the change detail is new (`O-AUDIT-01.R1`) |
+| `lead_events` | The lead's audit trail: `lead_id`, `actor_id`, `at`, and the nine audited fields, the result, the DND flag, the owner, the phone, the note, the callback time, the meeting details, the labels and the split on a deal, each written as `field`, `old_value`, `new_value`, `reason` | To `leads` | Live; the change detail is new (`O-AUDIT-01.R1`) |
 | Account log | Role, manager, disable, enable, phone, password reset: who, when, old, new | To `profiles` | New (`O-AUDIT-02.R1`) |
 | Export log | Who exported, when, which filters or range | Standalone | New (`O-AUDIT-03.R1`) |
 | Distribution log | Who gave which leads, to whom, how many, when, why | To `leads`, `profiles` | New (`O-AUDIT-04.R1`) |
@@ -376,8 +353,7 @@ Four logs behind one audit surface is the design: one table or four, the LLD dec
 
 A manager reads a lead's trail newest first with the person, the time and the change, and filters it by person and by date (`O-AUDIT-01.R2`).
 
-### 5.8 Pools and campaigns are views, not tables `HLD-029`
-
+### 5.8 Pools and campaigns are views, not tables
 There is no `pool` table and no `campaign` table, and the target keeps it that way.
 
 - **The general pool** is `leads where owner_id is null and is_dnc = false and (cooling_until is null or cooling_until < now())`. It exists today as the `lead_pool` view, and the app already falls back to the same predicate when the view is missing.
@@ -386,8 +362,7 @@ There is no `pool` table and no `campaign` table, and the target keeps it that w
 
 A separate table for any of the three would create a second copy of a lead, which `S-PIPE-22.R1` forbids in as many words.
 
-### 5.9 Deletion and retention `HLD-030`
-
+### 5.9 Deletion and retention
 Two different operations, and the design must not let one stand for the other.
 
 | Operation | What it does | Serves |
@@ -400,8 +375,7 @@ The retention rule is per data type (`D7`), and the document states no period fo
 
 A user reads, exports and prints only the leads their role and scope allow, and each export records its scope, so privacy follows the same rules as the screens (`O-OPS-04.R2`).
 
-### 5.10 Freelancers (`H7`) `HLD-031`
-
+### 5.10 Freelancers (`H7`)
 A person outside the company who brings leads. Not a user, not a seller: they hold nothing and sign in to nothing (`O-FREE-01.R1`, `O-FREE-06.R1`).
 
 | Entity | Purpose and key columns | Relationships | State |
@@ -417,24 +391,21 @@ Three rules decide the shape.
 2. **The freelancer's commission is its own amount.** It is computed once, in the same function and the same transaction as the seller's, and it reduces neither the seller's commission nor the split between the closing and the source seller (`O-FREE-03.R1`).
 
 Only the owner and the head of sales add, change or remove a freelancer; a team lead and a seller are refused, and every change leaves an audit row naming who made it and when (`O-FREE-01.R1`, `O-AUDIT-01`).
-3. **The statement is derived, not maintained.** A period's statement is the sale lines for that freelancer in that period, each with its recorded commission, plus the paid mark. Marking paid is the owner's act and records who and when (`O-FREE-05.R1`).
+3. **The statement is derived, not maintained.** A period's statement is the sale lines for that freelancer in that period, each with its recorded commission, plus the paid mark. Marking paid is the owner's act and records who and when (`O-FREE-05.R1`). The statement counts the leads they brought, and only the owner and the head of sales can open it (`O-FREE-05.R1`).
 
 The sale's own screen shows five figures and the arithmetic between them: the amount, the seller's commission, the split, the freelancer's commission, and the net left to the company after the seller's and the freelancer's (`O-FREE-03.R1`). Every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as a share of the seller's (`O-IMPORT-05.R1`, `O-KPI-02.R1`).
 
-### 5.11 Knowledge and the ROI calculator `HLD-082`
-
+### 5.11 Knowledge and the ROI calculator
 The knowledge map draws its pins inside Egypt and lists the areas and projects beneath it, and the caption counts them; choosing a name from that list centres the map on its pin (`S-KNOW-01.R1`, `S-KNOW-01.R2`). Every knowledge section opens, and every nested level under it opens, without an error card, and a node with nothing under it shows an honest empty state rather than an error (`S-KNOW-02.R1`).
 
 The ROI calculator keeps one sheet per user on the device and computes four figures by the formula shown on the screen: each year's value from the previous year's value and that year's own growth rate, that year's ROI against the amount paid, the cumulative ROI over the years shown, and the average yearly ROI. Three years at 10% growth on 10,000,000 give 13,310,000 at the end and a cumulative ROI of 33.1%. Changing one year's rate changes that year and the totals after it and leaves the earlier years alone, and a reload restores the sheet (`S-TOOLS-01.R1`, `S-TOOLS-01.R2`).
 
 A manager adds a knowledge point with a name and its coordinates, and a seller has no control to add one: the matrix decides it, and the design adds no second rule (`S-KNOW-03.R1`, `§Permission matrix`).
 
-## 6. Module map `HLD-032`
-
+## 6. Module map
 Each module below is one cut for the LLD. The requirement counts are the ones in the current set. "Functions" means the database functions and jobs the module needs, whether or not they exist yet.
 
-### H1 Access and the shell (35 requirements, areas `A-AUTH`, `A-SHELL`, `A-UI`) `HLD-033`
-
+### H1 Access and the shell (35 requirements, areas `A-AUTH`, `A-SHELL`, `A-UI`)
 | | |
 | --- | --- |
 | Screens | Login card, avatar menu, my account, header search, language switch, theme, install row, update notice, crash screen, and the box frame every lead panel is built from |
@@ -454,8 +425,7 @@ The language switch rewrites every visible label, placeholder, `aria-label` and 
 
 A screen that throws is caught at the tab boundary: the user sees the toast, the rail stays usable, and the app lands them on the pipeline tab (`A-SHELL-08.R1`).
 
-### H2 Working the pipeline (87 requirements, areas `S-PIPE`, `S-LEAD`, `S-DEAL`) `HLD-034`
-
+### H2 Working the pipeline (87 requirements, areas `S-PIPE`, `S-LEAD`, `S-DEAL`)
 | | |
 | --- | --- |
 | Screens | Pipeline tabs: batch, campaign, future interest, follow-up, meeting, held meetings. Lead panel with its eight boxes. Add-client popup. Call history. CIL box. Roleplay. Resale unit form opened from «ريسيل». Closed deals. Sale form |
@@ -467,8 +437,7 @@ This is the largest cut and the centre of the system: 87 requirements over 45 su
 
 The panel's box model is a design constraint, not a layout detail: eight boxes in a fixed order, each field in exactly one box, the result box never hidden on a lead the seller owns whether or not it came from a batch, and the required field plus «سجّل» reachable without scrolling on a phone (`D8`, `A-UI-01.R1`, `A-UI-02.R1`, `A-UI-03.R1`, `A-UI-04.R1`).
 
-### H3 Calendar and notifications (18 requirements, areas `S-CAL`, `S-NOTIF`) `HLD-035`
-
+### H3 Calendar and notifications (18 requirements, areas `S-CAL`, `S-NOTIF`)
 | | |
 | --- | --- |
 | Screens | Month grid, week view, day list, seller picker, bell and badge, notification list, per-event switches, reminder popup |
@@ -480,8 +449,7 @@ The nine event codes, their seeded recipients, priority and action flag, and the
 
 Two clocks live here and must not be confused: the in-app reminder, which pops only while the app is open inside a 15 minute before and 60 minute after window and keeps its state on the device (`S-NOTIF-05.R2`), and the push, which is delivered by a job and has no window.
 
-### H4 Resale and team coordination (17 requirements, areas `S-RESALE`, `S-REQ`, `S-BCAST`) `HLD-036`
-
+### H4 Resale and team coordination (17 requirements, areas `S-RESALE`, `S-REQ`, `S-BCAST`)
 | | |
 | --- | --- |
 | Screens | Units list and filter, unit form, unit card, interested clients, requests in three lists, requests popup, broadcast composer, sent list with read receipts |
@@ -491,8 +459,7 @@ Two clocks live here and must not be confused: the in-app reminder, which pops o
 
 Two rules shape the cut. A seller has no resale tab of their own and saves a unit from inside the lead's «ريسيل» result, while a manager saves from the resale screen; the form, the fields and the code are the same (`S-RESALE-02.R1`, `S-RESALE-03.R1`). And the decision on a request belongs to the unit's lister whatever their role is, or to a team lead and above, with the owner's number hidden until the decision (`S-REQ-02.R1`).
 
-### H5 Labels, knowledge and tools (12 requirements, areas `S-LABEL`, `S-KNOW`, `S-TOOLS`) `HLD-037`
-
+### H5 Labels, knowledge and tools (12 requirements, areas `S-LABEL`, `S-KNOW`, `S-TOOLS`)
 | | |
 | --- | --- |
 | Screens | Labels screen, label picker, label shares, campaign upload and routing, knowledge map, knowledge sections, ROI calculator |
@@ -502,8 +469,7 @@ Two rules shape the cut. A seller has no resale tab of their own and saves a uni
 
 The cut must keep two settings apart that today share one table: a label's routing shares, changed by a team lead and above (`S-LABEL-03.R1`), and a campaign's routing mode, priority and caps, changed by the head of sales and the owner (`O-PIPE-05.R2`).
 
-### H6 Management views and reporting (61 requirements, areas `O-PIPE`, `O-OVER`, `O-KPI`, `O-DATA`, `O-AUDIT`, `O-OPS`, `O-PERF`) `HLD-038`
-
+### H6 Management views and reporting (61 requirements, areas `O-PIPE`, `O-OVER`, `O-KPI`, `O-DATA`, `O-AUDIT`, `O-OPS`, `O-PERF`)
 | | |
 | --- | --- |
 | Screens | Overview, KPI range and seller filter, per-seller table, funnel and result mix, targets, team numbers, data table with filters and columns, saved filters, CSV export, audit trail, exception list, error monitor, company settings, backup status |
@@ -513,8 +479,7 @@ The cut must keep two settings apart that today share one table: a label's routi
 
 This module is where the metric definitions decide the schema. Every screen here reads `M1` to `M9` and nothing else, and the company total is distinct leads, never the sum of the seller rows (`M6`, `O-KPI-01.R3`).
 
-### H7 Lead intake and distribution (27 requirements, areas `O-IMPORT`, `O-DIST`, `O-DND`, `O-FREE`) `HLD-039`
-
+### H7 Lead intake and distribution (27 requirements, areas `O-IMPORT`, `O-DIST`, `O-DND`, `O-FREE`)
 | | |
 | --- | --- |
 | Screens | Import form, file upload with column mapping, paste box, import report, owner add-client form, list report, distribution buckets, reassignment, seller load, blocked numbers, freelancer register, freelancer statement |
@@ -522,10 +487,9 @@ This module is where the metric definitions decide the schema. Every screen here
 | Tables | `lists`, `leads`, `suppression`, `labels`, `lead_labels`, `routing`, `freelancers`, `freelancer_payouts` |
 | Codes | `O-IMPORT-01` to `O-IMPORT-05`, `O-DIST-01` to `O-DIST-06`, `O-DND-01`, `O-FREE-01` to `O-FREE-06` |
 
-The import report is the one screen with an arithmetic contract: the categories never overlap and always add up to the rows read (`O-IMPORT-03.R5`). The load cap is per seller, default 50, and every path into a seller checks it (`O-DIST-06.R1`, `Q3`). The freelancer register is the only place a person outside the company exists: a name, a phone and one term, no account (`O-FREE-01.R1`, `O-FREE-06.R1`).
+The import report is the one screen with an arithmetic contract: the categories never overlap and always add up to the rows read (`O-IMPORT-03.R5`). The load cap is per seller, default 50, and every path into a seller checks it (`O-DIST-06.R1`, `Q3`). A team lead sets it for the sellers in their team; the head of sales and the owner set it for any seller (`O-DIST-06.R1`). The freelancer register is the only place a person outside the company exists: a name, a phone and one term, no account (`O-FREE-01.R1`, `O-FREE-06.R1`).
 
-### H8 People and attendance (15 requirements, areas `O-USERS`, `O-ATT`) `HLD-040`
-
+### H8 People and attendance (15 requirements, areas `O-USERS`, `O-ATT`)
 | | |
 | --- | --- |
 | Screens | Users list, new user, edit user, disable, reset password, phone history, org chart, attendance log, office points, work hours, punch |
@@ -535,12 +499,10 @@ The import report is the one screen with an arithmetic contract: the categories 
 
 Deleting an account is a soft delete with a defined blast radius: the account is marked and blocked, the profile row stays so history keeps the name, the leads return to the pool unowned, and the username is held (`O-USERS-03.R1`, `O-USERS-03.R2`).
 
-## 7. Core flows `HLD-041`
-
+## 7. Core flows
 Each flow is written as a sequence the LLD can turn into calls. The codes are the acceptance.
 
-### 7.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`) `HLD-042`
-
+### 7.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`)
 1. The seller presses «اسحب سحبة». The app calls `pull_batch` with no arguments that identify the seller; the function takes the seller from the token (`S-PIPE-01.R1`).
 2. The function refuses if the seller already has an open batch and points at closing it (`S-PIPE-01.R4`).
 3. The function refuses if the seller owns at or over their load cap (`O-DIST-06.R1`).
@@ -550,7 +512,7 @@ Each flow is written as a sequence the LLD can turn into calls. The codes are th
 7. For each claimed lead it sets the owner, adds one to the pull count, and clears the pool flag. It writes no source (`D5`, `D3`).
 8. It opens the batch with its size and its `batch_leads` rows and returns them (`S-PIPE-02.R1`).
 9. The batch tab shows the open batch's leads unioned with the seller's owned leads that have no result, newest first, 300 at a time with a control for the rest (`S-PIPE-04.R1`). It shows the batch count and the owned count as two figures, never one (`S-PIPE-04.R2`).
-10. Closing calls `close_batch`. It refuses while any lead has no result and no attempt, and names those leads (`S-PIPE-17.R1`). Otherwise it releases the rest and closes the batch in one transaction (`S-PIPE-03.R1`, `S-PIPE-03.R3`).
+10. Closing calls `close_batch`. It refuses while any lead has no result and no attempt, and names those leads (`S-PIPE-17.R1`). Otherwise it releases the rest and closes the batch in one transaction (`S-PIPE-03.R1`, `S-PIPE-03.R3`). The close asks for confirmation first, and on success the app drops its cached batch so the tab reloads from the server (`S-PIPE-03.R1`).
 
 A lead pulled in a second batch starts that batch at جديد with its own attempts, while the earlier batch keeps its own history readable (`S-PIPE-17.R2`, `S-LEAD-13.R3`).
 
@@ -558,8 +520,7 @@ A save that changes nothing writes nothing: pressing save without touching the r
 
 A pull the server refuses leaves the list exactly as it was and shows the server's message, so a refusal never empties the screen (`S-PIPE-01.R2`). The batch tab is never called empty while the batch still holds leads: when every lead in it has moved on to follow-up, meeting commitment or future interest, the tab says so and names how many moved on instead of showing the empty-batch card, and the header figure counts the batch's own leads, not only the ones still waiting (`S-PIPE-02.R2`). The batch size is a company setting that the head of sales and the owner change within 1 to 50: every seller pulls the new number from their next pull, a batch already open keeps the size it opened with, a team lead cannot change it, and each change is recorded with who made it and when (`S-PIPE-16.R2`, `O-AUDIT-01`).
 
-### 7.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01`, `S-LEAD-02` to `S-LEAD-09`, `D4`, `D8`) `HLD-043`
-
+### 7.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01`, `S-LEAD-02` to `S-LEAD-09`, `D4`, `D8`)
 1. The seller opens a row. The panel paints the eight boxes in the fixed order, showing the ones the stored result asks for (`D8`, `A-UI-02.R1`, `A-UI-03.R1`). بيانات الليد opens the panel read only: name, phone, who logged it, the source, the freelancer and the labels (`S-PIPE-14.R3`, `D3`, `O-FREE-02.R1`).
 2. «اتصال» opens a `tel:` link and «واتساب» opens `wa.me`. Neither writes anything; the channel of the last button pressed is remembered for the save (`S-LEAD-15.R1`, `S-LEAD-16.R1`, `S-LEAD-15.R3`).
 3. The seller picks a result. The result's own fields appear and the others stay hidden (`S-LEAD-02.R1` to `S-LEAD-09.R1`).
@@ -572,8 +533,7 @@ A pull the server refuses leaves the list exactly as it was and shows the server
 One panel is open at a time: opening a second lead closes the first and paints the second's own fields (`S-LEAD-01.R1`). The DND tick saves as it is pressed and reverts when the save fails, and the row chip follows the tick (`S-LEAD-14.R1`). Adding a client from the pipeline creates the lead from the popup with name and phone, puts it in the list at once, and may set a result in the same action — meeting, follow-up or future interest — which lands the lead in that tab with the clock running; the source is whatever the user types, naming anyone or nobody, and adding a lead never makes the adder its source (`S-PIPE-14.R1`, `S-PIPE-22.R1`, `D3`). The add refuses a phone the system already holds, keeps the popup open, says «موجود بالفعل» and creates nothing (`S-PIPE-14.R2`).
 9. A lead the seller added by hand has no batch and still shows the result box and its picker, because the picker never hides on a lead the seller owns (`A-UI-03.R1`, `S-PIPE-22.R2`).
 
-### 7.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`) `HLD-044`
-
+### 7.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`)
 1. Saving follow-up requires a next-call time and refuses without one (`S-LEAD-04.R2`).
 2. The follow-up tab lists the seller's interested leads, most overdue first, then by callback time, with a count of due today, late and coming (`S-PIPE-11.R1`, `S-PIPE-11.R3`).
 3. A reminder pops inside its window while the app is open, once per event, with snooze and dismiss (`S-NOTIF-05.R1`, `S-NOTIF-05.R2`).
@@ -583,8 +543,7 @@ A seller with no follow-ups opens the tab on its empty message, never an error c
 5. When the clock runs out, the sweep returns the lead to the general pool unowned and flagged. The first seller who pulls it takes it through the assignment operation, the previous seller stays on the lead's history, and the source is not touched (`S-PIPE-22.R1`, `S-PIPE-22.R3`, `Q1`).
 6. A lead that returns to the pool goes back at جديد, keeps its link to any resale unit, and keeps only its block (`S-PIPE-15.R3`, `D4`, `D6`).
 
-### 7.4 Meeting commitment, held, sale (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `M5`, `M8`, `Q2`, `D9`) `HLD-045`
-
+### 7.4 Meeting commitment, held, sale (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `M5`, `M8`, `Q2`, `D9`)
 1. Meeting commitment requires the meeting time and writes the meeting row in the same save (`S-LEAD-05.R1`).
 2. The meeting details stay locked until «الميتنج تم» is ticked; then they save onto the meeting and appear under the event in the calendar day list (`S-LEAD-17.R1`, `S-LEAD-17.R2`, `S-CAL-06.R1`).
 3. Marking it held is what moves a meeting into the held-meetings tab, one row per lead (`S-PIPE-13.R1`, `M5`).
@@ -599,8 +558,7 @@ A seller with no follow-ups opens the tab on its empty message, never an error c
 12. The freelancer's statement for a period is derived from those sale lines, and the owner marks it paid with who and when (`O-FREE-05.R1`).
 13. A later change to the register's term applies to later sales only and never rewrites a recorded sale (`O-FREE-04.R1`).
 
-### 7.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`) `HLD-046`
-
+### 7.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`)
 1. The distribution screen lists unassigned leads in buckets with a count each, and shows each seller's load as owned leads, open batches and late follow-ups, as separate figures (`O-DIST-01.R1`, `O-DIST-05.R1`).
 2. Handing selected leads to a seller calls the assignment operation for each, so owner, pull count and pool flag move together (`O-DIST-02.R1`, `D5`).
 
@@ -611,8 +569,7 @@ A handover puts the leads straight into the seller's own list with no batch open
 6. Every handover writes a distribution log row: who, to whom, how many, when, why (`O-AUDIT-04.R1`).
 7. A team lead distributes inside their team only; the head of sales and the owner anywhere (`O-DIST-04.R1`, `S-PIPE-21.R1`).
 
-### 7.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`) `HLD-047`
-
+### 7.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`)
 1. The seller picks «ريسيل» in the panel and saves the unit from the form inside the lead. No review step stands in front of the unit (`S-LEAD-07.R1`, `S-RESALE-02.R1`).
 2. The server generates the code, so two simultaneous saves get two codes (`S-RESALE-02.R3`).
 3. Saving the unit links the lead to it as an interested client (`S-RESALE-03.R1`, `D6`).
@@ -620,8 +577,7 @@ A handover puts the leads straight into the seller's own list with no batch open
 5. The lister decides, whatever their role, or a team lead and above. A second decision is refused and the first stands with its author and time (`S-REQ-02.R1`, `S-REQ-02.R2`).
 6. The link survives a change of owner, a reset to جديد and a return to the pool; the card names whoever holds the lead now (`D6`).
 
-### 7.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`) `HLD-048`
-
+### 7.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`)
 1. A trigger on `leads` writes a notice when a lead is assigned to a seller outside a pull, and one when a lead is taken away. A lead arriving through a pull writes nothing, so a batch does not flood the seller (live behaviour, `S-NOTIF-01.R1`).
 2. A request, a broadcast and a label change write their own notices through `notif_write`.
 3. The bell and the rail badge read the unread count; marking all read drops it (`S-NOTIF-02.R1`).
@@ -632,24 +588,21 @@ A handover puts the leads straight into the seller's own list with no batch open
 7. The notification list is the user's own notices, newest first, and the unread count shows on the bell and on the rail. The number is the unread items, and it clears as they are read (`S-NOTIF-01.R1`).
 8. Picking a notice routes to its screen: a request to the requests tab, a broadcast to the broadcast, a reminder to the calendar, anything else to the list (`S-NOTIF-01.R2`).
 
-### 7.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`) `HLD-049`
-
+### 7.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`)
 1. The range is Cairo time, inclusive of both days, today starting at midnight, and the 7 and 30 day windows count back from now (`O-KPI-01.R1`).
 2. Each figure is computed on its own definition and its own date: calls on the attempt time, answered on the lead's first non-voided non-«مردش» attempt, qualified on the save that first took it there, meetings on the scheduled time, sales on the sale date, batches on the open date (`M1` to `M9`).
 3. Voided attempts leave every count (`M1`, `O-KPI-02.R2`).
 4. The company total is distinct leads and the seller rows are their own column, never added together and never presented as a check on each other (`M6`, `O-KPI-01.R3`).
-5. A rate is one range with one numerator and one denominator (`M7`, `O-KPI-03.R1`).
+5. A rate is one range with one numerator and one denominator (`M7`, `O-KPI-03.R1`). The funnel runs pulled, answered, follow-up, meeting, held meeting, sale, and each rate is a step over the one before it in the same range (`O-KPI-03.R1`).
 6. The data table applies every filter in the query and reports the true count, on the dates each filter names, combining rather than replacing (`O-DATA-01.R1`, `O-DATA-01.R2`).
 7. The export holds exactly the rows the filters show, not the page, with a UTF-8 BOM, an Arabic header row, formula characters neutralised, and its scope recorded in the export log (`O-DATA-04.R1` to `O-DATA-04.R4`, `O-AUDIT-03.R1`).
 
-### 7.9 Manager pipeline reads `HLD-075`
-
+### 7.9 Manager pipeline reads
 A manager reads the batches in scope — the team for a team lead, the company for the head of sales and the owner — each with its size and its state (`O-PIPE-01.R1`). A manager reads the interested leads in scope with the callback time, the seller, a late flag and how long each is late, and the count of late ones per seller (`O-PIPE-02.R1`). A manager reads the meetings in scope with the time, the seller, the held state, the saved result, and a late flag for a meeting whose time passed and was not marked held (`O-PIPE-03.R1`). A manager reads the held meetings in scope newest first with the seller and the details (`O-PIPE-04.R1`).
 
 A campaign list is uploaded or pasted into a new or existing campaign label, dropping duplicates and blocked numbers (`O-PIPE-05.R1`). A team lead distributes a campaign's leads by hand to the sellers in their team through the one assignment operation, without changing the campaign's routing (`O-PIPE-05.R3`, `D5`). Each campaign reports the leads in it, how many were handed out, how many are left, the attempts, the answers, the interested leads and the meetings (`O-PIPE-05.R4`). A team lead reads the future-interest list; the head of sales and the owner change a future-interest lead's status, date and note, and the seller sees the change at their next load (`O-PIPE-06.R1`).
 
-### 7.10 The management screens' rules `HLD-076`
-
+### 7.10 The management screens' rules
 The overview shows the pool count, the week's calls, the qualified count and the week's meetings, each on its own definition and all for the same week, with the open batch count and the owned-lead count as two separate figures (`O-OVER-01.R1`). It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`). The same figures roll up by team, by seller and for the general pool on one dashboard, and the company figure stays distinct rather than the sum of the rows (`M6`, `O-OVER-01.R3`). The pool figures count on the leads' own dates and not on the screen's load time: how long each lead in the general pool has waited, and how many were never pulled and never called (`O-OVER-01.R4`). One exception list holds the five cases that need a manager — late follow-ups, sellers with no calls in the day, batches open longer than the owner's limit, meetings whose time passed unheld, and leads never pulled — each with its count and a way into the rows behind it (`O-OVER-03.R1`).
 
 The per-seller table shows batches (`M9`), distinct leads (`M6`), answered (`M2`), qualified (`M4`), follow-ups and meetings (`M5`), per seller and in total, on those definitions and nothing else (`O-KPI-02.R1`). The result mix is shown per seller, so a seller burning leads on «مش مهتم» and «رقم غلط» is visible without opening a lead (`O-KPI-03.R2`). A team lead reads the same numbers for their team, and beside them the size of the general pool and how many leads each seller holds open in a batch (`O-KPI-05.R1`, `O-KPI-05.R2`). The period's numbers and the seller's current state stay apart: an inactive or absent seller still shows the period they worked, marked with their state, and a seller with no activity shows zero rather than disappearing from the table (`O-KPI-05.R3`).
@@ -658,8 +611,7 @@ A monthly target is set per seller and per team for leads worked, meetings and s
 
 A filter set is saved with a name and reapplied exactly, and a saved set belongs to the user who saved it (`O-DATA-02.R1`); every filter clears in one press (`O-DATA-02.R2`). Any sortable column sorts in both directions and paging keeps the sort (`O-DATA-03.R1`), and the chosen columns are remembered per user (`O-DATA-03.R2`). Voided attempts leave the exported counts exactly as they leave the screen's, so the file and the screen agree (`M1`, `O-DATA-04.R3`). A label is added to a lead from its data row and the row repaints with it (`O-DATA-05.R1`). A team lead reads the same data table limited to their team: the same filters, sorting, paging, saved filters and export, over their team's leads only (`O-DATA-06.R1`). The search row stays on screen at all times, so a profile that never saved a filter still has the search box, and a term carried in from the global search shows in that box rather than filtering invisibly (`O-DATA-07.R1`).
 
-### 7.11 The calendar and the day list (`S-CAL-01` to `S-CAL-06`) `HLD-077`
-
+### 7.11 The calendar and the day list (`S-CAL-01` to `S-CAL-06`)
 The calendar is a flow of its own and no section owned it: it reads two dates per lead, the next callback and the meeting, and it is the only screen where a day rather than a lead is the unit.
 
 1. The month grid draws one cell per day with a dot per event and a legend for meeting and follow-up, and every day and time on it is read in Cairo time, so a meeting at 23:30 Cairo lands on its own day whatever the device clock says (`S-CAL-01.R1`, `A-SHELL-10.R1`).
@@ -670,16 +622,14 @@ The calendar is a flow of its own and no section owned it: it reads two dates pe
 6. The seller picker gives a team lead their team plus themselves, and gives an owner or the head of sales any seller. Picking one leaves only that seller's events on the grid (`S-CAL-05.R1`). The matrix already carries this scope in its «Meeting and its details» row, whose read cell is own / team / company / company, so the calendar adds no row of its own.
 7. The day list renders the saved meeting details under the event with a held or not-held chip, and an empty meeting shows no summary (`S-CAL-06.R1`, `S-LEAD-17.R2`).
 
-### 7.12 Resale, requests and broadcasts `HLD-078`
-
+### 7.12 Resale, requests and broadcasts
 **The units list.** The list shows code, price, size, rooms, finishing and status, newest first, and the count in the header equals the rows on screen (`S-RESALE-01.R1`). The status filter narrows the rows and the header count follows the filter, so the number on screen is always the number of units in the current filter and never a stale total (`S-RESALE-01.R2`). A unit's status is changed on the unit itself and nowhere else, and a unit set to «متباع» leaves «متاح» with no second edit (`S-RESALE-05.R1`). Photos are stored on the unit and the card shows them in the order they were added (`S-RESALE-02.R2`). There is one unit form: a manager opens it from the resale screen and a seller from the lead's «ريسيل» result, the required fields are the same in both, and saving gives the unit the next code from the server rather than from the screen (`S-RESALE-02.R1`, `S-RESALE-02.R3`).
 
 **The request lifecycle.** The requests screen is three lists, each with its own count and its own honest empty state: «طلباتي», «مستنية ردك» and «اللي اترد عليها», and a request raised from a unit card appears in the right list for each viewer (`S-REQ-01.R1`). A pending request sits under «مستنية ردك» for whoever must decide it, which is the unit's lister whatever their own role is, or a team lead and above (`S-RESALE-04.R1`, `S-REQ-02.R1`). A decision records its author and its time, the decide controls disappear, the request moves to «اللي اترد عليها» and the requester sees the answer there, and a second decision is refused so the first one stands (`S-RESALE-04.R1`, `S-REQ-02.R2`). The requests tab carries a badge equal to the pending count for that viewer, and the popup that lists the pending requests appears once per session (`S-REQ-03.R1`).
 
 **Broadcasts and their receipts.** The composer sends to the whole scope or to the picked people, and it refuses an empty message («اكتب الرسالة الأول») or an empty pick («اختار حد على الأقل») instead of sending (`S-BCAST-01.R1`). The scope is the sender's and nothing wider: a team lead reaches their own team, the head of sales the company and the owner everyone (`S-BCAST-01.R1`). Every send writes one recipient row per person, and that row is the read mark: each recipient sees the broadcast once and the sender's list counts them (`S-BCAST-01.R2`). The sender's list shows each broadcast with the number of recipients who read it and which ones they are (`S-BCAST-02.R1`). The broadcasts tab carries a badge equal to this user's unread count, and reading the broadcast removes it (`S-BCAST-03.R1`).
 
-### 7.13 The seller's lists and their tabs `HLD-079`
-
+### 7.13 The seller's lists and their tabs
 A lead row shows, before the lead is opened: the DND chip on a blocked lead and the status chip otherwise; the CIL chip in its sent and not-sent states; and the name, the phone, the project, the last call time, the attempt count and the pull count (`S-PIPE-05.R1`, `S-PIPE-05.R2`, `S-PIPE-05.R3`). A row is read from the database when the list loads; another user's change appears at the next load of the tab and is never patched live into an open row (`S-PIPE-05.R4`).
 
 The list filters on name, phone and project, case- and space-insensitive, and offers the label picker only when labels exist (`S-PIPE-07.R1`, `S-PIPE-08.R1`).
@@ -690,16 +640,16 @@ The pull count is a column in every list of leads, not only the seller's tabs: t
 
 A lead row carries its state chips together in one place, result, DND, CIL and labels, instead of loose text spread across the row (`A-UI-08.R1`).
 
-### 7.14 Intake and the blocks list `HLD-080`
-
+### 7.14 Intake and the blocks list
 **Three doors, one table.** Intake is a file, a paste and the owner's own add. All three end in `leads` rows with the same facts, and none of them writes a source the adder did not choose (`O-IMPORT-01.R1`). A file is read in the browser — xlsx, xls and csv alike — the sheets inside it are offered, and every column is mapped to a field or to Ignore before anything is written (`O-IMPORT-02.R1`). An import with no phone column mapped is refused and nothing is written (`O-IMPORT-02.R2`). Every phone is normalised before the duplicate check: an Egyptian number in any local form becomes `+20`, a number that already carries a country code keeps it, and a number that cannot be a phone is counted as a bad number and not imported (`O-IMPORT-02.R3`). Pasted rows are imported under the same rules, comma-separated, with the same mapping (`O-IMPORT-03.R1`). A phone already in the database or on the suppression list is skipped, compared on the normalised number, and counted in the report's duplicate category (`O-IMPORT-03.R2`). A new label can be created from inside the import form and is applied to that import without leaving it (`O-IMPORT-01.R2`). The owner adds one client by hand with an assigned seller and labels, and the lead appears in that seller's pipeline immediately (`O-IMPORT-04.R1`). Each source is measured by what it produced per hundred leads, so two lists of the same size rank by their answers rather than by the rows they added (`O-IMPORT-05.R2`).
 
 **The blocks list.** A blocked number is a row in `suppression` with its reason, who blocked it and when; a manager reads that list and lifts a block, and lifting is the only way a blocked lead comes back (`O-DND-01.R1`). A seller has no way to lift a block and a forced attempt is refused (`O-DND-01.R2`).
 
 A bought list is reported on what it produced against its price: the leads imported, called, answered, meetings, held meetings and sales, and the cost per sale as the list's price divided by its sales, a list with no sale yet showing zero rather than a dash (`O-IMPORT-05.R1`). Every one of those figures uses the metric definitions this document sets (`M1`, `M2`, `M5`, `M8`) and is attributed to the lead's source, so a sale counts to its list and vendor after the lead moved sellers (`O-IMPORT-05.R1`, `D3`).
 
-### 7.15 People: accounts, the org chart and the working day `HLD-081`
+The import report counts five categories, added, duplicate in the file, duplicate in the database, bad number and blocked by DND, and a row that is both a duplicate and a bad number counts once as the duplicate (`O-IMPORT-03.R5`).
 
+### 7.15 People: accounts, the org chart and the working day
 **An account is created, and only by the owner.** An account exists because the owner created it, and only then: a full name, a username, a password of at least six characters, a role (`seller`, `team_lead`, `head_of_sales`, `owner`) and, optionally, an email, a phone and an N+1 manager (`O-USERS-01.R1`). The username is the sign-in handle — the app maps it to `<username>@crm.local` — and it is unique for the life of the account, so a username already taken is refused before any login is written and the refusal names the username it clashed with (`O-USERS-01.R2`). No client writes a profile row: the `admin-users` edge function holds the service key and writes the auth user and its profile row in one act, so a half-made account cannot exist.
 
 **Changing a person.** The owner saves a person's name, role and N+1 manager, and a role change or a manager change leaves an account-log row like any other management act (`O-USERS-02.R1`). A phone change never overwrites the old number: the previous `phone_e164` and `phone_raw` are written to `profile_phone_history` with the account that replaced them and the time, and only then does `profiles` carry the new number, which is the current one everywhere else. A phone that already belongs to another account is refused and the refusal names that account; a password reset sets a new password of at least six characters through the edge function, and the new password signs in (`O-USERS-02.R2`).
@@ -712,24 +662,20 @@ A bought list is reported on what it produced against its price: the leads impor
 
 **The working day: the punch, the points, the hours and the log.** One check-in and one check-out per user per Cairo day, from the button in the header. The row carries the time, the office point and the distance in metres, and the button reads «تسجيل حضور», then «تسجيل انصراف», then the time with nothing left to press (`S-ATT-01.R1`). Three presses are refused and write nothing: a second check-in, a check-out with no check-in, and a punch whose location cannot be read, which says «مقدرتش أجيب موقعك، جرّب تاني» (`S-ATT-01.R2`). A punch is accepted only inside the radius of an office point that is on; outside every active point it is refused with the distance from the nearest one and that point's radius, and a paused point accepts none, which is how a branch is taken out of service without touching its history (`O-ATT-02.R2`). The owner creates, edits, pauses and deletes a point with a label, a latitude, a longitude and a radius, and deleting a point a punch already references is refused because the attendance row would lose the place it recorded (`O-ATT-02.R1`). The owner saves the working day's start and end, and those hours judge every punch written after the save and no punch already written, because lateness and early leave are stamped on the row at write time from the hours in force at that moment (`O-ATT-03.R1`, `O-ATT-01.R1`). The log shows, per user and for one day or a range, in Cairo time: check-in, check-out, lateness minutes, early-leave minutes, the distance and the point, and the last movement per seller is that seller's most recent punch (`O-ATT-01.R1`, `O-ATT-01.R2`).
 
-## 8. Cross-cutting design constraints `HLD-050`
-
+## 8. Cross-cutting design constraints
 The nine definitions are not background reading. Each one is a rule the schema and the functions must make true, and each has a mechanism.
 
-### D1 The cooling period `HLD-051`
-
+### D1 The cooling period
 A lead that reaches the attempt cap, or takes a «مردش» attempt, may not be handed to any seller for the cooling period, 48 hours by default, running from the attempt that ended it (`D1`).
 
 Design: one column, `leads.cooling_until`, written in the same transaction as the attempt that caused it. The pull selection excludes a lead whose `cooling_until` is in the future, and the pool count excludes it too, so a batch of ten is never short because the pool counted leads nobody may take (`S-PIPE-20.R5`). The period ends by itself: a sweep clears the column, and the distribution screen shows the lead as ready (`S-PIPE-20.R4`). Nothing depends on a screen being opened.
 
-### D2 Attempts, the cap and the inactivity counter `HLD-052`
-
+### D2 Attempts, the cap and the inactivity counter
 An attempt exists only because a save wrote it. The cap is 3 attempts inside a rolling 3 days, counted across every seller and including «مردش». Activity means a recorded attempt or a saved result, and nothing else (`D2`).
 
 Design: attempts are rows, and the cap is a count over `attempts` with a rolling window, never a counter on the lead. `leads.attempt_count` is a display cache for the row, not the authority. Per-batch history is a filter on `attempts.batch_id` (`S-PIPE-17.R2`). The activity timestamp that the private pool clock reads is the later of the last attempt, the last saved result, and the lead's next scheduled callback or meeting (`S-PIPE-22.R1`, `Q5`). A note, a label, a status edit or a change of owner must not move it, which means the clock is computed from those two facts and not from `updated_at`.
 
-### D3 Source attribution `HLD-053`
-
+### D3 Source attribution
 The source is a field the person adding the lead fills, naming anyone or nobody. No path writes it: not a pull, a handover, a reassignment, a campaign route or a return to the pool. Once written it never changes, and a correction to a sale corrects the closing seller only (`D3`).
 
 Design: `leads.source_seller_id` and `leads.source_campaign_id`, nullable, written only by the create path, with no update path in any function and no edit control on any screen. The assignment operation explicitly leaves it alone (`S-PIPE-21.R1`). A sale stores both the closing seller and the source seller, and reports credit the source where one was recorded (`O-IMPORT-05.R1`, `M8`).
@@ -738,34 +684,29 @@ The requirement set and this design agree on this point: no path writes the sour
 
 Separate from it and equally fixed: `leads.logged_by`, the account that added the lead by hand or ran the import, recorded automatically at creation, never editable, shown read only beside the source in بيانات الليد (`S-PIPE-14.R3`). Three different things sit on one lead and must never be read for each other: who logged it, who it came from, and who holds it.
 
-### D4 Final states `HLD-054`
-
+### D4 Final states
 One table decides what each result does to the lead and to the number: which results keep it with the seller, which return it to the pool, which also block the number, and that only a manager lifts a block (`D4`, `S-LEAD-21.R1`).
 
 Design: the result set is data, not scattered conditionals. One lookup from result code to behaviour (keep, return, block) is read by the routing function, by the panel's box visibility, by the tabs' filters and by the pull selection. A new result is a row plus a behaviour, never an edit in five places. The live code carries this rule in three places, including an explicit list in the routing function; the target has one.
 
-### D5 Assignment of a lead to a seller `HLD-055`
-
+### D5 Assignment of a lead to a seller
 One operation gives a lead a seller, and every path uses it: pull, manual distribution, campaign routing, reassignment, and a flagged lead taken from the pool. It sets the owner, adds one to the pull count, clears the pool flag, and claims the lead inside one transaction. It does not write the source (`D5`, `D3`).
 
 Design: one function with one caller contract. Nothing else writes `leads.owner_id`: a release sets it to null, and the release is its own function used by the return-to-pool path, the private pool sweep and the account soft delete (`O-DIST-02.R2`, `S-PIPE-22.R1`, `O-USERS-03.R2`). The claim uses a row lock or an equivalent conditional update so two simultaneous pulls cannot take one lead (`O-PERF-02.R1`).
 
-### D6 The lead and its resale unit `HLD-056`
-
+### D6 The lead and its resale unit
 The link is made when a seller saves a unit from the lead's «ريسيل» result, and it survives a change of owner, a reset to جديد and a return to the pool. The card names whoever holds the lead now (`D6`).
 
 Design: the link lives in `resale_interests`, keyed by unit and lead, and nothing in the release or reassignment path deletes it. The card reads the lead's current owner at display time.
 
-### D7 Retention per data type `HLD-057`
-
+### D7 Retention per data type
 Each data type has its own period, and the requirement set states no period for the notification log (`D7`).
 
 Design: the purge is one job over a declared table of type to period, so a period changes in one place. The lead and its dependants go in one pass; units go with the unit; account history goes with the account including a deleted account's marked row; drafts expire on the device after 30 days and are cleared at sign-out; a suppressed number stays suppressed permanently after a deletion request (`O-OPS-04.R3`).
 
 A draft is kept per user, screen and field, on the device only, and dropped on sign-out, when the lead behind it is no longer visible to that user at the next load, and at 30 days (`A-SHELL-09.R1`).
 
-### D8 The lead panel's boxes `HLD-058`
-
+### D8 The lead panel's boxes
 Eight titled boxes in one fixed order, each field in exactly one box, the stored result deciding which boxes show, the result box never hidden on a lead the seller owns, and the required field plus «سجّل» reachable without scrolling on a phone (`D8`, `A-UI-01` to `A-UI-08`).
 
 Design: the panel is a renderer over a box declaration, not a form written by hand. One declaration lists the eight boxes in order, the fields each owns, and the results that show it; the same declaration drives the seller panel, the manager lead view and the calendar day list, so the titles and the order cannot drift (`A-UI-06.R1`). بيانات الليد holds name, phone, source, who logged it, the freelancer and the labels, all read only, so the two attribution facts and the freelancer are seen together and edited nowhere (`S-PIPE-14.R3`, `D3`, `O-FREE-02.R1`). An empty box keeps its title and shows a dash per empty field (`A-UI-07.R1`). The rule that matters most in practice: the result box and its picker are declared for every result on a lead the seller owns, in a batch or not (`A-UI-03.R1`, `S-PIPE-22.R2`).
@@ -776,24 +717,22 @@ The meeting box groups its details into the three labelled rows D8 names, who, w
 
 Hiding a box leaves the fields of the boxes that stay exactly where they are, and the result box and its picker never hide on a lead the seller owns (`A-UI-03.R1`, `S-PIPE-22.R2`).
 
-### D9 Freelancers and their commission `HLD-059`
+The CIL box offers the prefilled mail, a photo and «CIL اتبعت», and the row's chip marks sent once it is sent (`S-LEAD-12.R2`).
 
+### D9 Freelancers and their commission
 A freelancer is a person outside the company who brings leads. They live in one register with a name, a phone and one commission term, a percentage of the sale or a fixed amount per closed sale. They are never a user account and can never sign in. The freelancer is recorded on the lead at intake, carried to the sale, and their commission is computed once in the same place and transaction as the seller's, as its own amount that reduces neither the seller's commission nor the split. A changed term applies to later sales only. Each freelancer has one screen per period showing what is owed and what has been paid, and the owner marks it paid. A freelancer is never a user and a user is never a freelancer (`D9`, `O-FREE-01.R1` to `O-FREE-06.R1`).
 
 Design: one register table, one nullable reference on the lead, and a copy of the term plus the computed amount on the sale, which is what makes a recorded sale immune to a later change (`O-FREE-03.R1`, `O-FREE-04.R1`). The statement is a query over sale lines plus a paid mark, not a running balance somebody maintains by hand. Because the commission is its own cost, every place that reports what a deal or a source produced subtracts it there and does not treat it as part of the seller's share (`O-IMPORT-05.R1`, `O-KPI-02.R1`).
 
-### 8.1 Time `HLD-060`
-
+### 8.1 Time
 Every time the system shows or groups is Cairo time: the calendar day, the follow-up time, the meeting time, the notice time, the report range, the attendance day (`A-SHELL-10.R1`). Stored values are `timestamptz`; the day a report groups by is written when the fact is written (`attendance.work_day`), not derived later. Two helpers exist and everything goes through them: one formats in Cairo, one derives a Cairo day key. A third way of building a date string is a defect.
 
-### 8.2 Volume `HLD-061`
-
+### 8.2 Volume
 No list has a fixed ceiling (`O-PERF-01.R2`). The design pages every list, pages the export separately from the screen, and holds no count that requires reading every row. The stated targets are measured on the stress profile, 50 sellers, 25,000 leads, a low-end Android phone on 3G and 25 concurrent users: first screen under 3 seconds, a list page under 2, a search under 1, a lead's panel under 1 (`O-PERF-01.R1`, `Q4`).
 
 The one number that appears in the requirements is the batch tab's page: 300 rows at a time with a control that loads the rest (`S-PIPE-04.R1`). It is a page size, not a ceiling.
 
-### 8.3 Atomicity, concurrency and failure `HLD-062`
-
+### 8.3 Atomicity, concurrency and failure
 - A save writes the state, the attempt and the meeting together or not at all (`S-LEAD-10.R1`).
 - A batch close writes the leads that stay, the leads that return and the batch's state together, and a failure leaves the batch open and untouched (`S-PIPE-03.R3`).
 - A save that would overwrite a newer change is refused and the newer value stands (`O-PERF-03.R1`).
@@ -801,25 +740,20 @@ The one number that appears in the requirements is the batch tab's page: 300 row
 - Two pulls never take the same lead (`O-PERF-02.R1`).
 - Jobs are idempotent and safe to run twice, because a sweep that overlaps itself is normal.
 
-### 8.4 Output that leaves the system `HLD-063`
+### 8.4 Output that leaves the system
+The CSV export is `crm-leads-YYYY-MM-DD.csv`, holds exactly the filtered rows, in a UTF-8 file with a BOM and the Arabic header row, and neutralises any cell starting with `=`, `+`, `-`, `@` or a tab, except plain numbers (`O-DATA-04.R1`, `O-DATA-04.R2`). It exports only what the exporter may see and records the scope in the export log (`O-DATA-04.R4`, `O-AUDIT-03.R1`). The same discipline applies to any future export: a cell is data, never a formula.
 
-The CSV export holds exactly the filtered rows, in a UTF-8 file with a BOM and the Arabic header row, and neutralises any cell starting with `=`, `+`, `-`, `@` or a tab, except plain numbers (`O-DATA-04.R1`, `O-DATA-04.R2`). It exports only what the exporter may see and records the scope in the export log (`O-DATA-04.R4`, `O-AUDIT-03.R1`). The same discipline applies to any future export: a cell is data, never a formula.
-
-### 8.5 Security posture `HLD-064`
-
+### 8.5 Security posture
 - No service key in the app. The only code holding it is the `admin-users` edge function, and it is called with the caller's own token so it can re-check the caller's role.
 - The CIL bucket is private and read is gated per lead folder by `can_view_lead`. The resale bucket is a public link, which the requirement set accepts; nothing private goes in it.
 - Every function is revoked from `PUBLIC` and `anon` and granted to `authenticated` only (`sql/56`). Signup is closed; an account exists only because an owner created it (`O-USERS-01.R1`).
 - The build carries no secrets: the anon key and the VAPID public key are public by design.
 
-### 8.6 Failure visibility `HLD-065`
-
+### 8.6 Failure visibility
 A failed save, a refused pull and a refused close are faults; a wrong password is only a log line. A fault that stops work reaches the owner and the head of sales at once, a repeated error reaches them in the day's summary, and a single refused action is only logged (`O-OPS-02.R1`, `O-OPS-02.R2`). The design needs one place that records an operation's outcome with its severity, and the screens do not each invent one.
 
-## 9. Environments, deploy, rollback and backup `HLD-066`
-
-### 9.1 What exists, how a build goes out, and rollback `HLD-067`
-
+## 9. Environments, deploy, rollback and backup
+### 9.1 What exists, how a build goes out, and rollback
 | Environment | What it is | State |
 | --- | --- | --- |
 | Production app | Static files on Vercel, one deployment per build | Live |
@@ -846,8 +780,7 @@ The database sits on a paid plan, so it does not pause after a week without use 
 | Database | Migrations are numbered, applied in order, and have no down-migration. Undoing one means writing the reverse SQL by hand | Slow, and the reason the rules below exist |
 Two rules follow. **Database changes are additive first**, so rolling the app back never needs a database rollback. **A destructive change is its own deploy**, separated from the app deploy by enough time to prove the app no longer reads the thing being removed.
 
-### 9.4 Backup `HLD-070`
-
+### 9.4 Backup
 | What | How often | Kept | Serves |
 | --- | --- | --- | --- |
 | Database, plan backup | Daily | 7 days on Pro, 14 on Team | `O-OPS-01.R1` |
@@ -857,10 +790,8 @@ Two rules follow. **Database changes are additive first**, so rolling the app ba
 
 The database backup carries photo metadata only, so a restore without the bucket export brings back a row pointing at a photo that is gone. After a restore, the access rules, the roles and the permissions are checked and any custom role password the backup does not carry is reset.
 
-## 10. Current state against the target `HLD-071`
-
-### 10.1 What is already built and must not be rebuilt `HLD-072`
-
+## 10. Current state against the target
+### 10.1 What is already built and must not be rebuilt
 Verified in the repository at commit `67149a2` and in the database functions in `sql/`.
 
 | Working today | Where |
@@ -880,8 +811,7 @@ Verified in the repository at commit `67149a2` and in the database functions in 
 | Install as an app, self-update on a new build, drafts per field | `A-SHELL` mostly |
 | The lead panel takes a result on a lead the seller owns whether or not it sits in an open batch, verified in the running app on 30 December 2026 | `S-PIPE-22.R2`, `S-PIPE-14.R1`, `A-UI-03.R1` |
 
-### 10.2 The gaps `HLD-073`
-
+### 10.2 The gaps
 | Requirement | What the live system does | What the HLD requires |
 | --- | --- | --- |
 | `A-AUTH-06.R1`, `O-PIPE-05.R2` | Three role codes: seller, team lead, owner. No head of sales, and the owner's rail is the only management rail | Four roles, the head of sales with their own ten screens and their own settings rights |
@@ -912,8 +842,7 @@ Verified in the repository at commit `67149a2` and in the database functions in 
 | `D8`, `A-UI-01` to `A-UI-08` | The panel is one long form with fields inline; boxes exist for some results only | Eight titled boxes in a fixed order, one declaration driving every surface |
 | `A-SHELL-05.R1` | The dictionary covers the seller screens; management screens are untested for leaks | Every screen covered in both languages |
 
-## 11. Decisions the LLD must make `HLD-074`
-
+## 11. Decisions the LLD must make
 These are open on purpose. The requirement set does not settle them, and this document does not invent an answer.
 
 1. **The assignment function's shape.** One function with a reason code, or a small family that shares one internal claim. How the three current paths into `owner_id` are retired, and in what order, so no path is left writing an owner directly.

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:35:53.224Z",
+  "generated_at": "2026-12-30T22:40:15.533Z",
   "hooks_rows": 402,
   "requirements_in_set": 351,
   "retired_in_set": 56,
@@ -43,7 +43,7 @@
     "req/gen/s-label.spec.ts (unchanged)",
     "req/gen/s-lead.spec.ts (unchanged)",
     "req/gen/s-notif.spec.ts (unchanged)",
-    "req/gen/s-pipe.spec.ts",
+    "req/gen/s-pipe.spec.ts (unchanged)",
     "req/gen/s-req.spec.ts (unchanged)",
     "req/gen/s-resale.spec.ts (unchanged)",
     "req/gen/s-tools.spec.ts (unchanged)"

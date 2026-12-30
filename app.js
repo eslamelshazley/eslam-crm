@@ -8942,7 +8942,7 @@ async function drawLabels(body, refresh) {
         <input id="lb-name" placeholder="${T('ملاك بالم هيلز')}">
         <label for="lb-kind">${T('نوعه')}</label>
         <select id="lb-kind">${kindOpts('list')}</select>
-        <button class="primary" id="lb-add">${T('أضف الليبل')}</button>
+        <button class="primary" id="lb-add" data-act="label-create">${T('أضف الليبل')}</button>
 
         <h2 class="lbl-rt-h">${T('مين بياخد الليبل الأول')}</h2>
         <ul class="plain" id="rt-list">

@@ -154,7 +154,24 @@ async function loadStatuses() {
 
 let bootTries = 0;
 
+function checkBuild() {
+  try {
+    const want = window.CRM_BUILD || '';
+    const stamp = document.getElementById('build-stamp');
+    if (stamp) stamp.textContent = want;
+    if (!want) return;
+    const have = localStorage.getItem('crm_build');
+    if (have === want) return;
+    localStorage.setItem('crm_build', want);
+    if (have && !sessionStorage.getItem('crm_build_reloaded')) {
+      sessionStorage.setItem('crm_build_reloaded', '1');
+      location.reload();
+    }
+  } catch (e) { /* a locked store must never stop boot */ }
+}
+
 async function boot() {
+  checkBuild();
   show('loading');
   const guard = setTimeout(() => {
     if (!$('loading').hidden) {
@@ -2732,7 +2749,7 @@ async function openLblPickerFor(leadId, onSaved) {
       <p class="muted">علّم الليبلز اللي عايزها على الليد ده.</p>
       <input id="lbl-q" type="search" placeholder="دور بالاسم" autocomplete="off">
       <div class="lbl-list">${all.map((x) => `<label class="lbl-row"><input type="checkbox" value="${esc(x.id)}" ${cur.has(x.id) ? 'checked' : ''}><span>${esc(x.name)}</span><span class="tag">${esc(x.kind || '')}</span></label>`).join('')}</div>
-      <div class="actions"><button class="ghost" type="button" id="lbl-cancel">إلغاء</button><button class="primary" type="button" id="lbl-save">حفظ</button></div>
+      <div class="actions"><button class="ghost" type="button" id="lbl-cancel">إلغاء</button><button class="primary" type="button" id="lbl-save" data-testid="lbl-save">حفظ</button></div>
     </div>`;
   document.body.appendChild(ov);
   const close = () => ov.remove();
@@ -3211,7 +3228,7 @@ async function paintCal() {
         ${calState.day ? (dayList.length ? `<ul class="plain">${dayList.map((e) => {
           const openable = calState.which === 'seller' && !!e.leadId;
           return `
-          <li class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
+          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
@@ -3233,13 +3250,13 @@ async function paintCal() {
         <button type="button" data-view="week" class="${view === 'week' ? 'on' : ''}">أسبوعي</button>
       </div>
       <div class="cal-head">
-        <button type="button" class="ghost cal-nav" id="cal-prev">›</button>
+        <button type="button" class="ghost cal-nav" id="cal-prev" data-testid="cal-prev">›</button>
         <b>${headTitle}</b>
-        <button type="button" class="ghost cal-nav" id="cal-next">‹</button>
+        <button type="button" class="ghost cal-nav" id="cal-next" data-testid="cal-next">‹</button>
       </div>
       ${(isOwner && me.role_code !== 'team_lead') ? `
       <div class="kfilters">
-        <select id="cal-seller">
+        <select id="cal-seller" data-testid="cal-seller">
           <option value="all" ${calState.seller === 'all' ? 'selected' : ''}>كل البياعين</option>
           ${sellers.map((s) => `<option value="${s.id}" ${calState.seller === s.id ? 'selected' : ''}>${esc(s.full_name || s.username || '')}</option>`).join('')}
         </select>
@@ -3899,7 +3916,7 @@ async function loadDataRows() {
         <div class="tag"><b>${total}</b> نتيجة</div>
         <button class="ghost" id="d-cols">الأعمدة</button>
         <button class="ghost" id="d-csv">تصدير CSV</button>
-        <select id="d-sort" class="dsort">
+        <select id="d-sort" data-testid="sort" class="dsort">
           <option value="entered_at" ${dataState.sort === 'entered_at' ? 'selected' : ''}>الأحدث دخول</option>
           <option value="last_attempt_at" ${dataState.sort === 'last_attempt_at' ? 'selected' : ''}>آخر مكالمة</option>
           <option value="attempt_count" ${dataState.sort === 'attempt_count' ? 'selected' : ''}>عدد المحاولات</option>
@@ -4471,7 +4488,7 @@ async function drawLeadsAdminCampaign(body) {
     <div class="row">
       <div>
         <label for="camp-label">الكامبين</label>
-        <select id="camp-label">
+        <select id="camp-label" data-testid="camp-label">
           <option value="">كل الكامبينات</option>
           ${labelOpts}
         </select>
@@ -6098,7 +6115,7 @@ async function drawKmap() {
         || (p.dev || '').toLowerCase().includes(q)
         || (p.area || '').toLowerCase().includes(q));
       results.hidden = !hits.length;
-      results.innerHTML = hits.slice(0, 10).map((p) => `<button type="button" class="kmap-hit" data-khit="${pins.indexOf(p)}">
+      results.innerHTML = hits.slice(0, 10).map((p) => `<button type="button" class="kmap-hit" data-testid="kmap-item" data-khit="${pins.indexOf(p)}">
         <b>${esc(p.ar)}</b> <span class="muted">${esc(p.en || '')}</span> <span class="tag">${p.kind === 'area' ? 'منطقة' : (p.kind === 'checkpoint' ? 'نقطة' : 'مشروع')}</span>
       </button>`).join('') || '<p class="muted">مفيش نتيجة</p>';
       results.querySelectorAll('[data-khit]').forEach((b) => b.addEventListener('click', () => {
@@ -6154,7 +6171,7 @@ function openPointForm(point, latlng) {
       <div><label for="kp-lng">خط الطول</label><input id="kp-lng" type="number" step="0.0001" value="${p.lng != null ? p.lng : (latlng ? latlng.lng.toFixed(5) : '')}"></div>
     </div>
     <p class="muted">${latlng ? 'المكان اتحدد من الخريطة، تقدر تعدله.' : ''}</p>
-    <button class="primary" type="button" id="kp-save">حفظ النقطة</button>
+    <button class="primary" type="button" id="kp-save" data-testid="kp-save">حفظ النقطة</button>
   </div>`;
   document.body.appendChild(d);
   const close = () => d.remove();
@@ -6691,7 +6708,7 @@ async function drawKpi(body) {
   body.innerHTML = `
     <div class="card">
       <div class="kfilters">
-        <select id="kpi-range">
+        <select id="kpi-range" data-testid="kpi-range">
           <option value="today" ${range === 'today' ? 'selected' : ''}>النهارده</option>
           <option value="7d" ${range === '7d' ? 'selected' : ''}>آخر 7 أيام</option>
           <option value="30d" ${range === '30d' ? 'selected' : ''}>آخر 30 يوم</option>
@@ -7126,7 +7143,7 @@ async function openLabelDist(labelId, after) {
 
       <div id="dist-seller-wrap" ${mode === 'seller' ? '' : 'hidden'}>
         <label for="dist-seller">${T('السيلز')}</label>
-        <select id="dist-seller"><option value="">${T('اختار سيلز…')}</option>
+        <select id="dist-seller" data-testid="dist-seller"><option value="">${T('اختار سيلز…')}</option>
         ${sellers.map((x) => `<option value="${x.id}" ${cur.dist_seller_id === x.id ? 'selected' : ''}>${esc(x.full_name || x.username || '')}</option>`).join('')}
         </select>
       </div>
@@ -7829,13 +7846,13 @@ ${leadAddFields('nl')}
       <h2>استيراد لستة</h2>
       <p class="muted">حط الشيت أو الصق السطور، وهنقرا أول صف عناوين وتظبط كل عمود ينزل على إيه. المكرر والمحظور بيتشالوا لوحدهم.</p>
       <label for="imp-name">اسم اللستة</label>
-      <input id="imp-name" placeholder="ملاك بالم هيلز — نوفمبر">
+      <input id="imp-name" data-testid="imp-name" placeholder="ملاك بالم هيلز — نوفمبر">
       <div class="row">
-        <div><label for="imp-vendor">البائع</label><input id="imp-vendor" placeholder="اسم اللي جبتها منه"></div>
-        <div><label for="imp-price">السعر</label><input id="imp-price" type="number" min="0" placeholder="اختياري"></div>
+        <div><label for="imp-vendor">البائع</label><input id="imp-vendor" data-testid="imp-vendor" placeholder="اسم اللي جبتها منه"></div>
+        <div><label for="imp-price">السعر</label><input id="imp-price" data-testid="imp-price" type="number" min="0" placeholder="اختياري"></div>
       </div>
       <label for="imp-kind">الداتا دي إيه؟</label>
-      <select id="imp-kind">
+      <select id="imp-kind" data-testid="imp-kind">
         <option value="list">لستة مشترية</option>
         <option value="campaign">حملة (كامبين)</option>
         <option value="project">ملاك مشروع</option>
@@ -7860,12 +7877,12 @@ ${leadAddFields('nl')}
       <p class="muted">اللي تعلّم عليه هنا بيتحط على كل ليد في الاستيراد ده، وتقدر تفلتر بيه بعد كده في بايبلاين.</p>
       <label for="imp-file">ملف Excel أو CSV</label>
       <div id="imp-drop" class="imp-drop">اسحب ملف Excel هنا أو دوس تختار من جهازك</div>
-      <input id="imp-file" type="file" accept=".csv,.xlsx,.xls,.xlsm,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <input id="imp-file" data-testid="imp-file" type="file" accept=".csv,.xlsx,.xls,.xlsm,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
       <div id="imp-sheets"></div>
       <p class="muted" id="imp-fileinfo" hidden></p>
       <label for="imp-text">أو الصق السطور هنا</label>
       <textarea id="imp-text" placeholder="اسم, 01000000000, بالم هيلز, ملاك"></textarea>
-      <div id="imp-map"></div>
+      <div id="imp-map" data-testid="imp-map"></div>
       <button class="primary" id="imp-go">استورد</button>
       <p id="imp-out" class="msg" hidden></p>
     </div>`;
@@ -8531,7 +8548,7 @@ async function drawDist(body) {
     <h2>توزيع الليدز</h2>
     <p class="muted">${isOwner ? 'كل السيلز. اختار السيلز الأول، وبعد كده بتشوف كل ليدزه في التابات الأربعة وتختار اللي ترجّعه للبول أو تحوّله.' : 'فريقك بس. اختار السيلز الأول، وبعد كده بتشوف كل ليدزه في التابات الأربعة وتختار اللي ترجّعه للبول أو تحوّله.'}</p>
     <label for="dist-seller">السيلز</label>
-    <select id="dist-seller">
+    <select id="dist-seller" data-testid="dist-seller">
       <option value="">اختار سيلز…</option>
       ${people.map((p) => `<option value="${p.id}"${chosen === p.id ? ' selected' : ''}>${esc(names.get(p.id))}</option>`).join('')}
     </select>
@@ -8649,7 +8666,7 @@ async function drawDist(body) {
       ${distState.rpcOk === false ? '<p class="msg err">لازم ملف 24_distribution.sql يتشغل مرة واحدة في Supabase قبل ما الرجوع للبول والتحويل يشتغلوا. العرض والاختيار شغالين عادي.</p>' : ''}
       <div class="sub-tabs dist-tabs">${tabs}</div>
       <div class="dist-bar">
-        <span id="dist-count">${distState.sel.size} محدد</span>
+        <span id="dist-count" data-testid="dist-count">${distState.sel.size} محدد</span>
         <button class="ghost small" type="button" id="dist-pool" ${distState.rpcOk === false ? 'disabled' : ''}>رجّع للبول</button>
         <select id="dist-target">
           <option value="">حوّل لـ…</option>
@@ -9871,4 +9888,5 @@ document.addEventListener('click', (e) => {
   } catch (_) {}
 })();
 window.__crmBooted = true;
+checkBuild();
 boot();

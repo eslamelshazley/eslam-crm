@@ -7,6 +7,8 @@ Numbering: 82 starts the second run. 68 to 81 and 86 never existed as files, so 
 
 | # | File | Status | What it does |
 |---|------|--------|--------------|
+| 0081 | `0081_live_baseline.sql` | pending deploy | The live public schema the repository's migrations sit on top of, read from the catalogue on 2026-12-30: 48 tables with columns and defaults, 6 sequences, every primary, unique, check and foreign key, 54 indexes, RLS on 47 tables and 751 grants. Every object a repo migration creates is deliberately left out, so the migration stays its only definition. Not applied yet. |
+| 0081b | `0081b_live_helper_functions.sql` | pending deploy | The ten role and scope helpers verbatim from the live catalogue, without which the chain stops at 0089 line 77 because 0133 would not create them until far too late. Order inside the file matters: a SQL-language body is validated at creation, so each function follows the helpers it calls. Not applied yet. |
 | 0082 | `0082_test_hooks.sql` | live | Creates the six test-only functions in schema test (seed, row, rows, scalar, force, reset, advance_clock), open to the qa account only, so the suite drives the real tables. |
 | 0083 | `0083_test_hooks_public.sql` | live | Exposes the test hooks in public under the documented names, because PostgREST does not serve the test schema; the qa guard stays inside the originals. |
 | 0084 | `0084_test_seed_batch_open_fix.sql` | live | Fixes test_seed('batch_open') failing with duplicate key on batch_leads: the insert becomes on conflict do nothing and the batch size is counted after it. |

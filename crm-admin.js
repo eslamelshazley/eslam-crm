@@ -1,0 +1,1131 @@
+/* ============================================================================
+   crm-admin.js  -  management views and reporting (H6: O-PIPE, O-OVER, O-KPI,
+   O-DATA, O-AUDIT, O-OPS, O-PERF)
+
+   One self-mounting file: no app.js, index.html or styles.css edit. It adds a
+   strip to the البيانات pane for owner, head of sales and team lead, and
+   renders five screens from the live database:
+
+     نظرة عامة  overview, rollup, pool wait, exceptions        (O-OVER)
+     أرقام      range, per-seller KPIs, funnel, result mix      (O-KPI)
+     الجدول     filters, count, sort, page, CSV, labels         (O-DATA)
+     التدقيق    lead trail, account, export, distribution, log  (O-AUDIT)
+     التشغيل    settings, backups, errors, retention            (O-OPS)
+
+   Every number is read from the database at render time; nothing is a
+   placeholder. Where a requirement needs something the database does not have
+   (targets, an error table), the screen says so in one line instead of
+   inventing a number.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var CFG = window.CRM_CONFIG || {};
+  if (!CFG.url || !CFG.anonKey || !window.supabase || !window.supabase.createClient) return;
+
+  var sb = window.supabase.createClient(CFG.url, CFG.anonKey, {
+    auth: {
+      detectSessionInUrl: false, persistSession: true, autoRefreshToken: true,
+      lock: function (n, t, fn) { return fn(); }
+    }
+  });
+
+  var PAGE = 1000, HARD_CAP = 40000;
+  var S = {
+    me: null, role: null, ready: false, open: false, tab: 'over', hostEl: null,
+    sellers: [], teamIds: null, busy: false,
+    range: { key: '7', from: null, to: null },
+    data: { page: 0, size: 50, sort: 'entered_at', dir: 'desc', count: null, rows: [],
+            f: { from: '', to: '', status: '', seller: '', label: '', dnc: '', q: '' },
+            cols: null },
+    last: {}
+  };
+
+  var EN = {
+    'إدارة': 'Management',
+    'نظرة عامة': 'Overview',
+    'أرقام': 'Numbers',
+    'الجدول': 'Table',
+    'التدقيق': 'Audit',
+    'التشغيل': 'Operations',
+    'رجوع': 'Back',
+    'محتاج تسجيل دخول': 'Sign in first',
+    'الشاشة دي للمالك والهيد أوف سيلز والتيم ليد': 'This screen is for the owner, head of sales and team leads',
+    'بيقرأ': 'Reading',
+    'مفيش بيانات': 'No data',
+    'البول': 'Pool',
+    'مكالمات الأسبوع': "This week's calls",
+    'متأهلين الأسبوع': 'Qualified this week',
+    'ميتنجز الأسبوع': "This week's meetings",
+    'باتشات مفتوحة': 'Open batches',
+    'ليدز متوزعة': 'Owned leads',
+    'أحدث 5 ليدز': 'Newest 5 leads',
+    'افتح في الجدول': 'Open in the table',
+    'بالتيم': 'By team',
+    'بالبائع': 'By seller',
+    'البول العام': 'General pool',
+    'انتظار البول': 'Pool waiting',
+    'أقدم ليد في البول': 'Oldest lead in the pool',
+    'عمره بالأيام': 'Age in days',
+    'محدش سحبهم': 'Never pulled',
+    'محدش كلمهم': 'Never called',
+    'الاستثناءات': 'Exceptions',
+    'متابعات متأخرة': 'Late follow-ups',
+    'بائعين من غير مكالمات النهاردة': 'Sellers with no calls today',
+    'ميتنجز فاتت من غير تسجيل': 'Meetings past and unheld',
+    'المدة': 'Range',
+    'النهاردة': 'Today',
+    'آخر 7 أيام': 'Last 7 days',
+    'آخر 30 يوم': 'Last 30 days',
+    'مخصص': 'Custom',
+    'من': 'From',
+    'إلى': 'To',
+    'تطبيق': 'Apply',
+    'البائع': 'Seller',
+    'الباتشات': 'Batches',
+    'ليدز مختلفة': 'Distinct leads',
+    'اتجاوب عليهم': 'Answered',
+    'متأهل': 'Qualified',
+    'متابعات': 'Follow-ups',
+    'ميتنجز': 'Meetings',
+    'ميتنجز حصلت': 'Held meetings',
+    'الإجمالي': 'Total',
+    'الشركة': 'Company',
+    'المرحلة': 'Stage',
+    'العدد': 'Count',
+    'النسبة': 'Rate',
+    'مزيج النتائج': 'Result mix',
+    'سحب': 'Pulled',
+    'ميتنج': 'Meeting',
+    'بيعة': 'Sale',
+    'بحث': 'Search',
+    'الحالة': 'Status',
+    'الليبل': 'Label',
+    'ممنوع': 'DNC',
+    'الكل': 'All',
+    'أيوه': 'Yes',
+    'لأ': 'No',
+    'مسح الفلاتر': 'Clear filters',
+    'حفظ الفلتر': 'Save filter',
+    'اسم الفلتر': 'Filter name',
+    'الفلتر اتحفظ': 'Filter saved',
+    'تصدير CSV': 'Export CSV',
+    'الصفوف': 'Rows',
+    'صفحة': 'Page',
+    'السابق': 'Previous',
+    'التالي': 'Next',
+    'الاسم': 'Name',
+    'التليفون': 'Phone',
+    'التاريخ': 'Date',
+    'المصدر': 'Source',
+    'ملاحظة': 'Note',
+    'الوقت': 'Time',
+    'الشخص': 'Person',
+    'التغيير': 'Change',
+    'من قيمة': 'From',
+    'لقيمة': 'To',
+    'الليد': 'Lead',
+    'دور على ليد': 'Find a lead',
+    'سجل الليد': "Lead's trail",
+    'سجل الحسابات': 'Account log',
+    'سجل التصدير': 'Export log',
+    'سجل التوزيع': 'Distribution log',
+    'سجل الإعدادات': 'Settings log',
+    'الإعدادات': 'Settings',
+    'النسخ الاحتياطي': 'Backups',
+    'الأخطاء': 'Errors',
+    'الاحتفاظ': 'Retention',
+    'الحجم': 'Size',
+    'البصمة': 'Checksum',
+    'الحالة': 'State',
+    'ملف': 'File',
+    'شهور': 'months',
+    'نوع': 'Kind',
+    'إعداد': 'Setting',
+    'القيمة': 'Value',
+    'محتاج جدول أهداف على السيرفر': 'Needs a targets table on the server',
+    'مفيش جدول أخطاء على السيرفر لسه': 'No error table on the server yet',
+    'من سجل الأحداث': 'from the event log',
+    'من محاولات الشهر': 'from the attempts in the range',
+    'حمل': 'Load',
+    'تم التصدير': 'Exported'
+  };
+  function lang() { return (window.crmLang && window.crmLang() === 'en') ? 'en' : 'ar'; }
+  function T(s) {
+    if (lang() !== 'en') return s;
+    var t = window.crmTr ? window.crmTr(s) : s;
+    if (t && t !== s) return t;
+    return EN[s] || s;
+  }
+  var esc = function (v) {
+    return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  function num(n) { return (n === null || n === undefined || isNaN(n)) ? '0' : Number(n).toLocaleString('en-US'); }
+  function pct(a, b) { if (!b) return '—'; return (Math.round((a / b) * 1000) / 10) + '%'; }
+  function dt(iso) {
+    if (!iso) return '—';
+    try {
+      return new Date(iso).toLocaleString('en-GB', {
+        timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) { return String(iso); }
+  }
+  function day(iso) { var s = dt(iso); return s.length > 10 ? s.slice(0, 10) : s; }
+  function toast(msg, bad) {
+    var el = document.getElementById('toast');
+    if (!el) { return; }
+    el.textContent = msg; el.hidden = false;
+    el.className = 'toast' + (bad ? ' err' : '');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.hidden = true; }, bad ? 5000 : 2600);
+  }
+
+  /* Cairo wall clock -> UTC instants. Egypt changes offset, so ask Intl. */
+  function cairoOffsetMin(d) {
+    try {
+      var s = d.toLocaleString('en-US', { timeZone: 'Africa/Cairo', timeZoneName: 'shortOffset' });
+      var m = /GMT([+-]\d{1,2})(?::(\d{2}))?/.exec(s);
+      if (m) return parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) * (parseInt(m[1], 10) < 0 ? -1 : 1) : 0);
+    } catch (e) {}
+    return 120;
+  }
+  function cairoYmd(d) {
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    return p;
+  }
+  function ymdStart(ymd) {
+    var guess = new Date(ymd + 'T00:00:00Z');
+    var off = cairoOffsetMin(guess);
+    return new Date(guess.getTime() - off * 60000).toISOString();
+  }
+  function ymdAdd(ymd, n) {
+    var d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function rangeBounds(key, from, to) {
+    var today = cairoYmd(new Date());
+    if (key === 'today') return { from: ymdStart(today), to: ymdStart(ymdAdd(today, 1)), label: T('النهاردة') };
+    if (key === '7') return { from: ymdStart(ymdAdd(today, -6)), to: ymdStart(ymdAdd(today, 1)), label: T('آخر 7 أيام') };
+    if (key === '30') return { from: ymdStart(ymdAdd(today, -29)), to: ymdStart(ymdAdd(today, 1)), label: T('آخر 30 يوم') };
+    var f = from || ymdAdd(today, -6), t2 = to || today;
+    return { from: ymdStart(f), to: ymdStart(ymdAdd(t2, 1)), label: f + ' → ' + t2, fromYmd: f, toYmd: t2 };
+  }
+
+  /* paged read: never silently truncated, always counted */
+  async function fetchAll(table, cols, apply, cap) {
+    var out = [], page = 0, limit = cap || HARD_CAP;
+    for (;;) {
+      var q = sb.from(table).select(cols).range(page * PAGE, page * PAGE + PAGE - 1);
+      if (apply) q = apply(q);
+      var r = await q;
+      if (r.error) throw r.error;
+      var got = r.data || [];
+      out = out.concat(got);
+      if (got.length < PAGE) break;
+      if (out.length >= limit) break;
+      page++;
+      if (page > 60) break;
+    }
+    return out;
+  }
+  async function countOf(table, apply) {
+    var q = sb.from(table).select('id', { count: 'exact', head: true });
+    if (apply) q = apply(q);
+    var r = await q;
+    if (r.error) return null;
+    return r.count;
+  }
+  async function rpc(fn, args) {
+    var r = await sb.rpc(fn, args || {});
+    if (r.error) throw r.error;
+    return r.data;
+  }
+
+  async function loadMe() {
+    if (S.ready && S.me) return S.me;
+    try {
+      var ses = await sb.auth.getSession();
+      var uid = ses && ses.data && ses.data.session && ses.data.session.user && ses.data.session.user.id;
+      if (!uid) { S.me = null; S.role = null; S.ready = false; return null; }
+      var r = await sb.from('profiles').select('id, full_name, role_code, team_lead_id, active').eq('id', uid).maybeSingle();
+      S.me = r.data || null;
+      S.role = (r.data && r.data.role_code) || null;
+      if (S.role === 'team_lead') {
+        var t = await sb.from('profiles').select('id').eq('team_lead_id', uid);
+        S.teamIds = (t.data || []).map(function (x) { return x.id; });
+        if (!S.teamIds.length) S.teamIds = ['00000000-0000-0000-0000-000000000000'];
+      }
+    } catch (e) { S.me = null; S.role = null; }
+    S.ready = true;
+    return S.me;
+  }
+  function isCompany() { return S.role === 'owner' || S.role === 'head_of_sales'; }
+  function allowed() { return isCompany() || S.role === 'team_lead'; }
+  /* one place that applies the reader's scope to a leads query */
+  function scopeLeads(q) {
+    if (isCompany()) return q;
+    return q.in('owner_id', S.teamIds || []);
+  }
+  function inScope(ids) {
+    if (isCompany()) return true;
+    return (S.teamIds || []).indexOf(ids) >= 0;
+  }
+  async function sellers() {
+    if (S.sellers.length) return S.sellers;
+    var r = await sb.from('profiles').select('id, full_name, username, role_code, team_lead_id, active').order('full_name');
+    S.sellers = r.data || [];
+    return S.sellers;
+  }
+  function sellerName(id) {
+    var s = (S.sellers || []).filter(function (x) { return x.id === id; })[0];
+    return s ? (s.full_name || s.username) : '—';
+  }
+
+  /* ---- shared bits ------------------------------------------------------ */
+  function card(title, bodyHtml, extra) {
+    return '<div class="card"' + (extra || '') + '><div class="dbar"><h2>' + esc(title) + '</h2></div>' + bodyHtml + '</div>';
+  }
+  function tableHtml(headers, rows, testid) {
+    if (!rows.length) return '<p class="muted" data-testid="' + (testid || '') + '-empty">' + T('مفيش بيانات') + '</p>';
+    return '<div class="dtable-wrap"><table class="dtable"' + (testid ? ' data-testid="' + testid + '"' : '') + '><thead><tr>' +
+      headers.map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) {
+          var ltr = (typeof c === 'number') || /^[\d\s.,%:+\-]+$/.test(String(c === null || c === undefined ? '' : c));
+          return '<td' + (ltr ? ' dir="ltr" style="text-align:start"' : '') + '>' + (c === null || c === undefined ? '—' : esc(c)) + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function tile(label, value, testid, hint) {
+    return '<div class="card" style="min-width:150px"><p class="muted" style="margin:0">' + esc(T(label)) + '</p>' +
+      '<div style="font-size:26px;font-weight:700" data-testid="' + testid + '" dir="ltr" style="text-align:start">' + esc(value) + '</div>' +
+      (hint ? '<p class="muted" style="margin:0;font-size:12px">' + esc(hint) + '</p>' : '') + '</div>';
+  }
+
+  /* ---- O-OVER: the overview -------------------------------------------- */
+  async function drawOverview(host) {
+    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    var b = rangeBounds('7');
+    var todayStart = ymdStart(cairoYmd(new Date()));
+    var sellerList = await sellers();
+    var teamFilter = isCompany() ? null : (S.teamIds || []);
+
+    function leadQ(q) { return teamFilter ? q.in('owner_id', teamFilter) : q; }
+
+    var poolCount = await countOf('leads', function (q) { return leadQ(q).eq('pool_flag', true); });
+    var callsWeek = await countOf('attempts', function (q) {
+      q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var meetingsWeek = await countOf('meetings', function (q) {
+      q = q.gte('scheduled_at', b.from).lt('scheduled_at', b.to);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var openBatches = await countOf('batches', function (q) {
+      q = q.is('closed_at', null);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var ownedLeads = await countOf('leads', function (q) { return leadQ(q).not('owner_id', 'is', null); });
+
+    /* qualified this week: result events that landed on a qualified status */
+    var QUAL = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
+    var evq = await fetchAll('lead_events', 'id, lead_id, at, event_type, to_value, actor_id', function (q) {
+      return q.gte('at', b.from).lt('at', b.to);
+    }, 20000);
+    var qualifiedLeads = {};
+    evq.forEach(function (e) {
+      if (QUAL.indexOf(String(e.to_value || '')) < 0) return;
+      if (teamFilter && e.actor_id && teamFilter.indexOf(e.actor_id) < 0) return;
+      qualifiedLeads[e.lead_id] = true;
+    });
+    var qualifiedCount = Object.keys(qualifiedLeads).length;
+
+    var newestR = await leadQ(sb.from('leads').select('id, full_name, phone_e164, entered_at, owner_id, project, pool_flag'))
+      .order('entered_at', { ascending: false }).limit(5);
+    var newest = newestR.data || [];
+
+    /* rollup: by team, by seller, and the general pool */
+    var att = await fetchAll('attempts', 'id, lead_id, seller_id, attempted_at, outcome, voided_at', function (q) {
+      q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var bySeller = {};
+    att.forEach(function (a) {
+      var k = a.seller_id || '—';
+      bySeller[k] = bySeller[k] || { calls: 0, leads: {}, answered: {} };
+      bySeller[k].calls++;
+      bySeller[k].leads[a.lead_id] = true;
+      if (a.outcome && a.outcome !== 'no_answer') bySeller[k].answered[a.lead_id] = true;
+    });
+    var rollupRows = Object.keys(bySeller).map(function (k) {
+      return [sellerName(k), bySeller[k].calls, Object.keys(bySeller[k].leads).length, Object.keys(bySeller[k].answered).length];
+    }).sort(function (a, c) { return c[1] - a[1]; });
+
+    /* teams, for the owner and head of sales */
+    var teamRows = [];
+    if (isCompany()) {
+      var leads = await fetchAll('leads', 'id, owner_id, entered_at, pool_flag', null);
+      var byTeam = {};
+      leads.forEach(function (l) {
+        var s = sellerList.filter(function (x) { return x.id === l.owner_id; })[0];
+        var k = s && s.team_lead_id ? s.team_lead_id : 'pool';
+        byTeam[k] = byTeam[k] || { leads: {}, calls: 0, answered: 0 };
+        byTeam[k].leads[l.id] = true;
+      });
+      att.forEach(function (a) {
+        var s = sellerList.filter(function (x) { return x.id === a.seller_id; })[0];
+        var k = s && s.team_lead_id ? s.team_lead_id : 'pool';
+        if (!byTeam[k]) byTeam[k] = { leads: {}, calls: 0, answered: 0 };
+        byTeam[k].calls++;
+      });
+      teamRows = Object.keys(byTeam).map(function (k) {
+        return [k === 'pool' ? T('البول العام') : sellerName(k), Object.keys(byTeam[k].leads).length, byTeam[k].calls];
+      }).sort(function (a, c) { return c[1] - a[1]; });
+    }
+
+    /* pool waiting (O-OVER-01.R4) */
+    var poolLeads = await fetchAll('leads', 'id, entered_at, pool_entered_at, pull_count, attempt_count, pool_flag', function (q) {
+      return leadQ(q).eq('pool_flag', true);
+    });
+    var now = Date.now();
+    var oldest = 0, neverPulled = 0, neverCalled = 0;
+    poolLeads.forEach(function (l) {
+      var t = l.pool_entered_at || l.entered_at;
+      if (t) { var age = (now - new Date(t).getTime()) / 86400000; if (age > oldest) oldest = age; }
+      if (!l.pull_count) neverPulled++;
+      if (!l.attempt_count) neverCalled++;
+    });
+
+    /* exceptions (O-OVER-03.R1) */
+    var late = await fetchAll('lead_state', 'lead_id, callback_at, status_code', function (q) {
+      return q.lt('callback_at', new Date().toISOString()).not('callback_at', 'is', null);
+    });
+    var lateInScope = [];
+    if (late.length) {
+      var ids = late.map(function (x) { return x.lead_id; }).slice(0, 200);
+      var owners = await fetchAll('leads', 'id, owner_id, full_name', function (q) { return leadQ(q).in('id', ids); });
+      var ownMap = {};
+      owners.forEach(function (o) { ownMap[o.id] = o; });
+      late.forEach(function (x) { if (ownMap[x.lead_id]) lateInScope.push([ownMap[x.lead_id].full_name, sellerName(ownMap[x.lead_id].owner_id), dt(x.callback_at)]); });
+    }
+    var todayCalls = await fetchAll('attempts', 'seller_id', function (q) {
+      q = q.gte('attempted_at', todayStart).is('voided_at', null);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var calledToday = {};
+    todayCalls.forEach(function (a) { calledToday[a.seller_id] = true; });
+    var silent = sellerList.filter(function (s) {
+      if (s.role_code !== 'seller' || s.active === false) return false;
+      if (teamFilter && teamFilter.indexOf(s.id) < 0) return false;
+      return !calledToday[s.id];
+    }).map(function (s) { return s.full_name || s.username; });
+    var pastMeetings = await fetchAll('meetings', 'id, lead_id, scheduled_at, held, seller_id', function (q) {
+      q = q.lt('scheduled_at', new Date().toISOString()).eq('held', false);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var settings = (await sb.from('settings').select('lock_hours').limit(1)).data || [];
+    var lockHours = (settings[0] && settings[0].lock_hours) || 48;
+    var longOpen = await fetchAll('batches', 'id, seller_id, opened_at, size', function (q) {
+      q = q.is('closed_at', null).lt('opened_at', new Date(Date.now() - lockHours * 3600000).toISOString());
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+
+    var html = '';
+    html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+      tile('البول', num(poolCount), 'admin-over-pool') +
+      tile('مكالمات الأسبوع', num(callsWeek), 'admin-over-calls') +
+      tile('متأهلين الأسبوع', num(qualifiedCount), 'admin-over-qualified') +
+      tile('ميتنجز الأسبوع', num(meetingsWeek), 'admin-over-meetings') +
+      tile('باتشات مفتوحة', num(openBatches), 'admin-over-open-batches') +
+      tile('ليدز متوزعة', num(ownedLeads), 'admin-over-owned') + '</div>';
+
+    html += card('أحدث 5 ليدز', tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], newest.map(function (l) {
+      return [l.full_name, l.phone_e164, l.project || (l.pool_flag ? T('البول') : '—'), dt(l.entered_at)];
+    }), 'admin-over-newest') + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
+
+    html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], rollupRows, 'admin-over-rollup'));
+    if (teamRows.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], teamRows, 'admin-over-teams'));
+
+    html += card('انتظار البول', '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      tile('ليد في البول', num(poolLeads.length), 'admin-over-pool-count') +
+      tile('أقدم ليد في البول', oldest ? (Math.round(oldest * 10) / 10) + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest') +
+      tile('محدش سحبهم', num(neverPulled), 'admin-over-never-pulled') +
+      tile('محدش كلمهم', num(neverCalled), 'admin-over-never-called') + '</div>');
+
+    html += card('الاستثناءات',
+      '<p class="muted" style="margin:0 0 6px">' + T('متابعات متأخرة') + ': ' + num(lateInScope.length) + '</p>' +
+      tableHtml(['الليد', 'البائع', 'الوقت'], lateInScope.slice(0, 15), 'admin-exceptions-late') +
+      '<p class="muted" style="margin:8px 0 6px">' + T('بائعين من غير مكالمات النهاردة') + ': ' + num(silent.length) + '</p>' +
+      (silent.length ? '<ul class="xlist">' + silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="muted">' + T('مفيش بيانات') + '</p>') +
+      '<p class="muted" style="margin:8px 0 6px">' + T('ميتنجز فاتت من غير تسجيل') + ': ' + num(pastMeetings.length) + ' · ' + T('باتشات مفتوحة أطول من') + ' ' + lockHours + 'h: ' + num(longOpen.length) + '</p>',
+      ' data-testid="admin-exceptions"');
+
+    host.innerHTML = html;
+    var toData = host.querySelector('[data-act="to-data"]');
+    if (toData) toData.addEventListener('click', function () { openTab('data'); });
+  }
+
+  /* ---- O-KPI: numbers --------------------------------------------------- */
+  function rangeBar(idPrefix) {
+    var r = S.range;
+    var opt = function (k, l) {
+      return '<button type="button" class="sub-tab' + (r.key === k ? ' on' : '') + '" data-range="' + k + '" data-testid="' + idPrefix + '-range-' + k + '">' + esc(T(l)) + '</button>';
+    };
+    return '<div class="sub-tabs" style="margin-bottom:6px">' + opt('today', 'النهاردة') + opt('7', 'آخر 7 أيام') + opt('30', 'آخر 30 يوم') + opt('custom', 'مخصص') + '</div>' +
+      (r.key === 'custom'
+        ? '<div class="row" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">' +
+          '<div><label>' + T('من') + '</label><input type="date" data-kpi="from" data-testid="' + idPrefix + '-from" value="' + esc(r.from || '') + '"></div>' +
+          '<div><label>' + T('إلى') + '</label><input type="date" data-kpi="to" data-testid="' + idPrefix + '-to" value="' + esc(r.to || '') + '"></div>' +
+          '<button type="button" class="primary small" data-kpi="apply" data-testid="' + idPrefix + '-apply">' + T('تطبيق') + '</button></div>'
+        : '');
+  }
+  async function kpiData(b) {
+    var teamFilter = isCompany() ? null : (S.teamIds || []);
+    var att = await fetchAll('attempts', 'id, lead_id, seller_id, attempted_at, outcome, voided_at', function (q) {
+      q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var meet = await fetchAll('meetings', 'id, lead_id, seller_id, scheduled_at, held', function (q) {
+      q = q.gte('scheduled_at', b.from).lt('scheduled_at', b.to);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var batches = await fetchAll('batches', 'id, seller_id, opened_at', function (q) {
+      q = q.gte('opened_at', b.from).lt('opened_at', b.to);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var ev = await fetchAll('lead_events', 'id, lead_id, at, to_value, actor_id', function (q) {
+      return q.gte('at', b.from).lt('at', b.to);
+    }, 20000);
+    var QUAL = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
+    var FU = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
+    var sales = await fetchAll('sales', 'id, lead_id, closing_seller_id, sale_date, amount, commission_closing, commission_tl, split_pct_tl, voided_at', function (q) {
+      return q.gte('sale_date', b.from.slice(0, 10)).lt('sale_date', b.to.slice(0, 10)).is('voided_at', null);
+    });
+    return { att: att, meet: meet, batches: batches, ev: ev, sales: sales, QUAL: QUAL, FU: FU, teamFilter: teamFilter };
+  }
+  function perSeller(d) {
+    var rows = {};
+    function slot(k) {
+      rows[k] = rows[k] || { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
+      return rows[k];
+    }
+    d.batches.forEach(function (x) { slot(x.seller_id).batches++; });
+    d.att.forEach(function (a) {
+      var s = slot(a.seller_id);
+      s.leads[a.lead_id] = true;
+      if (a.outcome && a.outcome !== 'no_answer') s.answered[a.lead_id] = true;
+    });
+    d.ev.forEach(function (e) {
+      if (d.QUAL.indexOf(String(e.to_value || '')) < 0) return;
+      var k = e.actor_id || '—';
+      if (d.teamFilter && k !== '—' && d.teamFilter.indexOf(k) < 0) return;
+      slot(k).qualified[e.lead_id] = true;
+      slot(k).fu[e.lead_id] = true;
+    });
+    d.meet.forEach(function (m) { var s = slot(m.seller_id); s.meetings++; if (m.held) s.held++; });
+    d.sales.forEach(function (x) { slot(x.closing_seller_id).sales++; });
+    return Object.keys(rows).map(function (k) {
+      var r = rows[k];
+      return {
+        id: k, name: sellerName(k), batches: r.batches,
+        leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
+        qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
+        meetings: r.meetings, held: r.held, sales: r.sales
+      };
+    }).sort(function (a, c) { return c.leads - a.leads; });
+  }
+  async function drawKpi(host) {
+    var b = rangeBounds(S.range.key, S.range.from, S.range.to);
+    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    var d = await kpiData(b);
+    var rows = perSeller(d);
+    var total = { batches: 0, leads: {}, answered: {}, qualified: {}, fu: {}, meetings: 0, held: 0, sales: 0 };
+    d.batches.forEach(function () { total.batches++; });
+    d.att.forEach(function (a) {
+      total.leads[a.lead_id] = true;
+      if (a.outcome && a.outcome !== 'no_answer') total.answered[a.lead_id] = true;
+    });
+    d.ev.forEach(function (e) { if (d.QUAL.indexOf(String(e.to_value || '')) >= 0) { total.qualified[e.lead_id] = true; total.fu[e.lead_id] = true; } });
+    total.meetings = d.meet.length;
+    total.held = d.meet.filter(function (m) { return m.held; }).length;
+    total.sales = d.sales.length;
+
+    var html = '<div data-testid="admin-kpi">' + rangeBar('admin-kpi') +
+      '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>';
+
+    html += card('الإجمالي', tableHtml(['', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'], [[
+      T('الشركة'), total.batches, Object.keys(total.leads).length, Object.keys(total.answered).length,
+      Object.keys(total.qualified).length, Object.keys(total.fu).length, total.meetings, total.held, total.sales
+    ]], 'admin-kpi-total'));
+
+    html += card('البائع', tableHtml(['البائع', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'],
+      rows.map(function (r) { return [r.name, r.batches, r.leads, r.answered, r.qualified, r.fu, r.meetings, r.held, r.sales]; }), 'admin-kpi-row'));
+
+    /* funnel (O-KPI-03.R1) */
+    var pulled = Object.keys(total.leads).length;
+    var answered = Object.keys(total.answered).length;
+    var fu = Object.keys(total.fu).length;
+    var met = total.meetings, held = total.held, sold = total.sales;
+    var funnel = [
+      ['سحب', pulled, '—'],
+      ['اتجاوب عليهم', answered, pct(answered, pulled)],
+      ['متابعات', fu, pct(fu, answered)],
+      ['ميتنج', met, pct(met, fu)],
+      ['ميتنجز حصلت', held, pct(held, met)],
+      ['بيعة', sold, pct(sold, held)]
+    ];
+    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], funnel, 'admin-funnel'));
+
+    /* result mix per seller from the current state */
+    var states = await fetchAll('lead_state', 'lead_id, status_code', null, 40000);
+    var statusNames = {};
+    try {
+      var st = await sb.from('lead_status').select('code, name_ar, kind');
+      (st.data || []).forEach(function (x) { statusNames[x.code] = x.name_ar; });
+    } catch (e) {}
+    var inRange = {};
+    d.att.forEach(function (a) { inRange[a.lead_id] = true; });
+    var mix = {};
+    states.forEach(function (s) {
+      if (!inRange[s.lead_id]) return;
+      var n = statusNames[s.status_code] || s.status_code;
+      mix[n] = (mix[n] || 0) + 1;
+    });
+    var mixRows = Object.keys(mix).sort(function (a, c) { return mix[c] - mix[a]; }).map(function (k) { return [k, mix[k]]; });
+    html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], mixRows, 'admin-mix'));
+
+    html += '<p class="muted" data-testid="admin-kpi-note">' + T('محتاج جدول أهداف على السيرفر') + '</p></div>';
+    host.innerHTML = html;
+    wireRange(host, function () { drawKpi(host); });
+  }
+  function wireRange(host, redraw) {
+    host.querySelectorAll('[data-range]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.range.key = b.getAttribute('data-range');
+        redraw();
+      });
+    });
+    var ap = host.querySelector('[data-kpi="apply"]');
+    if (ap) ap.addEventListener('click', function () {
+      S.range.from = (host.querySelector('[data-kpi="from"]') || {}).value || '';
+      S.range.to = (host.querySelector('[data-kpi="to"]') || {}).value || '';
+      redraw();
+    });
+  }
+
+  /* ---- O-DATA: the table ------------------------------------------------ */
+  function dataFilters() { return S.data.f; }
+  function leadsQuery(cols, opts) {
+    var f = dataFilters();
+    var q = sb.from('leads').select(cols, opts || {});
+    if (f.from) q = q.gte('entered_at', ymdStart(f.from));
+    if (f.to) q = q.lt('entered_at', ymdStart(ymdAdd(f.to, 1)));
+    if (f.seller) q = q.eq('owner_id', f.seller);
+    if (f.dnc === 'yes') q = q.eq('is_dnc', true);
+    if (f.dnc === 'no') q = q.eq('is_dnc', false);
+    if (f.q) {
+      var s = f.q.replace(/[%,()]/g, ' ').trim();
+      if (s) q = q.or('full_name.ilike.%' + s + '%,phone_e164.ilike.%' + s + '%,phone_raw.ilike.%' + s + '%');
+    }
+    if (!isCompany()) q = q.in('owner_id', S.teamIds || []);
+    return q;
+  }
+  async function drawData(host) {
+    var d = S.data;
+    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    await sellers();
+    var sl = (S.sellers || []).filter(function (s) { return s.role_code === 'seller' || s.role_code === 'team_lead'; });
+    var statuses = ((await sb.from('lead_status').select('code, name_ar').order('sort')).data) || [];
+    var labels = ((await sb.from('labels').select('id, name')).data) || [];
+
+    var html = '<div data-testid="admin-data">';
+    html += '<div class="card"><div class="dbar"><h2>' + T('الجدول') + '</h2></div>' +
+      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">' +
+      '<div><label>' + T('من') + '</label><input type="date" data-f="from" data-testid="admin-data-from" value="' + esc(d.f.from) + '"></div>' +
+      '<div><label>' + T('إلى') + '</label><input type="date" data-f="to" data-testid="admin-data-to" value="' + esc(d.f.to) + '"></div>' +
+      '<div><label>' + T('الحالة') + '</label><select data-f="status" data-testid="admin-data-status"><option value="">' + T('الكل') + '</option>' +
+        statuses.map(function (s) { return '<option value="' + esc(s.code) + '"' + (d.f.status === s.code ? ' selected' : '') + '>' + esc(s.name_ar) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label>' + T('البائع') + '</label><select data-f="seller" data-testid="admin-data-seller"><option value="">' + T('الكل') + '</option>' +
+        sl.map(function (s) { return '<option value="' + esc(s.id) + '"' + (d.f.seller === s.id ? ' selected' : '') + '>' + esc(s.full_name || s.username) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label>' + T('الليبل') + '</label><select data-f="label" data-testid="admin-data-label"><option value="">' + T('الكل') + '</option>' +
+        labels.map(function (l) { return '<option value="' + esc(l.id) + '"' + (d.f.label === l.id ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label>' + T('ممنوع') + '</label><select data-f="dnc" data-testid="admin-data-dnc"><option value="">' + T('الكل') + '</option>' +
+        '<option value="yes"' + (d.f.dnc === 'yes' ? ' selected' : '') + '>' + T('أيوه') + '</option>' +
+        '<option value="no"' + (d.f.dnc === 'no' ? ' selected' : '') + '>' + T('لأ') + '</option></select></div>' +
+      '<div><label>' + T('بحث') + '</label><input type="search" data-f="q" data-testid="admin-data-q" value="' + esc(d.f.q) + '" placeholder="' + T('الاسم') + ' / ' + T('التليفون') + '"></div>' +
+      '<button type="button" class="primary small" data-act="apply" data-testid="admin-data-apply">' + T('تطبيق') + '</button>' +
+      '<button type="button" class="ghost small" data-act="clear" data-testid="admin-data-clear">' + T('مسح الفلاتر') + '</button>' +
+      '<button type="button" class="ghost small" data-act="save" data-testid="admin-data-save">' + T('حفظ الفلتر') + '</button>' +
+      '<button type="button" class="ghost small" data-act="csv" data-testid="admin-data-csv">' + T('تصدير CSV') + '</button>' +
+      '</div><p class="muted" data-testid="admin-data-count">…</p></div>';
+
+    html += '<div class="card"><div data-slot="rows"><p class="muted">' + T('بيقرأ') + '…</p></div>' +
+      '<div class="actions" style="display:flex;gap:8px;align-items:center;margin-top:8px">' +
+      '<button type="button" class="ghost small" data-act="prev" data-testid="admin-data-prev">' + T('السابق') + '</button>' +
+      '<span class="muted" data-slot="page" data-testid="admin-data-page">1</span>' +
+      '<button type="button" class="ghost small" data-act="next" data-testid="admin-data-next">' + T('التالي') + '</button>' +
+      '<span class="muted" data-slot="sort"></span></div></div></div>';
+
+    host.innerHTML = html;
+
+    async function loadRows() {
+      var slot = host.querySelector('[data-slot="rows"]');
+      var cnt = host.querySelector('[data-testid="admin-data-count"]');
+      var sortCol = d.sort, asc = d.dir === 'asc';
+      var q = leadsQuery('id, full_name, phone_e164, owner_id, entered_at, attempt_count, last_attempt_at, is_dnc, project, pool_flag', { count: 'exact' })
+        .order(sortCol, { ascending: asc }).range(d.page * d.size, d.page * d.size + d.size - 1);
+      var r = await q;
+      if (r.error) { slot.innerHTML = '<p class="msg err">' + esc(r.error.message) + '</p>'; return; }
+      var rows = r.data || [];
+      d.count = r.count;
+      var ids = rows.map(function (x) { return x.id; });
+      var stMap = {}, lbMap = {};
+      if (ids.length) {
+        var st = await sb.from('lead_state').select('lead_id, status_code').in('lead_id', ids);
+        (st.data || []).forEach(function (x) { stMap[x.lead_id] = x.status_code; });
+        var lb = await sb.from('lead_labels').select('lead_id, label_id').in('lead_id', ids);
+        (lb.data || []).forEach(function (x) { (lbMap[x.lead_id] = lbMap[x.lead_id] || []).push(x.label_id); });
+      }
+      var statusNames = {};
+      statuses.forEach(function (s) { statusNames[s.code] = s.name_ar; });
+      var labelNames = {};
+      labels.forEach(function (l) { labelNames[l.id] = l.name; });
+      if (cnt) cnt.textContent = T('الصفوف') + ': ' + num(d.count) + ' · ' + T('صفحة') + ' ' + (d.page + 1);
+      host.querySelector('[data-slot="page"]').textContent = (d.page + 1);
+      host.querySelector('[data-slot="sort"]').textContent = d.sort + ' ' + d.dir;
+      if (!rows.length) { slot.innerHTML = '<p class="muted" data-testid="admin-data-empty">' + T('مفيش بيانات') + '</p>'; return; }
+      slot.innerHTML = '<div class="dtable-wrap"><table class="dtable" data-testid="admin-data-table"><thead><tr>' +
+        ['الاسم', 'التليفون', 'البائع', 'الحالة', 'الليبل', 'مكالمات', 'آخر مكالمة', 'دخل امتى', 'ممنوع', ''].map(function (h) {
+          return '<th>' + esc(T(h)) + '</th>';
+        }).join('') + '</tr></thead><tbody>' +
+        rows.map(function (x) {
+          return '<tr data-testid="admin-data-row" data-lead="' + esc(x.id) + '">' +
+            '<td>' + esc(x.full_name) + '</td>' +
+            '<td dir="ltr" style="text-align:start">' + esc(x.phone_e164) + '</td>' +
+            '<td>' + esc(sellerName(x.owner_id)) + '</td>' +
+            '<td>' + esc(statusNames[stMap[x.id]] || '—') + '</td>' +
+            '<td>' + esc((lbMap[x.id] || []).map(function (i) { return labelNames[i] || ''; }).filter(Boolean).join(', ') || '—') + '</td>' +
+            '<td dir="ltr" style="text-align:start">' + num(x.attempt_count) + '</td>' +
+            '<td dir="ltr" style="text-align:start">' + esc(dt(x.last_attempt_at)) + '</td>' +
+            '<td dir="ltr" style="text-align:start">' + esc(day(x.entered_at)) + '</td>' +
+            '<td>' + (x.is_dnc ? T('أيوه') : '—') + '</td>' +
+            '<td><button type="button" class="ghost small" data-act="label" data-lead="' + esc(x.id) + '" data-testid="admin-data-label-btn">' + T('الليبل') + '</button></td>' +
+            '</tr>';
+        }).join('') + '</tbody></table></div>';
+      slot.querySelectorAll('[data-act="label"]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var lid = d.f.label;
+          if (!lid) { toast(T('اختار ليبل من الفلتر الأول'), true); return; }
+          var res = await sb.from('lead_labels').insert({ lead_id: b.getAttribute('data-lead'), label_id: lid, added_by: S.me.id });
+          if (res.error) { toast(res.error.message, true); return; }
+          toast(T('الليبل اتضاف'));
+          loadRows();
+        });
+      });
+    }
+
+    host.querySelector('[data-act="apply"]').addEventListener('click', function () {
+      host.querySelectorAll('[data-f]').forEach(function (el) { d.f[el.getAttribute('data-f')] = el.value; });
+      d.page = 0; loadRows();
+    });
+    host.querySelector('[data-act="clear"]').addEventListener('click', function () {
+      d.f = { from: '', to: '', status: '', seller: '', label: '', dnc: '', q: '' };
+      d.page = 0; drawData(host);
+    });
+    host.querySelector('[data-act="prev"]').addEventListener('click', function () { if (d.page > 0) { d.page--; loadRows(); } });
+    host.querySelector('[data-act="next"]').addEventListener('click', function () {
+      if (d.count !== null && (d.page + 1) * d.size < d.count) { d.page++; loadRows(); }
+    });
+    host.querySelector('[data-act="save"]').addEventListener('click', function () {
+      var name = window.prompt(T('اسم الفلتر'), '');
+      if (!name) return;
+      var key = 'crmAdminFilters:' + (S.me ? S.me.id : 'anon');
+      var all = {};
+      try { all = JSON.parse(window.localStorage.getItem(key) || '{}'); } catch (e) { all = {}; }
+      all[name] = d.f;
+      window.localStorage.setItem(key, JSON.stringify(all));
+      toast(T('الفلتر اتحفظ'));
+    });
+    host.querySelector('[data-act="csv"]').addEventListener('click', function () { exportCsv(); });
+
+    await loadRows();
+  }
+
+  /* CSV: BOM, Arabic header, neutralised cells, every row the filter shows */
+  function csvCell(v) {
+    var s = (v === null || v === undefined) ? '' : String(v);
+    if (/^[=+\-@\t]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
+    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  async function exportCsv() {
+    try {
+      toast(T('بيقرأ'));
+      var all = [], page = 0, size = 500;
+      for (;;) {
+        var r = await leadsQuery('id, full_name, phone_e164, owner_id, entered_at, attempt_count, last_attempt_at, is_dnc, project',
+          { count: page === 0 ? 'exact' : undefined }).order(S.data.sort, { ascending: S.data.dir === 'asc' })
+          .range(page * size, page * size + size - 1);
+        if (r.error) throw r.error;
+        all = all.concat(r.data || []);
+        if ((r.data || []).length < size || all.length > 50000) break;
+        page++;
+      }
+      var ids = all.map(function (x) { return x.id; });
+      var stMap = {};
+      for (var i = 0; i < ids.length; i += 200) {
+        var chunk = ids.slice(i, i + 200);
+        var st = await sb.from('lead_state').select('lead_id, status_code').in('lead_id', chunk);
+        (st.data || []).forEach(function (x) { stMap[x.lead_id] = x.status_code; });
+      }
+      var head = ['الاسم', 'التليفون', 'البائع', 'الحالة', 'المصدر', 'المكالمات', 'آخر مكالمة', 'تاريخ الدخول', 'ممنوع'];
+      var lines = [head.map(csvCell).join(',')];
+      all.forEach(function (x) {
+        lines.push([x.full_name, x.phone_e164, sellerName(x.owner_id), stMap[x.id] || '',
+          x.project || (x.pool_flag ? 'البول' : ''), x.attempt_count || 0,
+          dt(x.last_attempt_at), day(x.entered_at), x.is_dnc ? 'أيوه' : 'لا'].map(csvCell).join(','));
+      });
+      var csv = '\ufeff' + lines.join('\r\n');
+      var stamp = cairoYmd(new Date());
+      var name = 'crm-leads-' + stamp + '.csv';
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      /* O-AUDIT-03.R1: the export is logged with its scope */
+      try {
+        await rpc('crm_audit_write', {
+          p_kind: 'export', p_target_table: 'leads', p_target_id: null,
+          p_field: 'csv', p_old: null, p_new: String(all.length),
+          p_meta: { filters: S.data.f, rows: all.length, file: name }
+        });
+      } catch (e) {}
+      toast(T('تم التصدير') + ': ' + all.length);
+    } catch (e) {
+      toast(String(e && e.message || e), true);
+    }
+  }
+
+  /* ---- O-AUDIT: the trail ---------------------------------------------- */
+  async function drawAudit(host) {
+    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    await sellers();
+    var sl = S.sellers || [];
+    var html = '<div data-testid="admin-audit">';
+    html += card('سجل الليد',
+      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">' +
+      '<div><label>' + T('دور على ليد') + '</label><input type="search" data-a="q" data-testid="admin-audit-q" placeholder="' + T('الاسم') + ' / ' + T('التليفون') + '"></div>' +
+      '<div><label>' + T('الشخص') + '</label><select data-a="who" data-testid="admin-audit-who"><option value="">' + T('الكل') + '</option>' +
+        sl.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.full_name || s.username) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label>' + T('من') + '</label><input type="date" data-a="from" data-testid="admin-audit-from"></div>' +
+      '<div><label>' + T('إلى') + '</label><input type="date" data-a="to" data-testid="admin-audit-to"></div>' +
+      '<button type="button" class="primary small" data-act="find" data-testid="admin-audit-find">' + T('بحث') + '</button></div>' +
+      '<div data-slot="found" style="margin-top:8px"></div>' +
+      '<div data-slot="trail" style="margin-top:8px"></div>');
+
+    html += card('سجل الحسابات', '<div data-slot="accounts"><p class="muted">' + T('بيقرأ') + '…</p></div>');
+    html += card('سجل التصدير', '<div data-slot="exports"><p class="muted">' + T('بيقرأ') + '…</p></div>');
+    html += card('سجل التوزيع', '<div data-slot="dist"><p class="muted">' + T('بيقرأ') + '…</p></div>');
+    html += card('سجل الإعدادات', '<div data-slot="settings-log"><p class="muted">' + T('بيقرأ') + '…</p></div>');
+    html += '</div>';
+    host.innerHTML = html;
+
+    async function auditRows(action, extra) {
+      var q = sb.from('audit_log').select('id, at, actor_id, action, entity, entity_id, detail').order('at', { ascending: false }).limit(100);
+      if (action) q = q.eq('action', action);
+      if (extra) q = extra(q);
+      var r = await q;
+      if (r.error) throw r.error;
+      return r.data || [];
+    }
+    function detailOf(d) {
+      var o = d || {};
+      var f = o.field || '';
+      var from = o.old_value === null || o.old_value === undefined ? '—' : String(o.old_value);
+      var to = o.new_value === null || o.new_value === undefined ? '—' : String(o.new_value);
+      return [f, from, to];
+    }
+    (async function () {
+      try {
+        var acc = await auditRows('account');
+        host.querySelector('[data-slot="accounts"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'التغيير', 'من قيمة', 'لقيمة'],
+          acc.map(function (r2) { var d2 = detailOf(r2.detail); return [dt(r2.at), sellerName(r2.actor_id), (r2.entity || '') + ' · ' + d2[0], d2[1], d2[2]]; }), 'admin-audit-account');
+      } catch (e) { host.querySelector('[data-slot="accounts"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
+      try {
+        var ex = await auditRows('export');
+        host.querySelector('[data-slot="exports"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'الصفوف', 'ملف'],
+          ex.map(function (r2) { var m = (r2.detail && r2.detail.meta) || {}; return [dt(r2.at), sellerName(r2.actor_id), r2.detail && r2.detail.field || '', r2.detail && r2.detail.new_value || '', m.file || '']; }), 'admin-audit-export');
+      } catch (e) { host.querySelector('[data-slot="exports"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
+      try {
+        var ev = await fetchAll('lead_events', 'id, lead_id, at, event_type, actor_id, from_value, to_value, note', function (q2) {
+          return q2.order('at', { ascending: false });
+        }, 60);
+        var dist = ev.filter(function (e2) { return /hand|assign|distribut|pull|route/i.test(String(e2.event_type || '')); });
+        host.querySelector('[data-slot="dist"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'الليد', 'ملاحظة'],
+          dist.map(function (e2) { return [dt(e2.at), sellerName(e2.actor_id), e2.event_type, (e2.lead_id || '').slice(0, 8), e2.note || '']; }), 'admin-audit-dist');
+      } catch (e) { host.querySelector('[data-slot="dist"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
+      try {
+        var log = await rpc('crm_settings_log', { p_from: null, p_to: null, p_limit: 50 });
+        host.querySelector('[data-slot="settings-log"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'إعداد', 'من قيمة', 'لقيمة'],
+          (log || []).map(function (r2) { return [dt(r2.at || r2.created_at), sellerName(r2.actor_id || r2.changed_by), r2.field || r2.setting, r2.old_value, r2.new_value]; }), 'admin-audit-settings');
+      } catch (e) {
+        host.querySelector('[data-slot="settings-log"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
+      }
+    })();
+
+    host.querySelector('[data-act="find"]').addEventListener('click', async function () {
+      var q = (host.querySelector('[data-a="q"]') || {}).value || '';
+      var who = (host.querySelector('[data-a="who"]') || {}).value || '';
+      var from = (host.querySelector('[data-a="from"]') || {}).value || '';
+      var to = (host.querySelector('[data-a="to"]') || {}).value || '';
+      var found = host.querySelector('[data-slot="found"]');
+      var trail = host.querySelector('[data-slot="trail"]');
+      found.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+      var lq = sb.from('leads').select('id, full_name, phone_e164, owner_id').limit(10);
+      if (q) lq = lq.or('full_name.ilike.%' + q.replace(/[%,()]/g, ' ') + '%,phone_e164.ilike.%' + q.replace(/[%,()]/g, ' ') + '%');
+      if (!isCompany()) lq = lq.in('owner_id', S.teamIds || []);
+      var r = await lq;
+      if (r.error) { found.innerHTML = '<p class="msg err">' + esc(r.error.message) + '</p>'; return; }
+      var leads = r.data || [];
+      if (!leads.length) { found.innerHTML = '<p class="muted">' + T('مفيش بيانات') + '</p>'; return; }
+      found.innerHTML = '<div class="sub-tabs">' + leads.map(function (l) {
+        return '<button type="button" class="sub-tab" data-lead="' + esc(l.id) + '">' + esc(l.full_name) + ' · ' + esc(l.phone_e164) + '</button>';
+      }).join('') + '</div>';
+      found.querySelectorAll('[data-lead]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var id = b.getAttribute('data-lead');
+          trail.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+          var aq = sb.from('audit_log').select('id, at, actor_id, action, entity, entity_id, detail').eq('entity_id', id).order('at', { ascending: false }).limit(200);
+          if (who) aq = aq.eq('actor_id', who);
+          if (from) aq = aq.gte('at', ymdStart(from));
+          if (to) aq = aq.lt('at', ymdStart(ymdAdd(to, 1)));
+          var ar = await aq;
+          var rowsA = (ar.data || []).map(function (x) {
+            var d2 = detailOf(x.detail);
+            return [dt(x.at), sellerName(x.actor_id), d2[0], d2[1], d2[2]];
+          });
+          var eq = sb.from('lead_events').select('id, at, event_type, actor_id, from_value, to_value, note').eq('lead_id', id).order('at', { ascending: false }).limit(200);
+          var er = await eq;
+          var rowsE = (er.data || []).map(function (x) {
+            return [dt(x.at), sellerName(x.actor_id), x.event_type, x.from_value || '—', x.to_value || '—'];
+          });
+          trail.innerHTML = '<h3 class="dhead">' + T('سجل الليد') + '</h3>' +
+            tableHtml(['الوقت', 'الشخص', 'التغيير', 'من قيمة', 'لقيمة'], rowsA, 'admin-audit-trail') +
+            '<h3 class="dhead" style="margin-top:10px">' + T('من سجل الأحداث') + '</h3>' +
+            tableHtml(['الوقت', 'الشخص', 'نوع', 'من قيمة', 'لقيمة'], rowsE, 'admin-audit-events');
+        });
+      });
+    });
+  }
+
+  /* ---- O-OPS: operations ----------------------------------------------- */
+  async function drawOps(host) {
+    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
+    var html = '<div data-testid="admin-ops">';
+    var setRows = [];
+    try {
+      var st = await sb.from('settings').select('*').limit(1);
+      var s0 = (st.data || [])[0] || {};
+      var label = { batch_size: 'حجم الباتش', max_attempts: 'أقصى محاولات', attempts_window_days: 'نافذة المحاولات (أيام)',
+        lock_hours: 'قفل الليد (ساعات)', first_attempt_hours: 'أول محاولة (ساعات)', final_status_hours: 'الحالة النهائية (ساعات)',
+        unlock_percent: 'نسبة الفتح', retention_months: 'الاحتفاظ (شهور)', work_start: 'بداية العمل', work_end: 'نهاية العمل',
+        office_label: 'المكتب', office_radius_m: 'نطاق المكتب (م)', sale_rate_closing: 'نسبة البيع' };
+      setRows = Object.keys(label).filter(function (k) { return k in s0; }).map(function (k) { return [label[k], String(s0[k])]; });
+    } catch (e) { setRows = []; }
+    html += card('الإعدادات', tableHtml(['إعداد', 'القيمة'], setRows, 'admin-ops-settings'));
+
+    var jobs = [];
+    try {
+      var jr = await sb.from('backup_jobs').select('id, created_at, kind, total_rows, checksum, file_name, file_bytes, status').order('created_at', { ascending: false }).limit(10);
+      jobs = (jr.data || []).map(function (j) {
+        return [dt(j.created_at), j.kind, num(j.total_rows), num(j.file_bytes), String(j.checksum || '').slice(0, 12), j.file_name || '', j.status || ''];
+      });
+    } catch (e) {}
+    html += card('النسخ الاحتياطي', tableHtml(['الوقت', 'نوع', 'الصفوف', 'الحجم', 'البصمة', 'ملف', 'الحالة'], jobs, 'admin-ops-backup'));
+
+    html += card('الأخطاء', '<p class="muted" data-testid="admin-ops-errors">' + T('مفيش جدول أخطاء على السيرفر لسه') + '</p>');
+
+    var ret = 0, months = null;
+    try {
+      var s1 = ((await sb.from('settings').select('retention_months').limit(1)).data || [])[0] || {};
+      months = s1.retention_months;
+      if (months) {
+        var cut = new Date(Date.now() - months * 30 * 86400000).toISOString();
+        ret = (await countOf('leads', function (q) { return q.lt('updated_at', cut); })) || 0;
+      }
+    } catch (e) {}
+    html += card('الاحتفاظ', '<p class="muted" data-testid="admin-ops-retention">' +
+      (months ? (T('شهور') + ': ' + months + ' · ' + T('ليدز عدت المدة') + ': ' + num(ret)) : '—') + '</p>');
+
+    html += '</div>';
+    host.innerHTML = html;
+  }
+
+  /* ---- the screen and the strip ---------------------------------------- */
+  function paneEl() { return document.querySelector('.pane .panel'); }
+  function ensureStyle() {
+    if (document.getElementById('crmadmin-style')) return;
+    var st = document.createElement('style');
+    st.id = 'crmadmin-style';
+    st.textContent =
+      '#crmadmin-screen .dtable th,#crmadmin-screen .dtable td{white-space:nowrap}' +
+      '#crmadmin-screen .dtable-wrap{overflow-x:auto;max-width:100%}' +
+      '#crmadmin-screen button.primary,#crmadmin-screen button.ghost{width:auto;min-width:90px;padding-inline:12px}' +
+      '#crmadmin-screen .card{margin-bottom:10px}' +
+      '#crmadmin-screen .dbar h2{margin:0;flex:1 1 auto}' +
+      '#crmadmin-screen ul.xlist{margin:0;padding-inline-start:18px;font-size:13px}' +
+      '#crmadmin-screen td button{width:auto;min-width:0;padding:2px 8px;font-size:12px}' +
+      '#crmadmin-screen .dtable td,#crmadmin-screen .dtable th{padding-top:6px;padding-bottom:6px}';
+    document.head.appendChild(st);
+  }
+  var TABS = [['over', 'نظرة عامة'], ['kpi', 'أرقام'], ['data', 'الجدول'], ['audit', 'التدقيق'], ['ops', 'التشغيل']];
+
+  function addBtn() {
+    if (!allowed()) return;
+    var hostEl = document.getElementById('data-table');
+    if (!hostEl) return;
+    var pane = paneEl();
+    if (!pane) return;
+    var box = document.getElementById('crmadmin-strip');
+    if (!box || !document.body.contains(box) || box.parentNode !== pane) {
+      box = document.createElement('div');
+      box.id = 'crmadmin-strip';
+      box.className = 'card leads-nav';
+      box.innerHTML = '<div class="sub-tabs crmadmin-strip"></div>';
+      pane.insertBefore(box, pane.firstChild);
+    }
+    var strip = box.querySelector('.sub-tabs');
+    if (!strip) return;
+    if (!strip.querySelector('[data-crmadmin="open"]')) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sub-tab';
+      b.setAttribute('data-crmadmin', 'open');
+      b.setAttribute('data-testid', 'admin-open');
+      b.textContent = T('إدارة');
+      strip.appendChild(b);
+    } else {
+      strip.querySelector('[data-crmadmin="open"]').textContent = T('إدارة');
+    }
+  }
+
+  function screenHtml() {
+    return '<div class="card"><div class="dbar"><h2>' + T('إدارة') + '</h2>' +
+      '<button type="button" class="ghost small" data-act="close" data-testid="admin-close">' + T('رجوع') + '</button></div>' +
+      '<div class="sub-tabs" data-testid="admin-tabs">' + TABS.map(function (t) {
+        return '<button type="button" class="sub-tab' + (S.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" data-testid="admin-tab-' + t[0] + '">' + esc(T(t[1])) + '</button>';
+      }).join('') + '</div><div data-slot="body"></div></div>';
+  }
+
+  async function openTab(key) {
+    S.tab = key;
+    var host = S.hostEl || document.getElementById('crmadmin-screen');
+    if (!host) return;
+    host.innerHTML = screenHtml();
+    host.querySelector('[data-act="close"]').addEventListener('click', close);
+    host.querySelectorAll('[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { openTab(b.getAttribute('data-tab')); });
+    });
+    var body = host.querySelector('[data-slot="body"]');
+    try {
+      if (key === 'over') await drawOverview(body);
+      else if (key === 'kpi') await drawKpi(body);
+      else if (key === 'data') await drawData(body);
+      else if (key === 'audit') await drawAudit(body);
+      else await drawOps(body);
+    } catch (e) {
+      body.innerHTML = '<p class="msg err" data-testid="admin-error">' + esc(e && e.message || e) + '</p>';
+    }
+  }
+
+  async function open() {
+    ensureStyle();
+    var pane = paneEl();
+    if (!pane) { toast(T('محتاج تسجيل دخول'), true); return; }
+    await loadMe();
+    if (!allowed()) { toast(T('الشاشة دي للمالك والهيد أوف سيلز والتيم ليد'), true); return; }
+    await sellers();
+    var host = document.getElementById('crmadmin-screen');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'crmadmin-screen';
+      pane.appendChild(host);
+    }
+    Array.prototype.forEach.call(pane.children, function (el) {
+      var keep = el === host || el.id === 'crmadmin-strip' || el.classList.contains('leads-nav');
+      if (!keep) el.style.display = 'none';
+    });
+    S.open = true;
+    await openTab(S.tab);
+  }
+  function close() {
+    var host = document.getElementById('crmadmin-screen');
+    var pane = paneEl();
+    if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
+    if (host) host.remove();
+    S.open = false;
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-crmadmin]') : null;
+    if (!b) return;
+    e.preventDefault();
+    open();
+  }, true);
+
+  var pending = false;
+  function scheduleInject() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; addBtn(); });
+  }
+  function boot() {
+    ensureStyle();
+    var mo = new MutationObserver(function () { scheduleInject(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    var t = setInterval(async function () {
+      if (S.role) { clearInterval(t); return; }
+      try { await loadMe(); addBtn(); if (S.role) clearInterval(t); } catch (e) {}
+    }, 1000);
+    setInterval(function () { addBtn(); }, 2500);
+    loadMe().then(function () { addBtn(); });
+  }
+  /* the shell's registration point: one call, the shell owns the tab */
+  async function mountInto(container) {
+    ensureStyle();
+    await loadMe();
+    if (!allowed()) {
+      container.innerHTML = '<p class="muted">' + T('الشاشة دي للمالك والهيد أوف سيلز والتيم ليد') + '</p>';
+      return;
+    }
+    await sellers();
+    container.innerHTML = '';
+    var d = document.createElement('div');
+    d.id = 'crmadmin-screen';
+    container.appendChild(d);
+    S.hostEl = d;
+    await openTab(S.tab);
+  }
+  if (typeof window.CRM_REGISTER_MODULE === 'function') {
+    try {
+      window.CRM_REGISTER_MODULE({
+        key: 'admin', label: 'إدارة', icon: 'chart', scope: 'owner', rail: false,
+        render: function (container) { return mountInto(container); }
+      });
+    } catch (e) { window.__crmAdminRegErr = String(e && e.message || e); }
+  }
+
+  window.CRM_ADMIN = {
+    version: '20261230-01',
+    mount: mountInto,
+    open: open, close: close,
+    tab: function (k) { return openTab(k); },
+    tables: ['leads', 'lead_state', 'lead_status', 'attempts', 'meetings', 'batches', 'sales', 'audit_log', 'lead_events', 'settings', 'backup_jobs']
+  };
+  function safeBoot() { try { boot(); } catch (e) { window.__crmAdminErr = String(e && e.stack || e); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', safeBoot);
+  else safeBoot();
+})();

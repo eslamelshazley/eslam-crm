@@ -2085,7 +2085,7 @@ function drawList(hostEl, opts) {
           <div><label for="au-from-${i}">${esc(tr('من'))}</label><input id="au-from-${i}" type="date" data-testid="lead-audit-from"></div>
           <div><label for="au-to-${i}">${esc(tr('إلى'))}</label><input id="au-to-${i}" type="date" data-testid="lead-audit-to"></div>
         </div>
-        <ul class="plain audit-list" id="lead-audit-${i}" data-testid="lead-audit"></ul>
+        <ul class="plain audit-list" id="lead-audit-${i}" data-t="trail" data-testid="lead-audit"></ul>
       </fieldset>
       <fieldset class="pbox" data-testid="box" id="pbox-history-${i}" data-box="history">
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>

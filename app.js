@@ -2518,7 +2518,7 @@ function drawList(hostEl, opts) {
     if (!cb.checked) {
       const lead = sellerState.leads[i];
       const rec = !!(lead && (lead.inBatch || []).some((x) => x.outcome === 'no_answer'));
-      if (rec) { cb.checked = true; toast('مردش متسجل على العميل ده خلاص'); }
+      if (rec) { cb.checked = true; toast('مردش متسجل على العميل ده خلاص في السحبة دي', true, 'err.second_no_answer'); }
       return;
     }
     const yes = el.querySelector('.cb-yes[data-i="' + i + '"]');

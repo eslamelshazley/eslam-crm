@@ -16,66 +16,66 @@ const ROWS = [
   "code": "O-DND-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null
  },
  {
   "code": "O-DND-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "skip": "the hook names no boundary value for O-DND-01.R2",
   "setup": null
  },
  {
   "code": "O-DND-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "skip": "the hook names no refusal path for O-DND-01.R2",
   "setup": null
  },
  {
   "code": "O-DND-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null
  },
  {
   "code": "O-DND-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "skip": "the hook names no second role for O-DND-01.R2",
   "setup": null
  },
  {
   "code": "O-DND-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DND-01.R2",
   "setup": null
  },
  {
@@ -83,11 +83,11 @@ const ROWS = [
   "kind": "happy",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -95,11 +95,11 @@ const ROWS = [
   "kind": "boundary",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -107,11 +107,11 @@ const ROWS = [
   "kind": "refusal",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -119,11 +119,11 @@ const ROWS = [
   "kind": "read-back",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -131,11 +131,11 @@ const ROWS = [
   "kind": "second-role",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -143,11 +143,11 @@ const ROWS = [
   "kind": "idempotence",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -155,11 +155,11 @@ const ROWS = [
   "kind": "happy",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -167,11 +167,11 @@ const ROWS = [
   "kind": "boundary",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -179,11 +179,11 @@ const ROWS = [
   "kind": "refusal",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -191,11 +191,11 @@ const ROWS = [
   "kind": "read-back",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -203,11 +203,11 @@ const ROWS = [
   "kind": "second-role",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  },
  {
@@ -215,11 +215,11 @@ const ROWS = [
   "kind": "idempotence",
   "hook": [
    "[data-testid=dnd-row]",
-   "[data-testid=dnd-lift]"
+   "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "skip": "hook not in the build: [data-testid=dnd-row]",
   "setup": null
  }
 ] as any[];

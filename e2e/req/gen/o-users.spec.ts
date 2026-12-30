@@ -16,138 +16,138 @@ const ROWS = [
   "code": "O-USERS-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=user-new]",
+   "[data-act=new]",
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+  "skip": "hook not in the build: [data-testid=user-role]",
   "setup": null
  },
  {
   "code": "O-USERS-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=user-new]",
+   "[data-act=new]",
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+  "skip": "hook not in the build: [data-testid=user-role]",
   "setup": null
  },
  {
   "code": "O-USERS-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=user-new]",
+   "[data-act=new]",
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+  "skip": "hook not in the build: [data-testid=user-role]",
   "setup": null
  },
  {
   "code": "O-USERS-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=user-new]",
+   "[data-act=new]",
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+  "skip": "hook not in the build: [data-testid=user-role]",
   "setup": null
  },
  {
   "code": "O-USERS-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=user-new]",
+   "[data-act=new]",
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+  "skip": "hook not in the build: [data-testid=user-role]",
   "setup": null
  },
  {
   "code": "O-USERS-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=user-new]",
+   "[data-act=new]",
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+  "skip": "hook not in the build: [data-testid=user-role]",
   "setup": null
  },
  {
   "code": "O-USERS-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=user-new]"
+   "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new]",
+  "skip": "the read back is prose, not a machine-checkable read: refused; the message names the username; `profiles` count unchanged",
   "setup": null
  },
  {
   "code": "O-USERS-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=user-new]"
+   "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new]",
+  "skip": "the hook names no boundary value for O-USERS-01.R2",
   "setup": null
  },
  {
   "code": "O-USERS-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=user-new]"
+   "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new]",
+  "skip": "the hook names no refusal path for O-USERS-01.R2",
   "setup": null
  },
  {
   "code": "O-USERS-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=user-new]"
+   "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new]",
+  "skip": "the read back is prose, not a machine-checkable read: refused; the message names the username; `profiles` count unchanged",
   "setup": null
  },
  {
   "code": "O-USERS-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=user-new]"
+   "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new]",
+  "skip": "the hook names no second role for O-USERS-01.R2",
   "setup": null
  },
  {
   "code": "O-USERS-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=user-new]"
+   "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-new]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R2",
   "setup": null
  },
  {

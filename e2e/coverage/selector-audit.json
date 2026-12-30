@@ -1,10 +1,10 @@
 {
-  "app": "/tmp/app0718",
-  "app_files": 17,
+  "app": "/workspace/crm",
+  "app_files": 19,
   "ids": 492,
-  "testids": 207,
-  "classes": 491,
-  "checked": 4864,
+  "testids": 210,
+  "classes": 513,
+  "checked": 4714,
   "misses": [
     {
       "file": "helpers.ts",
@@ -25,12 +25,6 @@
       "missing": "id peek-pop"
     },
     {
-      "file": "helpers.ts",
-      "line": 440,
-      "selector": ".peek-card",
-      "missing": "class peek-card"
-    },
-    {
       "file": "playwright.config.ts",
       "line": 6,
       "selector": ".env.hos",
@@ -44,105 +38,21 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "line": 19,
-      "selector": "[data-testid=login-user]",
-      "missing": "testid login-user"
-    },
-    {
-      "file": "req/gen/a-auth.spec.ts",
-      "line": 20,
-      "selector": "[data-testid=login-pass]",
-      "missing": "testid login-pass"
-    },
-    {
-      "file": "req/gen/a-auth.spec.ts",
-      "line": 25,
-      "selector": "hook not in the build: [data-testid=login-user], [data-testid=login-pass]",
-      "missing": "testid login-user"
-    },
-    {
-      "file": "req/gen/a-auth.spec.ts",
-      "line": 25,
-      "selector": "hook not in the build: [data-testid=login-user], [data-testid=login-pass]",
-      "missing": "testid login-pass"
-    },
-    {
-      "file": "req/gen/a-auth.spec.ts",
-      "line": 102,
-      "selector": "hook not in the build: [data-testid=login-pass]",
-      "missing": "testid login-pass"
-    },
-    {
-      "file": "req/gen/a-auth.spec.ts",
-      "line": 769,
+      "line": 777,
       "selector": "#login-card",
       "missing": "id login-card"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
-      "line": 19,
-      "selector": "#search-input",
-      "missing": "id search-input"
-    },
-    {
-      "file": "req/gen/a-shell.spec.ts",
-      "line": 23,
-      "selector": "hook not in the build: #search-input",
-      "missing": "id search-input"
-    },
-    {
-      "file": "req/gen/a-shell.spec.ts",
       "line": 85,
-      "selector": "#search-results li[data-lead-id]",
-      "missing": "id search-results"
+      "selector": "#lead-search-count li[data-lead-id]",
+      "missing": "id lead-search-count"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "line": 89,
-      "selector": "hook not in the build: #search-results li[data-lead-id]",
-      "missing": "id search-results"
-    },
-    {
-      "file": "req/gen/a-shell.spec.ts",
-      "line": 152,
-      "selector": "#acct-save",
-      "missing": "id acct-save"
-    },
-    {
-      "file": "req/gen/a-shell.spec.ts",
-      "line": 156,
-      "selector": "hook not in the build: #acct-phone, #acct-save",
-      "missing": "id acct-save"
-    },
-    {
-      "file": "req/gen/a-shell.spec.ts",
-      "line": 686,
-      "selector": "#acct-email",
-      "missing": "id acct-email"
-    },
-    {
-      "file": "req/gen/a-shell.spec.ts",
-      "line": 691,
-      "selector": "hook not in the build: #acct-phone, #acct-email, #acct-save",
-      "missing": "id acct-email"
-    },
-    {
-      "file": "req/gen/a-shell.spec.ts",
-      "line": 691,
-      "selector": "hook not in the build: #acct-phone, #acct-email, #acct-save",
-      "missing": "id acct-save"
-    },
-    {
-      "file": "req/gen/a-ui.spec.ts",
-      "line": 349,
-      "selector": "[data-testid=box][data-empty=1]",
-      "missing": "attr data-empty=1"
-    },
-    {
-      "file": "req/gen/a-ui.spec.ts",
-      "line": 353,
-      "selector": "hook not in the build: [data-testid=box][data-empty=1]",
-      "missing": "attr data-empty=1"
+      "selector": "hook not in the build: #lead-search-count li[data-lead-id]",
+      "missing": "id lead-search-count"
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -254,25 +164,7 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "line": 20,
-      "selector": "[data-testid=data-count]",
-      "missing": "testid data-count"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
       "line": 24,
-      "selector": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
-      "missing": "testid data-filter"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 24,
-      "selector": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
-      "missing": "testid data-count"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 95,
       "selector": "hook not in the build: [data-testid=data-filter]",
       "missing": "testid data-filter"
     },
@@ -335,30 +227,6 @@
       "line": 371,
       "selector": "hook not in the build: [data-testid=col-pick]",
       "missing": "testid col-pick"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 631,
-      "selector": "[data-testid=data-lbl]",
-      "missing": "testid data-lbl"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 635,
-      "selector": "hook not in the build: [data-testid=data-lbl]",
-      "missing": "testid data-lbl"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 697,
-      "selector": "[data-testid=data-row]",
-      "missing": "testid data-row"
-    },
-    {
-      "file": "req/gen/o-data.spec.ts",
-      "line": 701,
-      "selector": "hook not in the build: [data-testid=data-row]",
-      "missing": "testid data-row"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -434,18 +302,6 @@
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
-      "line": 19,
-      "selector": "[data-testid=dnd-lift]",
-      "missing": "testid dnd-lift"
-    },
-    {
-      "file": "req/gen/o-dnd.spec.ts",
-      "line": 23,
-      "selector": "hook not in the build: [data-testid=dnd-lift]",
-      "missing": "testid dnd-lift"
-    },
-    {
-      "file": "req/gen/o-dnd.spec.ts",
       "line": 85,
       "selector": "[data-testid=dnd-row]",
       "missing": "testid dnd-row"
@@ -453,14 +309,8 @@
     {
       "file": "req/gen/o-dnd.spec.ts",
       "line": 90,
-      "selector": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+      "selector": "hook not in the build: [data-testid=dnd-row]",
       "missing": "testid dnd-row"
-    },
-    {
-      "file": "req/gen/o-dnd.spec.ts",
-      "line": 90,
-      "selector": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
-      "missing": "testid dnd-lift"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -470,25 +320,7 @@
     },
     {
       "file": "req/gen/o-free.spec.ts",
-      "line": 86,
-      "selector": "[data-testid=login-user]",
-      "missing": "testid login-user"
-    },
-    {
-      "file": "req/gen/o-free.spec.ts",
       "line": 90,
-      "selector": "hook not in the build: [data-testid=free-save], [data-testid=login-user]",
-      "missing": "testid free-save"
-    },
-    {
-      "file": "req/gen/o-free.spec.ts",
-      "line": 90,
-      "selector": "hook not in the build: [data-testid=free-save], [data-testid=login-user]",
-      "missing": "testid login-user"
-    },
-    {
-      "file": "req/gen/o-free.spec.ts",
-      "line": 162,
       "selector": "hook not in the build: [data-testid=free-save]",
       "missing": "testid free-save"
     },
@@ -980,12 +812,6 @@
     },
     {
       "file": "req/gen/o-users.spec.ts",
-      "line": 19,
-      "selector": "[data-testid=user-new]",
-      "missing": "testid user-new"
-    },
-    {
-      "file": "req/gen/o-users.spec.ts",
       "line": 20,
       "selector": "[data-testid=user-role]",
       "missing": "testid user-role"
@@ -993,20 +819,8 @@
     {
       "file": "req/gen/o-users.spec.ts",
       "line": 24,
-      "selector": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
-      "missing": "testid user-new"
-    },
-    {
-      "file": "req/gen/o-users.spec.ts",
-      "line": 24,
-      "selector": "hook not in the build: [data-testid=user-new], [data-testid=user-role]",
+      "selector": "hook not in the build: [data-testid=user-role]",
       "missing": "testid user-role"
-    },
-    {
-      "file": "req/gen/o-users.spec.ts",
-      "line": 95,
-      "selector": "hook not in the build: [data-testid=user-new]",
-      "missing": "testid user-new"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -1331,18 +1145,6 @@
       "line": 217,
       "selector": "[data-testid=batch-header]",
       "missing": "testid batch-header"
-    },
-    {
-      "file": "req/gen/s-pipe.spec.ts",
-      "line": 599,
-      "selector": "[data-testid=row-chip-cil]",
-      "missing": "testid row-chip-cil"
-    },
-    {
-      "file": "req/gen/s-pipe.spec.ts",
-      "line": 603,
-      "selector": "hook not in the build: [data-testid=row-chip-cil]",
-      "missing": "testid row-chip-cil"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",

@@ -119,15 +119,15 @@
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-01.R1",
-  "hook": "`#search-input`",
+  "hook": "`#lead-search`",
   "call": "`runSearch()` at 2 characters",
-  "readback": "`test_rows('leads',{name_or_phone_ilike})` count equals `#search-results li` count"
+  "readback": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count"
  },
  {
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-01.R2",
-  "hook": "`#search-results li[data-lead-id]`",
+  "hook": "`#lead-search-count li[data-lead-id]`",
   "call": "`openFromSearch(id)`",
   "readback": "`data-screen` equals the owning tab; `#det-<i>` not hidden"
  },
@@ -135,7 +135,7 @@
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-02.R1",
-  "hook": "`#acct-phone`, `#acct-email`, `#acct-save`",
+  "hook": "`#ma-phone`, `#ma-email`, `#ma-save`",
   "call": "`saveMyAccount()`",
   "readback": "`profiles.phone_e164`, `profiles.email`",
   "retired": [
@@ -147,7 +147,7 @@
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-02.R2",
-  "hook": "`#acct-phone`, `#acct-save`",
+  "hook": "`#ma-phone`, `#ma-save`",
   "call": "`saveMyAccount()` → `normalizePhone()`",
   "readback": "`profiles.phone_e164` in +20 form for every local form seeded"
  },
@@ -1959,7 +1959,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-01.R1",
-  "hook": "`[data-testid=data-filter]`, `[data-testid=data-count]`",
+  "hook": "`[data-testid=data-filter]`, `[data-testid=admin-data-count]`",
   "call": "`dataQuery()`",
   "readback": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name"
  },
@@ -2043,7 +2043,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-05.R1",
-  "hook": "`[data-testid=data-lbl]`",
+  "hook": "`[data-lblrow]`",
   "call": "`openLblPickerFor(lead)`",
   "readback": "`lead_labels` row added; the row repaints"
  },
@@ -2051,7 +2051,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-06.R1",
-  "hook": "`[data-testid=data-row]` as a team lead",
+  "hook": "`[data-row]` as a team lead",
   "call": "`dataQuery()`",
   "readback": "ids equal `test_scalar('team_leads_data',{team})` with the same filters, sort, paging and export"
  },
@@ -2224,7 +2224,7 @@
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R1",
-  "hook": "`[data-testid=dnd-row]`, `[data-testid=dnd-lift]`",
+  "hook": "`[data-testid=dnd-row]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
   "readback": "list shows reason, who blocked and when; the `suppression` row is gone after lifting",
   "retired": [
@@ -2236,7 +2236,7 @@
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R2",
-  "hook": "`[data-testid=dnd-lift]` as a seller",
+  "hook": "`[data-cilift]` as a seller",
   "call": "`liftBlock(phone)`",
   "readback": "control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands"
  },
@@ -2310,7 +2310,7 @@
   "area": "O-USERS",
   "areaTitle": "Accounts and the org chart",
   "code": "O-USERS-01.R1",
-  "hook": "`[data-testid=user-new]`, `[data-testid=user-role]`",
+  "hook": "`[data-act=new]`, `[data-testid=user-role]`",
   "call": "`invokeAdmin('create')`",
   "readback": "`profiles` row with a unique username, role and `active=true`; auth user created"
  },
@@ -2318,7 +2318,7 @@
   "area": "O-USERS",
   "areaTitle": "Accounts and the org chart",
   "code": "O-USERS-01.R2",
-  "hook": "`[data-testid=user-new]` with a taken username",
+  "hook": "`[data-act=new]` with a taken username",
   "call": "`invokeAdmin('create')`",
   "readback": "refused; the message names the username; `profiles` count unchanged"
  },
@@ -2471,7 +2471,7 @@
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-02.R3",
-  "hook": "`#acct-phone`, `#acct-email`, `#acct-save`",
+  "hook": "`#ma-phone`, `#ma-email`, `#ma-save`",
   "call": "`saveMyAccount()`",
   "readback": "A valid phone and email save and read back on the profile.",
   "from": "atomic-split",
@@ -2481,7 +2481,7 @@
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-02.R4",
-  "hook": "`#acct-phone`, `#acct-email`, `#acct-save`",
+  "hook": "`#ma-phone`, `#ma-email`, `#ma-save`",
   "call": "`saveMyAccount()`",
   "readback": "A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
   "from": "atomic-split",
@@ -3527,7 +3527,7 @@
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R3",
-  "hook": "`[data-testid=dnd-row]`, `[data-testid=dnd-lift]`",
+  "hook": "`[data-testid=dnd-row]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
   "readback": "A blocked number shows in the list with its reason, its author and its time.",
   "from": "atomic-split",
@@ -3537,7 +3537,7 @@
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R4",
-  "hook": "`[data-testid=dnd-row]`, `[data-testid=dnd-lift]`",
+  "hook": "`[data-testid=dnd-row]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
   "readback": "A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "from": "atomic-split",

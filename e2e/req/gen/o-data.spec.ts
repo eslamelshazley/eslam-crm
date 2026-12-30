@@ -17,11 +17,11 @@ const ROWS = [
   "kind": "happy",
   "hook": [
    "[data-testid=data-filter]",
-   "[data-testid=data-count]"
+   "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "skip": "hook not in the build: [data-testid=data-filter]",
   "setup": null
  },
  {
@@ -29,11 +29,11 @@ const ROWS = [
   "kind": "boundary",
   "hook": [
    "[data-testid=data-filter]",
-   "[data-testid=data-count]"
+   "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "skip": "hook not in the build: [data-testid=data-filter]",
   "setup": null
  },
  {
@@ -41,11 +41,11 @@ const ROWS = [
   "kind": "refusal",
   "hook": [
    "[data-testid=data-filter]",
-   "[data-testid=data-count]"
+   "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "skip": "hook not in the build: [data-testid=data-filter]",
   "setup": null
  },
  {
@@ -53,11 +53,11 @@ const ROWS = [
   "kind": "read-back",
   "hook": [
    "[data-testid=data-filter]",
-   "[data-testid=data-count]"
+   "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "skip": "hook not in the build: [data-testid=data-filter]",
   "setup": null
  },
  {
@@ -65,11 +65,11 @@ const ROWS = [
   "kind": "second-role",
   "hook": [
    "[data-testid=data-filter]",
-   "[data-testid=data-count]"
+   "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "skip": "hook not in the build: [data-testid=data-filter]",
   "setup": null
  },
  {
@@ -77,11 +77,11 @@ const ROWS = [
   "kind": "idempotence",
   "hook": [
    "[data-testid=data-filter]",
-   "[data-testid=data-count]"
+   "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "skip": "hook not in the build: [data-testid=data-filter]",
   "setup": null
  },
  {
@@ -628,132 +628,132 @@ const ROWS = [
   "code": "O-DATA-05.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=data-lbl]"
+   "[data-lblrow]"
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; the row repaints",
   "setup": null
  },
  {
   "code": "O-DATA-05.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=data-lbl]"
+   "[data-lblrow]"
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "skip": "the hook names no boundary value for O-DATA-05.R1",
   "setup": null
  },
  {
   "code": "O-DATA-05.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=data-lbl]"
+   "[data-lblrow]"
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "skip": "the hook names no refusal path for O-DATA-05.R1",
   "setup": null
  },
  {
   "code": "O-DATA-05.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=data-lbl]"
+   "[data-lblrow]"
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; the row repaints",
   "setup": null
  },
  {
   "code": "O-DATA-05.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=data-lbl]"
+   "[data-lblrow]"
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "skip": "the hook names no second role for O-DATA-05.R1",
   "setup": null
  },
  {
   "code": "O-DATA-05.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=data-lbl]"
+   "[data-lblrow]"
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-05.R1",
   "setup": null
  },
  {
   "code": "O-DATA-06.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=data-row]"
+   "[data-row]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-row]",
+  "skip": "named query not in the hook layer: team_leads_data",
   "setup": null
  },
  {
   "code": "O-DATA-06.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=data-row]"
+   "[data-row]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-row]",
+  "skip": "the hook names no boundary value for O-DATA-06.R1",
   "setup": null
  },
  {
   "code": "O-DATA-06.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=data-row]"
+   "[data-row]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-row]",
+  "skip": "the hook names no refusal path for O-DATA-06.R1",
   "setup": null
  },
  {
   "code": "O-DATA-06.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=data-row]"
+   "[data-row]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-row]",
+  "skip": "named query not in the hook layer: team_leads_data",
   "setup": null
  },
  {
   "code": "O-DATA-06.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=data-row]"
+   "[data-row]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-row]",
+  "skip": "the hook names no second role for O-DATA-06.R1",
   "setup": null
  },
  {
   "code": "O-DATA-06.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=data-row]"
+   "[data-row]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-06.R1",
   "setup": null
  },
  {

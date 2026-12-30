@@ -16,204 +16,212 @@ const ROWS = [
   "code": "A-SHELL-01.R1",
   "kind": "happy",
   "hook": [
-   "#search-input"
+   "#lead-search"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #search-input",
+  "skip": "hook not in the build: #lead-search",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "boundary",
   "hook": [
-   "#search-input"
+   "#lead-search"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #search-input",
+  "skip": "hook not in the build: #lead-search",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "refusal",
   "hook": [
-   "#search-input"
+   "#lead-search"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #search-input",
+  "skip": "hook not in the build: #lead-search",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "read-back",
   "hook": [
-   "#search-input"
+   "#lead-search"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #search-input",
+  "skip": "hook not in the build: #lead-search",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "second-role",
   "hook": [
-   "#search-input"
+   "#lead-search"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #search-input",
+  "skip": "hook not in the build: #lead-search",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "idempotence",
   "hook": [
-   "#search-input"
+   "#lead-search"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #search-input",
+  "skip": "hook not in the build: #lead-search",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "happy",
   "hook": [
-   "#search-results li[data-lead-id]"
+   "#lead-search-count li[data-lead-id]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "boundary",
   "hook": [
-   "#search-results li[data-lead-id]"
+   "#lead-search-count li[data-lead-id]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "refusal",
   "hook": [
-   "#search-results li[data-lead-id]"
+   "#lead-search-count li[data-lead-id]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "read-back",
   "hook": [
-   "#search-results li[data-lead-id]"
+   "#lead-search-count li[data-lead-id]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "second-role",
   "hook": [
-   "#search-results li[data-lead-id]"
+   "#lead-search-count li[data-lead-id]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "idempotence",
   "hook": [
-   "#search-results li[data-lead-id]"
+   "#lead-search-count li[data-lead-id]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #search-results li[data-lead-id]",
+  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R2",
   "kind": "happy",
   "hook": [
-   "#acct-phone",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164",
+   "raw": "`profiles.phone_e164` in +20 form for every local form seeded"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "A-SHELL-02.R2",
   "kind": "boundary",
   "hook": [
-   "#acct-phone",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "skip": "the hook names no boundary value for A-SHELL-02.R2",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R2",
   "kind": "refusal",
   "hook": [
-   "#acct-phone",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "skip": "the hook names no refusal path for A-SHELL-02.R2",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R2",
   "kind": "read-back",
   "hook": [
-   "#acct-phone",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164",
+   "raw": "`profiles.phone_e164` in +20 form for every local form seeded"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "A-SHELL-02.R2",
   "kind": "second-role",
   "hook": [
-   "#acct-phone",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "skip": "the hook names no second role for A-SHELL-02.R2",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R2",
   "kind": "idempotence",
   "hook": [
-   "#acct-phone",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-save",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R2",
   "setup": null
  },
  {
@@ -682,156 +690,156 @@ const ROWS = [
   "code": "A-SHELL-02.R3",
   "kind": "happy",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the read back is prose, not a machine-checkable read: A valid phone and email save and read back on the profile.",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R3",
   "kind": "boundary",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook names no boundary value for A-SHELL-02.R3",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R3",
   "kind": "refusal",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook names no refusal path for A-SHELL-02.R3",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R3",
   "kind": "read-back",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the read back is prose, not a machine-checkable read: A valid phone and email save and read back on the profile.",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R3",
   "kind": "second-role",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook names no second role for A-SHELL-02.R3",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R3",
   "kind": "idempotence",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R3",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R4",
   "kind": "happy",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R4",
   "kind": "boundary",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook names no boundary value for A-SHELL-02.R4",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R4",
   "kind": "refusal",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook names no refusal path for A-SHELL-02.R4",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R4",
   "kind": "read-back",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R4",
   "kind": "second-role",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook names no second role for A-SHELL-02.R4",
   "setup": null
  },
  {
   "code": "A-SHELL-02.R4",
   "kind": "idempotence",
   "hook": [
-   "#acct-phone",
-   "#acct-email",
-   "#acct-save"
+   "#ma-phone",
+   "#ma-email",
+   "#ma-save"
   ],
   "call": "`saveMyAccount()`",
   "rb": null,
-  "skip": "hook not in the build: #acct-phone, #acct-email, #acct-save",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R4",
   "setup": null
  },
  {

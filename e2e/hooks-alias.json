@@ -51,5 +51,16 @@
  "[data-testid=call-]": "[id^=\"call-\"]",
  "[data-testid=wa-]": ".lrow a[href^=\"https://wa.me/\"]",
  "[data-testid=deals-row]": "tr[data-sale]",
- "[data-testid=deal-edit]": "[data-act=\"fix\"]"
+ "[data-testid=deal-edit]": "[data-act=\"fix\"]",
+ "[data-testid=data-count]": "[data-testid=admin-data-count]",
+ "[data-testid=data-lbl]": "[data-lblrow]",
+ "[data-testid=data-row]": "[data-row]",
+ "[data-testid=user-new]": "[data-act=new]",
+ "#search-input": "#lead-search",
+ "[data-testid=search-input]": "#lead-search",
+ "[data-testid=search-results]": "#lead-search-count",
+ "[data-testid=dnd-lift]": "[data-cilift]",
+ "#acct-phone": "#ma-phone",
+ "#acct-email": "#ma-email",
+ "#acct-save": "#ma-save"
 }

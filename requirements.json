@@ -3,11 +3,11 @@
   "build": "20261230-0609",
   "generated": "2026-12-30",
   "counts": {
-    "features": 144,
+    "features": 147,
     "covered": 15,
     "partial": 13,
-    "uncovered": 116,
-    "requirements": 267,
+    "uncovered": 119,
+    "requirements": 275,
     "areas": 25,
     "modules": 8
   },
@@ -35,11 +35,11 @@
         "S-LEAD",
         "S-DEAL"
       ],
-      "subFeatures": 43,
-      "requirements": 86,
+      "subFeatures": 45,
+      "requirements": 92,
       "covered": 9,
       "partial": 10,
-      "uncovered": 24
+      "uncovered": 26
     },
     {
       "code": "H3",
@@ -50,7 +50,7 @@
         "S-NOTIF"
       ],
       "subFeatures": 11,
-      "requirements": 18,
+      "requirements": 19,
       "covered": 1,
       "partial": 1,
       "uncovered": 9
@@ -113,11 +113,11 @@
         "O-DIST",
         "O-DND"
       ],
-      "subFeatures": 11,
-      "requirements": 24,
+      "subFeatures": 12,
+      "requirements": 25,
       "covered": 0,
       "partial": 0,
-      "uncovered": 11
+      "uncovered": 12
     },
     {
       "code": "H8",
@@ -1610,6 +1610,69 @@
       "accept": "A handover to a seller at twice the team's load shows a warning and still runs when confirmed."
     },
     {
+      "id": "S-PIPE-22.R1",
+      "feature": "S-PIPE-22",
+      "featureName": "A lead with no attempt goes back into play",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Make a lead available in the general pool once a configurable period passes with no attempt on it, while it stays with its seller: one lead, still owned, carrying an «متاح في البول» flag. Never create a second copy of it.",
+      "accept": "A lead with no attempt for the period shows in the pool list with the flag and still shows in its seller's tab, and the lead count in the system does not change."
+    },
+    {
+      "id": "S-PIPE-22.R2",
+      "feature": "S-PIPE-22",
+      "featureName": "A lead with no attempt goes back into play",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep a future-interest lead with its seller when the period passes, and make it available in the general pool the same way, flag and all.",
+      "accept": "A future-interest lead with no attempt for the period stays in the seller's future-interest tab and also appears as available in the pool."
+    },
+    {
+      "id": "S-PIPE-22.R3",
+      "feature": "S-PIPE-22",
+      "featureName": "A lead with no attempt goes back into play",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "When another seller pulls a flagged lead, move the ownership to them and clear the flag, keep the original seller recorded on the lead as its source, and never let one lead be worked by two sellers at once.",
+      "accept": "A flagged lead pulled by a second seller moves to them with the flag gone, the lead still names its source seller, and the first seller's attempts stay theirs."
+    },
+    {
       "id": "S-LEAD-01.R1",
       "feature": "S-LEAD-01",
       "featureName": "Open and collapse the lead panel",
@@ -2311,8 +2374,67 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Compute each seller's commission from the sale amount and the agreed rate, and show it per seller per period.",
-      "accept": "A sale of 2,000,000 at 1% shows 20,000 for that seller in the period."
+      "must": "Compute each seller's commission from the sale amount and the percentage a team lead or above set on that deal, and show it per seller per period.",
+      "accept": "A sale of 2,000,000 at 1% shows 20,000 for that seller in the period, and only a team lead or above could set the 1%."
+    },
+    {
+      "id": "S-DEAL-02.R1",
+      "feature": "S-DEAL-02",
+      "featureName": "Closed deals and the seller share",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-DEAL",
+      "areaTitle": "Sales and commission",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Give the seller a closed-deals tab where they record the facts of a done deal: the client, the unit, the value, the date, the seller who closed it and the seller who sourced the lead; list their own deals there newest first.",
+      "accept": "A seller saves a deal with those fields, it appears at the top of their tab, and it names both the closing and the source seller."
+    },
+    {
+      "id": "S-DEAL-02.R2",
+      "feature": "S-DEAL-02",
+      "featureName": "Closed deals and the seller share",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-DEAL",
+      "areaTitle": "Sales and commission",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Let only a team lead and above set the percentage of a deal that comes to the seller; the seller sees the percentage and the amount it produces and cannot change either.",
+      "accept": "A team lead sets 1% on a 2,000,000 deal and the seller sees 20,000 read-only; a seller's attempt to change the percentage is refused."
+    },
+    {
+      "id": "S-DEAL-02.R3",
+      "feature": "S-DEAL-02",
+      "featureName": "Closed deals and the seller share",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-DEAL",
+      "areaTitle": "Sales and commission",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Compute the seller's share from the deal value and the percentage the manager set, never typed by hand, and show the share and the source seller on the deal row.",
+      "accept": "Changing 1% to 1.5% on a 2,000,000 deal moves the share from 20,000 to 30,000 with no other edit, and the row still names the source seller."
     },
     {
       "id": "S-CAL-01.R1",
@@ -2601,6 +2723,27 @@
       "currentTestFile": null,
       "must": "Give the head of sales their own event set, and never give the owner fewer events than the head of sales: the owner holds the manager set plus the owner-only events.",
       "accept": "A head of sales sees the manager set, and the owner's list contains every one of them plus batch_open."
+    },
+    {
+      "id": "S-NOTIF-03.R5",
+      "feature": "S-NOTIF-03",
+      "featureName": "Per-event notification settings",
+      "module": "H3",
+      "moduleName": "Calendar and notifications",
+      "area": "S-NOTIF",
+      "areaTitle": "Notifications and reminders",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Let the owner and the head of sales turn any event in their own set on or off from their own account settings, and keep each user's choice on their account rather than on the device.",
+      "accept": "The owner turns batch_open off and stops receiving it while the rest of their set still arrives, and the choice follows them to another device."
     },
     {
       "id": "S-NOTIF-04.R1",
@@ -4959,6 +5102,26 @@
       "currentTestFile": null,
       "must": "Show each seller's current load (owned leads, open batches, late follow-ups) before new leads are handed to them.",
       "accept": "The distribution screen shows the load next to each seller and marks the ones far above the rest."
+    },
+    {
+      "id": "O-DIST-06.R1",
+      "feature": "O-DIST-06",
+      "featureName": "The load cap",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-DIST",
+      "areaTitle": "Distribution",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Let a team lead set a load cap for the sellers in their team, and the head of sales or the owner set it for everyone: how many owned leads or open follow-ups a seller may hold. A seller at the cap takes no new lead from a handover or from automatic routing. This is a separate setting from a campaign's routing caps, and the two are never merged.",
+      "accept": "With a cap of 40 and a seller holding 40, a handover or a campaign routing to that seller is refused and says why; a team lead cannot set a cap for another team's seller; a campaign's routing caps are set separately and stay unchanged."
     },
     {
       "id": "O-DND-01.R1",

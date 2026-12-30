@@ -5,7 +5,7 @@ The CRM as 8 high-level features. Under each one are its sub-features, and under
 - Build: `20261230-0609` (the build the live app reports; the first pass was written against `0605`).
 - App: https://eslam-crm.vercel.app · walked live as `qa` (seller) and `hos` (head of sales).
 - Owner-only screens (overview, import, users, distribution, attendance) were read from the build source, not walked live, because no owner account was provided.
-- 8 high-level features, 144 sub-features in 25 areas, 267 requirements: 15 sub-features covered, 13 partial, 116 uncovered.
+- 8 high-level features, 147 sub-features in 25 areas, 275 requirements: 15 sub-features covered, 13 partial, 119 uncovered.
 
 The same requirements are in `requirements.json`, one object per requirement with its sub-feature code, its high-level feature and its acceptance condition, for writing cases from.
 
@@ -15,19 +15,19 @@ Roles: **S** seller, **T** team lead, **H** head of sales, **O** owner.
 
 Coverage: **covered** = a case asserts it; **partial** = a case touches it but not every condition; **uncovered** = no case yet.
 
-Revised on 30 December 2026 against build `20261230-0609`: the owner sent 41 proposed changes to these requirements and the other agent's four-role review named 11 gaps. Every proposal was checked against the deployed `app.js` and the live database before anything was written here. 94 requirements were added and 67 were reworded; the codes that existed keep their meaning, and the new codes are `S-PIPE-01.R3`, `S-PIPE-01.R4`, `S-PIPE-04.R2`, `S-PIPE-05.R3`, `S-PIPE-17.R2`, `S-PIPE-20`, `S-PIPE-21`, `S-LEAD-20`, `S-DEAL-01`, `A-AUTH-08`, `O-PIPE-05.R3`, `O-PIPE-07`, `O-DATA-06`, `O-KPI-03`, `O-KPI-05`, `O-AUDIT-01`, `O-DIST-03`, `O-DIST-04`, `O-DND-01`, `O-IMPORT-02.R3`, `O-IMPORT-03.R3`, `O-IMPORT-03.R4`, `O-IMPORT-05`, `O-USERS-03.R2`, `S-PIPE-05.R4`, `S-LEAD-05.R3`, `S-LEAD-15.R3`, `S-NOTIF-05.R2`, `S-RESALE-02.R3`, `S-REQ-02.R2`, `S-LABEL-01.R3`, and from the third batch `S-PIPE-03.R3`, `S-PIPE-11.R3`, `S-LEAD-13.R2`, `S-LEAD-21`, `S-NOTIF-03.R3`, `O-OVER-01.R3`, `O-OVER-01.R4`, `O-OVER-03`, `O-KPI-05.R2`, `O-KPI-06`, `O-PIPE-05.R4`, `O-DIST-03.R2`, `O-DIST-05`, `O-DATA-04.R4`, `O-AUDIT-02`, `O-AUDIT-03`, `O-AUDIT-04`, `O-AUDIT-05`, `O-OPS-01`, `O-OPS-02`, `O-OPS-03`, `O-PERF-01`, `O-PERF-02`, `O-PERF-03`, `O-PERF-04`, `O-PIPE-07.R3`, `A-AUTH-08.R2`, `A-SHELL-10`, `O-IMPORT-03.R5`, `O-IMPORT-05.R2`, `O-USERS-05`.
+Revised on 30 December 2026 against build `20261230-0609`: the owner sent 41 proposed changes to these requirements and the other agent's four-role review named 11 gaps. Every proposal was checked against the deployed `app.js` and the live database before anything was written here. 102 requirements were added and 68 were reworded; the codes that existed keep their meaning, and the new codes are `S-PIPE-01.R3`, `S-PIPE-01.R4`, `S-PIPE-04.R2`, `S-PIPE-05.R3`, `S-PIPE-17.R2`, `S-PIPE-20`, `S-PIPE-21`, `S-LEAD-20`, `S-DEAL-01`, `A-AUTH-08`, `O-PIPE-05.R3`, `O-PIPE-07`, `O-DATA-06`, `O-KPI-03`, `O-KPI-05`, `O-AUDIT-01`, `O-DIST-03`, `O-DIST-04`, `O-DND-01`, `O-IMPORT-02.R3`, `O-IMPORT-03.R3`, `O-IMPORT-03.R4`, `O-IMPORT-05`, `O-USERS-03.R2`, `S-PIPE-05.R4`, `S-LEAD-05.R3`, `S-LEAD-15.R3`, `S-NOTIF-05.R2`, `S-RESALE-02.R3`, `S-REQ-02.R2`, `S-LABEL-01.R3`, and from the third batch `S-PIPE-03.R3`, `S-PIPE-11.R3`, `S-LEAD-13.R2`, `S-LEAD-21`, `S-NOTIF-03.R3`, `O-OVER-01.R3`, `O-OVER-01.R4`, `O-OVER-03`, `O-KPI-05.R2`, `O-KPI-06`, `O-PIPE-05.R4`, `O-DIST-03.R2`, `O-DIST-05`, `O-DATA-04.R4`, `O-AUDIT-02`, `O-AUDIT-03`, `O-AUDIT-04`, `O-AUDIT-05`, `O-OPS-01`, `O-OPS-02`, `O-OPS-03`, `O-PERF-01`, `O-PERF-02`, `O-PERF-03`, `O-PERF-04`, `O-PIPE-07.R3`, `A-AUTH-08.R2`, `A-SHELL-10`, `O-IMPORT-03.R5`, `O-IMPORT-05.R2`, `O-USERS-05`.
 
 ## The 8 high-level features
 
 | | High-level feature | Sub-features | Requirements | Covered | Partial | Uncovered |
 | --- | --- | --- | --- | --- | --- | --- |
 | **H1** | Access and the shell | 18 | 28 | 5 | 0 | 13 |
-| **H2** | Working the pipeline | 43 | 86 | 9 | 10 | 24 |
-| **H3** | Calendar and notifications | 11 | 18 | 1 | 1 | 9 |
+| **H2** | Working the pipeline | 45 | 92 | 9 | 10 | 26 |
+| **H3** | Calendar and notifications | 11 | 19 | 1 | 1 | 9 |
 | **H4** | Resale and team coordination | 12 | 18 | 0 | 0 | 12 |
 | **H5** | Labels, knowledge and tools | 7 | 13 | 0 | 1 | 6 |
 | **H6** | Management views and reporting | 33 | 64 | 0 | 1 | 32 |
-| **H7** | Lead intake and distribution | 11 | 24 | 0 | 0 | 11 |
+| **H7** | Lead intake and distribution | 12 | 25 | 0 | 0 | 12 |
 | **H8** | People and attendance | 9 | 16 | 0 | 0 | 9 |
 
 ## H1 · Access and the shell
@@ -113,7 +113,7 @@ Signing in, roles, language, and the frame every screen sits in. 18 sub-features
 
 ## H2 · Working the pipeline
 
-Drawing a batch, calling a lead, recording a result, following it up. 43 sub-features, 86 requirements.
+Drawing a batch, calling a lead, recording a result, following it up. 45 sub-features, 92 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -160,6 +160,8 @@ Drawing a batch, calling a lead, recording a result, following it up. 43 sub-fea
 | رقم غلط blocks the number **(new)** | `S-LEAD-20` | S | A wrong number blocks the number the way a refusal does, so it is never pulled again. | none | none | uncovered |
 | Record a sale and a commission **(new)** | `S-DEAL-01` | S, T, H, O | A held-meeting lead can be marked sold with an amount, the unit, the date and the seller, and the seller's commission is computed from the amount and the agreed rate. Done = the sale shows on the lead and in the numbers. | none | none | uncovered |
 | Final states and how a lead comes back **(new)** | `S-LEAD-21` | S, T, H, O | The final states stay apart: «مش مهتم», «بروكر» and «رقم غلط» block the number, «جديد» and «رقم غلط» return the lead to the pool, and only a block keeps it out until a manager lifts it. | none | none | uncovered |
+| Closed deals and the seller share **(new)** | `S-DEAL-02` | S, T, H, O | A closed-deals tab where the seller records the client, the unit, the value, the date, the closing seller and the source seller; only a team lead and above set the percentage, and the share is computed from it. | none | none | uncovered |
+| A lead with no attempt goes back into play **(new)** | `S-PIPE-22` | S, T, H, O | After a configurable period with no attempt a lead is flagged «متاح في البول» while staying with its seller, future-interest leads included; another seller who pulls it takes the ownership, the flag clears, and the original seller stays on the lead as its source. | none | none | uncovered |
 
 \* `S-PIPE-01`: The existing case is skipped unless the run opts in, because a pull moves real pool leads into the account. The feature is covered only in that mode.
 
@@ -232,6 +234,9 @@ Drawing a batch, calling a lead, recording a result, following it up. 43 sub-fea
 | `S-PIPE-21.R1` | `S-PIPE-21` Manual distribution by a team lead | Let a team lead hand leads to a seller in their own team in one action, with no batch-size limit, whether or not that seller already has a batch open. | A team lead ticks leads, picks a seller in their team, and the seller has them at the next load, with or without an open batch. |
 | `S-PIPE-21.R2` | `S-PIPE-21` Manual distribution by a team lead | Put the handed leads straight into the seller's own list with no batch opened, the way a hand-added lead shows; the seller works them with the same results, they do not count toward the batch's close, and each one adds a pull. | 15 leads handed to a seller open no batch, appear in the batch tab as owned leads, are worked with the normal results, do not block the open batch's close, and each pull count goes up by one. |
 | `S-PIPE-21.R3` | `S-PIPE-21` Manual distribution by a team lead | Warn before a handover that pushes a seller far above their team's load, and do not block it. | A handover to a seller at twice the team's load shows a warning and still runs when confirmed. |
+| `S-PIPE-22.R1` | `S-PIPE-22` A lead with no attempt goes back into play | Make a lead available in the general pool once a configurable period passes with no attempt on it, while it stays with its seller: one lead, still owned, carrying an «متاح في البول» flag. Never create a second copy of it. | A lead with no attempt for the period shows in the pool list with the flag and still shows in its seller's tab, and the lead count in the system does not change. |
+| `S-PIPE-22.R2` | `S-PIPE-22` A lead with no attempt goes back into play | Keep a future-interest lead with its seller when the period passes, and make it available in the general pool the same way, flag and all. | A future-interest lead with no attempt for the period stays in the seller's future-interest tab and also appears as available in the pool. |
+| `S-PIPE-22.R3` | `S-PIPE-22` A lead with no attempt goes back into play | When another seller pulls a flagged lead, move the ownership to them and clear the flag, keep the original seller recorded on the lead as its source, and never let one lead be worked by two sellers at once. | A flagged lead pulled by a second seller moves to them with the flag gone, the lead still names its source seller, and the first seller's attempts stay theirs. |
 | `S-LEAD-01.R1` | `S-LEAD-01` Open and collapse the lead panel | Open one panel at a time and paint the boxes for the lead's stored result. | Opening a second lead closes the first and shows the second's own fields. |
 | `S-LEAD-02.R1` | `S-LEAD-02` Result: جديد | Show only the note box and the DND tick for «جديد». | Budget, payment, type, area, CIL, callback and meeting boxes are hidden. |
 | `S-LEAD-03.R1` | `S-LEAD-03` Result: مش مهتم | Show the note box only, and set is_dnc with the status name as the reason on save. | After saving, the row carries the DND chip and the lead is excluded from pulls. |
@@ -269,11 +274,14 @@ Drawing a batch, calling a lead, recording a result, following it up. 43 sub-fea
 | `S-LEAD-20.R1` | `S-LEAD-20` رقم غلط blocks the number | Block the number when the result is «رقم غلط», the same way «مش مهتم» and «بروكر» do, so a wrong number is never pulled again. | After «رقم غلط» the lead carries DND with the status as its reason and is handed to no seller. |
 | `S-LEAD-21.R1` | `S-LEAD-21` Final states and how a lead comes back | Keep the final states apart: «مش مهتم», «بروكر» and «رقم غلط» block the number, «جديد» and «رقم غلط» put the lead back in the pool, and only a block stops it coming back; a manager lifts the block to let it in again. | A not-interested lead carries DND and never comes back in a pull, a wrong number does the same, and a lead saved as جديد is pullable again. |
 | `S-DEAL-01.R1` | `S-DEAL-01` Record a sale and a commission | Record a sale on a lead after the held meeting: the amount, the unit, the date and the seller who closed it, as a result of its own next to the eight call results. | A held-meeting lead can be marked sold with an amount, and the amount shows on the lead and in the numbers. |
-| `S-DEAL-01.R2` | `S-DEAL-01` Record a sale and a commission | Compute each seller's commission from the sale amount and the agreed rate, and show it per seller per period. | A sale of 2,000,000 at 1% shows 20,000 for that seller in the period. |
+| `S-DEAL-01.R2` | `S-DEAL-01` Record a sale and a commission | Compute each seller's commission from the sale amount and the percentage a team lead or above set on that deal, and show it per seller per period. | A sale of 2,000,000 at 1% shows 20,000 for that seller in the period, and only a team lead or above could set the 1%. |
+| `S-DEAL-02.R1` | `S-DEAL-02` Closed deals and the seller share | Give the seller a closed-deals tab where they record the facts of a done deal: the client, the unit, the value, the date, the seller who closed it and the seller who sourced the lead; list their own deals there newest first. | A seller saves a deal with those fields, it appears at the top of their tab, and it names both the closing and the source seller. |
+| `S-DEAL-02.R2` | `S-DEAL-02` Closed deals and the seller share | Let only a team lead and above set the percentage of a deal that comes to the seller; the seller sees the percentage and the amount it produces and cannot change either. | A team lead sets 1% on a 2,000,000 deal and the seller sees 20,000 read-only; a seller's attempt to change the percentage is refused. |
+| `S-DEAL-02.R3` | `S-DEAL-02` Closed deals and the seller share | Compute the seller's share from the deal value and the percentage the manager set, never typed by hand, and show the share and the source seller on the deal row. | Changing 1% to 1.5% on a 2,000,000 deal moves the share from 20,000 to 30,000 with no other edit, and the row still names the source seller. |
 
 ## H3 · Calendar and notifications
 
-What is due and when, and how the app tells you about it. 11 sub-features, 18 requirements.
+What is due and when, and how the app tells you about it. 11 sub-features, 19 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -310,6 +318,7 @@ What is due and when, and how the app tells you about it. 11 sub-features, 18 re
 | `S-NOTIF-03.R2` | `S-NOTIF-03` Per-event notification settings | Save each switch immediately and revert it if the save fails. | A failed save shows an error and the switch returns to its old state. |
 | `S-NOTIF-03.R3` | `S-NOTIF-03` Per-event notification settings | Name for each event who receives it, its priority and whether it needs an action, so a manager can tell which notice demands work and which is only news. | Every event in the list carries its recipient, its priority and whether it needs an action. |
 | `S-NOTIF-03.R4` | `S-NOTIF-03` Per-event notification settings | Give the head of sales their own event set, and never give the owner fewer events than the head of sales: the owner holds the manager set plus the owner-only events. | A head of sales sees the manager set, and the owner's list contains every one of them plus batch_open. |
+| `S-NOTIF-03.R5` | `S-NOTIF-03` Per-event notification settings | Let the owner and the head of sales turn any event in their own set on or off from their own account settings, and keep each user's choice on their account rather than on the device. | The owner turns batch_open off and stops receiving it while the rest of their set still arrives, and the choice follows them to another device. |
 | `S-NOTIF-04.R1` | `S-NOTIF-04` Turn on phone notifications | Register a push subscription with the server key and save it for the user. | The screen reports the device is subscribed. |
 | `S-NOTIF-04.R2` | `S-NOTIF-04` Turn on phone notifications | Explain the unsupported-browser, denied-permission and not-configured cases instead of failing silently. | Each case shows its own message. |
 | `S-NOTIF-05.R1` | `S-NOTIF-05` Due reminders | Pop a reminder at the event time, once per event, with snooze and dismiss. | A snoozed reminder returns at the snooze time and a dismissed one does not. |
@@ -505,7 +514,7 @@ The pipeline, the numbers and the data table for managers. 33 sub-features, 64 r
 
 ## H7 · Lead intake and distribution
 
-Getting leads in and handing them to sellers. 11 sub-features, 24 requirements.
+Getting leads in and handing them to sellers. 12 sub-features, 25 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -520,6 +529,7 @@ Getting leads in and handing them to sellers. 11 sub-features, 24 requirements.
 | What a bought list produced **(new)** | `O-IMPORT-05` | H, O | Each bought list is reported against its price: leads imported, called, answered, meetings, held meetings and sales, with the cost per sale. | none | none | uncovered |
 | Reassign a seller's owned leads **(new)** | `O-DIST-03` | O | A manager picks a seller, ticks their owned leads and moves them to another seller or back to the pool in one action, so the leads of a seller who left or is away are not stranded. | none | none | uncovered |
 | Workload before handing out work **(new)** | `O-DIST-05` | T, H, O | Each seller's load (owned leads, open batches, late follow-ups) is shown before new leads are handed to them. | none | none | uncovered |
+| The load cap **(new)** | `O-DIST-06` | T, H, O | A team lead sets the load cap for their team and the head of sales or the owner for everyone; a seller at the cap takes no new lead from a handover or from automatic routing, and this cap is separate from a campaign's routing caps. | none | none | uncovered |
 
 **Requirements**
 
@@ -547,6 +557,7 @@ Getting leads in and handing them to sellers. 11 sub-features, 24 requirements.
 | `O-DIST-03.R3` | `O-DIST-03` Reassign a seller's owned leads | Set the redistribution scope by role: a team lead moves leads between sellers in their own team, the head of sales anywhere in the company, and the owner anywhere. | A team lead's target list holds their team's sellers, and a move to another team is refused. |
 | `O-DIST-04.R1` | `O-DIST-04` Manual distribution for a team lead | Let a team lead distribute leads to a seller in their team only, with the same buckets and one-action handover the owner has. | A team lead's distribution screen lists their team's sellers, and a request for another team's seller is refused. |
 | `O-DIST-05.R1` | `O-DIST-05` Workload before handing out work | Show each seller's current load (owned leads, open batches, late follow-ups) before new leads are handed to them. | The distribution screen shows the load next to each seller and marks the ones far above the rest. |
+| `O-DIST-06.R1` | `O-DIST-06` The load cap | Let a team lead set a load cap for the sellers in their team, and the head of sales or the owner set it for everyone: how many owned leads or open follow-ups a seller may hold. A seller at the cap takes no new lead from a handover or from automatic routing. This is a separate setting from a campaign's routing caps, and the two are never merged. | With a cap of 40 and a seller holding 40, a handover or a campaign routing to that seller is refused and says why; a team lead cannot set a cap for another team's seller; a campaign's routing caps are set separately and stay unchanged. |
 | `O-DND-01.R1` | `O-DND-01` Review and lift a block | Give a manager a list of blocked numbers with the reason, who blocked them and when, and let them lift a block. | A number blocked by mistake is found by its phone, its reason and its author are shown, and lifting the block puts it back in the pool. |
 | `O-DND-01.R2` | `O-DND-01` Review and lift a block | Refuse lifting a block to a seller and keep the block until a manager lifts it. | A seller has no way to lift a block, and a forced attempt is refused. |
 

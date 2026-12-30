@@ -1054,6 +1054,7 @@
           '<td dir="ltr" data-col="meetings">' + num(r.meetings) + '</td>' +
           '<td dir="ltr" data-col="held">' + num(r.held) + '</td>' +
           '<td dir="ltr" data-col="sales">' + num(r.sales) + '</td>' +
+          '<td data-col="mix" data-t="mix">' + mixText(r.mix) + '</td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>';
   }

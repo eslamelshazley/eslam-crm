@@ -5183,6 +5183,33 @@ async function drawLeadsAdminBatch(body) {
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش سحبات</p>'}
   </div>`;
+
+  /* LLD-805: the row opens the batch's leads under itself, one line each */
+  body.querySelectorAll('tr[data-ref]').forEach((row) => row.addEventListener('click', async () => {
+    const id = row.dataset.ref;
+    const next = row.nextElementSibling;
+    if (next && next.classList.contains('batch-expand')) { next.remove(); return; }
+    const det = document.createElement('tr');
+    det.className = 'batch-expand';
+    det.innerHTML = `<td colspan="8" class="muted">بيجيب ليدز السحبة…</td>`;
+    row.after(det);
+    const { data: links, error } = await sb.from('batch_leads').select('lead_id, closed_at').eq('batch_id', id);
+    if (error) { det.innerHTML = `<td colspan="8" class="msg err">${esc(error.message)}</td>`; return; }
+    const lids = (links || []).map((x) => x.lead_id);
+    let leads = [];
+    for (const part of chunkIds(lids, 100)) {
+      const { data: ls } = await sb.from('leads').select('id, full_name, phone_e164').in('id', part);
+      leads = leads.concat(ls || []);
+    }
+    const byId = new Map(leads.map((l) => [l.id, l]));
+    const closed = new Set((links || []).filter((x) => x.closed_at).map((x) => x.lead_id));
+    det.innerHTML = `<td colspan="8">${lids.length
+      ? `<ul class="plain">${lids.map((lid) => {
+        const l = byId.get(lid) || {};
+        return `<li class="item" data-lead="${esc(lid)}"><b>${esc(l.full_name || 'بدون اسم')}</b> · ${esc(l.phone_e164 || '')}${closed.has(lid) ? '' : ' · <span class="chip mini">مفتوح</span>'}</li>`;
+      }).join('')}</ul>`
+      : '<span class="muted">السحبة دي مفيش فيها ليدز</span>'}</td>`;
+  }));
 }
 
 async function drawLeadsAdminFollow(body) {

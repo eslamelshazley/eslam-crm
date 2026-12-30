@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0663";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0663">
+<script>window.CRM_BUILD="20261230-0664";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0664">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -23,6 +23,17 @@
   .status-when { font-size: 13px; opacity: .7; margin: 0; }
   .status-err { color: #FF8A92; font-size: 14px; margin: 12px 0 0; }
   .status-err.info { color: rgba(255, 255, 255, .6); }
+  .tr-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
+  .tr-btn { background: transparent; border: 1px solid rgba(255,255,255,.18); color: inherit; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+  .tr-btn.on { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
+  .tr-wrap { max-height: 420px; overflow: auto; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; }
+  .tr-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tr-table th, .tr-table td { text-align: start; padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+  .tr-table th { position: sticky; top: 0; background: rgba(20,20,24,.95); font-weight: 600; }
+  .tr-st { font-weight: 600; }
+  .tr-st.covered { color: #6BE39B; }
+  .tr-st.partial { color: #F2C14E; }
+  .tr-st.missing { color: #FF8A92; }
   @media (max-width: 620px) {
     .status-figs { grid-template-columns: repeat(2, 1fr); }
   }
@@ -53,11 +64,33 @@
       </div>
     </section>
 
+    <section class="status-block" id="trace-block">
+      <h2>Traceability</h2>
+      <div class="status-figs">
+        <div class="status-fig" id="fig-tr-total"><b>&mdash;</b><span>Requirements</span></div>
+        <div class="status-fig" id="fig-tr-hld"><b>&mdash;</b><span>Covered by the HLD</span></div>
+        <div class="status-fig" id="fig-tr-lld"><b>&mdash;</b><span>Covered by the LLD</span></div>
+      </div>
+      <p class="status-err info" id="tr-note" hidden></p>
+      <div id="tr-controls" hidden>
+        <div class="tr-filter">
+          <button type="button" class="tr-btn on" data-tr="all">All</button>
+          <button type="button" class="tr-btn" data-tr="covered">Covered</button>
+          <button type="button" class="tr-btn" data-tr="partial">Partial</button>
+          <button type="button" class="tr-btn" data-tr="missing">Missing</button>
+        </div>
+        <div class="tr-wrap"><table class="tr-table"><thead><tr>
+          <th>Requirement</th><th>HLD</th><th>LLD</th><th>Status</th>
+        </tr></thead><tbody id="tr-rows"></tbody></table></div>
+        <div id="tr-orphans"></div>
+      </div>
+    </section>
+
     <p class="status-when" id="when">Loading the last run&hellip;</p>
     <p class="status-err info" id="stale" hidden></p>
     <p class="status-err" id="err" hidden></p>
   </main>
-<script src="config.js?v=20261230-0663"></script>
+<script src="config.js?v=20261230-0664"></script>
 <script>
 (function () {
   var cfg = window.CRM_CONFIG || {};
@@ -67,6 +100,93 @@
   var OLD_COLS = 'implemented,can_run,passed,updated_at';
 
   function fail(msg) { err.hidden = false; err.textContent = msg; }
+
+  /* 0664: التتبع بيقرا traceability.json اللي بيطلع من وكيل التصميم — الصفحة
+     بتعرض اللي في الملف زي ما هو، ومابتحسبش تغطية بنفسها عشان الرقم ما يبقاش رأي. */
+  var TR_PATHS = ['e2e/traceability.json', 'traceability.json'];
+  var trData = null;
+
+  function trFig(id, v) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.querySelector('b').textContent = (v === null || v === undefined) ? '\u2014' : String(v);
+  }
+
+  function trRefs(v) {
+    if (!v) return '\u2014';
+    if (Array.isArray(v)) {
+      return v.map(function (x) { return (typeof x === 'string') ? x : (x && (x.section || x.ref || x.id)) || ''; }).filter(Boolean).join(', ') || '\u2014';
+    }
+    if (typeof v === 'object') return Object.keys(v).join(', ') || '\u2014';
+    return String(v);
+  }
+
+  function trPaint(status) {
+    if (!trData) return;
+    var rows = (trData.requirements || []).filter(function (r) {
+      if (status === 'all') return true;
+      return (r.status || '').toLowerCase() === status;
+    });
+    var body = document.getElementById('tr-rows');
+    if (!body) return;
+    body.innerHTML = rows.length ? rows.map(function (r) {
+      var st = (r.status || '').toLowerCase();
+      return '<tr><td dir="ltr">' + String(r.id || '') + '</td><td dir="ltr">' + trRefs(r.hld) + '</td><td dir="ltr">' + trRefs(r.lld) + '</td>' +
+        '<td class="tr-st ' + st + '">' + (st || '\u2014') + '</td></tr>';
+    }).join('') : '<tr><td colspan="4">Nothing in this bucket.</td></tr>';
+  }
+
+  function trLoad() {
+    var note = document.getElementById('tr-note');
+    var i = 0;
+    function tryNext() {
+      if (i >= TR_PATHS.length) {
+        if (note) { note.hidden = false; note.textContent = 'traceability.json is not published yet: the design agent has not sent it.'; }
+        return;
+      }
+      var path = TR_PATHS[i++];
+      fetch(path, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      }).then(function (data) {
+        trData = data || {};
+        var reqs = trData.requirements || [];
+        var hld = reqs.filter(function (r) { return (r.status || '').toLowerCase() !== 'missing' && trRefs(r.hld) !== '\u2014'; }).length;
+        var lld = reqs.filter(function (r) { return trRefs(r.lld) !== '\u2014'; }).length;
+        trFig('fig-tr-total', reqs.length || null);
+        trFig('fig-tr-hld', reqs.length ? hld : null);
+        trFig('fig-tr-lld', reqs.length ? lld : null);
+        var ctr = document.getElementById('tr-controls');
+        if (ctr) ctr.hidden = false;
+        trPaint('all');
+        var orphan = trData.orphan_sections || trData.orphans || [];
+        var ob = document.getElementById('tr-orphans');
+        if (ob) {
+          ob.innerHTML = orphan.length
+            ? '<p class="status-err info">Design sections with no requirement: ' + orphan.map(function (o) {
+                return (typeof o === 'string') ? o : (o.section || o.ref || '');
+              }).filter(Boolean).join(', ') + '</p>'
+            : '';
+        }
+        if (note) {
+          var pageBuild = window.CRM_BUILD || '';
+          if (trData.build && pageBuild && String(trData.build) !== String(pageBuild)) {
+            note.hidden = false;
+            note.textContent = 'التتبع ده من build ' + trData.build + '، مش من الحالى (' + pageBuild + ')';
+          } else { note.hidden = true; note.textContent = ''; }
+        }
+        document.querySelectorAll('[data-tr]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            document.querySelectorAll('[data-tr]').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on');
+            trPaint(b.getAttribute('data-tr'));
+          });
+        });
+      }).catch(function () { tryNext(); });
+    }
+    tryNext();
+  }
+  trLoad();
 
   function num(v) {
     return (v === null || v === undefined || v === '') ? null : Number(v);

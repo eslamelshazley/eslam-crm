@@ -89,6 +89,8 @@ function toastUndo(msg, label, onUndo, ms) {
   btn.type = 'button';
   btn.className = 'ghost small';
   btn.setAttribute('data-testid', 'toast-undo');
+  /* S-PIPE-06.R1: the undo is a named control, and it lives exactly as long as the window */
+  btn.setAttribute('data-act', 'undo');
   btn.textContent = label;
   box.appendChild(txt);
   box.appendChild(btn);

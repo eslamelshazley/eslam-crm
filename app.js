@@ -4128,7 +4128,7 @@ async function paintCal() {
   const todayKey = calKey(new Date());
 
   const isOwner = calState.which === 'owner';
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  const sellers = leadScopePeople();
 
   let headTitle = '';
   let bodyHtml = '';
@@ -6022,7 +6022,7 @@ async function drawLeadsAdminCampaign(body) {
 
 async function drawLongTermAdmin(body) {
   await loadStatuses();
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  const sellers = leadScopePeople();
   const filter = longTermState.seller;
   const { rows, error } = await longTermRows(filter);
   const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
@@ -8573,7 +8573,7 @@ async function drawAttendance(body) {
   const last = day ? new Date(first) : new Date(today);
   const end = new Date(last); end.setHours(23, 59, 59, 999);
 
-  const sellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
+  const sellers = leadScopePeople();
   const byId = new Map((ownerState.sellers || []).map((s) => [s.id, s]));
 
   const [{ data: cfg }, opRes] = await Promise.all([

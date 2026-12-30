@@ -65,6 +65,16 @@ const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString();
 let toastTimer;
 function toast(msg, isErr = false, code) {
   const t = $('toast');
+  /* the server raises codes now, not sentences, so a message that is only a refusal token
+     is shown as the dictionary's sentence for that code and carries the code with it */
+  const raw = String(msg == null ? '' : msg);
+  const m = /(?:^|\s)refused:([a-z_]+)\s*$/i.exec(raw);
+  if (m) {
+    code = code || 'err.' + m[1];
+    msg = (typeof window.crmTr === 'function' ? window.crmTr('err.' + m[1]) : '') || raw;
+    if (msg === 'err.' + m[1]) msg = raw;
+    isErr = true;
+  }
   /* 0688: a refusal carries the code the rules name, and the next toast clears it */
   if (code) t.dataset.code = code; else { delete t.dataset.code; }
   t.textContent = msg;
@@ -3969,12 +3979,14 @@ async function closeBatch() {
   if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
   if (error) {
-    /* 0174: close_batch carries code=close_open_leads and the blocking names in the detail,
-       and keeps its «لسه فيه» sentence byte for byte for a server without it */
+    /* 0174: the refusal is a code now - the Arabic sentence it used to carry is gone - and
+       the blocking lead names ride in the exception detail. Testing the code is the only
+       reading that survives, and the sentence the person sees comes from the dictionary. */
     const ref = refusalOf(error);
-    const open = ref.code === 'close_open_leads' || /لسه فيه/.test(ref.message);
-    toast(ref.message || 'مش عارف أقفل السحبة', true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
-    if (open) showBlockingLeads(ref.names, ref.message);
+    const open = ref.code === 'close_open_leads';
+    const text = open ? tr('فيه ليدز لسه ماتعملتش:') : (ref.message || 'مش عارف أقفل السحبة');
+    toast(text, true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
+    if (open) showBlockingLeads(ref.names, text);
     if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
     return;
   }
@@ -9765,7 +9777,7 @@ function leadAddFields(prefix) {
       if (error) {
         out.hidden = false; out.className = 'msg err';
         /* O-IMPORT-04.R1: the cap is the refusal a boss can act on, so it says so */
-        if (/over_cap|cap|الحد الأقصى|الحد الاقصى/i.test(error.message || '')) {
+        if (refusalOf(error).code === 'over_cap') {
           out.textContent = 'الموزّع وصل لحد الليدز المسموح';
           return toast('الموزّع وصل لحد الليدز المسموح', true, 'err.over_cap');
         }

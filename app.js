@@ -720,6 +720,19 @@ async function quietDraw(promise, el, restored) {
   }
 }
 
+/* 0674: crm-deals — الريكوستات والبرودكاست بقوا يترسموا من الموديول لما يكون
+   محمّل، وبيرجع للنسخة اللي في app.js لو الملف مش موجود أو وقع. نسخة واحدة
+   بس على الشاشة، مفيش اتنين. */
+function dealsReady() {
+  return !!(window.CRM_DEALS && typeof window.CRM_DEALS.render === 'function');
+}
+function dealsMount(host, sub) {
+  if (!host || !dealsReady()) return false;
+  try { if (window.CRM_DEALS.state) window.CRM_DEALS.state.tab = sub; } catch (_) {}
+  try { window.CRM_DEALS.render(host); } catch (e) { console.error('crm-deals failed:', e); return false; }
+  return true;
+}
+
 /* ---------- الهيكل: تابات على الجانب ---------- */
 
 const SELLER_TABS = [['leads', 'inbox', 'بايبلاين'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['notifs', 'bell', 'الإشعارات'], ['tools', 'bars', 'أدوات']];
@@ -1194,7 +1207,17 @@ async function loadSellerTabInner(tab, opts) {
     drawSellerView($('sv-body'));
     return;
   }
-  if (sellerState.tab === 'bcast') { await drawBroadcasts('seller'); return; }
+  if (sellerState.tab === 'bcast' || sellerState.tab === 'requests') {
+    /* 0674: الموديول أولاً، والنسخة القديمة لو الملف مش محمّل */
+    if (dealsReady()) {
+      const dsub = sellerState.tab === 'requests' ? 'req' : 'bc';
+      $('seller').innerHTML = shell(sellerState.tab, '<div id="deals-mount"></div>', 'seller');
+      bindRail((k) => loadSellerTab(k));
+      if (dealsMount($('deals-mount'), dsub)) return;
+    }
+    if (sellerState.tab === 'bcast') { await drawBroadcasts('seller'); return; }
+    await drawRequests('seller'); return;
+  }
   if (sellerState.tab === 'tools') { drawTools('seller', $('seller')); return; }
   if (sellerState.tab === 'notifs') {
     if (!(sRestored && $('seller').querySelector('#notif-body'))) {
@@ -1204,7 +1227,6 @@ async function loadSellerTabInner(tab, opts) {
     await drawNotifSettings('seller', $('notif-body'));
     return;
   }
-  if (sellerState.tab === 'requests') { await drawRequests('seller'); return; }
   if (sellerState.tab === 'labels') { await drawLabelsSeller(); return; }
   const el = sEl;
   if (!sRestored) el.innerHTML = '<div class="card"><p class="muted">بنجهز شغلك…</p></div>';
@@ -7464,8 +7486,12 @@ async function renderOwnerBody(opts) {
   if (ownerState.tab === 'campaign') return quietDraw(drawLeadsAdminCampaign(body), body, restored);
   if (ownerState.tab === 'resale') return quietDraw(drawResale('owner', body), body, restored);
   if (ownerState.tab === 'notifs') return quietDraw(drawNotifSettings('owner', body), body, restored);
-  if (ownerState.tab === 'requests') return quietDraw(drawRequests('owner', body), body, restored);
-  if (ownerState.tab === 'bcast') return quietDraw(drawBroadcasts('owner', body), body, restored);
+  /* 0674: الريكوستات والبرودكاست من crm-deals لما يكون محمّل، وإلا القديم */
+  if (ownerState.tab === 'requests' || ownerState.tab === 'bcast') {
+    if (dealsMount(body, ownerState.tab === 'requests' ? 'req' : 'bc')) return;
+    if (ownerState.tab === 'bcast') return quietDraw(drawBroadcasts('owner', body), body, restored);
+    return quietDraw(drawRequests('owner', body), body, restored);
+  }
   if (ownerState.tab === 'tools') return quietDraw(drawTools('owner', body), body, restored);
   if (ownerState.tab === 'sv') return quietDraw(drawSellerView(body), body, restored);
   if (ownerState.tab === 'attendance') {

@@ -220,7 +220,7 @@
    {
     "id": "D5",
     "title": "Assignment of a lead to a seller",
-    "body": "One operation gives a lead a seller, and every path uses it: the pull (S-PIPE-01), manual distribution by the owner or a team lead (O-DIST-02, O-DIST-04, S-PIPE-21), campaign automatic routing (O-PIPE-05.R2), reassignment (O-DIST-03) and a flagged lead taken from the pool (S-PIPE-22.R3). It sets the owner, writes the source the first time (D3), adds one to the pull count, clears the pool flag, and claims the lead inside one transaction so two paths never hand the same lead to two sellers (O-PERF-02.R1). No path sets an owner any other way."
+    "body": "One operation gives a lead a seller, and every path uses it: the pull (S-PIPE-01), manual distribution by the owner or a team lead (O-DIST-02, O-DIST-04, S-PIPE-21), campaign automatic routing (O-PIPE-05.R2), reassignment (O-DIST-03) and a flagged lead taken from the pool (S-PIPE-22.R3). It sets the owner, adds one to the pull count, clears the pool flag, and claims the lead inside one transaction so two paths never hand the same lead to two sellers (O-PERF-02.R1). No path sets an owner any other way."
    },
    {
     "id": "D6",
@@ -4818,7 +4818,7 @@
    "currentTest": null,
    "currentTestFile": null,
    "must": "Hold the one rule for the private pool's clock. The private pool is every lead a seller holds outside the general pool: one he added himself, one a result kept with him, and one handed to him. The clock starts when the lead enters the pool and restarts on activity (D2). When the period passes with no activity the lead leaves the private pool: it returns to the general pool at once, unowned, carrying the «متاح في البول» flag, and the first seller who pulls it takes it through the one assignment operation (D5). No tab is exempt, future interest included. The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value. One lead, never a second copy, and the seller who last held it stays on the lead's history: it is not written into the source field, which nobody sets automatically (D3). The clock runs from the later of the last activity and the lead's next scheduled date: a lead with a callback or a meeting booked in the future is not returned before that date, and a lead with no scheduled date falls back to its last activity.",
-   "accept": "A follow-up lead with no activity and no scheduled date returns to the pool after 14 days; one with a callback booked three weeks out stays with its seller until that callback passes; the seller who had it still reads as its source.",
+   "accept": "A follow-up lead with no activity and no scheduled date returns to the pool after 14 days; one with a callback booked three weeks out stays with its seller until that callback passes; the seller who had it still reads in the lead's history with the source field unchanged.",
    "cites": [
     "D2",
     "D3",

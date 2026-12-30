@@ -127,3 +127,5 @@ Three sub-feature descriptions that still said follow-up leads stay with the sel
 **Nothing else moved.** No existing requirement, sub-feature, wording, decision or code changed, and no alias was needed: the area is new, so no old code points into it.
 
 **Two sentences changed with it.** Both said there was no new scope, which stops being true now: the opening of `FEATURES.md` and the JSON's `what` text say the consolidation added no scope and that A-UI was added after it with his approval. `FEATURES.md` is regenerated from `requirements.json` by `render_features.py`, and `--check` is clean.
+
+- D5's source clause was removed and S-PIPE-22.R1's acceptance corrected on 30 December 2026 at the owner's instruction, so no assignment path writes the source anywhere in the document.

@@ -73,6 +73,15 @@ Settled by the owner on 30 December 2026, and now written into both files as dec
 
 No question is left open now.
 
+
+## 6. Fixes after his review
+
+1. **The source seller now locks.** D3 says it in words: nobody edits the source seller afterwards, and a correction to a sale corrects the closing seller only. `S-DEAL-02.R1` no longer lists the source seller among the editable facts.
+2. **The inactivity period has a default.** 14 days, set per team by a team lead and per seller by the head of sales or the owner, stated in `S-PIPE-22.R1` and in the sub-feature's description.
+3. **The resale roles agree.** `S-RESALE-02.R1` now says a seller saves the unit from inside the lead's «ريسيل» result and has no resale tab, and carries all four roles; the resale list stays a manager's screen. `S-RESALE-04.R1` and `S-REQ-02.R1` carry the seller too, because the unit's lister decides whatever their own role is.
+4. **Every sub-feature's role list is now derived from its requirements, not typed by hand.** The list in the sub-feature table is the union of the roles on its requirements, so it cannot contradict them again. That corrected ten: `S-PIPE-20` (all four), `S-CAL-03` (S, T), `S-RESALE-04` and `S-REQ-02` (all four), `S-BCAST-01` (T, H, O), `O-OVER-01` (T, H, O), `O-DATA-04` (T, H, O), `O-DIST-03` (T, H, O), `O-ATT-01` (H, O) and `O-DND-01` (H, O). `O-DND-01` is the one place the two differ on purpose: the screen is the head of sales' and the owner's, and `O-DND-01.R2` states the refusal for a seller and a team lead, so the footnote on that row says so.
+5. **The two files cannot disagree now.** `FEATURES.md` is generated from `requirements.json` by the same script that writes it, and the sentence about how many questions were decided is computed from the decisions and open questions in the JSON, not typed. The JSON's `what` text was rewritten the same way.
+
 ## 5. Two things worth your eye
 
 1. **The matrix changed for campaign routing, and you confirmed it.** The old matrix gave campaign routing to the owner alone while `O-PIPE-05.R2` gave it to the head of sales and the owner. The matrix now follows the requirement: head of sales and owner.

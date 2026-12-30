@@ -1,7 +1,7 @@
 {
  "build": "20261230-0609",
  "generated": "2026-12-30",
- "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. No new scope was added; four questions the owner has to decide are left open in openQuestions.",
+ "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. No new scope was added. The owner decided all 4 questions he raised (Q1, Q2, Q3, Q4) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
  "counts": {
   "features": 147,
   "requirements": 257,
@@ -209,7 +209,7 @@
    {
     "id": "D3",
     "title": "Source attribution",
-    "body": "A lead's source is fixed at first capture: the list, the vendor, the campaign label and the seller who first held it. It is never rewritten by a later pull, handover, reassignment, result change or return to the pool. When more than one campaign label is applied, the first one captured is the source campaign; a label added later is a tag and does not move the source. A sale keeps both the closing seller and the source seller. Reports credit the source, not whoever happened to hold the lead."
+    "body": "A lead's source is fixed at first capture: the list, the vendor, the campaign label and the seller who first held it. It is never rewritten by a later pull, handover, reassignment, result change or return to the pool, and nobody edits the source seller afterwards: a correction to a sale corrects the closing seller only. When more than one campaign label is applied, the first one captured is the source campaign; a label added later is a tag and does not move the source. A sale keeps both the closing seller and the source seller. Reports credit the source, not whoever happened to hold the lead."
    },
    {
     "id": "D4",
@@ -1110,7 +1110,10 @@
    "code": "S-PIPE-20",
    "name": "Attempt policy for a lead",
    "roles": [
-    "S"
+    "S",
+    "T",
+    "H",
+    "O"
    ],
    "desc": "Attempts are capped at 3 inside 3 days across every seller (D2) and the lead is held for the cooling period when it reaches the cap (D1); a no-answer lead comes back to the pool but is not handed out before its cooling ends. Done = a fourth attempt is refused and a cooling lead is offered to nobody.",
    "test": "none",
@@ -1507,7 +1510,7 @@
     "H",
     "O"
    ],
-   "desc": "After a configurable period with no attempt a lead returns to the general pool at once, the way a no-answer lead does: unowned, flagged «متاح في البول», offered to every seller, with the seller who last held it kept as its source. One lead, never a second copy, and one seller at a time. Done = the flag shows, the lead is in the pool, and the first seller to pull it holds it.",
+   "desc": "After a configurable period with no attempt, 14 days by default and set per team or per seller, a lead returns to the general pool at once, the way a no-answer lead does: unowned, flagged «متاح في البول», offered to every seller, with the seller who last held it kept as its source. One lead, never a second copy, and one seller at a time. Done = the flag shows, the lead is in the pool, and the first seller to pull it holds it.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1737,7 +1740,7 @@
     "H",
     "O"
    ],
-   "desc": "A seller or a manager saves a unit with its required fields and it takes the next code (RS-000n). No approval step sits in front of a seller. Done = the unit appears at the top of the list with its code.",
+   "desc": "A unit is saved with its required fields and takes the next code (RS-000n). A manager saves it from the resale screen; a seller reaches the same form from inside the lead's «ريسيل» result and has no resale tab of their own. The form and the code are the same for both and no approval step sits in front of either. Done = the unit appears at the top of the list with its code.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1838,6 +1841,7 @@
    "code": "S-REQ-02",
    "name": "Approve or refuse a request",
    "roles": [
+    "S",
     "T",
     "H",
     "O"
@@ -1873,7 +1877,6 @@
    "code": "S-BCAST-01",
    "name": "Send a broadcast",
    "roles": [
-    "S",
     "T",
     "H",
     "O"
@@ -2150,9 +2153,11 @@
    "code": "O-OVER-01",
    "name": "Overview screen",
    "roles": [
+    "T",
+    "H",
     "O"
    ],
-   "desc": "The owner's landing screen shows the pool size, this week's calls, the qualified count and this week's meetings, plus the newest leads, each number on its own definition and the company figure kept distinct from the seller rows.",
+   "desc": "The owner's landing screen shows the pool size, this week's calls, the qualified count and this week's meetings, plus the newest leads, each number on its own definition and the company figure kept distinct from the seller rows. A team lead reads the same roll-up for their team and the head of sales for the company.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -2245,6 +2250,7 @@
    "code": "O-DATA-04",
    "name": "CSV export",
    "roles": [
+    "T",
     "H",
     "O"
    ],
@@ -2705,6 +2711,7 @@
    "coverage": "uncovered",
    "new": true,
    "note": "",
+   "roleNote": "the list is who works this screen; a seller and a team lead are refused, as the requirement in this sub-feature states.",
    "reqCount": 2,
    "reqCovered": 0
   },
@@ -2728,6 +2735,8 @@
    "code": "O-DIST-03",
    "name": "Reassign a seller's owned leads",
    "roles": [
+    "T",
+    "H",
     "O"
    ],
    "desc": "A manager picks a seller, ticks their owned leads and moves them to another seller or back to the pool in one action, so the leads of a seller who left or is away are not stranded.",
@@ -4451,8 +4460,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Make a lead that sat with no attempt for the configurable period go back to the pool at once, the way a no-answer return does: the lead becomes unowned when the «متاح في البول» flag appears, it is offered to every seller, and the first seller who pulls it takes it through the one assignment operation (D5). One lead, never a second copy. The counter restarts on a recorded attempt only (D2), and the seller who last held it stays on the lead as its source (D3).",
-   "accept": "After the period with no attempt the lead is unowned, shows the flag and appears in the pool; the first seller to pull it holds it, and the seller who had it still reads as its source.",
+   "must": "Make a lead that sat with no attempt for the configurable period go back to the pool at once, the way a no-answer return does: the lead becomes unowned when the «متاح في البول» flag appears, it is offered to every seller, and the first seller who pulls it takes it through the one assignment operation (D5). One lead, never a second copy. The counter restarts on a recorded attempt only (D2), and the seller who last held it stays on the lead as its source (D3). The period is 14 days by default: a team lead sets it for their team and the head of sales or the owner sets it for any seller, one value per team or per seller rather than one company-wide number.",
+   "accept": "After 14 days with no attempt, or after the period set for that team, the lead is unowned, shows the flag and appears in the pool; the first seller to pull it holds it, and the seller who had it still reads as its source.",
    "cites": [
     "D2",
     "D3",
@@ -5248,8 +5257,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Give the seller a closed-deals tab that lists the sale records created by S-DEAL-01.R1, newest first, and lets the facts be edited: the client, the unit, the value, the date, the seller who closed it and the seller who sourced the lead. It is a view and edit surface over one record, not a second way to create one. The split is not editable here: it locks when the deal is saved (S-DEAL-01.R2).",
-   "accept": "A deal recorded from the lead appears here once, editing a fact changes the same record, and no control on this screen changes the split.",
+   "must": "Give the seller a closed-deals tab that lists the sale records created by S-DEAL-01.R1, newest first, and lets the facts be corrected: the client, the unit, the value, the date and the closing seller. The source seller is shown and never edited (D3): it locked when the lead was first captured, and a correction to a sale corrects the closing seller only. It is a view and edit surface over one record, not a second way to create one, and the split is not editable here either: it locks when the deal is saved (S-DEAL-01.R2).",
+   "accept": "A deal recorded from the lead appears here once, correcting the closing seller changes the same record, and no control on this screen changes the split or the source seller.",
    "cites": [
     "D3",
     "S-DEAL-01.R2"
@@ -5356,7 +5365,8 @@
    "area": "S-CAL",
    "areaTitle": "Calendar",
    "roles": [
-    "S"
+    "S",
+    "T"
    ],
    "coverage": "covered",
    "newlyAdded": null,
@@ -5729,6 +5739,7 @@
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
+    "S",
     "T",
     "H",
     "O"
@@ -5737,9 +5748,11 @@
    "newlyAdded": null,
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Save a unit with its required fields and give it the next code (RS-000n). A seller saves a unit directly, the same way a manager does; no approval step sits in front of it.",
-   "accept": "The unit appears at the top of the list with its code and no approval step.",
-   "cites": []
+   "must": "Save a unit with its required fields and give it the next code (RS-000n). A seller saves a unit from inside the lead's «ريسيل» result and has no resale tab of their own (S-RESALE-03.R1); a manager saves it from the resale screen. The form, the fields and the code are the same for both, and no approval step sits in front of either.",
+   "accept": "The unit appears at the top of the list with its code; a seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
+   "cites": [
+    "S-RESALE-03.R1"
+   ]
   },
   {
    "id": "S-RESALE-02.R2",
@@ -5817,6 +5830,7 @@
    "area": "S-RESALE",
    "areaTitle": "Resale",
    "roles": [
+    "S",
     "T",
     "H",
     "O"
@@ -5825,7 +5839,7 @@
    "newlyAdded": null,
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Show a pending request under «مستنية ردك» to whoever must decide it, and record the decision with its author and time; who decides, and that the owner's number stays hidden until then, is the request decision rule (S-REQ-02.R1).",
+   "must": "Show a pending request under «مستنية ردك» to whoever must decide it, and record the decision with its author and time; who decides, and that the owner's number stays hidden until then, is the request decision rule (S-REQ-02.R1). The lister decides whatever their own role is, so a seller who listed a unit decides requests on it.",
    "accept": "A decided request leaves the pending list, carries who decided it and when, and the requester sees the answer.",
    "cites": [
     "S-REQ-02.R1"
@@ -5906,6 +5920,7 @@
    "area": "S-REQ",
    "areaTitle": "Requests",
    "roles": [
+    "S",
     "T",
     "H",
     "O"
@@ -5914,7 +5929,7 @@
    "newlyAdded": null,
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Record the decision with its author and time and hide the buttons afterwards. Hold the one rule for who may decide: the unit's lister, or a team lead, the head of sales or the owner, and the owner's number stays hidden until a decision is made.",
+   "must": "Record the decision with its author and time and hide the buttons afterwards. Hold the one rule for who may decide: the unit's lister, whatever their own role is, or a team lead, the head of sales or the owner, and the owner's number stays hidden until a decision is made.",
    "accept": "The lister and any manager see the pending request and can decide it; a seller who is neither cannot; the number appears only after a yes.",
    "alias": [
     "S-RESALE-03.R2"
@@ -8048,9 +8063,7 @@
    "areaTitle": "Blocked numbers",
    "roles": [
     "S",
-    "T",
-    "H",
-    "O"
+    "T"
    ],
    "coverage": "uncovered",
    "newlyAdded": "2026-12-30",
@@ -8234,6 +8247,7 @@
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
+    "H",
     "O"
    ],
    "coverage": "uncovered",
@@ -8253,6 +8267,7 @@
    "area": "O-ATT",
    "areaTitle": "Attendance",
    "roles": [
+    "H",
     "O"
    ],
    "coverage": "uncovered",

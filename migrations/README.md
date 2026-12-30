@@ -3,7 +3,7 @@
 Every migration applied to the Supabase project, in the order it ran, one file each.
 Each file carries a header with the date it was applied, one line of what it does, and whether it is live or was superseded. The SQL below the header is byte-for-byte what was applied; only the header block was added.
 
-Numbering: 82 starts the second run. 68 to 81 and 86 never existed as files, so there are no placeholders for them. Where a migration was rewritten in the same session, both versions are kept and the earlier one is marked superseded; nothing is deleted, because the record of what was tried is worth keeping.
+Numbering: 82 starts the second run. 68 to 81 and 86 never existed as files, so there are no placeholders for them. (Superseded for 81 on 2026-12-30: `0081_live_baseline.sql` and `0081b_live_helper_functions.sql` now carry the pre-0082 structure and the ten role helpers, both read from the live catalogue on that date, so 81 does exist as a file and the earlier sentence no longer holds for it. The sentence is kept here so a reader can see why the number exists now.) Where a migration was rewritten in the same session, both versions are kept and the earlier one is marked superseded; nothing is deleted, because the record of what was tried is worth keeping.
 
 | # | File | Status | What it does |
 |---|------|--------|--------------|

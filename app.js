@@ -4449,7 +4449,7 @@ async function drawData(body) {
     }
     if (k === 'from') return `<input id="d-from" type="date" value="${esc(dataState.from || '')}">`;
     if (k === 'to') return `<input id="d-to" type="date" value="${esc(dataState.to || '')}">`;
-    if (k === 'q') return `<input id="d-q" type="text" placeholder="${T('اسم أو 01...')}" autocomplete="off" autocapitalize="none" value="${esc(dataState.q || '')}">`;
+    if (k === 'q') return `<input id="d-q" data-f="q" type="text" placeholder="${T('اسم أو 01...')}" autocomplete="off" autocapitalize="none" value="${esc(dataState.q || '')}">`;
     return '';
   };
 
@@ -4479,17 +4479,19 @@ async function drawData(body) {
     const box = $('d-frows');
     if (!box) return;
     const keys = dataState.filters || [];
-    box.innerHTML = keys.length
-      ? keys.map((k) => {
-        const lbl = (DATA_FILTERS.find((f) => f[0] === k) || ['', k])[1];
-        return `<div class="frow" data-fk="${k}">
+    /* O-DATA-07.R1: the search row is on screen at every step, so a profile that never
+       saved a filter still gets the box, and a term carried in from the global search is
+       visible in it. */
+    const shown = keys.includes('q') ? keys : ['q', ...keys];
+    box.innerHTML = shown.map((k) => {
+      const lbl = (DATA_FILTERS.find((f) => f[0] === k) || ['', k])[1];
+      return `<div class="frow" data-fk="${k}">
             <label>${T(lbl)}</label>
             <div class="fctl">${controlHtml(k)}</div>
             <button class="ghost small fx" type="button" data-fdel="${k}" title="${T('شيل')}">×</button>
           </div>`;
-      }).join('')
-      : `<p class="muted fhint">${T('مفيش فلاتر ظاهرة. اضغط «أضف فلتر» واختار اللي عايزه.')}</p>`;
-    keys.forEach(bindCtl);
+    }).join('') + (keys.length ? '' : `<p class="muted fhint">${T('مفيش فلاتر ظاهرة. اضغط «أضف فلتر» واختار اللي عايزه.')}</p>`);
+    shown.forEach(bindCtl);
     box.querySelectorAll('[data-fdel]').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.fdel;
       resetFilterValue(k);

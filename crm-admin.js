@@ -503,6 +503,11 @@
       poolWait: { count: poolLeads.length, oldest: Math.round(oldest * 10) / 10, neverPulled: neverPulled, neverCalled: neverCalled },
       exceptions: {
         late: lateRows, silent: silent, pastMeetings: pastMeetings.length, longOpen: longOpen.length, lockHours: lockHours,
+        /* O-OVER-03.R1: every case opens the rows behind it, the never-pulled
+           one included */
+        neverPulledRows: poolLeads.filter(function (l) { return !l.pull_count; }).slice(0, 15).map(function (l) {
+          return [l.id ? String(l.id).slice(0, 8) : '—', dt(l.pool_entered_at || l.entered_at)];
+        }),
         /* O-OVER-03.R1: five cases, each opening its rows. The two that used to
            be a count only are read here as rows, from the same query that
            already counted them. */

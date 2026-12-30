@@ -669,6 +669,10 @@
 
   async function runImport(btn, out) {
     if (V.imp.busy) return;
+    /* the same element is the refusal and the report: a run starts as the
+       report, and only the refusal turns it into [data-t="err"] */
+    out.setAttribute('data-t', 'report');
+    out.removeAttribute('data-code');
     var listName = (document.getElementById('ci-imp-name').value || '').trim();
     if (!listName) { out.hidden = false; out.className = 'msg err'; out.textContent = T('اكتب اسم اللستة الأول'); return; }
     var phoneMapped = Object.keys(V.imp.map).some(function (k) { return V.imp.map[k] === 'phone'; });

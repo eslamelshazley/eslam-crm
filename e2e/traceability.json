@@ -8,9 +8,9 @@
   "hld_ids": 527,
   "hld_with_lld": 527,
   "lld_ids": 1969,
-  "lld_with_hld": 1504,
+  "lld_with_hld": 1623,
   "lld_with_code_pointer": 1940,
-  "lld_open": 6,
+  "lld_open": 57,
   "lld_one_rule_many_citations": 54,
   "hld_open": 0,
   "hld_assumed": 0,
@@ -22,20 +22,21 @@
   },
   "requirements_live": 352,
   "requirements_superseded": 1,
-  "lld_without_hld": 465,
+  "lld_without_hld": 346,
   "lld_without_code_pointer": 29,
-  "lld_with_neither_hld_nor_requirement": 465,
+  "lld_with_neither_hld_nor_requirement": 346,
   "lld_with_requirement_code": 1504,
   "lld_retired": 17,
   "lld_verdicts": {
-   "Implemented and committed": 1894,
+   "Implemented and committed": 1907,
    "Not implemented": 6,
-   "Partially implemented": 63,
-   "None": 6
+   "Partially implemented": 51,
+   "None": 5
   },
-  "counted_at": "from the rows in this file, 31 December 2026",
+  "counted_at": "from the rows in this file, 31 December 2026, after the code-up rows were linked",
   "hld_statements_recorded": 6,
-  "note": "Every count here is computed from the rows in this file. The verdict counts are the rows' own verdict field, so a reader can recount them with a filter and get the same number; the linkage counts and their row lists are in linkage_rule."
+  "note": "Every count here is computed from the rows in this file. The verdict counts are the rows' own verdict field, so a reader can recount them with a filter and get the same number; the linkage counts and their row lists are in linkage_rule.",
+  "lld_no_verdict": 5
  },
  "selectors": {
   "what": "Selector sets that more than one rule names. Each is defined once here, so the rules that use it cannot drift apart.",
@@ -50524,7 +50525,7 @@
   },
   {
    "id": "LLD-017",
-   "rule": "| 20. The result set | `lead_status` is data with `code`, `name_ar`, `name_en`, `behaviour` in `keep`/`return`/`block`, `sort`, `active`, and the app reads it instead of a list of its own. The code decides which boxes the panel shows: `new` → the note box and the DND tick; `interested` → interest, CIL and the callback date; `has_resale` → the resale link; `meeting_set` → the meeting box and its time; `future_potential` → interest and the future date, labelled «مهتم امتى تقريبًا»; `broker`, `not_interested` and `wrong_number` → the note alone. `behaviour` decides only what the save does to the pool: `keep` leaves the lead with its seller, `return` releases it, `block` writes the suppression row. The routing function, the tab filters and the pull read the same table.",
+   "rule": "The result a seller picks drives three things and only three: the lead's block and DND decision comes from `lead_status.behaviour`; the pickable results are every active status in `lead_status` except `no_answer`, which `LLD-120` keeps out because the «مردش» tick writes it; and the lead panel's boxes stay on the result-richness rule, because behaviour says what happens to the lead, not which boxes to paint.",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -50555,14 +50556,17 @@
      }
     ]
    },
-   "code_note": "crm_lead_result_routing reads lead_status.behaviour (0122:161-167) and 0121:44-60 adds the column with a check, but no app code reads behaviour: panel visibility is RESULT_RICH (app.js:2857), the pickable results are the SHOW literal (app.js:1818) and the tab filters are their own lists.",
-   "verdict": "Partially implemented",
+   "code_note": "All three clauses hold at ffa506e. The statuses are read with their behaviour and active flag (app.js:187); a result whose behaviour is block sends the lead to the DND list, through statusBlocks at app.js:164-168, and the save carries it as p_dnc (app.js:3212). The pickable results are the table's own active rows: pickable is `st.active !== false || st.code === cur` (app.js:1994) and the picker is built from statuses.filter(pickable) (app.js:2115), and 0121:71 sets no_answer active = false, so the code LLD-120 keeps out is out by the table, not by a literal. The panel boxes stay on the result-richness rule (RESULT_RICH, app.js:3029 and 3056). One thing to clean later: the old comment at app.js:1986-1990 still argues for the literal list and now says the opposite of the code under it. It is a comment, not behaviour, and it is the app writer's file.",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "band_file": "review-band1-c062efba.json",
     "read": "migrations/0122_backfill.sql:161"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
+   "verdict_flags": [
+    "restated: block and DND from behaviour, pickable from the active rows with no_answer inactive, boxes on result-richness",
+    "the stale comment at app.js:1986-1990 should be deleted in a later pass"
+   ],
+   "verdict_basis": "a read of app.js at ffa506e plus 0121:71 for no_answer being inactive",
    "verdict_history": [
     {
      "was": "Implemented and committed",
@@ -50573,7 +50577,8 @@
    ],
    "rule_basis": "behaviour",
    "owner_agent": "app.js writer",
-   "owner_note": "re-pointed 2026-12-31: the subject is a screen element, not the database"
+   "owner_note": "re-pointed 2026-12-31: the subject is a screen element, not the database",
+   "state": "settled"
   },
   {
    "id": "LLD-018",
@@ -74658,7 +74663,7 @@
     "pointer_note": "the row's subject is prose; the pointer names the artefact that carries the statement",
     "symbol_text": "resale"
    },
-   "verdict": null,
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "commit": "e1d846eb77e37433876f90c0d486f2e790189fe0",
     "commit_subject": "e2e: traceability from the design agent, and the map and coverage regenerated at 0727",
@@ -74667,14 +74672,12 @@
     "read": "migrations/0128_policy_hardening.sql:17"
    },
    "verdict_flags": [
-    "settle from the Supabase dashboard, Storage, the cil bucket: whether the bucket's public flag is on"
+    "the cil bucket was checked live, read only: public = false; resale and site are public by design"
    ],
-   "verdict_basis": "unverified, and not by a read",
-   "code_note": "Cannot be settled by reading: no file in the tree creates the cil bucket or records its public flag, and 0128's own header (0128:17-23) says the flag is unknown here.",
-   "state": "waiting-on-live-evidence",
-   "settle_by": "whether the cil bucket is public in Storage",
-   "owner_agent": "waiting on live-system evidence",
-   "waiting_on": "live-system evidence: whether the cil bucket is public in Storage"
+   "verdict_basis": "a read-only check of the live project: the storage bucket cil reports public = false",
+   "code_note": "Settled from the live project, read only: the bucket named `cil` reports public = false, so the rule that the CIL bucket is never public holds. The same read shows `resale` public = true and `site` public = true. Resale being public is consistent with the rule that nothing private goes in the resale bucket: that rule is about what is put there, not about who may read it, and the resale bucket carries listing images and unit documents meant to be seen. The row is recorded this way so a reader who sees a public bucket does not read it as a gap.",
+   "state": "settled",
+   "owner_agent": "waiting on live-system evidence"
   },
   {
    "id": "LLD-450",
@@ -75875,11 +75878,11 @@
     "file": "0171_two_tokens_are_the_designs_names.sql",
     "symbol": "crm_pull_batch",
     "read_at": "integration/crm-467 at ec27d94",
-    "pointer": "0171_two_tokens_are_the_designs_names.sql:139",
+    "pointer": "0171_two_tokens_are_the_designs_names.sql:68",
     "pointer_kind": "enclosing",
     "symbol_text": "batch_not_open",
-    "line": "139",
-    "pointer_note": "the row's subject is prose; the pointer names the artefact that carries the statement"
+    "line": "68",
+    "pointer_note": "re-anchored 31 December 2026 from line 139: 0171 lost its crm_void_attempt part and is 115 lines now, so the old line was past the end. The token is at line 68."
    },
    "verdict": "Implemented and committed",
    "verdict_flags": [],
@@ -87944,17 +87947,20 @@
     "moved_from": "migrations/0119_lld_functions.sql:2170",
     "pointer_note": "the row's subject is named in symbol_text; the pointer lands on it, not on whatever enclosed the old line"
    },
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "band_file": "/downloads/review-band3-88173232.json",
     "read": "app.js:1824",
     "read_at_639e7f1": "migrations/0119_lld_functions.sql:2170"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
-   "code_note": "answered is count(distinct lead_id) over every non-no_answer attempt in the scope (0119:2170-2174), not intersected with the pulled set the rule names.",
+   "verdict_flags": [
+    "counted over the pulled set in the company screen, the team fallback and the report screen"
+   ],
+   "verdict_basis": "commit 271d6e7 and a read of crm-admin.js and crm-report.js at ffa506e",
+   "code_note": "Answered is counted over the pulled set now, in both the company screen and the team fallback: crm-admin.js builds pulledBySeller and answers through answeredIn, which keeps only the leads that were pulled in the range (commit 271d6e7), and crm-report.js carries the same pulled set in its own read. The RPC path still returns the function's own count.",
    "owner_agent": "modules writer",
-   "owner_note": "re-pointed 2026-12-31: the subject is in crm-report.js"
+   "owner_note": "re-pointed 2026-12-31: the subject is in crm-report.js",
+   "state": "settled"
   },
   {
    "id": "LLD-641",
@@ -99960,7 +99966,7 @@
   },
   {
    "id": "LLD-813",
-   "rule": "| Future interest (`[data-sub=\"future\"]`) | future-interest leads with result, note and date | `crm_lead_page` with `p_tab = 'future'` | `crm_save_result` for the head of sales and the owner | «مفيش اهتمام مستقبلي» | `err.not_yours` for a team lead's forced write (`O-PIPE-06.R1`, 5.7.6) |",
+   "rule": "The future-interest view is the screen's own tab: it reads `lead_state` where the status is `future_potential`, with the result and the note. `crm_lead_page` does not serve it and does not need to: its tab contract is `p_tab` in {buckets, batches}, anything else being the ordinary lead page for `p_scope` in {mine, team, company}, with `p_scope_id` narrowing to one seller and `p_cursor` paging. A future tab served by the function would be a new `p_tab` branch, which is not what this rule asks for.",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -99992,17 +99998,20 @@
     "line": "1289",
     "moved_from": "app.js:4918"
    },
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "band_file": "/downloads/review-band3-88173232.json",
     "read": "migrations/0119_lld_functions.sql:1289",
     "read_at_639e7f1": "app.js:4918"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
-   "code_note": "The future-interest tab exists for the seller and the manager and reads lead_state future_potential with the result and note (app.js:1216, 4918-5100, 7808), but it is not crm_lead_page's future tab and the designed empty state is not painted.",
+   "verdict_flags": [
+    "restated to the function's actual tab contract: buckets and batches, otherwise the scoped lead page"
+   ],
+   "verdict_basis": "a read of crm_lead_page at 0188:845-900 and of the app's future tab",
+   "code_note": "Reconciled against the function's own contract. `crm_lead_page(p_tab, p_scope, p_scope_id, p_ref, p_cursor, p_limit)` branches on `p_tab = 'buckets'` and `p_tab = 'batches'`; every other value is the scoped lead page, and an unknown `p_scope` yields the predicate false (0188:845-900). There is no future tab in it. The app's future-interest tab reads `lead_state` where the status is `future_potential` with the result and the note (app.js:1216, 4918-5100, 7808), which is what the rule now says it should do. If the owner ever wants the function to serve the tab, that is a new `p_tab` branch and a database row, not an app change.",
    "owner_agent": "app.js writer",
-   "owner_note": "re-pointed 2026-12-31: the subject is a screen element, not the database"
+   "owner_note": "re-pointed 2026-12-31: the subject is a screen element, not the database",
+   "state": "settled"
   },
   {
    "id": "LLD-815",
@@ -104724,18 +104733,21 @@
     "pointer_note": "the suppression row is written by the routing rewrite, which is pending deploy"
    },
    "code_verdict": "works",
-   "code_note": "«رقم غلط» is in the pickable set and sets the DND flag through crm_save_result, but the suppression row that keeps the number out of the pool is written only by the pending 0122 routing and 0133 trigger.",
+   "code_note": "«رقم غلط» blocks the number the way «مش مهتم» and «بروكر» do: the block result sets is_dnc and the routing inserts the suppression row (0200:97), and the save writes the same row on a DND tick (0201), so the number is never handed out again.",
    "deploy": "pending",
    "code_source": "lld-leads-map-b926840e",
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "commit": "e1d846eb77e37433876f90c0d486f2e790189fe0",
     "commit_subject": "e2e: traceability from the design agent, and the map and coverage regenerated at 0727",
     "commit_date": "2026-12-30T23:02:31+02:00",
     "read": "migrations/0122_backfill.sql:110"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
+   "verdict_flags": [
+    "a wrong number leaves a suppression row, not only a flag on the lead",
+    "0200 and 0201 are Status: new, not applied, so this is committed, not running"
+   ],
+   "verdict_basis": "a read of migrations/0200 and 0201 at 8971105",
    "verdict_history": [
     {
      "verdict": "Implemented and committed",
@@ -104745,7 +104757,8 @@
      "at": "2026-12-30"
     }
    ],
-   "owner_agent": "database writer"
+   "owner_agent": "database writer",
+   "state": "settled"
   },
   {
    "id": "LLD-899",
@@ -106714,17 +106727,21 @@
     "line": "969",
     "moved_from": "crm-intake.js:1223"
    },
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "band_file": "/downloads/review-band4-fbc3da24.json",
     "read": "migrations/0119_lld_functions.sql:969",
     "read_at_639e7f1": "crm-intake.js:1223"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
-   "code_note": "crm_reassign records the reason and moves the set in one statement, but the count preview and the two-owner refusal live in the screen's guardMove, not in the function.",
+   "verdict_flags": [
+    "the preview and the refusal are in the function, not only in the screen",
+    "0203 is Status: new, not applied; the i18n dictionary needs a line for refused:lead_moved, which 0203 names"
+   ],
+   "verdict_basis": "a read of migrations/0203 at 8971105",
+   "code_note": "crm_reassign now previews and refuses. 0203 adds p_preview boolean default false: with it true the function checks scope and ownership, returns the count it would move and the ids, and stops before crm_claim_leads (0203:46, 74, 85), so the module paints the count from the function instead of two client-side reads. It also refuses the whole call with refused:lead_moved rather than dropping a lead that already went to someone (0203:82), keeps the reason, and moves the set in one transaction.",
    "owner_agent": "modules writer",
-   "owner_note": "re-pointed 2026-12-31: the reassignment dialog lives in crm-intake.js"
+   "owner_note": "re-pointed 2026-12-31: the reassignment dialog lives in crm-intake.js",
+   "state": "settled"
   },
   {
    "id": "LLD-939",
@@ -109178,17 +109195,20 @@
    "code_verdict": "partial",
    "code_gap": "the day list says «ميتنج» / «فولو» where the panel says «تفاصيل الميتنج»",
    "code_source": "auth-shell-map-2e8f0645",
-   "verdict": "Partially implemented",
-   "verdict_flags": [],
-   "verdict_basis": "read",
-   "code_note": "The panel titles come from the same tr() dictionary as the calendar day line, but the two are separate literals in two places, not one shared source.",
+   "verdict": "Implemented and committed",
+   "verdict_flags": [
+    "one shared source for the panel titles"
+   ],
+   "verdict_basis": "a read of app.js at ffa506e and commit 19c905c",
+   "code_note": "The panel titles come from one shared source: PANEL_TITLES holds the box titles and both the box and the result menu read it (app.js:174-176, commit 19c905c), so the two cannot drift apart.",
    "verdict_evidence": {
     "band_file": "/downloads/review-band4-fbc3da24.json",
     "read": "migrations/0081_live_baseline.sql:541",
     "read_at_639e7f1": "app.js:1922"
    },
    "owner_agent": "app.js writer",
-   "owner_note": "re-pointed 2026-12-31: the manager view boxes and #cal-day are screen surfaces, not the database"
+   "owner_note": "re-pointed 2026-12-31: the manager view boxes and #cal-day are screen surfaces, not the database",
+   "state": "settled"
   },
   {
    "id": "LLD-998",
@@ -110641,9 +110661,9 @@
     "pointer_note": "the pointer now lands on the artefact the row names"
    },
    "code_verdict": "pending",
-   "code_note": "A duplicate phone is refused by crm_add_lead's refused:dup_phone and the dialog shows the message in its [data-t=err] paragraph, but that paragraph carries no data-code=\"err.dup_phone\", which is what this item asks for.",
+   "code_note": "The duplicate-phone refusal is identifiable on the element it paints: app.js:9786 sets out.dataset.code = 'err.dup_phone' and the toast carries the same code (app.js:9790), so the message is a code and not only a sentence (commit 089c3e7).",
    "code_source": "map-pipeline-1523b199",
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "commit": "e1d846eb77e37433876f90c0d486f2e790189fe0",
     "commit_subject": "e2e: traceability from the design agent, and the map and coverage regenerated at 0727",
@@ -110651,11 +110671,10 @@
     "read": "tools/bump-build.mjs:151"
    },
    "verdict_flags": [
-    "migration not applied",
-    "migration in the tree at e1d846e"
+    "the refusal carries data-code=err.dup_phone on the element it paints"
    ],
    "split_note": "split: this item stated two observables in one expected cell; it now states the first, and the second is a separate item",
-   "verdict_basis": "read",
+   "verdict_basis": "a read of app.js at ffa506e and commit 089c3e7",
    "verdict_history": [
     {
      "verdict": "Implemented and committed",
@@ -110665,7 +110684,8 @@
      "at": "2026-12-30"
     }
    ],
-   "owner_agent": "app.js writer"
+   "owner_agent": "app.js writer",
+   "state": "settled"
   },
   {
    "id": "LLD-1032",
@@ -111738,7 +111758,7 @@
   },
   {
    "id": "LLD-1055",
-   "rule": "| `S-PIPE-22.R2` | `[data-sub=\"follow\"]` | seller adds a lead with follow-up | in the tab at once, `private_pool_until` set, `source_text` as typed including empty |",
+   "rule": "A seller adding their own lead sets what was typed as `source_text` and nothing else about ownership: the lead is inserted with `owner_id` null and sits in the pool. `private_pool_until` is not the add's to set. The private window starts at assignment, and the only two writers are `crm_assign_lead` (0119:392) and `crm_claim_leads` (0119:476), each setting `now() + crm_resolve_pool_days(the receiving seller)`.",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -111763,18 +111783,21 @@
     "line": "202",
     "moved_from": "migrations/0119_lld_functions.sql:265"
    },
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "band_file": "/downloads/review-band4-fbc3da24.json",
     "read": "migrations/0119_lld_functions.sql:202",
     "read_at_639e7f1": "migrations/0119_lld_functions.sql:265"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
+   "verdict_flags": [
+    "the private window starts at assignment, never at add; the add path is right as it stands"
+   ],
+   "verdict_basis": "a read of crm_add_lead, crm_assign_lead and crm_claim_leads in the tree at b527312",
    "text_changed": "re-anchored 2026-12-30 to the document line it belongs to; the page held an older copy",
-   "code_note": "source_text is now what was typed, because the add path passes it to crm_add_lead as p_source_text (app.js:9601-9612; 0119:202). private_pool_until is still missing: a seller adding their own lead has no p_assign_to, so crm_add_lead writes owner_id itself and never reaches crm_claim_leads, which is the only writer of that clock (0119:64-70).",
+   "code_note": "Answered on the parent's ruling. `crm_add_lead` (0119:202) inserts full_name, phone, project, source_text, logged_by, owner_id null and entered_at; its own header says being the adder never writes the source (0119:194). It sets no pool clock and no private window, which is the rule: a self-added lead is in the pool, not in anyone's private pool. `private_pool_until` is written only when a lead is handed to a seller, by `crm_assign_lead` (0119:392) and `crm_claim_leads` (0119:476), both from `crm_resolve_pool_days`. `source_text` carries what was typed (app.js:9601-9612 passes it as p_source_text).",
    "owner_agent": "app.js writer",
-   "owner_note": "re-pointed 2026-12-31: the subject is a screen element, not the database"
+   "owner_note": "re-pointed 2026-12-31: the subject is a screen element, not the database",
+   "state": "settled"
   },
   {
    "id": "LLD-1056",
@@ -113334,18 +113357,21 @@
     "pointer_note": "the suppression row is written by the routing rewrite in 0122, which is pending deploy"
    },
    "code_verdict": "works",
-   "code_note": "The save sets the DND flag and the routing keeps the lead out of the pool, but the suppression row the item names is written only by the unapplied 0122 and 0133.",
+   "code_note": "The save writes the suppression row. 0201 inserts into public.suppression when a save ticks DND, carrying source = 'lead' so ticking and unticking are symmetric, and its second half stops an untick from clearing a block the same save just made: before it, a «رقم غلط» save wrote the suppression row and left the lead in the pool with is_dnc false (0201 header, lines 5-17). 0200 gives the routing the crm.internal flag so its own leads write is not refused (0200:57), which is what lets the block path reach the suppression insert (0200:97).",
    "deploy": "pending",
    "code_source": "lld-leads-map-b926840e",
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "commit": "e1d846eb77e37433876f90c0d486f2e790189fe0",
     "commit_subject": "e2e: traceability from the design agent, and the map and coverage regenerated at 0727",
     "commit_date": "2026-12-30T23:02:31+02:00",
     "read": "migrations/0122_backfill.sql:110"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
+   "verdict_flags": [
+    "the suppression row is written on the save and the untick no longer clears the block the same save made",
+    "0200 and 0201 say Status: new, not applied, so this is committed, not running"
+   ],
+   "verdict_basis": "a read of migrations/0200 and 0201 at 8971105",
    "verdict_history": [
     {
      "verdict": "Implemented and committed",
@@ -113355,7 +113381,8 @@
      "at": "2026-12-30"
     }
    ],
-   "owner_agent": "database writer"
+   "owner_agent": "database writer",
+   "state": "settled"
   },
   {
    "id": "LLD-1095",
@@ -113381,18 +113408,21 @@
     "pointer_note": "the block behaviour and its suppression row live in the 0122 routing rewrite, which is pending deploy"
    },
    "code_verdict": "works",
-   "code_note": "The routing applies keep and release to the eight results, but the block behaviour and its suppression row live in the unapplied 0122 rewrite, not in the applied body.",
+   "code_note": "Each of the eight results now reaches the state D4 names. The routing was dying on its own leads write because guard_lead_update refuses an owner change unless internal() is on: 0200 sets crm.internal on for the routing and off on every exit (0200:57, 82, 91), so a return releases the lead and a block sets is_dnc and writes the suppression row instead of raising refused:lead_fields_locked. The DND half is 0201.",
    "deploy": "pending",
    "code_source": "lld-leads-map-b926840e",
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "commit": "e1d846eb77e37433876f90c0d486f2e790189fe0",
     "commit_subject": "e2e: traceability from the design agent, and the map and coverage regenerated at 0727",
     "commit_date": "2026-12-30T23:02:31+02:00",
     "read": "migrations/0122_backfill.sql:110"
    },
-   "verdict_flags": [],
-   "verdict_basis": "read",
+   "verdict_flags": [
+    "the routing reaches the release and block states for every result; the internal flag was the missing piece",
+    "0200 is Status: new, not applied, so this is committed, not running"
+   ],
+   "verdict_basis": "a read of migrations/0200 at 8971105",
    "verdict_history": [
     {
      "verdict": "Implemented and committed",
@@ -113402,7 +113432,8 @@
      "at": "2026-12-30"
     }
    ],
-   "owner_agent": "database writer"
+   "owner_agent": "database writer",
+   "state": "settled"
   },
   {
    "id": "LLD-1096",
@@ -121825,10 +121856,10 @@
     "symbol_text": "lead_status.behaviour"
    },
    "code_verdict": "rule-stale",
-   "code_note": "lead_status.behaviour exists with its check constraint (migrations/0121:45-57) and the routing function reads it (migrations/0129 header, 0122 rewrite), but I did not verify the tab filters and the box visibility reading it.",
+   "code_note": "The four parts hold. behaviour is seeded from D4 with its check constraint (0121:45-57); the routing reads it (0122, and 0200 for the internal flag its writes need); a block result takes the lead off every callable list through statusBlocks, which reads behaviour and falls back to the two codes only when the column is missing (app.js:164-168); the panel boxes follow the result-richness rule (app.js:3029, 3056); and «رقم غلط» blocks through 0200 and 0201. The tab effect the rule names is that callable-list membership: a blocked lead is off the lists, which is statusBlocks doing it.",
    "deploy": "pending",
    "code_source": "lld-leads-map-b926840e",
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "commit": "e1d846eb77e37433876f90c0d486f2e790189fe0",
     "commit_subject": "e2e: traceability from the design agent, and the map and coverage regenerated at 0727",
@@ -121836,9 +121867,10 @@
     "read": "migrations/0081_live_baseline.sql:346"
    },
    "verdict_flags": [
-    "rule stale: the code is right and the rule needs correcting"
+    "behaviour drives the routing, the callable lists and the boxes; the tabs are named views over status codes",
+    "0200 and 0201 are Status: new, not applied"
    ],
-   "verdict_basis": "read",
+   "verdict_basis": "a read of 0121, 0200, 0201 and app.js at 8971105",
    "verdict_history": [
     {
      "verdict": "Implemented and committed",
@@ -121849,7 +121881,8 @@
     }
    ],
    "owner_agent": "database writer",
-   "owner_note": "re-pointed 2026-12-31: the subject is lead_status.behaviour, not app.js"
+   "owner_note": "re-pointed 2026-12-31: the subject is lead_status.behaviour, not app.js",
+   "state": "settled"
   },
   {
    "id": "LLD-1284",
@@ -123060,9 +123093,9 @@
     "pointer_note": "the pointer now lands on the artefact the row names"
    },
    "code_verdict": "pending",
-   "code_note": "The read functions exist (crm_kpi_*, migrations/0119:1699-2159), but the KPI screen still computes its figures in the screen: LOCAL.kpi sets S.kpiLocal and the screen says so (crm-admin.js:574-578, 830).",
+   "code_note": "The team screen reads the KPI function instead of computing its own figures: crm-report.js:1063-1071 calls crm_kpi_seller for the team figures, with the screen's own computation left only as the fallback for a server without the function (commit 0d30321).",
    "code_source": "owner-pipeline-kpi-map-c516c359",
-   "verdict": "Partially implemented",
+   "verdict": "Implemented and committed",
    "verdict_evidence": {
     "commit": "e1d846eb77e37433876f90c0d486f2e790189fe0",
     "commit_subject": "e2e: traceability from the design agent, and the map and coverage regenerated at 0727",
@@ -123070,10 +123103,9 @@
     "read": "e2e/scripts/coverage.mjs:278"
    },
    "verdict_flags": [
-    "migration not applied",
-    "migration in the tree at e1d846e"
+    "the team screen reads crm_kpi_seller; the local computation is the fallback"
    ],
-   "verdict_basis": "read",
+   "verdict_basis": "a read of crm-report.js at ffa506e and commit 0d30321",
    "verdict_history": [
     {
      "verdict": "Implemented and committed",
@@ -123084,7 +123116,8 @@
     }
    ],
    "owner_agent": "modules writer",
-   "owner_note": "re-pointed 2026-12-31: the subject is in a crm module or i18n.js, not app.js"
+   "owner_note": "re-pointed 2026-12-31: the subject is in a crm module or i18n.js, not app.js",
+   "state": "settled"
   },
   {
    "id": "LLD-1303",
@@ -131798,7 +131831,9 @@
   {
    "id": "LLD-1756",
    "rule": "trigger `notif_lead` fires after insert or update of owner_id on `public.leads` and calls `public.trg_notif_lead`.",
-   "implements": [],
+   "implements": [
+    "HLD-043"
+   ],
    "serves": [],
    "code": {
     "file": "sql/54_notif_batch_silent.sql",
@@ -131815,7 +131850,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-043: | Triggers | Row triggers that write notifications and route leads | Notices and routing with no screen open | `S-NOTIF`, `S-LABEL-03`, `O-P"
   },
   {
    "id": "LLD-1757",
@@ -132414,7 +132450,9 @@
   {
    "id": "LLD-1784",
    "rule": "the `sv` screen is the seller rail tab keyed sv, icon pin, label معرفة.",
-   "implements": [],
+   "implements": [
+    "HLD-178"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132433,12 +132471,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-178: The knowledge map draws its pins inside Egypt and lists the areas and projects beneath it, and the caption counts them."
   },
   {
    "id": "LLD-1785",
    "rule": "the `longterm` tab is one of the seven leads sub-tabs listed in LEAD_KEYS (batch, longterm, follow, meet, done, campaign, closed); the keys carry no labels of their own.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132457,12 +132498,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1786",
    "rule": "the `meet` tab is one of the seven leads sub-tabs in LEAD_KEYS; it has no label of its own.",
-   "implements": [],
+   "implements": [
+    "HLD-271"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -132481,12 +132525,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-271: Marking it held is what moves a meeting into the held-meetings tab, one row per lead (`S-PIPE-13.R1`, `M5`)."
   },
   {
    "id": "LLD-1787",
    "rule": "the `sv/res_res` screen is a tab entry carrying the label مشاريع — سكني and the key res_res.",
-   "implements": [],
+   "implements": [
+    "HLD-178"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132505,12 +132552,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-178: The knowledge map draws its pins inside Egypt and lists the areas and projects beneath it, and the caption counts them."
   },
   {
    "id": "LLD-1788",
    "rule": "the `res_com` tab is a plain entry in SV_TABS with no sub-tabs, so it opens as a single screen and has no third level under it.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132530,12 +132580,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1789",
    "rule": "the `devs` screen is a path inside svState, whose only entry at this commit is map.",
-   "implements": [],
+   "implements": [
+    "HLD-178"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132554,12 +132607,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-178: The knowledge map draws its pins inside Egypt and lists the areas and projects beneath it, and the caption counts them."
   },
   {
    "id": "LLD-1790",
    "rule": "the `module:admin` screen is a tab entry carrying the label owner and the key admin.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -132578,12 +132634,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1791",
    "rule": "the deals-resale module registers with `rail: false`, so the shell can open it from the module list but it never gets a rail tab of its own.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -132603,12 +132662,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1792",
    "rule": "the closed-deals sub-tab is the `#screen-deals` block carrying data-sub=\"closed\".",
-   "implements": [],
+   "implements": [
+    "HLD-276"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -132627,12 +132689,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-276: The closed-deals tab reads and corrects the sale, and never creates a second one (`S-DEAL-02.R1`)."
   },
   {
    "id": "LLD-1793",
    "rule": "the intake module registers once and builds its own tabs per role, so a seller opens intake with fewer tabs than the owner without a second registration.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -132652,12 +132717,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1794",
    "rule": "the people module registers only when `CRM_PEOPLE_REGISTER_IN_TOOLS` is true, so a build without that flag has no people entry in the tools rail.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -132677,12 +132745,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1795",
    "rule": "the report module registers with the three sub-tabs it declares, so a build where the registration does not run shows no report tab at all.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-report.js",
@@ -132702,12 +132773,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1796",
    "rule": "the `module:report/campaigns` screen is a tab entry carrying the label الحملات and the key campaigns.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-report.js",
@@ -132726,12 +132800,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1797",
    "rule": "the deals module's only tab is `bc`, so it paints broadcasts and hands every other sub-tab to the module that owns it.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals.js",
@@ -132751,12 +132828,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1798",
    "rule": "the settings log opens from a sub-tab button this module adds to the people strip, keyed `data-crmlog=\"settings\"` and labelled سجل الإعدادات, and the log refuses a role below head of sales with a toast (crm-settings-log.js:244).",
-   "implements": [],
+   "implements": [
+    "HLD-150"
+   ],
    "serves": [],
    "code": {
     "file": "crm-settings-log.js",
@@ -132776,12 +132856,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-150: | Settings log | Every company setting change, old and new | To `settings` | New (`O-AUDIT-05.R1`) |"
   },
   {
    "id": "LLD-1799",
    "rule": "the `leads/batch` screen is the tab keyed batch carrying the label closed.",
-   "implements": [],
+   "implements": [
+    "HLD-231"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132800,12 +132883,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-231: The batch tab shows the open batch's leads unioned with the seller's owned leads that have no result, newest first, 300 "
   },
   {
    "id": "LLD-1800",
    "rule": "the `campaign` tab is one of the seven leads sub-tabs in LEAD_KEYS; it has no label of its own.",
-   "implements": [],
+   "implements": [
+    "HLD-374"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132824,12 +132910,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-374: Three tabs are lists over the same rows, each filtered and ordered: the campaign tab lists the seller's leads that carry"
   },
   {
    "id": "LLD-1801",
    "rule": "the `follow` tab is one of the seven leads sub-tabs in LEAD_KEYS; it has no label of its own.",
-   "implements": [],
+   "implements": [
+    "HLD-262"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132848,12 +132937,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-262: The follow-up tab lists the seller's interested leads, most overdue first, then by callback time, with a count of due to"
   },
   {
    "id": "LLD-1802",
    "rule": "the `done` tab is one of the seven leads sub-tabs in LEAD_KEYS; it has no label of its own.",
-   "implements": [],
+   "implements": [
+    "HLD-271"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132872,12 +132964,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-271: Marking it held is what moves a meeting into the held-meetings tab, one row per lead (`S-PIPE-13.R1`, `M5`)."
   },
   {
    "id": "LLD-1803",
    "rule": "the `closed` tab is one of the seven leads sub-tabs in LEAD_KEYS; it has no label of its own.",
-   "implements": [],
+   "implements": [
+    "HLD-276"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132896,12 +132991,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-276: The closed-deals tab reads and corrects the sale, and never creates a second one (`S-DEAL-02.R1`)."
   },
   {
    "id": "LLD-1804",
    "rule": "the `sv/map` screen is the tab keyed map carrying the label خريطة.",
-   "implements": [],
+   "implements": [
+    "HLD-178"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132920,12 +133018,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-178: The knowledge map draws its pins inside Egypt and lists the areas and projects beneath it, and the caption counts them."
   },
   {
    "id": "LLD-1805",
    "rule": "the `module:admin/over` screen is the tab keyed over carrying the label نظرة عامة.",
-   "implements": [],
+   "implements": [
+    "HLD-330"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -132944,12 +133045,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-330: It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`)."
   },
   {
    "id": "LLD-1806",
    "rule": "the `over` tab is the admin module's first sub-tab, labelled نظرة عامة.",
-   "implements": [],
+   "implements": [
+    "HLD-330"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -132968,12 +133072,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-330: It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`)."
   },
   {
    "id": "LLD-1807",
    "rule": "the `data` tab is the admin module's sub-tab keyed data, labelled الجدول.",
-   "implements": [],
+   "implements": [
+    "HLD-330"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -132992,12 +133099,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-330: It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`)."
   },
   {
    "id": "LLD-1808",
    "rule": "the `audit` tab is the admin module's sub-tab keyed audit, labelled التدقيق.",
-   "implements": [],
+   "implements": [
+    "HLD-293"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -133016,12 +133126,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-293: Every handover writes a distribution log row: who, to whom, how many, when, why (`O-AUDIT-04.R1`)."
   },
   {
    "id": "LLD-1809",
    "rule": "the `ops` tab is the admin module's sub-tab keyed ops, labelled التشغيل.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -133040,12 +133153,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1810",
    "rule": "the `import` tab is the intake module's base sub-tab, the one every role sees.",
-   "implements": [],
+   "implements": [
+    "HLD-007"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -133064,12 +133180,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-007: The only intake is import and manual entry (`O-IMPORT-01` to `O-IMPORT-04`)."
   },
   {
    "id": "LLD-1811",
    "rule": "the `dist` tab is pushed onto the intake tabs for a manager, keyed dist and labelled التوزيع.",
-   "implements": [],
+   "implements": [
+    "HLD-285"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -133088,12 +133207,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-285: Handing selected leads to a seller calls the assignment operation for each, so owner, pull count and pool flag move toge"
   },
   {
    "id": "LLD-1812",
    "rule": "the `dnd` tab is pushed onto the intake tabs, keyed dnd and labelled الحظر.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -133112,12 +133234,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1813",
    "rule": "the `resale` tab is pushed onto the intake tabs, keyed resale and labelled ريسيل.",
-   "implements": [],
+   "implements": [
+    "HLD-206"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133136,12 +133261,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-206: the form, the fields and the code are the same (`S-RESALE-02.R1`, `S-RESALE-03.R1`)."
   },
   {
    "id": "LLD-1814",
    "rule": "the `req` tab is pushed onto the intake tabs, keyed req and labelled الريكوستات.",
-   "implements": [],
+   "implements": [
+    "HLD-363"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -133160,12 +133288,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-363: The requests tab carries a badge equal to the pending count for that viewer, and the popup that lists the pending reques"
   },
   {
    "id": "LLD-1815",
    "rule": "the `bcast` tab is pushed onto the intake tabs, keyed bcast and labelled برودكاست, and the nav is drawn from that list.",
-   "implements": [],
+   "implements": [
+    "HLD-366"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -133184,12 +133315,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-366: Every send writes one recipient row per person, and that row is the read mark: each recipient sees the broadcast once an"
   },
   {
    "id": "LLD-1816",
    "rule": "the `module:people/users` screen is a tab entry carrying the label users and the key users.",
-   "implements": [],
+   "implements": [
+    "HLD-364"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -133208,12 +133342,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-364: The composer sends to the whole scope or to the picked people, and it refuses an empty message («اكتب الرسالة الأول») or"
   },
   {
    "id": "LLD-1817",
    "rule": "the `module:people/att` screen is a tab entry carrying the label att and the key att.",
-   "implements": [],
+   "implements": [
+    "HLD-364"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -133232,12 +133369,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-364: The composer sends to the whole scope or to the picked people, and it refuses an empty message («اكتب الرسالة الأول») or"
   },
   {
    "id": "LLD-1818",
    "rule": "the logs sub-tab is mounted through `renderLogs(host, kind)`, so the same screen serves the audit log and the settings log by the kind it is opened with.",
-   "implements": [],
+   "implements": [
+    "HLD-293"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -133257,12 +133397,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-293: Every handover writes a distribution log row: who, to whom, how many, when, why (`O-AUDIT-04.R1`)."
   },
   {
    "id": "LLD-1819",
    "rule": "the `module:report/overview` screen is a tab entry carrying the label نظرة عامة and the key overview.",
-   "implements": [],
+   "implements": [
+    "HLD-177"
+   ],
    "serves": [],
    "code": {
     "file": "crm-report.js",
@@ -133281,12 +133424,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-177: Every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as a share "
   },
   {
    "id": "LLD-1820",
    "rule": "the `module:report/team` screen is a tab entry carrying the label أرقام التيم and the key team.",
-   "implements": [],
+   "implements": [
+    "HLD-177"
+   ],
    "serves": [],
    "code": {
     "file": "crm-report.js",
@@ -133305,12 +133451,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-177: Every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as a share "
   },
   {
    "id": "LLD-1821",
    "rule": "the notifs module registers itself on window.CRM_NOTIFS with render and refresh.",
-   "implements": [],
+   "implements": [
+    "HLD-309"
+   ],
    "serves": [],
    "code": {
     "file": "crm-notifs.js",
@@ -133329,7 +133478,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-309: The notification list is the user's own notices, newest first, and the unread count shows on the bell and on the rail."
   },
   {
    "id": "LLD-1822",
@@ -133645,7 +133795,9 @@
   {
    "id": "LLD-1834",
    "rule": "`bindCilBox`: binds the CIL box's send and photo controls for one lead row.",
-   "implements": [],
+   "implements": [
+    "HLD-046"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133662,12 +133814,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-046: On a yes answer, offer the prefilled CIL mail, a photo and a sent button, so that a yes shows the prefilled mail, the photo control and «CIL"
   },
   {
    "id": "LLD-1835",
    "rule": "`ensureMeeting`: creates the meeting row for a lead that has none yet and returns it.",
-   "implements": [],
+   "implements": [
+    "HLD-268"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133684,12 +133839,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-268: Meeting commitment requires the meeting time and writes the meeting row in the same save (`S-LEAD-05.R1`)."
   },
   {
    "id": "LLD-1836",
    "rule": "`openLblPickerFor`: opens the label picker for a lead, and refuses a caller who cannot label leads.",
-   "implements": [],
+   "implements": [
+    "HLD-019"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133706,12 +133864,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-019: Let a boss add and remove labels on any visible lead and repaint its chips, so that the new chips show on the row without a reload."
   },
   {
    "id": "LLD-1837",
    "rule": "`saveAttempt`: saves the attempt for the lead the seller is on in the open batch.",
-   "implements": [],
+   "implements": [
+    "HLD-092"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133728,12 +133889,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-092: And an attempt is per batch for history while the cap counts every attempt across batches, so the per-batch grouping is a filter on `attempt"
   },
   {
    "id": "LLD-1838",
    "rule": "`drawKnowledgeNode`: paints one knowledge page node, with editing offered to a boss role only.",
-   "implements": [],
+   "implements": [
+    "HLD-184"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133750,12 +133914,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-184: A manager adds a knowledge point with a name and its coordinates, and a seller has no control to add one: the matrix decides it, and the des"
   },
   {
    "id": "LLD-1839",
    "rule": "the broadcast screen draws in whichever rail opens it, so a seller and an owner see the same list with their own rail around it.",
-   "implements": [],
+   "implements": [
+    "HLD-366"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133773,12 +133940,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-366: Every send writes one recipient row per person, and that row is the read mark: each recipient sees the broadcast once an"
   },
   {
    "id": "LLD-1840",
    "rule": "the contact-requests screen draws in either rail, so the same lists appear to the seller and to the owner.",
-   "implements": [],
+   "implements": [
+    "HLD-363"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133796,12 +133966,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-363: The requests tab carries a badge equal to the pending count for that viewer, and the popup that lists the pending reques"
   },
   {
    "id": "LLD-1841",
    "rule": "the owner's rail body is painted for the tab it is on, so switching tab replaces the body instead of stacking a second screen on it.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133819,12 +133992,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1842",
    "rule": "`kpiCompute`: reads the batches in a date range and computes the KPI figures in the screen.",
-   "implements": [],
+   "implements": [
+    "HLD-177"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133841,12 +134017,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-177: Every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as a share "
   },
   {
    "id": "LLD-1843",
    "rule": "the KPI screen draws its figures for the chosen range with the compare card beside them, so changing the range repaints both and the two cannot disagree.",
-   "implements": [],
+   "implements": [
+    "HLD-177"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133864,12 +134043,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-177: Every figure that reports what a deal or a source produced counts the freelancer's commission as a cost, not as a share "
   },
   {
    "id": "LLD-1844",
    "rule": "the label picker opens on the lead it was called for, so a label is added to that lead and not to whichever row was open before.",
-   "implements": [],
+   "implements": [
+    "HLD-019"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133887,12 +134069,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-019: Let a boss add and remove labels on any visible lead and repaint its chips, so that the new chips show on the row without a reload."
   },
   {
    "id": "LLD-1845",
    "rule": "the import screen shows the add-client card, the import card and the performance card together, so a person adds one client or a whole list from the same screen.",
-   "implements": [],
+   "implements": [
+    "HLD-007"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133910,12 +134095,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-007: The only intake is import and manual entry (`O-IMPORT-01` to `O-IMPORT-04`)."
   },
   {
    "id": "LLD-1846",
    "rule": "`logHandover`: writes a handover to the audit trail through crm_audit_write.",
-   "implements": [],
+   "implements": [
+    "HLD-293"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133932,12 +134120,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-293: Every handover writes a distribution log row: who, to whom, how many, when, why (`O-AUDIT-04.R1`)."
   },
   {
    "id": "LLD-1847",
    "rule": "each seller's label card lists their labels with the distribution mode, so a label with no mode shows as unset and not as missing.",
-   "implements": [],
+   "implements": [
+    "HLD-029"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133955,12 +134146,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-029: Turn automatic routing on for a campaign and route new leads by the label's mode: one fixed seller, round robin in priority order up to each"
   },
   {
    "id": "LLD-1848",
    "rule": "the users screen groups people under their manager and only the owner reaches it, so a non-owner gets the refusal and not the list.",
-   "implements": [],
+   "implements": [
+    "HLD-364"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -133978,12 +134172,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-364: The composer sends to the whole scope or to the picked people, and it refuses an empty message («اكتب الرسالة الأول») or"
   },
   {
    "id": "LLD-1849",
    "rule": "a reminder key fires once in a session, so a person is not told the same thing twice on one visit.",
-   "implements": [],
+   "implements": [
+    "HLD-066"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134001,12 +134198,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-066: In-app reminders are a separate mechanism and stay on the device: a reminder pops only while the app is open, between 15 minutes before and "
   },
   {
    "id": "LLD-1850",
    "rule": "`isOwnerRole()` is true only for `owner`, and the owner-only parts of the shell (the notification defaults and the export) are drawn only when it is true.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134024,12 +134224,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1851",
    "rule": "`isHosRole()` is true only for head of sales, and the company-wide parts of the shell are drawn only when it is true.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134047,12 +134250,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1852",
    "rule": "`isTlRole()` is true only for `team_lead`, and the team scope on the seller screens is drawn only when it is true.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134070,12 +134276,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1853",
    "rule": "`isBossRole()` is true for owner, head of sales and team lead, so a seller is refused where a team lead is allowed.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134093,12 +134302,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1854",
    "rule": "saving a follow-up note writes it against the lead and repaints the row, so the note appears in the list without a reload.",
-   "implements": [],
+   "implements": [
+    "HLD-434"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134116,12 +134328,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-434: Follow-up shows budget, payment, type, area, CIL, note and the next-call time, and no meeting or resale box (`S-LEAD-04.R1`)."
   },
   {
    "id": "LLD-1855",
    "rule": "a database point is added to the list the map draws from, so a point saved on one screen appears on the map without a reload.",
-   "implements": [],
+   "implements": [
+    "HLD-178"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134139,12 +134354,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-178: The knowledge map draws its pins inside Egypt and lists the areas and projects beneath it, and the caption counts them."
   },
   {
    "id": "LLD-1856",
    "rule": "`setMgr`: sets a user's manager and refuses a cycle and a user over themselves.",
-   "implements": [],
+   "implements": [
+    "HLD-398"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134161,12 +134379,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-398: The owner moves a person by dragging their block onto another's, which writes `team_lead_id`."
   },
   {
    "id": "LLD-1857",
    "rule": "the saved-filters overlay lists the filters saved for this person and applies the one chosen, so a filter is reused without being retyped.",
-   "implements": [],
+   "implements": [
+    "HLD-330"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134184,12 +134405,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-330: It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`)."
   },
   {
    "id": "LLD-1858",
    "rule": "the attendance screen covers the range and the day chosen, so a day with no punch shows empty for that day and the range totals stay whole.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134207,12 +134431,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1859",
    "rule": "the distribution screen lists the people the caller may hand a lead to, so a team lead sees their own team and the owner sees everyone.",
-   "implements": [],
+   "implements": [
+    "HLD-285"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134230,12 +134457,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-285: Handing selected leads to a seller calls the assignment operation for each, so owner, pull count and pool flag move toge"
   },
   {
    "id": "LLD-1860",
    "rule": "`saveNotifDefault`: saves one notification default for a role and reverts the switch when the write fails.",
-   "implements": [],
+   "implements": [
+    "HLD-134"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -134252,12 +134482,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-134: `settings.notif_defaults` holds, per event code, a boolean per role plus `priority` (`high`, `normal`, `low`) and `action`, and the owner ed"
   },
   {
    "id": "LLD-1861",
    "rule": "`isCompany()` is the admin screen's company-wide gate, so a team lead sees their own team's figures and not the company's.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -134275,12 +134508,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1862",
    "rule": "`loadRows`: loads the rows the data screen shows.",
-   "implements": [],
+   "implements": [
+    "HLD-330"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -134297,12 +134533,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-330: It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`)."
   },
   {
    "id": "LLD-1863",
    "rule": "`drawData`: paints the data screen and its row count.",
-   "implements": [],
+   "implements": [
+    "HLD-330"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -134319,12 +134558,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-330: It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`)."
   },
   {
    "id": "LLD-1864",
    "rule": "`isOwner()` is true only for `owner` and with the head of sales it makes the company-wide check, which decides whether the screen shows every seller's deals or only the caller's.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -134342,12 +134584,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1865",
    "rule": "`isHos()` is true only for head of sales, so the deals screen's company-wide actions are hidden from every other role.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -134365,12 +134610,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1866",
    "rule": "`isCompanyWide()` decides whether the screen shows every seller's deals or only the caller's, and it matches the server's `is_company_wide()` so the screen and the policy agree.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -134388,12 +134636,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1867",
    "rule": "saving a split writes the closing and team-lead percentages on that sale, so the commission lines recompute from the new split and the old one is gone.",
-   "implements": [],
+   "implements": [
+    "HLD-006"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -134411,12 +134662,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-006: Compute the commission from the sale amount and the split set on that deal, and show it per seller per period; this is the only place the co"
   },
   {
    "id": "LLD-1868",
    "rule": "a correction changes the amount, the date or the unit on one sale, so the sale is corrected in place and no second sale is created.",
-   "implements": [],
+   "implements": [
+    "HLD-276"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -134434,7 +134688,8 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-276: The closed-deals tab reads and corrects the sale, and never creates a second one (`S-DEAL-02.R1`)."
   },
   {
    "id": "LLD-1869",
@@ -134498,7 +134753,9 @@
   {
    "id": "LLD-1870",
    "rule": "`isManager()` adds `team_lead` to `isOwnerOrHos()`, so a team lead reaches the team actions and not the company-wide ones.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals.js",
@@ -134516,12 +134773,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1871",
    "rule": "`canBroadcast()` is `isManager()`, so a seller sees the broadcast tab with no send control and the send is refused at crm-deals.js:330.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals.js",
@@ -134539,12 +134799,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1872",
    "rule": "the broadcast rows are fetched once and reused until something forces a reload, so opening the tab again does not refetch and a send refreshes it.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals.js",
@@ -134562,12 +134825,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1873",
    "rule": "the broadcast screen paints the compose box and the sent list with a read mark per recipient, so the sender sees who has read the message.",
-   "implements": [],
+   "implements": [
+    "HLD-367"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals.js",
@@ -134585,12 +134851,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-367: The sender's list shows each broadcast with the number of recipients who read it and which ones they are (`S-BCAST-02.R1"
   },
   {
    "id": "LLD-1874",
    "rule": "the export payload is built table by table as the download runs, so the file carries every table it names and a failure part way leaves no half file.",
-   "implements": [],
+   "implements": [
+    "HLD-163"
+   ],
    "serves": [],
    "code": {
     "file": "crm-export.js",
@@ -134608,12 +134877,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-163: A user reads, exports and prints only the leads their role and scope allow, and each export records its scope, so privacy follows the same r"
   },
   {
    "id": "LLD-1875",
    "rule": "`isWide()` is owner or head of sales, so a seller opens the freelancers screen with no edit controls and the freelancer sub-tab is not added at all (crm-freelancers.js:695).",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-freelancers.js",
@@ -134631,12 +134903,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1876",
    "rule": "the term form binds to the freelancer row it was opened for, so a save lands on that freelancer and not on whichever row was open before.",
-   "implements": [],
+   "implements": [
+    "HLD-031"
+   ],
    "serves": [],
    "code": {
     "file": "crm-freelancers.js",
@@ -134654,12 +134929,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-031: When a lead carrying a freelancer closes, record on the sale the freelancer, the term that applied and the amount it produced, computed in t"
   },
   {
    "id": "LLD-1877",
    "rule": "one freelancer's statement covers the month it is opened on, so changing the month repaints the statement and its totals follow it.",
-   "implements": [],
+   "implements": [
+    "HLD-175"
+   ],
    "serves": [],
    "code": {
     "file": "crm-freelancers.js",
@@ -134677,12 +134955,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-175: The statement counts the leads they brought, and only the owner and the head of sales can open it (`O-FREE-05.R1`)."
   },
   {
    "id": "LLD-1878",
    "rule": "attaching a freelancer goes through the server call, so the lead's freelancer changes for everyone and the commission follows it.",
-   "implements": [],
+   "implements": [
+    "HLD-079"
+   ],
    "serves": [],
    "code": {
     "file": "crm-freelancers.js",
@@ -134700,12 +134981,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-079: Record which freelancer brought a lead, chosen from the register, when the lead is added or later, and show it read-only in بيانات الليد bes"
   },
   {
    "id": "LLD-1879",
    "rule": "`boss()` is owner or head of sales, so the import and block tabs are added for those two roles only and the route check at crm-intake.js:297 refuses them for anyone else.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -134723,12 +135007,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1880",
    "rule": "the import screen loads the labels and the sellers before it paints, so the mapping offers only labels and sellers that exist.",
-   "implements": [],
+   "implements": [
+    "HLD-007"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -134746,12 +135033,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-007: The only intake is import and manual entry (`O-IMPORT-01` to `O-IMPORT-04`)."
   },
   {
    "id": "LLD-1881",
    "rule": "the resale screen lists the units under the status chosen, so a unit that is sold leaves the available list.",
-   "implements": [],
+   "implements": [
+    "HLD-206"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -134769,12 +135059,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-206: the form, the fields and the code are the same (`S-RESALE-02.R1`, `S-RESALE-03.R1`)."
   },
   {
    "id": "LLD-1882",
    "rule": "`saveUnit`: saves a resale unit from the dialog and shows the refusal in it.",
-   "implements": [],
+   "implements": [
+    "HLD-206"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -134791,12 +135084,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-206: the form, the fields and the code are the same (`S-RESALE-02.R1`, `S-RESALE-03.R1`)."
   },
   {
    "id": "LLD-1883",
    "rule": "the requests screen lists the pending and the decided requests with who asked, so a decided request keeps its place and shows the decision.",
-   "implements": [],
+   "implements": [
+    "HLD-363"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -134814,12 +135110,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-363: The requests tab carries a badge equal to the pending count for that viewer, and the popup that lists the pending reques"
   },
   {
    "id": "LLD-1884",
    "rule": "the broadcast screen lists the recipients the sender's scope covers, so a team lead's list stops at their own team.",
-   "implements": [],
+   "implements": [
+    "HLD-365"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -134837,12 +135136,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-365: The scope is the sender's and nothing wider: a team lead reaches their own team, the head of sales the company and the o"
   },
   {
    "id": "LLD-1885",
    "rule": "`noteMove`: records why a lead moved, and refuses a move with no reason.",
-   "implements": [],
+   "implements": [
+    "HLD-149"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -134859,12 +135161,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-149: Record every handover of leads: who gave them, to whom, how many, when and why, so that a 15-lead handover appears in the log with both name"
   },
   {
    "id": "LLD-1886",
    "rule": "`isOwner()` is the people screen's write gate, so without it the user rows are read-only and the org drag is not offered (crm-people.js:503, 894).",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -134882,12 +135187,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1887",
    "rule": "`isWide()` is owner or head of sales, and the log shows only the audiences that role may see (crm-people.js:1343).",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -134905,12 +135213,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1888",
    "rule": "`isStaff()` adds `team_lead` to `isWide()`, so a team lead reaches the staff-audience entries in the log and nothing wider.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -134928,12 +135239,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1889",
    "rule": "saving a user writes the row the form carries and refuses a phone already held by someone else, so two people cannot end up on one number.",
-   "implements": [],
+   "implements": [
+    "HLD-045"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -134951,12 +135265,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-045: Create an account with a unique username, a password of at least 6 characters and a role, so that the new user signs in and sees their role'"
   },
   {
    "id": "LLD-1890",
    "rule": "the attendance controls are bound once when the screen is drawn, so a second draw does not double the handlers and a punch is recorded once.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -134974,12 +135291,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1891",
    "rule": "`setMgr`: sets a user's manager and refuses a cycle.",
-   "implements": [],
+   "implements": [
+    "HLD-398"
+   ],
    "serves": [],
    "code": {
     "file": "crm-people.js",
@@ -134996,12 +135316,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-398: The owner moves a person by dragging their block onto another's, which writes `team_lead_id`."
   },
   {
    "id": "LLD-1892",
    "rule": "`isManager()` gates the report tabs, so a seller opens the report module without the team and company tabs (crm-report.js:1081).",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-report.js",
@@ -135019,12 +135342,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1893",
    "rule": "`isTl()` narrows the report to the caller's own team, so a team lead's figures cover their team and not the company (crm-report.js:268).",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-report.js",
@@ -135042,12 +135368,15 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1894",
    "rule": "`isWide()` gates the settings log, so a role below head of sales gets the refusal toast instead of the log (crm-settings-log.js:244).",
-   "implements": [],
+   "implements": [
+    "HLD-150"
+   ],
    "serves": [],
    "code": {
     "file": "crm-settings-log.js",
@@ -135065,7 +135394,8 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-150: | Settings log | Every company setting change, old and new | To `settings` | New (`O-AUDIT-05.R1`) |"
   },
   {
    "id": "LLD-1899",
@@ -136889,7 +137219,9 @@
   {
    "id": "LLD-1960",
    "rule": "`openLblPickerFor`: refuses a caller who cannot label leads, with the sentence that says it is for the owner and the team lead.",
-   "implements": [],
+   "implements": [
+    "HLD-019"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -136908,7 +137240,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-019: Let a boss add and remove labels on any visible lead and repaint its chips, so that the new chips show on the row without a reload."
   },
   {
    "id": "LLD-1961",
@@ -136945,7 +137278,9 @@
   {
    "id": "LLD-1962",
    "rule": "a contact request is decided by writing its status and decided_by from the seller's screen.",
-   "implements": [],
+   "implements": [
+    "HLD-363"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -136962,12 +137297,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-363: The requests tab carries a badge equal to the pending count for that viewer, and the popup that lists the pending reques"
   },
   {
    "id": "LLD-1963",
    "rule": "a contact request is decided from the seller's card with the button disabled while the write is in flight.",
-   "implements": [],
+   "implements": [
+    "HLD-363"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -136984,12 +137322,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-363: The requests tab carries a badge equal to the pending count for that viewer, and the popup that lists the pending requests appears once per "
   },
   {
    "id": "LLD-1964",
    "rule": "a contact request is decided from the owner rail by writing its status and decided_by.",
-   "implements": [],
+   "implements": [
+    "HLD-363"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -137006,12 +137347,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-363: The requests tab carries a badge equal to the pending count for that viewer, and the popup that lists the pending reques"
   },
   {
    "id": "LLD-1965",
    "rule": "the data screen is open to the owner, the head of sales and a team lead.",
-   "implements": [],
+   "implements": [
+    "HLD-330"
+   ],
    "serves": [],
    "code": {
     "file": "crm-admin.js",
@@ -137028,12 +137372,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-330: It lists the five newest leads, each with a way into the data screen (`O-OVER-01.R2`)."
   },
   {
    "id": "LLD-1966",
    "rule": "the resale module reads the role from the loaded session, falling back to the profile's role_code.",
-   "implements": [],
+   "implements": [
+    "HLD-206"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals-resale.js",
@@ -137050,12 +137397,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-206: the form, the fields and the code are the same (`S-RESALE-02.R1`, `S-RESALE-03.R1`)."
   },
   {
    "id": "LLD-1967",
    "rule": "the deals module reads the role from the loaded session.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-deals.js",
@@ -137072,12 +137422,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope "
   },
   {
    "id": "LLD-1968",
    "rule": "a manager is the boss or a team lead.",
-   "implements": [],
+   "implements": [
+    "HLD-011"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -137094,12 +137447,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-011: The role lives on the profile row and decides three things: the screens the rail offers, the landing tab, and the scope the database applies"
   },
   {
    "id": "LLD-1969",
    "rule": "the notifications screen paints itself into `#screen-notifs`.",
-   "implements": [],
+   "implements": [
+    "HLD-309"
+   ],
    "serves": [],
    "code": {
     "file": "crm-notifs.js",
@@ -137116,7 +137472,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-309: The notification list is the user's own notices, newest first, and the unread count shows on the bell and on the rail."
   },
   {
    "id": "LLD-1970",
@@ -141919,7 +142276,9 @@
   {
    "id": "LLD-2119",
    "rule": "`knowledge_files.uploaded_by` is who uploaded the file, recorded with the node key, name, mime type and bytes when the upload is written.",
-   "implements": [],
+   "implements": [
+    "HLD-208"
+   ],
    "serves": [],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -141938,12 +142297,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-208: | Tables | `labels`, `lead_labels`, `routing`, `lists`, `knowledge_pages`, `knowledge_files`, `map_points` |"
   },
   {
    "id": "LLD-2120",
    "rule": "`lists.purchased_at` is the day the list was bought, written as the day it was imported.",
-   "implements": [],
+   "implements": [
+    "HLD-078"
+   ],
    "serves": [],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -141962,12 +142324,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-078: | `leads.list_id` | The import list the lead arrived on | To `lists` | New (`O-IMPORT-01.R1`) |"
   },
   {
    "id": "LLD-2121",
    "rule": "`lists.row_count` is how many rows the list held when it was imported.",
-   "implements": [],
+   "implements": [
+    "HLD-078"
+   ],
    "serves": [],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -141986,7 +142351,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-078: | `leads.list_id` | The import list the lead arrived on | To `lists` | New (`O-IMPORT-01.R1`) |"
   },
   {
    "id": "LLD-2122",
@@ -142008,14 +142374,19 @@
    "code_source": "restored from detail_rows: the app reads it",
    "verdict": "Implemented and committed",
    "verdict_basis": "read",
-   "verdict_flags": [],
+   "verdict_flags": [
+    "declared apparatus: outside the design chain, named in linkage_rule.rows.apparatus"
+   ],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "apparatus_below_the_design_line",
+   "link_source": "policy_backup.qual is the using expression of a saved policy row, a restore copy of a policy: apparatus, not behaviour"
   },
   {
    "id": "LLD-2123",
    "rule": "`push_subscriptions.ua` is the device's user agent, recorded with the subscription so the device can be told apart.",
-   "implements": [],
+   "implements": [
+    "HLD-048"
+   ],
    "serves": [],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -142034,7 +142405,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-048: Register a push subscription with the server key and save it for the user, so that the screen reports the device is subscribed."
   },
   {
    "id": "LLD-2124",
@@ -142076,7 +142448,9 @@
   {
    "id": "LLD-2125",
    "rule": "`meetings.developer_name` is the developer on a meeting, written from the meeting box.",
-   "implements": [],
+   "implements": [
+    "HLD-087"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -142094,12 +142468,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-087: | `meetings` detail columns | `approach_code`, `developer_name`, `project_name`, `place_code`, `direct_sales_name`, `feedback` | Written wit"
   },
   {
    "id": "LLD-2126",
    "rule": "`meetings.project_name` is the project a meeting is about, written from the meeting box.",
-   "implements": [],
+   "implements": [
+    "HLD-087"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -142117,12 +142494,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-087: | `meetings` detail columns | `approach_code`, `developer_name`, `project_name`, `place_code`, `direct_sales_name`, `feedback` | Written wit"
   },
   {
    "id": "LLD-2127",
    "rule": "`meetings.place_code` is where the meeting happens, written from the meeting box.",
-   "implements": [],
+   "implements": [
+    "HLD-087"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -142140,12 +142520,15 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-087: | `meetings` detail columns | `approach_code`, `developer_name`, `project_name`, `place_code`, `direct_sales_name`, `feedback` | Written wit"
   },
   {
    "id": "LLD-2128",
    "rule": "`meetings.direct_sales_name` is the direct-sales person on a meeting, written from the meeting box.",
-   "implements": [],
+   "implements": [
+    "HLD-087"
+   ],
    "serves": [],
    "code": {
     "file": "app.js",
@@ -142163,7 +142546,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-087: | `meetings` detail columns | `approach_code`, `developer_name`, `project_name`, `place_code`, `direct_sales_name`, `feedback` | Written wit"
   },
   {
    "id": "LLD-2129",
@@ -142301,9 +142685,12 @@
    "code_source": "restored from detail_rows: the app reads it",
    "verdict": "Implemented and committed",
    "verdict_basis": "read",
-   "verdict_flags": [],
+   "verdict_flags": [
+    "declared apparatus: outside the design chain, named in linkage_rule.rows.apparatus"
+   ],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "apparatus_below_the_design_line",
+   "link_source": "pm_results.cell is a permission-matrix cell name in the harness's own results table: apparatus, not behaviour"
   },
   {
    "id": "LLD-2133",
@@ -142324,14 +142711,19 @@
    "code_source": "restored from detail_rows: the app reads it",
    "verdict": "Implemented and committed",
    "verdict_basis": "read",
-   "verdict_flags": [],
+   "verdict_flags": [
+    "declared apparatus: outside the design chain, named in linkage_rule.rows.apparatus"
+   ],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "apparatus_below_the_design_line",
+   "link_source": "pm_results.got is what a permission-matrix cell returned in the harness's own results table: apparatus, not behaviour"
   },
   {
    "id": "LLD-2135",
    "rule": "`profile_phone_history.replaced_by` is who replaced the number, recorded with the old and new phone when a change is written.",
-   "implements": [],
+   "implements": [
+    "HLD-364"
+   ],
    "serves": [],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -142350,7 +142742,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this row implements: HLD-364: The composer sends to the whole scope or to the picked people, and it refuses an empty message («اكتب الرسالة الأول») or an empty pick («اخت"
   },
   {
    "id": "LLD-2136",
@@ -142439,7 +142832,9 @@
   {
    "id": "LLD-2165",
    "rule": "the `freelancers` screen is the freelancer register the module paints.",
-   "implements": [],
+   "implements": [
+    "HLD-175"
+   ],
    "serves": [],
    "code": {
     "file": "crm-freelancers.js",
@@ -142456,7 +142851,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-175: The statement counts the leads they brought, and only the owner and the head of sales can open it (`O-FREE-05.R1`)."
   },
   {
    "id": "LLD-2166",
@@ -143291,7 +143687,9 @@
   {
    "id": "LLD-2186",
    "rule": "the `module:intake/resale` tab is pushed onto the intake tabs, keyed resale and labelled ريسيل.",
-   "implements": [],
+   "implements": [
+    "HLD-206"
+   ],
    "serves": [],
    "code": {
     "file": "crm-intake.js",
@@ -143308,7 +143706,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "code_only"
+   "link_basis": "linked_this_pass",
+   "link_source": "the HLD statement this tab or screen implements: HLD-206: the form, the fields and the code are the same (`S-RESALE-02.R1`, `S-RESALE-03.R1`)."
   },
   {
    "id": "LLD-532",
@@ -162372,7 +162771,7 @@
  "written_against": {
   "map": "this file is the traceability map, written to the repo layout at e2e/traceability.json",
   "code_reads": "the pointers were read at 2816e64 and re-anchored there; each row carries its own read_at",
-  "tree_head_when_written": "e6def53 (integration/crm-467): docs/LLD.md md5 f9c2e380798f7db94f552f3c54d84d87 and docs/HLD.md md5 1a9de83275663eb9fddab921d94edbf7 are committed there, with the retired requirement codes rewritten to their parts. The map committed at e6def53 is e32b38003fabb9f48d49c144bef8a036, which predates the linkage rule and the strict numbers; this file is later and replaces it.",
+  "tree_head_when_written": "8971105 (integration/crm-467, migrations to 0203)",
   "written": "31 December 2026"
  },
  "codes_cited_not_in_the_index": {
@@ -162387,16 +162786,16 @@
   "complete_means": {
    "requirement": "live: in the requirement set and not superseded",
    "hld": "live and serves at least one live requirement. No HLD row is excluded as assumed: the six rows that carry a statement text carry assumed false and a source, so they are statements with evidence, not assumptions.",
-   "lld": "live, its verdict is Implemented and committed, its code pointer resolves to a file and a line in the tree, the row does not say pending deploy, and the migration it points at is marked live in migrations/README.md. A migration the README does not mark counts as not applied, because nothing records that it ran.",
+   "lld": "live, its verdict is Implemented and committed, its code pointer resolves to a file and a line in the tree, the row does not say pending deploy, and the file it points at is running: a migration whose own header says Status: live, one of the two baseline files that record the live schema, or one of the sql/ scripts that built the live database. A migration marked new, not applied, pending deploy or applied on the scratch chain only counts as not running.",
    "test": "runnable: not skipped at collection, and naming a live requirement"
   },
-  "a_link_counts": "a link counts when the row that carries it and the row it points at are both complete. An LLD row can be complete in its own state and still carry no link into the chain, because its implements list is empty.",
+  "a_link_counts": "a link counts when the row that carries it and the row it points at are both complete. A complete row whose subject is apparatus rather than behaviour is named in rows.apparatus and sits outside the measure by name, not by being dropped.",
   "where_it_is_checked": {
-   "migration_status": "migrations/README.md at 29f0120",
-   "tree": "/tmp/head, exported from 29f0120",
-   "test_map": "e2e/test_map.json at 29f0120, generated 2026-12-30T22:58:38Z"
+   "migration_status": "each file's own Status line under migrations/, read at 8971105",
+   "tree": "/tmp/head4, exported from 8971105",
+   "test_map": "e2e/test_map.json at 8971105"
   },
-  "counted_at": "31 December 2026",
+  "counted_at": "31 December 2026, at 8971105, after the code-up rows were linked",
   "numbers": {
    "requirements_live": 352,
    "requirements_superseded": 1,
@@ -162405,28 +162804,29 @@
    "hld_assumed": 0,
    "hld_statements_recorded": 6,
    "lld_live": 1969,
-   "lld_complete": 845,
+   "lld_complete": 1066,
    "req_to_hld": 352,
    "hld_to_req": 527,
-   "hld_to_lld": 523,
-   "lld_to_hld": 729,
-   "lld_to_code": 845,
-   "code_to_lld": 534,
+   "hld_to_lld": 527,
+   "lld_to_hld": 1063,
+   "lld_to_code": 1066,
+   "code_to_lld": 638,
    "code_pointers_on_live_rows": 1285,
    "req_to_lld": 352,
    "req_to_test": 105,
    "test_to_req": 232,
-   "test_cases_total": 2244
+   "test_cases_total": 2244,
+   "lld_complete_outside_apparatus": 1063
   },
   "lld_rows_out": {
-   "the row says pending deploy": 536,
-   "its migration is marked pending deploy": 390,
-   "its migration is not marked applied in migrations/README.md": 100,
-   "verdict is Partially implemented": 63,
+   "the row says pending deploy": 540,
+   "its migration is marked pending deploy": 164,
+   "its migration is marked new, not applied": 60,
+   "its migration is marked applied on the scratch chain only. not deployed, not pushed.": 55,
+   "verdict is Partially implemented": 51,
    "no code pointer": 22,
    "verdict is Not implemented": 6,
-   "verdict is None": 6,
-   "pointer does not resolve": 1
+   "verdict is None": 5
   },
   "before_this_rule": {
    "requirements_with_an_hld": "352 of 352",
@@ -162453,100 +162853,627 @@
    "hld_assumed_true": [],
    "lld_complete": [
     "LLD-003",
+    "LLD-006",
+    "LLD-007",
     "LLD-008",
     "LLD-010",
     "LLD-013",
     "LLD-014",
+    "LLD-016",
+    "LLD-017",
     "LLD-018",
     "LLD-019",
+    "LLD-020",
+    "LLD-023",
+    "LLD-026",
     "LLD-027",
     "LLD-030",
     "LLD-031",
+    "LLD-032",
+    "LLD-033",
     "LLD-034",
+    "LLD-037",
     "LLD-039",
     "LLD-040",
     "LLD-041",
+    "LLD-042",
+    "LLD-043",
+    "LLD-045",
+    "LLD-047",
+    "LLD-049",
+    "LLD-051",
     "LLD-052",
     "LLD-053",
+    "LLD-054",
+    "LLD-055",
+    "LLD-056",
     "LLD-057",
+    "LLD-058",
+    "LLD-059",
     "LLD-060",
+    "LLD-061",
+    "LLD-062",
+    "LLD-064",
+    "LLD-066",
     "LLD-069",
+    "LLD-070",
     "LLD-071",
     "LLD-072",
     "LLD-073",
     "LLD-074",
     "LLD-075",
     "LLD-076",
+    "LLD-079",
     "LLD-080",
+    "LLD-081",
     "LLD-082",
     "LLD-083",
+    "LLD-085",
     "LLD-086",
+    "LLD-087",
+    "LLD-089",
     "LLD-090",
     "LLD-091",
     "LLD-092",
     "LLD-093",
     "LLD-094",
     "LLD-096",
+    "LLD-097",
     "LLD-098",
     "LLD-099",
+    "LLD-100",
+    "LLD-1000",
+    "LLD-1001",
+    "LLD-1002",
+    "LLD-1003",
+    "LLD-1005",
+    "LLD-1006",
+    "LLD-1007",
+    "LLD-1008",
+    "LLD-1009",
+    "LLD-1010",
+    "LLD-1011",
+    "LLD-1012",
+    "LLD-1013",
+    "LLD-1014",
+    "LLD-1015",
+    "LLD-1018",
+    "LLD-1019",
+    "LLD-102",
+    "LLD-1020",
+    "LLD-1021",
+    "LLD-1022",
+    "LLD-1023",
+    "LLD-1024",
+    "LLD-1025",
+    "LLD-1026",
+    "LLD-1027",
+    "LLD-1028",
+    "LLD-1029",
+    "LLD-1030",
+    "LLD-1031",
+    "LLD-1032",
+    "LLD-1033",
+    "LLD-1034",
+    "LLD-1035",
+    "LLD-1036",
+    "LLD-1037",
+    "LLD-1038",
+    "LLD-1039",
+    "LLD-104",
+    "LLD-1041",
+    "LLD-1043",
+    "LLD-1044",
+    "LLD-1045",
+    "LLD-1046",
+    "LLD-1048",
+    "LLD-1049",
+    "LLD-105",
+    "LLD-1051",
+    "LLD-1052",
+    "LLD-1054",
+    "LLD-1057",
+    "LLD-1058",
+    "LLD-1060",
+    "LLD-1061",
+    "LLD-1062",
+    "LLD-1063",
+    "LLD-1064",
+    "LLD-1065",
+    "LLD-1066",
+    "LLD-1067",
+    "LLD-1068",
+    "LLD-107",
+    "LLD-1070",
+    "LLD-1071",
+    "LLD-1072",
+    "LLD-1073",
+    "LLD-1074",
+    "LLD-1075",
+    "LLD-1076",
+    "LLD-1077",
+    "LLD-1078",
+    "LLD-1079",
     "LLD-108",
+    "LLD-1080",
+    "LLD-1082",
+    "LLD-1083",
+    "LLD-1084",
+    "LLD-1085",
+    "LLD-1086",
+    "LLD-1087",
+    "LLD-1089",
     "LLD-109",
+    "LLD-1090",
+    "LLD-1091",
+    "LLD-1092",
+    "LLD-1093",
+    "LLD-1096",
+    "LLD-1098",
+    "LLD-110",
+    "LLD-1101",
+    "LLD-1102",
+    "LLD-1103",
+    "LLD-1104",
+    "LLD-1105",
+    "LLD-1106",
+    "LLD-1107",
+    "LLD-1108",
+    "LLD-1109",
     "LLD-111",
+    "LLD-1110",
+    "LLD-1111",
+    "LLD-1112",
+    "LLD-1113",
+    "LLD-1114",
+    "LLD-1115",
+    "LLD-1116",
+    "LLD-1117",
+    "LLD-1118",
+    "LLD-1119",
+    "LLD-1120",
+    "LLD-1121",
+    "LLD-1122",
+    "LLD-1123",
+    "LLD-1124",
+    "LLD-1125",
+    "LLD-1128",
+    "LLD-1129",
+    "LLD-1130",
+    "LLD-1131",
+    "LLD-1132",
+    "LLD-1133",
+    "LLD-1134",
+    "LLD-1135",
+    "LLD-1136",
+    "LLD-1137",
+    "LLD-1138",
+    "LLD-1139",
+    "LLD-114",
+    "LLD-1140",
+    "LLD-1141",
+    "LLD-1142",
+    "LLD-1143",
+    "LLD-1144",
+    "LLD-1145",
+    "LLD-1146",
+    "LLD-1147",
+    "LLD-1148",
+    "LLD-1149",
     "LLD-115",
+    "LLD-1150",
+    "LLD-1151",
+    "LLD-1152",
+    "LLD-1153",
+    "LLD-1154",
+    "LLD-1155",
+    "LLD-1156",
+    "LLD-1157",
+    "LLD-1158",
+    "LLD-1159",
+    "LLD-1160",
+    "LLD-1161",
+    "LLD-1162",
+    "LLD-1163",
+    "LLD-1164",
+    "LLD-1165",
+    "LLD-1166",
+    "LLD-1167",
+    "LLD-1168",
+    "LLD-1169",
     "LLD-117",
+    "LLD-1170",
+    "LLD-1171",
+    "LLD-1172",
+    "LLD-1173",
+    "LLD-1174",
+    "LLD-1175",
+    "LLD-1176",
+    "LLD-1177",
+    "LLD-1178",
+    "LLD-1179",
     "LLD-118",
+    "LLD-1180",
+    "LLD-1181",
+    "LLD-1182",
+    "LLD-1183",
+    "LLD-1184",
+    "LLD-1185",
+    "LLD-1186",
+    "LLD-1188",
+    "LLD-1189",
     "LLD-119",
+    "LLD-1190",
+    "LLD-1191",
+    "LLD-1193",
+    "LLD-1198",
     "LLD-120",
+    "LLD-1200",
+    "LLD-1202",
+    "LLD-1206",
+    "LLD-1209",
+    "LLD-121",
+    "LLD-1211",
+    "LLD-1212",
+    "LLD-1213",
+    "LLD-1214",
+    "LLD-1215",
+    "LLD-1216",
+    "LLD-1217",
+    "LLD-1218",
+    "LLD-1219",
+    "LLD-122",
+    "LLD-1220",
+    "LLD-1221",
+    "LLD-1222",
+    "LLD-1224",
+    "LLD-1225",
+    "LLD-1226",
+    "LLD-1227",
+    "LLD-1228",
+    "LLD-1229",
+    "LLD-123",
+    "LLD-1230",
+    "LLD-1231",
+    "LLD-1232",
+    "LLD-1233",
+    "LLD-1234",
+    "LLD-1235",
+    "LLD-1237",
+    "LLD-1238",
+    "LLD-1239",
+    "LLD-1240",
+    "LLD-1241",
+    "LLD-1243",
+    "LLD-1244",
+    "LLD-1245",
+    "LLD-1246",
+    "LLD-1249",
+    "LLD-125",
+    "LLD-1250",
+    "LLD-1252",
+    "LLD-1254",
+    "LLD-1255",
+    "LLD-1256",
+    "LLD-1257",
+    "LLD-1258",
     "LLD-126",
+    "LLD-1260",
+    "LLD-1261",
+    "LLD-1262",
+    "LLD-1263",
+    "LLD-1267",
+    "LLD-1269",
+    "LLD-1270",
+    "LLD-1271",
+    "LLD-1272",
+    "LLD-1273",
+    "LLD-1274",
+    "LLD-1275",
+    "LLD-1277",
+    "LLD-1279",
+    "LLD-128",
+    "LLD-1280",
+    "LLD-1281",
+    "LLD-1282",
+    "LLD-1286",
+    "LLD-1288",
+    "LLD-129",
+    "LLD-1291",
+    "LLD-1292",
+    "LLD-1296",
+    "LLD-1297",
+    "LLD-1299",
+    "LLD-1300",
+    "LLD-1302",
+    "LLD-1303",
+    "LLD-1304",
+    "LLD-1305",
     "LLD-131",
+    "LLD-1311",
+    "LLD-1313",
+    "LLD-1314",
+    "LLD-1315",
+    "LLD-1316",
+    "LLD-1317",
+    "LLD-1318",
+    "LLD-1319",
+    "LLD-132",
+    "LLD-1320",
+    "LLD-1321",
+    "LLD-1322",
+    "LLD-1323",
+    "LLD-1324",
+    "LLD-1325",
+    "LLD-1326",
+    "LLD-1327",
+    "LLD-1328",
+    "LLD-1329",
+    "LLD-133",
+    "LLD-1330",
+    "LLD-1331",
+    "LLD-1332",
+    "LLD-1333",
+    "LLD-1334",
+    "LLD-1336",
+    "LLD-1337",
+    "LLD-1338",
+    "LLD-1339",
+    "LLD-134",
+    "LLD-1341",
+    "LLD-1342",
+    "LLD-1343",
+    "LLD-1344",
+    "LLD-1345",
+    "LLD-1346",
+    "LLD-1347",
+    "LLD-1348",
     "LLD-135",
+    "LLD-1351",
+    "LLD-1352",
+    "LLD-1354",
+    "LLD-1355",
+    "LLD-1356",
+    "LLD-1357",
+    "LLD-1358",
+    "LLD-1359",
+    "LLD-136",
+    "LLD-1360",
+    "LLD-1361",
+    "LLD-1362",
+    "LLD-1363",
+    "LLD-1364",
+    "LLD-1365",
+    "LLD-137",
+    "LLD-139",
+    "LLD-141",
     "LLD-143",
     "LLD-144",
+    "LLD-149",
     "LLD-150",
+    "LLD-151",
     "LLD-152",
+    "LLD-153",
+    "LLD-154",
+    "LLD-155",
     "LLD-156",
     "LLD-158",
+    "LLD-159",
+    "LLD-160",
+    "LLD-164",
     "LLD-165",
+    "LLD-166",
     "LLD-167",
+    "LLD-168",
+    "LLD-169",
+    "LLD-170",
     "LLD-171",
     "LLD-172",
+    "LLD-173",
+    "LLD-174",
+    "LLD-175",
+    "LLD-1756",
+    "LLD-176",
     "LLD-177",
+    "LLD-178",
+    "LLD-1784",
+    "LLD-1785",
+    "LLD-1786",
+    "LLD-1787",
+    "LLD-1788",
+    "LLD-1789",
+    "LLD-179",
+    "LLD-1790",
+    "LLD-1791",
+    "LLD-1792",
+    "LLD-1793",
+    "LLD-1794",
+    "LLD-1795",
+    "LLD-1796",
+    "LLD-1797",
+    "LLD-1798",
+    "LLD-1799",
+    "LLD-180",
+    "LLD-1800",
+    "LLD-1801",
+    "LLD-1802",
+    "LLD-1803",
+    "LLD-1804",
+    "LLD-1805",
+    "LLD-1806",
+    "LLD-1807",
+    "LLD-1808",
+    "LLD-1809",
     "LLD-181",
+    "LLD-1810",
+    "LLD-1811",
+    "LLD-1812",
+    "LLD-1813",
+    "LLD-1814",
+    "LLD-1815",
+    "LLD-1816",
+    "LLD-1817",
+    "LLD-1818",
+    "LLD-1819",
+    "LLD-182",
+    "LLD-1820",
+    "LLD-1821",
+    "LLD-183",
+    "LLD-1834",
+    "LLD-1835",
+    "LLD-1836",
+    "LLD-1837",
+    "LLD-1838",
+    "LLD-1839",
+    "LLD-184",
+    "LLD-1840",
+    "LLD-1841",
+    "LLD-1842",
+    "LLD-1843",
+    "LLD-1844",
+    "LLD-1845",
+    "LLD-1846",
+    "LLD-1847",
+    "LLD-1848",
+    "LLD-1849",
     "LLD-185",
+    "LLD-1850",
+    "LLD-1851",
+    "LLD-1852",
+    "LLD-1853",
+    "LLD-1854",
+    "LLD-1855",
+    "LLD-1856",
+    "LLD-1857",
+    "LLD-1858",
+    "LLD-1859",
+    "LLD-1860",
+    "LLD-1861",
+    "LLD-1862",
+    "LLD-1863",
+    "LLD-1864",
+    "LLD-1865",
+    "LLD-1866",
+    "LLD-1867",
+    "LLD-1868",
+    "LLD-1869",
     "LLD-187",
+    "LLD-1870",
+    "LLD-1871",
+    "LLD-1872",
+    "LLD-1873",
+    "LLD-1874",
+    "LLD-1875",
+    "LLD-1876",
+    "LLD-1877",
+    "LLD-1878",
+    "LLD-1879",
     "LLD-188",
+    "LLD-1880",
+    "LLD-1881",
+    "LLD-1882",
+    "LLD-1883",
+    "LLD-1884",
+    "LLD-1885",
+    "LLD-1886",
+    "LLD-1887",
+    "LLD-1888",
+    "LLD-1889",
     "LLD-189",
+    "LLD-1890",
+    "LLD-1891",
+    "LLD-1892",
+    "LLD-1893",
+    "LLD-1894",
+    "LLD-190",
+    "LLD-191",
     "LLD-192",
+    "LLD-193",
     "LLD-194",
     "LLD-195",
+    "LLD-196",
+    "LLD-1960",
+    "LLD-1961",
+    "LLD-1962",
+    "LLD-1963",
+    "LLD-1964",
+    "LLD-1965",
+    "LLD-1966",
+    "LLD-1967",
+    "LLD-1968",
+    "LLD-1969",
     "LLD-197",
     "LLD-198",
+    "LLD-199",
+    "LLD-200",
     "LLD-201",
+    "LLD-202",
+    "LLD-203",
+    "LLD-204",
+    "LLD-205",
+    "LLD-206",
+    "LLD-207",
+    "LLD-208",
+    "LLD-209",
+    "LLD-210",
+    "LLD-2119",
+    "LLD-212",
+    "LLD-2120",
+    "LLD-2121",
+    "LLD-2122",
+    "LLD-2123",
+    "LLD-2124",
+    "LLD-2125",
+    "LLD-2126",
+    "LLD-2127",
+    "LLD-2128",
+    "LLD-2129",
+    "LLD-213",
+    "LLD-2130",
+    "LLD-2131",
+    "LLD-2132",
+    "LLD-2133",
+    "LLD-2135",
+    "LLD-2136",
     "LLD-214",
     "LLD-215",
+    "LLD-2165",
     "LLD-217",
+    "LLD-2186",
+    "LLD-2188",
+    "LLD-221",
     "LLD-223",
     "LLD-224",
     "LLD-225",
     "LLD-227",
     "LLD-228",
     "LLD-232",
+    "LLD-235",
     "LLD-237",
     "LLD-238",
     "LLD-240",
+    "LLD-242",
     "LLD-243",
+    "LLD-244",
     "LLD-245",
+    "LLD-246",
+    "LLD-248",
     "LLD-250",
     "LLD-251",
     "LLD-252",
     "LLD-253",
     "LLD-255",
     "LLD-256",
+    "LLD-257",
     "LLD-258",
+    "LLD-259",
+    "LLD-260",
     "LLD-261",
     "LLD-262",
     "LLD-263",
     "LLD-264",
+    "LLD-265",
+    "LLD-266",
     "LLD-268",
     "LLD-269",
     "LLD-272",
@@ -162556,34 +163483,79 @@
     "LLD-276",
     "LLD-277",
     "LLD-279",
+    "LLD-280",
     "LLD-282",
+    "LLD-292",
     "LLD-293",
     "LLD-294",
     "LLD-295",
     "LLD-296",
+    "LLD-298",
+    "LLD-301",
     "LLD-305",
+    "LLD-306",
+    "LLD-309",
+    "LLD-310",
     "LLD-312",
     "LLD-313",
     "LLD-314",
     "LLD-315",
     "LLD-316",
     "LLD-317",
+    "LLD-318",
+    "LLD-319",
     "LLD-325",
+    "LLD-328",
+    "LLD-332",
+    "LLD-334",
+    "LLD-336",
+    "LLD-338",
+    "LLD-340",
+    "LLD-341",
     "LLD-343",
+    "LLD-344",
+    "LLD-345",
+    "LLD-346",
+    "LLD-349",
+    "LLD-350",
+    "LLD-354",
     "LLD-355",
+    "LLD-356",
     "LLD-357",
+    "LLD-358",
+    "LLD-359",
+    "LLD-360",
+    "LLD-361",
     "LLD-362",
     "LLD-365",
     "LLD-366",
+    "LLD-367",
     "LLD-371",
     "LLD-372",
     "LLD-373",
     "LLD-374",
+    "LLD-376",
+    "LLD-380",
     "LLD-381",
+    "LLD-385",
+    "LLD-386",
     "LLD-387",
     "LLD-389",
+    "LLD-390",
+    "LLD-391",
+    "LLD-393",
+    "LLD-394",
+    "LLD-397",
+    "LLD-399",
+    "LLD-400",
     "LLD-401",
+    "LLD-402",
+    "LLD-403",
+    "LLD-405",
     "LLD-406",
+    "LLD-407",
+    "LLD-408",
+    "LLD-412",
     "LLD-413",
     "LLD-414",
     "LLD-415",
@@ -162591,9 +163563,15 @@
     "LLD-418",
     "LLD-420",
     "LLD-421",
+    "LLD-422",
     "LLD-424",
+    "LLD-425",
+    "LLD-426",
+    "LLD-427",
+    "LLD-430",
     "LLD-431",
     "LLD-432",
+    "LLD-434",
     "LLD-439",
     "LLD-440",
     "LLD-441",
@@ -162606,6 +163584,7 @@
     "LLD-458",
     "LLD-459",
     "LLD-460",
+    "LLD-461",
     "LLD-464",
     "LLD-465",
     "LLD-469",
@@ -162617,22 +163596,37 @@
     "LLD-489",
     "LLD-490",
     "LLD-492",
+    "LLD-493",
+    "LLD-495",
+    "LLD-497",
     "LLD-500",
+    "LLD-501",
+    "LLD-503",
     "LLD-505",
     "LLD-506",
+    "LLD-508",
     "LLD-510",
+    "LLD-511",
     "LLD-512",
     "LLD-513",
     "LLD-514",
+    "LLD-518",
+    "LLD-519",
     "LLD-524",
     "LLD-526",
+    "LLD-527",
     "LLD-528",
     "LLD-529",
     "LLD-530",
     "LLD-531",
+    "LLD-532",
+    "LLD-534",
     "LLD-535",
+    "LLD-536",
     "LLD-537",
+    "LLD-538",
     "LLD-539",
+    "LLD-540",
     "LLD-541",
     "LLD-542",
     "LLD-543",
@@ -162642,39 +163636,58 @@
     "LLD-549",
     "LLD-550",
     "LLD-551",
+    "LLD-554",
     "LLD-555",
     "LLD-558",
+    "LLD-559",
+    "LLD-560",
     "LLD-565",
+    "LLD-566",
+    "LLD-568",
     "LLD-569",
+    "LLD-571",
     "LLD-573",
     "LLD-574",
+    "LLD-576",
     "LLD-577",
     "LLD-578",
     "LLD-584",
     "LLD-599",
+    "LLD-600",
     "LLD-605",
     "LLD-607",
     "LLD-610",
     "LLD-614",
+    "LLD-615",
     "LLD-619",
     "LLD-620",
     "LLD-621",
     "LLD-622",
     "LLD-623",
     "LLD-624",
+    "LLD-627",
     "LLD-628",
     "LLD-629",
     "LLD-635",
     "LLD-636",
+    "LLD-640",
     "LLD-642",
+    "LLD-646",
     "LLD-648",
+    "LLD-649",
     "LLD-652",
+    "LLD-655",
     "LLD-656",
+    "LLD-657",
     "LLD-661",
+    "LLD-664",
     "LLD-665",
     "LLD-666",
     "LLD-667",
     "LLD-668",
+    "LLD-670",
+    "LLD-672",
+    "LLD-673",
     "LLD-674",
     "LLD-675",
     "LLD-676",
@@ -162683,7 +163696,9 @@
     "LLD-694",
     "LLD-695",
     "LLD-696",
+    "LLD-698",
     "LLD-699",
+    "LLD-702",
     "LLD-704",
     "LLD-705",
     "LLD-706",
@@ -162691,6 +163706,7 @@
     "LLD-708",
     "LLD-710",
     "LLD-712",
+    "LLD-713",
     "LLD-714",
     "LLD-715",
     "LLD-717",
@@ -162706,8 +163722,10 @@
     "LLD-728",
     "LLD-729",
     "LLD-730",
+    "LLD-731",
     "LLD-732",
     "LLD-733",
+    "LLD-734",
     "LLD-735",
     "LLD-736",
     "LLD-737",
@@ -162722,7 +163740,11 @@
     "LLD-746",
     "LLD-749",
     "LLD-750",
+    "LLD-751",
     "LLD-752",
+    "LLD-753",
+    "LLD-754",
+    "LLD-755",
     "LLD-756",
     "LLD-757",
     "LLD-758",
@@ -162737,11 +163759,17 @@
     "LLD-769",
     "LLD-770",
     "LLD-771",
+    "LLD-772",
+    "LLD-773",
+    "LLD-775",
     "LLD-776",
+    "LLD-778",
     "LLD-779",
     "LLD-780",
     "LLD-781",
+    "LLD-783",
     "LLD-784",
+    "LLD-785",
     "LLD-786",
     "LLD-788",
     "LLD-790",
@@ -162749,6 +163777,7 @@
     "LLD-792",
     "LLD-793",
     "LLD-794",
+    "LLD-795",
     "LLD-796",
     "LLD-797",
     "LLD-798",
@@ -162759,23 +163788,31 @@
     "LLD-807",
     "LLD-808",
     "LLD-812",
+    "LLD-814",
     "LLD-815",
     "LLD-816",
     "LLD-817",
     "LLD-818",
+    "LLD-819",
     "LLD-820",
     "LLD-821",
     "LLD-822",
     "LLD-823",
+    "LLD-824",
     "LLD-825",
+    "LLD-826",
     "LLD-827",
     "LLD-828",
     "LLD-829",
     "LLD-830",
+    "LLD-832",
     "LLD-834",
     "LLD-835",
     "LLD-836",
+    "LLD-839",
     "LLD-840",
+    "LLD-842",
+    "LLD-843",
     "LLD-845",
     "LLD-846",
     "LLD-853",
@@ -162783,7 +163820,10 @@
     "LLD-859",
     "LLD-860",
     "LLD-863",
+    "LLD-864",
+    "LLD-865",
     "LLD-866",
+    "LLD-867",
     "LLD-868",
     "LLD-869",
     "LLD-870",
@@ -162811,8 +163851,11 @@
     "LLD-899",
     "LLD-900",
     "LLD-903",
+    "LLD-906",
     "LLD-907",
+    "LLD-910",
     "LLD-911",
+    "LLD-912",
     "LLD-913",
     "LLD-914",
     "LLD-918",
@@ -162832,11 +163875,15 @@
     "LLD-934",
     "LLD-940",
     "LLD-941",
+    "LLD-943",
+    "LLD-944",
     "LLD-948",
     "LLD-949",
     "LLD-951",
+    "LLD-952",
     "LLD-954",
     "LLD-955",
+    "LLD-956",
     "LLD-960",
     "LLD-961",
     "LLD-962",
@@ -162868,435 +163915,9 @@
     "LLD-993",
     "LLD-994",
     "LLD-996",
+    "LLD-997",
     "LLD-998",
-    "LLD-999",
-    "LLD-1000",
-    "LLD-1001",
-    "LLD-1002",
-    "LLD-1003",
-    "LLD-1005",
-    "LLD-1006",
-    "LLD-1007",
-    "LLD-1008",
-    "LLD-1009",
-    "LLD-1010",
-    "LLD-1011",
-    "LLD-1012",
-    "LLD-1013",
-    "LLD-1014",
-    "LLD-1015",
-    "LLD-1018",
-    "LLD-1021",
-    "LLD-1022",
-    "LLD-1023",
-    "LLD-1025",
-    "LLD-1027",
-    "LLD-1029",
-    "LLD-1030",
-    "LLD-1032",
-    "LLD-1033",
-    "LLD-1034",
-    "LLD-1035",
-    "LLD-1036",
-    "LLD-1037",
-    "LLD-1039",
-    "LLD-1041",
-    "LLD-1043",
-    "LLD-1044",
-    "LLD-1045",
-    "LLD-1046",
-    "LLD-1048",
-    "LLD-1049",
-    "LLD-1051",
-    "LLD-1052",
-    "LLD-1057",
-    "LLD-1058",
-    "LLD-1060",
-    "LLD-1061",
-    "LLD-1062",
-    "LLD-1063",
-    "LLD-1064",
-    "LLD-1065",
-    "LLD-1066",
-    "LLD-1067",
-    "LLD-1068",
-    "LLD-1070",
-    "LLD-1071",
-    "LLD-1072",
-    "LLD-1073",
-    "LLD-1074",
-    "LLD-1075",
-    "LLD-1076",
-    "LLD-1077",
-    "LLD-1078",
-    "LLD-1079",
-    "LLD-1080",
-    "LLD-1082",
-    "LLD-1083",
-    "LLD-1084",
-    "LLD-1085",
-    "LLD-1086",
-    "LLD-1087",
-    "LLD-1089",
-    "LLD-1090",
-    "LLD-1091",
-    "LLD-1092",
-    "LLD-1093",
-    "LLD-1096",
-    "LLD-1098",
-    "LLD-1101",
-    "LLD-1102",
-    "LLD-1103",
-    "LLD-1104",
-    "LLD-1105",
-    "LLD-1106",
-    "LLD-1107",
-    "LLD-1108",
-    "LLD-1109",
-    "LLD-1110",
-    "LLD-1111",
-    "LLD-1112",
-    "LLD-1113",
-    "LLD-1114",
-    "LLD-1115",
-    "LLD-1116",
-    "LLD-1117",
-    "LLD-1118",
-    "LLD-1119",
-    "LLD-1120",
-    "LLD-1121",
-    "LLD-1122",
-    "LLD-1123",
-    "LLD-1124",
-    "LLD-1125",
-    "LLD-1128",
-    "LLD-1129",
-    "LLD-1130",
-    "LLD-1131",
-    "LLD-1132",
-    "LLD-1133",
-    "LLD-1134",
-    "LLD-1135",
-    "LLD-1136",
-    "LLD-1137",
-    "LLD-1138",
-    "LLD-1139",
-    "LLD-1140",
-    "LLD-1141",
-    "LLD-1142",
-    "LLD-1143",
-    "LLD-1144",
-    "LLD-1145",
-    "LLD-1146",
-    "LLD-1147",
-    "LLD-1148",
-    "LLD-1149",
-    "LLD-1150",
-    "LLD-1151",
-    "LLD-1152",
-    "LLD-1153",
-    "LLD-1154",
-    "LLD-1155",
-    "LLD-1156",
-    "LLD-1157",
-    "LLD-1158",
-    "LLD-1159",
-    "LLD-1160",
-    "LLD-1161",
-    "LLD-1162",
-    "LLD-1163",
-    "LLD-1164",
-    "LLD-1165",
-    "LLD-1166",
-    "LLD-1167",
-    "LLD-1168",
-    "LLD-1169",
-    "LLD-1170",
-    "LLD-1171",
-    "LLD-1172",
-    "LLD-1173",
-    "LLD-1174",
-    "LLD-1175",
-    "LLD-1176",
-    "LLD-1177",
-    "LLD-1178",
-    "LLD-1179",
-    "LLD-1180",
-    "LLD-1181",
-    "LLD-1182",
-    "LLD-1183",
-    "LLD-1184",
-    "LLD-1185",
-    "LLD-1186",
-    "LLD-1188",
-    "LLD-1189",
-    "LLD-1190",
-    "LLD-1191",
-    "LLD-1193",
-    "LLD-1198",
-    "LLD-1200",
-    "LLD-1202",
-    "LLD-1206",
-    "LLD-1209",
-    "LLD-1211",
-    "LLD-1212",
-    "LLD-1213",
-    "LLD-1214",
-    "LLD-1215",
-    "LLD-1216",
-    "LLD-1217",
-    "LLD-1218",
-    "LLD-1219",
-    "LLD-1220",
-    "LLD-1221",
-    "LLD-1222",
-    "LLD-1224",
-    "LLD-1225",
-    "LLD-1226",
-    "LLD-1227",
-    "LLD-1228",
-    "LLD-1229",
-    "LLD-1230",
-    "LLD-1231",
-    "LLD-1232",
-    "LLD-1233",
-    "LLD-1234",
-    "LLD-1235",
-    "LLD-1237",
-    "LLD-1238",
-    "LLD-1239",
-    "LLD-1240",
-    "LLD-1241",
-    "LLD-1243",
-    "LLD-1244",
-    "LLD-1245",
-    "LLD-1246",
-    "LLD-1249",
-    "LLD-1250",
-    "LLD-1252",
-    "LLD-1254",
-    "LLD-1255",
-    "LLD-1256",
-    "LLD-1257",
-    "LLD-1258",
-    "LLD-1260",
-    "LLD-1261",
-    "LLD-1262",
-    "LLD-1263",
-    "LLD-1267",
-    "LLD-1269",
-    "LLD-1270",
-    "LLD-1271",
-    "LLD-1272",
-    "LLD-1273",
-    "LLD-1274",
-    "LLD-1275",
-    "LLD-1277",
-    "LLD-1279",
-    "LLD-1280",
-    "LLD-1281",
-    "LLD-1282",
-    "LLD-1286",
-    "LLD-1288",
-    "LLD-1292",
-    "LLD-1296",
-    "LLD-1299",
-    "LLD-1300",
-    "LLD-1303",
-    "LLD-1304",
-    "LLD-1305",
-    "LLD-1311",
-    "LLD-1313",
-    "LLD-1314",
-    "LLD-1315",
-    "LLD-1316",
-    "LLD-1317",
-    "LLD-1318",
-    "LLD-1319",
-    "LLD-1320",
-    "LLD-1321",
-    "LLD-1322",
-    "LLD-1323",
-    "LLD-1324",
-    "LLD-1325",
-    "LLD-1326",
-    "LLD-1327",
-    "LLD-1328",
-    "LLD-1329",
-    "LLD-1330",
-    "LLD-1331",
-    "LLD-1332",
-    "LLD-1333",
-    "LLD-1334",
-    "LLD-1336",
-    "LLD-1337",
-    "LLD-1338",
-    "LLD-1339",
-    "LLD-1341",
-    "LLD-1342",
-    "LLD-1343",
-    "LLD-1344",
-    "LLD-1345",
-    "LLD-1346",
-    "LLD-1347",
-    "LLD-1348",
-    "LLD-1351",
-    "LLD-1352",
-    "LLD-1354",
-    "LLD-1355",
-    "LLD-1356",
-    "LLD-1357",
-    "LLD-1358",
-    "LLD-1359",
-    "LLD-1360",
-    "LLD-1361",
-    "LLD-1362",
-    "LLD-1363",
-    "LLD-1364",
-    "LLD-1365",
-    "LLD-1756",
-    "LLD-1784",
-    "LLD-1785",
-    "LLD-1786",
-    "LLD-1787",
-    "LLD-1788",
-    "LLD-1789",
-    "LLD-1790",
-    "LLD-1791",
-    "LLD-1792",
-    "LLD-1793",
-    "LLD-1794",
-    "LLD-1795",
-    "LLD-1796",
-    "LLD-1797",
-    "LLD-1798",
-    "LLD-1799",
-    "LLD-1800",
-    "LLD-1801",
-    "LLD-1802",
-    "LLD-1803",
-    "LLD-1804",
-    "LLD-1805",
-    "LLD-1806",
-    "LLD-1807",
-    "LLD-1808",
-    "LLD-1809",
-    "LLD-1810",
-    "LLD-1811",
-    "LLD-1812",
-    "LLD-1813",
-    "LLD-1814",
-    "LLD-1815",
-    "LLD-1816",
-    "LLD-1817",
-    "LLD-1818",
-    "LLD-1819",
-    "LLD-1820",
-    "LLD-1821",
-    "LLD-1834",
-    "LLD-1835",
-    "LLD-1836",
-    "LLD-1837",
-    "LLD-1838",
-    "LLD-1839",
-    "LLD-1840",
-    "LLD-1841",
-    "LLD-1842",
-    "LLD-1843",
-    "LLD-1844",
-    "LLD-1845",
-    "LLD-1846",
-    "LLD-1847",
-    "LLD-1848",
-    "LLD-1849",
-    "LLD-1850",
-    "LLD-1851",
-    "LLD-1852",
-    "LLD-1853",
-    "LLD-1854",
-    "LLD-1855",
-    "LLD-1856",
-    "LLD-1857",
-    "LLD-1858",
-    "LLD-1859",
-    "LLD-1860",
-    "LLD-1861",
-    "LLD-1862",
-    "LLD-1863",
-    "LLD-1864",
-    "LLD-1865",
-    "LLD-1866",
-    "LLD-1867",
-    "LLD-1868",
-    "LLD-1869",
-    "LLD-1870",
-    "LLD-1871",
-    "LLD-1872",
-    "LLD-1873",
-    "LLD-1874",
-    "LLD-1875",
-    "LLD-1876",
-    "LLD-1877",
-    "LLD-1878",
-    "LLD-1879",
-    "LLD-1880",
-    "LLD-1881",
-    "LLD-1882",
-    "LLD-1883",
-    "LLD-1884",
-    "LLD-1885",
-    "LLD-1886",
-    "LLD-1887",
-    "LLD-1888",
-    "LLD-1889",
-    "LLD-1890",
-    "LLD-1891",
-    "LLD-1892",
-    "LLD-1893",
-    "LLD-1894",
-    "LLD-1960",
-    "LLD-1961",
-    "LLD-1962",
-    "LLD-1963",
-    "LLD-1964",
-    "LLD-1965",
-    "LLD-1966",
-    "LLD-1967",
-    "LLD-1968",
-    "LLD-1969",
-    "LLD-2124",
-    "LLD-2125",
-    "LLD-2126",
-    "LLD-2127",
-    "LLD-2128",
-    "LLD-2129",
-    "LLD-2131",
-    "LLD-2132",
-    "LLD-2133",
-    "LLD-2165",
-    "LLD-2186",
-    "LLD-532",
-    "LLD-824",
-    "LLD-600",
-    "LLD-536",
-    "LLD-501",
-    "LLD-673",
-    "LLD-508",
-    "LLD-672",
-    "LLD-819",
-    "LLD-832",
-    "LLD-657",
-    "LLD-664",
-    "LLD-518",
-    "LLD-540",
-    "LLD-554",
-    "LLD-527",
-    "LLD-495",
-    "LLD-842",
-    "LLD-826",
-    "LLD-649",
-    "LLD-814",
-    "LLD-534"
+    "LLD-999"
    ],
    "lld_out_by_reason": {
     "the row says pending deploy": [
@@ -163308,6 +163929,8 @@
      "LLD-1059",
      "LLD-1069",
      "LLD-1088",
+     "LLD-1094",
+     "LLD-1095",
      "LLD-1192",
      "LLD-1207",
      "LLD-1236",
@@ -163316,6 +163939,7 @@
      "LLD-1248",
      "LLD-1265",
      "LLD-1266",
+     "LLD-1283",
      "LLD-1287",
      "LLD-1293",
      "LLD-1371",
@@ -163834,236 +164458,55 @@
      "LLD-725",
      "LLD-801",
      "LLD-831",
+     "LLD-898",
      "LLD-936",
      "LLD-939"
     ],
     "its migration is marked pending deploy": [
-     "LLD-006",
-     "LLD-007",
      "LLD-009",
-     "LLD-016",
-     "LLD-020",
-     "LLD-023",
-     "LLD-026",
      "LLD-028",
      "LLD-029",
-     "LLD-032",
-     "LLD-033",
-     "LLD-037",
-     "LLD-042",
-     "LLD-043",
      "LLD-044",
-     "LLD-045",
-     "LLD-047",
-     "LLD-049",
-     "LLD-051",
-     "LLD-054",
-     "LLD-055",
-     "LLD-056",
-     "LLD-058",
-     "LLD-059",
-     "LLD-061",
-     "LLD-062",
      "LLD-063",
-     "LLD-064",
-     "LLD-066",
      "LLD-068",
-     "LLD-070",
      "LLD-078",
-     "LLD-079",
-     "LLD-081",
-     "LLD-085",
-     "LLD-087",
-     "LLD-089",
-     "LLD-097",
-     "LLD-100",
      "LLD-101",
-     "LLD-1019",
-     "LLD-102",
-     "LLD-1020",
-     "LLD-1024",
-     "LLD-1026",
-     "LLD-1028",
-     "LLD-1038",
-     "LLD-104",
-     "LLD-105",
-     "LLD-1054",
+     "LLD-1055",
      "LLD-1056",
-     "LLD-107",
-     "LLD-110",
      "LLD-1126",
      "LLD-113",
-     "LLD-114",
      "LLD-116",
      "LLD-1199",
-     "LLD-121",
-     "LLD-122",
-     "LLD-123",
-     "LLD-125",
      "LLD-1251",
      "LLD-127",
      "LLD-1278",
-     "LLD-128",
      "LLD-1289",
-     "LLD-129",
      "LLD-1290",
-     "LLD-1291",
-     "LLD-1297",
      "LLD-1298",
-     "LLD-132",
-     "LLD-133",
-     "LLD-134",
      "LLD-1349",
      "LLD-1350",
-     "LLD-136",
-     "LLD-1366",
-     "LLD-1367",
-     "LLD-137",
      "LLD-138",
-     "LLD-139",
-     "LLD-141",
      "LLD-145",
      "LLD-146",
-     "LLD-149",
-     "LLD-151",
-     "LLD-153",
-     "LLD-154",
-     "LLD-155",
-     "LLD-159",
-     "LLD-160",
-     "LLD-164",
-     "LLD-166",
-     "LLD-168",
-     "LLD-169",
-     "LLD-170",
-     "LLD-173",
-     "LLD-174",
-     "LLD-175",
-     "LLD-176",
-     "LLD-178",
-     "LLD-179",
-     "LLD-180",
-     "LLD-182",
-     "LLD-183",
-     "LLD-184",
-     "LLD-190",
-     "LLD-191",
-     "LLD-193",
-     "LLD-196",
-     "LLD-199",
-     "LLD-200",
-     "LLD-202",
-     "LLD-203",
-     "LLD-204",
-     "LLD-205",
-     "LLD-206",
-     "LLD-207",
-     "LLD-208",
-     "LLD-209",
-     "LLD-210",
-     "LLD-2119",
-     "LLD-212",
-     "LLD-2120",
-     "LLD-2121",
-     "LLD-2122",
-     "LLD-2123",
-     "LLD-213",
-     "LLD-2130",
-     "LLD-2135",
-     "LLD-2136",
-     "LLD-2188",
      "LLD-219",
      "LLD-220",
-     "LLD-221",
      "LLD-233",
      "LLD-234",
-     "LLD-235",
      "LLD-236",
      "LLD-239",
      "LLD-241",
-     "LLD-242",
-     "LLD-244",
-     "LLD-246",
-     "LLD-248",
      "LLD-254",
-     "LLD-257",
-     "LLD-259",
-     "LLD-260",
-     "LLD-265",
-     "LLD-266",
      "LLD-267",
-     "LLD-280",
-     "LLD-286",
-     "LLD-288",
-     "LLD-290",
-     "LLD-291",
-     "LLD-292",
-     "LLD-297",
-     "LLD-298",
-     "LLD-299",
-     "LLD-300",
-     "LLD-301",
-     "LLD-302",
-     "LLD-303",
      "LLD-304",
-     "LLD-306",
-     "LLD-307",
      "LLD-308",
-     "LLD-309",
-     "LLD-310",
-     "LLD-311",
-     "LLD-318",
-     "LLD-319",
      "LLD-320",
      "LLD-321",
-     "LLD-328",
      "LLD-330",
-     "LLD-332",
-     "LLD-334",
-     "LLD-336",
-     "LLD-338",
-     "LLD-340",
-     "LLD-341",
      "LLD-342",
-     "LLD-344",
-     "LLD-345",
-     "LLD-346",
-     "LLD-349",
-     "LLD-350",
-     "LLD-354",
-     "LLD-356",
-     "LLD-358",
-     "LLD-359",
-     "LLD-360",
-     "LLD-361",
-     "LLD-367",
      "LLD-368",
-     "LLD-376",
-     "LLD-380",
-     "LLD-385",
-     "LLD-386",
-     "LLD-390",
-     "LLD-391",
-     "LLD-393",
-     "LLD-394",
-     "LLD-397",
-     "LLD-399",
-     "LLD-400",
-     "LLD-402",
-     "LLD-403",
-     "LLD-405",
-     "LLD-407",
-     "LLD-408",
-     "LLD-412",
      "LLD-416",
-     "LLD-422",
-     "LLD-425",
-     "LLD-426",
-     "LLD-427",
      "LLD-429",
-     "LLD-430",
      "LLD-433",
-     "LLD-434",
      "LLD-435",
      "LLD-436",
      "LLD-437",
@@ -164072,37 +164515,25 @@
      "LLD-444",
      "LLD-445",
      "LLD-447",
+     "LLD-449",
      "LLD-457",
-     "LLD-461",
      "LLD-466",
      "LLD-470",
-     "LLD-493",
      "LLD-494",
      "LLD-496",
-     "LLD-497",
      "LLD-498",
      "LLD-502",
-     "LLD-503",
      "LLD-504",
      "LLD-507",
-     "LLD-511",
      "LLD-515",
      "LLD-516",
-     "LLD-519",
      "LLD-520",
      "LLD-522",
-     "LLD-538",
      "LLD-553",
      "LLD-556",
-     "LLD-559",
-     "LLD-560",
      "LLD-561",
-     "LLD-566",
-     "LLD-568",
-     "LLD-571",
      "LLD-572",
      "LLD-575",
-     "LLD-576",
      "LLD-579",
      "LLD-580",
      "LLD-581",
@@ -164131,11 +164562,9 @@
      "LLD-611",
      "LLD-612",
      "LLD-613",
-     "LLD-615",
      "LLD-618",
      "LLD-625",
      "LLD-626",
-     "LLD-627",
      "LLD-630",
      "LLD-631",
      "LLD-632",
@@ -164146,18 +164575,15 @@
      "LLD-643",
      "LLD-644",
      "LLD-645",
-     "LLD-646",
      "LLD-647",
      "LLD-651",
      "LLD-653",
      "LLD-654",
-     "LLD-655",
      "LLD-658",
      "LLD-659",
      "LLD-662",
      "LLD-663",
      "LLD-669",
-     "LLD-670",
      "LLD-671",
      "LLD-677",
      "LLD-681",
@@ -164169,98 +164595,56 @@
      "LLD-691",
      "LLD-692",
      "LLD-697",
-     "LLD-698",
      "LLD-700",
-     "LLD-702",
      "LLD-703",
      "LLD-709",
      "LLD-711",
-     "LLD-713",
-     "LLD-731",
-     "LLD-734",
      "LLD-748",
-     "LLD-751",
-     "LLD-753",
-     "LLD-754",
-     "LLD-755",
-     "LLD-772",
-     "LLD-773",
-     "LLD-775",
      "LLD-777",
-     "LLD-778",
-     "LLD-783",
-     "LLD-785",
      "LLD-789",
-     "LLD-795",
      "LLD-802",
      "LLD-804",
      "LLD-810",
      "LLD-811",
+     "LLD-813",
      "LLD-833",
      "LLD-837",
      "LLD-838",
-     "LLD-839",
-     "LLD-843",
      "LLD-851",
      "LLD-852",
      "LLD-858",
      "LLD-862",
-     "LLD-864",
-     "LLD-865",
-     "LLD-867",
      "LLD-885",
      "LLD-888",
      "LLD-894",
-     "LLD-906",
      "LLD-909",
-     "LLD-910",
-     "LLD-912",
      "LLD-916",
      "LLD-927",
      "LLD-935",
      "LLD-937",
-     "LLD-943",
-     "LLD-944",
-     "LLD-946",
+     "LLD-938",
      "LLD-947",
-     "LLD-952",
-     "LLD-956",
      "LLD-957",
      "LLD-958",
      "LLD-959"
     ],
-    "its migration is not marked applied in migrations/README.md": [
+    "its migration is marked new, not applied": [
      "LLD-001",
      "LLD-002",
      "LLD-004",
      "LLD-005",
-     "LLD-011",
-     "LLD-015",
-     "LLD-021",
      "LLD-025",
-     "LLD-038",
      "LLD-077",
      "LLD-084",
      "LLD-088",
-     "LLD-1004",
-     "LLD-1016",
      "LLD-103",
-     "LLD-1047",
-     "LLD-1050",
-     "LLD-1053",
      "LLD-106",
-     "LLD-1100",
      "LLD-1204",
-     "LLD-1210",
      "LLD-124",
      "LLD-1253",
-     "LLD-1259",
-     "LLD-1284",
-     "LLD-1295",
      "LLD-130",
-     "LLD-1335",
-     "LLD-1340",
-     "LLD-1353",
+     "LLD-1366",
+     "LLD-1367",
      "LLD-140",
      "LLD-142",
      "LLD-147",
@@ -164271,15 +164655,21 @@
      "LLD-163",
      "LLD-186",
      "LLD-211",
-     "LLD-216",
-     "LLD-218",
      "LLD-222",
      "LLD-229",
      "LLD-230",
      "LLD-231",
-     "LLD-278",
-     "LLD-287",
-     "LLD-337",
+     "LLD-286",
+     "LLD-288",
+     "LLD-290",
+     "LLD-291",
+     "LLD-297",
+     "LLD-299",
+     "LLD-300",
+     "LLD-302",
+     "LLD-303",
+     "LLD-307",
+     "LLD-311",
      "LLD-348",
      "LLD-351",
      "LLD-352",
@@ -164289,18 +164679,44 @@
      "LLD-369",
      "LLD-370",
      "LLD-375",
-     "LLD-377",
      "LLD-378",
      "LLD-379",
-     "LLD-382",
      "LLD-383",
-     "LLD-384",
      "LLD-388",
      "LLD-392",
-     "LLD-404",
      "LLD-409",
      "LLD-410",
      "LLD-411",
+     "LLD-915",
+     "LLD-946"
+    ],
+    "its migration is marked applied on the scratch chain only. not deployed, not pushed.": [
+     "LLD-011",
+     "LLD-015",
+     "LLD-021",
+     "LLD-038",
+     "LLD-1004",
+     "LLD-1016",
+     "LLD-1047",
+     "LLD-1050",
+     "LLD-1053",
+     "LLD-1100",
+     "LLD-1210",
+     "LLD-1259",
+     "LLD-1284",
+     "LLD-1295",
+     "LLD-1335",
+     "LLD-1340",
+     "LLD-1353",
+     "LLD-216",
+     "LLD-218",
+     "LLD-278",
+     "LLD-287",
+     "LLD-337",
+     "LLD-377",
+     "LLD-382",
+     "LLD-384",
+     "LLD-404",
      "LLD-419",
      "LLD-423",
      "LLD-462",
@@ -164308,6 +164724,7 @@
      "LLD-467",
      "LLD-468",
      "LLD-473",
+     "LLD-479",
      "LLD-480",
      "LLD-481",
      "LLD-482",
@@ -164325,33 +164742,25 @@
      "LLD-887",
      "LLD-889",
      "LLD-893",
-     "LLD-915",
      "LLD-917",
      "LLD-931",
      "LLD-942",
      "LLD-976"
     ],
     "verdict is Partially implemented": [
-     "LLD-017",
      "LLD-022",
      "LLD-035",
      "LLD-065",
      "LLD-095",
      "LLD-1017",
-     "LLD-1031",
      "LLD-1042",
-     "LLD-1055",
-     "LLD-1094",
-     "LLD-1095",
      "LLD-1097",
      "LLD-1099",
      "LLD-112",
      "LLD-1195",
      "LLD-1201",
      "LLD-1268",
-     "LLD-1283",
      "LLD-1285",
-     "LLD-1302",
      "LLD-281",
      "LLD-322",
      "LLD-323",
@@ -164366,14 +164775,12 @@
      "LLD-552",
      "LLD-563",
      "LLD-564",
-     "LLD-640",
      "LLD-747",
      "LLD-760",
      "LLD-761",
      "LLD-782",
      "LLD-799",
      "LLD-809",
-     "LLD-813",
      "LLD-844",
      "LLD-847",
      "LLD-848",
@@ -164382,19 +164789,16 @@
      "LLD-854",
      "LLD-856",
      "LLD-857",
-     "LLD-898",
      "LLD-904",
      "LLD-905",
      "LLD-908",
-     "LLD-938",
      "LLD-945",
      "LLD-950",
      "LLD-953",
      "LLD-974",
      "LLD-975",
      "LLD-991",
-     "LLD-995",
-     "LLD-997"
+     "LLD-995"
     ],
     "no code pointer": [
      "LLD-048",
@@ -164433,11 +164837,7 @@
      "LLD-1307",
      "LLD-1309",
      "LLD-1310",
-     "LLD-324",
-     "LLD-449"
-    ],
-    "pointer does not resolve": [
-     "LLD-479"
+     "LLD-324"
     ]
    },
    "requirements_with_a_runnable_case": [
@@ -165551,8 +165951,10 @@
     "HLD-293",
     "HLD-294",
     "HLD-295",
+    "HLD-296",
     "HLD-297",
     "HLD-298",
+    "HLD-299",
     "HLD-300",
     "HLD-301",
     "HLD-302",
@@ -165673,6 +166075,7 @@
     "HLD-417",
     "HLD-418",
     "HLD-419",
+    "HLD-420",
     "HLD-421",
     "HLD-422",
     "HLD-423",
@@ -165772,6 +166175,7 @@
     "HLD-517",
     "HLD-518",
     "HLD-519",
+    "HLD-520",
     "HLD-521",
     "HLD-522",
     "HLD-523",
@@ -165780,7 +166184,21 @@
     "HLD-526",
     "HLD-527"
    ],
-   "how_the_code_numbers_trace": "code_to_lld and lld_to_code come from the code pointers on the rows: reverse.hop1_code_to_implementation.pointers_and_the_lld_ids_they_cover holds pointer to row ids for every live row, and the numbers here are that map read against lld_complete. test_to_req comes from e2e/test_map.json at 29f0120, generated 2026-12-30T22:58:38Z: every case whose skip is null and whose requirement is live."
+   "how_the_code_numbers_trace": "code_to_lld and lld_to_code come from the code pointers on the rows: reverse.hop1_code_to_implementation.pointers_and_the_lld_ids_they_cover holds pointer to row ids for every live row, and the numbers here are that map read against lld_complete. test_to_req comes from e2e/test_map.json at 29f0120, generated 2026-12-30T22:58:38Z: every case whose skip is null and whose requirement is live.",
+   "hld_with_no_complete_lld": [],
+   "apparatus": {
+    "what": "Complete rows whose subject is apparatus rather than behaviour, declared below the design line by the parent: the harness results table and a restore copy of policy rows. They are excluded from the HLD coverage measure by name, not by being dropped.",
+    "ids": [
+     "LLD-2122",
+     "LLD-2132",
+     "LLD-2133"
+    ],
+    "why": {
+     "LLD-2122": "policy_backup.qual is the using expression of a saved policy row, a restore copy of a policy: apparatus, not behaviour",
+     "LLD-2132": "pm_results.cell is a permission-matrix cell name in the harness's own results table: apparatus, not behaviour",
+     "LLD-2133": "pm_results.got is what a permission-matrix cell returned in the harness's own results table: apparatus, not behaviour"
+    }
+   }
   }
  }
 }

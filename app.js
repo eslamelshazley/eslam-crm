@@ -9769,10 +9769,12 @@ function leadAddFields(prefix) {
         const who = owner.full_name || owner.username || 'بدون سيلز';
         /* 0593: الرقم اللي عنده نتيجة قبل كده بنوري نتيجته بدل ما نرفضه كتكرار */
         out.hidden = false; out.className = 'msg err';
+        /* the refusal names its code, so the paragraph is identifiable and not only prose */
+        out.dataset.code = 'err.dup_phone';
         out.textContent = code0
           ? ('الرقم ده موجود بالفعل · نتيجته: ' + stName0 + ' · صاحب الليد: ' + who)
           : ('الرقم ده موجود بالفعل كليد جديد · صاحب الليد: ' + who);
-        toast('الرقم مكرر', true);
+        toast('الرقم مكرر', true, 'err.dup_phone');
         return;
       }
       const { data: sup } = await sb.from('suppression').select('phone_e164').eq('phone_e164', phone).maybeSingle();

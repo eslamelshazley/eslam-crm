@@ -1,6 +1,11 @@
 -- ============================================================================
 -- 0150_drop_retired_columns.sql
 -- Status: new, not applied — ONE-WAY, and it must be deployed alone
+-- WAITS: not part of the 0139-0155 batch and not picked up by the runner from here;
+-- it ships alone, one release after the nine functions that still name these columns
+-- are rewritten (close_batch, crm_create_sale, crm_lead_result_routing,
+-- crm_release_batch_leads, crm_return_to_pool, crm_route_leads, guard_lead_update,
+-- pull_batch, release_stale_leads).
 -- What it does: drops the three columns the design retires, in one file, after
 -- everything that read them has stopped.
 --   LLD-1294  `81_drop_retired_columns.sql`, deployed alone at least one release

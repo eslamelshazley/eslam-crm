@@ -2909,7 +2909,7 @@ async function ensureMeeting(i, lead) {
   if (lead.meeting) return lead.meeting;
   const el = $('f-mtg-' + i);
   const v = el ? el.value : '';
-  if (!v) { toast('حدد معاد الاجتماع الأول', true); return null; }
+  if (!v) { toast('حدد معاد الميتنج الأول', true, 'err.meeting_required'); return null; }
   const iso = new Date(v).toISOString();
   const { data, error } = await sb.from('meetings').insert({
     lead_id: lead.id, seller_id: me.id, scheduled_at: iso, kind: 'visit',
@@ -3081,7 +3081,7 @@ async function saveLead(i, btn) {
   const isMeetNow = statusVal === 'meeting_set';
   /* 0593: فولو وميتنج ليهم حقل إجباري واحد على الأقل */
   if (statusVal === 'interested' && !cbVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد المكالمة الجاية الأول', true, 'err.callback_required'); }
-  if (isMeetNow && !mtgVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد الاجتماع الأول', true); }
+  if (isMeetNow && !mtgVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد الميتنج الأول', true, 'err.meeting_required'); }
   /* 0639: مفيش تغيير = مفيش حفظة */
   if (saveIsNoop(i)) {
     if (btn) btn.dataset.busy = '';

@@ -302,7 +302,7 @@
    {
     "data": "DND and the blocked-number list",
     "cells": [
-     "own / team / company / company",
+     "company / company / company / company",
      "own / no / no / no",
      "no / no / yes / yes",
      "no / no / no / no",
@@ -341,7 +341,7 @@
    {
     "data": "Import list and its metadata",
     "cells": [
-     "no / no / no / yes",
+     "no / no / yes / yes",
      "no / no / no / yes",
      "no / no / no / yes",
      "no / no / no / yes",
@@ -354,7 +354,7 @@
    {
     "data": "Campaign routing settings",
     "cells": [
-     "no / no / yes / yes",
+     "no / yes / yes / yes",
      "no / no / yes / yes",
      "no / no / yes / yes",
      "no / no / no / no",
@@ -380,7 +380,7 @@
    {
     "data": "User account",
     "cells": [
-     "no / team / company / company",
+     "own / team / company / company",
      "no / no / no / yes",
      "no / no / no / yes",
      "no / no / no / yes",

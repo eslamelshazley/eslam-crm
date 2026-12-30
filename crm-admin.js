@@ -1036,7 +1036,8 @@
        read off the row rather than out of the page. */
     var COLS = [['name', 'البائع'], ['state', 'الحالة'], ['calls', 'مكالمات'], ['batches', 'الباتشات'],
       ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
-      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة']];
+      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'],
+      ['mix', 'مزيج النتائج']];
     return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-kpi-row"><thead><tr>' +
       COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) {

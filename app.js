@@ -379,16 +379,16 @@ async function openMyAccount() {
       <label for="ma-name">الاسم</label>
       <input id="ma-name" readonly>
       <label for="ma-phone">الموبايل</label>
-      <input id="ma-phone" type="tel" inputmode="tel" autocapitalize="none" placeholder="01...">
+      <input id="ma-phone" data-testid="acct-phone" type="tel" inputmode="tel" autocapitalize="none" placeholder="01...">
       <label for="ma-email">الإيميل</label>
-      <input id="ma-email" type="email" inputmode="email" autocapitalize="none" placeholder="you@company.com">
+      <input id="ma-email" data-testid="acct-email" type="email" inputmode="email" autocapitalize="none" placeholder="you@company.com">
       <label>الثيم</label>
       <div class="actions" style="display:flex;gap:8px;margin-bottom:8px">
         <button class="ghost small" id="ma-theme-light" data-testid="theme-toggle" type="button">فاتح</button>
         <button class="ghost small" id="ma-theme-dark" data-testid="theme-toggle" type="button">غامق</button>
       </div>
       <p class="muted">الدور والتيم ليدر بيتغيروا من الأونر بس.</p>
-      <button class="primary" id="ma-save" type="button">حفظ</button>
+      <button class="primary" id="ma-save" data-testid="acct-save" type="button">حفظ</button>
     </div>`;
     document.body.appendChild(m);
     m.querySelector('#ma-x').addEventListener('click', () => { m.hidden = true; });
@@ -912,12 +912,16 @@ function renderPunchButton() {
   if (r && r.check_out_at) {
     b.textContent = 'خلصت النهاردة ' + cairoHHMM(r.check_out_at);
     b.disabled = true; b.dataset.kind = ''; b.classList.add('done');
+    b.removeAttribute('data-testid');
   } else if (r && r.check_in_at) {
     b.textContent = 'تسجيل انصراف';
     b.disabled = false; b.dataset.kind = 'out'; b.classList.add('out');
+    /* one control, two states: the testid says which state it is in */
+    b.setAttribute('data-testid', 'punch-out');
   } else {
     b.textContent = 'تسجيل حضور';
     b.disabled = false; b.dataset.kind = 'in';
+    b.setAttribute('data-testid', 'punch-in');
   }
 }
 
@@ -4051,8 +4055,8 @@ async function paintCal() {
     const dayList = dayKey ? (byDay.get(dayKey) || []) : [];
     bodyHtml = `<div class="cal-grid">${WD.join('')}${cells.join('')}</div>
       <div class="cal-legend">
-        <span><i class="dot meeting"></i> ميتنج</span>
-        <span><i class="dot follow"></i> فولو</span>
+        <span><i class="dot meeting" data-testid="cal-dot"></i> ميتنج</span>
+        <span><i class="dot follow" data-testid="cal-dot"></i> فولو</span>
       </div>
       ${calDayBlock()}`;
   }
@@ -4060,7 +4064,7 @@ async function paintCal() {
   wrap.innerHTML = `
     <div class="card">
       <div class="seg">
-        <button type="button" data-view="month" class="${view === 'month' ? 'on' : ''}">شهري</button>
+        <button type="button" data-view="month" data-testid="cal-month" class="${view === 'month' ? 'on' : ''}">شهري</button>
         <button type="button" data-view="week" class="${view === 'week' ? 'on' : ''}">أسبوعي</button>
       </div>
       <div class="cal-head">
@@ -4373,10 +4377,10 @@ async function drawData(body) {
       <p class="muted">كل الليدز من الداتابيز مباشرة، والفلتر بيستعلم الداتابيز مش الشاشة.</p>
       <div class="fbar">
         <button class="primary" id="d-addf" type="button">+ ${T('أضف فلتر')}</button>
-        <button class="ghost" id="d-saved" type="button">${T('فلاتر محفوظة')}</button>
-        <button class="ghost" id="d-clear" type="button">${T('مسح الفلاتر')}</button>
+        <button class="ghost" id="d-saved" data-testid="filter-save" type="button">${T('فلاتر محفوظة')}</button>
+        <button class="ghost" id="d-clear" data-testid="filter-clear" type="button">${T('مسح الفلاتر')}</button>
       </div>
-      <div id="d-frows" class="frows"></div>
+      <div id="d-frows" class="frows" data-testid="data-filter"></div>
     </div>
 
     <div id="data-table"></div></div>`;
@@ -4828,8 +4832,8 @@ async function loadDataRows() {
   out.innerHTML = `
     <div class="card">
       <div class="dbar">
-        <div class="tag"><b>${total}</b> نتيجة</div>
-        <button class="ghost" id="d-cols">الأعمدة</button>
+        <div class="tag" data-testid="data-count"><b>${total}</b> نتيجة</div>
+        <button class="ghost" id="d-cols" data-testid="col-pick">الأعمدة</button>
         <button class="ghost" id="d-csv" data-testid="export">تصدير CSV</button>
         <select id="d-sort" data-testid="sort" class="dsort">
           <option value="entered_at" ${dataState.sort === 'entered_at' ? 'selected' : ''}>الأحدث دخول</option>
@@ -4867,7 +4871,7 @@ async function loadDataRows() {
       <div class="dpage">
         <button class="ghost" id="d-prev" ${dataState.page === 0 ? 'disabled' : ''}>السابق</button>
         <span class="tag">صفحة ${page} من ${pages}</span>
-        <button class="ghost" id="d-next" ${page >= pages ? 'disabled' : ''}>التالي</button>
+        <button class="ghost" id="d-next" data-testid="page-next" ${page >= pages ? 'disabled' : ''}>التالي</button>
       </div>
     </div>`;
 

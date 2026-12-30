@@ -1002,6 +1002,31 @@ function searchRowHtml(id, countId, ph) {
   </div>`;
 }
 
+/* 0635: فوق تاب المتابعة — كام ميعاد فات، وكام النهاردة، وكام جاي، من نفس الصفوف
+   اللي بتترسم تحتها. اللي مالوش ميعاد بيتحسب لوحده عشان المجموع يفضل مساوي للصفوف. */
+function followCountsHtml(leads) {
+  const dayOf = (d) => {
+    const x = new Date(d);
+    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  };
+  const today = dayOf(Date.now());
+  let late = 0; let due = 0; let coming = 0; let none = 0;
+  (leads || []).forEach((l) => {
+    const cb = (l.state || {}).callback_at;
+    if (!cb) { none++; return; }
+    const d = dayOf(cb);
+    if (d < today) late++;
+    else if (d === today) due++;
+    else coming++;
+  });
+  return `<div class="fbar fcounts" data-testid="follow-counts">
+    <span class="tag">${esc(tr('متأخر'))} <b data-testid="follow-late">${late}</b></span>
+    <span class="tag">${esc(tr('مستحق النهاردة'))} <b data-testid="follow-due">${due}</b></span>
+    <span class="tag">${esc(tr('جاي'))} <b data-testid="follow-coming">${coming}</b></span>
+    ${none ? `<span class="tag">${esc(tr('بدون ميعاد'))} <b data-testid="follow-none">${none}</b></span>` : ''}
+  </div>`;
+}
+
 function bindRail(fn) {
   document.querySelectorAll('.rail button').forEach((b) => {
     b.addEventListener('click', () => fn(b.dataset.stab));
@@ -1229,6 +1254,11 @@ async function loadSellerTabInner(tab, opts) {
         .select('*')
         .in('id', ids).eq('owner_id', me.id);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
+      /* 0635: حالة الليد لازم تروح مع الصف، من غيرها عدد «متأخر / النهاردة / جاي» مش هيتحسب */
+      (states || []).forEach((s) => {
+        const l = byId.get(s.lead_id);
+        if (l) l.state = Object.assign({ status_code: 'interested' }, s);
+      });
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
   } else if (sellerState.tab === 'meet') {
@@ -1608,7 +1638,7 @@ function drawList(hostEl, opts) {
     }).join('');
     const isMeet = code === 'meeting_set';
     return `
-    <div class="lrow${rowClass}" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}">
+    <div class="lrow${rowClass}" data-row="${i}" data-lead="${esc(l.id)}" data-det="det-${i}" data-lbls="${(sellerState.lblsByLead.get(l.id) || []).map((x) => x.id).join(' ')}" data-search="${esc([l.full_name, l.phone_e164, l.project, l.camp].filter(Boolean).join(' '))}">
       <div class="lcell lname" data-open="${i}">
         <b>${esc(l.full_name || 'بدون اسم')}</b>
         ${tab === 'follow' && s.callback_at ? `<span class="when">${esc(fmtDate(s.callback_at))}${cdHtml(s.callback_at)}</span>` : ''}
@@ -1839,7 +1869,12 @@ function drawList(hostEl, opts) {
     </div>` : '';
 
   paint(`${sharedCard}<div class="card">
-      <div class="tag">${tab === 'batch' ? 'سحبة ' + leads.length + ' ليد' : (tab === 'follow' ? 'متابعة · ' + leads.length : (tab === 'done' ? 'ميتنج تم · ' + leads.length : (tab === 'campaign' ? 'كامبين · ' + leads.length : 'ميتنج · ' + leads.length)))}</div>
+      <div class="lcounts" data-testid="list-counts">
+        <span class="tag" data-testid="batch-count-box">${esc(tr('السحبة'))} <b id="batch-count" data-testid="batch-count">—</b></span>
+        <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count">—</b></span>
+        <span class="tag">${tab === 'batch' ? 'سحبة ' + leads.length + ' ليد' : (tab === 'follow' ? 'متابعة · ' + leads.length : (tab === 'done' ? 'ميتنج تم · ' + leads.length : (tab === 'campaign' ? 'كامبين · ' + leads.length : 'ميتنج · ' + leads.length)))}</span>
+      </div>
+      ${tab === 'follow' ? followCountsHtml(leads) : ''}
       ${searchRowHtml('lead-search', 'lead-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       ${(sellerState.lblOpts || []).length ? `<div class="lblfilter"><label for="lead-search-lbl">الليبل</label>
         <select id="lead-search-lbl"><option value="">كل الليبلز</option>
@@ -1856,6 +1891,36 @@ function drawList(hostEl, opts) {
     </div>`);
 
   bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el);
+
+  /* 0635: الرقمين منفصلين — عدد السحبة المفتوحة، وعدد ليدز السيلز في كل التابات.
+     واحد مابيقفش مكان التاني، وكل واحد جنبه اسمه. */
+  (async () => {
+    const bEl = $('batch-count');
+    const oEl = $('owned-count');
+    if (!bEl && !oEl) return;
+    try {
+      if (bEl) {
+        /* السحبة المفتوحة بتتقرا من التاب بتاعها، ولو إحنا في تاب تاني بنسأل عنها
+           بدل ما نحط صفر وهمي */
+        let bid = sellerState.batch && sellerState.batch.id;
+        if (!bid && me && me.id) {
+          const { data: ob } = await sb.from('batches').select('id').eq('seller_id', me.id).eq('status', 'open').limit(1);
+          bid = (ob && ob[0] && ob[0].id) || null;
+        }
+        if (!bid) bEl.textContent = '0';
+        else if (tab === 'batch' && sellerState.batch && sellerState.batch.id === bid) bEl.textContent = String(leads.length);
+        else {
+          const { count } = await sb.from('batch_leads').select('lead_id', { count: 'exact', head: true })
+            .eq('batch_id', bid).is('closed_at', null);
+          bEl.textContent = count == null ? '—' : String(count);
+        }
+      }
+      if (oEl && me && me.id) {
+        const { count: owned } = await sb.from('leads').select('id', { count: 'exact', head: true }).eq('owner_id', me.id);
+        oEl.textContent = owned == null ? '—' : String(owned);
+      }
+    } catch (_) { /* رقم مش مقروء يفضل شرطة */ }
+  })();
 
   function hideAll(except) {
     el.querySelectorAll('.ldetail').forEach((d) => { if (d.id !== 'det-' + except) d.hidden = true; });

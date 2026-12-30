@@ -1,18 +1,18 @@
 {
- "build": "20261230-0609",
+ "build": "20261230-0635",
  "generated": "2026-12-30",
  "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. That pass added no scope. Two areas were added after it on 30 December 2026 with the owner's approval: A-UI, how the lead panel's boxes are laid out, 8 sub-features and 8 requirements, with the box inventory held once in D8; and O-FREE, freelancers who bring leads, 6 sub-features and 6 requirements, with the freelancer rule held once in D9. All 14 are marked newly added and uncovered. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
  "counts": {
-  "features": 161,
-  "requirements": 272,
+  "features": 162,
+  "requirements": 273,
   "areas": 27,
   "modules": 8,
   "covered": 15,
   "partial": 13,
-  "uncovered": 133,
+  "uncovered": 134,
   "reqCovered": 28,
   "reqPartial": 18,
-  "reqUncovered": 226
+  "reqUncovered": 227
  },
  "coverageNote": "The coverage summary counts SUB-FEATURES, not requirements. 161 sub-features: 15 covered, 13 partial, 133 uncovered. 272 requirements: 28 covered, 18 partial, 226 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.",
  "modules": [
@@ -3174,6 +3174,22 @@
     "H"
    ],
    "desc": "The app refuses to record a freelancer who is already a user account and refuses to turn a freelancer into a user, so one person is never paid twice for the same sale. Done = adding a freelancer with the phone of an existing account is refused, and a freelancer cannot be given a role or a login.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "O-DATA-07",
+   "name": "Search row on the data table",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "desc": "The data table always offers its search row: on a profile that has never saved a filter, and when a boss lands on the screen from the global search, the box is there with the term in it. Done = the box is visible without adding a filter first, and typing narrows the rows and the count.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -9002,6 +9018,26 @@
    "currentTestFile": null,
    "must": "Refuse a second check-in, a check-out without a check-in, and a punch whose location cannot be read: nothing is written and the message says the location could not be read.",
    "accept": "Each case shows its own message and writes nothing; a refused location shows «مقدرتش أجيب موقعك، جرّب تاني».",
+   "cites": []
+  },
+  {
+   "id": "O-DATA-07.R1",
+   "feature": "O-DATA-07",
+   "featureName": "Search row on the data table",
+   "module": "H6",
+   "moduleName": "Management views and reporting",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Keep the data table's search row on screen at all times: a profile that has never saved a filter still gets the search box, and a search carried in from the global search shows its term in that box instead of filtering invisibly.",
+   "accept": "On a fresh profile the البيانات screen opens with the search box visible; typing a phone fragment narrows the rows and the count to the matches; a term arriving from the global search is visible in the box.",
    "cites": []
   }
  ]

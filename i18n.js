@@ -1,6 +1,9 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "كل ليدزك": "All your leads",
+    "مستحق النهاردة": "Due today",
+    "بدون ميعاد": "No date set",
     "افتح": "Open",
     "رجوع": "Back",
     "مش عارف أفتح الليد": "Could not open the lead",

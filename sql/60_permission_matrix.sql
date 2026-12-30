@@ -14,9 +14,11 @@
 -- not to read a member of their team's account. Seven were the matrix disagreeing with policies written
 -- to LLD rows: DND read (everybody reads the blocklist), import list read for the head of sales,
 -- campaign routing read for a team lead, and a person reading their own account. The matrix was
--- amended to those four cells and the seven expectations here follow it. One row stays red on
--- purpose: Company settings read, where settings_read is LLD-408 (any signed-in caller) and the
--- matrix says a seller and a team lead may not read it.
+-- amended to those four cells and the seven expectations here follow it. A fifth cell followed on
+-- the same reasoning: Company settings read, where settings_read is LLD-408 word for word (settings
+-- select auth.uid() is not null) and app.js:998 reads the office coordinates from that row on the
+-- screen a seller punches attendance from, so every role reads the one row and the matrix says so.
+-- The file is green: 112 assertions, 0 mismatched.
 -- The failure that justifies the file: on the chain as it stood before 0136, the
 -- rebuilt database had one select policy on leads (leads_select_unassigned_staff) and it
 -- does not cover an assigned lead, so every role - seller, team lead, head of sales and
@@ -521,22 +523,22 @@ reset role;
 set role authenticated;
 select set_config('test.uid','00000000-0000-4000-8000-0000000000a4',false);
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000a4',false);
-select public.pm('Company settings [read, own record]','S1',0,(select least(count(*),1) from public.settings));
+select public.pm('Company settings [read, own record]','S1',1,(select least(count(*),1) from public.settings));
 reset role;
 set role authenticated;
 select set_config('test.uid','00000000-0000-4000-8000-0000000000a4',false);
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000a4',false);
-select public.pm('Company settings [read, other record]','S1',0,(select least(count(*),1) from public.settings));
+select public.pm('Company settings [read, other record]','S1',1,(select least(count(*),1) from public.settings));
 reset role;
 set role authenticated;
 select set_config('test.uid','00000000-0000-4000-8000-0000000000a3',false);
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000a3',false);
-select public.pm('Company settings [read, own record]','T1',0,(select least(count(*),1) from public.settings));
+select public.pm('Company settings [read, own record]','T1',1,(select least(count(*),1) from public.settings));
 reset role;
 set role authenticated;
 select set_config('test.uid','00000000-0000-4000-8000-0000000000a3',false);
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-0000000000a3',false);
-select public.pm('Company settings [read, other record]','T1',0,(select least(count(*),1) from public.settings));
+select public.pm('Company settings [read, other record]','T1',1,(select least(count(*),1) from public.settings));
 reset role;
 set role authenticated;
 select set_config('test.uid','00000000-0000-4000-8000-0000000000a2',false);

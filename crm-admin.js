@@ -410,6 +410,12 @@
   async function figure(key, a) {
     a = a || {};
     var m = RPC_MAP[key];
+    if (m && m.compose && RPC_READY[key] !== false) {
+      try {
+        var c = await m.compose(a);
+        if (c) { RPC_READY[key] = true; SRC[key] = 'rpc'; return c; }
+      } catch (e) { RPC_READY[key] = false; }
+    }
     if (m && m.fn && RPC_READY[key] !== false) {
       try {
         var r = await sb.rpc(m.fn, m.args(a));

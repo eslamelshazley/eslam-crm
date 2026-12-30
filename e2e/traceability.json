@@ -8,7 +8,7 @@
   "hld_ids": 527,
   "hld_with_lld": 527,
   "lld_ids": 1969,
-  "lld_with_hld": 1351,
+  "lld_with_hld": 1424,
   "lld_with_code_pointer": 1940,
   "lld_open": 6,
   "lld_one_rule_many_citations": 54,
@@ -22,10 +22,10 @@
   },
   "requirements_live": 352,
   "requirements_superseded": 1,
-  "lld_without_hld": 618,
+  "lld_without_hld": 545,
   "lld_without_code_pointer": 29,
-  "lld_with_neither_hld_nor_requirement": 606,
-  "lld_with_requirement_code": 1351,
+  "lld_with_neither_hld_nor_requirement": 482,
+  "lld_with_requirement_code": 1475,
   "lld_retired": 17,
   "lld_verdicts": {
    "Implemented and committed": 1894,
@@ -125863,7 +125863,9 @@
    "id": "LLD-1371",
    "rule": "`attempts.channel` is channel text DEFAULT 'call'::text NOT NULL, and the database refuses a row unless channel in ('call', 'whatsapp').",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-LEAD-15.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "attempts.channel",
@@ -125880,10 +125882,11 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-LEAD-15.R3"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-LEAD-15.R3; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1372",
@@ -125934,7 +125937,30 @@
   {
    "id": "LLD-1375",
    "rule": "`backup_jobs.tables` is tables jsonb DEFAULT '[]'::jsonb NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
+   "implements": [
+    "HLD-035",
+    "HLD-044",
+    "HLD-049",
+    "HLD-070",
+    "HLD-073",
+    "HLD-087",
+    "HLD-096",
+    "HLD-097",
+    "HLD-099",
+    "HLD-100",
+    "HLD-140",
+    "HLD-151",
+    "HLD-161",
+    "HLD-162",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-414",
+    "HLD-423",
+    "HLD-424",
+    "HLD-493"
+   ],
    "serves": [
     "O-OPS-04.R1",
     "O-OPS-04.R3"
@@ -125954,7 +125980,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "default"
+   "rule_basis": "default",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1376",
@@ -126005,12 +126033,24 @@
   {
    "id": "LLD-1382",
    "rule": "`broadcasts.audience` is audience text DEFAULT 'team'::text NOT NULL, and the database refuses a row unless audience in ('all', 'team', 'pick').",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-032",
+    "HLD-194",
+    "HLD-204",
+    "HLD-207",
+    "HLD-300",
+    "HLD-301",
+    "HLD-361",
+    "HLD-362",
+    "HLD-500",
+    "HLD-506"
+   ],
    "serves": [
+    "S-REQ-02.R2",
     "S-REQ-02.R3",
     "S-REQ-02.R4",
-    "S-REQ-02.R5",
-    "S-REQ-02.R2"
+    "S-REQ-02.R5"
    ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -126027,12 +126067,21 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "constraint"
+   "rule_basis": "constraint",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1383",
    "rule": "`broadcasts.recipient_count` is recipient_count integer DEFAULT 0 NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-194",
+    "HLD-204",
+    "HLD-364",
+    "HLD-365",
+    "HLD-506"
+   ],
    "serves": [
     "S-BCAST-01.R3",
     "S-BCAST-01.R4"
@@ -126052,7 +126101,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "default"
+   "rule_basis": "default",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1385",
@@ -126195,12 +126246,24 @@
   {
    "id": "LLD-1399",
    "rule": "`contact_requests.decided_by` is decided_by uuid, and it must name a row in `profiles(id)`.",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-032",
+    "HLD-194",
+    "HLD-204",
+    "HLD-207",
+    "HLD-300",
+    "HLD-301",
+    "HLD-361",
+    "HLD-362",
+    "HLD-500",
+    "HLD-506"
+   ],
    "serves": [
+    "S-REQ-02.R2",
     "S-REQ-02.R3",
     "S-REQ-02.R4",
-    "S-REQ-02.R5",
-    "S-REQ-02.R2"
+    "S-REQ-02.R5"
    ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -126217,7 +126280,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "foreign key"
+   "rule_basis": "foreign key",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1403",
@@ -126246,7 +126311,9 @@
    "id": "LLD-1404",
    "rule": "`freelancers.updated_by` is updated_by uuid, and it must name a row in `profiles(id)`.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancers.updated_by",
@@ -126263,10 +126330,11 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "foreign key",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1406",
@@ -126439,7 +126507,9 @@
    "id": "LLD-1426",
    "rule": "`lead_state.updated_by` is updated_by uuid, and it must name a row in `profiles(id)`.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-AUDIT-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.updated_by",
@@ -126456,16 +126526,30 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "foreign key",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-AUDIT-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-AUDIT-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1434",
    "rule": "`leads.entered_at` is entered_at timestamp with time zone DEFAULT now() NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-049",
+    "HLD-074",
+    "HLD-084",
+    "HLD-116",
+    "HLD-157",
+    "HLD-194",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-330"
+   ],
+   "serves": [
+    "O-OVER-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.entered_at",
@@ -126482,10 +126566,11 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "default",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-OVER-01.R2"
-   ]
+   ],
+   "link_source": "LLD.md:134 carries the codes for this subject"
   },
   {
    "id": "LLD-1439",
@@ -126513,7 +126598,14 @@
   {
    "id": "LLD-1440",
    "rule": "`lists.name` is text NOT NULL, so a list cannot be written without a name.",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-194",
+    "HLD-204",
+    "HLD-364",
+    "HLD-365",
+    "HLD-506"
+   ],
    "serves": [
     "S-BCAST-01.R3",
     "S-BCAST-01.R4"
@@ -126536,12 +126628,29 @@
     "corrected: the earlier rule quoted a storage policy or a NOT NULL the line does not carry"
    ],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "constraint"
+   "rule_basis": "constraint",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1444",
    "rule": "`lists.price` is price numeric(14,2), and the database refuses a row unless price is null or price >= 0.",
-   "implements": [],
+   "implements": [
+    "HLD-049",
+    "HLD-073",
+    "HLD-074",
+    "HLD-084",
+    "HLD-116",
+    "HLD-155",
+    "HLD-157",
+    "HLD-158",
+    "HLD-194",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-326",
+    "HLD-414"
+   ],
    "serves": [
     "O-PIPE-05.R4"
    ],
@@ -126560,7 +126669,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "constraint"
+   "rule_basis": "constraint",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1453",
@@ -126775,12 +126886,24 @@
   {
    "id": "LLD-1494",
    "rule": "`resale_units.created_by` is created_by uuid, and the database refuses a row unless public.is_staff() and created_by = auth.uid().",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-032",
+    "HLD-194",
+    "HLD-204",
+    "HLD-207",
+    "HLD-300",
+    "HLD-301",
+    "HLD-361",
+    "HLD-362",
+    "HLD-500",
+    "HLD-506"
+   ],
    "serves": [
+    "S-REQ-02.R2",
     "S-REQ-02.R3",
     "S-REQ-02.R4",
-    "S-REQ-02.R5",
-    "S-REQ-02.R2"
+    "S-REQ-02.R5"
    ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -126797,7 +126920,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "constraint"
+   "rule_basis": "constraint",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1500",
@@ -126895,7 +127020,9 @@
    "id": "LLD-1518",
    "rule": "`sale_split_history.changed_by` is changed_by uuid NOT NULL, and it must name a row in `profiles(id)`.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.changed_by",
@@ -126912,16 +127039,19 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "foreign key",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1519",
    "rule": "`sale_split_history.changed_at` is changed_at timestamp with time zone DEFAULT now() NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.changed_at",
@@ -126938,16 +127068,19 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "default",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1526",
    "rule": "`sales.split_pct_closing` is split_pct_closing numeric(5,2) DEFAULT 100 NOT NULL, and the database refuses a row unless split_pct_closing + split_pct_tl + split_pct_source <= 100.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.split_pct_closing",
@@ -126964,10 +127097,11 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1527",
@@ -127019,7 +127153,9 @@
    "id": "LLD-1529",
    "rule": "`sales.freelancer_term_value` is freelancer_term_value numeric(12,2), and the database refuses a row unless freelancer_term_value is null or freelancer_term_value >= 0.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-03.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.freelancer_term_value",
@@ -127036,16 +127172,19 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-03.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-03.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1530",
    "rule": "`sales.created_by` is created_by uuid, and the database refuses a row unless public.is_staff() and created_by = auth.uid().",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-AUDIT-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.created_by",
@@ -127062,16 +127201,19 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-AUDIT-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-AUDIT-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1531",
    "rule": "`sales.updated_by` is updated_by uuid, and it must name a row in `profiles(id)`.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-02.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.updated_by",
@@ -127088,16 +127230,23 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "foreign key",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-02.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-02.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1532",
    "rule": "`sales.voided_by` is voided_by uuid, and it must name a row in `profiles(id)`.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-147",
+    "HLD-212",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-02.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.voided_by",
@@ -127114,10 +127263,11 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "foreign key",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-02.R1"
-   ]
+   ],
+   "link_source": "LLD.md:265 carries the codes for this subject"
   },
   {
    "id": "LLD-1533",
@@ -127378,7 +127528,9 @@
    "id": "LLD-1550",
    "rule": "`settings.sale_rate_freelancer` is sale_rate_freelancer numeric DEFAULT 1 NOT NULL, and the database refuses a row unless sale_rate_closing >= 0 and sale_rate_closing <= 100 and sale_rate_tl >= 0 and sale_rate_tl <= 100 and sale_rate_freelancer >= 0 and sale_rate_freelancer <= 100.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.sale_rate_freelancer",
@@ -127395,15 +127547,32 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1551",
    "rule": "`settings.pool_alert_days` is pool_alert_days integer DEFAULT 3 NOT NULL, and the database refuses a row unless batch_age_alert_hours between 1 and 720 and pool_alert_days between 1 and 365.",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-083",
+    "HLD-084",
+    "HLD-087",
+    "HLD-116",
+    "HLD-157",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-333",
+    "HLD-401"
+   ],
    "serves": [
     "O-OVER-03.R1"
    ],
@@ -127422,7 +127591,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "constraint"
+   "rule_basis": "constraint",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1552",
@@ -127727,7 +127898,9 @@
    "id": "LLD-1567",
    "rule": "`sales.split_pct_tl` is ?, and the database refuses a row unless split_pct_closing + split_pct_tl + split_pct_source <= 100.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0114_sale_commission_lines.sql",
     "symbol": "sales.split_pct_tl",
@@ -127744,15 +127917,23 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1569",
    "rule": "`attempts.voided_by` is voided_by uuid, and it must name a row in `profiles(id)`.",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-088",
+    "HLD-155",
+    "HLD-195",
+    "HLD-196",
+    "HLD-420"
+   ],
    "serves": [
     "S-LEAD-21.R1"
    ],
@@ -127771,7 +127952,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "foreign key"
+   "rule_basis": "foreign key",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1583",
@@ -127868,12 +128051,24 @@
   {
    "id": "LLD-1592",
    "rule": "`contact_requests.status` is status text DEFAULT 'ok'::text NOT NULL, and the database refuses a row unless status in ('ok', 'failed', 'tested').",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-032",
+    "HLD-194",
+    "HLD-204",
+    "HLD-207",
+    "HLD-300",
+    "HLD-301",
+    "HLD-361",
+    "HLD-362",
+    "HLD-500",
+    "HLD-506"
+   ],
    "serves": [
+    "S-REQ-02.R2",
     "S-REQ-02.R3",
     "S-REQ-02.R4",
-    "S-REQ-02.R5",
-    "S-REQ-02.R2"
+    "S-REQ-02.R5"
    ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -127890,7 +128085,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "constraint"
+   "rule_basis": "constraint",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1595",
@@ -127964,8 +128161,19 @@
   {
    "id": "LLD-1600",
    "rule": "`leads.phone_e164` is phone_e164 text NOT NULL, and the database refuses a row unless phone_e164 ~ '^\\+[1-9][0-9]{7,14}$'.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-007",
+    "HLD-081",
+    "HLD-185",
+    "HLD-189",
+    "HLD-215",
+    "HLD-381",
+    "HLD-507"
+   ],
+   "serves": [
+    "A-SHELL-02.R2",
+    "O-IMPORT-02.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.phone_e164",
@@ -127982,11 +128190,12 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "A-SHELL-02.R2",
     "O-IMPORT-02.R3"
-   ]
+   ],
+   "link_source": "LLD.md:121 carries the codes for this subject"
   },
   {
    "id": "LLD-1601",
@@ -128084,7 +128293,9 @@
    "id": "LLD-1606",
    "rule": "`profiles.phone_e164` is text and nullable: no ALTER in the tree adds NOT NULL, so a profile may exist without a phone.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-USERS-02"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.phone_e164",
@@ -128104,20 +128315,33 @@
    ],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "constraint",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-USERS-02"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-USERS-02; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1608",
    "rule": "`resale_units.status` is status text DEFAULT 'ok'::text NOT NULL, and the database refuses a row unless status in ('ok', 'failed', 'tested').",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-032",
+    "HLD-194",
+    "HLD-204",
+    "HLD-207",
+    "HLD-300",
+    "HLD-301",
+    "HLD-361",
+    "HLD-362",
+    "HLD-500",
+    "HLD-506"
+   ],
    "serves": [
+    "S-REQ-02.R2",
     "S-REQ-02.R3",
     "S-REQ-02.R4",
-    "S-REQ-02.R5",
-    "S-REQ-02.R2"
+    "S-REQ-02.R5"
    ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
@@ -128134,7 +128358,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "constraint"
+   "rule_basis": "constraint",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1610",
@@ -128162,7 +128388,32 @@
   {
    "id": "LLD-1612",
    "rule": "`routing.active` is active boolean DEFAULT true NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-084",
+    "HLD-095",
+    "HLD-106",
+    "HLD-116",
+    "HLD-157",
+    "HLD-169",
+    "HLD-194",
+    "HLD-195",
+    "HLD-196",
+    "HLD-208",
+    "HLD-209",
+    "HLD-214",
+    "HLD-215",
+    "HLD-276",
+    "HLD-277",
+    "HLD-278",
+    "HLD-283",
+    "HLD-302",
+    "HLD-444",
+    "HLD-485",
+    "HLD-506"
+   ],
    "serves": [
     "O-FREE-04.R1",
     "S-DEAL-02.R4",
@@ -128185,7 +128436,9 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "rule_basis": "default"
+   "rule_basis": "default",
+   "link_source": "the requirement code the row already carried, taken to its HLD rules in requirements[]",
+   "link_basis": "linked_this_pass"
   },
   {
    "id": "LLD-1615",
@@ -128543,8 +128796,14 @@
   {
    "id": "LLD-1632",
    "rule": "`cil_photos_read` on `storage.objects` lets authenticated select.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-047",
+    "HLD-204",
+    "HLD-358"
+   ],
+   "serves": [
+    "S-RESALE-02.R2"
+   ],
    "code": {
     "file": "migrations/0128_policy_hardening.sql",
     "symbol": "cil_photos_read",
@@ -128560,7 +128819,7 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-12.R2",
     "S-RESALE-02.R2"
@@ -128569,8 +128828,14 @@
   {
    "id": "LLD-1633",
    "rule": "`cil_photos_write` on `storage.objects` lets authenticated insert, and accepts a row where bucket_id = 'cil' and case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then public.can_view_lead(((storage.foldername(name))[1])::uuid.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-047",
+    "HLD-204",
+    "HLD-358"
+   ],
+   "serves": [
+    "S-RESALE-02.R2"
+   ],
    "code": {
     "file": "migrations/0128_policy_hardening.sql",
     "symbol": "cil_photos_write",
@@ -128586,7 +128851,7 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-12.R2",
     "S-RESALE-02.R2"
@@ -128705,8 +128970,14 @@
   {
    "id": "LLD-1639",
    "rule": "`cil_photos_update` on `storage.objects` lets authenticated update.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-047",
+    "HLD-204",
+    "HLD-358"
+   ],
+   "serves": [
+    "S-RESALE-02.R2"
+   ],
    "code": {
     "file": "migrations/0128_policy_hardening.sql",
     "symbol": "cil_photos_update",
@@ -128722,7 +128993,7 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-12.R2",
     "S-RESALE-02.R2"
@@ -128731,8 +129002,14 @@
   {
    "id": "LLD-1640",
    "rule": "`cil_photos_delete` on `storage.objects` lets authenticated delete.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-047",
+    "HLD-204",
+    "HLD-358"
+   ],
+   "serves": [
+    "S-RESALE-02.R2"
+   ],
    "code": {
     "file": "migrations/0128_policy_hardening.sql",
     "symbol": "cil_photos_delete",
@@ -128748,7 +129025,7 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-12.R2",
     "S-RESALE-02.R2"
@@ -133892,8 +134169,23 @@
   {
    "id": "LLD-1869",
    "rule": "`isOwnerOrHos()` is true for `owner` and `head_of_sales` only, so a team lead opens the deals screen without the company-wide actions.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-011",
+    "HLD-013",
+    "HLD-016",
+    "HLD-017",
+    "HLD-088",
+    "HLD-097",
+    "HLD-185",
+    "HLD-471",
+    "HLD-472"
+   ],
+   "serves": [
+    "A-AUTH-06.R1",
+    "A-AUTH-06.R2",
+    "A-AUTH-08.R1",
+    "A-AUTH-08.R2"
+   ],
    "code": {
     "file": "crm-deals.js",
     "symbol": "isOwnerOrHos",
@@ -133910,7 +134202,8 @@
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
    "rule_basis": "behaviour",
-   "link_basis": "design_states_no_code"
+   "link_basis": "linked_this_pass",
+   "link_source": "every line in LLD.md naming this subject carries the same codes: A-AUTH-06.R1, A-AUTH-06.R2, A-AUTH-08.R1, A-AUTH-08.R2"
   },
   {
    "id": "LLD-1870",
@@ -134488,7 +134781,9 @@
    "id": "LLD-1899",
    "rule": "`batches.size` is size integer NOT NULL, and the database refuses a row unless size between 1 and 50.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-16.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "batches.size",
@@ -134505,16 +134800,23 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-16.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-16.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1900",
    "rule": "`batches.status` is status text DEFAULT 'ok'::text NOT NULL, and the database refuses a row unless status in ('ok', 'failed', 'tested').",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-195",
+    "HLD-196",
+    "HLD-230"
+   ],
+   "serves": [
+    "S-PIPE-02.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "batches.status",
@@ -134531,16 +134833,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-02.R1"
-   ]
+   ],
+   "link_source": "LLD.md:212 carries the codes for this subject"
   },
   {
    "id": "LLD-1901",
    "rule": "`freelancer_adjustments.period_month` is period_month date NOT NULL, and the database refuses a row unless date_trunc('month', period_month)::date = period_month.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_adjustments.period_month",
@@ -134557,16 +134862,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1902",
    "rule": "`freelancer_adjustments.amount` is amount numeric NOT NULL, and the database refuses a row unless commission_tl >= 0 and commission_tl = round((amount * split_pct_tl) / 100, 2).",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_adjustments.amount",
@@ -134583,16 +134891,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1904",
    "rule": "`freelancer_adjustments.created_by` is created_by uuid, and the database refuses a row unless public.is_staff() and created_by = auth.uid().",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_adjustments.created_by",
@@ -134609,16 +134920,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1905",
    "rule": "`freelancer_payouts.period_month` is period_month date NOT NULL, and the database refuses a row unless date_trunc('month', period_month)::date = period_month.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_payouts.period_month",
@@ -134635,16 +134949,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1906",
    "rule": "`freelancer_payouts.amount` is amount numeric NOT NULL, and the database refuses a row unless commission_tl >= 0 and commission_tl = round((amount * split_pct_tl) / 100, 2).",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_payouts.amount",
@@ -134661,16 +134978,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1907",
    "rule": "`freelancer_payouts.paid_by` is paid_by uuid, and the database refuses a row unless (paid_at is null) = (paid_by is null).",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_payouts.paid_by",
@@ -134687,16 +135007,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1908",
    "rule": "`freelancer_payouts.created_by` is created_by uuid, and the database refuses a row unless public.is_staff() and created_by = auth.uid().",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_payouts.created_by",
@@ -134713,16 +135036,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1909",
    "rule": "`freelancers.name` is text not null, so a freelancer cannot be registered without a name.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancers.name",
@@ -134742,16 +135068,25 @@
     "corrected: the earlier rule quoted a storage policy or a NOT NULL the line does not carry"
    ],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1910",
    "rule": "`freelancers.phone_e164` is phone_e164 text NOT NULL, and the database refuses a row unless phone_e164 ~ '^\\+[1-9][0-9]{7,14}$'.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-038",
+    "HLD-164",
+    "HLD-215",
+    "HLD-220",
+    "HLD-443"
+   ],
+   "serves": [
+    "O-FREE-06.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancers.phone_e164",
@@ -134768,17 +135103,20 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-FREE-01.R1",
     "O-FREE-06.R1"
-   ]
+   ],
+   "link_source": "LLD.md:314 carries the codes for this subject"
   },
   {
    "id": "LLD-1911",
    "rule": "`freelancers.term_kind` is term_kind text NOT NULL, and the database refuses a row unless term_kind in ('pct','fixed').",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancers.term_kind",
@@ -134795,16 +135133,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1912",
    "rule": "`freelancers.term_value` is term_value numeric(12,2) NOT NULL, and the database refuses a row unless term_value > 0.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancers.term_value",
@@ -134821,16 +135162,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1913",
    "rule": "`freelancers.created_by` is created_by uuid, and the database refuses a row unless public.is_staff() and created_by = auth.uid().",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancers.created_by",
@@ -134847,10 +135191,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1915",
@@ -134878,8 +135223,20 @@
   {
    "id": "LLD-1919",
    "rule": "`leads.attempt_count` is attempt_count integer DEFAULT 0 NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-074",
+    "HLD-097",
+    "HLD-099",
+    "HLD-151",
+    "HLD-195",
+    "HLD-196",
+    "HLD-369",
+    "HLD-370"
+   ],
+   "serves": [
+    "S-PIPE-05.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.attempt_count",
@@ -134896,16 +135253,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-05.R3"
-   ]
+   ],
+   "link_source": "LLD.md:132 carries the codes for this subject"
   },
   {
    "id": "LLD-1920",
    "rule": "`leads.is_dnc` is is_dnc boolean DEFAULT false NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-LEAD-14"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.is_dnc",
@@ -134922,16 +135282,24 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-LEAD-14"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-LEAD-14; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1922",
    "rule": "`leads.pull_count` is pull_count integer DEFAULT 0 NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-195",
+    "HLD-196",
+    "HLD-518"
+   ],
+   "serves": [
+    "S-PIPE-19.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.pull_count",
@@ -134948,16 +135316,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-19.R1"
-   ]
+   ],
+   "link_source": "LLD.md:144 carries the codes for this subject"
   },
   {
    "id": "LLD-1923",
    "rule": "`leads.logged_by` is logged_by uuid NOT NULL, and it must name a row in `profiles(id)`.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-14.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.logged_by",
@@ -134974,16 +135345,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-14.R3"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-14.R3; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1924",
    "rule": "`leads.pool_flag` is pool_flag boolean DEFAULT false NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-22.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.pool_flag",
@@ -135000,16 +135374,27 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-22.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-22.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1927",
    "rule": "`meetings.held` is held boolean, and the database refuses a row unless metric in ('calls','qualified','meetings','held','sales','units','revenue').",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-087",
+    "HLD-194",
+    "HLD-195",
+    "HLD-196",
+    "HLD-198",
+    "HLD-271"
+   ],
+   "serves": [
+    "S-PIPE-13.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "meetings.held",
@@ -135026,16 +135411,25 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-13.R1"
-   ]
+   ],
+   "link_source": "LLD.md:231 carries the codes for this subject"
   },
   {
    "id": "LLD-1930",
    "rule": "`ops_faults.kind` is kind text NOT NULL, and the database refuses a row unless kind in ('export', 'restore_test').",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-212",
+    "HLD-459",
+    "HLD-460",
+    "HLD-461",
+    "HLD-494"
+   ],
+   "serves": [
+    "O-OPS-02.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "ops_faults.kind",
@@ -135052,16 +135446,25 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-OPS-02.R1"
-   ]
+   ],
+   "link_source": "LLD.md:427 carries the codes for this subject"
   },
   {
    "id": "LLD-1931",
    "rule": "`ops_faults.context` is context jsonb DEFAULT '{}'::jsonb NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-212",
+    "HLD-459",
+    "HLD-460",
+    "HLD-461",
+    "HLD-494"
+   ],
+   "serves": [
+    "O-OPS-02.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "ops_faults.context",
@@ -135078,16 +135481,42 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-OPS-02.R1"
-   ]
+   ],
+   "link_source": "LLD.md:429 carries the codes for this subject"
   },
   {
    "id": "LLD-1933",
    "rule": "`profiles.role_code` is role_code text DEFAULT 'seller'::text NOT NULL, and the database refuses a row unless role_code <> 'team_lead' or team_lead_id is null.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-011",
+    "HLD-013",
+    "HLD-014",
+    "HLD-015",
+    "HLD-016",
+    "HLD-017",
+    "HLD-088",
+    "HLD-095",
+    "HLD-097",
+    "HLD-114",
+    "HLD-185",
+    "HLD-194",
+    "HLD-203",
+    "HLD-208",
+    "HLD-214",
+    "HLD-471",
+    "HLD-472",
+    "HLD-476",
+    "HLD-477",
+    "HLD-506"
+   ],
+   "serves": [
+    "A-AUTH-06.R1",
+    "A-AUTH-06.R2",
+    "A-AUTH-08.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.role_code",
@@ -135104,19 +135533,33 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "A-AUTH-06.R1",
     "A-AUTH-06.R2",
     "A-AUTH-08.R1",
     "A-AUTH-08.R2"
-   ]
+   ],
+   "link_source": "LLD.md:352 carries the codes for this subject"
   },
   {
    "id": "LLD-1934",
    "rule": "`profiles.active` is active boolean DEFAULT true NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-055",
+    "HLD-098",
+    "HLD-140",
+    "HLD-141",
+    "HLD-185",
+    "HLD-212",
+    "HLD-337",
+    "HLD-470"
+   ],
+   "serves": [
+    "A-AUTH-05.R1",
+    "O-KPI-05.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.active",
@@ -135133,17 +135576,34 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "A-AUTH-05.R1",
     "O-KPI-05.R3"
-   ]
+   ],
+   "link_source": "LLD.md:354 carries the codes for this subject"
   },
   {
    "id": "LLD-1936",
    "rule": "`retention_policy.enabled` is enabled boolean DEFAULT true NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-035",
+    "HLD-044",
+    "HLD-049",
+    "HLD-070",
+    "HLD-073",
+    "HLD-087",
+    "HLD-140",
+    "HLD-162",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-414",
+    "HLD-493"
+   ],
+   "serves": [
+    "O-OPS-04.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "retention_policy.enabled",
@@ -135160,16 +135620,29 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-OPS-04.R1"
-   ]
+   ],
+   "link_source": "LLD.md:423 carries the codes for this subject"
   },
   {
    "id": "LLD-1937",
    "rule": "`retention_policy.updated_by` is updated_by uuid, and it must name a row in `profiles(id)`.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-083",
+    "HLD-136",
+    "HLD-143",
+    "HLD-150",
+    "HLD-153",
+    "HLD-211",
+    "HLD-212",
+    "HLD-221",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "retention_policy.updated_by",
@@ -135186,16 +135659,24 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-05.R1"
-   ]
+   ],
+   "link_source": "LLD.md:424 carries the codes for this subject"
   },
   {
    "id": "LLD-1938",
    "rule": "`sales.sale_date` is sale_date date DEFAULT ((now() AT TIME ZONE 'Africa/Cairo'::text))::date NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-072",
+    "HLD-185",
+    "HLD-347",
+    "HLD-446"
+   ],
+   "serves": [
+    "A-SHELL-10.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.sale_date",
@@ -135212,17 +135693,20 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "A-SHELL-10.R1",
     "O-ATT-01.R1"
-   ]
+   ],
+   "link_source": "LLD.md:49 carries the codes for this subject"
   },
   {
    "id": "LLD-1939",
    "rule": "`sales.freelancer_term_kind` is freelancer_term_kind text, and the database refuses a row unless freelancer_term_kind is null or freelancer_term_kind in ('pct','fixed').",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-03.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.freelancer_term_kind",
@@ -135239,16 +135723,20 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-03.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-03.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1940",
    "rule": "`settings.batch_size` is batch_size integer DEFAULT 3 NOT NULL, so a row cannot be written without it and the default stands when the caller says nothing.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-16.R1",
+    "S-PIPE-16.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.batch_size",
@@ -135265,17 +135753,20 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-16.R1",
     "S-PIPE-16.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-16.R1, S-PIPE-16.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1941",
    "rule": "`settings.sale_rate_tl` is sale_rate_tl numeric DEFAULT 0.2 NOT NULL, and the database refuses a row unless sale_rate_closing >= 0 and sale_rate_closing <= 100 and sale_rate_tl >= 0 and sale_rate_tl <= 100 and sale_rate_freelancer >= 0 and sale_rate_freelancer <= 100.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.sale_rate_tl",
@@ -135292,16 +135783,36 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1943",
    "rule": "`targets.scope` is scope text NOT NULL, and the database refuses a row unless scope in ('company', 'seller').",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-084",
+    "HLD-087",
+    "HLD-116",
+    "HLD-152",
+    "HLD-157",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-338",
+    "HLD-490",
+    "HLD-506"
+   ],
+   "serves": [
+    "O-KPI-06.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "targets.scope",
@@ -135318,16 +135829,41 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-KPI-06.R1"
-   ]
+   ],
+   "link_source": "LLD.md:413 carries the codes for this subject"
   },
   {
    "id": "LLD-1944",
    "rule": "`targets.period_month` is period_month date NOT NULL, and the database refuses a row unless date_trunc('month', period_month)::date = period_month.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-072",
+    "HLD-074",
+    "HLD-084",
+    "HLD-087",
+    "HLD-116",
+    "HLD-152",
+    "HLD-157",
+    "HLD-185",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-338",
+    "HLD-347",
+    "HLD-446",
+    "HLD-490",
+    "HLD-506"
+   ],
+   "serves": [
+    "A-SHELL-10.R1",
+    "O-KPI-06.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "targets.period_month",
@@ -135344,18 +135880,38 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "A-SHELL-10.R1",
     "O-ATT-01.R1",
     "O-KPI-06.R1"
-   ]
+   ],
+   "link_source": "LLD.md:49 carries the codes for this subject"
   },
   {
    "id": "LLD-1945",
    "rule": "`targets.metric` is metric text NOT NULL, and the database refuses a row unless metric in ('calls','qualified','meetings','held','sales','units','revenue').",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-084",
+    "HLD-087",
+    "HLD-116",
+    "HLD-152",
+    "HLD-157",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-338",
+    "HLD-490",
+    "HLD-506"
+   ],
+   "serves": [
+    "O-KPI-06.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "targets.metric",
@@ -135372,16 +135928,36 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-KPI-06.R1"
-   ]
+   ],
+   "link_source": "LLD.md:416 carries the codes for this subject"
   },
   {
    "id": "LLD-1946",
    "rule": "`targets.target_value` is target_value numeric NOT NULL, and the database refuses a row unless target_value >= 0.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-084",
+    "HLD-087",
+    "HLD-116",
+    "HLD-152",
+    "HLD-157",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-338",
+    "HLD-490",
+    "HLD-506"
+   ],
+   "serves": [
+    "O-KPI-06.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "targets.target_value",
@@ -135398,16 +135974,36 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-KPI-06.R1"
-   ]
+   ],
+   "link_source": "LLD.md:417 carries the codes for this subject"
   },
   {
    "id": "LLD-1947",
    "rule": "`targets.created_by` is created_by uuid, and the database refuses a row unless public.is_staff() and created_by = auth.uid().",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-084",
+    "HLD-087",
+    "HLD-116",
+    "HLD-152",
+    "HLD-157",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-338",
+    "HLD-490",
+    "HLD-506"
+   ],
+   "serves": [
+    "O-KPI-06.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "targets.created_by",
@@ -135424,16 +136020,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-KPI-06.R1"
-   ]
+   ],
+   "link_source": "LLD.md:418 carries the codes for this subject"
   },
   {
    "id": "LLD-1951",
    "rule": "`settings.sale_rate_closing` is sale_rate_closing numeric not null default 0.5, and the database refuses a row unless sale_rate_closing >= 0 and sale_rate_closing <= 100 and sale_rate_tl >= 0 and sale_rate_tl <= 100 and sale_rate_freelancer >= 0 and sale_rate_freelancer <= 100.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0120_live_baseline_tables.sql",
     "symbol": "settings.sale_rate_closing",
@@ -135451,16 +136050,35 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1952",
    "rule": "`settings.batch_age_alert_hours` is batch_age_alert_hours integer not null default 48, and the database refuses a row unless batch_age_alert_hours between 1 and 720 and pool_alert_days between 1 and 365.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-083",
+    "HLD-084",
+    "HLD-087",
+    "HLD-116",
+    "HLD-157",
+    "HLD-194",
+    "HLD-198",
+    "HLD-212",
+    "HLD-214",
+    "HLD-302",
+    "HLD-333",
+    "HLD-401"
+   ],
+   "serves": [
+    "O-OVER-03.R1"
+   ],
    "code": {
     "file": "migrations/0117_settings_alert_thresholds.sql",
     "symbol": "settings.batch_age_alert_hours",
@@ -135478,10 +136096,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-OVER-03.R1"
-   ]
+   ],
+   "link_source": "LLD.md:377 carries the codes for this subject"
   },
   {
    "id": "LLD-1956",
@@ -135510,7 +136129,9 @@
    "id": "LLD-1957",
    "rule": "`routing.mode` is ?, and the database refuses a row unless mode in ('fixed', 'round_robin', 'shares').",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-PIPE-05.R2"
+   ],
    "code": {
     "file": "migrations/0121_missing_columns.sql",
     "symbol": "routing.mode",
@@ -135527,10 +136148,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-PIPE-05.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-PIPE-05.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-1959",
@@ -135845,8 +136467,16 @@
   {
    "id": "LLD-1973",
    "rule": "`crm_freelancer_adjustment_add`: adds an adjustment to a freelancer's month, refusing a zero amount with the sentence the rule names.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-147",
+    "HLD-212",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-02.R1",
+    "O-FREE-01.R1",
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0113_freelancer_payout_reversal.sql",
     "symbol": "crm_freelancer_adjustment_add",
@@ -135862,7 +136492,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_states_no_code"
+   "link_basis": "linked_this_pass",
+   "link_source": "every line in LLD.md naming this subject carries the same codes: O-AUDIT-02.R1, O-FREE-01.R1, O-FREE-05.R1"
   },
   {
    "id": "LLD-1974",
@@ -135912,7 +136543,9 @@
    "id": "LLD-1976",
    "rule": "`crm_update_my_contact`: lets the caller change their own phone, applying the phone rule and writing the history row.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "A-SHELL-02.R1"
+   ],
    "code": {
     "file": "migrations/0133_live_helpers_and_triggers.sql",
     "symbol": "crm_update_my_contact",
@@ -135928,7 +136561,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_states_no_code"
+   "link_basis": "cited_code_not_in_the_index",
+   "link_note": "the design names the subject and every line naming it carries A-SHELL-02.R1, which the index does not hold"
   },
   {
    "id": "LLD-1977",
@@ -136305,8 +136939,18 @@
   {
    "id": "LLD-1993",
    "rule": "`lead_state.interest_type` is the kind of property the client wants, and the interest box shows it in its type field.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-080",
+    "HLD-114",
+    "HLD-116",
+    "HLD-195",
+    "HLD-196",
+    "HLD-203",
+    "HLD-434"
+   ],
+   "serves": [
+    "S-LEAD-04.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.interest_type",
@@ -136324,16 +136968,27 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-04.R1"
-   ]
+   ],
+   "link_source": "LLD.md:163 carries the codes for this subject"
   },
   {
    "id": "LLD-1994",
    "rule": "`lead_state.interest_area` is the area the client wants, and the interest box shows it in its area field.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-080",
+    "HLD-114",
+    "HLD-116",
+    "HLD-195",
+    "HLD-196",
+    "HLD-203",
+    "HLD-434"
+   ],
+   "serves": [
+    "S-LEAD-04.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.interest_area",
@@ -136351,16 +137006,23 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-04.R1"
-   ]
+   ],
+   "link_source": "LLD.md:163 carries the codes for this subject"
   },
   {
    "id": "LLD-1995",
    "rule": "`lead_state.payment_type` is how the client means to pay, shown on the unit card as the payment line.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-195",
+    "HLD-196",
+    "HLD-437"
+   ],
+   "serves": [
+    "S-LEAD-11.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.payment_type",
@@ -136378,16 +137040,23 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-11.R1"
-   ]
+   ],
+   "link_source": "LLD.md:161 carries the codes for this subject"
   },
   {
    "id": "LLD-1996",
    "rule": "`lead_state.down_payment_code` is the down-payment band the client chose, chosen from the fixed list in the interest box.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-195",
+    "HLD-196",
+    "HLD-437"
+   ],
+   "serves": [
+    "S-LEAD-11.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.down_payment_code",
@@ -136405,16 +137074,23 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-11.R1"
-   ]
+   ],
+   "link_source": "LLD.md:162 carries the codes for this subject"
   },
   {
    "id": "LLD-1997",
    "rule": "`lead_state.down_payment_other` is the down payment written in when the band is other, and the box shows it as a free field.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-195",
+    "HLD-196",
+    "HLD-437"
+   ],
+   "serves": [
+    "S-LEAD-11.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.down_payment_other",
@@ -136432,16 +137108,25 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-11.R1"
-   ]
+   ],
+   "link_source": "LLD.md:162 carries the codes for this subject"
   },
   {
    "id": "LLD-1998",
    "rule": "`lead_status.name_ar` is the Arabic name of a status, and a status code prints as that name wherever the app shows a status.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-115",
+    "HLD-120",
+    "HLD-185",
+    "HLD-191"
+   ],
+   "serves": [
+    "A-SHELL-04.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_status.name_ar",
@@ -136459,10 +137144,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "A-SHELL-04.R1"
-   ]
+   ],
+   "link_source": "LLD.md:172 carries the codes for this subject"
   },
   {
    "id": "LLD-1999",
@@ -137208,7 +137894,9 @@
    "id": "LLD-2030",
    "rule": "`sale_split_history.old_pct_closing` is numeric(5,2) NOT NULL, so a row cannot be written without it and the value is constrained at the column.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.old_pct_closing",
@@ -137225,16 +137913,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2031",
    "rule": "`sale_split_history.new_pct_closing` is numeric(5,2) NOT NULL, so a row cannot be written without it and the value is constrained at the column.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.new_pct_closing",
@@ -137251,16 +137942,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2032",
    "rule": "`sale_split_history.old_commission_closing` is numeric(14,2) NOT NULL, so a row cannot be written without it and the value is constrained at the column.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.old_commission_closing",
@@ -137277,16 +137971,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2033",
    "rule": "`sale_split_history.new_commission_closing` is numeric(14,2) NOT NULL, so a row cannot be written without it and the value is constrained at the column.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.new_commission_closing",
@@ -137303,16 +138000,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2034",
    "rule": "`sale_split_history.old_commission_source` is numeric(14,2) NOT NULL, so a row cannot be written without it and the value is constrained at the column.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.old_commission_source",
@@ -137329,16 +138029,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2035",
    "rule": "`sale_split_history.new_commission_source` is numeric(14,2) NOT NULL, so a row cannot be written without it and the value is constrained at the column.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sale_split_history.new_commission_source",
@@ -137355,16 +138058,20 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-01.R2"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-01.R2; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2036",
    "rule": "`settings.office_radius_m` is integer DEFAULT 300, so a row cannot be written without it and the value is constrained at the column.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-ATT-02",
+    "O-ATT-03"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.office_radius_m",
@@ -137381,11 +138088,12 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-ATT-02",
     "O-ATT-03"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-ATT-02, O-ATT-03; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2037",
@@ -137438,8 +138146,14 @@
   {
    "id": "LLD-2039",
    "rule": "`sales.void_reason` is why a sale was voided, shown beside the void mark, or «بدون سبب» when none was given.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-147",
+    "HLD-212",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-02.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "sales.void_reason",
@@ -137457,10 +138171,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-02.R1"
-   ]
+   ],
+   "link_source": "LLD.md:266 carries the codes for this subject"
   },
   {
    "id": "LLD-2040",
@@ -137489,8 +138204,15 @@
   {
    "id": "LLD-2041",
    "rule": "`leads.last_attempt_at` is when the lead was last called, shown as its own column in the lead table.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-088",
+    "HLD-195",
+    "HLD-196",
+    "HLD-439"
+   ],
+   "serves": [
+    "S-LEAD-13.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.last_attempt_at",
@@ -137508,10 +138230,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-13.R2"
-   ]
+   ],
+   "link_source": "LLD.md:133 carries the codes for this subject"
   },
   {
    "id": "LLD-2042",
@@ -137875,8 +138598,14 @@
   {
    "id": "LLD-2057",
    "rule": "`lead_state.budget_band` is the budget band the client gave, chosen from the fixed list in the interest box.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-195",
+    "HLD-196",
+    "HLD-437"
+   ],
+   "serves": [
+    "S-LEAD-11.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.budget_band",
@@ -137894,16 +138623,23 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-11.R2"
-   ]
+   ],
+   "link_source": "LLD.md:160 carries the codes for this subject"
   },
   {
    "id": "LLD-2058",
    "rule": "`lead_state.budget_other` is the budget written in when the band is other, and the box shows it as a free field.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-195",
+    "HLD-196",
+    "HLD-437"
+   ],
+   "serves": [
+    "S-LEAD-11.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.budget_other",
@@ -137921,16 +138657,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-11.R2"
-   ]
+   ],
+   "link_source": "LLD.md:160 carries the codes for this subject"
   },
   {
    "id": "LLD-2059",
    "rule": "`leads.full_name` is the client's name, and an export records the exporting user by it.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-14.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.full_name",
@@ -137948,10 +138687,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-14.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-14.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2060",
@@ -137980,8 +138720,20 @@
   {
    "id": "LLD-2061",
    "rule": "`leads.project` is the project a lead is for, written with the lead when it is saved.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-074",
+    "HLD-097",
+    "HLD-099",
+    "HLD-151",
+    "HLD-195",
+    "HLD-196",
+    "HLD-369",
+    "HLD-370"
+   ],
+   "serves": [
+    "S-PIPE-05.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.project",
@@ -137999,16 +138751,25 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-05.R3"
-   ]
+   ],
+   "link_source": "LLD.md:123 carries the codes for this subject"
   },
   {
    "id": "LLD-2062",
    "rule": "`leads.locked_until` is when a lead's lock expires, and a lead locked into the future shows as locked and cannot be taken.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-067",
+    "HLD-068",
+    "HLD-155",
+    "HLD-195",
+    "HLD-412"
+   ],
+   "serves": [
+    "S-PIPE-20.R4"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.locked_until",
@@ -138026,16 +138787,26 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-20.R4"
-   ]
+   ],
+   "link_source": "LLD.md:143 carries the codes for this subject"
   },
   {
    "id": "LLD-2063",
    "rule": "`leads.dnc_reason` is why the lead is on do-not-call, shown on the DND chip in the row.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-083",
+    "HLD-117",
+    "HLD-195",
+    "HLD-196",
+    "HLD-369",
+    "HLD-370"
+   ],
+   "serves": [
+    "S-PIPE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.dnc_reason",
@@ -138053,10 +138824,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-05.R1"
-   ]
+   ],
+   "link_source": "LLD.md:136 carries the codes for this subject"
   },
   {
    "id": "LLD-2064",
@@ -138157,8 +138929,13 @@
   {
    "id": "LLD-2068",
    "rule": "`meetings.scheduled_at` is when a meeting is due, and the calendar places the meeting from it.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-199",
+    "HLD-347"
+   ],
+   "serves": [
+    "S-CAL-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "meetings.scheduled_at",
@@ -138176,10 +138953,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-CAL-01.R1"
-   ]
+   ],
+   "link_source": "LLD.md:229 carries the codes for this subject"
   },
   {
    "id": "LLD-2069",
@@ -138329,7 +139107,9 @@
    "id": "LLD-2075",
    "rule": "`profiles.full_name` is a person's name, and an export records the exporting user by it.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-USERS-02"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.full_name",
@@ -138347,16 +139127,24 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-USERS-02"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-USERS-02; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2076",
    "rule": "`profiles.username` is the account's username, shown when a person has no full name yet.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-045",
+    "HLD-140",
+    "HLD-222",
+    "HLD-394"
+   ],
+   "serves": [
+    "O-USERS-01.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.username",
@@ -138374,16 +139162,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-USERS-01.R2"
-   ]
+   ],
+   "link_source": "LLD.md:350 carries the codes for this subject"
   },
   {
    "id": "LLD-2077",
    "rule": "`profiles.email` is the account's email, shown as a tag beside the person's name.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-USERS-02"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.email",
@@ -138401,16 +139192,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-USERS-02"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-USERS-02; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2078",
    "rule": "`profiles.phone_raw` is the phone as it was typed, kept beside the normalised number.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-USERS-02"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.phone_raw",
@@ -138428,10 +139222,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-USERS-02"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-USERS-02; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2079",
@@ -138508,7 +139303,10 @@
    "id": "LLD-2082",
    "rule": "`settings.work_start` is the office day's start, and the punch's lateness is counted from it, 09:00 when it is unset.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-ATT-02",
+    "O-ATT-03"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.work_start",
@@ -138526,17 +139324,21 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-ATT-02",
     "O-ATT-03"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-ATT-02, O-ATT-03; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2083",
    "rule": "`settings.work_end` is the office day's end, and the punch's early-leave is counted from it, 18:00 when it is unset.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-ATT-02",
+    "O-ATT-03"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.work_end",
@@ -138554,11 +139356,12 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-ATT-02",
     "O-ATT-03"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-ATT-02, O-ATT-03; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2084",
@@ -138587,8 +139390,35 @@
   {
    "id": "LLD-2085",
    "rule": "`lead_events.old_value` is the value a field held before the change, shown as a dash when it was null.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-049",
+    "HLD-074",
+    "HLD-083",
+    "HLD-084",
+    "HLD-116",
+    "HLD-136",
+    "HLD-143",
+    "HLD-148",
+    "HLD-149",
+    "HLD-150",
+    "HLD-153",
+    "HLD-157",
+    "HLD-194",
+    "HLD-211",
+    "HLD-212",
+    "HLD-214",
+    "HLD-221",
+    "HLD-293",
+    "HLD-302",
+    "HLD-319",
+    "HLD-456",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1"
+   ],
    "code": {
     "file": "crm-settings-log.js",
     "symbol": "lead_events.old_value",
@@ -138605,19 +139435,47 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-01.R1",
     "O-AUDIT-03.R1",
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
-   ]
+   ],
+   "link_source": "LLD.md:393 carries the codes for this subject"
   },
   {
    "id": "LLD-2086",
    "rule": "`lead_events.new_value` is the value the field took, shown as a dash when it is null.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-049",
+    "HLD-074",
+    "HLD-083",
+    "HLD-084",
+    "HLD-116",
+    "HLD-136",
+    "HLD-143",
+    "HLD-148",
+    "HLD-149",
+    "HLD-150",
+    "HLD-153",
+    "HLD-157",
+    "HLD-194",
+    "HLD-211",
+    "HLD-212",
+    "HLD-214",
+    "HLD-221",
+    "HLD-293",
+    "HLD-302",
+    "HLD-319",
+    "HLD-456",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1"
+   ],
    "code": {
     "file": "crm-settings-log.js",
     "symbol": "lead_events.new_value",
@@ -138634,19 +139492,28 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-01.R1",
     "O-AUDIT-03.R1",
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
-   ]
+   ],
+   "link_source": "LLD.md:393 carries the codes for this subject"
   },
   {
    "id": "LLD-2087",
    "rule": "`attempts.voided_at` is when an attempt was voided. A voided attempt shows its void reason in the row, so it reads as undone rather than as a call that happened.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-082",
+    "HLD-195",
+    "HLD-196",
+    "HLD-252"
+   ],
+   "serves": [
+    "S-PIPE-06.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "attempts.voided_at",
@@ -138664,10 +139531,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-06.R3"
-   ]
+   ],
+   "link_source": "LLD.md:204 carries the codes for this subject"
   },
   {
    "id": "LLD-2088",
@@ -138817,7 +139685,9 @@
    "id": "LLD-2094",
    "rule": "`lead_events.note` is the note on a trail row. It is one of the fields that fills the interest box; with none set the box shows nothing.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-AUDIT-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_events.note",
@@ -138835,16 +139705,44 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-AUDIT-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-AUDIT-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2095",
    "rule": "`lead_events.meta` is the trail row's payload, carrying the extra facts a change records beside the old and new values.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-049",
+    "HLD-074",
+    "HLD-083",
+    "HLD-084",
+    "HLD-116",
+    "HLD-136",
+    "HLD-143",
+    "HLD-148",
+    "HLD-149",
+    "HLD-150",
+    "HLD-153",
+    "HLD-157",
+    "HLD-194",
+    "HLD-211",
+    "HLD-212",
+    "HLD-214",
+    "HLD-221",
+    "HLD-293",
+    "HLD-302",
+    "HLD-319",
+    "HLD-456",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_events.meta",
@@ -138862,13 +139760,14 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-01.R1",
     "O-AUDIT-03.R1",
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
-   ]
+   ],
+   "link_source": "LLD.md:393 carries the codes for this subject"
   },
   {
    "id": "LLD-2096",
@@ -138945,8 +139844,18 @@
   {
    "id": "LLD-2099",
    "rule": "`attempts.note` is the note an attempt carries. It is one of the fields that fills the lead's interest box; with none of them set the box shows nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-049",
+    "HLD-073",
+    "HLD-194",
+    "HLD-195",
+    "HLD-196",
+    "HLD-414",
+    "HLD-439"
+   ],
+   "serves": [
+    "S-LEAD-13.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "attempts.note",
@@ -138964,16 +139873,24 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-13.R1"
-   ]
+   ],
+   "link_source": "LLD.md:201 carries the codes for this subject"
   },
   {
    "id": "LLD-2100",
    "rule": "`attendance.work_day` is the day a punch belongs to, and the attendance table shows it as the row's day.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-072",
+    "HLD-185",
+    "HLD-347",
+    "HLD-446"
+   ],
+   "serves": [
+    "A-SHELL-10.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "attendance.work_day",
@@ -138991,17 +139908,24 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "A-SHELL-10.R1",
     "O-ATT-01.R1"
-   ]
+   ],
+   "link_source": "LLD.md:49 carries the codes for this subject"
   },
   {
    "id": "LLD-2101",
    "rule": "`audit_log.entity` is what an audit row is about, and the audit screen prints it through the entity label rather than the raw key.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-147",
+    "HLD-212",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-02.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "audit_log.entity",
@@ -139019,16 +139943,44 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-02.R1"
-   ]
+   ],
+   "link_source": "LLD.md:391 carries the codes for this subject"
   },
   {
    "id": "LLD-2102",
    "rule": "`audit_log.detail` is the audit row's payload; when a write fails the app reads a message out of it and shows that instead of a bare error.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-049",
+    "HLD-074",
+    "HLD-083",
+    "HLD-084",
+    "HLD-116",
+    "HLD-136",
+    "HLD-143",
+    "HLD-148",
+    "HLD-149",
+    "HLD-150",
+    "HLD-153",
+    "HLD-157",
+    "HLD-194",
+    "HLD-211",
+    "HLD-212",
+    "HLD-214",
+    "HLD-221",
+    "HLD-293",
+    "HLD-302",
+    "HLD-319",
+    "HLD-456",
+    "HLD-491"
+   ],
+   "serves": [
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "audit_log.detail",
@@ -139046,18 +139998,21 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-03.R1",
     "O-AUDIT-04.R1",
     "O-AUDIT-05.R1"
-   ]
+   ],
+   "link_source": "LLD.md:393 carries the codes for this subject"
   },
   {
    "id": "LLD-2103",
    "rule": "`freelancer_adjustments.reason` is why an adjustment was made, and the app reads it back out of the error or the row to show the reason.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-FREE-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "freelancer_adjustments.reason",
@@ -139075,16 +140030,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-FREE-05.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-FREE-05.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2104",
    "rule": "`lead_events.event_type` is what kind of change a trail row records, and the handover list is the rows whose type reads hand, assign, distribute, pull or route.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-AUDIT-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_events.event_type",
@@ -139102,16 +140060,29 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-AUDIT-01.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-AUDIT-01.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2105",
    "rule": "`lead_state.callback_at` is when the lead is due a callback, and a lead that carries it shows a follow-up chip with the day.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-195",
+    "HLD-196",
+    "HLD-199",
+    "HLD-261",
+    "HLD-348",
+    "HLD-351"
+   ],
+   "serves": [
+    "S-CAL-01.R2",
+    "S-CAL-03.R1",
+    "S-LEAD-04.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.callback_at",
@@ -139129,18 +140100,25 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-CAL-01.R2",
     "S-CAL-03.R1",
     "S-LEAD-04.R2"
-   ]
+   ],
+   "link_source": "LLD.md:159 carries the codes for this subject"
   },
   {
    "id": "LLD-2106",
    "rule": "`lead_state.note` is the note on the lead's state. It is one of the fields that fills the interest box; with none set the box shows nothing.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-195",
+    "HLD-196",
+    "HLD-255"
+   ],
+   "serves": [
+    "S-LEAD-01.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lead_state.note",
@@ -139158,16 +140136,41 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-01.R1"
-   ]
+   ],
+   "link_source": "LLD.md:164 carries the codes for this subject"
   },
   {
    "id": "LLD-2107",
    "rule": "`leads.source_text` is the lead's source written out, shown in the data table's source row.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-049",
+    "HLD-074",
+    "HLD-084",
+    "HLD-087",
+    "HLD-088",
+    "HLD-099",
+    "HLD-116",
+    "HLD-157",
+    "HLD-177",
+    "HLD-194",
+    "HLD-198",
+    "HLD-214",
+    "HLD-215",
+    "HLD-302",
+    "HLD-390",
+    "HLD-391",
+    "HLD-418",
+    "HLD-445",
+    "HLD-478",
+    "HLD-506"
+   ],
+   "serves": [
+    "O-IMPORT-05.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.source_text",
@@ -139185,16 +140188,26 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-IMPORT-05.R1"
-   ]
+   ],
+   "link_source": "LLD.md:2338 carries the codes for this subject"
   },
   {
    "id": "LLD-2108",
    "rule": "`leads.future_note` is the note on a future-interest lead, shown when the lead's status is future interest.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-080",
+    "HLD-116",
+    "HLD-195",
+    "HLD-196",
+    "HLD-374",
+    "HLD-375"
+   ],
+   "serves": [
+    "S-PIPE-10.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.future_note",
@@ -139212,16 +140225,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-10.R2"
-   ]
+   ],
+   "link_source": "LLD.md:137 carries the codes for this subject"
   },
   {
    "id": "LLD-2109",
    "rule": "`leads.pool_entered_at` is when the lead entered the pool, and the pool age counts from it, falling back to entered_at.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-22.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.pool_entered_at",
@@ -139239,16 +140255,29 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-22.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-22.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2110",
    "rule": "`meetings.result` is what came of a meeting, shown in the result box and carried into the meeting's detail.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-087",
+    "HLD-195",
+    "HLD-196",
+    "HLD-199",
+    "HLD-269",
+    "HLD-270",
+    "HLD-354",
+    "HLD-497"
+   ],
+   "serves": [
+    "S-CAL-06.R1",
+    "S-LEAD-17.R2"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "meetings.result",
@@ -139266,12 +140295,13 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-AUDIT-01.R1",
     "S-CAL-06.R1",
     "S-LEAD-17.R2"
-   ]
+   ],
+   "link_source": "LLD.md:32 carries the codes for this subject"
   },
   {
    "id": "LLD-2111",
@@ -139301,7 +140331,9 @@
    "id": "LLD-2112",
    "rule": "`ops_faults.build` is the build a fault happened on, shown as its own column in the faults table.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "A-SHELL-07.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "ops_faults.build",
@@ -139319,16 +140351,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "A-SHELL-07.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries A-SHELL-07.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2113",
    "rule": "`profiles.load_cap` is how many leads a seller may hold at once, and the cap field defaults to it.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-DIST-06.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.load_cap",
@@ -139346,10 +140381,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-DIST-06.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-DIST-06.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2114",
@@ -139379,7 +140415,9 @@
    "id": "LLD-2115",
    "rule": "`profiles.deleted_at` marks an account as deleted, and a deleted account is left out of the directory.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-USERS-03.R1"
+   ],
    "code": {
     "file": "migrations/0120_live_baseline_tables.sql",
     "symbol": "profiles.deleted_at",
@@ -139397,16 +140435,28 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-USERS-03.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-USERS-03.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2116",
    "rule": "`sales.voided_at` is when a sale was voided, and the row shows the void reason beside it.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-030",
+    "HLD-088",
+    "HLD-089",
+    "HLD-195",
+    "HLD-196",
+    "HLD-272",
+    "HLD-485"
+   ],
+   "serves": [
+    "S-DEAL-01.R1"
+   ],
    "code": {
     "file": "crm-freelancers.js",
     "symbol": "sales.voided_at",
@@ -139423,16 +140473,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-DEAL-01.R1"
-   ]
+   ],
+   "link_source": "LLD.md:264 carries the codes for this subject"
   },
   {
    "id": "LLD-2117",
    "rule": "`resale_units.developer` is the developer behind a unit, shown on the unit card beside the project.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-DEAL-02.R1"
+   ],
    "code": {
     "file": "migrations/0103_resale_unit_developer.sql",
     "symbol": "resale_units.developer",
@@ -139450,16 +140503,19 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-DEAL-02.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-DEAL-02.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2118",
    "rule": "`settings.load_cap` is the company default for how many leads a seller may hold, and the cap field defaults to it.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-DIST-06.R1"
+   ],
    "code": {
     "file": "crm-intake.js",
     "symbol": "settings.load_cap",
@@ -139476,10 +140532,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-DIST-06.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-DIST-06.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2119",
@@ -139604,8 +140661,18 @@
   {
    "id": "LLD-2124",
    "rule": "`meetings.approach_code` is how the meeting was approached, written from the meeting box.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-087",
+    "HLD-195",
+    "HLD-196",
+    "HLD-269",
+    "HLD-270",
+    "HLD-354",
+    "HLD-497"
+   ],
+   "serves": [
+    "S-LEAD-17.R2"
+   ],
    "code": {
     "file": "app.js",
     "symbol": "meetings.approach_code",
@@ -139622,10 +140689,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-LEAD-17.R2"
-   ]
+   ],
+   "link_source": "LLD.md:233 carries the codes for this subject"
   },
   {
    "id": "LLD-2125",
@@ -139722,8 +140790,20 @@
   {
    "id": "LLD-2129",
    "rule": "`meetings.feedback` is the feedback on a meeting, and the screen labels it «فيدباك الميتنج».",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-087",
+    "HLD-195",
+    "HLD-196",
+    "HLD-199",
+    "HLD-269",
+    "HLD-270",
+    "HLD-354",
+    "HLD-497"
+   ],
+   "serves": [
+    "S-CAL-06.R1",
+    "S-LEAD-17.R2"
+   ],
    "code": {
     "file": "i18n.js",
     "symbol": "meetings.feedback",
@@ -139740,17 +140820,20 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-CAL-06.R1",
     "S-LEAD-17.R2"
-   ]
+   ],
+   "link_source": "LLD.md:238 carries the codes for this subject"
   },
   {
    "id": "LLD-2130",
    "rule": "`lists.imported_by` is who imported the list, recorded on the row when the import runs.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-14.R3"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "lists.imported_by",
@@ -139768,16 +140851,24 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-14.R3"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-14.R3; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2131",
    "rule": "`attempts.voided` marks an attempt as undone, and the screens print «Sale voided» for a row that carries it.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-074",
+    "HLD-195",
+    "HLD-196",
+    "HLD-252"
+   ],
+   "serves": [
+    "S-PIPE-06.R1"
+   ],
    "code": {
     "file": "i18n.js",
     "symbol": "attempts.voided",
@@ -139794,10 +140885,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-06.R1"
-   ]
+   ],
+   "link_source": "LLD.md:203 carries the codes for this subject"
   },
   {
    "id": "LLD-2132",
@@ -139872,8 +140964,16 @@
   {
    "id": "LLD-2136",
    "rule": "`leads.pool_clock_at` is when the lead becomes pullable again, and the pool query takes only leads whose clock is null or past.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-067",
+    "HLD-068",
+    "HLD-155",
+    "HLD-195",
+    "HLD-412"
+   ],
+   "serves": [
+    "S-PIPE-20.R4"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.pool_clock_at",
@@ -139891,11 +140991,12 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "S-PIPE-20.R4",
     "S-PIPE-22.R1"
-   ]
+   ],
+   "link_source": "LLD.md:25 carries the codes for this subject"
   },
   {
    "id": "LLD-2154",
@@ -139970,7 +141071,9 @@
    "id": "LLD-2166",
    "rule": "`crm_send_broadcast`: writes one broadcasts row, one broadcast_recipients row per target and one notifications row for each, and refuses a caller who is not staff with refused:not_yours.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-BCAST-01.R1"
+   ],
    "code": {
     "file": "migrations/0119_lld_functions.sql",
     "symbol": "crm_send_broadcast",
@@ -139986,7 +141089,8 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_states_no_code"
+   "link_basis": "cited_code_not_in_the_index",
+   "link_note": "the design names the subject and every line naming it carries S-BCAST-01.R1, which the index does not hold"
   },
   {
    "id": "LLD-2167",
@@ -140106,7 +141210,10 @@
    "id": "LLD-2172",
    "rule": "`settings.office_label` is the office's name, written by `crm_settings_update` and shown with the office point the punch measures against.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-ATT-02",
+    "O-ATT-03"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.office_label",
@@ -140123,17 +141230,21 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-ATT-02",
     "O-ATT-03"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-ATT-02, O-ATT-03; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2173",
    "rule": "`settings.office_lat` is the office point's latitude, written by `crm_settings_update`; a punch's distance is measured from it.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-ATT-02",
+    "O-ATT-03"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.office_lat",
@@ -140150,17 +141261,21 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-ATT-02",
     "O-ATT-03"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-ATT-02, O-ATT-03; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2174",
    "rule": "`settings.office_lng` is the office point's longitude, written by `crm_settings_update`; a punch's distance is measured from it.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "O-ATT-02",
+    "O-ATT-03"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.office_lng",
@@ -140177,11 +141292,12 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "O-ATT-02",
     "O-ATT-03"
-   ]
+   ],
+   "link_note": "the design line for this subject carries O-ATT-02, O-ATT-03; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2175",
@@ -140210,7 +141326,9 @@
    "id": "LLD-2176",
    "rule": "`leads.private_pool_until` is when a lead leaves its seller's private pool, which `crm_release_lead` sets when the lead is released.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-22.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "leads.private_pool_until",
@@ -140227,10 +141345,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-22.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-22.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2177",
@@ -140258,8 +141377,25 @@
   {
    "id": "LLD-2178",
    "rule": "`settings.notification_defaults` is written by `crm_set_pool_days` as one settings write, and is the per-role notification default set.",
-   "implements": [],
-   "serves": [],
+   "implements": [
+    "HLD-013",
+    "HLD-123",
+    "HLD-134",
+    "HLD-138",
+    "HLD-139",
+    "HLD-143",
+    "HLD-145",
+    "HLD-199",
+    "HLD-211",
+    "HLD-212",
+    "HLD-221",
+    "HLD-307",
+    "HLD-492"
+   ],
+   "serves": [
+    "O-OPS-03.R1",
+    "S-NOTIF-03.R2"
+   ],
    "code": {
     "file": "migrations/0121_missing_columns.sql",
     "symbol": "settings.notification_defaults",
@@ -140276,12 +141412,13 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "linked_this_pass",
    "link_candidates": [
     "O-OPS-03.R1",
     "S-NOTIF-03.R2",
     "S-NOTIF-03.R5"
-   ]
+   ],
+   "link_source": "LLD.md:379 carries the codes for this subject"
   },
   {
    "id": "LLD-2179",
@@ -140356,7 +141493,9 @@
    "id": "LLD-2182",
    "rule": "`profiles.pool_days` is a seller's own pool days; `crm_resolve_pool_days` prefers it over `settings.pool_days`.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-22.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "profiles.pool_days",
@@ -140373,10 +141512,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-22.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-22.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2183",
@@ -140405,7 +141545,9 @@
    "id": "LLD-2184",
    "rule": "`settings.pool_days` is the company pool days, used by `crm_resolve_pool_days` when the seller has no pool_days of their own.",
    "implements": [],
-   "serves": [],
+   "serves": [
+    "S-PIPE-22.R1"
+   ],
    "code": {
     "file": "migrations/0081_live_baseline.sql",
     "symbol": "settings.pool_days",
@@ -140422,10 +141564,11 @@
    "verdict_basis": "read",
    "verdict_flags": [],
    "origin": "new item written from an unclaimed artefact at 2816e64",
-   "link_basis": "design_line_codes",
+   "link_basis": "cited_code_not_in_the_index",
    "link_candidates": [
     "S-PIPE-22.R1"
-   ]
+   ],
+   "link_note": "the design line for this subject carries S-PIPE-22.R1; the requirement index in this file does not hold that code, so the implements list could not be taken from it"
   },
   {
    "id": "LLD-2185",
@@ -150863,24 +152006,20 @@
   },
   "hop2_implementation_to_design": {
    "lld_ids": 1969,
-   "lld_ids_with_an_hld_id": 1351,
-   "lld_ids_without_an_hld_id": 618,
+   "lld_ids_with_an_hld_id": 1424,
+   "lld_ids_without_an_hld_id": 545,
    "unlinked_lld_ids": [
     "LLD-1371",
     "LLD-1372",
     "LLD-1374",
-    "LLD-1375",
     "LLD-1376",
     "LLD-1378",
-    "LLD-1382",
-    "LLD-1383",
     "LLD-1385",
     "LLD-1388",
     "LLD-1392",
     "LLD-1393",
     "LLD-1395",
     "LLD-1397",
-    "LLD-1399",
     "LLD-1403",
     "LLD-1404",
     "LLD-1406",
@@ -150891,10 +152030,7 @@
     "LLD-1414",
     "LLD-1420",
     "LLD-1426",
-    "LLD-1434",
     "LLD-1439",
-    "LLD-1440",
-    "LLD-1444",
     "LLD-1453",
     "LLD-1455",
     "LLD-1463",
@@ -150904,7 +152040,6 @@
     "LLD-1487",
     "LLD-1488",
     "LLD-1493",
-    "LLD-1494",
     "LLD-1500",
     "LLD-1507",
     "LLD-1515",
@@ -150917,7 +152052,6 @@
     "LLD-1529",
     "LLD-1530",
     "LLD-1531",
-    "LLD-1532",
     "LLD-1533",
     "LLD-1534",
     "LLD-1535",
@@ -150930,7 +152064,6 @@
     "LLD-1542",
     "LLD-1549",
     "LLD-1550",
-    "LLD-1551",
     "LLD-1552",
     "LLD-1553",
     "LLD-1554",
@@ -150945,24 +152078,19 @@
     "LLD-1565",
     "LLD-1566",
     "LLD-1567",
-    "LLD-1569",
     "LLD-1583",
     "LLD-1586",
     "LLD-1587",
     "LLD-1590",
-    "LLD-1592",
     "LLD-1595",
     "LLD-1596",
     "LLD-1599",
-    "LLD-1600",
     "LLD-1601",
     "LLD-1602",
     "LLD-1604",
     "LLD-1605",
     "LLD-1606",
-    "LLD-1608",
     "LLD-1610",
-    "LLD-1612",
     "LLD-1615",
     "LLD-1617",
     "LLD-1618",
@@ -150979,15 +152107,11 @@
     "LLD-1629",
     "LLD-1630",
     "LLD-1631",
-    "LLD-1632",
-    "LLD-1633",
     "LLD-1634",
     "LLD-1635",
     "LLD-1636",
     "LLD-1637",
     "LLD-1638",
-    "LLD-1639",
-    "LLD-1640",
     "LLD-1641",
     "LLD-1642",
     "LLD-1643",
@@ -151216,7 +152340,6 @@
     "LLD-1866",
     "LLD-1867",
     "LLD-1868",
-    "LLD-1869",
     "LLD-1870",
     "LLD-1871",
     "LLD-1872",
@@ -151243,7 +152366,6 @@
     "LLD-1893",
     "LLD-1894",
     "LLD-1899",
-    "LLD-1900",
     "LLD-1901",
     "LLD-1902",
     "LLD-1904",
@@ -151252,34 +152374,17 @@
     "LLD-1907",
     "LLD-1908",
     "LLD-1909",
-    "LLD-1910",
     "LLD-1911",
     "LLD-1912",
     "LLD-1913",
     "LLD-1915",
-    "LLD-1919",
     "LLD-1920",
-    "LLD-1922",
     "LLD-1923",
     "LLD-1924",
-    "LLD-1927",
-    "LLD-1930",
-    "LLD-1931",
-    "LLD-1933",
-    "LLD-1934",
-    "LLD-1936",
-    "LLD-1937",
-    "LLD-1938",
     "LLD-1939",
     "LLD-1940",
     "LLD-1941",
-    "LLD-1943",
-    "LLD-1944",
-    "LLD-1945",
-    "LLD-1946",
-    "LLD-1947",
     "LLD-1951",
-    "LLD-1952",
     "LLD-1956",
     "LLD-1957",
     "LLD-1959",
@@ -151296,7 +152401,6 @@
     "LLD-1970",
     "LLD-1971",
     "LLD-1972",
-    "LLD-1973",
     "LLD-1974",
     "LLD-1975",
     "LLD-1976",
@@ -151316,12 +152420,6 @@
     "LLD-1990",
     "LLD-1991",
     "LLD-1992",
-    "LLD-1993",
-    "LLD-1994",
-    "LLD-1995",
-    "LLD-1996",
-    "LLD-1997",
-    "LLD-1998",
     "LLD-1999",
     "LLD-2000",
     "LLD-2001",
@@ -151362,9 +152460,7 @@
     "LLD-2036",
     "LLD-2037",
     "LLD-2038",
-    "LLD-2039",
     "LLD-2040",
-    "LLD-2041",
     "LLD-2042",
     "LLD-2043",
     "LLD-2044",
@@ -151380,18 +152476,12 @@
     "LLD-2054",
     "LLD-2055",
     "LLD-2056",
-    "LLD-2057",
-    "LLD-2058",
     "LLD-2059",
     "LLD-2060",
-    "LLD-2061",
-    "LLD-2062",
-    "LLD-2063",
     "LLD-2064",
     "LLD-2065",
     "LLD-2066",
     "LLD-2067",
-    "LLD-2068",
     "LLD-2069",
     "LLD-2070",
     "LLD-2071",
@@ -151399,7 +152489,6 @@
     "LLD-2073",
     "LLD-2074",
     "LLD-2075",
-    "LLD-2076",
     "LLD-2077",
     "LLD-2078",
     "LLD-2079",
@@ -151408,9 +152497,6 @@
     "LLD-2082",
     "LLD-2083",
     "LLD-2084",
-    "LLD-2085",
-    "LLD-2086",
-    "LLD-2087",
     "LLD-2088",
     "LLD-2089",
     "LLD-2090",
@@ -151418,28 +152504,17 @@
     "LLD-2092",
     "LLD-2093",
     "LLD-2094",
-    "LLD-2095",
     "LLD-2096",
     "LLD-2097",
     "LLD-2098",
-    "LLD-2099",
-    "LLD-2100",
-    "LLD-2101",
-    "LLD-2102",
     "LLD-2103",
     "LLD-2104",
-    "LLD-2105",
-    "LLD-2106",
-    "LLD-2107",
-    "LLD-2108",
     "LLD-2109",
-    "LLD-2110",
     "LLD-2111",
     "LLD-2112",
     "LLD-2113",
     "LLD-2114",
     "LLD-2115",
-    "LLD-2116",
     "LLD-2117",
     "LLD-2118",
     "LLD-2119",
@@ -151447,18 +152522,14 @@
     "LLD-2121",
     "LLD-2122",
     "LLD-2123",
-    "LLD-2124",
     "LLD-2125",
     "LLD-2126",
     "LLD-2127",
     "LLD-2128",
-    "LLD-2129",
     "LLD-2130",
-    "LLD-2131",
     "LLD-2132",
     "LLD-2133",
     "LLD-2135",
-    "LLD-2136",
     "LLD-2154",
     "LLD-2155",
     "LLD-2165",
@@ -151474,7 +152545,6 @@
     "LLD-2175",
     "LLD-2176",
     "LLD-2177",
-    "LLD-2178",
     "LLD-2179",
     "LLD-2180",
     "LLD-2181",
@@ -157045,28 +158115,150 @@
  },
  "code_up_rows": {
   "what": "Live LLD rows written from the code upward: each states one database artefact the design documents do not state as a rule of their own, and each carries no implements list and no serves list because there is no design statement above it to point at. They are the pass that took the artefacts no existing row claimed at 2816e64 and gave each one a row.",
-  "count": 606,
+  "count": 482,
   "id_range": [
    "LLD-1371",
    "LLD-2187"
   ],
   "link_basis": {
-   "design_line_codes": 120,
    "code_only": 465,
-   "design_states_no_code": 21
+   "design_states_no_code": 17
   },
   "link_basis_means": {
    "design_line_codes": "the design document states the same table.column on a line that carries requirement codes; the codes are in link_candidates and the implements list follows from the requirement index. A link that can be made without a judgement.",
    "design_states_no_code": "the design document names the subject but the line carries no requirement code. The link needs the requirement the surrounding section serves.",
-   "code_only": "the design document does not state the subject. These are artefacts below the design line: a column default, a NOT NULL, a check, a trigger, an index, a policy, or a counter table the design lists by name only."
+   "code_only": "the design document does not state the subject. These are artefacts below the design line: a column default, a NOT NULL, a check, a trigger, an index, a policy, or a counter table the design lists by name only.",
+   "cited_code_not_in_the_index": "the design line states the subject and carries a requirement code, and the requirement index in this file does not hold that code, so no HLD id could be taken from it. See codes_cited_not_in_the_index."
   },
   "not_a_coverage_hole": "No live requirement lost an LLD link because of these rows: every live requirement still reaches an HLD rule and an LLD rule (352 of 352 both ways). These rows are additive detail below the design.",
-  "how_measured": "exact subject match against the column tables of LLD.md: the row's own `table.column`, or its bare column inside the section for that table; a bare object name is matched against backticked names in the document."
+  "how_measured": "exact subject match against the column tables of LLD.md: the row's own `table.column`, or its bare column inside the section for that table; a bare object name is matched against backticked names in the document.",
+  "linked_this_pass": 73
  },
  "written_against": {
   "map": "this file is the traceability map, written to the repo layout at e2e/traceability.json",
   "code_reads": "the pointers were read at 2816e64 and re-anchored there; each row carries its own read_at",
   "tree_head_when_written": "5df1a77 (integration/crm-467, migrations to 0197)",
   "written": "31 December 2026"
+ },
+ "codes_cited_not_in_the_index": {
+  "what": "Requirement codes the design cites on the line that states a row's subject, which the requirement index in this file does not hold. The row records the citation in serves and says so in link_note; the implements list cannot be taken from a code the index does not hold, so these rows have no HLD id. Whether each code is live in the requirement set or was renumbered when 56 requirements were split is not something this file can settle.",
+  "codes": 22,
+  "rows": 70,
+  "by_code": {
+   "A-SHELL-02.R1": [
+    "LLD-1976"
+   ],
+   "A-SHELL-07.R1": [
+    "LLD-2112"
+   ],
+   "O-ATT-02": [
+    "LLD-2036",
+    "LLD-2082",
+    "LLD-2083",
+    "LLD-2172",
+    "LLD-2173",
+    "LLD-2174"
+   ],
+   "O-ATT-03": [
+    "LLD-2036",
+    "LLD-2082",
+    "LLD-2083",
+    "LLD-2172",
+    "LLD-2173",
+    "LLD-2174"
+   ],
+   "O-AUDIT-01.R1": [
+    "LLD-1426",
+    "LLD-1530",
+    "LLD-2094",
+    "LLD-2104"
+   ],
+   "O-DIST-06.R1": [
+    "LLD-2113",
+    "LLD-2118"
+   ],
+   "O-FREE-01.R1": [
+    "LLD-1404",
+    "LLD-1550",
+    "LLD-1909",
+    "LLD-1911",
+    "LLD-1912",
+    "LLD-1913"
+   ],
+   "O-FREE-03.R1": [
+    "LLD-1529",
+    "LLD-1939"
+   ],
+   "O-FREE-05.R1": [
+    "LLD-1901",
+    "LLD-1902",
+    "LLD-1904",
+    "LLD-1905",
+    "LLD-1906",
+    "LLD-1907",
+    "LLD-1908",
+    "LLD-2103"
+   ],
+   "O-PIPE-05.R2": [
+    "LLD-1957"
+   ],
+   "O-USERS-02": [
+    "LLD-1606",
+    "LLD-2075",
+    "LLD-2077",
+    "LLD-2078"
+   ],
+   "O-USERS-03.R1": [
+    "LLD-2115"
+   ],
+   "S-BCAST-01.R1": [
+    "LLD-2166"
+   ],
+   "S-DEAL-01.R2": [
+    "LLD-1518",
+    "LLD-1519",
+    "LLD-1526",
+    "LLD-1567",
+    "LLD-1941",
+    "LLD-1951",
+    "LLD-2030",
+    "LLD-2031",
+    "LLD-2032",
+    "LLD-2033",
+    "LLD-2034",
+    "LLD-2035"
+   ],
+   "S-DEAL-02.R1": [
+    "LLD-1531",
+    "LLD-2117"
+   ],
+   "S-LEAD-14": [
+    "LLD-1920"
+   ],
+   "S-LEAD-15.R3": [
+    "LLD-1371"
+   ],
+   "S-PIPE-14.R1": [
+    "LLD-2059"
+   ],
+   "S-PIPE-14.R3": [
+    "LLD-1923",
+    "LLD-2130"
+   ],
+   "S-PIPE-16.R1": [
+    "LLD-1940"
+   ],
+   "S-PIPE-16.R2": [
+    "LLD-1899",
+    "LLD-1940"
+   ],
+   "S-PIPE-22.R1": [
+    "LLD-1924",
+    "LLD-2109",
+    "LLD-2176",
+    "LLD-2182",
+    "LLD-2184"
+   ]
+  }
  }
 }

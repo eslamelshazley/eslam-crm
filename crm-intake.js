@@ -70,7 +70,7 @@
   };
   var HOST = null;          /* the container the shell hands us */
   var V = {                 /* per-section state, kept across repaints */
-    dist: { bucket: 'all', sel: {}, seller: '', reason: '', target: '' },
+    dist: { bucket: 'all', sel: {}, selFrom: '', seller: '', reason: '', target: '' },
     resale: { status: 'all', open: {} },
     dnd: { q: '' },
     bcast: { mode: 'all', picked: {}, busy: false },
@@ -1180,6 +1180,37 @@
     return (v === null || v === undefined || v === '' || isNaN(Number(v))) ? capDefault : Number(v);
   }
 
+  /* A guard the screen can hold on its own, for as long as crm_distribute and
+     crm_reassign are not on the database. It is a check, not the designed
+     enforcement, and the screen says so: two reads (who holds each lead now,
+     and how loaded the target is) before one call. */
+  async function guardMove(ids, fromSeller) {
+    var held = {};
+    for (var i = 0; i < ids.length; i += 100) {
+      var part = ids.slice(i, i + 100);
+      var r = await sb.from('leads').select('id, owner_id, full_name').in('id', part);
+      if (r.error) return { error: r.error.message };
+      (r.data || []).forEach(function (l) { held[l.id] = l; });
+    }
+    var clash = [];
+    ids.forEach(function (id) {
+      var l = held[id];
+      if (!l) return;
+      /* moving a seller's leads: a lead someone else now holds would end with
+         two owners. Returning to the pool: a lead that already went to someone
+         else is not ours to release. */
+      if (fromSeller ? (l.owner_id && l.owner_id !== fromSeller) : !!l.owner_id) clash.push(l);
+    });
+    if (clash.length) {
+      return {
+        error: clash.length + ' ' + T('ليد بقى مع سيلز تاني (' + clash.slice(0, 3).map(function (l) {
+          return l.full_name || l.id;
+        }).join('، ') + ') — مش هينفع يتحرك، وإلا يبقى له صاحبين')
+      };
+    }
+    return { ok: true };
+  }
+
   async function renderDist(body) {
     body.innerHTML = '<div class="card"><p class="muted">' + T('لحظة…') + '</p></div>';
     var d = await distData();
@@ -1221,7 +1252,7 @@
 
     var rowsHtml = shown.map(function (l) {
       return '<label class="dist-row">' +
-        '<input type="checkbox" data-cilead="' + esc(l.id) + '"' + (st.sel[l.id] ? ' checked' : '') + '>' +
+        '<input type="checkbox" data-cilead="' + esc(l.id) + '" data-cisel="pool"' + (st.sel[l.id] ? ' checked' : '') + '>' +
         '<span class="dwho"><span class="dname">' + esc(l.full_name || T('بدون اسم')) + '</span>' +
         '<span class="dphone">' + esc(l.phone_e164 || '') + (l.project ? ' · ' + esc(l.project) : '') + '</span></span>' +
         '<span class="dchips">' +
@@ -1249,7 +1280,7 @@
         (own.length ? '<div class="dist-rows">' + own.map(function (l) {
           var s = states[l.id] || {};
           return '<label class="dist-row">' +
-            '<input type="checkbox" data-cilead="' + esc(l.id) + '"' + (st.sel[l.id] ? ' checked' : '') + '>' +
+            '<input type="checkbox" data-cilead="' + esc(l.id) + '" data-cisel="seller"' + (st.sel[l.id] ? ' checked' : '') + '>' +
             '<span class="dwho"><span class="dname">' + esc(l.full_name || T('بدون اسم')) + '</span>' +
             '<span class="dphone">' + esc(l.phone_e164 || '') + '</span></span>' +
             '<span class="dchips"><span class="chip mini">' + esc(stName(s.status_code || 'new')) + '</span>' +
@@ -1285,6 +1316,7 @@
           '<button class="ghost small" type="button" id="ci-route">' + T('حوّل') + '</button>' +
           '<button class="ghost small" type="button" id="ci-pool">' + T('رجّع للبول') + '</button>' +
         '</div>' +
+        '<p class="muted">' + T('الحماية اللي هنا فحص في الشاشة: السيلز اللي على السقف مش بياخد ليدز، والليد اللي بقى مع حد تاني مش بيتحرك. المنع النهائي في الداتابيز لسه مش منزل.') + '</p>' +
         (unR.count !== null && unR.count > un.length
           ? '<p class="muted">' + T('معروض') + ' ' + un.length + ' ' + T('من') + ' ' + unR.count + '</p>' : '') +
         (shown.length ? '<div class="dist-rows">' + rowsHtml + '</div>'
@@ -1312,6 +1344,7 @@
     if (ssel) ssel.addEventListener('change', function () {
       st.seller = ssel.value;
       st.sel = {};
+      st.selFrom = '';
       renderDist(body);
     });
     var tgt = document.getElementById('ci-dist-target');
@@ -1329,7 +1362,18 @@
     body.querySelectorAll('[data-cilead]').forEach(function (cb) {
       cb.addEventListener('change', function () {
         var id = cb.getAttribute('data-cilead');
+        var src = cb.getAttribute('data-cisel');
+        /* the pool list and a seller's list are two different moves; one
+           selection never mixes them, so a tick in the other list starts over */
+        if (cb.checked && Object.keys(st.sel).length && st.selFrom && st.selFrom !== src) {
+          st.sel = {};
+          st.selFrom = src;
+          body.querySelectorAll('[data-cilead]').forEach(function (x) { x.checked = false; });
+          toast(T('الاختيار اتقفل على القايمة دي'));
+        }
+        if (cb.checked && !st.selFrom) st.selFrom = src;
         if (cb.checked) st.sel[id] = true; else delete st.sel[id];
+        if (!Object.keys(st.sel).length) st.selFrom = '';
         sync();
       });
     });
@@ -1372,13 +1416,25 @@
       var to = (document.getElementById('ci-dist-target') || {}).value;
       if (!to) return toast(T('اختار سيلز تحوّل عليه'), true);
       var why = (document.getElementById('ci-dist-reason') || {}).value || '';
+      var fromSeller = st.selFrom === 'seller' ? st.seller : null;
+      var tgt = S.sellers.filter(function (x) { return x.id === to; })[0];
+      var cap = capOf(tgt || {}, d.capDefault);
+      var ownedNow = d.owned[to] || 0;
+      if (ownedNow >= cap) {
+        return toast(T('السيلز ده على السقف') + ' (' + ownedNow + ' / ' + cap + ') — ' + T('مش هياخد ليدز. ارفع السقف أو اقفل شغل الأول.'), true);
+      }
+      if (ownedNow + ids.length > cap && typeof window.confirm === 'function') {
+        if (!window.confirm(T('ده هيوصل السيلز لـ') + ' ' + (ownedNow + ids.length) + ' ' + T('فوق السقف') + ' ' + cap + '. ' + T('أكمل؟'))) return;
+      }
+      var g = await guardMove(ids, fromSeller);
+      if (g.error) return toast(g.error, true);
       route.disabled = true;
       /* the design's writer first: crm_reassign when the leads come off a
          seller, crm_distribute when they go out of the pool. Both check the
          team and the cap. The live route call is the fallback. */
       var res;
-      if (st.seller) {
-        res = await callFn('crm_reassign', { p_from_seller: st.seller, p_lead_ids: ids, p_to_seller: to, p_reason: why });
+      if (fromSeller) {
+        res = await callFn('crm_reassign', { p_from_seller: fromSeller, p_lead_ids: ids, p_to_seller: to, p_reason: why });
       } else {
         res = await callFn('crm_distribute', { p_lead_ids: ids, p_to_seller: to, p_reason: why });
       }
@@ -1400,10 +1456,13 @@
       var ids = selIds();
       if (!ids.length) return toast(T('اختار ليدز الأول'), true);
       var why = (document.getElementById('ci-dist-reason') || {}).value || '';
+      var fromSeller = st.selFrom === 'seller' ? st.seller : null;
+      var g = await guardMove(ids, fromSeller);
+      if (g.error) return toast(g.error, true);
       pool.disabled = true;
       /* the design releases through crm_reassign with no target, which is the
          per-lead crm_release_lead; the live return call is the fallback. */
-      var res = await callFn('crm_reassign', { p_from_seller: st.seller || null, p_lead_ids: ids, p_to_seller: null, p_reason: why });
+      var res = await callFn('crm_reassign', { p_from_seller: fromSeller, p_lead_ids: ids, p_to_seller: null, p_reason: why });
       if (res.missing || res.error) {
         var rr = await sb.rpc('crm_return_to_pool', { p_leads: ids });
         res = rr.error ? { error: rr.error } : { data: rr.data };

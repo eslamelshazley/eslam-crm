@@ -1,0 +1,630 @@
+{
+ "generated": "2026-12-30",
+ "build": "20261230-0672",
+ "entries": [
+  {
+   "id": "O-OVER-01.R1",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadOverview",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-OVER-01.R2",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadOverview",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-OVER-01.R3",
+   "module": "crm-report.js",
+   "code": "crm-report.js · openBatchCounts",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-OVER-01.R4",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadPoolAge",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-OVER-03.R1",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadExceptions, exceptionBlock, batchAlertHours",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-KPI-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI, §4.29",
+   "code": "crm-admin.js · rangeBounds, rangeBar, drawKpi",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-KPI-01.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI (company column)",
+   "code": "crm-admin.js · LOCAL.kpi (total vs rows)",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-KPI-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI, §4.29 crm_kpi_seller",
+   "code": "crm-admin.js · LOCAL.kpi (perSeller)",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-KPI-02.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §8 D2, §7.8",
+   "lld": "LLD §5.7 KPI, §4.29",
+   "code": "crm-admin.js · LOCAL.kpi (voided_at is null)",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-KPI-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI (funnel), §4.29 crm_kpi_funnel",
+   "code": "crm-admin.js · LOCAL.kpi (funnel)",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-KPI-03.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 KPI (mix), §4.29 crm_kpi_mix",
+   "code": "crm-admin.js · LOCAL.kpi (mix)",
+   "status": "partial",
+   "note": "partial: mix is company-wide current state, not per seller"
+  },
+  {
+   "id": "O-KPI-05.R1",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadTeamKpi, htmlTeam",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-KPI-05.R2",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadTeamKpi, openBatchCounts, htmlTeam",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-KPI-05.R3",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadTeamKpi, htmlTeam",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-KPI-06.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Targets, §4.29 crm_target_upsert",
+   "code": "crm-admin.js · LOCAL.targets, targetsCard",
+   "status": "covered",
+   "note": "built (writes the table directly; crm_target_upsert absent)"
+  },
+  {
+   "id": "O-KPI-06.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Targets",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: compare two periods or two sellers"
+  },
+  {
+   "id": "O-DATA-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data, §4.29 crm_data_page",
+   "code": "crm-admin.js · leadsQuery, drawData/loadRows (count exact)",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-DATA-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · leadsQuery",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-DATA-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (saved filters)",
+   "code": "crm-admin.js · drawData save handler (localStorage)",
+   "status": "partial",
+   "note": "deviation: saved per browser, saved_filters table unused"
+  },
+  {
+   "id": "O-DATA-02.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · drawData clear handler",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-DATA-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data, §4.29 crm_data_page",
+   "code": "crm-admin.js · drawData (order + range paging)",
+   "status": "partial",
+   "note": "partial: paging built, no sort control in the UI"
+  },
+  {
+   "id": "O-DATA-03.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (column picker)",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: column chooser and per-user memory"
+  },
+  {
+   "id": "O-DATA-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (export), §4.32 Export log",
+   "code": "crm-admin.js · exportCsv",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-DATA-04.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data (export)",
+   "code": "crm-admin.js · csvCell",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-DATA-04.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §7.8",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · exportCsv",
+   "status": "partial",
+   "note": "deviation: attempt count comes from leads.attempt_count, voided attempts not re-checked"
+  },
+  {
+   "id": "O-DATA-04.R4",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data, §3.2",
+   "code": "crm-admin.js · leadsQuery scope + RLS",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-DATA-05.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · drawData label handler",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-DATA-06.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "LLD §5.7 Data",
+   "code": "crm-admin.js · scopeLeads / leadsQuery",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-AUDIT-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §4.32 (triggers)",
+   "code": "not this module (live lead_events triggers)",
+   "status": "missing",
+   "note": "not implemented here"
+  },
+  {
+   "id": "O-AUDIT-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §5.7 Audit, §4.29 crm_lead_trail",
+   "code": "crm-admin.js · LOCAL.trail, drawAudit",
+   "status": "covered",
+   "note": "built"
+  },
+  {
+   "id": "O-AUDIT-02.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawLogs, loadLog, paintLog, auditAccount",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-AUDIT-03.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · paintLog export branch",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-AUDIT-04.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · paintLog distribution branch",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-AUDIT-05.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · loadLog settings branch",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-OPS-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7 (backup), O-OPS-01",
+   "code": "crm-admin.js · drawOps (backup_jobs)",
+   "status": "partial",
+   "note": "partial: shows the job rows; the plan and restore write-up are not code"
+  },
+  {
+   "id": "O-OPS-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "build agent's restore-test screen",
+   "status": "covered",
+   "note": "not this module"
+  },
+  {
+   "id": "O-OPS-01.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: no scheduled dump"
+  },
+  {
+   "id": "O-OPS-01.R4",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: bucket export"
+  },
+  {
+   "id": "O-OPS-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §4.30 crm_fault, §5.7",
+   "code": "crm-admin.js · LOCAL.faults, drawOps",
+   "status": "partial",
+   "note": "partial: read side built; crm_fault writer absent on live"
+  },
+  {
+   "id": "O-OPS-02.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.7",
+   "lld": "LLD §4.30",
+   "code": "crm-admin.js · drawOps (faults newest first)",
+   "status": "partial",
+   "note": "partial: no severity grouping until the writer sets severity"
+  },
+  {
+   "id": "O-OPS-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.6",
+   "lld": "LLD §5.7 Settings, §4.27 crm_settings_update",
+   "code": "crm-admin.js · drawOps (settings values, read only)",
+   "status": "partial",
+   "note": "partial: editing lives in app.js settings; crm_settings_update absent"
+  },
+  {
+   "id": "O-OPS-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9, D7",
+   "lld": "LLD §4.30 crm_purge_retention",
+   "code": "crm-admin.js · drawOps (retention line)",
+   "status": "partial",
+   "note": "partial: display only; purge function absent"
+  },
+  {
+   "id": "O-OPS-04.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §5.7",
+   "code": "crm-admin.js · exportCsv (scope)",
+   "status": "missing",
+   "note": "partial: export scope built, print not built"
+  },
+  {
+   "id": "O-OPS-04.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §5.9",
+   "lld": "LLD §4.30 crm_anonymize_lead",
+   "code": "—",
+   "status": "missing",
+   "note": "NOT BUILT: function absent on live"
+  },
+  {
+   "id": "O-PERF-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §8.1",
+   "lld": "LLD §5.7, §4.29 paging",
+   "code": "crm-admin.js · fetchAll caps, data paging",
+   "status": "covered",
+   "note": "not this module's screen; paging caps only"
+  },
+  {
+   "id": "O-PERF-01.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §8.1",
+   "lld": "LLD §4.29",
+   "code": "crm-admin.js · fetchAll HARD_CAP",
+   "status": "partial",
+   "note": "partial: no fixed ceiling, capped reads"
+  },
+  {
+   "id": "O-PERF-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD D5",
+   "lld": "LLD §4.4 crm_claim_leads",
+   "code": "—",
+   "status": "covered",
+   "note": "not this module"
+  },
+  {
+   "id": "O-PERF-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §4.3",
+   "lld": "LLD §4.8 crm_save_result",
+   "code": "—",
+   "status": "covered",
+   "note": "not this module"
+  },
+  {
+   "id": "O-PERF-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §4.3",
+   "lld": "LLD §5.3",
+   "code": "—",
+   "status": "covered",
+   "note": "not this module"
+  },
+  {
+   "id": "O-PIPE-01.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN (LLD §5.7 has no manager batch screen)",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-02.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-03.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-04.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-05.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN (only crm_campaign_report, LLD §4.29)",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-05.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-05.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-05.R4",
+   "module": "crm-report.js",
+   "code": "crm-report.js · loadCampaigns, loadCampaignReport, htmlCampaigns, htmlCampaignReport",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-PIPE-06.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-07.R1",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-07.R2",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-PIPE-07.R3",
+   "module": "crm-admin.js",
+   "hld": "HLD §6-H6",
+   "lld": "NO DESIGN",
+   "code": "—",
+   "status": "covered",
+   "note": "undefined"
+  },
+  {
+   "id": "O-USERS-01.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawUsers, newUserHtml, createUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-USERS-01.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawUsers, newUserHtml, createUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-USERS-02.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · savePhone, phonePanelHtml, userItemHtml",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-USERS-02.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · savePass, savePhone",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-USERS-03.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · deleteUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-USERS-03.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · deleteUser",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-USERS-04.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · orgChartHtml, wireOrg",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-ATT-01.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · drawAttendance, punchCells",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-ATT-01.R2",
+   "module": "crm-people.js",
+   "code": "crm-people.js · lastMoveHtml",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-ATT-02.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · pointsHtml, wireAttendance",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  },
+  {
+   "id": "O-ATT-03.R1",
+   "module": "crm-people.js",
+   "code": "crm-people.js · hoursHtml, wireAttendance",
+   "status": "covered",
+   "note": "claimed by the module agent",
+   "source": "agent claim"
+  }
+ ]
+}

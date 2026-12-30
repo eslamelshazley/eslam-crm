@@ -148,7 +148,25 @@
     'من سجل الأحداث': 'from the event log',
     'من محاولات الشهر': 'from the attempts in the range',
     'حمل': 'Load',
-    'تم التصدير': 'Exported'
+    'تم التصدير': 'Exported',
+    'الأهداف': 'Targets',
+    'التارجت': 'Target',
+    'الفعلي': 'Actual',
+    'الشهر': 'Month',
+    'النطاق': 'Scope',
+    'المقياس': 'Metric',
+    'قيمة التارجت': 'Target value',
+    'حفظ': 'Save',
+    'تعديل': 'Edit',
+    'الشركة كلها': 'Whole company',
+    'مكالمات': 'Calls',
+    'وحدات': 'Units',
+    'إيراد': 'Revenue',
+    'الخطأ مش بيتعدل ولا بيتمسح': 'A fault cannot be edited or deleted',
+    'النوع': 'Kind',
+    'الرسالة': 'Message',
+    'البيانات': 'Context',
+    'النسخة': 'Build'
   };
   function lang() { return (window.crmLang && window.crmLang() === 'en') ? 'en' : 'ar'; }
   function T(s) {
@@ -324,7 +342,9 @@
     trail: { fn: 'crm_lead_trail', args: function (a) { return { p_lead: a.lead, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null }; } },
     /* no single design function yet: crm_kpi_seller + crm_kpi_company +
        crm_kpi_funnel + crm_kpi_mix answer this key when they land */
-    kpi: { fn: null }
+    kpi: { fn: null },
+    targets: { fn: null },
+    faults: { fn: null }
   };
   var LOCAL = {};
   async function figure(key, a) {
@@ -610,6 +630,140 @@
     return { rows: perSeller, total: total, funnel: funnel, mix: mixRows };
   };
 
+  LOCAL.faults = async function () {
+    var r = await sb.from('ops_faults').select('id, at, kind, message, context, build, actor_id').order('at', { ascending: false }).limit(100);
+    if (r.error) throw r.error;
+    return r.data || [];
+  };
+
+  /* targets: one number per scope per month per metric, actual beside it */
+  LOCAL.targets = async function (a) {
+    var month = a.month;                      /* 'YYYY-MM-01' */
+    var from = ymdStart(month), to = ymdStart(ymdAdd(month.slice(0, 8) + '01', 32).slice(0, 8) + '01');
+    var nextMonth = (function () {
+      var d = new Date(month + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + 1);
+      return d.toISOString().slice(0, 10);
+    })();
+    from = ymdStart(month); to = ymdStart(nextMonth);
+    var teamFilter = isCompany() ? null : (S.teamIds || []);
+
+    var att = await fetchAll('attempts', 'id, lead_id, seller_id, attempted_at, outcome, voided_at', function (q) {
+      q = q.gte('attempted_at', from).lt('attempted_at', to).is('voided_at', null);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var meet = await fetchAll('meetings', 'id, seller_id, scheduled_at, held', function (q) {
+      q = q.gte('scheduled_at', from).lt('scheduled_at', to);
+      return teamFilter ? q.in('seller_id', teamFilter) : q;
+    });
+    var sales = await fetchAll('sales', 'id, closing_seller_id, sale_date, amount, unit_id, voided_at', function (q) {
+      return q.gte('sale_date', month).lt('sale_date', nextMonth).is('voided_at', null);
+    });
+    var ev = await fetchAll('lead_events', 'id, lead_id, at, to_value, actor_id', function (q) {
+      return q.gte('at', from).lt('at', to);
+    }, 20000);
+    var QUAL = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
+
+    function blank() { return { calls: 0, qualified: {}, meetings: 0, held: 0, sales: 0, units: 0, revenue: 0 }; }
+    var per = { company: blank() }, bySeller = {};
+    function slot(id) {
+      if (!bySeller[id]) bySeller[id] = blank();
+      return bySeller[id];
+    }
+    att.forEach(function (x) {
+      var c = per.company, s = slot(x.seller_id);
+      c.calls++; s.calls++;
+      c.leads = c.leads || {}; c.leads[x.lead_id] = true;
+    });
+    ev.forEach(function (e) {
+      if (QUAL.indexOf(String(e.to_value || '')) < 0) return;
+      var s = e.actor_id ? slot(e.actor_id) : null;
+      per.company.qualified[e.lead_id] = true;
+      if (s) s.qualified[e.lead_id] = true;
+    });
+    meet.forEach(function (m) { per.company.meetings++; per.company.held += m.held ? 1 : 0; var s = slot(m.seller_id); s.meetings++; s.held += m.held ? 1 : 0; });
+    sales.forEach(function (x) {
+      [per.company, slot(x.closing_seller_id)].forEach(function (t) {
+        t.sales++; if (x.unit_id) t.units++; t.revenue += Number(x.amount || 0);
+      });
+    });
+    function flat(t) {
+      return { calls: t.calls, qualified: Object.keys(t.qualified).length, meetings: t.meetings, held: t.held,
+               sales: t.sales, units: t.units, revenue: t.revenue };
+    }
+    var actualCompany = flat(per.company);
+    var actualSeller = {};
+    Object.keys(bySeller).forEach(function (k) { actualSeller[k] = flat(bySeller[k]); });
+
+    var tr = await sb.from('targets').select('id, scope, seller_id, period_month, metric, target_value').eq('period_month', month);
+    return { month: month, targets: tr.data || [], actualCompany: actualCompany, actualSeller: actualSeller, error: tr.error && tr.error.message };
+  };
+
+  async function targetsCard(host) {
+    var month = S.targetMonth || (cairoYmd(new Date()).slice(0, 7) + '-01');
+    var F;
+    try { F = await figure('targets', { month: month }); } catch (e) {
+      host.innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; return;
+    }
+    await sellers();
+    var metrics = [['calls', 'مكالمات'], ['qualified', 'متأهل'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'], ['units', 'وحدات'], ['revenue', 'إيراد']];
+    var metricName = {}; metrics.forEach(function (m) { metricName[m[0]] = m[1]; });
+    var rows = (F.targets || []).map(function (t) {
+      var act = t.scope === 'company' ? F.actualCompany : (F.actualSeller[t.seller_id] || {});
+      var a = act[t.metric] || 0;
+      var share = t.target_value ? Math.round((a / Number(t.target_value)) * 1000) / 10 + '%' : '—';
+      return [t.scope === 'company' ? T('الشركة كلها') : sellerName(t.seller_id), metricName[t.metric] || t.metric,
+              num(Number(t.target_value)), num(a), share];
+    });
+    var canEdit = S.role === 'owner';
+    var html = '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">' +
+      '<div><label>' + T('الشهر') + '</label><input type="month" data-t="month" data-testid="admin-targets-month" value="' + esc(month.slice(0, 7)) + '"></div>' +
+      (canEdit ? '<div><label>' + T('النطاق') + '</label><select data-t="scope" data-testid="admin-targets-scope"><option value="company">' + T('الشركة كلها') + '</option>' +
+        (S.sellers || []).filter(function (x) { return x.role_code === 'seller'; }).map(function (x) {
+          return '<option value="' + esc(x.id) + '">' + esc(x.full_name || x.username) + '</option>';
+        }).join('') + '</select></div>' +
+        '<div><label>' + T('المقياس') + '</label><select data-t="metric" data-testid="admin-targets-metric">' +
+        metrics.map(function (m) { return '<option value="' + m[0] + '">' + esc(T(m[1])) + '</option>'; }).join('') + '</select></div>' +
+        '<div><label>' + T('قيمة التارجت') + '</label><input type="number" min="0" step="1" data-t="value" data-testid="admin-targets-value" style="width:120px"></div>' +
+        '<button type="button" class="primary small" data-t="save" data-testid="admin-targets-save">' + T('حفظ') + '</button>' : '') +
+      '</div>' +
+      tableHtml(['النطاق', 'المقياس', 'التارجت', 'الفعلي', 'النسبة'], rows, 'admin-targets-row');
+    host.innerHTML = html;
+
+    var mEl = host.querySelector('[data-t="month"]');
+    if (mEl) mEl.addEventListener('change', function () {
+      S.targetMonth = mEl.value + '-01';
+      targetsCard(host);
+    });
+    var sv = host.querySelector('[data-t="save"]');
+    if (sv) sv.addEventListener('click', async function () {
+      var scopeEl = host.querySelector('[data-t="scope"]');
+      var metricEl = host.querySelector('[data-t="metric"]');
+      var valEl = host.querySelector('[data-t="value"]');
+      var scope = scopeEl.value === 'company' ? 'company' : 'seller';
+      var sellerId = scope === 'company' ? null : scopeEl.value;
+      var metric = metricEl.value;
+      var value = Number(valEl.value || 0);
+      if (!(value >= 0)) { toast(T('قيمة التارجت'), true); return; }
+      try {
+        var found = (F.targets || []).filter(function (t) {
+          return t.scope === scope && (scope === 'company' ? true : t.seller_id === sellerId) && t.metric === metric;
+        })[0];
+        var res;
+        if (found) {
+          res = await sb.from('targets').update({ target_value: value, updated_at: new Date().toISOString() }).eq('id', found.id);
+        } else {
+          res = await sb.from('targets').insert({
+            scope: scope, seller_id: sellerId, period_month: month, metric: metric,
+            target_value: value, created_by: S.me ? S.me.id : null
+          });
+        }
+        if (res.error) throw res.error;
+        toast(T('حفظ'));
+        targetsCard(host);
+      } catch (e) { toast(String(e && e.message || e), true); }
+    });
+  }
+
   async function drawKpi(host) {
     var b = rangeBounds(S.range.key, S.range.from, S.range.to);
     host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
@@ -624,9 +778,12 @@
       rows.map(function (r) { return [r.name, r.batches, r.leads, r.answered, r.qualified, r.fu, r.meetings, r.held, r.sales]; }), 'admin-kpi-row'));
     html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'));
     html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
-    html += '<p class="muted" data-testid="admin-kpi-note">' + T('محتاج جدول أهداف على السيرفر') + '</p></div>';
+    html += card('الأهداف', '<div data-slot="targets"><p class="muted">' + T('بيقرأ') + '…</p></div>', ' data-testid="admin-targets"');
+    html += '</div>';
     host.innerHTML = html;
     wireRange(host, function () { drawKpi(host); });
+    var tslot = host.querySelector('[data-slot="targets"]');
+    if (tslot) targetsCard(tslot);
   }
   function wireRange(host, redraw) {
     host.querySelectorAll('[data-range]').forEach(function (b) {
@@ -998,7 +1155,17 @@
     } catch (e) {}
     html += card('النسخ الاحتياطي', tableHtml(['الوقت', 'نوع', 'الصفوف', 'الحجم', 'البصمة', 'ملف', 'الحالة'], jobs, 'admin-ops-backup'));
 
-    html += card('الأخطاء', '<p class="muted" data-testid="admin-ops-errors">' + T('مفيش جدول أخطاء على السيرفر لسه') + '</p>');
+    var faults = [];
+    try {
+      var fr = await figure('faults');
+      faults = (fr || []).map(function (f) {
+        var ctx = f.context ? JSON.stringify(f.context).slice(0, 90) : '';
+        return [dt(f.at), f.kind || '', f.message || '', f.build || '', sellerName(f.actor_id), ctx];
+      });
+    } catch (e) {}
+    html += card('الأخطاء',
+      '<p class="muted" style="margin:0 0 6px" data-testid="admin-fault-badge">' + T('الخطأ مش بيتعدل ولا بيتمسح') + '</p>' +
+      tableHtml(['الوقت', 'النوع', 'الرسالة', 'النسخة', 'الشخص', 'البيانات'], faults, 'admin-fault-row'));
 
     var ret = 0, months = null;
     try {

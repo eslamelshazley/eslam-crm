@@ -7444,7 +7444,16 @@ async function renderOwnerBody(opts) {
   if (ownerState.tab === 'labels') return quietDraw(drawLabels(body), body, restored);
   if (ownerState.tab === 'import') return quietDraw(drawImport(body), body, restored);
   if (ownerState.tab === 'kpi') return quietDraw(drawKpi(body), body, restored);
-  if (ownerState.tab === 'users') return quietDraw(drawUsers(body), body, restored);
+  /* 0669: تاب المستخدمين بقى يترسم من crm-people لما يكون محمّل (عشان الـhooks
+     بتاعته هي اللي في التصميم)، وبيرجع للكود القديم لو الملف مش موجود. */
+  if (ownerState.tab === 'users') {
+    /* 0672: crm-people بقت تتعرض كـmounts مستقلة (renderUsers / renderAttendance /
+       renderLogs) زي ما التصميم بيحط الشاشات دي في بيوتها، مش تاب واحد في الأدوات. */
+    if (window.CRM_PEOPLE && typeof window.CRM_PEOPLE.renderUsers === 'function') {
+      return quietDraw(Promise.resolve(window.CRM_PEOPLE.renderUsers(body)), body, restored);
+    }
+    return quietDraw(drawUsers(body), body, restored);
+  }
   if (ownerState.tab === 'dist') return quietDraw(drawDist(body), body, restored);
   if (ownerState.tab === 'data') return quietDraw(drawData(body), body, restored);
   if (ownerState.tab === 'longterm') return quietDraw(drawLongTermAdmin(body), body, restored);
@@ -7459,9 +7468,19 @@ async function renderOwnerBody(opts) {
   if (ownerState.tab === 'bcast') return quietDraw(drawBroadcasts('owner', body), body, restored);
   if (ownerState.tab === 'tools') return quietDraw(drawTools('owner', body), body, restored);
   if (ownerState.tab === 'sv') return quietDraw(drawSellerView(body), body, restored);
-  if (ownerState.tab === 'attendance') return quietDraw(drawAttendance(body), body, restored);
+  if (ownerState.tab === 'attendance') {
+    if (window.CRM_PEOPLE && typeof window.CRM_PEOPLE.renderAttendance === 'function') {
+      return quietDraw(Promise.resolve(window.CRM_PEOPLE.renderAttendance(body)), body, restored);
+    }
+    return quietDraw(drawAttendance(body), body, restored);
+  }
   if (ownerState.tab === 'cal') return quietDraw(drawCalendar('owner', restored), body, restored);
-  if (ownerState.tab === 'attendance') return quietDraw(drawAttendance(body), body, restored);
+  if (ownerState.tab === 'attendance') {
+    if (window.CRM_PEOPLE && typeof window.CRM_PEOPLE.renderAttendance === 'function') {
+      return quietDraw(Promise.resolve(window.CRM_PEOPLE.renderAttendance(body)), body, restored);
+    }
+    return quietDraw(drawAttendance(body), body, restored);
+  }
 }
 
 async function drawKpi(body) {

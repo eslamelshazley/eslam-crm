@@ -2792,8 +2792,8 @@ revoke execute on function public.crm_lead_trail(uuid, uuid, date, date, integer
 -- would let them write any row they like. A fault report never blocks the operation
 -- that failed: the whole body is guarded and nothing is raised.
 --
--- `ops_faults.severity` is not a live column (LLD-023, migration 0126), so the
--- severity gates the notification here and cannot be stored yet.
+-- `ops_faults.severity` is not a live column today; 0121 adds it, and this function
+-- stores the severity it decides as well as using it for the notification.
 -- ============================================================================
 
 create or replace function public.crm_fault(
@@ -2816,8 +2816,11 @@ begin
     raise exception 'unknown fault kind: %', p_kind;
   end if;
 
-  insert into public.ops_faults (kind, message, context, build, actor_id)
-  values (p_kind, p_message, coalesce(p_context, '{}'::jsonb), p_build, v_me)
+  -- the severity is stored, not only used for the notification: without it every fault
+  -- landed as 'info' whatever happened. ops_faults.severity comes from 0121, so the
+  -- apply order (0121 before 0119) is what makes this column exist when the body runs.
+  insert into public.ops_faults (kind, message, context, build, actor_id, severity)
+  values (p_kind, p_message, coalesce(p_context, '{}'::jsonb), p_build, v_me, v_sev)
   returning id into v_id;
 
   if v_sev = 'fault' then

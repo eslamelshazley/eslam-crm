@@ -1685,6 +1685,11 @@ function drawList(hostEl, opts) {
     return;
   }
 
+  /* 0693: these eight are the design's pickable results, deliberately a literal and not a
+     read of lead_status.active. no_answer is excluded because the «مردش» tick writes it and a
+     seller must not pick it (LLD-120), and the seven live codes the design does not name
+     (busy, not_now, callback, qualified, meeting_held, won, lost) are excluded on purpose.
+     Do not replace this list with a filter on the column: the column would offer no_answer. */
   const SHOW = ['new', 'interested', 'has_resale', 'meeting_set', 'future_potential', 'broker', 'not_interested', 'wrong_number'];
 
   const rows = leads.map((l, i) => {
@@ -9595,13 +9600,13 @@ async function drawDist(body) {
   /* 0645: الشريط بيتـرسم من الأول ومقفول، مش بيستخبى لحد ما يتختار سيلز —
      زرار بيظهر بعد اختيار هو زرار محدش بيلاقيه. */
   const barHtml = (noSeller) => `<div class="dist-bar">
-        <span id="dist-count" data-testid="dist-count">${distState.sel.size} محدد</span>
-        <button class="ghost small" type="button" id="dist-pool" data-testid="pool-return" ${distState.rpcOk === false || noSeller ? 'disabled' : ''}>رجّع للبول</button>
+        <span id="dist-count" data-testid="dist-count" data-t="selected-count">${distState.sel.size} محدد</span>
+        <button class="ghost small" type="button" id="dist-pool" data-act="return" data-testid="pool-return" ${distState.rpcOk === false || noSeller ? 'disabled' : ''}>رجّع للبول</button>
         <select id="dist-target" ${noSeller ? 'disabled' : ''}>
           <option value="">حوّل لـ…</option>
           ${others.map((p) => `<option value="${p.id}" ${distState.target === p.id ? 'selected' : ''}>${esc(names.get(p.id))}</option>`).join('')}
         </select>
-        <button class="ghost small" type="button" id="dist-route" data-testid="dist-assign" ${noSeller || distState.rpcOk === false || !others.length ? 'disabled' : ''}>حوّل</button>
+        <button class="ghost small" type="button" id="dist-route" data-act="assign" data-testid="dist-assign" ${noSeller || distState.rpcOk === false || !others.length ? 'disabled' : ''}>حوّل</button>
         <label class="dist-all"><input type="checkbox" data-all="1" ${noSeller ? 'disabled' : ''}> اختار الكل</label>
       </div>`;
 

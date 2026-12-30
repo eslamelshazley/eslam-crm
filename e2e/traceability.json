@@ -104366,5 +104366,2050 @@
  "open": {
   "lld": [],
   "hld": []
+ },
+ "reverse": {
+  "what": "The same chain read from the code upward. Every figure is counted from the linking fields in this file, not estimated: the code pointers on each LLD id, the implements list on each LLD id, and the serves list on each HLD id.",
+  "hop1_code_to_implementation": {
+   "distinct_code_pointers": 345,
+   "lld_ids_a_pointer_reaches": 759,
+   "lld_ids_no_pointer_reaches": 551,
+   "pointers_covering_more_than_one_lld_id": 117,
+   "unlinked_lld_ids": [
+    "LLD-003",
+    "LLD-012",
+    "LLD-018",
+    "LLD-019",
+    "LLD-024",
+    "LLD-027",
+    "LLD-036",
+    "LLD-046",
+    "LLD-048",
+    "LLD-050",
+    "LLD-057",
+    "LLD-065",
+    "LLD-067",
+    "LLD-096",
+    "LLD-098",
+    "LLD-099",
+    "LLD-120",
+    "LLD-130",
+    "LLD-131",
+    "LLD-132",
+    "LLD-136",
+    "LLD-138",
+    "LLD-156",
+    "LLD-171",
+    "LLD-173",
+    "LLD-174",
+    "LLD-175",
+    "LLD-176",
+    "LLD-177",
+    "LLD-178",
+    "LLD-187",
+    "LLD-188",
+    "LLD-189",
+    "LLD-190",
+    "LLD-195",
+    "LLD-196",
+    "LLD-198",
+    "LLD-199",
+    "LLD-205",
+    "LLD-206",
+    "LLD-207",
+    "LLD-210",
+    "LLD-217",
+    "LLD-219",
+    "LLD-224",
+    "LLD-226",
+    "LLD-228",
+    "LLD-237",
+    "LLD-238",
+    "LLD-243",
+    "LLD-245",
+    "LLD-247",
+    "LLD-249",
+    "LLD-251",
+    "LLD-254",
+    "LLD-255",
+    "LLD-256",
+    "LLD-259",
+    "LLD-260",
+    "LLD-265",
+    "LLD-266",
+    "LLD-267",
+    "LLD-270",
+    "LLD-271",
+    "LLD-279",
+    "LLD-281",
+    "LLD-282",
+    "LLD-283",
+    "LLD-284",
+    "LLD-285",
+    "LLD-324",
+    "LLD-325",
+    "LLD-326",
+    "LLD-330",
+    "LLD-333",
+    "LLD-401",
+    "LLD-450",
+    "LLD-489",
+    "LLD-490",
+    "LLD-494",
+    "LLD-496",
+    "LLD-499",
+    "LLD-504",
+    "LLD-507",
+    "LLD-509",
+    "LLD-512",
+    "LLD-514",
+    "LLD-517",
+    "LLD-521",
+    "LLD-522",
+    "LLD-524",
+    "LLD-525",
+    "LLD-526",
+    "LLD-530",
+    "LLD-531",
+    "LLD-535",
+    "LLD-539",
+    "LLD-544",
+    "LLD-546",
+    "LLD-547",
+    "LLD-550",
+    "LLD-553",
+    "LLD-557",
+    "LLD-562",
+    "LLD-565",
+    "LLD-569",
+    "LLD-570",
+    "LLD-572",
+    "LLD-573",
+    "LLD-574",
+    "LLD-580",
+    "LLD-581",
+    "LLD-582",
+    "LLD-584",
+    "LLD-601",
+    "LLD-617",
+    "LLD-618",
+    "LLD-620",
+    "LLD-633",
+    "LLD-647",
+    "LLD-650",
+    "LLD-652",
+    "LLD-657",
+    "LLD-663",
+    "LLD-671",
+    "LLD-673",
+    "LLD-678",
+    "LLD-684",
+    "LLD-687",
+    "LLD-691",
+    "LLD-693",
+    "LLD-694",
+    "LLD-712",
+    "LLD-713",
+    "LLD-714",
+    "LLD-715",
+    "LLD-716",
+    "LLD-717",
+    "LLD-718",
+    "LLD-719",
+    "LLD-720",
+    "LLD-721",
+    "LLD-722",
+    "LLD-723",
+    "LLD-724",
+    "LLD-725",
+    "LLD-726",
+    "LLD-729",
+    "LLD-730",
+    "LLD-733",
+    "LLD-735",
+    "LLD-736",
+    "LLD-737",
+    "LLD-738",
+    "LLD-739",
+    "LLD-740",
+    "LLD-741",
+    "LLD-742",
+    "LLD-743",
+    "LLD-762",
+    "LLD-763",
+    "LLD-769",
+    "LLD-770",
+    "LLD-771",
+    "LLD-774",
+    "LLD-779",
+    "LLD-780",
+    "LLD-787",
+    "LLD-788",
+    "LLD-791",
+    "LLD-801",
+    "LLD-805",
+    "LLD-806",
+    "LLD-807",
+    "LLD-808",
+    "LLD-814",
+    "LLD-817",
+    "LLD-818",
+    "LLD-819",
+    "LLD-822",
+    "LLD-823",
+    "LLD-824",
+    "LLD-826",
+    "LLD-830",
+    "LLD-832",
+    "LLD-834",
+    "LLD-836",
+    "LLD-838",
+    "LLD-839",
+    "LLD-841",
+    "LLD-842",
+    "LLD-846",
+    "LLD-847",
+    "LLD-848",
+    "LLD-853",
+    "LLD-860",
+    "LLD-861",
+    "LLD-868",
+    "LLD-869",
+    "LLD-870",
+    "LLD-871",
+    "LLD-872",
+    "LLD-873",
+    "LLD-883",
+    "LLD-887",
+    "LLD-892",
+    "LLD-895",
+    "LLD-896",
+    "LLD-897",
+    "LLD-898",
+    "LLD-899",
+    "LLD-900",
+    "LLD-901",
+    "LLD-902",
+    "LLD-903",
+    "LLD-907",
+    "LLD-910",
+    "LLD-911",
+    "LLD-913",
+    "LLD-914",
+    "LLD-917",
+    "LLD-918",
+    "LLD-919",
+    "LLD-920",
+    "LLD-921",
+    "LLD-923",
+    "LLD-924",
+    "LLD-925",
+    "LLD-932",
+    "LLD-933",
+    "LLD-934",
+    "LLD-936",
+    "LLD-939",
+    "LLD-940",
+    "LLD-941",
+    "LLD-942",
+    "LLD-948",
+    "LLD-951",
+    "LLD-953",
+    "LLD-954",
+    "LLD-955",
+    "LLD-956",
+    "LLD-957",
+    "LLD-958",
+    "LLD-961",
+    "LLD-962",
+    "LLD-963",
+    "LLD-964",
+    "LLD-965",
+    "LLD-967",
+    "LLD-968",
+    "LLD-969",
+    "LLD-970",
+    "LLD-971",
+    "LLD-972",
+    "LLD-973",
+    "LLD-975",
+    "LLD-976",
+    "LLD-977",
+    "LLD-978",
+    "LLD-979",
+    "LLD-980",
+    "LLD-981",
+    "LLD-982",
+    "LLD-983",
+    "LLD-985",
+    "LLD-986",
+    "LLD-987",
+    "LLD-988",
+    "LLD-989",
+    "LLD-990",
+    "LLD-991",
+    "LLD-992",
+    "LLD-993",
+    "LLD-995",
+    "LLD-996",
+    "LLD-997",
+    "LLD-998",
+    "LLD-999",
+    "LLD-1001",
+    "LLD-1002",
+    "LLD-1003",
+    "LLD-1005",
+    "LLD-1006",
+    "LLD-1008",
+    "LLD-1009",
+    "LLD-1010",
+    "LLD-1011",
+    "LLD-1012",
+    "LLD-1013",
+    "LLD-1015",
+    "LLD-1016",
+    "LLD-1017",
+    "LLD-1018",
+    "LLD-1019",
+    "LLD-1020",
+    "LLD-1021",
+    "LLD-1022",
+    "LLD-1023",
+    "LLD-1024",
+    "LLD-1026",
+    "LLD-1027",
+    "LLD-1028",
+    "LLD-1029",
+    "LLD-1031",
+    "LLD-1032",
+    "LLD-1033",
+    "LLD-1035",
+    "LLD-1036",
+    "LLD-1037",
+    "LLD-1039",
+    "LLD-1040",
+    "LLD-1041",
+    "LLD-1042",
+    "LLD-1044",
+    "LLD-1045",
+    "LLD-1046",
+    "LLD-1048",
+    "LLD-1049",
+    "LLD-1050",
+    "LLD-1051",
+    "LLD-1052",
+    "LLD-1053",
+    "LLD-1057",
+    "LLD-1058",
+    "LLD-1059",
+    "LLD-1060",
+    "LLD-1061",
+    "LLD-1062",
+    "LLD-1063",
+    "LLD-1064",
+    "LLD-1065",
+    "LLD-1066",
+    "LLD-1067",
+    "LLD-1068",
+    "LLD-1069",
+    "LLD-1070",
+    "LLD-1071",
+    "LLD-1072",
+    "LLD-1073",
+    "LLD-1074",
+    "LLD-1075",
+    "LLD-1077",
+    "LLD-1078",
+    "LLD-1079",
+    "LLD-1080",
+    "LLD-1081",
+    "LLD-1082",
+    "LLD-1083",
+    "LLD-1084",
+    "LLD-1086",
+    "LLD-1087",
+    "LLD-1088",
+    "LLD-1089",
+    "LLD-1090",
+    "LLD-1091",
+    "LLD-1092",
+    "LLD-1093",
+    "LLD-1094",
+    "LLD-1095",
+    "LLD-1096",
+    "LLD-1097",
+    "LLD-1098",
+    "LLD-1101",
+    "LLD-1102",
+    "LLD-1103",
+    "LLD-1104",
+    "LLD-1105",
+    "LLD-1106",
+    "LLD-1107",
+    "LLD-1108",
+    "LLD-1109",
+    "LLD-1110",
+    "LLD-1111",
+    "LLD-1112",
+    "LLD-1113",
+    "LLD-1114",
+    "LLD-1115",
+    "LLD-1116",
+    "LLD-1117",
+    "LLD-1118",
+    "LLD-1119",
+    "LLD-1120",
+    "LLD-1121",
+    "LLD-1122",
+    "LLD-1123",
+    "LLD-1124",
+    "LLD-1125",
+    "LLD-1126",
+    "LLD-1127",
+    "LLD-1128",
+    "LLD-1129",
+    "LLD-1130",
+    "LLD-1131",
+    "LLD-1132",
+    "LLD-1133",
+    "LLD-1134",
+    "LLD-1135",
+    "LLD-1136",
+    "LLD-1137",
+    "LLD-1138",
+    "LLD-1139",
+    "LLD-1140",
+    "LLD-1141",
+    "LLD-1142",
+    "LLD-1143",
+    "LLD-1144",
+    "LLD-1145",
+    "LLD-1146",
+    "LLD-1147",
+    "LLD-1148",
+    "LLD-1149",
+    "LLD-1150",
+    "LLD-1151",
+    "LLD-1152",
+    "LLD-1153",
+    "LLD-1154",
+    "LLD-1155",
+    "LLD-1156",
+    "LLD-1157",
+    "LLD-1158",
+    "LLD-1159",
+    "LLD-1160",
+    "LLD-1161",
+    "LLD-1162",
+    "LLD-1163",
+    "LLD-1164",
+    "LLD-1165",
+    "LLD-1166",
+    "LLD-1167",
+    "LLD-1168",
+    "LLD-1169",
+    "LLD-1171",
+    "LLD-1172",
+    "LLD-1173",
+    "LLD-1174",
+    "LLD-1175",
+    "LLD-1176",
+    "LLD-1177",
+    "LLD-1178",
+    "LLD-1179",
+    "LLD-1180",
+    "LLD-1181",
+    "LLD-1182",
+    "LLD-1183",
+    "LLD-1184",
+    "LLD-1185",
+    "LLD-1186",
+    "LLD-1187",
+    "LLD-1188",
+    "LLD-1189",
+    "LLD-1190",
+    "LLD-1191",
+    "LLD-1192",
+    "LLD-1193",
+    "LLD-1194",
+    "LLD-1195",
+    "LLD-1196",
+    "LLD-1197",
+    "LLD-1198",
+    "LLD-1199",
+    "LLD-1200",
+    "LLD-1201",
+    "LLD-1202",
+    "LLD-1203",
+    "LLD-1204",
+    "LLD-1205",
+    "LLD-1206",
+    "LLD-1207",
+    "LLD-1208",
+    "LLD-1209",
+    "LLD-1210",
+    "LLD-1212",
+    "LLD-1213",
+    "LLD-1214",
+    "LLD-1215",
+    "LLD-1216",
+    "LLD-1217",
+    "LLD-1218",
+    "LLD-1219",
+    "LLD-1220",
+    "LLD-1221",
+    "LLD-1222",
+    "LLD-1223",
+    "LLD-1224",
+    "LLD-1225",
+    "LLD-1226",
+    "LLD-1227",
+    "LLD-1228",
+    "LLD-1229",
+    "LLD-1230",
+    "LLD-1231",
+    "LLD-1232",
+    "LLD-1233",
+    "LLD-1234",
+    "LLD-1235",
+    "LLD-1236",
+    "LLD-1237",
+    "LLD-1238",
+    "LLD-1239",
+    "LLD-1240",
+    "LLD-1241",
+    "LLD-1242",
+    "LLD-1243",
+    "LLD-1244",
+    "LLD-1245",
+    "LLD-1246",
+    "LLD-1247",
+    "LLD-1248",
+    "LLD-1249",
+    "LLD-1250",
+    "LLD-1251",
+    "LLD-1252",
+    "LLD-1253",
+    "LLD-1254",
+    "LLD-1255",
+    "LLD-1257",
+    "LLD-1258",
+    "LLD-1259",
+    "LLD-1260",
+    "LLD-1261",
+    "LLD-1262",
+    "LLD-1263",
+    "LLD-1264",
+    "LLD-1265",
+    "LLD-1266",
+    "LLD-1267",
+    "LLD-1268",
+    "LLD-1269",
+    "LLD-1270",
+    "LLD-1271",
+    "LLD-1272",
+    "LLD-1273",
+    "LLD-1274",
+    "LLD-1275",
+    "LLD-1276",
+    "LLD-1283",
+    "LLD-1286",
+    "LLD-1287",
+    "LLD-1288",
+    "LLD-1293",
+    "LLD-1294",
+    "LLD-1296",
+    "LLD-1299",
+    "LLD-1301",
+    "LLD-1302",
+    "LLD-1303",
+    "LLD-1307",
+    "LLD-1308",
+    "LLD-1309",
+    "LLD-1310"
+   ],
+   "pointers_and_the_lld_ids_they_cover": {
+    "::crm_assign_lead": [
+     "LLD-001"
+    ],
+    "::coalesce": [
+     "LLD-002",
+     "LLD-703",
+     "LLD-888",
+     "LLD-1298"
+    ],
+    "::crm_pool_sweep": [
+     "LLD-004",
+     "LLD-444",
+     "LLD-915"
+    ],
+    "::sales": [
+     "LLD-005",
+     "LLD-052",
+     "LLD-179",
+     "LLD-203",
+     "LLD-355",
+     "LLD-528",
+     "LLD-532",
+     "LLD-534",
+     "LLD-545",
+     "LLD-577",
+     "LLD-629",
+     "LLD-756",
+     "LLD-758",
+     "LLD-1281",
+     "LLD-1304"
+    ],
+    "::audit_log": [
+     "LLD-006",
+     "LLD-029",
+     "LLD-068",
+     "LLD-319",
+     "LLD-416",
+     "LLD-425",
+     "LLD-497",
+     "LLD-538",
+     "LLD-566",
+     "LLD-568",
+     "LLD-1291"
+    ],
+    "::targets": [
+     "LLD-007",
+     "LLD-069",
+     "LLD-792"
+    ],
+    "::count": [
+     "LLD-008",
+     "LLD-495",
+     "LLD-578",
+     "LLD-622",
+     "LLD-648"
+    ],
+    "::crm_import_rows": [
+     "LLD-009",
+     "LLD-833"
+    ],
+    "::meetings": [
+     "LLD-010",
+     "LLD-049",
+     "LLD-348",
+     "LLD-627",
+     "LLD-670",
+     "LLD-764",
+     "LLD-906"
+    ],
+    "::delete": [
+     "LLD-011"
+    ],
+    "js/panel.js::mode": [
+     "LLD-013"
+    ],
+    "app.js::i18n": [
+     "LLD-014"
+    ],
+    "i18n.js::": [
+     "LLD-015"
+    ],
+    "::case_owner_id": [
+     "LLD-016",
+     "LLD-035"
+    ],
+    "::lead_status": [
+     "LLD-017",
+     "LLD-043",
+     "LLD-125",
+     "LLD-137",
+     "LLD-337"
+    ],
+    "::numeric": [
+     "LLD-020",
+     "LLD-021",
+     "LLD-583"
+    ],
+    "::timestamptz": [
+     "LLD-022"
+    ],
+    "::attempts": [
+     "LLD-023",
+     "LLD-045",
+     "LLD-276",
+     "LLD-340",
+     "LLD-341",
+     "LLD-430",
+     "LLD-519",
+     "LLD-523",
+     "LLD-576",
+     "LLD-646",
+     "LLD-752"
+    ],
+    "::crm_save_result": [
+     "LLD-025",
+     "LLD-513",
+     "LLD-750",
+     "LLD-844",
+     "LLD-854",
+     "LLD-856",
+     "LLD-1285"
+    ],
+    "::settings": [
+     "LLD-026",
+     "LLD-064",
+     "LLD-408",
+     "LLD-409",
+     "LLD-567",
+     "LLD-698",
+     "LLD-803",
+     "LLD-1038"
+    ],
+    "::retention_policy": [
+     "LLD-028",
+     "LLD-074",
+     "LLD-420"
+    ],
+    "::crm_audit_write": [
+     "LLD-030",
+     "LLD-960"
+    ],
+    "::tools": [
+     "LLD-031",
+     "LLD-727",
+     "LLD-786"
+    ],
+    "::lists": [
+     "LLD-032",
+     "LLD-083",
+     "LLD-554",
+     "LLD-672",
+     "LLD-797",
+     "LLD-931"
+    ],
+    "::keep_months": [
+     "LLD-033"
+    ],
+    "::logged_by": [
+     "LLD-034",
+     "LLD-1297"
+    ],
+    "::result": [
+     "LLD-037",
+     "LLD-147",
+     "LLD-876"
+    ],
+    "::check": [
+     "LLD-038",
+     "LLD-440",
+     "LLD-446"
+    ],
+    "::text": [
+     "LLD-039"
+    ],
+    "::leads": [
+     "LLD-040",
+     "LLD-102",
+     "LLD-121",
+     "LLD-134",
+     "LLD-140",
+     "LLD-150",
+     "LLD-244",
+     "LLD-275",
+     "LLD-322",
+     "LLD-332",
+     "LLD-492",
+     "LLD-501",
+     "LLD-510",
+     "LLD-518",
+     "LLD-527",
+     "LLD-552",
+     "LLD-555",
+     "LLD-599",
+     "LLD-600",
+     "LLD-649",
+     "LLD-664",
+     "LLD-665",
+     "LLD-674",
+     "LLD-747",
+     "LLD-798",
+     "LLD-800",
+     "LLD-825",
+     "LLD-827",
+     "LLD-843",
+     "LLD-857",
+     "LLD-974"
+    ],
+    "::cooling_until": [
+     "LLD-041",
+     "LLD-090",
+     "LLD-1047",
+     "LLD-1284"
+    ],
+    "::lead_state": [
+     "LLD-042",
+     "LLD-336",
+     "LLD-493",
+     "LLD-511",
+     "LLD-660",
+     "LLD-912"
+    ],
+    "::behaviour": [
+     "LLD-044",
+     "LLD-113"
+    ],
+    "::batches": [
+     "LLD-047",
+     "LLD-123",
+     "LLD-133",
+     "LLD-343",
+     "LLD-505",
+     "LLD-506",
+     "LLD-508",
+     "LLD-610",
+     "LLD-621",
+     "LLD-890"
+    ],
+    "::roleplays": [
+     "LLD-051",
+     "LLD-754"
+    ],
+    "::sale_split_history": [
+     "LLD-053",
+     "LLD-357",
+     "LLD-927"
+    ],
+    "::labels": [
+     "LLD-054",
+     "LLD-278",
+     "LLD-365",
+     "LLD-781",
+     "LLD-784"
+    ],
+    "::routing": [
+     "LLD-055",
+     "LLD-376",
+     "LLD-563",
+     "LLD-782",
+     "LLD-783",
+     "LLD-835"
+    ],
+    "::suppression": [
+     "LLD-056",
+     "LLD-571",
+     "LLD-795"
+    ],
+    "::contact_requests": [
+     "LLD-058",
+     "LLD-385",
+     "LLD-386",
+     "LLD-776",
+     "LLD-944"
+    ],
+    "::notifications": [
+     "LLD-059",
+     "LLD-277",
+     "LLD-391",
+     "LLD-392",
+     "LLD-393",
+     "LLD-767",
+     "LLD-952"
+    ],
+    "::profiles": [
+     "LLD-060",
+     "LLD-081",
+     "LLD-110",
+     "LLD-122",
+     "LLD-128",
+     "LLD-129",
+     "LLD-154",
+     "LLD-166",
+     "LLD-168",
+     "LLD-180",
+     "LLD-191",
+     "LLD-197",
+     "LLD-200",
+     "LLD-252",
+     "LLD-257",
+     "LLD-268",
+     "LLD-400",
+     "LLD-491",
+     "LLD-616",
+     "LLD-690",
+     "LLD-731",
+     "LLD-732",
+     "LLD-734",
+     "LLD-751",
+     "LLD-766",
+     "LLD-863",
+     "LLD-864",
+     "LLD-865"
+    ],
+    "::profile_phone_history": [
+     "LLD-061",
+     "LLD-402"
+    ],
+    "::office_points": [
+     "LLD-062",
+     "LLD-404"
+    ],
+    "::distance_m": [
+     "LLD-063"
+    ],
+    "::lead_events": [
+     "LLD-066",
+     "LLD-359",
+     "LLD-360",
+     "LLD-702",
+     "LLD-1054",
+     "LLD-1056",
+     "LLD-1099"
+    ],
+    "::saved_filters": [
+     "LLD-070",
+     "LLD-422",
+     "LLD-794"
+    ],
+    "::freelancers": [
+     "LLD-071",
+     "LLD-082",
+     "LLD-160",
+     "LLD-193",
+     "LLD-202",
+     "LLD-317",
+     "LLD-372",
+     "LLD-536",
+     "LLD-537",
+     "LLD-540",
+     "LLD-796"
+    ],
+    "::freelancer_payouts": [
+     "LLD-072",
+     "LLD-164",
+     "LLD-204",
+     "LLD-208",
+     "LLD-375",
+     "LLD-548"
+    ],
+    "::freelancer_adjustments": [
+     "LLD-073"
+    ],
+    "::ops_faults": [
+     "LLD-075",
+     "LLD-419",
+     "LLD-421"
+    ],
+    "::backup_jobs": [
+     "LLD-076"
+    ],
+    "::lead_pool": [
+     "LLD-077"
+    ],
+    "::length": [
+     "LLD-078",
+     "LLD-186"
+    ],
+    "::phone_e164": [
+     "LLD-079"
+    ],
+    "::project": [
+     "LLD-080"
+    ],
+    "::attempt_count": [
+     "LLD-084",
+     "LLD-1014"
+    ],
+    "::last_attempt_at": [
+     "LLD-085",
+     "LLD-820"
+    ],
+    "::now": [
+     "LLD-086",
+     "LLD-109",
+     "LLD-135",
+     "LLD-181",
+     "LLD-209",
+     "LLD-258",
+     "LLD-261",
+     "LLD-263",
+     "LLD-269"
+    ],
+    "::is_dnc": [
+     "LLD-087",
+     "LLD-889",
+     "LLD-1034"
+    ],
+    "::dnc_reason": [
+     "LLD-088"
+    ],
+    "::future_note": [
+     "LLD-089"
+    ],
+    "::pool_flag": [
+     "LLD-091",
+     "LLD-101"
+    ],
+    "::pool_entered_at": [
+     "LLD-092"
+    ],
+    "::pool_clock_at": [
+     "LLD-093",
+     "LLD-502"
+    ],
+    "::private_pool_until": [
+     "LLD-094",
+     "LLD-100",
+     "LLD-1055"
+    ],
+    "::locked_until": [
+     "LLD-095"
+    ],
+    "::pull_count": [
+     "LLD-097",
+     "LLD-760",
+     "LLD-761",
+     "LLD-1000"
+    ],
+    "::callback_at": [
+     "LLD-103",
+     "LLD-1025"
+    ],
+    "::budget_band": [
+     "LLD-104"
+    ],
+    "::payment_type": [
+     "LLD-105"
+    ],
+    "::down_payment_code": [
+     "LLD-106"
+    ],
+    "::interest_type": [
+     "LLD-107"
+    ],
+    "::note": [
+     "LLD-108",
+     "LLD-126",
+     "LLD-144",
+     "LLD-246",
+     "LLD-881"
+    ],
+    "::code": [
+     "LLD-111"
+    ],
+    "::name_ar": [
+     "LLD-112"
+    ],
+    "::sort": [
+     "LLD-114"
+    ],
+    "::active": [
+     "LLD-115",
+     "LLD-214",
+     "LLD-318",
+     "LLD-320"
+    ],
+    "::interested": [
+     "LLD-116",
+     "LLD-669"
+    ],
+    "::meeting_set": [
+     "LLD-117"
+    ],
+    "::future_potential": [
+     "LLD-118"
+    ],
+    "::no_answer": [
+     "LLD-119",
+     "LLD-520",
+     "LLD-625",
+     "LLD-893"
+    ],
+    "::channel": [
+     "LLD-124"
+    ],
+    "::voided": [
+     "LLD-127"
+    ],
+    "::gen_random_uuid": [
+     "LLD-139",
+     "LLD-149",
+     "LLD-185",
+     "LLD-192",
+     "LLD-201",
+     "LLD-250",
+     "LLD-262"
+    ],
+    "::scheduled_at": [
+     "LLD-141"
+    ],
+    "::kind": [
+     "LLD-142",
+     "LLD-427"
+    ],
+    "::held": [
+     "LLD-143",
+     "LLD-607",
+     "LLD-628",
+     "LLD-642"
+    ],
+    "::approach_code": [
+     "LLD-145",
+     "LLD-828"
+    ],
+    "::feedback": [
+     "LLD-146"
+    ],
+    "::lead_id": [
+     "LLD-148"
+    ],
+    "::resale_units": [
+     "LLD-151",
+     "LLD-377",
+     "LLD-378",
+     "LLD-380",
+     "LLD-755",
+     "LLD-772",
+     "LLD-773",
+     "LLD-775"
+    ],
+    "::amount": [
+     "LLD-152"
+    ],
+    "::sale_date": [
+     "LLD-153"
+    ],
+    "::split_pct_closing": [
+     "LLD-155"
+    ],
+    "::split_pct_tl": [
+     "LLD-157"
+    ],
+    "::commission_closing": [
+     "LLD-158"
+    ],
+    "::commission_tl": [
+     "LLD-159"
+    ],
+    "::freelancer_term_kind": [
+     "LLD-161"
+    ],
+    "::freelancer_term_value": [
+     "LLD-162"
+    ],
+    "::freelancer_commission": [
+     "LLD-163",
+     "LLD-170",
+     "LLD-1256"
+    ],
+    "::voided_at": [
+     "LLD-165",
+     "LLD-172"
+    ],
+    "::void_reason": [
+     "LLD-167"
+    ],
+    "::created_at": [
+     "LLD-169"
+    ],
+    "::old_pct_closing": [
+     "LLD-182"
+    ],
+    "::old_commission_closing": [
+     "LLD-183"
+    ],
+    "::old_commission_source": [
+     "LLD-184"
+    ],
+    "::date_trunc": [
+     "LLD-194"
+    ],
+    "::username": [
+     "LLD-211"
+    ],
+    "::full_name": [
+     "LLD-212"
+    ],
+    "::role_code": [
+     "LLD-213"
+    ],
+    "::deleted_at": [
+     "LLD-215",
+     "LLD-220"
+    ],
+    "::load_cap": [
+     "LLD-216",
+     "LLD-230"
+    ],
+    "::pool_days": [
+     "LLD-218",
+     "LLD-229"
+    ],
+    "::office_label": [
+     "LLD-221"
+    ],
+    "::batch_size": [
+     "LLD-222"
+    ],
+    "::sale_rate_closing": [
+     "LLD-223"
+    ],
+    "::sale_rate_tl": [
+     "LLD-225"
+    ],
+    "::sale_rate_freelancer": [
+     "LLD-227"
+    ],
+    "::pool_alert_days": [
+     "LLD-231"
+    ],
+    "::batch_age_alert_hours": [
+     "LLD-232"
+    ],
+    "::holidays": [
+     "LLD-233"
+    ],
+    "::notification_defaults": [
+     "LLD-234"
+    ],
+    "::action": [
+     "LLD-235",
+     "LLD-241",
+     "LLD-242",
+     "LLD-426",
+     "LLD-658"
+    ],
+    "::account": [
+     "LLD-236",
+     "LLD-695"
+    ],
+    "::field": [
+     "LLD-239"
+    ],
+    "::export": [
+     "LLD-240"
+    ],
+    "::new_value": [
+     "LLD-248"
+    ],
+    "::targets_scope_seller": [
+     "LLD-253"
+    ],
+    "::save": [
+     "LLD-264"
+    ],
+    "::calls": [
+     "LLD-272",
+     "LLD-273",
+     "LLD-623",
+     "LLD-667"
+    ],
+    "::company": [
+     "LLD-274",
+     "LLD-634"
+    ],
+    "::notification_settings": [
+     "LLD-280",
+     "LLD-394"
+    ],
+    "::leads_owner_entered": [
+     "LLD-286"
+    ],
+    "::leads_pool": [
+     "LLD-287"
+    ],
+    "::leads_sweep": [
+     "LLD-288"
+    ],
+    "::leads_cooling": [
+     "LLD-289"
+    ],
+    "::leads_data_page": [
+     "LLD-290"
+    ],
+    "::leads_name_trgm": [
+     "LLD-291"
+    ],
+    "::leads_phone_key": [
+     "LLD-292"
+    ],
+    "::leads_source_campaign": [
+     "LLD-293"
+    ],
+    "::leads_source_seller": [
+     "LLD-294"
+    ],
+    "::leads_freelancer": [
+     "LLD-295"
+    ],
+    "::leads_logged_by": [
+     "LLD-296"
+    ],
+    "::state_followup": [
+     "LLD-297"
+    ],
+    "::state_status": [
+     "LLD-298"
+    ],
+    "::attempts_lead_time": [
+     "LLD-299"
+    ],
+    "::attempts_seller_time": [
+     "LLD-300"
+    ],
+    "::attempts_batch": [
+     "LLD-301"
+    ],
+    "::meetings_time": [
+     "LLD-302"
+    ],
+    "::meetings_seller_time": [
+     "LLD-303"
+    ],
+    "::batches_one_open": [
+     "LLD-304"
+    ],
+    "::sales_date": [
+     "LLD-305"
+    ],
+    "::sales_freelancer": [
+     "LLD-306"
+    ],
+    "::audit_action_time": [
+     "LLD-307"
+    ],
+    "::audit_entity": [
+     "LLD-308"
+    ],
+    "::lead_events_lead_time": [
+     "LLD-309"
+    ],
+    "::notifications_user_time": [
+     "LLD-310"
+    ],
+    "::notifications_unpushed": [
+     "LLD-311"
+    ],
+    "::targets_unique_idx": [
+     "LLD-312"
+    ],
+    "::ops_faults_at_idx": [
+     "LLD-313"
+    ],
+    "::backup_jobs_created_at_idx": [
+     "LLD-314"
+    ],
+    "::freelancer_adjustments_lookup_idx": [
+     "LLD-315"
+    ],
+    "::freelancers_phone": [
+     "LLD-316"
+    ],
+    "::blocked_by": [
+     "LLD-321"
+    ],
+    "::old_value": [
+     "LLD-323"
+    ],
+    "::enable": [
+     "LLD-327"
+    ],
+    "::can_view_lead": [
+     "LLD-328",
+     "LLD-334",
+     "LLD-338",
+     "LLD-346",
+     "LLD-349",
+     "LLD-350",
+     "LLD-352",
+     "LLD-354",
+     "LLD-356",
+     "LLD-358",
+     "LLD-367",
+     "LLD-383",
+     "LLD-849"
+    ],
+    "::is_staff": [
+     "LLD-329",
+     "LLD-331",
+     "LLD-342",
+     "LLD-351",
+     "LLD-362",
+     "LLD-363",
+     "LLD-366",
+     "LLD-369",
+     "LLD-370",
+     "LLD-379",
+     "LLD-381",
+     "LLD-382",
+     "LLD-384",
+     "LLD-388",
+     "LLD-410",
+     "LLD-411",
+     "LLD-414",
+     "LLD-424",
+     "LLD-448"
+    ],
+    "::seller_can_work": [
+     "LLD-335",
+     "LLD-339",
+     "LLD-347",
+     "LLD-353"
+    ],
+    "::batch_leads": [
+     "LLD-344",
+     "LLD-345",
+     "LLD-637",
+     "LLD-815"
+    ],
+    "::is_owner": [
+     "LLD-361",
+     "LLD-364",
+     "LLD-396",
+     "LLD-399",
+     "LLD-403",
+     "LLD-405",
+     "LLD-412",
+     "LLD-655"
+    ],
+    "::can_edit_lead_labels": [
+     "LLD-368",
+     "LLD-850"
+    ],
+    "::is_company_wide": [
+     "LLD-371",
+     "LLD-373",
+     "LLD-374",
+     "LLD-387",
+     "LLD-389",
+     "LLD-398",
+     "LLD-406",
+     "LLD-413",
+     "LLD-415",
+     "LLD-417",
+     "LLD-418",
+     "LLD-441",
+     "LLD-614",
+     "LLD-656",
+     "LLD-855"
+    ],
+    "::broadcast_recipients": [
+     "LLD-390"
+    ],
+    "::notification_events": [
+     "LLD-395",
+     "LLD-768",
+     "LLD-950",
+     "LLD-1292"
+    ],
+    "::push_subscriptions": [
+     "LLD-397"
+    ],
+    "::attendance": [
+     "LLD-407",
+     "LLD-866",
+     "LLD-867"
+    ],
+    "::knowledge_pages": [
+     "LLD-423"
+    ],
+    "::status_code": [
+     "LLD-428"
+    ],
+    "::pull_batch": [
+     "LLD-429",
+     "LLD-500",
+     "LLD-885",
+     "LLD-886",
+     "LLD-1004"
+    ],
+    "::crm_create_sale": [
+     "LLD-431",
+     "LLD-432"
+    ],
+    "::crm_decide_request": [
+     "LLD-433",
+     "LLD-851",
+     "LLD-945"
+    ],
+    "::updated_at": [
+     "LLD-434"
+    ],
+    "::crm_lift_block": [
+     "LLD-435"
+    ],
+    "::crm_settings_update": [
+     "LLD-436",
+     "LLD-711"
+    ],
+    "::crm_void_attempt": [
+     "LLD-437",
+     "LLD-748",
+     "LLD-909"
+    ],
+    "::crm_account_delete": [
+     "LLD-438",
+     "LLD-445"
+    ],
+    "::crm_freelancer_save": [
+     "LLD-439",
+     "LLD-1280"
+    ],
+    "::crm_lead_result_routing": [
+     "LLD-442",
+     "LLD-904",
+     "LLD-905"
+    ],
+    "::crm_release_lead": [
+     "LLD-443",
+     "LLD-515",
+     "LLD-692",
+     "LLD-710",
+     "LLD-799",
+     "LLD-894",
+     "LLD-937"
+    ],
+    "::cil": [
+     "LLD-447",
+     "LLD-878",
+     "LLD-1076"
+    ],
+    "::resale": [
+     "LLD-449",
+     "LLD-1306"
+    ],
+    "::login_failed": [
+     "LLD-451"
+    ],
+    "::short_password": [
+     "LLD-452"
+    ],
+    "::inactive": [
+     "LLD-453"
+    ],
+    "::phone_taken": [
+     "LLD-454"
+    ],
+    "::dup_phone": [
+     "LLD-455"
+    ],
+    "::label_edit": [
+     "LLD-456"
+    ],
+    "::callback_required": [
+     "LLD-457"
+    ],
+    "::meeting_required": [
+     "LLD-458"
+    ],
+    "::import_no_phone": [
+     "LLD-459"
+    ],
+    "::bcast_empty": [
+     "LLD-460"
+    ],
+    "::bcast_no_pick": [
+     "LLD-461"
+    ],
+    "::pull_open_batch": [
+     "LLD-462"
+    ],
+    "::close_open_leads": [
+     "LLD-463"
+    ],
+    "::over_cap": [
+     "LLD-464"
+    ],
+    "::cooling": [
+     "LLD-465"
+    ],
+    "::attempt_cap": [
+     "LLD-466"
+    ],
+    "::second_no_answer": [
+     "LLD-467"
+    ],
+    "::undo_window": [
+     "LLD-468"
+    ],
+    "::second_sale": [
+     "LLD-469"
+    ],
+    "::second_decision": [
+     "LLD-470"
+    ],
+    "::stale_save": [
+     "LLD-471"
+    ],
+    "::split_not_yours": [
+     "LLD-472"
+    ],
+    "::freelancer_is_user": [
+     "LLD-473"
+    ],
+    "::seller_cannot_lift": [
+     "LLD-474"
+    ],
+    "::not_my_team": [
+     "LLD-475"
+    ],
+    "::not_yours": [
+     "LLD-476"
+    ],
+    "::outside_radius": [
+     "LLD-477"
+    ],
+    "::location_unreadable": [
+     "LLD-478"
+    ],
+    "::batch_not_open": [
+     "LLD-479"
+    ],
+    "::sale_required": [
+     "LLD-480"
+    ],
+    "::nothing_due": [
+     "LLD-481"
+    ],
+    "::payout_paid": [
+     "LLD-482"
+    ],
+    "::payout_voided": [
+     "LLD-483"
+    ],
+    "::sale_in_paid_payout": [
+     "LLD-484"
+    ],
+    "::sale_in_payout_month": [
+     "LLD-485"
+    ],
+    "::net_not_positive": [
+     "LLD-486"
+    ],
+    "::adjustment_zero": [
+     "LLD-487"
+    ],
+    "::rate_not_yours": [
+     "LLD-488"
+    ],
+    "::p_kind": [
+     "LLD-498",
+     "LLD-681"
+    ],
+    "::resale_interests": [
+     "LLD-503",
+     "LLD-943"
+    ],
+    "::true": [
+     "LLD-516"
+    ],
+    "::closed_at": [
+     "LLD-529"
+    ],
+    "::source_seller_id": [
+     "LLD-533",
+     "LLD-1100"
+    ],
+    "::owed": [
+     "LLD-541"
+    ],
+    "::paid": [
+     "LLD-542"
+    ],
+    "::remaining": [
+     "LLD-543"
+    ],
+    "::seq": [
+     "LLD-549",
+     "LLD-1305"
+    ],
+    "::crm_void_sale": [
+     "LLD-551"
+    ],
+    "::read": [
+     "LLD-556",
+     "LLD-765",
+     "LLD-821",
+     "LLD-829",
+     "LLD-845"
+    ],
+    "::status": [
+     "LLD-558"
+    ],
+    "::resale_unit_owner": [
+     "LLD-559"
+    ],
+    "::broadcasts": [
+     "LLD-560",
+     "LLD-778"
+    ],
+    "::crm_claim_leads": [
+     "LLD-561",
+     "LLD-564",
+     "LLD-916"
+    ],
+    "::p_from": [
+     "LLD-575"
+    ],
+    "::null": [
+     "LLD-579",
+     "LLD-645"
+    ],
+    "::crm_lead_page": [
+     "LLD-585",
+     "LLD-744",
+     "LLD-746",
+     "LLD-804",
+     "LLD-809",
+     "LLD-810",
+     "LLD-811",
+     "LLD-813",
+     "LLD-891"
+    ],
+    "::crm_data_page": [
+     "LLD-586",
+     "LLD-793",
+     "LLD-959",
+     "LLD-1290"
+    ],
+    "::crm_kpi_seller": [
+     "LLD-587",
+     "LLD-790",
+     "LLD-1289"
+    ],
+    "::crm_kpi_company": [
+     "LLD-588"
+    ],
+    "::crm_kpi_funnel": [
+     "LLD-589"
+    ],
+    "::crm_kpi_mix": [
+     "LLD-590"
+    ],
+    "::crm_overview": [
+     "LLD-591",
+     "LLD-631",
+     "LLD-789"
+    ],
+    "::crm_exceptions": [
+     "LLD-592",
+     "LLD-802"
+    ],
+    "::crm_campaign_report": [
+     "LLD-593",
+     "LLD-812",
+     "LLD-831"
+    ],
+    "::crm_list_report": [
+     "LLD-594",
+     "LLD-862"
+    ],
+    "::crm_lead_trail": [
+     "LLD-595"
+    ],
+    "::crm_audit_page": [
+     "LLD-596",
+     "LLD-700"
+    ],
+    "::crm_fault": [
+     "LLD-597",
+     "LLD-689"
+    ],
+    "::crm_target_upsert": [
+     "LLD-598"
+    ],
+    "::batch": [
+     "LLD-602"
+    ],
+    "::p_ref": [
+     "LLD-603"
+    ],
+    "::owned": [
+     "LLD-604"
+    ],
+    "::follow": [
+     "LLD-605"
+    ],
+    "::meeting": [
+     "LLD-606",
+     "LLD-641",
+     "LLD-880"
+    ],
+    "::future": [
+     "LLD-608"
+    ],
+    "::campaign": [
+     "LLD-609"
+    ],
+    "::p_scope": [
+     "LLD-611",
+     "LLD-683"
+    ],
+    "::p_scope_id": [
+     "LLD-612"
+    ],
+    "::greatest": [
+     "LLD-613"
+    ],
+    "::is_team_lead": [
+     "LLD-615"
+    ],
+    "::state": [
+     "LLD-619"
+    ],
+    "::answered": [
+     "LLD-624",
+     "LLD-640",
+     "LLD-668",
+     "LLD-676"
+    ],
+    "::qualified": [
+     "LLD-626"
+    ],
+    "::open_batch_leads": [
+     "LLD-630"
+    ],
+    "::totals": [
+     "LLD-632"
+    ],
+    "::teams": [
+     "LLD-635",
+     "LLD-636"
+    ],
+    "::pulled": [
+     "LLD-638",
+     "LLD-639"
+    ],
+    "::sale": [
+     "LLD-643"
+    ],
+    "::rate_from_previous": [
+     "LLD-644"
+    ],
+    "::seller": [
+     "LLD-651"
+    ],
+    "::entered_at": [
+     "LLD-653",
+     "LLD-1170"
+    ],
+    "::next_cursor": [
+     "LLD-654"
+    ],
+    "::p_actor": [
+     "LLD-659"
+    ],
+    "::filter": [
+     "LLD-661"
+    ],
+    "::stale_batches": [
+     "LLD-662"
+    ],
+    "::left": [
+     "LLD-666"
+    ],
+    "::called": [
+     "LLD-675"
+    ],
+    "::per_hundred": [
+     "LLD-677"
+    ],
+    "::fault": [
+     "LLD-679"
+    ],
+    "::warn": [
+     "LLD-680"
+    ],
+    "::info": [
+     "LLD-682"
+    ],
+    "::p_metric": [
+     "LLD-685"
+    ],
+    "::crm_purge_retention": [
+     "LLD-686"
+    ],
+    "::crm_anonymize_lead": [
+     "LLD-688"
+    ],
+    "js/reports.js::export": [
+     "LLD-696"
+    ],
+    "::distribution": [
+     "LLD-697"
+    ],
+    "::crm_settings_log": [
+     "LLD-699"
+    ],
+    "::trg_audit_lead": [
+     "LLD-701",
+     "LLD-858"
+    ],
+    "::crm_client_deals": [
+     "LLD-704"
+    ],
+    "::crm_client_deal_flags": [
+     "LLD-705"
+    ],
+    "::crm_add_client_deal": [
+     "LLD-706"
+    ],
+    "::crm_lead_set_freelancer": [
+     "LLD-707"
+    ],
+    "::crm_set_dnc": [
+     "LLD-708"
+    ],
+    "::crm_return_to_pool": [
+     "LLD-709"
+    ],
+    "::kpi": [
+     "LLD-728"
+    ],
+    "::close_batch": [
+     "LLD-745"
+    ],
+    "::fieldset": [
+     "LLD-749"
+    ],
+    "::lead_cil": [
+     "LLD-753"
+    ],
+    "::crm_set_sale_split": [
+     "LLD-757",
+     "LLD-759",
+     "LLD-926"
+    ],
+    "::remind_contact_request": [
+     "LLD-777"
+    ],
+    "::map_points": [
+     "LLD-785"
+    ],
+    "::opened_at": [
+     "LLD-816"
+    ],
+    "::crm_distribute": [
+     "LLD-837",
+     "LLD-852",
+     "LLD-935"
+    ],
+    "::fixed": [
+     "LLD-840"
+    ],
+    "::owner_id": [
+     "LLD-859",
+     "LLD-1030",
+     "LLD-1043"
+    ],
+    "::edit": [
+     "LLD-874"
+    ],
+    "::lead_info": [
+     "LLD-875"
+    ],
+    "::interest": [
+     "LLD-877"
+    ],
+    "::when": [
+     "LLD-879"
+    ],
+    "::history": [
+     "LLD-882"
+    ],
+    "::dnd": [
+     "LLD-884"
+    ],
+    "::crm_mark_no_answer": [
+     "LLD-908"
+    ],
+    "::freelancer_id": [
+     "LLD-922"
+    ],
+    "::crm_update_sale": [
+     "LLD-928"
+    ],
+    "::crm_freelancer_statement": [
+     "LLD-929"
+    ],
+    "::crm_freelancer_payout": [
+     "LLD-930"
+    ],
+    "::crm_reassign": [
+     "LLD-938"
+    ],
+    "::trg_notif_lead": [
+     "LLD-946"
+    ],
+    "::notif_write": [
+     "LLD-947"
+    ],
+    "::read_at": [
+     "LLD-949"
+    ],
+    "::crm_build": [
+     "LLD-966"
+    ],
+    "::ltr": [
+     "LLD-984"
+    ],
+    "::new": [
+     "LLD-994"
+    ],
+    "::open": [
+     "LLD-1007"
+    ],
+    "::call": [
+     "LLD-1085"
+    ],
+    "::p_expected_updated_at": [
+     "LLD-1211"
+    ],
+    "::head_of_sales": [
+     "LLD-1277"
+    ],
+    "app.js::crm_claim_leads": [
+     "LLD-1278"
+    ],
+    "::source_text": [
+     "LLD-1279"
+    ],
+    "js/panel.js::edit": [
+     "LLD-1282"
+    ],
+    "app.js::source_campaign_id": [
+     "LLD-1295"
+    ],
+    "app.js::update": [
+     "LLD-1300"
+    ]
+   }
+  },
+  "hop2_implementation_to_design": {
+   "lld_ids": 1310,
+   "lld_ids_with_an_hld_id": 1310,
+   "lld_ids_without_an_hld_id": 0,
+   "unlinked_lld_ids": []
+  },
+  "hop3_design_to_requirements": {
+   "hld_ids": 520,
+   "hld_ids_serving_a_requirement": 520,
+   "hld_ids_serving_none": 0,
+   "unlinked_hld_ids": []
+  },
+  "requirements_reached_from_above": {
+   "requirements": 349,
+   "with_an_hld_id": 349,
+   "without_an_hld_id": 0,
+   "with_an_lld_id": 349,
+   "without_an_lld_id": 0,
+   "unlinked_requirement_ids": []
+  },
+  "agreement": {
+   "forward_lld_with_code_pointer": 759,
+   "reverse_lld_ids_a_pointer_reaches": 759,
+   "forward_lld_with_hld": 1310,
+   "reverse_lld_ids_with_an_hld_id": 1310,
+   "forward_hld_with_lld": 520,
+   "reverse_hld_ids_with_an_implementation": 520,
+   "forward_requirements_with_hld": 349,
+   "reverse_requirements_with_an_hld_id": 349,
+   "forward_requirements_with_lld": 349,
+   "reverse_requirements_with_an_lld_id": 349
+  }
  }
 }

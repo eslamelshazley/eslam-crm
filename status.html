@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0691";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0691">
+<script>window.CRM_BUILD="20261230-0693";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0693">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -21,6 +21,9 @@
   .status-fig i { display: block; margin-top: 4px; font-style: normal; font-size: 12px; opacity: .65; }
   .status-fig.missing b { font-size: 15px; line-height: 1.6; opacity: .7; }
   .status-when { font-size: 13px; opacity: .7; margin: 0; }
+  .status-build { font-size: 12px; opacity: .75; margin: 2px 0 0; letter-spacing: .02em; }
+  .status-build b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; opacity: 1; }
+  .status-build i { font-style: normal; opacity: .55; margin-inline-start: 8px; }
   .status-err { color: #FF8A92; font-size: 14px; margin: 12px 0 0; }
   .status-err.info { color: rgba(255, 255, 255, .6); }
   .tr-rows { display: grid; gap: 8px; margin-top: 12px; }
@@ -32,6 +35,11 @@
   .tr-pair i { font-style: normal; font-size: 12px; opacity: .65; margin-inline-start: 8px; }
   .tr-pair u { text-decoration: none; font-size: 13px; opacity: .85; margin-inline-start: 6px; }
   .tr-row-n { font-size: 12px; opacity: .6; flex-basis: 100%; }
+  .tr-row.rev { border-style: dashed; }
+  .tr-row.rev .tr-row-h { opacity: .7; }
+  .tr-rev h3 { margin: 14px 0 6px; }
+  .tr-rev ul { margin: 0; columns: 3; column-gap: 18px; font-size: 12.5px; }
+  .tr-rev li { break-inside: avoid; margin-bottom: 3px; }
   .tr-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
   .tr-btn { background: transparent; border: 1px solid rgba(255,255,255,.18); color: inherit; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
   .tr-btn.on { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
@@ -75,12 +83,14 @@
   <main class="card status-card">
     <h1>Platform status</h1>
     <p class="sub">Read from traceability.json at load. Every figure is counted from the file, never typed.</p>
+    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0693</b> <i>the only figure on this page that is not counted from the file</i></p>
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
       <div class="tr-rows" id="tr-rows-wrap"></div>
       <p class="status-err info" id="tr-note" hidden></p>
       <div class="tr-cnf" id="tr-cnf" hidden></div>
+      <div class="tr-cnf tr-rev" id="tr-rev" hidden></div>
       <div id="tr-controls">
         <div class="tr-filter">
           <button type="button" class="tr-btn on" data-tr="all">All</button>
@@ -144,6 +154,19 @@
       (note ? '<div class="tr-row-n">' + note + '</div>' : '') + '</div>';
   }
 
+  /* 0692: the same chain read from the other side. The keys are the ones traceability.json
+     carries in its reverse block; if a hop is absent the row does not render. */
+  function revRow(o, path, aLab, aKey, bLab, bKey, bTot, unKey) {
+    if (!o) return '';
+    var raw = unKey ? o[unKey] : 0;
+    var un = Array.isArray(raw) ? raw.length : (typeof raw === 'number' ? raw : 0);
+    return '<div class="tr-row rev"><div class="tr-row-h">\u21a9 from the other side \u00b7 ' + esc(path) + '</div>' +
+      pairHtml(aLab, o[aKey], null) +
+      pairHtml(bLab, o[bKey], bTot === null ? null : bTot, un > 0 ? (un + ' unlinked') : null) +
+      '<div class="tr-row-n">read from ' + esc(path) + ' in traceability.json' +
+        (un > 0 ? ' \u00b7 the ' + un + ' unlinked are listed below' : '') + '</div></div>';
+  }
+
   function renderRows() {
     var wrap = document.getElementById('tr-rows-wrap');
     if (!wrap) return;
@@ -154,19 +177,25 @@
     var withCode = lld.filter(function (x) { return !!x.code; }).length;
     var noCode = lld.length - withCode;
     var tmc = (tm && tm.counts) || {};
+    /* 0692: the chain read from the other side. Every figure comes from reverse.* in the file;
+       if the block is absent the three rows simply do not render. */
+    var rv = (ch && ch.reverse) || {};
 
     wrap.innerHTML =
       rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', c.requirements, null,
         'served by an HLD id', c.requirements_with_hld, c.requirements, null,
         ch ? ((c.requirements - c.requirements_with_hld) + ' unserved \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
+      revRow(rv.hop3_design_to_requirements, 'reverse.hop3_design_to_requirements', 'HLD ids', 'hld_ids', 'HLD ids serving a requirement', 'hld_ids_serving_a_requirement', rv.hop3_design_to_requirements && rv.hop3_design_to_requirements.hld_ids, 'unlinked_hld_ids') +
       rowHtml('2 \u00b7 Design \u2192 implementation', 'HLD ids', c.hld_ids, null,
         'implemented by an LLD id', c.hld_with_lld, c.hld_ids, null,
         ch ? ('open ' + figNum(c.hld_open) + ' \u00b7 assumptions ' + figNum(c.hld_assumed) +
               ' \u00b7 retired containers ' + figNum(c.retired_hld_containers) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
+      revRow(rv.hop2_implementation_to_design, 'reverse.hop2_implementation_to_design', 'LLD ids', 'lld_ids', 'LLD ids with an HLD id', 'lld_ids_with_an_hld_id', rv.hop2_implementation_to_design && rv.hop2_implementation_to_design.lld_ids, 'unlinked_lld_ids') +
       rowHtml('3 \u00b7 Implementation \u2192 code', 'LLD ids', c.lld_ids, null,
         'with a code pointer', withCode, c.lld_ids, (noCode + ' without'),
         ch ? ('open ' + figNum(c.lld_open) + ' \u00b7 retired containers ' + figNum(c.retired_lld_containers) +
               ' \u00b7 the ' + noCode + ' without a pointer are listed below') : 'traceability.json \u2014 not published yet') +
+      revRow(rv.hop1_code_to_implementation, 'reverse.hop1_code_to_implementation', 'code pointers', 'distinct_code_pointers', 'LLD ids a pointer reaches', 'lld_ids_a_pointer_reaches', c.lld_ids, 'lld_ids_no_pointer_reaches') +
       rowHtml('4 \u00b7 Testing', 'status', 'keyed to the old set', null,
         'last counted', tmc.covered === undefined ? null : (tmc.covered + ' of ' + tmc.reqs_total + ' covered'), null, null,
         tm ? ('test_map.json, build ' + figNum(tm.build || '20261230-0677') + ': ' + figNum(tmc.partial) + ' partial \u00b7 ' +
@@ -194,6 +223,39 @@
           }).join('') + '</ul>';
         cnf.hidden = false;
       } else { cnf.hidden = true; }
+    }
+
+    /* اللي مالوش ربط من الناحية التانية — نفس شكل الـ551 */
+    var revBox = document.getElementById('tr-rev');
+    if (revBox) {
+      var bits2 = [];
+      var h1 = rv.hop1_code_to_implementation;
+      var h2 = rv.hop2_implementation_to_design;
+      var h3 = rv.hop3_design_to_requirements;
+      if (h1) {
+        bits2.push('<h3>\u21a9 ' + figNum(h1.lld_ids_no_pointer_reaches) + ' LLD ids that no code pointer reaches</h3>' +
+          '<p class="tr-row-n">their ids are the list under the forward row above \u00b7 ' +
+          figNum(h1.pointers_covering_more_than_one_lld_id) + ' of the ' + figNum(h1.distinct_code_pointers) +
+          ' pointers cover more than one LLD id</p>');
+        var pmap = h1.pointers_and_the_lld_ids_they_cover || null;
+        if (pmap) {
+          var keys = Object.keys(pmap);
+          bits2.push('<details class="tr-retired"><summary>every pointer and the LLD ids it covers (' + keys.length + ')</summary>' +
+            '<div class="tr-wrap"><table class="tr-table"><thead><tr><th>pointer</th><th>LLD ids</th></tr></thead><tbody>' +
+            keys.map(function (k) {
+              var ids = pmap[k] || [];
+              return '<tr><td dir="ltr"><span class="tid">' + esc(k) + '</span></td><td dir="ltr">' +
+                ids.map(function (i) { return '<span class="tid">' + esc(i) + '</span>'; }).join(' \u00b7 ') + '</td></tr>';
+            }).join('') + '</tbody></table></div></details>');
+        }
+      }
+      if (h2) bits2.push('<h3>\u21a9 ' + figNum(h2.lld_ids_without_an_hld_id) + ' LLD ids with no HLD id</h3>');
+      if (h3) bits2.push('<h3>\u21a9 ' + figNum(h3.hld_ids_serving_none) + ' HLD ids serving no requirement</h3>');
+      var rr = rv.requirements_reached_from_above;
+      if (rr) bits2.push('<h3>\u21a9 requirements reached from above: ' + figNum(rr.with_an_hld_id) + ' of ' + figNum(rr.requirements) +
+        ' with an HLD id, ' + figNum(rr.with_an_lld_id) + ' of ' + figNum(rr.requirements) + ' with an LLD id</h3>');
+      if (bits2.length) { revBox.innerHTML = bits2.join(''); revBox.hidden = false; }
+      else { revBox.hidden = true; }
     }
 
     var ret = document.getElementById('tr-retired');

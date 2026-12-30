@@ -250,9 +250,11 @@
   /* a Latin number or date inside an RTL panel keeps its own direction */
   var LTR = function () { return lang() === 'en' ? ' dir="ltr"' : ''; };
 
-  function toast(msg, bad) {
+  function toast(msg, bad, code) {
     var el = document.getElementById('toast');
     if (!el) { if (bad) console.warn(msg); return; }
+    var c = code || (bad ? codeOf(msg) : '');
+    if (c) el.setAttribute('data-code', c); else el.removeAttribute('data-code');
     el.textContent = msg;
     el.hidden = false;
     el.className = 'toast' + (bad ? ' err' : '');

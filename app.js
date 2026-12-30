@@ -7334,10 +7334,13 @@ function drawTools(which, body) {
     btn.addEventListener('click', async () => {
       const v = Number((card.querySelector('#bs-size') || {}).value || 10);
       btn.disabled = true;
-      const { data: got, error } = await sb.rpc('crm_set_batch_size', { p_size: v });
+      /* 4.27: the settings screen writes through crm_settings_update, which refuses a column
+         the caller's role may not change. crm_set_batch_size was never defined in any
+         migration, so this write could only fail. */
+      const { error } = await sb.rpc('crm_settings_update', { p_patch: { batch_size: v } });
       btn.disabled = false;
-      if (error) return toast(/policy|permission|head_of_sales|الهيد/i.test(error.message || '') ? 'تغيير العدد للهيد أوف سيلز أو المالك بس' : (error.message || 'مش عارف أحفظ'), true);
-      toast('عدد الليدز في السحبة بقى ' + (got || v));
+      if (error) return toast(/not_yours|refused|policy|permission|head_of_sales|الهيد/i.test(error.message || '') ? 'تغيير العدد للهيد أوف سيلز أو المالك بس' : (error.message || 'مش عارف أحفظ'), true);
+      toast('عدد الليدز في السحبة بقى ' + v);
     });
   }
 }

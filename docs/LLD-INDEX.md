@@ -28,7 +28,7 @@ Cite the id, never the section number. A section added later gets the next free 
 | `LLD-022` | 2.4 | 2.4 Indexes, and the query each one serves | no | 37 |
 | `LLD-023` | 2.5 | 2.5 Migrations | no | 1 |
 | `LLD-024` | 3 | 3. Row-level security | yes | 0 |
-| `LLD-025` | 3.1 | 3.1 Helper predicates | no | 0 |
+| `LLD-025` | 3.1 | 3.1 Helper predicates | no | 16 |
 | `LLD-026` | 3.2 | 3.2 Policies, table by table | yes | 0 |
 | `LLD-027` | 3.2.1 | 3.2.1 The lead and what hangs off it | no | 31 |
 | `LLD-028` | 3.2.2 | 3.2.2 Intake, labels and routing | no | 14 |

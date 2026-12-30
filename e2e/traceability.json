@@ -18,11 +18,11 @@
   "req_lld_partial": 0,
   "req_lld_missing": 0,
   "hld_ids": 82,
-  "hld_ids_with_requirement": 67,
-  "hld_orphans": 6,
+  "hld_ids_with_requirement": 68,
+  "hld_orphans": 5,
   "lld_ids": 143,
-  "lld_ids_with_requirement": 127,
-  "lld_orphans": 5,
+  "lld_ids_with_requirement": 128,
+  "lld_orphans": 4,
   "hld_containers": 9,
   "lld_containers": 15
  },
@@ -33,11 +33,10 @@
    "partial_from": 0,
    "missing_from": 0,
    "total_to": 82,
-   "to_with_from": 67,
+   "to_with_from": 68,
    "orphans_to": [
     "HLD-003",
     "HLD-004",
-    "HLD-014",
     "HLD-022",
     "HLD-068",
     "HLD-069"
@@ -49,7 +48,7 @@
      "heading": "2.1 Purpose `HLD-003`",
      "category": "navigation",
      "serves": "none",
-     "why": "2.1 Purpose: says what the document is for, not what the system does"
+     "why": "no rule by design: says what the document is for, not what the system does"
     },
     {
      "id": "HLD-004",
@@ -57,15 +56,7 @@
      "heading": "2.2 In scope `HLD-004`",
      "category": "scope",
      "serves": "none",
-     "why": "2.2 In scope: the boundary of the document, not a rule about the system"
-    },
-    {
-     "id": "HLD-014",
-     "section": "4.2",
-     "heading": "4.2 How one call travels `HLD-014`",
-     "category": "convention",
-     "serves": "none",
-     "why": "4.2 How one call travels: the shape every write shares, a convention the whole design rests on"
+     "why": "no rule by design: the document's boundary, not a rule about the system"
     },
     {
      "id": "HLD-022",
@@ -73,7 +64,7 @@
      "heading": "5.1 Conventions `HLD-022`",
      "category": "convention",
      "serves": "none",
-     "why": "5.1 Conventions: column, key and policy conventions every table follows"
+     "why": "no rule by design: the column, key and policy conventions every table follows"
     },
     {
      "id": "HLD-068",
@@ -81,7 +72,7 @@
      "heading": "9.2 How a build goes out `HLD-068`",
      "category": "operations",
      "serves": "none",
-     "why": "9.2 How a build goes out: the deploy sequence; O-OPS-01 asks for backup and restore, not for how a build ships"
+     "why": "no rule by design: the deploy sequence; O-OPS-01 asks for backup and restore, not for how a build ships"
     },
     {
      "id": "HLD-069",
@@ -89,7 +80,7 @@
      "heading": "9.3 Rollback `HLD-069`",
      "category": "operations",
      "serves": "none",
-     "why": "9.3 Rollback: how a deploy is undone; no requirement in the 275 states a rollback rule"
+     "why": "no rule by design: how a deploy is undone; no requirement in the 275 states a rollback rule"
     }
    ],
    "covered_from_list": [
@@ -373,15 +364,14 @@
    "missing_from_list": []
   },
   "2_hld_to_lld": {
-   "total_from": 67,
-   "covered_from": 67,
+   "total_from": 68,
+   "covered_from": 68,
    "partial_from": 0,
    "missing_from": 0,
    "total_to": 143,
-   "to_with_from": 127,
+   "to_with_from": 128,
    "orphans_to": [
     "LLD-005",
-    "LLD-025",
     "LLD-138",
     "LLD-140",
     "LLD-143"
@@ -393,15 +383,7 @@
      "heading": "2.1 Conventions `LLD-005`",
      "category": "convention",
      "serves": "none",
-     "why": "2.1 Conventions: the column, key and policy conventions the schema rests on"
-    },
-    {
-     "id": "LLD-025",
-     "section": "3.1",
-     "heading": "3.1 Helper predicates `LLD-025`",
-     "category": "convention",
-     "serves": "none",
-     "why": "3.1 Helper predicates: the vocabulary every policy is built from"
+     "why": "no rule by design: the column, key and policy conventions the schema rests on"
     },
     {
      "id": "LLD-138",
@@ -409,7 +391,7 @@
      "heading": "9.1 One-way doors `LLD-138`",
      "category": "operations",
      "serves": "none",
-     "why": "9.1 One-way doors: migration pre-checks for the build"
+     "why": "no rule by design: migration pre-checks for the build"
     },
     {
      "id": "LLD-140",
@@ -417,7 +399,7 @@
      "heading": "9.3 The live app's data at each stage `LLD-140`",
      "category": "operations",
      "serves": "none",
-     "why": "9.3 The live app's data at each stage: what each migration stage does to live rows"
+     "why": "no rule by design: what each migration stage does to live rows"
     },
     {
      "id": "LLD-143",
@@ -425,7 +407,7 @@
      "heading": "11. What the build agent reads first `LLD-143`",
      "category": "navigation",
      "serves": "none",
-     "why": "11 What the build agent reads first: a reading order for the build"
+     "why": "no rule by design: a reading order for the build agent"
     }
    ],
    "covered_from_list": [
@@ -437,6 +419,7 @@
     "HLD-010",
     "HLD-011",
     "HLD-013",
+    "HLD-014",
     "HLD-015",
     "HLD-016",
     "HLD-017",
@@ -838,10 +821,12 @@
     "HLD-008",
     "HLD-010",
     "HLD-013",
+    "HLD-014",
     "HLD-073"
    ],
    "lld_ids": [
     "LLD-008",
+    "LLD-025",
     "LLD-027",
     "LLD-032",
     "LLD-037",
@@ -855,10 +840,12 @@
     "3.2",
     "3.4",
     "4.1",
+    "4.2",
     "10.2"
    ],
    "lld": [
     "2.3.1",
+    "3.1",
     "3.2.1",
     "3.3",
     "4.0",
@@ -879,6 +866,7 @@
     "HLD-008"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-102",
     "LLD-115",
     "LLD-133",
@@ -888,6 +876,7 @@
     "3.2"
    ],
    "lld": [
+    "3.1",
     "5.7.7",
     "7.1",
     "8",
@@ -907,6 +896,7 @@
    ],
    "lld_ids": [
     "LLD-022",
+    "LLD-025",
     "LLD-090",
     "LLD-116"
    ],
@@ -915,6 +905,7 @@
    ],
    "lld": [
     "2.4",
+    "3.1",
     "5.2",
     "7.2"
    ],
@@ -2315,6 +2306,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-15",
    "hld_ids": [
+    "HLD-014",
     "HLD-042",
     "HLD-043",
     "HLD-044",
@@ -2327,6 +2319,7 @@
     "LLD-135"
    ],
    "hld": [
+    "4.2",
     "7.1",
     "7.2",
     "7.3",
@@ -3550,6 +3543,7 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-14",
    "hld_ids": [
+    "HLD-014",
     "HLD-043"
    ],
    "lld_ids": [
@@ -3559,6 +3553,7 @@
     "LLD-119"
    ],
    "hld": [
+    "4.2",
     "7.2"
    ],
    "lld": [
@@ -4202,6 +4197,7 @@
    ],
    "lld_ids": [
     "LLD-022",
+    "LLD-025",
     "LLD-092",
     "LLD-121"
    ],
@@ -4210,6 +4206,7 @@
    ],
    "lld": [
     "2.4",
+    "3.1",
     "5.4",
     "7.7"
    ],
@@ -5349,6 +5346,7 @@
     "HLD-075"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-027",
     "LLD-069",
     "LLD-070",
@@ -5360,6 +5358,7 @@
     "7.9"
    ],
    "lld": [
+    "3.1",
     "3.2.1",
     "4.29.0",
     "4.29.1",
@@ -5381,6 +5380,7 @@
    ],
    "lld_ids": [
     "LLD-022",
+    "LLD-025",
     "LLD-070",
     "LLD-097",
     "LLD-125"
@@ -5390,6 +5390,7 @@
    ],
    "lld": [
     "2.4",
+    "3.1",
     "4.29.1",
     "5.7.2",
     "7.11"
@@ -5407,6 +5408,7 @@
     "HLD-075"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-070",
     "LLD-095",
     "LLD-098",
@@ -5416,6 +5418,7 @@
     "7.9"
    ],
    "lld": [
+    "3.1",
     "4.29.1",
     "5.7",
     "5.7.3",
@@ -5434,6 +5437,7 @@
     "HLD-075"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-070",
     "LLD-095",
     "LLD-099",
@@ -5443,6 +5447,7 @@
     "7.9"
    ],
    "lld": [
+    "3.1",
     "4.29.1",
     "5.7",
     "5.7.4",
@@ -5592,6 +5597,7 @@
     "HLD-075"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-027",
     "LLD-070",
     "LLD-095",
@@ -5604,6 +5610,7 @@
     "7.9"
    ],
    "lld": [
+    "3.1",
     "3.2.1",
     "4.29.1",
     "5.7",
@@ -5624,6 +5631,7 @@
     "HLD-008"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-027",
     "LLD-031",
     "LLD-069",
@@ -5638,6 +5646,7 @@
     "3.2"
    ],
    "lld": [
+    "3.1",
     "3.2.1",
     "3.2.5",
     "4.29.0",
@@ -5661,6 +5670,7 @@
     "HLD-008"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-096",
     "LLD-102",
     "LLD-125"
@@ -5669,6 +5679,7 @@
     "3.2"
    ],
    "lld": [
+    "3.1",
     "5.7.1",
     "5.7.7",
     "7.11"
@@ -6030,6 +6041,7 @@
     "HLD-076"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-068",
     "LLD-069",
     "LLD-071",
@@ -6040,6 +6052,7 @@
     "7.10"
    ],
    "lld": [
+    "3.1",
     "4.29",
     "4.29.0",
     "4.29.2",
@@ -7088,6 +7101,7 @@
     "HLD-063"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-075",
     "LLD-085",
     "LLD-095",
@@ -7100,6 +7114,7 @@
     "8.4"
    ],
    "lld": [
+    "3.1",
     "4.29.6",
     "4.32",
     "5.7",
@@ -7143,6 +7158,7 @@
     "HLD-076"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-089",
     "LLD-129"
    ],
@@ -7150,6 +7166,7 @@
     "7.10"
    ],
    "lld": [
+    "3.1",
     "5.1",
     "7.15"
    ],
@@ -7616,6 +7633,7 @@
     "HLD-046"
    ],
    "lld_ids": [
+    "LLD-025",
     "LLD-037",
     "LLD-063",
     "LLD-102",
@@ -7626,6 +7644,7 @@
     "7.5"
    ],
    "lld": [
+    "3.1",
     "4.0",
     "4.24",
     "5.7.7",
@@ -7675,6 +7694,7 @@
    "lld_ids": [
     "LLD-017",
     "LLD-018",
+    "LLD-025",
     "LLD-032",
     "LLD-037",
     "LLD-040",
@@ -7695,6 +7715,7 @@
    "lld": [
     "2.3.10",
     "2.3.11",
+    "3.1",
     "3.3",
     "4.0",
     "4.3",
@@ -8693,7 +8714,11 @@
    "section": "4.2",
    "heading": "4.2 How one call travels `HLD-014`",
    "container": false,
-   "requirements": []
+   "requirements": [
+    "A-AUTH-08.R1",
+    "S-LEAD-14.R1",
+    "S-PIPE-15.R1"
+   ]
   },
   "HLD-015": {
    "id": "HLD-015",
@@ -10176,7 +10201,24 @@
    "section": "3.1",
    "heading": "3.1 Helper predicates `LLD-025`",
    "container": false,
-   "requirements": []
+   "requirements": [
+    "A-AUTH-08.R1",
+    "A-AUTH-08.R2",
+    "A-SHELL-01.R1",
+    "O-DATA-04.R4",
+    "O-DATA-06.R1",
+    "O-DIST-04.R1",
+    "O-DIST-06.R1",
+    "O-KPI-05.R1",
+    "O-PIPE-01.R1",
+    "O-PIPE-02.R1",
+    "O-PIPE-03.R1",
+    "O-PIPE-04.R1",
+    "O-PIPE-06.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R2",
+    "S-CAL-05.R1"
+   ]
   },
   "LLD-026": {
    "id": "LLD-026",
@@ -12166,14 +12208,12 @@
   "hld": [
    "HLD-003",
    "HLD-004",
-   "HLD-014",
    "HLD-022",
    "HLD-068",
    "HLD-069"
   ],
   "lld": [
    "LLD-005",
-   "LLD-025",
    "LLD-138",
    "LLD-140",
    "LLD-143"

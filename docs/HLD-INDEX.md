@@ -17,9 +17,9 @@ Cite the id, never the section number. A section added later gets the next free 
 | `HLD-011` | 3.5 | 3.5 The freelancer is not a role | no | 4 |
 | `HLD-012` | 4 | 4. Architecture | yes | 0 |
 | `HLD-013` | 4.1 | 4.1 Components | no | 8 |
-| `HLD-014` | 4.2 | 4.2 How one call travels | no | 0 |
+| `HLD-014` | 4.2 | 4.2 How one call travels | no | 3 |
 | `HLD-015` | 4.3 | 4.3 Direct reads, function writes | no | 2 |
-| `HLD-016` | 4.4 | 4.4 Identity and the shell | no | 10 |
+| `HLD-016` | 4.4 | 4.4 Identity and the shell | no | 11 |
 | `HLD-017` | 4.5 | 4.5 The service worker and the build stamp | no | 2 |
 | `HLD-018` | 4.6 | 4.6 Push notifications | no | 5 |
 | `HLD-019` | 4.7 | 4.7 Scheduled jobs | no | 6 |
@@ -69,7 +69,7 @@ Cite the id, never the section number. A section added later gets the next free 
 | `HLD-072` | 10.1 | 10.1 What is already built and must not be rebuilt | no | 4 |
 | `HLD-073` | 10.2 | 10.2 The gaps | no | 43 |
 | `HLD-074` | 11 | 11. Decisions the LLD must make | no | 8 |
-| `HLD-033` | H1 | H1 Access and the shell (35 requirements, areas | no | 10 |
+| `HLD-033` | H1 | H1 Access and the shell (35 requirements, areas | no | 11 |
 | `HLD-034` | H2 | H2 Working the pipeline (87 requirements, areas | no | 8 |
 | `HLD-035` | H3 | H3 Calendar and notifications (18 requirements, areas | no | 2 |
 | `HLD-036` | H4 | H4 Resale and team coordination (17 requirements, areas | no | 3 |

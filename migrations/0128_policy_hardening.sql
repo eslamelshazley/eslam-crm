@@ -216,6 +216,40 @@ begin
   end if;
 end $$;
 
+-- 9. broadcasts: the head of sales reads the company's broadcasts, as the design says
+-- (LLD-387, S-BCAST-02.R1). The live pair gives that to the owner only, through
+-- crm_is_owner(). This is a widening, not a tightening: a seller and a team lead keep
+-- exactly what they had.
+-- Why the recipient test is a helper call and not the subquery the design writes: a
+-- policy on broadcasts that reads broadcast_recipients, whose own policy reads
+-- broadcasts, is the recursion Postgres refuses at query time (42P17). The live database
+-- already solved that with crm_is_bcast_recipient(uuid), a security definer function that
+-- bypasses row level security, so this file keeps it and changes only the owner test.
+-- crm_is_bcast_recipient has no definition in this repository; the live policy calls it
+-- and so does this one. It must be security definer for the pair to terminate: the live
+-- policy's own use of it implies it is, and if it is not, the fix is to make the helper
+-- security definer rather than to drop the recipient test.
+drop policy if exists bcast_select on public.broadcasts;
+create policy bcast_select on public.broadcasts for select to authenticated
+  using (
+    sender_id = auth.uid()
+    or public.is_company_wide()
+    or public.crm_is_bcast_recipient(id)
+  );
+
+drop policy if exists brec_select on public.broadcast_recipients;
+create policy brec_select on public.broadcast_recipients for select to authenticated
+  using (
+    user_id = auth.uid()
+    or public.is_company_wide()
+    or exists (
+      select 1
+        from public.broadcasts b
+       where b.id = broadcast_recipients.broadcast_id
+         and b.sender_id = auth.uid()
+    )
+  );
+
 commit;
 
 -- ============================================================================
@@ -244,6 +278,9 @@ commit;
 -- Anyone with a photo: a lead's photo can now be replaced and deleted by whoever can
 -- view the lead, and an object stored outside the <lead-uuid>/... convention is hidden
 -- from a listing instead of failing it.
+--
+-- A head of sales: after this, they see every broadcast in the company, including ones
+-- they neither sent nor received.
 -- ============================================================================
 
 -- reverse
@@ -270,6 +307,12 @@ commit;
 --   drop policy if exists cil_photos_update on storage.objects;
 --   drop policy if exists cil_photos_delete on storage.objects;
 --   alter table public.profiles drop constraint if exists profiles_team_lead_has_no_manager;
+--   drop policy if exists bcast_select on public.broadcasts;
+--   create policy bcast_select on public.broadcasts for select to authenticated
+--     using ((sender_id = auth.uid()) OR public.crm_is_owner() OR public.crm_is_bcast_recipient(id));
+--   drop policy if exists brec_select on public.broadcast_recipients;
+--   create policy brec_select on public.broadcast_recipients for select to authenticated
+--     using ((user_id = auth.uid()) OR public.crm_is_owner());
 --   -- my_team_lead_id: re-run 0089_stage1_roles_helpers.sql
 -- commit;
 -- ============================================================================

@@ -311,6 +311,8 @@ async function afterLogin(uid) {
 
   window.__boot && window.__boot.push('profile-ok');
   me = p;
+  /* A-SHELL-09.R4/R5: the sweep is part of the load, so a stale draft never comes back */
+  try { draftSweep(); } catch (e) { /* a draft that cannot be swept is still only a draft */ }
   /* 0622: the module mounts itself into the seller pipeline strip, or into its own strip at
      the top of البيانات for the owner and the head of sales. Their body paints after this
      point, so the first look finds nothing: re-check a few times after the paint. The

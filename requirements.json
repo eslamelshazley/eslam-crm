@@ -1,20 +1,20 @@
 {
  "build": "20261230-0609",
  "generated": "2026-12-30",
- "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. No new scope was added. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
+ "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. That pass added no scope. One new area was added after it on 30 December 2026 with the owner's approval: A-UI, how the lead panel's boxes are laid out, 8 sub-features and 8 requirements marked newly added and uncovered, with the box inventory held once in D8. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
  "counts": {
-  "features": 147,
-  "requirements": 257,
-  "areas": 25,
+  "features": 155,
+  "requirements": 265,
+  "areas": 26,
   "modules": 8,
   "covered": 15,
   "partial": 13,
-  "uncovered": 119,
+  "uncovered": 127,
   "reqCovered": 28,
   "reqPartial": 18,
-  "reqUncovered": 211
+  "reqUncovered": 219
  },
- "coverageNote": "The coverage summary counts SUB-FEATURES, not requirements. 147 sub-features: 15 covered, 13 partial, 119 uncovered. 257 requirements: 28 covered, 18 partial, 211 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.",
+ "coverageNote": "The coverage summary counts SUB-FEATURES, not requirements. 155 sub-features: 15 covered, 13 partial, 127 uncovered. 265 requirements: 28 covered, 18 partial, 219 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.",
  "modules": [
   {
    "code": "H1",
@@ -22,13 +22,14 @@
    "summary": "Signing in, roles, language, and the frame every screen sits in.",
    "areas": [
     "A-AUTH",
-    "A-SHELL"
+    "A-SHELL",
+    "A-UI"
    ],
-   "subFeatures": 18,
-   "requirements": 27,
+   "subFeatures": 26,
+   "requirements": 35,
    "covered": 5,
    "partial": 0,
-   "uncovered": 13
+   "uncovered": 21
   },
   {
    "code": "H2",
@@ -230,6 +231,11 @@
     "id": "D7",
     "title": "Retention per data type",
     "body": "Each data type has its own period: the lead record and its contact data, notes and results are kept 36 months after the last activity and then purged (O-OPS-04.R1); attempts, meetings, meeting details and the lead's audit rows are kept with the lead they belong to and purged in the same pass; resale units and their photos are kept with the unit; an account's row, its role and settings changes, its export log and its distribution log are kept with the account, including a deleted account's marked row (O-USERS-03.R1); drafts live on the device for 30 days and are cleared at sign-out (A-SHELL-09.R1); build, language and theme stay on the device until sign-out (A-AUTH-04.R1); database backups are the plan's daily window of 7 or 14 days with a scheduled dump kept a month (O-OPS-01); a suppressed number stays suppressed while the block stands and after a deletion request permanently (O-OPS-04.R3). The document states no period for the notification log: that row is open, not invented here."
+   },
+   {
+    "id": "D8",
+    "title": "The lead panel's boxes",
+    "body": "Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show."
    }
   ]
  },
@@ -811,6 +817,150 @@
     "O"
    ],
    "desc": "Every time on every screen is read in Cairo time: the calendar day, the follow-up, the meeting, the notification and the report ranges.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-01",
+   "name": "Fields sit in one titled box each",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "Every field of the lead panel sits inside exactly one titled box from D8, one group of related fields per box, and nothing sits outside a box except the lead's name, its chips and «سجّل». Done = a follow-up lead's panel shows each field under a box title and no field appears twice.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-02",
+   "name": "A fixed box order",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "The boxes are painted in one fixed order (بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة or الميتنج time, الميتنج details, الملاحظة, تاريخ المكالمات) whatever the stored result is, so a box never changes place between two leads. Done = a follow-up lead and a meeting lead show their shared boxes in the same order, with الاهتمام above الملاحظة in both.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-03",
+   "name": "A box shows only when the result asks for it",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "Which boxes show is decided by the stored result alone (S-LEAD-02.R1 to S-LEAD-09.R1); the rest hide without moving the fields of the boxes that stay, and the النتيجة box and its picker never hide on a lead the seller owns, in a batch or not (S-PIPE-22.R2). Done = «جديد» shows بيانات الليد, النتيجة and الملاحظة, «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places, and a self-added lead outside a batch still offers the picker.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-04",
+   "name": "The required field and the save stay in view",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "The field the chosen result requires (the next-call time or the meeting time) and «سجّل» both stay inside the first screen of the panel on a phone, with no scrolling to reach either. Done = opening a follow-up lead on a phone shows المتابعة and «سجّل» without scrolling.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-05",
+   "name": "The meeting box groups its details in three rows",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "The meeting box groups its details into the three labelled rows D8 names, who, what and the outcome, in that order under the meeting time. Done = a held meeting shows three labelled rows in that order, with the feedback last.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-06",
+   "name": "One set of titles on every screen",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "Every screen that shows the lead uses the same box titles, the same box order and the same wording for a value: the seller panel, a team lead's or manager's lead view, and the calendar day list (S-CAL-06.R1). Done = the meeting box on a manager's screen carries the seller's title and field labels, and a saved value reads the same in both.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-07",
+   "name": "An empty box keeps its title",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "A box the result asks for stays on screen when it is empty, with its title and a dash per empty field, so an empty box is never read as a missing one. Done = a follow-up lead with no budget saved still shows الاهتمام with dashes and the panel does not shrink.",
+   "test": "none",
+   "testFile": "none",
+   "coverage": "uncovered",
+   "new": true,
+   "note": "",
+   "reqCount": 1,
+   "reqCovered": 0
+  },
+  {
+   "code": "A-UI-08",
+   "name": "The row's chips sit together",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "desc": "The lead row's state chips (result, DND, CIL, labels) sit together in one place on the row instead of loose text spread across it. Done = a lead with a result, DND and two labels shows four chips together and the row keeps one line of text.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -3531,6 +3681,202 @@
    "must": "Read every time in Cairo time (Africa/Cairo): the calendar day, the follow-up time, the meeting time, the notification time and the report ranges.",
    "accept": "A lead saved at 23:30 Cairo shows that day and that time on every screen, whatever the device clock says.",
    "cites": []
+  },
+  {
+   "id": "A-UI-01.R1",
+   "feature": "A-UI-01",
+   "featureName": "Fields sit in one titled box each",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Put every field of the lead panel inside exactly one titled box from D8, one group of related fields per box. No field appears in two boxes, and no field sits outside a box except the lead's name, its chips and «سجّل».",
+   "accept": "A follow-up lead's panel shows its fields each under a box title, and no field appears twice.",
+   "cites": [
+    "D8"
+   ]
+  },
+  {
+   "id": "A-UI-02.R1",
+   "feature": "A-UI-02",
+   "featureName": "A fixed box order",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Paint the boxes in one fixed order: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة or الميتنج time, الميتنج details, الملاحظة, تاريخ المكالمات. Keep that order whatever the stored result is, so a box never changes place between two leads.",
+   "accept": "A follow-up lead and a meeting lead show their shared boxes in the same order, and الاهتمام sits above الملاحظة in both.",
+   "cites": [
+    "D8"
+   ]
+  },
+  {
+   "id": "A-UI-03.R1",
+   "feature": "A-UI-03",
+   "featureName": "A box shows only when the result asks for it",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Decide which boxes show from the stored result alone (S-LEAD-02.R1 to S-LEAD-09.R1) and hide the rest without moving the fields of the boxes that stay. The النتيجة box and its picker never hide on a lead the seller owns, in a batch or not (S-PIPE-22.R2).",
+   "accept": "«جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places, and a self-added lead outside a batch still offers the picker.",
+   "cites": [
+    "D8",
+    "S-LEAD-02.R1",
+    "S-LEAD-09.R1",
+    "S-PIPE-22.R2"
+   ]
+  },
+  {
+   "id": "A-UI-04.R1",
+   "feature": "A-UI-04",
+   "featureName": "The required field and the save stay in view",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Keep the field the chosen result requires (the next-call time or the meeting time) and «سجّل» inside the first screen of the panel on a phone, with no scrolling to reach either.",
+   "accept": "On a phone, opening a follow-up lead shows المتابعة and «سجّل» without scrolling.",
+   "cites": [
+    "D8"
+   ]
+  },
+  {
+   "id": "A-UI-05.R1",
+   "feature": "A-UI-05",
+   "featureName": "The meeting box groups its details in three rows",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Group the meeting box into the three labelled rows D8 names: who, what, the outcome, in that order under the meeting time.",
+   "accept": "A held meeting shows three labelled rows in that order, and the feedback is the last row.",
+   "cites": [
+    "D8"
+   ]
+  },
+  {
+   "id": "A-UI-06.R1",
+   "feature": "A-UI-06",
+   "featureName": "One set of titles on every screen",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Use the same box titles, the same box order and the same wording for a value on every screen that shows the lead: the seller panel, a team lead's or manager's lead view, and the calendar day list (S-CAL-06.R1).",
+   "accept": "The meeting box on a manager's screen carries the same title and field labels as the seller's, and a saved value reads the same in both.",
+   "cites": [
+    "D8",
+    "S-CAL-06.R1"
+   ]
+  },
+  {
+   "id": "A-UI-07.R1",
+   "feature": "A-UI-07",
+   "featureName": "An empty box keeps its title",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Keep a box the result asks for on screen when it is empty, showing its title and a dash per empty field, so an empty box is never read as a missing one.",
+   "accept": "A follow-up lead with no budget saved still shows الاهتمام with dashes and the panel does not shrink.",
+   "cites": [
+    "D8"
+   ]
+  },
+  {
+   "id": "A-UI-08.R1",
+   "feature": "A-UI-08",
+   "featureName": "The row's chips sit together",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-UI",
+   "areaTitle": "How the boxes are laid out",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Group the lead row's state chips in one place on the row: result, DND, CIL, labels, instead of spreading loose text across it.",
+   "accept": "A lead with a result, DND and two labels shows four chips together and the row keeps one line of text.",
+   "cites": [
+    "D8"
+   ]
   },
   {
    "id": "S-PIPE-01.R1",

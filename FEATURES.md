@@ -4,26 +4,26 @@ The CRM as 8 high-level features. Under each one are its sub-features, and under
 
 - Build: `20261230-0609` (the build the live app reports).
 - App: https://eslam-crm.vercel.app, walked live as `qa` (seller) and `hos` (head of sales). Owner-only screens (overview, import, users, distribution, attendance) were read from the build source, not walked live, because no owner account was provided.
-- 8 high-level features, 147 sub-features in 25 areas, 257 requirements.
+- 8 high-level features, 155 sub-features in 26 areas, 265 requirements.
 
-This is the consolidated document. It replaces the 275-requirement set built earlier on 30 December 2026: every rule now has one home, duplicated rules were merged and their old codes kept as aliases, and the rules and metrics that several requirements used to restate are defined once in **Definitions** below. No new scope was added. All 5 questions the owner had were decided on 30 December 2026 and are recorded under **Decisions taken**, each with what changed because of it. Nothing is left open.
+This is the consolidated document. It replaces the 275-requirement set built earlier on 30 December 2026: every rule now has one home, duplicated rules were merged and their old codes kept as aliases, and the rules and metrics that several requirements used to restate are defined once in **Definitions** below. That consolidation pass added no scope; the one new area since, **A-UI** (how the lead panel's boxes are laid out), was added after it on 30 December 2026 with the owner's approval, and its 8 requirements are marked newly added. All 5 questions the owner had were decided on 30 December 2026 and are recorded under **Decisions taken**, each with what changed because of it. Nothing is left open.
 
 Roles: **S** seller, **T** team lead, **H** head of sales, **O** owner.
 
 ## Coverage summary
 
-The coverage summary counts SUB-FEATURES, not requirements. 147 sub-features: 15 covered, 13 partial, 119 uncovered. 257 requirements: 28 covered, 18 partial, 211 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.
+The coverage summary counts SUB-FEATURES, not requirements. 155 sub-features: 15 covered, 13 partial, 127 uncovered. 265 requirements: 28 covered, 18 partial, 219 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.
 
 | | Measure | Count |
 | --- | --- | --- |
-| Sub-features | total | 147 |
+| Sub-features | total | 155 |
 | Sub-features | covered | 15 |
 | Sub-features | partial | 13 |
-| Sub-features | uncovered | 119 |
-| Requirements | total | 257 |
+| Sub-features | uncovered | 127 |
+| Requirements | total | 265 |
 | Requirements | covered | 28 |
 | Requirements | partial | 18 |
-| Requirements | uncovered | 211 |
+| Requirements | uncovered | 219 |
 
 Coverage: **covered** = a case asserts it; **partial** = a case touches it but not every condition; **uncovered** = no case yet.
 
@@ -67,6 +67,8 @@ Every metric is defined once here, with what it counts and the date it counts on
 **`D6` The lead and its resale unit.** The link is made when a seller saves a unit from the lead's «ريسيل» result (S-RESALE-03.R1). It survives a change of owner, a result reset to جديد and a return to the pool: the unit card keeps showing that lead as an interested client and names whoever holds it now. A sale keeps the link.
 
 **`D7` Retention per data type.** Each data type has its own period: the lead record and its contact data, notes and results are kept 36 months after the last activity and then purged (O-OPS-04.R1); attempts, meetings, meeting details and the lead's audit rows are kept with the lead they belong to and purged in the same pass; resale units and their photos are kept with the unit; an account's row, its role and settings changes, its export log and its distribution log are kept with the account, including a deleted account's marked row (O-USERS-03.R1); drafts live on the device for 30 days and are cleared at sign-out (A-SHELL-09.R1); build, language and theme stay on the device until sign-out (A-AUTH-04.R1); database backups are the plan's daily window of 7 or 14 days with a scheduled dump kept a month (O-OPS-01); a suppressed number stays suppressed while the block stands and after a deletion request permanently (O-OPS-04.R3). The document states no period for the notification log: that row is open, not invented here.
+
+**`D8` The lead panel's boxes.** Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show.
 
 ### Permission matrix
 
@@ -139,7 +141,7 @@ The owner settled these on 30 December 2026. Each entry says what he chose and w
 
 | | High-level feature | Areas | Sub-features | Requirements | Covered | Partial | Uncovered |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **H1** | Access and the shell | A-AUTH, A-SHELL | 18 | 27 | 5 | 0 | 13 |
+| **H1** | Access and the shell | A-AUTH, A-SHELL, A-UI | 26 | 35 | 5 | 0 | 21 |
 | **H2** | Working the pipeline | S-PIPE, S-LEAD, S-DEAL | 45 | 86 | 9 | 10 | 26 |
 | **H3** | Calendar and notifications | S-CAL, S-NOTIF | 11 | 18 | 1 | 1 | 9 |
 | **H4** | Resale and team coordination | S-RESALE, S-REQ, S-BCAST | 12 | 17 | 0 | 0 | 12 |
@@ -150,7 +152,7 @@ The owner settled these on 30 December 2026. Each entry says what he chose and w
 
 ## H1 · Access and the shell
 
-Signing in, roles, language, and the frame every screen sits in. 18 sub-features, 27 requirements.
+Signing in, roles, language, and the frame every screen sits in. 26 sub-features, 35 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -172,6 +174,14 @@ Signing in, roles, language, and the frame every screen sits in. 18 sub-features
 | Screen crash recovery | `A-SHELL-08` | S, T, H, O | A screen that throws shows «الشاشة دي وقعت، رجّعناك للباتش» and returns to the pipeline instead of killing the app. Done = one broken screen does not take the session down. | none | none | uncovered |
 | Drafts never lose typed work | `A-SHELL-09` | S, T, H, O | Text typed in a field or a lead note is kept per user and per lead, and comes back when the screen is reopened. Done = leaving a half-typed note and returning shows the same text. How long a draft lives is one row of the retention table (D7). | none | none | uncovered |
 | One clock for every screen | `A-SHELL-10` | S, T, H, O | Every time on every screen is read in Cairo time: the calendar day, the follow-up, the meeting, the notification and the report ranges. | none | none | uncovered |
+| Fields sit in one titled box each | `A-UI-01` | S, T, H, O | Every field of the lead panel sits inside exactly one titled box from D8, one group of related fields per box, and nothing sits outside a box except the lead's name, its chips and «سجّل». Done = a follow-up lead's panel shows each field under a box title and no field appears twice. | none | none | uncovered |
+| A fixed box order | `A-UI-02` | S, T, H, O | The boxes are painted in one fixed order (بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة or الميتنج time, الميتنج details, الملاحظة, تاريخ المكالمات) whatever the stored result is, so a box never changes place between two leads. Done = a follow-up lead and a meeting lead show their shared boxes in the same order, with الاهتمام above الملاحظة in both. | none | none | uncovered |
+| A box shows only when the result asks for it | `A-UI-03` | S, T, H, O | Which boxes show is decided by the stored result alone (S-LEAD-02.R1 to S-LEAD-09.R1); the rest hide without moving the fields of the boxes that stay, and the النتيجة box and its picker never hide on a lead the seller owns, in a batch or not (S-PIPE-22.R2). Done = «جديد» shows بيانات الليد, النتيجة and الملاحظة, «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places, and a self-added lead outside a batch still offers the picker. | none | none | uncovered |
+| The required field and the save stay in view | `A-UI-04` | S, T, H, O | The field the chosen result requires (the next-call time or the meeting time) and «سجّل» both stay inside the first screen of the panel on a phone, with no scrolling to reach either. Done = opening a follow-up lead on a phone shows المتابعة and «سجّل» without scrolling. | none | none | uncovered |
+| The meeting box groups its details in three rows | `A-UI-05` | S, T, H, O | The meeting box groups its details into the three labelled rows D8 names, who, what and the outcome, in that order under the meeting time. Done = a held meeting shows three labelled rows in that order, with the feedback last. | none | none | uncovered |
+| One set of titles on every screen | `A-UI-06` | S, T, H, O | Every screen that shows the lead uses the same box titles, the same box order and the same wording for a value: the seller panel, a team lead's or manager's lead view, and the calendar day list (S-CAL-06.R1). Done = the meeting box on a manager's screen carries the seller's title and field labels, and a saved value reads the same in both. | none | none | uncovered |
+| An empty box keeps its title | `A-UI-07` | S, T, H, O | A box the result asks for stays on screen when it is empty, with its title and a dash per empty field, so an empty box is never read as a missing one. Done = a follow-up lead with no budget saved still shows الاهتمام with dashes and the panel does not shrink. | none | none | uncovered |
+| The row's chips sit together | `A-UI-08` | S, T, H, O | The lead row's state chips (result, DND, CIL, labels) sit together in one place on the row instead of loose text spread across it. Done = a lead with a result, DND and two labels shows four chips together and the row keeps one line of text. | none | none | uncovered |
 
 \* `A-SHELL-04`: It is one global text-node dictionary (i18n.js), not a per-screen switch, so it is one feature; the per-screen question is only which screens the dictionary covers (next row). 
 
@@ -208,6 +218,14 @@ Signing in, roles, language, and the frame every screen sits in. 18 sub-features
 | `A-SHELL-08.R1` | `A-SHELL-08` Screen crash recovery | Catch a screen-level failure, tell the user, and land them on the pipeline tab. | A thrown error in a tab leaves the rail usable and shows the toast. |
 | `A-SHELL-09.R1` | `A-SHELL-09` Drafts never lose typed work | Store a draft per user, screen and field as it is typed, and restore it on redraw. A draft lives on the device only: it is dropped when the user signs out, when the lead behind it is no longer visible to that user at the next load, and when it is older than 30 days. | A draft typed weeks ago comes back, a draft on a lead the user lost is gone at the next load, and signing out clears the rest. |
 | `A-SHELL-10.R1` | `A-SHELL-10` One clock for every screen | Read every time in Cairo time (Africa/Cairo): the calendar day, the follow-up time, the meeting time, the notification time and the report ranges. | A lead saved at 23:30 Cairo shows that day and that time on every screen, whatever the device clock says. |
+| `A-UI-01.R1` | `A-UI-01` Fields sit in one titled box each | Put every field of the lead panel inside exactly one titled box from D8, one group of related fields per box. No field appears in two boxes, and no field sits outside a box except the lead's name, its chips and «سجّل». | A follow-up lead's panel shows its fields each under a box title, and no field appears twice. |
+| `A-UI-02.R1` | `A-UI-02` A fixed box order | Paint the boxes in one fixed order: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة or الميتنج time, الميتنج details, الملاحظة, تاريخ المكالمات. Keep that order whatever the stored result is, so a box never changes place between two leads. | A follow-up lead and a meeting lead show their shared boxes in the same order, and الاهتمام sits above الملاحظة in both. |
+| `A-UI-03.R1` | `A-UI-03` A box shows only when the result asks for it | Decide which boxes show from the stored result alone (S-LEAD-02.R1 to S-LEAD-09.R1) and hide the rest without moving the fields of the boxes that stay. The النتيجة box and its picker never hide on a lead the seller owns, in a batch or not (S-PIPE-22.R2). | «جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places, and a self-added lead outside a batch still offers the picker. |
+| `A-UI-04.R1` | `A-UI-04` The required field and the save stay in view | Keep the field the chosen result requires (the next-call time or the meeting time) and «سجّل» inside the first screen of the panel on a phone, with no scrolling to reach either. | On a phone, opening a follow-up lead shows المتابعة and «سجّل» without scrolling. |
+| `A-UI-05.R1` | `A-UI-05` The meeting box groups its details in three rows | Group the meeting box into the three labelled rows D8 names: who, what, the outcome, in that order under the meeting time. | A held meeting shows three labelled rows in that order, and the feedback is the last row. |
+| `A-UI-06.R1` | `A-UI-06` One set of titles on every screen | Use the same box titles, the same box order and the same wording for a value on every screen that shows the lead: the seller panel, a team lead's or manager's lead view, and the calendar day list (S-CAL-06.R1). | The meeting box on a manager's screen carries the same title and field labels as the seller's, and a saved value reads the same in both. |
+| `A-UI-07.R1` | `A-UI-07` An empty box keeps its title | Keep a box the result asks for on screen when it is empty, showing its title and a dash per empty field, so an empty box is never read as a missing one. | A follow-up lead with no budget saved still shows الاهتمام with dashes and the panel does not shrink. |
+| `A-UI-08.R1` | `A-UI-08` The row's chips sit together | Group the lead row's state chips in one place on the row: result, DND, CIL, labels, instead of spreading loose text across it. | A lead with a result, DND and two labels shows four chips together and the row keeps one line of text. |
 
 ## H2 · Working the pipeline
 

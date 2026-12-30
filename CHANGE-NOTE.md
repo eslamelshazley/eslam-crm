@@ -102,3 +102,28 @@ The rule he gave after the review, written as one rule in two parts so the two d
 - **The scheduled date is settled too (`Q5`):** the clock runs from the later of the last activity and the lead's next scheduled date, so a booked callback or meeting holds the lead until it passes, and a lead with no scheduled date falls back to its last activity.
 
 Three sub-feature descriptions that still said follow-up leads stay with the seller for good were corrected with it (`S-PIPE-03`, `S-LEAD-06`, `S-PIPE-15`).
+
+## 8. The box layout is a requirements area now (A-UI)
+
+**What he asked for.** On 30 December 2026 he asked whether the lead panel's boxes had a rule of their own, and approved adding one: «اعملها و حاول دايماً تعمل grouping للfields» / «فى بوكس». This is new scope. It consolidates nothing that was already in the document, so every requirement in it is marked newly added and uncovered.
+
+**The inventory lives once.** `D8` "The lead panel's boxes" lists the eight boxes and the fields each holds: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة, الميتنج (with its three labelled rows), الملاحظة, تاريخ المكالمات. The requirements cite D8 instead of restating the inventory, the same way they cite D1 to D7.
+
+**The area.** `A-UI` "How the boxes are laid out", under H1, with 8 sub-features and one requirement each:
+
+| Code | What it fixes |
+| --- | --- |
+| `A-UI-01` | Fields sit in one titled box each, and nothing sits outside a box except the lead's name, its chips and «سجّل» |
+| `A-UI-02` | One fixed box order, so a box never changes place between two leads |
+| `A-UI-03` | Which boxes show is decided by the stored result alone, and النتيجة never hides on a lead the seller owns |
+| `A-UI-04` | The field the result requires and «سجّل» both fit the first screen of a phone panel |
+| `A-UI-05` | The meeting box's three labelled rows: who, what, the outcome |
+| `A-UI-06` | The same titles, order and wording on the seller panel, a manager's lead view and the calendar day list |
+| `A-UI-07` | An empty box keeps its title and shows a dash per empty field |
+| `A-UI-08` | The row's state chips sit together instead of loose text spread across the row |
+
+**Numbers.** 147 sub-features became **155**, 257 requirements became **265**, 25 areas became **26**. H1 now carries 26 sub-features and 35 requirements. Coverage, both measures: **155 sub-features** (15 covered, 13 partial, 127 uncovered) and **265 requirements** (28 covered, 18 partial, 219 uncovered). The 8 new ones are uncovered with no test.
+
+**Nothing else moved.** No existing requirement, sub-feature, wording, decision or code changed, and no alias was needed: the area is new, so no old code points into it.
+
+**Two sentences changed with it.** Both said there was no new scope, which stops being true now: the opening of `FEATURES.md` and the JSON's `what` text say the consolidation added no scope and that A-UI was added after it with his approval. `FEATURES.md` is regenerated from `requirements.json` by `render_features.py`, and `--check` is clean.

@@ -712,6 +712,18 @@
       if (p.role_code === 'owner' || p.role_code === 'head_of_sales') return false;
       return teamFilter ? teamFilter.indexOf(p.id) >= 0 : true;
     });
+    /* O-KPI-03.R2 / LLD-1181: a seller's own mix, the results they burned, not
+       the company's. The lead's owner comes from the attempts already read. */
+    var leadOwner = {};
+    att.forEach(function (x) { if (x.lead_id && x.seller_id) leadOwner[x.lead_id] = x.seller_id; });
+    var perSellerMix = {};
+    states.forEach(function (x) {
+      var own = leadOwner[x.lead_id];
+      if (!own) return;
+      var n = statusNames[x.status_code] || x.status_code;
+      perSellerMix[own] = perSellerMix[own] || {};
+      perSellerMix[own][n] = (perSellerMix[own][n] || 0) + 1;
+    });
     var seen = {};
     var perSeller = scopeSellers.map(function (p) {
       seen[p.id] = true;

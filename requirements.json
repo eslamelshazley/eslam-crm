@@ -4407,7 +4407,7 @@
    "currentTest": null,
    "currentTestFile": null,
    "must": "Give a lead a seller through the one assignment operation only (D5): the pull, manual distribution, campaign routing, reassignment and a flagged lead taken from the pool all go through it, and it sets the owner, the pull count and the pool flag in one transaction, leaving the source field alone because no path writes it (D3). A team lead may hand leads to a seller in their own team in one action, with no batch-size limit, whether or not that seller already has a batch open. A seller at or over their load cap (O-DIST-06.R1) receives nothing from any of these paths.",
-   "accept": "Every path that gives a lead a seller produces the same row state: one owner, one more pull, the source written once, and no lead with two owners.",
+   "accept": "Every path that gives a lead a seller produces the same row state: one owner, one more pull, the pool flag cleared where it was set, the source field untouched, and no lead with two owners.",
    "cites": [
     "D5",
     "O-DIST-06.R1"

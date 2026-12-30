@@ -1331,7 +1331,13 @@
       var v = Math.max(1, Math.min(100, Number(val('ppl-batch')) || 0));
       if (!v) return toast(T('اكتب عدد صحيح من 1 لـ 100'), true);
       bsave.disabled = true;
-      var rb = await sb.rpc('crm_set_batch_size', { p_size: v });
+      /* S-PIPE-16.R5/R6 / LLD-711: 0122 absorbs the batch size into
+         crm_settings_update, which is the one settings writer; crm_set_batch_size
+         stays as the fallback for a database without the newer function. */
+      var rb = await sb.rpc('crm_settings_update', { p_patch: { batch_size: v } });
+      if (rb.error && /PGRST202|Could not find the function|does not exist|schema cache/i.test(String(rb.error.message || ''))) {
+        rb = await sb.rpc('crm_set_batch_size', { p_size: v });
+      }
       bsave.disabled = false;
       if (rb.error) {
         var mm = String(rb.error.message || '');

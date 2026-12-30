@@ -323,8 +323,8 @@
         }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
-  function tile(label, value, testid, hint) {
-    return '<div class="card" style="min-width:150px"><p class="muted" style="margin:0">' + esc(T(label)) + '</p>' +
+  function tile(label, value, testid, hint, hook) {
+    return '<div class="card"' + (hook ? ' data-t="' + hook + '"' : '') + ' style="min-width:150px"><p class="muted" style="margin:0">' + esc(T(label)) + '</p>' +
       '<div style="font-size:26px;font-weight:700" data-testid="' + testid + '" dir="ltr" style="text-align:start">' + esc(value) + '</div>' +
       (hint ? '<p class="muted" style="margin:0;font-size:12px">' + esc(hint) + '</p>' : '') + '</div>';
   }

@@ -859,7 +859,7 @@ async function markReqBadge() {
       if (old) old.remove();
       if (pendingReqs > 0) {
         const sp = document.createElement('span');
-        sp.className = 'rail-badge';
+        sp.className = 'rail-badge badge';
         sp.textContent = String(pendingReqs);
         btn.appendChild(sp);
       }

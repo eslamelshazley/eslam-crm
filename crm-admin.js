@@ -805,6 +805,7 @@
         }).join('') + '</select></div>' +
         '<div><label>' + T('المقياس') + '</label><select data-t="metric" data-testid="admin-targets-metric">' +
         metrics.map(function (m) { return '<option value="' + m[0] + '">' + esc(T(m[1])) + '</option>'; }).join('') + '</select></div>' +
+        '<div><button type="button" class="ghost small" data-act="more-metrics" data-testid="admin-targets-more">' + T(S.targetMore ? 'أقل' : 'مقاييس تانية') + '</button></div>' +
         '<div><label>' + T('قيمة التارجت') + '</label><input type="number" min="0" step="1" data-t="value" data-testid="admin-targets-value" style="width:120px"></div>' +
         '<button type="button" class="primary small" data-t="save" data-testid="admin-targets-save">' + T('حفظ') + '</button>' : '') +
       '</div>' +

@@ -518,7 +518,7 @@
     }), 'admin-over-newest') + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
 
     html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], F.rollup || [], 'admin-over-rollup'));
-    if (F.teams && F.teams.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], F.teams, 'admin-over-teams'));
+    if (F.teams && F.teams.length) html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], F.teams, 'admin-over-teams'), ' data-t="team-rollup"');
 
     html += card('انتظار البول', '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       tile('ليد في البول', num(F.poolWait.count), 'admin-over-pool-count') +

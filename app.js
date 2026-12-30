@@ -4049,7 +4049,7 @@ async function paintCal() {
              not only for a seller. A manager opens the same panel the data table gives them. */
           const openable = !!e.leadId;
           return `
-          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
+          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',

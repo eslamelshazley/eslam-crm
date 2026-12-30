@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0704";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0704">
+<script>window.CRM_BUILD="20261230-0705";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0705">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -101,7 +101,7 @@
   <main class="card status-card">
     <h1>Platform status</h1>
     <p class="sub">Read from traceability.json at load. Every figure is counted from the file, never typed.</p>
-    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0704</b> <i>the only figure on this page that is not counted from the file</i></p>
+    <p class="status-build">build <b dir="ltr" id="page-build"></b> <i>the only figure on this page that is not counted from the file</i></p>
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
@@ -128,6 +128,12 @@
   </main>
 <script>
 (function () {
+  /* 0705: the printed build is window.CRM_BUILD, not a second literal — one source, so the number
+     on the page cannot drift from the number the build carries. */
+  try {
+    var pb0 = document.getElementById('page-build');
+    if (pb0) pb0.textContent = window.CRM_BUILD || '\u2014';
+  } catch (_) {}
   /* 0683: السلسلة كاملة بالأيديهات من traceability.json: 349 متطلب، 520 HLD،
      1310 LLD. كل رقم بيتقري من الملف وقت التحميل. مفيش أقسام ومفيش حاويات
      ومفيش «بيان» في اللي الصفحة بتطبعه. */

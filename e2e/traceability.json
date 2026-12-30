@@ -21,6 +21,23 @@
    "lld": 637
   }
  },
+ "selectors": {
+  "what": "Selector sets that more than one rule names. Each is defined once here, so the rules that use it cannot drift apart.",
+  "PV_INPUT": {
+   "value": "input, textarea, select, [contenteditable=\"\"], [contenteditable=\"true\"]",
+   "gloss": "every field a seller types in",
+   "defined_in": {
+    "file": "app.js",
+    "line": "10298",
+    "symbol": "PV_INPUT"
+   },
+   "used_by": [
+    "LLD-1318",
+    "LLD-1320",
+    "LLD-1321"
+   ]
+  }
+ },
  "requirements": [
   {
    "id": "A-AUTH-01.R1",
@@ -105242,7 +105259,7 @@
   },
   {
    "id": "LLD-1318",
-   "rule": "Copy and cut are suppressed only when the selection starts inside the application and outside any `input`, `textarea`, `select` or `contenteditable`: the default is prevented and the clipboard is written with empty text, so copy inside a field a seller is typing in still works.",
+   "rule": "Copy and cut are suppressed only when the selection starts inside the application and outside the `PV_INPUT` field set, the fields a seller types in (defined once under `selectors`): the default is prevented and the clipboard is written with empty text, so copy inside a field a seller is typing in still works.",
    "implements": [
     "HLD-521",
     "HLD-522",
@@ -105280,7 +105297,7 @@
   },
   {
    "id": "LLD-1320",
-   "rule": "The context menu is suppressed inside the application except on an input, so right-click in a text field still offers paste and spell-check.",
+   "rule": "The context menu is suppressed inside the application except inside the `PV_INPUT` field set, the same set the copy rule uses (defined once under `selectors`), so right-click in a field a seller is typing in still offers paste and spell-check.",
    "implements": [
     "HLD-521",
     "HLD-522",
@@ -105299,7 +105316,7 @@
   },
   {
    "id": "LLD-1321",
-   "rule": "A drag that starts inside the application is prevented except from an `input`, `textarea` or `contenteditable`, so text can still be dragged within a field being filled and cannot be dragged out to another application.",
+   "rule": "A drag that starts inside the application is prevented except from inside the `PV_INPUT` field set, the same set the copy rule uses (defined once under `selectors`), so text can still be dragged within a field being filled and cannot be dragged out to another application.",
    "implements": [
     "HLD-521",
     "HLD-522",

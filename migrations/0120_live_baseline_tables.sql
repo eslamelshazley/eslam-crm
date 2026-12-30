@@ -208,6 +208,9 @@ create table if not exists public.lead_events (
   lead_id    uuid not null references public.leads(id) on delete cascade,
   event_type text not null,
   actor_id   uuid references public.profiles(id),
+  batch_id   uuid,
+  from_value text,
+  to_value   text,
   at         timestamptz not null default now(),
   note       text,
   meta       jsonb not null default '{}'::jsonb

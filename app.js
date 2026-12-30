@@ -4284,6 +4284,17 @@ async function paintCal() {
 
 /* ---------- جدول البيانات (الأدمن) ---------- */
 
+/* LLD-794: how many filters the empty state is talking about. */
+function dataActiveFilters() {
+  const keys = ['seller', 'status', 'project', 'budget', 'pay', 'dnd', 'touched'];
+  let n = keys.filter((k) => dataState[k] && dataState[k] !== 'all').length;
+  if (dataState.q) n++;
+  if (dataState.from) n++;
+  if (dataState.to) n++;
+  if ((dataState.lbls || []).length) n++;
+  return n;
+}
+
 const dataState = {
   seller: 'all', status: 'all', project: 'all', budget: 'all', pay: 'all',
   dnd: 'all', touched: 'all', q: '', from: '', to: '', lbls: [],
@@ -5098,7 +5109,7 @@ async function loadDataRows() {
             </tr>
           </thead>
           <tbody>
-            ${rows.length ? rows.map((l) => `<tr>${dataState.cols.map((k) => dataCell(k, l, names)).join('')}</tr>`).join('') : `<tr><td colspan="${dataState.cols.length}" class="muted">${esc(tr('مفيش نتائج بالفلاتر دي'))} (${(dataState.filters || []).length})</td></tr>`}
+            ${rows.length ? rows.map((l) => `<tr>${dataState.cols.map((k) => dataCell(k, l, names)).join('')}</tr>`).join('') : `<tr><td colspan="${dataState.cols.length}" class="muted">${esc(tr('مفيش نتائج بالفلاتر دي'))} (${dataActiveFilters()})</td></tr>`}
           </tbody>
         </table>
       </div>
@@ -8021,8 +8032,6 @@ async function drawRequests(which, body) {
     toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');
     drawRequests(which, body);
   };
-  /* S-REQ-02.R2: the row the button sits on may have been decided by someone else first,
-     so the second decision is refused with its own code instead of overwriting the first. */
   el.querySelectorAll('[data-rq-ok]').forEach((b) => b.addEventListener('click', () => decide(b.dataset.rqOk, 'approved')));
   el.querySelectorAll('[data-rq-no]').forEach((b) => b.addEventListener('click', () => decide(b.dataset.rqNo, 'declined')));
 

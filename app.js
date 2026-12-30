@@ -374,7 +374,7 @@ async function openMyAccount() {
     m = document.createElement('div');
     m.id = 'ma-pop';
     m.className = 'pop';
-    m.innerHTML = `<div class="pop-card ma-card">
+    m.innerHTML = `<div class="pop-card ma-card" id="screen-account">
       <div class="rl-top"><h2>حسابي</h2><button class="ghost small" id="ma-x" type="button">قفل</button></div>
       <label for="ma-name">الاسم</label>
       <input id="ma-name" readonly>
@@ -1759,7 +1759,9 @@ function drawList(hostEl, opts) {
   const ro = !!sellerState.readonly;
 
   const paint = (html) => {
-    el.innerHTML = bare ? html : shell(tab, html, 'seller');
+    /* LLD X2: the pipeline screen carries its declared id on every state it paints. */
+    const wrapped = `<div id="screen-pipeline">${html}</div>`;
+    el.innerHTML = bare ? wrapped : shell(tab, wrapped, 'seller');
     if (!bare) bindRail((k) => loadSellerTab(k));
     paintCountdowns(el);
     requestAnimationFrame(() => fitChips(el));
@@ -6134,7 +6136,7 @@ async function drawResale(which, body) {
   const waiting = (reqs || []).filter((r) => r.status === 'pending' && (isBoss || r.lister_id === me.id));
 
   paint(`
-    <div class="card">
+    <div class="card" id="screen-resale">
       <div class="rl-top">
         <div class="rl-top-txt">
           <h1>ريسيل</h1>
@@ -7720,8 +7722,17 @@ async function renderOwner() {
 }
 
 async function renderOwnerBody(opts) {
-  const body = $('owner-body');
+  let body = $('owner-body');
   if (!body) return;
+  /* LLD X2: on a manager's rail the pipeline is painted straight into the body, so the
+     declared id goes on a plain wrapper that holds exactly what the screen paints. Nothing
+     else is added to it: no class, no style, no other attribute, so the cards inside keep
+     the layout they had. */
+  if (isLeadKey(ownerState.tab)) {
+    body.innerHTML = '<div id="screen-pipeline"></div>';
+    body = body.firstElementChild;
+    if (!body) return;
+  }
   try { if (me && me.id) localStorage.setItem('crmtab:' + me.id, ownerState.tab); } catch (_) {}
   const railKey = isLeadKey(ownerState.tab) ? 'leads' : ownerState.tab;
   $('owner').querySelectorAll('.rail button').forEach((b) => b.classList.toggle('on', b.dataset.stab === railKey));
@@ -8034,7 +8045,7 @@ async function drawKpi(body) {
   }).join('');
 
   body.innerHTML = `
-    <div class="card">
+    <div class="card" id="screen-kpi">
       <div class="kfilters">
         <select id="kpi-range" data-testid="kpi-range">
           <option value="today" ${range === 'today' ? 'selected' : ''}>النهارده</option>
@@ -8431,7 +8442,7 @@ async function drawOverview(body) {
     .order('entered_at', { ascending: false }).limit(5);
   if (recent.error) recent = recentOld;
 
-  body.innerHTML = `
+  body.innerHTML = `<div id="screen-overview">
     <div class="kpi">
       <div><b data-testid="pool-count">${pool.count ?? 0}</b><span>ليد في البول</span></div>
       <div><b>${attempts.count ?? 0}</b><span>محاولة آخر 7 أيام</span></div>
@@ -8443,7 +8454,8 @@ async function drawOverview(body) {
       <ul class="plain">
         ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
       </ul>
-    </div>`;
+    </div>
+  </div>`;
 }
 
 /* ---------- توزيع الليبل ---------- */
@@ -8798,7 +8810,7 @@ async function drawLabels(body, refresh) {
   };
 
   body.innerHTML = `
-    <div class="card">
+    <div class="card" id="screen-labels">
       <button class="card-toggle" type="button" id="lbl-toggle">
         <h2>${T('إدارة الليبلز')}</h2><i class="arw2">${open ? '▲' : '▼'}</i>
       </button>
@@ -9201,7 +9213,7 @@ function leadAddFields(prefix) {
 }
 
 function drawImport(body) {
-  body.innerHTML = `
+  body.innerHTML = `<div id="screen-import">
     <div class="card">
       <div class="cardhead">
         <h2>إضافة عميل</h2>
@@ -9256,7 +9268,8 @@ ${leadAddFields('nl')}
       <div id="imp-map" data-testid="imp-map"></div>
       <button class="primary" id="imp-go">استورد</button>
       <p id="imp-out" class="msg" hidden></p>
-    </div>`;
+    </div>
+  </div>`;
 
   sb.from('leads').select('project').then(({ data }) => {
     const dl = $('nl-projects');

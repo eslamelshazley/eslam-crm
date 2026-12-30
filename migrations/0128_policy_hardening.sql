@@ -52,8 +52,10 @@ create policy lists_read on public.lists for select to authenticated
   using (public.is_company_wide());
 
 -- 2. resale_interests_read — a seller must not read another team's client phones.
--- The row follows its unit: the unit's owner, that owner's team lead, company-wide, and
--- whoever added the interest. A unit with no owner row is company-wide only, which is
+-- The row follows its unit: the unit's owner record, that record's team, company-wide,
+-- and whoever added the interest. resale_unit_owner has no owner_id column - live carries
+-- unit_id, owner_name, owner_phone, owner_note, added_by and updated_at - so the only
+-- profile on the row is added_by, and that is what the subquery reads. A unit with no owner row is company-wide only, which is
 -- deliberate: an unassigned unit has no team to show it to.
 drop policy if exists resale_interests_read on public.resale_interests;
 create policy resale_interests_read on public.resale_interests for select to authenticated
@@ -64,7 +66,7 @@ create policy resale_interests_read on public.resale_interests for select to aut
       select 1
         from public.resale_unit_owner o
        where o.unit_id = resale_interests.unit_id
-         and (o.owner_id = auth.uid() or public.same_team(o.owner_id))
+         and (o.added_by = auth.uid() or public.same_team(o.added_by))
     )
   );
 

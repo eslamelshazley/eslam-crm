@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:29:49.708Z",
+  "generated_at": "2026-12-30T20:32:24.922Z",
   "hooks_rows": 402,
   "requirements_in_set": 351,
   "retired_in_set": 56,
@@ -20,8 +20,8 @@
   },
   "files": [
     "req/gen/a-auth.spec.ts (unchanged)",
-    "req/gen/a-shell.spec.ts",
-    "req/gen/a-ui.spec.ts",
+    "req/gen/a-shell.spec.ts (unchanged)",
+    "req/gen/a-ui.spec.ts (unchanged)",
     "req/gen/o-att.spec.ts (unchanged)",
     "req/gen/o-audit.spec.ts (unchanged)",
     "req/gen/o-data.spec.ts (unchanged)",

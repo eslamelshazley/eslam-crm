@@ -1,6 +1,19 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "عمل ديل قبل كدا": "Has done a deal before",
+    "ديل سابق": "Past deal",
+    "أضف ديل قديم": "Add a past deal",
+    "رقم الوحدة": "Unit number",
+    "المشروع": "Project",
+    "المطور": "Developer",
+    "السعر": "Price",
+    "تاريخ الديل": "Deal date",
+    "حفظ الديل": "Save the deal",
+    "الديل القديم اتسجل": "The past deal is saved",
+    "اكتب على الأقل رقم الوحدة أو المشروع أو المطور": "Enter at least the unit number, the project or the developer",
+    "مش عارف أحفظ الديل": "Could not save the deal",
+    "من الـ CRM": "From the CRM",
     "نسبة اللي قفل (%)": "Closing seller share (%)",
     "حفظ النسبة": "Save the split",
     "النسبة اتحفظت": "Split saved",

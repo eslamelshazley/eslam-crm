@@ -1080,6 +1080,17 @@ async function enrich(rows) {
     if (!pce && pc) pullMap = new Map(pc.map((x) => [x.id, x.pull_count]));
   } catch (_) {}
 
+  /* 0629: does this client already have a deal behind them — one call for every phone on
+     the screen, and a failure here never stops the list from drawing. */
+  let dealMap = new Map();
+  try {
+    const phones = [...new Set(rows.map((r) => r.phone_e164).filter(Boolean))];
+    if (phones.length && sb.rpc) {
+      const { data: fl, error: fe } = await sb.rpc('crm_client_deal_flags', { p_phones: phones });
+      if (!fe && fl) dealMap = new Map(fl.map((x) => [x.phone, x]));
+    }
+  } catch (_) {}
+
   const stMap = new Map((states || []).map((s) => [s.lead_id, s]));
   const mtMap = new Map();
   (meets || []).forEach((m) => { if (!mtMap.has(m.lead_id)) mtMap.set(m.lead_id, m); });
@@ -1095,6 +1106,7 @@ async function enrich(rows) {
       meeting: mtMap.get(l.id) || null,
       attempts: all,
       pull_count: pullMap.has(l.id) ? pullMap.get(l.id) : l.pull_count,
+      past_deal: dealMap.get((l.phone_e164 || '').replace(/[^0-9+]/g, '')) || null,
       inBatch: bid ? all.filter((x) => x.batch_id === bid) : [],
     };
   });
@@ -1389,6 +1401,29 @@ async function renderLeadData(i) {
   box.dataset.done = '1';
 }
 
+/* 0629: the client's past deals, read from the same rows the CRM's own sales write, so a
+   deal entered by hand and a deal recorded here sit in one list. */
+async function renderPastDeals(i) {
+  const box = $('pastdeals-' + i);
+  const list = $('pastdeals-list-' + i);
+  const lead = (sellerState.leads || [])[i];
+  if (!box || !list || !lead || !lead.phone_e164) return;
+  let rows = [];
+  try {
+    const { data, error } = await sb.rpc('crm_client_deals', { p_phones: [lead.phone_e164] });
+    if (!error && data) rows = data;
+  } catch (_) { rows = []; }
+  if (!rows.length) { box.hidden = true; return; }
+  box.hidden = false;
+  list.innerHTML = rows.map((d) => `<li class="item pastdeal-row" data-past-deal="${esc(d.id)}">
+      <b>${esc(d.unit_no || '—')}</b> · ${esc(d.project || '—')} · ${esc(d.developer || '—')}
+      <br><span class="tag" data-t="past-deal-price">${esc(money(d.price))}</span>
+      <span class="tag">${esc(d.closed_on ? fmtDate(d.closed_on) : '—')}</span>
+      <span class="tag">${esc(d.closed_by_name || '—')}</span>
+      ${d.source === 'crm' ? `<span class="tag">${esc(tr('من الـ CRM'))}</span>` : ''}
+    </li>`).join('');
+}
+
 function cilBoxHtml(i) {
   const l = (sellerState.leads || [])[i];
   if (!l) return '';
@@ -1546,6 +1581,7 @@ function drawList() {
           return mark + rest;
         })()}</span>
         ${(l.pull_count || 0) > 1 ? `<span class="chip mini pulls" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
+        ${(l.past_deal && l.past_deal.has_deal) ? `<span class="chip mini deal-before" data-chip="past-deal" title="${esc(tr('عمل ديل قبل كدا'))}">${esc(tr('ديل سابق'))}${l.past_deal.deal_count > 1 ? ' ×' + l.past_deal.deal_count : ''}</span>` : ''}
         ${l.closed_at ? `<span class="chip mini closed" data-chip="closed">${esc(tr('مقفول'))}</span>` : ''}
         ${l.is_dnc ? `<span class="chip mini dnc">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
       </div>
@@ -1554,6 +1590,25 @@ function drawList() {
       <div class="lcell lbox no"><span class="lbox-lbl">مردش</span><input type="checkbox" class="cb-no" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome === 'no_answer' ? 'checked' : ''}></div>
     </div>
     <div class="ldetail" id="det-${i}" hidden>
+      <div class="fld pastdeals" id="pastdeals-${i}" data-box="past_deals" hidden>
+        <h3 class="dhead" data-t="past-deal-title">${esc(tr('عمل ديل قبل كدا'))}</h3>
+        <ul class="plain pastdeals-list" id="pastdeals-list-${i}"></ul>
+        ${(isCompanyWide() || isTlRole()) ? `<div class="actions"><button class="ghost small" type="button" data-dealadd="${i}" data-testid="past-deal-add">${esc(tr('أضف ديل قديم'))}</button></div>
+        <div id="pastdeals-form-${i}" hidden>
+          <label for="pd-unit-${i}">${esc(tr('رقم الوحدة'))}</label>
+          <input id="pd-unit-${i}" data-f="unit_no" type="text">
+          <label for="pd-project-${i}">${esc(tr('المشروع'))}</label>
+          <input id="pd-project-${i}" data-f="project" type="text">
+          <label for="pd-developer-${i}">${esc(tr('المطور'))}</label>
+          <input id="pd-developer-${i}" data-f="developer" type="text">
+          <label for="pd-price-${i}">${esc(tr('السعر'))}</label>
+          <input id="pd-price-${i}" data-f="price" type="number" min="0" step="0.01">
+          <label for="pd-date-${i}">${esc(tr('تاريخ الديل'))}</label>
+          <input id="pd-date-${i}" data-f="closed_on" type="date">
+          <div class="actions"><button class="primary small" type="button" data-dealsave="${i}" data-testid="past-deal-save">${esc(tr('حفظ الديل'))}</button></div>
+          <p class="muted" id="pastdeals-out-${i}" hidden></p>
+        </div>` : ''}
+      </div>
       <fieldset class="pbox" id="pbox-lead_info-${i}" data-box="lead_info">
         <legend class="pbox-t" data-box-title>${esc(tr('بيانات الليد'))}</legend>
         <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
@@ -1760,6 +1815,7 @@ function drawList() {
     /* 0595: أول ما البانل يتفتح، البوكسات تتبع النتيجة المحفوظة من غير ما تلمس السلِكت */
     applyResultVis(i);
     renderLeadData(i);
+    renderPastDeals(i);
     const lead = sellerState.leads[i];
     restoreUnsaved(i);
     if (!lead || lead.future_note !== undefined) return;
@@ -1867,6 +1923,44 @@ function drawList() {
     const det = $('det-' + i);
     if (det) det.hidden = true;
     setTimeout(() => { try { loadSellerTab(sellerState.tab || 'batch'); } catch (e) { /* ignore */ } }, 600);
+  }));
+
+  el.querySelectorAll('[data-dealadd]').forEach((b) => b.addEventListener('click', () => {
+    const f = $('pastdeals-form-' + b.dataset.dealadd);
+    if (f) f.hidden = !f.hidden;
+  }));
+
+  el.querySelectorAll('[data-dealsave]').forEach((b) => b.addEventListener('click', async () => {
+    const i = b.dataset.dealsave;
+    const lead = (sellerState.leads || [])[Number(i)];
+    const out = $('pastdeals-out-' + i);
+    if (!lead) return;
+    const val = (k) => { const e = $('pd-' + k + '-' + i); return e ? e.value.trim() : ''; };
+    const price = val('price') === '' ? null : Number(val('price'));
+    if (!val('unit') && !val('project') && !val('developer')) {
+      if (out) { out.hidden = false; out.className = 'msg err'; out.textContent = tr('اكتب على الأقل رقم الوحدة أو المشروع أو المطور'); }
+      return;
+    }
+    b.disabled = true;
+    const { error } = await sb.rpc('crm_add_client_deal', {
+      p_phone: lead.phone_e164,
+      p_unit_no: val('unit') || null,
+      p_project: val('project') || null,
+      p_developer: val('developer') || null,
+      p_price: price,
+      p_closed_on: val('date') || null,
+      p_lead_id: lead.id,
+    });
+    b.disabled = false;
+    if (error) {
+      if (out) { out.hidden = false; out.className = 'msg err'; out.textContent = error.message || tr('مش عارف أحفظ الديل'); }
+      return;
+    }
+    toast(tr('الديل القديم اتسجل'));
+    const f = $('pastdeals-form-' + i);
+    if (f) f.hidden = true;
+    renderPastDeals(i);
+    try { loadSellerTab(sellerState.tab || 'batch'); } catch (e) { /* ignore */ }
   }));
 
   el.querySelectorAll('[data-splitsave]').forEach((b) => b.addEventListener('click', async () => {

@@ -278,7 +278,7 @@
     var wide = isWide();
     var canFix = wide || s.closing_seller_id === (S.me && S.me.id) || lead.owner_id === (S.me && S.me.id);
     return '' +
-      '<tr data-sale="' + esc(s.id) + '">' +
+      '<tr data-sale="' + esc(s.id) + '" data-testid="deals-row">' +
         '<td' + LTR() + '>' + day(s.sale_date) + '</td>' +
         '<td>' + esc(lead.full_name || '—') + '</td>' +
         '<td>' + esc(unit ? (unit.code || unit.title || '') : '—') + '</td>' +
@@ -291,7 +291,7 @@
         '<td>' + (f ? esc(f.name) : '—') + '</td>' +
         '<td data-t="freelancer-commission"' + LTR() + '>' + money(s.freelancer_commission) + '</td>' +
         '<td data-t="net-company"' + LTR() + '>' + money(net) + '</td>' +
-        '<td>' + (canFix ? '<button type="button" class="ghost small" data-act="fix" data-sale="' + esc(s.id) + '">' + T('تعديل') + '</button>' : '') + '</td>' +
+        '<td>' + (canFix ? '<button type="button" class="ghost small" data-act="fix" data-testid="deal-edit" data-sale="' + esc(s.id) + '">' + T('تعديل') + '</button>' : '') + '</td>' +
       '</tr>';
   }
 

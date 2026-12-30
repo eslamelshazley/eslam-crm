@@ -2858,3 +2858,8 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
 .savebar .primary{width:100%}
 [data-theme="light"] .savebar{background:linear-gradient(to top, rgba(255,255,255,.9), transparent)}
 .pbox legend .cnt{margin-inline-start:8px; opacity:.7; font-weight:500}
+
+/* 0629: the client's past deals, above the boxes in the open lead */
+.pastdeals{margin:10px 0}
+.pastdeal-row{font-size:12.5px; line-height:1.6}
+.chip.mini.deal-before{font-weight:600}

@@ -854,17 +854,24 @@
       var value = Number(valEl.value || 0);
       if (!(value >= 0)) { toast(T('قيمة التارجت'), true); return; }
       try {
-        var found = (F.targets || []).filter(function (t) {
-          return t.scope === scope && (scope === 'company' ? true : t.seller_id === sellerId) && t.metric === metric;
-        })[0];
-        var res;
-        if (found) {
-          res = await sb.from('targets').update({ target_value: value, updated_at: new Date().toISOString() }).eq('id', found.id);
-        } else {
-          res = await sb.from('targets').insert({
-            scope: scope, seller_id: sellerId, period_month: month, metric: metric,
-            target_value: value, created_by: S.me ? S.me.id : null
-          });
+        /* O-KPI-06 / LLD-792: the write goes through the function the design
+           names, which owns the one-row-per-scope-month-metric rule. The direct
+           upsert stays as the fallback for a database that does not have it. */
+        var res = await callFn('crm_target_upsert', {
+          p_period: month, p_scope: scope, p_seller_id: sellerId, p_metric: metric, p_value: value
+        });
+        if (res.missing || res.error) {
+          var found = (F.targets || []).filter(function (t) {
+            return t.scope === scope && (scope === 'company' ? true : t.seller_id === sellerId) && t.metric === metric;
+          })[0];
+          if (found) {
+            res = await sb.from('targets').update({ target_value: value, updated_at: new Date().toISOString() }).eq('id', found.id);
+          } else {
+            res = await sb.from('targets').insert({
+              scope: scope, seller_id: sellerId, period_month: month, metric: metric,
+              target_value: value, created_by: S.me ? S.me.id : null
+            });
+          }
         }
         if (res.error) throw res.error;
         toast(T('حفظ'));

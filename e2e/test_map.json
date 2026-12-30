@@ -1,14 +1,15 @@
 {
-  "generated_at": "2026-12-30T20:19:19.701Z",
+  "generated_at": "2026-12-30T20:20:28.392Z",
   "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 66,
-    "partial": 282,
+    "covered": 68,
+    "partial": 280,
     "none": 3,
-    "not_testable": 0,
+    "not_testable": 4,
+    "blocked": 276,
     "no_hook": 3,
     "reqs_only_in_suite": 11,
     "suite_only_ids": [
@@ -38,9 +39,9 @@
       "S-PIPE-18.R1"
     ],
     "reqs_only_in_json": 3,
-    "cases_total": 2222,
-    "cases_mapped": 2179,
-    "cases_runnable": 173,
+    "cases_total": 2224,
+    "cases_mapped": 2181,
+    "cases_runnable": 175,
     "cases_skipped_at_collection": 2006,
     "orphan_cases": 32,
     "cases_for_unknown_requirement": 11,
@@ -50,15 +51,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 199
+        "requirements": 198
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 77
-      },
-      {
-        "reason": "the hook names no selector",
-        "requirements": 4
+        "requirements": 76
       },
       {
         "reason": "named query not in the hook layer",
@@ -9275,9 +9272,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -9320,6 +9317,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/p3-sales.spec.ts",
+          "name": "S-DEAL-01.R3-a · a sale records the commission its amount and its own split produce",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9385,9 +9389,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -9430,6 +9434,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
           "source": "generated"
+        },
+        {
+          "file": "req/p3-sales.spec.ts",
+          "name": "S-DEAL-02.R4-a · a recorded sale appears once on the closed-deals tab",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13518,8 +13529,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "blocked",
-      "reason": "the hook names no selector",
+      "state": "not-testable",
+      "reason": "This cell is a team lead's own scope, and the suite is issued a seller, a head of sales, a seeding seller and two owners (helpers.ts: SELLER, HOS, SEED, OWNER, OWNER2). No team-lead login exists for it, and a team-lead account is not created to make a case pass. The cell is checked by hand until one is issued.",
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -13573,8 +13584,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "blocked",
-      "reason": "the hook names no selector",
+      "state": "not-testable",
+      "reason": "Same as O-PIPE-07.R2: the cell needs a team-lead session to force, and the suite has no team-lead account. Not created to make a case pass.",
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -13628,8 +13639,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "blocked",
-      "reason": "the hook names no selector",
+      "state": "not-testable",
+      "reason": "Same as O-PIPE-07.R2: the cell needs a team-lead session to force, and the suite has no team-lead account. Not created to make a case pass.",
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -13683,8 +13694,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "blocked",
-      "reason": "the hook names no selector",
+      "state": "not-testable",
+      "reason": "Same as O-PIPE-07.R2: the cell needs a team-lead session to force, and the suite has no team-lead account. Not created to make a case pass.",
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -32809,6 +32820,18 @@
       "file": "req/p2-pool-batch.spec.ts",
       "name": "S-PIPE-07.R1-a · search narrows the list to the rows carrying the fragment, and the count agrees",
       "requirement": "S-PIPE-07.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p3-sales.spec.ts",
+      "name": "S-DEAL-01.R3-a · a sale records the commission its amount and its own split produce",
+      "requirement": "S-DEAL-01.R3",
+      "skip": null
+    },
+    {
+      "file": "req/p3-sales.spec.ts",
+      "name": "S-DEAL-02.R4-a · a recorded sale appears once on the closed-deals tab",
+      "requirement": "S-DEAL-02.R4",
       "skip": null
     },
     {

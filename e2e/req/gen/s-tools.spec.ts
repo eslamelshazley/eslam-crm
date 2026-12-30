@@ -1,5 +1,12 @@
 /* Generated from hooks.json by scripts/gen-cases.mjs. Do not edit by hand:
-   change the hook table or the generator and re-run it. */
+   change the hook table or the generator and re-run it.
+
+   Every skip reason below was computed against the app in the repository root at the moment
+   this file was generated (app.js, index.html, the crm-*.js modules). A build change that
+   adds, renames or removes an id or a data-testid flips a row from gap to runnable or back,
+   which is expected: regeneration is part of the push, so these files always describe the
+   build they ship with. If a row reads "hook not in the build", the selector it names was
+   not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
 import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';

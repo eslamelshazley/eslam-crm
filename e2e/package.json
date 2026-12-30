@@ -10,13 +10,15 @@
     "install:browsers": "playwright install chromium",
     "test:regression": "playwright test --grep @regression",
     "test:full": "playwright test",
-    "test:coverage": "playwright test --reporter=json > /tmp/pw.json; node scripts/coverage.mjs /tmp/pw.json > coverage.md",
+    "test:coverage": "playwright test --reporter=json > /tmp/pw.json; node scripts/coverage.mjs",
     "test:stress": "playwright test req/stress.spec.ts",
-    "test:req": "playwright test req --grep-invert stress"
+    "test:req": "playwright test req --grep-invert stress",
+    "gen": "node scripts/gen-cases.mjs",
+    "coverage": "node scripts/coverage.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
-    "typescript": "^5.6.3",
-    "@types/node": "^22.10.2"
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
   }
 }

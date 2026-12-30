@@ -34,6 +34,37 @@ E2E_HEADED=1 npx playwright test
 
 The command exits non-zero when anything fails, so CI is just the command.
 
+### A clean clone, and a machine with no network
+
+The tools are pinned exactly (`@playwright/test` 1.66.1, `typescript` 5.9.3, `@types/node`
+22.20.8) and `package-lock.json` is committed, so `npm ci` installs the same tree every time.
+Three things still come from outside the repository, and a runner that cannot get them cannot
+run the suite:
+
+- the packages: `npm ci` needs a network or an npm cache that already holds the locked
+  versions (`npm ci --offline` works when the cache has them);
+- the browser: `npx playwright install chromium` once per machine, or point
+  `PLAYWRIGHT_BROWSERS_PATH` at a directory that already carries it;
+- the account: `e2e/.env`, gitignored, never committed.
+
+If a runner cannot install packages, ship it a prepared `node_modules` and browser directory.
+Nothing in this folder can conjure either without a network.
+
+### Regeneration is part of the push
+
+`req/gen/*.spec.ts`, `test_map.json` and `coverage.md` are generated:
+
+```bash
+node scripts/gen-cases.mjs     # rebuild the generated specs from hooks.json and the build
+node scripts/coverage.mjs      # rebuild test_map.json and coverage.md from the case files
+```
+
+Both are deterministic apart from one `generated_at` field. A skip reason inside a generated
+spec is a statement about the app in this tree: a build that adds, renames or removes an id or
+a data-testid flips rows from gap to runnable or back. Run both before committing a change to
+app.js and commit their output with it. `--check` exists on both and only holds against the
+build it was generated from, which is why it is not a gate in CI.
+
 ## What comes out
 
 - `e2e-report/html/` — the HTML report (`npx playwright show-report e2e-report/html`).

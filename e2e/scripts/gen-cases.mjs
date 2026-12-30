@@ -270,7 +270,14 @@ const written = [];
 for (const [area, { title, rows }] of [...byArea.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
   const slow = [...new Set(rows.map((r) => r.code).filter((c) => SLOW.has(c)))];
   const body = `/* Generated from hooks.json by scripts/gen-cases.mjs. Do not edit by hand:
-   change the hook table or the generator and re-run it. */
+   change the hook table or the generator and re-run it.
+
+   Every skip reason below was computed against the app in the repository root at the moment
+   this file was generated (app.js, index.html, the crm-*.js modules). A build change that
+   adds, renames or removes an id or a data-testid flips a row from gap to runnable or back,
+   which is expected: regeneration is part of the push, so these files always describe the
+   build they ship with. If a row reads "hook not in the build", the selector it names was
+   not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
 import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
@@ -329,8 +336,10 @@ const summary = {
   skip_reasons: tally.reasons,
   files: written,
 };
-fs.mkdirSync(path.join(E2E, 'coverage'), { recursive: true });
-fs.writeFileSync(path.join(E2E, 'coverage', 'gen-summary.json'), JSON.stringify(summary, null, 2) + '\n');
+if (!CHECK) {
+  fs.mkdirSync(path.join(E2E, 'coverage'), { recursive: true });
+  fs.writeFileSync(path.join(E2E, 'coverage', 'gen-summary.json'), JSON.stringify(summary, null, 2) + '\n');
+}
 
 console.log('gen-cases: ' + summary.areas + ' areas, ' + summary.rows + ' rows · ' +
   summary.runnable + ' runnable · ' + summary.skipped + ' recorded gaps · ' +
@@ -338,8 +347,9 @@ console.log('gen-cases: ' + summary.areas + ' areas, ' + summary.rows + ' rows �
 for (const [why, n] of Object.entries(tally.reasons).sort((a, b) => b[1] - a[1])) {
   console.log('  ' + String(n).padStart(5) + '  ' + why);
 }
-console.log('gen-cases: wrote ' + path.relative(E2E, path.join(E2E, 'coverage', 'gen-summary.json')));
+if (!CHECK) console.log('gen-cases: wrote ' + path.relative(E2E, path.join(E2E, 'coverage', 'gen-summary.json')));
 if (CHECK && written.some((w) => w.includes('would change'))) {
-  console.error('gen-cases: the committed gen files do not match hooks.json — run node scripts/gen-cases.mjs');
+  console.error('gen-cases: the committed gen files do not match hooks.json and the build in this tree.');
+  console.error('gen-cases: regeneration is part of the push — run node scripts/gen-cases.mjs before committing.');
   process.exit(2);
 }

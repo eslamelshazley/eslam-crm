@@ -6891,13 +6891,14 @@ async function maybeShowReqPopup() {
     d.querySelector('#rqp-close').addEventListener('click', close);
     const decide = async (id, status, btn) => {
       btn.disabled = true;
-      const { error: e } = await sb.from('contact_requests').update({
-        status,
-        decided_by: me.id,
-        decided_by_name: me.full_name || me.username || '',
-        decided_at: new Date().toISOString(),
-      }).eq('id', id);
-      if (e) { btn.disabled = false; toast(e.message, true); return; }
+      /* S-REQ-02.R2: the popup decides through crm_decide_request like every other path */
+      const { error: e } = await sb.rpc('crm_decide_request', { p_request_id: id, p_approve: status === 'approved' });
+      if (e) {
+        btn.disabled = false;
+        return /second_decision|refused/i.test(e.message || '')
+          ? toast(tr('الريكوست ده اترد عليه خلاص'), true, 'err.second_decision')
+          : toast(e.message, true);
+      }
       const li = d.querySelector('[data-rqp="' + id + '"]');
       if (li) li.remove();
       toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');

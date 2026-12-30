@@ -3,12 +3,12 @@
   "build": "20261230-0609",
   "generated": "2026-12-30",
   "counts": {
-    "features": 126,
-    "covered": 17,
-    "partial": 11,
-    "uncovered": 98,
-    "requirements": 203,
-    "areas": 23,
+    "features": 143,
+    "covered": 15,
+    "partial": 13,
+    "uncovered": 115,
+    "requirements": 245,
+    "areas": 25,
     "modules": 8
   },
   "modules": [
@@ -20,11 +20,11 @@
         "A-AUTH",
         "A-SHELL"
       ],
-      "subFeatures": 17,
-      "requirements": 25,
+      "subFeatures": 18,
+      "requirements": 27,
       "covered": 5,
       "partial": 0,
-      "uncovered": 12
+      "uncovered": 13
     },
     {
       "code": "H2",
@@ -35,11 +35,11 @@
         "S-LEAD",
         "S-DEAL"
       ],
-      "subFeatures": 42,
-      "requirements": 73,
-      "covered": 10,
-      "partial": 9,
-      "uncovered": 23
+      "subFeatures": 43,
+      "requirements": 80,
+      "covered": 9,
+      "partial": 10,
+      "uncovered": 24
     },
     {
       "code": "H3",
@@ -50,7 +50,7 @@
         "S-NOTIF"
       ],
       "subFeatures": 11,
-      "requirements": 15,
+      "requirements": 17,
       "covered": 1,
       "partial": 1,
       "uncovered": 9
@@ -65,7 +65,7 @@
         "S-BCAST"
       ],
       "subFeatures": 12,
-      "requirements": 16,
+      "requirements": 18,
       "covered": 0,
       "partial": 0,
       "uncovered": 12
@@ -80,7 +80,7 @@
         "S-TOOLS"
       ],
       "subFeatures": 7,
-      "requirements": 11,
+      "requirements": 12,
       "covered": 0,
       "partial": 1,
       "uncovered": 6
@@ -94,13 +94,15 @@
         "O-OVER",
         "O-KPI",
         "O-DATA",
-        "O-AUDIT"
+        "O-AUDIT",
+        "O-OPS",
+        "O-PERF"
       ],
-      "subFeatures": 19,
-      "requirements": 32,
-      "covered": 1,
-      "partial": 0,
-      "uncovered": 18
+      "subFeatures": 32,
+      "requirements": 54,
+      "covered": 0,
+      "partial": 1,
+      "uncovered": 31
     },
     {
       "code": "H7",
@@ -111,11 +113,11 @@
         "O-DIST",
         "O-DND"
       ],
-      "subFeatures": 10,
-      "requirements": 17,
+      "subFeatures": 11,
+      "requirements": 22,
       "covered": 0,
       "partial": 0,
-      "uncovered": 10
+      "uncovered": 11
     },
     {
       "code": "H8",
@@ -125,11 +127,11 @@
         "O-USERS",
         "O-ATT"
       ],
-      "subFeatures": 8,
-      "requirements": 14,
+      "subFeatures": 9,
+      "requirements": 15,
       "covered": 0,
       "partial": 0,
-      "uncovered": 8
+      "uncovered": 9
     }
   ],
   "requirements": [
@@ -407,6 +409,27 @@
       "accept": "Signed in as a seller, a direct read of another seller's leads and attempts returns nothing."
     },
     {
+      "id": "A-AUTH-08.R2",
+      "feature": "A-AUTH-08",
+      "featureName": "Access is enforced by the database, not the screen",
+      "module": "H1",
+      "moduleName": "Access and the shell",
+      "area": "A-AUTH",
+      "areaTitle": "Access and session",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Say for each role what it may read, add, change, delete, export, distribute and reassign, and enforce it in the database per operation.",
+      "accept": "A seller's export, distribution and delete are refused by the database, not only missing from the screen."
+    },
+    {
       "id": "A-SHELL-01.R1",
       "feature": "A-SHELL-01",
       "featureName": "Header search",
@@ -654,8 +677,29 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Store a draft per user, screen and field as it is typed, and restore it on redraw.",
-      "accept": "A note typed on one lead is still there after opening another lead and coming back."
+      "must": "Store a draft per user, screen and field as it is typed, and restore it on redraw. A draft has no expiry: it lives on the device until the user signs out, and deleting the account or the lead on the server does not reach it.",
+      "accept": "A draft typed weeks ago is still there, and signing out clears it with the rest of the device copy."
+    },
+    {
+      "id": "A-SHELL-10.R1",
+      "feature": "A-SHELL-10",
+      "featureName": "One clock for every screen",
+      "module": "H1",
+      "moduleName": "Access and the shell",
+      "area": "A-SHELL",
+      "areaTitle": "App shell and device layer",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Read every time in Cairo time (Africa/Cairo): the calendar day, the follow-up time, the meeting time, the notification time and the report ranges.",
+      "accept": "A lead saved at 23:30 Cairo shows that day and that time on every screen, whatever the device clock says."
     },
     {
       "id": "S-PIPE-01.R1",
@@ -784,6 +828,24 @@
       "accept": "A follow-up, meeting or future-interest lead stays in its tab after the close; a lead saved as جديد, رقم غلط, مش مهتم, بروكر or ريسيل is no longer the seller's."
     },
     {
+      "id": "S-PIPE-03.R3",
+      "feature": "S-PIPE-03",
+      "featureName": "Close a batch",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Close the batch in one transaction: the leads that stay, the leads that return to the pool and the batch's own state change together, so a failure leaves the batch open and untouched.",
+      "accept": "A close that fails halfway leaves the batch open with every one of its leads still in it."
+    },
+    {
       "id": "S-PIPE-04.R1",
       "feature": "S-PIPE-04",
       "featureName": "Own leads outside a batch stay visible",
@@ -872,6 +934,24 @@
       "currentTestFile": null,
       "must": "Show on each row the facts a seller needs before opening the lead: name, phone, project, the last call time, the attempt count and the pull count.",
       "accept": "A row carries the project, the last call and the attempt count, and a lead pulled twice shows 2 without opening it."
+    },
+    {
+      "id": "S-PIPE-05.R4",
+      "feature": "S-PIPE-05",
+      "featureName": "Lead row anatomy",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Refresh a lead's row from the database when the list loads, and do not stream another user's change live: the row shows it at the next load of the tab.",
+      "accept": "A DND set by a manager on the seller's lead shows on the seller's row after the tab is reloaded, not before."
     },
     {
       "id": "S-PIPE-06.R1",
@@ -1032,8 +1112,8 @@
       "newlyAdded": null,
       "currentTest": "05-tabs",
       "currentTestFile": "tests/05-tabs.spec.ts",
-      "must": "List the seller's leads whose result is interested, ordered by callback time.",
-      "accept": "A lead saved as interested with a callback appears in the tab in time order."
+      "must": "List the seller's leads whose result is interested, ordered by the most overdue first, then by callback time.",
+      "accept": "A lead saved as interested with a callback appears in the tab in time order, and an overdue one sits above a later one."
     },
     {
       "id": "S-PIPE-11.R2",
@@ -1052,6 +1132,24 @@
       "currentTestFile": "tests/05-tabs.spec.ts",
       "must": "Open without an error card when the seller has no follow-ups.",
       "accept": "An empty account shows the empty message, not an error."
+    },
+    {
+      "id": "S-PIPE-11.R3",
+      "feature": "S-PIPE-11",
+      "featureName": "Follow-up tab",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-PIPE",
+      "areaTitle": "Lead pool, batches and pipeline",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Show above the follow-up list how many callbacks are due today, how many are late and how many are coming, without opening a lead.",
+      "accept": "The three counts match the rows behind them and change as the day passes."
     },
     {
       "id": "S-PIPE-12.R1",
@@ -1205,8 +1303,8 @@
       "newlyAdded": "2026-12-30",
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Let the head of sales and the owner change the batch size, 1 to 50, and use the new number for every pull after it; a batch already open keeps the size it opened with.",
-      "accept": "After the size is set to 8 the next pull opens 8; a batch opened before the change still shows its own size; a team lead still cannot change it."
+      "must": "Let the head of sales and the owner change the batch size, 1 to 50, for the whole company: every seller pulls the new number from the next pull, a batch already open keeps the size it opened with, and the change is recorded with who made it and when.",
+      "accept": "After the size is set to 8 the next pull opens 8 for every seller; a batch opened before the change still shows its own size; a team lead still cannot change it; the change appears in the settings log."
     },
     {
       "id": "S-PIPE-17.R1",
@@ -1521,6 +1619,24 @@
       "accept": "After «الميتنج تم» the box stays and its fields become editable."
     },
     {
+      "id": "S-LEAD-05.R3",
+      "feature": "S-LEAD-05",
+      "featureName": "Result: الالتزام بالميتنج",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-LEAD",
+      "areaTitle": "Lead results and the lead panel",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Update the lead's existing meeting when the meeting time or the result changes; never create a second meeting for the same lead.",
+      "accept": "Changing the meeting time on a lead that already has one leaves one meeting row carrying the new time."
+    },
+    {
       "id": "S-LEAD-06.R1",
       "feature": "S-LEAD-06",
       "featureName": "Result: اهتمام مستقبلي",
@@ -1722,6 +1838,24 @@
       "accept": "An undone «مردش» is absent from the list and from the count."
     },
     {
+      "id": "S-LEAD-13.R2",
+      "feature": "S-LEAD-13",
+      "featureName": "Call history",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-LEAD",
+      "areaTitle": "Lead results and the lead panel",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Show the last attempt, the last saved result and the lead's last update as three separate times, so one is never read for another.",
+      "accept": "A lead whose result was saved after its last call shows two different times, and the update time is the newest of the three."
+    },
+    {
       "id": "S-LEAD-14.R1",
       "feature": "S-LEAD-14",
       "featureName": "Do Not Call from the panel",
@@ -1792,6 +1926,24 @@
       "currentTestFile": null,
       "must": "Record the channel as call when the button is used.",
       "accept": "The saved attempt carries channel = call."
+    },
+    {
+      "id": "S-LEAD-15.R3",
+      "feature": "S-LEAD-15",
+      "featureName": "Call button",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-LEAD",
+      "areaTitle": "Lead results and the lead panel",
+      "roles": [
+        "S"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Write nothing when the call or WhatsApp button is pressed: the attempt is written on save, and it carries call or whatsapp depending on which button was pressed last.",
+      "accept": "Pressing اتصال and then saving writes one attempt with channel = call; pressing it without saving writes nothing."
     },
     {
       "id": "S-LEAD-16.R1",
@@ -1964,6 +2116,27 @@
       "currentTestFile": null,
       "must": "Block the number when the result is «رقم غلط», the same way «مش مهتم» and «بروكر» do, so a wrong number is never pulled again.",
       "accept": "After «رقم غلط» the lead carries DND with the status as its reason and is handed to no seller."
+    },
+    {
+      "id": "S-LEAD-21.R1",
+      "feature": "S-LEAD-21",
+      "featureName": "Final states and how a lead comes back",
+      "module": "H2",
+      "moduleName": "Working the pipeline",
+      "area": "S-LEAD",
+      "areaTitle": "Lead results and the lead panel",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep the final states apart: «مش مهتم», «بروكر» and «رقم غلط» block the number, «جديد» and «رقم غلط» put the lead back in the pool, and only a block stops it coming back; a manager lifts the block to let it in again.",
+      "accept": "A not-interested lead carries DND and never comes back in a pull, a wrong number does the same, and a lead saved as جديد is pullable again."
     },
     {
       "id": "S-DEAL-01.R1",
@@ -2255,6 +2428,27 @@
       "accept": "A failed save shows an error and the switch returns to its old state."
     },
     {
+      "id": "S-NOTIF-03.R3",
+      "feature": "S-NOTIF-03",
+      "featureName": "Per-event notification settings",
+      "module": "H3",
+      "moduleName": "Calendar and notifications",
+      "area": "S-NOTIF",
+      "areaTitle": "Notifications and reminders",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Name for each event who receives it, its priority and whether it needs an action, so a manager can tell which notice demands work and which is only news.",
+      "accept": "Every event in the list carries its recipient, its priority and whether it needs an action."
+    },
+    {
       "id": "S-NOTIF-04.R1",
       "feature": "S-NOTIF-04",
       "featureName": "Turn on phone notifications",
@@ -2316,6 +2510,27 @@
       "currentTestFile": null,
       "must": "Pop a reminder at the event time, once per event, with snooze and dismiss.",
       "accept": "A snoozed reminder returns at the snooze time and a dismissed one does not."
+    },
+    {
+      "id": "S-NOTIF-05.R2",
+      "feature": "S-NOTIF-05",
+      "featureName": "Due reminders",
+      "module": "H3",
+      "moduleName": "Calendar and notifications",
+      "area": "S-NOTIF",
+      "areaTitle": "Notifications and reminders",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Pop a reminder only while the app is open, from 15 minutes before the time until 60 minutes after it; a reminder whose window passed while the app was closed is not shown later, and the snooze and the reminded marks live on the device.",
+      "accept": "A meeting whose time passed an hour ago with the app closed pops nothing on the next open."
     },
     {
       "id": "S-RESALE-01.R1",
@@ -2396,6 +2611,27 @@
       "currentTestFile": null,
       "must": "Store the unit's photos and show them on its card.",
       "accept": "Uploaded photos appear on the card in the order added."
+    },
+    {
+      "id": "S-RESALE-02.R3",
+      "feature": "S-RESALE-02",
+      "featureName": "Put a unit up for sale",
+      "module": "H4",
+      "moduleName": "Resale and team coordination",
+      "area": "S-RESALE",
+      "areaTitle": "Resale",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Generate the unit code on the server, not on the screen, and keep it unique: two units saved at the same moment get two different codes.",
+      "accept": "Two units saved together read RS-0008 and RS-0009, never the same code."
     },
     {
       "id": "S-RESALE-03.R1",
@@ -2539,6 +2775,27 @@
       "currentTestFile": null,
       "must": "Record the decision with its author and time, and hide the buttons afterwards.",
       "accept": "An answered request shows who answered and no longer offers the buttons."
+    },
+    {
+      "id": "S-REQ-02.R2",
+      "feature": "S-REQ-02",
+      "featureName": "Approve or refuse a request",
+      "module": "H4",
+      "moduleName": "Resale and team coordination",
+      "area": "S-REQ",
+      "areaTitle": "Requests and broadcasts",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Refuse a second decision on a request that already has one, and keep the first decision and its author.",
+      "accept": "A request answered twice keeps the first answer and the second attempt is refused."
     },
     {
       "id": "S-REQ-03.R1",
@@ -2808,6 +3065,26 @@
       "accept": "The count matches the leads carrying it."
     },
     {
+      "id": "S-LABEL-01.R3",
+      "feature": "S-LABEL-01",
+      "featureName": "Label management",
+      "module": "H5",
+      "moduleName": "Labels, knowledge and tools",
+      "area": "S-LABEL",
+      "areaTitle": "Labels and routing",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Delete a label in one transaction: its lead links, its routing rows and the label go together or not at all.",
+      "accept": "A delete that fails halfway leaves the label with its leads untouched."
+    },
+    {
       "id": "S-LABEL-02.R1",
       "feature": "S-LABEL-02",
       "featureName": "Assign labels from the labels screen",
@@ -2904,8 +3181,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "List interested leads in scope with callback time, seller and a late flag.",
-      "accept": "A callback in the past shows as late."
+      "must": "List interested leads in scope with the callback time, the seller, a late flag and how long each is late, and count how many are late per seller.",
+      "accept": "A callback two hours past shows as late with its delay, and the per-seller late count matches the rows."
     },
     {
       "id": "O-PIPE-03.R1",
@@ -2924,8 +3201,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "List meetings in scope with time, seller and held state.",
-      "accept": "A held meeting is marked and a past unheld one shows as late."
+      "must": "List meetings in scope with the time, the seller, the held state, the saved result and a late flag for a meeting whose time passed and was not marked held.",
+      "accept": "A held meeting is marked with its result and a past unheld one shows as late."
     },
     {
       "id": "O-PIPE-04.R1",
@@ -3006,6 +3283,26 @@
       "accept": "A team lead ticks campaign leads and a seller in their team, and the leads land with that seller."
     },
     {
+      "id": "O-PIPE-05.R4",
+      "feature": "O-PIPE-05",
+      "featureName": "Campaign screen for managers",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PIPE",
+      "areaTitle": "Manager pipeline screens",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Report each campaign: the leads in it, how many were handed out, how many are left, the attempts, the answers, the interested leads and the meetings.",
+      "accept": "A campaign shows its lead count, its remaining count and its answered and meeting counts."
+    },
+    {
       "id": "O-PIPE-06.R1",
       "feature": "O-PIPE-06",
       "featureName": "Future-interest screen for managers",
@@ -3062,6 +3359,24 @@
       "accept": "A team lead's screens never list a seller from another team."
     },
     {
+      "id": "O-PIPE-07.R3",
+      "feature": "O-PIPE-07",
+      "featureName": "A team lead reads their team's client data",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PIPE",
+      "areaTitle": "Manager pipeline screens",
+      "roles": [
+        "T"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Let a team lead read the team's leads and change only the labels and the requests they are asked to decide; the result, the note, the owner and the contact data stay the seller's.",
+      "accept": "A team lead has no way to save a result, delete a note or change an owner on a team lead's lead."
+    },
+    {
       "id": "O-OVER-01.R1",
       "feature": "O-OVER-01",
       "featureName": "Overview screen",
@@ -3098,6 +3413,65 @@
       "accept": "The list matches the newest leads by entry time."
     },
     {
+      "id": "O-OVER-01.R3",
+      "feature": "O-OVER-01",
+      "featureName": "Overview screen",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OVER",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Roll the same numbers up by team, by seller and for the general pool on one dashboard.",
+      "accept": "The dashboard shows a row per team and a total, and its pool count matches the overview."
+    },
+    {
+      "id": "O-OVER-01.R4",
+      "feature": "O-OVER-01",
+      "featureName": "Overview screen",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OVER",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Show how long the leads in the general pool have waited and how many were never pulled or never called.",
+      "accept": "The pool shows the age of its oldest lead and the count never pulled, and both match the rows in the pool."
+    },
+    {
+      "id": "O-OVER-03.R1",
+      "feature": "O-OVER-03",
+      "featureName": "Exception list",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OVER",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "List the cases that need a manager: late follow-ups, sellers with no calls in the day, batches open longer than the owner's limit, meetings whose time passed unheld and leads never pulled.",
+      "accept": "Each case shows its count and opens the rows behind it, and an empty case says it is empty."
+    },
+    {
       "id": "O-KPI-01.R1",
       "feature": "O-KPI-01",
       "featureName": "KPI range and seller filter",
@@ -3113,8 +3487,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Filter by today, 7 days, 30 days or a custom from/to range, inclusive of both days.",
-      "accept": "A one-day range counts only that day's batches and calls."
+      "must": "Filter by today, the last 7 days, the last 30 days or a custom from/to range, inclusive of both days, all read in Cairo time (Africa/Cairo), the same clock attendance and the calendar use. Today starts at midnight in Cairo, and the 7 and 30 day windows count back from now rather than from a calendar week.",
+      "accept": "A one-day range counts only that day's batches and calls as they fall on the Cairo calendar, and the 7-day window is the 168 hours before now."
     },
     {
       "id": "O-KPI-01.R2",
@@ -3232,6 +3606,64 @@
       "accept": "A team lead sees one row per seller in their team and no row for another team."
     },
     {
+      "id": "O-KPI-05.R2",
+      "feature": "O-KPI-05",
+      "featureName": "Numbers for a team lead",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-KPI",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Show a team lead, beside the per-seller numbers, the size of the general pool and how many leads each seller holds open in a batch.",
+      "accept": "The team screen shows the pool count and each seller's open-batch lead count."
+    },
+    {
+      "id": "O-KPI-06.R1",
+      "feature": "O-KPI-06",
+      "featureName": "Targets against actual",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-KPI",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Set a monthly target per seller and per team (leads worked, meetings, sales) and show the actual against it with the share met.",
+      "accept": "A target of 40 meetings against 32 actual shows 80%."
+    },
+    {
+      "id": "O-KPI-06.R2",
+      "feature": "O-KPI-06",
+      "featureName": "Targets against actual",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-KPI",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Compare two periods, two teams or two sellers side by side on the same definitions the KPI table uses.",
+      "accept": "Two months sit side by side with the change between them, and the same figure reads the same in both columns."
+    },
+    {
       "id": "O-AUDIT-01.R1",
       "feature": "O-AUDIT-01",
       "featureName": "Audit trail on a lead",
@@ -3271,6 +3703,262 @@
       "currentTestFile": null,
       "must": "Let a manager read a lead's trail newest first, with the person, the time and the change, and filter it by person and date.",
       "accept": "Opening the trail on a lead shows its changes in order, and a date filter narrows them."
+    },
+    {
+      "id": "O-AUDIT-02.R1",
+      "feature": "O-AUDIT-02",
+      "featureName": "Account change log",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-AUDIT",
+      "areaTitle": "Audit trail",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Record every account change: the role, the manager, disable, enable, the phone and the password reset, with who made it and when.",
+      "accept": "Changing a role or a manager writes one row naming the person, the old value and the new one."
+    },
+    {
+      "id": "O-AUDIT-03.R1",
+      "feature": "O-AUDIT-03",
+      "featureName": "Export log",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-AUDIT",
+      "areaTitle": "Audit trail",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Record every export: who ran it, when, and which filters or range it covered.",
+      "accept": "An export by a manager appears in the log with its date and its filter summary."
+    },
+    {
+      "id": "O-AUDIT-04.R1",
+      "feature": "O-AUDIT-04",
+      "featureName": "Distribution log",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-AUDIT",
+      "areaTitle": "Audit trail",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Record every handover of leads: who gave them, to whom, how many, when and why.",
+      "accept": "A 15-lead handover appears in the log with both names, the count and the reason."
+    },
+    {
+      "id": "O-AUDIT-05.R1",
+      "feature": "O-AUDIT-05",
+      "featureName": "Settings change log",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-AUDIT",
+      "areaTitle": "Audit trail",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Record every change to the company settings (the batch size, the work hours, the office points) with who made it, when, the old value and the new one.",
+      "accept": "Changing the batch size from 10 to 8 writes one row holding both numbers."
+    },
+    {
+      "id": "O-OPS-01.R1",
+      "feature": "O-OPS-01",
+      "featureName": "Backup and restore",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep a daily backup of the database and the two photo buckets, held long enough to cover a month of mistakes, and write down how a restore is done.",
+      "accept": "A restore of yesterday's copy is possible, and the runbook names who does it and how long it takes.",
+      "note": "Pending the owner's decision: a daily backup held for a month and a quarterly restore test need a paid Supabase plan."
+    },
+    {
+      "id": "O-OPS-01.R2",
+      "feature": "O-OPS-01",
+      "featureName": "Backup and restore",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Test a restore on a copy at least once a quarter and record the result.",
+      "accept": "The quarter's test is written down with its date, its duration and what was checked.",
+      "note": "Pending the owner's decision: a daily backup held for a month and a quarterly restore test need a paid Supabase plan."
+    },
+    {
+      "id": "O-OPS-02.R1",
+      "feature": "O-OPS-02",
+      "featureName": "Error monitoring",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Report a failed operation and a screen error to the managers instead of waiting for a complaint: what failed, for whom and when.",
+      "accept": "A failed save appears in the management view with its time and its user, without the user reporting it."
+    },
+    {
+      "id": "O-OPS-03.R1",
+      "feature": "O-OPS-03",
+      "featureName": "Company settings",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-OPS",
+      "areaTitle": "Backup, monitoring and settings",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep the company settings in one place the owner controls: the work hours, the holiday list, the office points and the notification defaults.",
+      "accept": "The owner changes the work hours and the holiday list from one screen, and the attendance log follows."
+    },
+    {
+      "id": "O-PERF-01.R1",
+      "feature": "O-PERF-01",
+      "featureName": "Speed at 10,000 leads",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PERF",
+      "areaTitle": "Speed, concurrency and failure",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Meet a stated speed at 10,000 leads on a phone: the first screen in under 3 seconds, a list page in under 2 seconds, a search in under 1 second and a lead's panel in under 1 second.",
+      "accept": "Measured on a phone network with 10,000 leads, each of those four stays inside its number."
+    },
+    {
+      "id": "O-PERF-01.R2",
+      "feature": "O-PERF-01",
+      "featureName": "Speed at 10,000 leads",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PERF",
+      "areaTitle": "Speed, concurrency and failure",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep no fixed ceiling on leads, sellers or lists in the design: page every list and test at 10,000 leads and 30 sellers.",
+      "accept": "A list of 10,000 leads pages instead of stopping, and no screen carries a silent row cap."
+    },
+    {
+      "id": "O-PERF-02.R1",
+      "feature": "O-PERF-02",
+      "featureName": "One lead, one seller",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PERF",
+      "areaTitle": "Speed, concurrency and failure",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Never hand the same lead to two sellers, even when two pulls run at the same moment: the pool is claimed inside one transaction.",
+      "accept": "Two sellers pulling at the same second get two different sets of leads, and no lead appears in both."
+    },
+    {
+      "id": "O-PERF-03.R1",
+      "feature": "O-PERF-03",
+      "featureName": "No lost update",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PERF",
+      "areaTitle": "Speed, concurrency and failure",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Refuse a save that would overwrite a newer change: a lead changed by someone else since the panel opened is reported and the newer value stands.",
+      "accept": "A result saved on a lead another user changed a second earlier is refused with a message, and the other user's value is kept."
+    },
+    {
+      "id": "O-PERF-04.R1",
+      "feature": "O-PERF-04",
+      "featureName": "Failure and offline",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-PERF",
+      "areaTitle": "Speed, concurrency and failure",
+      "roles": [
+        "S",
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Keep the typed work when a save fails or the connection drops, say so plainly and write nothing half-way; a batch close that fails leaves the batch open.",
+      "accept": "A save on a dead connection keeps the panel and the typed note, and a retry lands it once."
     },
     {
       "id": "O-DATA-01.R1",
@@ -3442,6 +4130,26 @@
       "currentTestFile": "tests/07-csv.spec.ts",
       "must": "Leave voided attempts out of the exported counts.",
       "accept": "The attempts column matches the panel's count."
+    },
+    {
+      "id": "O-DATA-04.R4",
+      "feature": "O-DATA-04",
+      "featureName": "CSV export",
+      "module": "H6",
+      "moduleName": "Management views and reporting",
+      "area": "O-DATA",
+      "areaTitle": "Overview, KPI and data",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Export only what the exporter may see, and make the file hold exactly the rows the filters show, not the page.",
+      "accept": "A team lead's export holds their team's rows only, and a filtered export matches the count on screen."
     },
     {
       "id": "O-DATA-05.R1",
@@ -3625,6 +4333,42 @@
       "accept": "A file with two bad numbers imports the rest and ends with «اتضاف N، مكرر أو محظور M، رقم غلط 2»."
     },
     {
+      "id": "O-IMPORT-03.R4",
+      "feature": "O-IMPORT-03",
+      "featureName": "Paste rows and drop duplicates",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-IMPORT",
+      "areaTitle": "Import",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Drop a phone that repeats inside the same file as well as one already in the database, and count both in the report.",
+      "accept": "A file holding the same number twice imports one lead and reports one duplicate."
+    },
+    {
+      "id": "O-IMPORT-03.R5",
+      "feature": "O-IMPORT-03",
+      "featureName": "Paste rows and drop duplicates",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-IMPORT",
+      "areaTitle": "Import",
+      "roles": [
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Report the import in separate counts: rows read, added, duplicate inside the file, duplicate in the database, bad number and blocked by DND.",
+      "accept": "A 500-row file reports each of the six counts and they add up to 500."
+    },
+    {
       "id": "O-IMPORT-04.R1",
       "feature": "O-IMPORT-04",
       "featureName": "Owner adds a client by hand",
@@ -3660,6 +4404,25 @@
       "currentTestFile": null,
       "must": "Report what each bought list produced against its price: leads imported, leads called, answered, meetings, held meetings and sales, with the cost per sale.",
       "accept": "A list bought for 5,000 shows its leads, its answered count and its sales, and the cost per sale, on one screen."
+    },
+    {
+      "id": "O-IMPORT-05.R2",
+      "feature": "O-IMPORT-05",
+      "featureName": "What a bought list produced",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-IMPORT",
+      "areaTitle": "Import",
+      "roles": [
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Measure each source (vendor, campaign or list) by what it produced: answered, interested, meetings and sales per hundred leads, not by how many rows it added.",
+      "accept": "Two vendors are compared by meetings per hundred leads, not by rows imported."
     },
     {
       "id": "O-DIST-01.R1",
@@ -3712,8 +4475,8 @@
       "newlyAdded": null,
       "currentTest": null,
       "currentTestFile": null,
-      "must": "Return selected leads to the pool, clearing the owner and notifying the previous seller.",
-      "accept": "A returned lead shows as unassigned and the seller gets the «ليد اتسحب منك» notification."
+      "must": "Return selected leads to the pool in one action: clear the owner, put the result back to جديد, clear the callback date and close the lead's open batch row, then notify the previous seller. A meeting already booked stays as history.",
+      "accept": "A returned lead shows as unassigned and جديد with no callback, its open batch counts one fewer lead, the seller gets «ليد اتسحب منك», and the meeting row is still there."
     },
     {
       "id": "O-DIST-03.R1",
@@ -3734,6 +4497,26 @@
       "accept": "A seller's 40 leads move to another seller in one action, and both sides see the change at their next load."
     },
     {
+      "id": "O-DIST-03.R2",
+      "feature": "O-DIST-03",
+      "featureName": "Reassign a seller's owned leads",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-DIST",
+      "areaTitle": "Distribution",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Ask for the reason and show how many leads the move will touch before it runs, and refuse a move that would leave one lead with two owners.",
+      "accept": "The move shows its count first, records the reason, and no lead ends with two owners."
+    },
+    {
       "id": "O-DIST-04.R1",
       "feature": "O-DIST-04",
       "featureName": "Manual distribution for a team lead",
@@ -3750,6 +4533,26 @@
       "currentTestFile": null,
       "must": "Let a team lead distribute leads to a seller in their team only, with the same buckets and one-action handover the owner has.",
       "accept": "A team lead's distribution screen lists their team's sellers, and a request for another team's seller is refused."
+    },
+    {
+      "id": "O-DIST-05.R1",
+      "feature": "O-DIST-05",
+      "featureName": "Workload before handing out work",
+      "module": "H7",
+      "moduleName": "Lead intake and distribution",
+      "area": "O-DIST",
+      "areaTitle": "Distribution",
+      "roles": [
+        "T",
+        "H",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Show each seller's current load (owned leads, open batches, late follow-ups) before new leads are handed to them.",
+      "accept": "The distribution screen shows the load next to each seller and marks the ones far above the rest."
     },
     {
       "id": "O-DND-01.R1",
@@ -3916,6 +4719,25 @@
       "currentTestFile": null,
       "must": "Draw every user under their manager and save a manager change made on the chart.",
       "accept": "A dragged user appears under the new manager after a reload."
+    },
+    {
+      "id": "O-USERS-05.R1",
+      "feature": "O-USERS-05",
+      "featureName": "An inactive seller",
+      "module": "H8",
+      "moduleName": "People and attendance",
+      "area": "O-USERS",
+      "areaTitle": "Users, roles and the org chart",
+      "roles": [
+        "T",
+        "O"
+      ],
+      "coverage": "uncovered",
+      "newlyAdded": "2026-12-30",
+      "currentTest": null,
+      "currentTestFile": null,
+      "must": "Stop an inactive seller's pulls, keep their leads where they are until a manager redistributes them, and flag their follow-ups as unattended.",
+      "accept": "An inactive seller's leads stay owned, their late follow-ups show in the exception list, and no new lead lands on them."
     },
     {
       "id": "O-ATT-01.R1",

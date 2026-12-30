@@ -1,0 +1,2702 @@
+{
+ "what": "CRM feature requirements, one object per requirement, keyed to the feature it belongs to. Written for build 20261230-0605 from the app source and the live app.",
+ "build": "20261230-0605",
+ "generated": "2026-12-30",
+ "counts": {
+  "features": 107,
+  "covered": 17,
+  "partial": 11,
+  "uncovered": 79,
+  "requirements": 164,
+  "areas": 20
+ },
+ "requirements": [
+  {
+   "id": "A-AUTH-01.R1",
+   "feature": "A-AUTH-01",
+   "featureName": "Sign in with username and password",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "00-smoke (login page), 01-auth (sign-in)",
+   "currentTestFile": "tests/00-smoke.spec.ts, tests/01-auth.spec.ts",
+   "must": "Accept a username and password and sign in through the auth provider, mapping the username to its internal email.",
+   "accept": "qa signs in and the seller rail appears with the login card hidden."
+  },
+  {
+   "id": "A-AUTH-01.R2",
+   "feature": "A-AUTH-01",
+   "featureName": "Sign in with username and password",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "00-smoke (login page), 01-auth (sign-in)",
+   "currentTestFile": "tests/00-smoke.spec.ts, tests/01-auth.spec.ts",
+   "must": "Show the password field masked, with an eye toggle that reveals it.",
+   "accept": "Typing a password shows dots; the eye button shows the text and switches back."
+  },
+  {
+   "id": "A-AUTH-02.R1",
+   "feature": "A-AUTH-02",
+   "featureName": "Reject wrong credentials",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "00-smoke",
+   "currentTestFile": "tests/00-smoke.spec.ts",
+   "must": "Refuse an unknown username or a wrong password without leaking which one was wrong.",
+   "accept": "The card shows «اسم المستخدم أو الباسورد غلط.» and stays visible."
+  },
+  {
+   "id": "A-AUTH-02.R2",
+   "feature": "A-AUTH-02",
+   "featureName": "Reject wrong credentials",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "00-smoke",
+   "currentTestFile": "tests/00-smoke.spec.ts",
+   "must": "Refuse a password shorter than 6 characters before calling the server.",
+   "accept": "The message «اكتب اسم المستخدم وباسورد 6 حروف على الأقل.» shows and no request is sent."
+  },
+  {
+   "id": "A-AUTH-03.R1",
+   "feature": "A-AUTH-03",
+   "featureName": "Sign out from the avatar menu",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "01-auth",
+   "currentTestFile": "tests/01-auth.spec.ts",
+   "must": "Sign the user out of the session when «خروج» is pressed.",
+   "accept": "After sign-out the login form is visible and the rail is gone."
+  },
+  {
+   "id": "A-AUTH-04.R1",
+   "feature": "A-AUTH-04",
+   "featureName": "Sign-out clears the device",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "01-auth",
+   "currentTestFile": "tests/01-auth.spec.ts",
+   "must": "Remove every localStorage key for the signed-out user except crm_build, crm_lang and crm_theme.",
+   "accept": "Only those three crm* keys remain after sign-out."
+  },
+  {
+   "id": "A-AUTH-04.R2",
+   "feature": "A-AUTH-04",
+   "featureName": "Sign-out clears the device",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "01-auth",
+   "currentTestFile": "tests/01-auth.spec.ts",
+   "must": "Leave both screens empty so a reload cannot repaint the previous user's data.",
+   "accept": "#seller and #owner have zero innerHTML after sign-out and stay empty after reload."
+  },
+  {
+   "id": "A-AUTH-05.R1",
+   "feature": "A-AUTH-05",
+   "featureName": "Block a disabled account",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Sign out a user whose profile has active = false and show the blocked message.",
+   "accept": "An account deactivated by the owner cannot get past the login card."
+  },
+  {
+   "id": "A-AUTH-06.R1",
+   "feature": "A-AUTH-06",
+   "featureName": "Role decides the screens and the landing tab",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Give a seller the 7 seller tabs, a team lead those plus resale and labels, head of sales the 10 management tabs, and the owner all 16.",
+   "accept": "The rail for each role matches the list for that role, with no extra tab."
+  },
+  {
+   "id": "A-AUTH-06.R2",
+   "feature": "A-AUTH-06",
+   "featureName": "Role decides the screens and the landing tab",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Land the user on the tab saved for them, falling back to their role home.",
+   "accept": "Reloading keeps the last tab; a first sign-in opens the pipeline."
+  },
+  {
+   "id": "A-AUTH-07.R1",
+   "feature": "A-AUTH-07",
+   "featureName": "Session survives a reload",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Restore an existing session at boot and skip the login card.",
+   "accept": "Reloading a signed-in tab shows the rail, never the login form."
+  },
+  {
+   "id": "A-AUTH-07.R2",
+   "feature": "A-AUTH-07",
+   "featureName": "Session survives a reload",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Fall back to the login card when the boot cannot read the session.",
+   "accept": "With the network blocked at boot the login card appears within ~7 seconds."
+  },
+  {
+   "id": "A-SHELL-01.R1",
+   "feature": "A-SHELL-01",
+   "featureName": "Header search",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Search leads across the app as the user types, starting at 2 characters.",
+   "accept": "Typing part of a lead name lists that lead with its phone."
+  },
+  {
+   "id": "A-SHELL-01.R2",
+   "feature": "A-SHELL-01",
+   "featureName": "Header search",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Open the picked lead on the tab that owns it and scroll it into view.",
+   "accept": "Choosing a search result opens its panel and marks the matching tab."
+  },
+  {
+   "id": "A-SHELL-02.R1",
+   "feature": "A-SHELL-02",
+   "featureName": "My account",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save a valid phone and email on the profile and reject ones already used by another account.",
+   "accept": "A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes."
+  },
+  {
+   "id": "A-SHELL-02.R2",
+   "feature": "A-SHELL-02",
+   "featureName": "My account",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Normalise an Egyptian mobile number to +20 form before saving.",
+   "accept": "01xxxxxxxxx is stored as +201xxxxxxxxx."
+  },
+  {
+   "id": "A-SHELL-03.R1",
+   "feature": "A-SHELL-03",
+   "featureName": "Light and dark theme",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Apply the stored theme on load without a flash of the other theme.",
+   "accept": "Reloading in dark shows dark from the first frame."
+  },
+  {
+   "id": "A-SHELL-04.R1",
+   "feature": "A-SHELL-04",
+   "featureName": "Language switch AR / EN",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "08-language (all five screen groups, both directions)",
+   "currentTestFile": "tests/08-language.spec.ts",
+   "must": "Switch every visible label, placeholder, aria-label and title through the dictionary without a reload.",
+   "accept": "No Arabic string is left on any seller screen in EN, and no Latin word other than the allow-list in AR."
+  },
+  {
+   "id": "A-SHELL-04.R2",
+   "feature": "A-SHELL-04",
+   "featureName": "Language switch AR / EN",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "08-language (all five screen groups, both directions)",
+   "currentTestFile": "tests/08-language.spec.ts",
+   "must": "Remember the choice per device and boot in it.",
+   "accept": "A reload after switching opens in the chosen language and direction."
+  },
+  {
+   "id": "A-SHELL-05.R1",
+   "feature": "A-SHELL-05",
+   "featureName": "Language coverage outside the seller screens",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Cover every management screen in the dictionary, including table headers and empty states.",
+   "accept": "The 08-language leak check passes on each owner screen in both languages."
+  },
+  {
+   "id": "A-SHELL-06.R1",
+   "feature": "A-SHELL-06",
+   "featureName": "Install as a home-screen app",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Offer the install prompt where the browser supports it and hide the row once installed.",
+   "accept": "The install row disappears when the app runs standalone."
+  },
+  {
+   "id": "A-SHELL-07.R1",
+   "feature": "A-SHELL-07",
+   "featureName": "Update to a new build by itself",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Reload once when CRM_BUILD differs from the stored build, and once when a new worker activates.",
+   "accept": "Opening the app after a deploy shows the new build number without a manual refresh."
+  },
+  {
+   "id": "A-SHELL-08.R1",
+   "feature": "A-SHELL-08",
+   "featureName": "Screen crash recovery",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Catch a screen-level failure, tell the user, and land them on the pipeline tab.",
+   "accept": "A thrown error in a tab leaves the rail usable and shows the toast."
+  },
+  {
+   "id": "A-SHELL-09.R1",
+   "feature": "A-SHELL-09",
+   "featureName": "Drafts never lose typed work",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Store a draft per user, screen and field as it is typed, and restore it on redraw.",
+   "accept": "A note typed on one lead is still there after opening another lead and coming back."
+  },
+  {
+   "id": "S-PIPE-01.R1",
+   "feature": "S-PIPE-01",
+   "featureName": "Pull a batch",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "03-batch (only with E2E_ALLOW_PULL=1)",
+   "currentTestFile": "tests/03-batch.spec.ts",
+   "must": "Draw a batch for the signed-in seller only, and never hand out a lead the pool has blocked.",
+   "accept": "After a pull the seller sees rows in the batch tab and attempt counts start at zero."
+  },
+  {
+   "id": "S-PIPE-01.R2",
+   "feature": "S-PIPE-01",
+   "featureName": "Pull a batch",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "03-batch (only with E2E_ALLOW_PULL=1)",
+   "currentTestFile": "tests/03-batch.spec.ts",
+   "must": "Refuse a pull that the server rejects and say so without emptying the screen.",
+   "accept": "A refused pull shows the server message and leaves the list as it was."
+  },
+  {
+   "id": "S-PIPE-02.R1",
+   "feature": "S-PIPE-02",
+   "featureName": "Open batch header and close button",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "03-batch",
+   "currentTestFile": "tests/03-batch.spec.ts",
+   "must": "Show the open batch's lead count and the close button whenever a batch is open.",
+   "accept": "The header reads «سحبة N ليد» and «اقفل السحبة» is visible."
+  },
+  {
+   "id": "S-PIPE-03.R1",
+   "feature": "S-PIPE-03",
+   "featureName": "Close a batch",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Confirm before closing, then close through close_batch and clear the local batch.",
+   "accept": "After closing, the tab shows the empty state and the next pull is possible."
+  },
+  {
+   "id": "S-PIPE-03.R2",
+   "feature": "S-PIPE-03",
+   "featureName": "Close a batch",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Leave leads that reached a result with the seller.",
+   "accept": "A lead with a saved result is still reachable in its tab after the batch closes."
+  },
+  {
+   "id": "S-PIPE-04.R1",
+   "feature": "S-PIPE-04",
+   "featureName": "Own leads outside a batch stay visible",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "03-batch (added client appears)",
+   "currentTestFile": "tests/03-batch.spec.ts",
+   "must": "Union the open batch's leads with every lead owned by the seller, newest first, capped at 300.",
+   "accept": "A lead added by hand shows in the batch tab with no open batch."
+  },
+  {
+   "id": "S-PIPE-05.R1",
+   "feature": "S-PIPE-05",
+   "featureName": "Lead row anatomy",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "04-dnc (DND chip)",
+   "currentTestFile": "tests/04-dnc.spec.ts",
+   "must": "Show the DND chip on a blocked lead and the status chip otherwise.",
+   "accept": "A lead with DND ticked shows the chip with its reason in the row."
+  },
+  {
+   "id": "S-PIPE-05.R2",
+   "feature": "S-PIPE-05",
+   "featureName": "Lead row anatomy",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "04-dnc (DND chip)",
+   "currentTestFile": "tests/04-dnc.spec.ts",
+   "must": "Show the CIL chip in a different state before and after the CIL is sent.",
+   "accept": "A lead that needs CIL shows the chip unmarked, then marked once sent."
+  },
+  {
+   "id": "S-PIPE-06.R1",
+   "feature": "S-PIPE-06",
+   "featureName": "Tick «رد» and «مردش» on a row",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Ticking «مردش» record a no_answer attempt and untick it if the undo is used within 8 seconds.",
+   "accept": "After undo the attempt is voided, attempt_count is back where it was, and the row is unticked."
+  },
+  {
+   "id": "S-PIPE-06.R2",
+   "feature": "S-PIPE-06",
+   "featureName": "Tick «رد» and «مردش» on a row",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse a second «مردش» on a lead that already has one recorded.",
+   "accept": "The second tick is reverted with «مردش متسجل على العميل ده خلاص»."
+  },
+  {
+   "id": "S-PIPE-06.R3",
+   "feature": "S-PIPE-06",
+   "featureName": "Tick «رد» and «مردش» on a row",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Keep the undo to the caller's own attempt within two minutes.",
+   "accept": "A call on another seller's attempt is refused and an old one is refused."
+  },
+  {
+   "id": "S-PIPE-07.R1",
+   "feature": "S-PIPE-07",
+   "featureName": "Search inside a lead list",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Filter the visible rows on name, phone and project, case- and space-insensitive.",
+   "accept": "Typing a phone fragment leaves only rows carrying it, and the count matches."
+  },
+  {
+   "id": "S-PIPE-08.R1",
+   "feature": "S-PIPE-08",
+   "featureName": "Filter a lead list by label",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show the label picker only when the list has labels, and filter to the chosen one.",
+   "accept": "Picking a label leaves only its leads; «كل الليبلز» restores all rows."
+  },
+  {
+   "id": "S-PIPE-09.R1",
+   "feature": "S-PIPE-09",
+   "featureName": "Campaign leads tab",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List the seller's leads that carry any campaign-kind label, showing which campaign.",
+   "accept": "A lead labelled to a campaign appears in the tab without an open batch."
+  },
+  {
+   "id": "S-PIPE-10.R1",
+   "feature": "S-PIPE-10",
+   "featureName": "Future interest tab",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "05-tabs",
+   "currentTestFile": "tests/05-tabs.spec.ts",
+   "must": "Open the tab without an error card and list only the seller's future-interest leads.",
+   "accept": "The tab shows its empty state or its rows, never an error."
+  },
+  {
+   "id": "S-PIPE-10.R2",
+   "feature": "S-PIPE-10",
+   "featureName": "Future interest tab",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "05-tabs",
+   "currentTestFile": "tests/05-tabs.spec.ts",
+   "must": "Save a note on a future-interest lead and keep it after a reload.",
+   "accept": "The note typed in the row is there when the tab is reopened."
+  },
+  {
+   "id": "S-PIPE-11.R1",
+   "feature": "S-PIPE-11",
+   "featureName": "Follow-up tab",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "05-tabs",
+   "currentTestFile": "tests/05-tabs.spec.ts",
+   "must": "List the seller's leads whose result is interested, ordered by callback time.",
+   "accept": "A lead saved as interested with a callback appears in the tab in time order."
+  },
+  {
+   "id": "S-PIPE-11.R2",
+   "feature": "S-PIPE-11",
+   "featureName": "Follow-up tab",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "05-tabs",
+   "currentTestFile": "tests/05-tabs.spec.ts",
+   "must": "Open without an error card when the seller has no follow-ups.",
+   "accept": "An empty account shows the empty message, not an error."
+  },
+  {
+   "id": "S-PIPE-12.R1",
+   "feature": "S-PIPE-12",
+   "featureName": "Meeting tab",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "05-tabs",
+   "currentTestFile": "tests/05-tabs.spec.ts",
+   "must": "List only the seller's meeting-committed leads, ordered by the meeting time, unknown times last.",
+   "accept": "A meeting lead appears once, in time order."
+  },
+  {
+   "id": "S-PIPE-13.R1",
+   "feature": "S-PIPE-13",
+   "featureName": "Held-meetings tab",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List the seller's meetings with held = true, newest first, one row per lead.",
+   "accept": "A meeting marked held shows in the tab with its details and result."
+  },
+  {
+   "id": "S-PIPE-14.R1",
+   "feature": "S-PIPE-14",
+   "featureName": "Add a client from the pipeline",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "03-batch",
+   "currentTestFile": "tests/03-batch.spec.ts",
+   "must": "Create a lead from the popup with name and phone required, and put it in the list at once.",
+   "accept": "The new lead's row is visible without a reload and its panel opens."
+  },
+  {
+   "id": "S-PIPE-14.R2",
+   "feature": "S-PIPE-14",
+   "featureName": "Add a client from the pipeline",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "03-batch",
+   "currentTestFile": "tests/03-batch.spec.ts",
+   "must": "Refuse a phone that already exists and say «موجود بالفعل».",
+   "accept": "Re-adding the same phone keeps the popup open with that message and creates nothing."
+  },
+  {
+   "id": "S-LEAD-01.R1",
+   "feature": "S-LEAD-01",
+   "featureName": "Open and collapse the lead panel",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results (opened by every case)",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Open one panel at a time and paint the boxes for the lead's stored result.",
+   "accept": "Opening a second lead closes the first and shows the second's own fields."
+  },
+  {
+   "id": "S-LEAD-02.R1",
+   "feature": "S-LEAD-02",
+   "featureName": "Result: جديد",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Show only the note box and the DND tick for «جديد».",
+   "accept": "Budget, payment, type, area, CIL, callback and meeting boxes are hidden."
+  },
+  {
+   "id": "S-LEAD-03.R1",
+   "feature": "S-LEAD-03",
+   "featureName": "Result: مش مهتم",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "02-results (field set)",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Show the note box only, and set is_dnc with the status name as the reason on save.",
+   "accept": "After saving, the row carries the DND chip and the lead is excluded from pulls."
+  },
+  {
+   "id": "S-LEAD-04.R1",
+   "feature": "S-LEAD-04",
+   "featureName": "Result: مهتم ومتابعة (follow-up)",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Show budget, payment, type, area, CIL, note and the next-call time for this result.",
+   "accept": "Exactly those boxes are visible and no meeting or resale box is."
+  },
+  {
+   "id": "S-LEAD-04.R2",
+   "feature": "S-LEAD-04",
+   "featureName": "Result: مهتم ومتابعة (follow-up)",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Refuse the save when the next-call time is empty.",
+   "accept": "«حدد معاد المكالمة الجاية الأول» shows and nothing is written."
+  },
+  {
+   "id": "S-LEAD-05.R1",
+   "feature": "S-LEAD-05",
+   "featureName": "Result: الالتزام بالميتنج",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Require the meeting time and create the meeting row in the same save.",
+   "accept": "The meeting shows on the calendar at that time and the lead is in the meeting tab."
+  },
+  {
+   "id": "S-LEAD-05.R2",
+   "feature": "S-LEAD-05",
+   "featureName": "Result: الالتزام بالميتنج",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Keep the meeting details box visible for a held meeting.",
+   "accept": "After «الميتنج تم» the box stays and its fields become editable."
+  },
+  {
+   "id": "S-LEAD-06.R1",
+   "feature": "S-LEAD-06",
+   "featureName": "Result: اهتمام مستقبلي",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Show the note box only and keep the lead reachable with no open batch.",
+   "accept": "The lead appears in «اهتمام مستقبلي» after saving."
+  },
+  {
+   "id": "S-LEAD-07.R1",
+   "feature": "S-LEAD-07",
+   "featureName": "Result: ريسيل",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "partial",
+   "currentTest": "02-results (field set)",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Show the «حط وحدة جديدة» button for this result and open the unit form after saving.",
+   "accept": "Saving with this result opens the resale form with the lead attached."
+  },
+  {
+   "id": "S-LEAD-08.R1",
+   "feature": "S-LEAD-08",
+   "featureName": "Result: رقم غلط",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Show the note box only for «رقم غلط».",
+   "accept": "No rich box, callback or meeting box is visible."
+  },
+  {
+   "id": "S-LEAD-09.R1",
+   "feature": "S-LEAD-09",
+   "featureName": "Result: بروكر",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Offer «بروكر» in the result picker and set DND with the status name as the reason on save.",
+   "accept": "A broker lead shows the DND chip and leaves the pool."
+  },
+  {
+   "id": "S-LEAD-10.R1",
+   "feature": "S-LEAD-10",
+   "featureName": "Save a result in one transaction",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Write status, attempt and meeting atomically; a failure writes nothing.",
+   "accept": "A failed save leaves the panel open with an error and no half state."
+  },
+  {
+   "id": "S-LEAD-10.R2",
+   "feature": "S-LEAD-10",
+   "featureName": "Save a result in one transaction",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "02-results",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Close the panel and toast «اتسجل» after a successful save.",
+   "accept": "The panel is gone and the row shows the new status."
+  },
+  {
+   "id": "S-LEAD-11.R1",
+   "feature": "S-LEAD-11",
+   "featureName": "Budget, payment and down-payment fields",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "02-results (field set)",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Show the down-payment picker only for تقسيط, and its free-text box only for «أخرى».",
+   "accept": "Switching payment to cash hides and clears the down payment."
+  },
+  {
+   "id": "S-LEAD-11.R2",
+   "feature": "S-LEAD-11",
+   "featureName": "Budget, payment and down-payment fields",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "partial",
+   "currentTest": "02-results (field set)",
+   "currentTestFile": "tests/02-results.spec.ts",
+   "must": "Store and repaint the chosen band, payment and down payment.",
+   "accept": "Reopening the lead shows the same values."
+  },
+  {
+   "id": "S-LEAD-12.R1",
+   "feature": "S-LEAD-12",
+   "featureName": "CIL question, mail text and proof",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record the yes/no answer per lead and keep it after a reload.",
+   "accept": "Reopening the lead shows the same answer selected."
+  },
+  {
+   "id": "S-LEAD-12.R2",
+   "feature": "S-LEAD-12",
+   "featureName": "CIL question, mail text and proof",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "On yes, offer the prefilled CIL mail, a photo and a sent button, and mark the row chip once sent.",
+   "accept": "After «CIL اتبعت» the row shows a marked CIL chip and the photo thumbnail opens."
+  },
+  {
+   "id": "S-LEAD-13.R1",
+   "feature": "S-LEAD-13",
+   "featureName": "Call history",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List the lead's attempts newest first and exclude voided attempts from both list and count.",
+   "accept": "An undone «مردش» is absent from the list and from the count."
+  },
+  {
+   "id": "S-LEAD-14.R1",
+   "feature": "S-LEAD-14",
+   "featureName": "Do Not Call from the panel",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "04-dnc",
+   "currentTestFile": "tests/04-dnc.spec.ts",
+   "must": "Save the DND change immediately and revert the tick if the save fails.",
+   "accept": "Ticking shows «اتسجل: DND» and the row chip; unticking removes both."
+  },
+  {
+   "id": "S-LEAD-14.R2",
+   "feature": "S-LEAD-14",
+   "featureName": "Do Not Call from the panel",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "04-dnc",
+   "currentTestFile": "tests/04-dnc.spec.ts",
+   "must": "Keep the lead out of future pulls while it is blocked.",
+   "accept": "A blocked lead is never handed to a seller."
+  },
+  {
+   "id": "S-LEAD-15.R1",
+   "feature": "S-LEAD-15",
+   "featureName": "Call button",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Open a tel: link with the lead's +20 number.",
+   "accept": "Pressing the button starts a call to that number on a phone."
+  },
+  {
+   "id": "S-LEAD-15.R2",
+   "feature": "S-LEAD-15",
+   "featureName": "Call button",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record the channel as call when the button is used.",
+   "accept": "The saved attempt carries channel = call."
+  },
+  {
+   "id": "S-LEAD-16.R1",
+   "feature": "S-LEAD-16",
+   "featureName": "WhatsApp button",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Open wa.me for the lead's number in a new tab.",
+   "accept": "WhatsApp opens on that contact."
+  },
+  {
+   "id": "S-LEAD-16.R2",
+   "feature": "S-LEAD-16",
+   "featureName": "WhatsApp button",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record the channel as whatsapp when the button is used.",
+   "accept": "The saved attempt carries channel = whatsapp."
+  },
+  {
+   "id": "S-LEAD-17.R1",
+   "feature": "S-LEAD-17",
+   "featureName": "Meeting details",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Keep the detail fields locked until «الميتنج تم» is ticked.",
+   "accept": "Before the tick the fields are hidden with the locked message; after it they open."
+  },
+  {
+   "id": "S-LEAD-17.R2",
+   "feature": "S-LEAD-17",
+   "featureName": "Meeting details",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save the details onto the meeting and show them in the calendar day list.",
+   "accept": "A saved feedback line appears in the day's event summary."
+  },
+  {
+   "id": "S-LEAD-18.R1",
+   "feature": "S-LEAD-18",
+   "featureName": "Roleplay on a follow-up",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save a developer roleplay per lead and author, and a shared one naming the other agent.",
+   "accept": "The other agent sees the shared roleplay under «رول بلاي مشترك معاك»."
+  },
+  {
+   "id": "S-LEAD-18.R2",
+   "feature": "S-LEAD-18",
+   "featureName": "Roleplay on a follow-up",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Let the author or a manager delete a roleplay, leaving the lead and the other roleplays untouched.",
+   "accept": "After delete the item is gone for both sides and the lead is unchanged."
+  },
+  {
+   "id": "S-LEAD-19.R1",
+   "feature": "S-LEAD-19",
+   "featureName": "Labels on a lead (managers only)",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Let a boss add and remove labels on any visible lead and repaint its chips.",
+   "accept": "The new chips show on the row without a reload."
+  },
+  {
+   "id": "S-LEAD-19.R2",
+   "feature": "S-LEAD-19",
+   "featureName": "Labels on a lead (managers only)",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse label editing for a seller with «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس».",
+   "accept": "A seller sees no add button and the refusal if forced."
+  },
+  {
+   "id": "S-CAL-01.R1",
+   "feature": "S-CAL-01",
+   "featureName": "Month calendar",
+   "area": "S-CAL",
+   "areaTitle": "Calendar",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "partial",
+   "currentTest": "06-calendar",
+   "currentTestFile": "tests/06-calendar.spec.ts",
+   "must": "Draw the month grid with a dot per event and a legend for meeting and follow-up.",
+   "accept": "The grid renders for the current month with today marked."
+  },
+  {
+   "id": "S-CAL-01.R2",
+   "feature": "S-CAL-01",
+   "featureName": "Month calendar",
+   "area": "S-CAL",
+   "areaTitle": "Calendar",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "partial",
+   "currentTest": "06-calendar",
+   "currentTestFile": "tests/06-calendar.spec.ts",
+   "must": "Load only the events inside the visible range.",
+   "accept": "Events from the next month do not appear in this one."
+  },
+  {
+   "id": "S-CAL-02.R1",
+   "feature": "S-CAL-02",
+   "featureName": "Week view",
+   "area": "S-CAL",
+   "areaTitle": "Calendar",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Switch between month and week without losing the selected day.",
+   "accept": "Both views show the same events for the same days."
+  },
+  {
+   "id": "S-CAL-03.R1",
+   "feature": "S-CAL-03",
+   "featureName": "Open a lead from the calendar",
+   "area": "S-CAL",
+   "areaTitle": "Calendar",
+   "roles": [
+    "S"
+   ],
+   "coverage": "covered",
+   "currentTest": "06-calendar",
+   "currentTestFile": "tests/06-calendar.spec.ts",
+   "must": "Open the lead behind a calendar event and land on the tab that owns it.",
+   "accept": "The panel opens and the follow or meeting tab is marked on."
+  },
+  {
+   "id": "S-CAL-04.R1",
+   "feature": "S-CAL-04",
+   "featureName": "Move between months and weeks",
+   "area": "S-CAL",
+   "areaTitle": "Calendar",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Step one month or one week per press, keeping the view.",
+   "accept": "The title changes and the grid reloads that range."
+  },
+  {
+   "id": "S-CAL-05.R1",
+   "feature": "S-CAL-05",
+   "featureName": "Calendar for a chosen seller",
+   "area": "S-CAL",
+   "areaTitle": "Calendar",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show a team lead their team plus themselves and let an owner or head of sales pick any seller.",
+   "accept": "Picking a seller leaves only their events on the grid."
+  },
+  {
+   "id": "S-CAL-06.R1",
+   "feature": "S-CAL-06",
+   "featureName": "Meeting summary in the day list",
+   "area": "S-CAL",
+   "areaTitle": "Calendar",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Render the saved meeting details under the event with a held/not-held chip.",
+   "accept": "A meeting with feedback shows that line; an empty one shows no summary."
+  },
+  {
+   "id": "S-NOTIF-01.R1",
+   "feature": "S-NOTIF-01",
+   "featureName": "Notifications list and badge",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List the user's notifications newest first with an unread count on the rail and the bell.",
+   "accept": "The badge number equals the unread items and clears as they are read."
+  },
+  {
+   "id": "S-NOTIF-01.R2",
+   "feature": "S-NOTIF-01",
+   "featureName": "Notifications list and badge",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Route a notification to its screen: request, broadcast, calendar or the list.",
+   "accept": "Tapping a request notification opens the requests tab."
+  },
+  {
+   "id": "S-NOTIF-02.R1",
+   "feature": "S-NOTIF-02",
+   "featureName": "Mark all read",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Mark every notification read and drop the badge.",
+   "accept": "After the press the badge is gone and no item is unread."
+  },
+  {
+   "id": "S-NOTIF-03.R1",
+   "feature": "S-NOTIF-03",
+   "featureName": "Per-event notification settings",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show only the events the role can receive, with defaults per role.",
+   "accept": "A seller sees 8 events, the owner sees the owner set."
+  },
+  {
+   "id": "S-NOTIF-03.R2",
+   "feature": "S-NOTIF-03",
+   "featureName": "Per-event notification settings",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save each switch immediately and revert it if the save fails.",
+   "accept": "A failed save shows an error and the switch returns to its old state."
+  },
+  {
+   "id": "S-NOTIF-04.R1",
+   "feature": "S-NOTIF-04",
+   "featureName": "Turn on phone notifications",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Register a push subscription with the server key and save it for the user.",
+   "accept": "The screen reports the device is subscribed."
+  },
+  {
+   "id": "S-NOTIF-04.R2",
+   "feature": "S-NOTIF-04",
+   "featureName": "Turn on phone notifications",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Explain the unsupported-browser, denied-permission and not-configured cases instead of failing silently.",
+   "accept": "Each case shows its own message."
+  },
+  {
+   "id": "S-NOTIF-05.R1",
+   "feature": "S-NOTIF-05",
+   "featureName": "Due reminders",
+   "area": "S-NOTIF",
+   "areaTitle": "Notifications and reminders",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Pop a reminder at the event time, once per event, with snooze and dismiss.",
+   "accept": "A snoozed reminder returns at the snooze time and a dismissed one does not."
+  },
+  {
+   "id": "S-TOOLS-01.R1",
+   "feature": "S-TOOLS-01",
+   "featureName": "ROI calculator",
+   "area": "S-TOOLS",
+   "areaTitle": "Tools",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "partial",
+   "currentTest": "08-language (screen text only)",
+   "currentTestFile": "tests/08-language.spec.ts",
+   "must": "Compute year value, year ROI, cumulative ROI and average yearly ROI by the formula shown on the screen.",
+   "accept": "3 years, 10% growth and 10,000,000 paid give 13,310,000 at the end and 33.1% cumulative."
+  },
+  {
+   "id": "S-TOOLS-01.R2",
+   "feature": "S-TOOLS-01",
+   "featureName": "ROI calculator",
+   "area": "S-TOOLS",
+   "areaTitle": "Tools",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "partial",
+   "currentTest": "08-language (screen text only)",
+   "currentTestFile": "tests/08-language.spec.ts",
+   "must": "Let each year take its own rate and keep the whole sheet per user on the device.",
+   "accept": "Changing year 2's rate changes only that year and the total; a reload restores it."
+  },
+  {
+   "id": "S-KNOW-01.R1",
+   "feature": "S-KNOW-01",
+   "featureName": "Knowledge map",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Draw the areas and projects as pins inside Egypt and list them under the map.",
+   "accept": "The map shows the pins and the caption counts them."
+  },
+  {
+   "id": "S-KNOW-01.R2",
+   "feature": "S-KNOW-01",
+   "featureName": "Knowledge map",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Select an area or project from the list and move the map to it.",
+   "accept": "Pressing a name centres the map on that pin."
+  },
+  {
+   "id": "S-KNOW-02.R1",
+   "feature": "S-KNOW-02",
+   "featureName": "Knowledge sections",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Open each knowledge section and its nested level without an error card.",
+   "accept": "Every node in the tree shows a list or an honest empty state."
+  },
+  {
+   "id": "S-KNOW-03.R1",
+   "feature": "S-KNOW-03",
+   "featureName": "Add a map point (managers)",
+   "area": "S-KNOW",
+   "areaTitle": "Knowledge",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Let a manager add a knowledge point with name and coordinates, and refuse it to a seller.",
+   "accept": "The point appears after saving; a seller has no add control."
+  },
+  {
+   "id": "S-RESALE-01.R1",
+   "feature": "S-RESALE-01",
+   "featureName": "Resale units list and filter",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List the units with code, price, size, rooms, finishing and status, newest first.",
+   "accept": "The count in the header matches the rows."
+  },
+  {
+   "id": "S-RESALE-01.R2",
+   "feature": "S-RESALE-01",
+   "featureName": "Resale units list and filter",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Filter by status without losing the count.",
+   "accept": "Choosing «متاح» shows only available units."
+  },
+  {
+   "id": "S-RESALE-02.R1",
+   "feature": "S-RESALE-02",
+   "featureName": "Put a unit up for sale",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save a unit with its required fields and give it the next code (RS-000n).",
+   "accept": "The new unit appears at the top of the list with its code."
+  },
+  {
+   "id": "S-RESALE-02.R2",
+   "feature": "S-RESALE-02",
+   "featureName": "Put a unit up for sale",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Store the unit's photos and show them on its card.",
+   "accept": "Uploaded photos appear on the card in the order added."
+  },
+  {
+   "id": "S-RESALE-03.R1",
+   "feature": "S-RESALE-03",
+   "featureName": "Unit card and interested clients",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Attach a lead to a unit and count it on the card.",
+   "accept": "The card's client count goes up and the lead is listed."
+  },
+  {
+   "id": "S-RESALE-03.R2",
+   "feature": "S-RESALE-03",
+   "featureName": "Unit card and interested clients",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Ask the unit's seller for approval before showing the owner's number.",
+   "accept": "A pending request is created and the number stays hidden until it is approved."
+  },
+  {
+   "id": "S-RESALE-04.R1",
+   "feature": "S-RESALE-04",
+   "featureName": "Approve a unit contact request",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Approve or refuse a pending request and notify the requester.",
+   "accept": "The request leaves «مستنية ردك» and the requester sees the answer."
+  },
+  {
+   "id": "S-RESALE-05.R1",
+   "feature": "S-RESALE-05",
+   "featureName": "Change a unit's status",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Change a unit's status and keep it in the right filter.",
+   "accept": "A unit set to «متباع» no longer appears under «متاح»."
+  },
+  {
+   "id": "S-RESALE-06.R1",
+   "feature": "S-RESALE-06",
+   "featureName": "Unit money fields",
+   "area": "S-RESALE",
+   "areaTitle": "Resale",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Derive the remaining amount from price and down payment and show it in the card.",
+   "accept": "Changing the price changes the remaining amount with no manual edit."
+  },
+  {
+   "id": "S-REQ-01.R1",
+   "feature": "S-REQ-01",
+   "featureName": "Requests screen",
+   "area": "S-REQ",
+   "areaTitle": "Requests",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show three lists with their counts and an honest empty state for each.",
+   "accept": "A user with no requests sees three empty messages."
+  },
+  {
+   "id": "S-REQ-02.R1",
+   "feature": "S-REQ-02",
+   "featureName": "Approve or refuse a request",
+   "area": "S-REQ",
+   "areaTitle": "Requests",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record the decision with its author and time, and hide the buttons afterwards.",
+   "accept": "An answered request shows who answered and no longer offers the buttons."
+  },
+  {
+   "id": "S-REQ-03.R1",
+   "feature": "S-REQ-03",
+   "featureName": "Requests badge and popup",
+   "area": "S-REQ",
+   "areaTitle": "Requests",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Badge the requests tab with the pending count and show the popup once per session.",
+   "accept": "The badge equals the pending requests; the popup does not repeat after dismissal."
+  },
+  {
+   "id": "S-BCAST-01.R1",
+   "feature": "S-BCAST-01",
+   "featureName": "Send a broadcast",
+   "area": "S-BCAST",
+   "areaTitle": "Broadcasts",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Send to the whole team or to the picked people, refusing an empty message or empty pick.",
+   "accept": "«اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending."
+  },
+  {
+   "id": "S-BCAST-01.R2",
+   "feature": "S-BCAST-01",
+   "featureName": "Send a broadcast",
+   "area": "S-BCAST",
+   "areaTitle": "Broadcasts",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record one recipient row per person for read tracking.",
+   "accept": "Each recipient sees it once and the sender's list counts them."
+  },
+  {
+   "id": "S-BCAST-02.R1",
+   "feature": "S-BCAST-02",
+   "featureName": "Broadcast history and read receipts",
+   "area": "S-BCAST",
+   "areaTitle": "Broadcasts",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show the sender each broadcast and which recipients have read it.",
+   "accept": "A recipient who opens the message appears as read."
+  },
+  {
+   "id": "S-BCAST-03.R1",
+   "feature": "S-BCAST-03",
+   "featureName": "Broadcast badge",
+   "area": "S-BCAST",
+   "areaTitle": "Broadcasts",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Badge the broadcasts tab with the unread count for this user.",
+   "accept": "Reading the broadcast removes the badge."
+  },
+  {
+   "id": "S-LABEL-01.R1",
+   "feature": "S-LABEL-01",
+   "featureName": "Label management",
+   "area": "S-LABEL",
+   "areaTitle": "Labels",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Create, rename and delete a label with its kind.",
+   "accept": "A new label appears in every picker; a deleted one disappears from leads."
+  },
+  {
+   "id": "S-LABEL-01.R2",
+   "feature": "S-LABEL-01",
+   "featureName": "Label management",
+   "area": "S-LABEL",
+   "areaTitle": "Labels",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show each label's lead count.",
+   "accept": "The count matches the leads carrying it."
+  },
+  {
+   "id": "S-LABEL-02.R1",
+   "feature": "S-LABEL-02",
+   "featureName": "Assign labels from the labels screen",
+   "area": "S-LABEL",
+   "areaTitle": "Labels",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Add and remove a label on chosen leads and repaint their chips.",
+   "accept": "The label's count changes by the number of leads changed."
+  },
+  {
+   "id": "S-LABEL-03.R1",
+   "feature": "S-LABEL-03",
+   "featureName": "Label distribution to sellers",
+   "area": "S-LABEL",
+   "areaTitle": "Labels",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save a share per seller for a label and route new leads by those shares.",
+   "accept": "With 60/40, ten leads split six and four."
+  },
+  {
+   "id": "S-LABEL-03.R2",
+   "feature": "S-LABEL-03",
+   "featureName": "Label distribution to sellers",
+   "area": "S-LABEL",
+   "areaTitle": "Labels",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse shares that do not add up, or renormalise them explicitly.",
+   "accept": "A 100% total is required and the screen says so."
+  },
+  {
+   "id": "O-PIPE-01.R1",
+   "feature": "O-PIPE-01",
+   "featureName": "Batch screen for managers",
+   "area": "O-PIPE",
+   "areaTitle": "Pipeline screens for managers",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List the batches in scope (team for a team lead, company for head of sales and owner) with size and state.",
+   "accept": "A new pull appears with its size and its seller."
+  },
+  {
+   "id": "O-PIPE-02.R1",
+   "feature": "O-PIPE-02",
+   "featureName": "Follow-up screen for managers",
+   "area": "O-PIPE",
+   "areaTitle": "Pipeline screens for managers",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List interested leads in scope with callback time, seller and a late flag.",
+   "accept": "A callback in the past shows as late."
+  },
+  {
+   "id": "O-PIPE-03.R1",
+   "feature": "O-PIPE-03",
+   "featureName": "Meeting screen for managers",
+   "area": "O-PIPE",
+   "areaTitle": "Pipeline screens for managers",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List meetings in scope with time, seller and held state.",
+   "accept": "A held meeting is marked and a past unheld one shows as late."
+  },
+  {
+   "id": "O-PIPE-04.R1",
+   "feature": "O-PIPE-04",
+   "featureName": "Held-meetings screen for managers",
+   "area": "O-PIPE",
+   "areaTitle": "Pipeline screens for managers",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List held meetings in scope newest first with the seller and details.",
+   "accept": "A newly held meeting appears at the top for the manager."
+  },
+  {
+   "id": "O-PIPE-05.R1",
+   "feature": "O-PIPE-05",
+   "featureName": "Campaign screen for managers",
+   "area": "O-PIPE",
+   "areaTitle": "Pipeline screens for managers",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Upload or paste a campaign list into a new or existing campaign label, dropping duplicates and blocked numbers.",
+   "accept": "A pasted list creates leads under that campaign and reports what was dropped."
+  },
+  {
+   "id": "O-PIPE-05.R2",
+   "feature": "O-PIPE-05",
+   "featureName": "Campaign screen for managers",
+   "area": "O-PIPE",
+   "areaTitle": "Pipeline screens for managers",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Turn automatic routing on for a campaign and route new leads to its sellers.",
+   "accept": "With auto on, a new campaign lead is assigned to a seller without a manual step."
+  },
+  {
+   "id": "O-PIPE-06.R1",
+   "feature": "O-PIPE-06",
+   "featureName": "Future-interest screen for managers",
+   "area": "O-PIPE",
+   "areaTitle": "Pipeline screens for managers",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List future-interest leads in scope and let a manager change their status, date and note.",
+   "accept": "A lead moved to interested appears in the seller's follow-up tab."
+  },
+  {
+   "id": "O-OVER-01.R1",
+   "feature": "O-OVER-01",
+   "featureName": "Overview screen",
+   "area": "O-OVER",
+   "areaTitle": "Owner overview",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show pool count, weekly attempts, qualified count and weekly meetings.",
+   "accept": "The pool count equals the unassigned, non-blocked leads."
+  },
+  {
+   "id": "O-OVER-01.R2",
+   "feature": "O-OVER-01",
+   "featureName": "Overview screen",
+   "area": "O-OVER",
+   "areaTitle": "Owner overview",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List the five newest leads with a way into the data screen.",
+   "accept": "The list matches the newest leads by entry time."
+  },
+  {
+   "id": "O-KPI-01.R1",
+   "feature": "O-KPI-01",
+   "featureName": "KPI range and seller filter",
+   "area": "O-KPI",
+   "areaTitle": "KPI",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Filter by today, 7 days, 30 days or a custom from/to range, inclusive of both days.",
+   "accept": "A one-day range counts only that day's batches and calls."
+  },
+  {
+   "id": "O-KPI-01.R2",
+   "feature": "O-KPI-01",
+   "featureName": "KPI range and seller filter",
+   "area": "O-KPI",
+   "areaTitle": "KPI",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Count a lead once even when it was pulled more than once.",
+   "accept": "Two batches holding the same lead add one to the lead total, not two."
+  },
+  {
+   "id": "O-KPI-02.R1",
+   "feature": "O-KPI-02",
+   "featureName": "Per-seller KPI table",
+   "area": "O-KPI",
+   "areaTitle": "KPI",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show batches, distinct leads, answered, follow-ups and meetings per seller and in total.",
+   "accept": "The total row equals the sum of the rows."
+  },
+  {
+   "id": "O-KPI-02.R2",
+   "feature": "O-KPI-02",
+   "featureName": "Per-seller KPI table",
+   "area": "O-KPI",
+   "areaTitle": "KPI",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Leave voided attempts out of every count.",
+   "accept": "An undone «مردش» does not raise the answered or calls figure."
+  },
+  {
+   "id": "O-DATA-01.R1",
+   "feature": "O-DATA-01",
+   "featureName": "Data table with database filters",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Apply every visible filter in the query and report the true result count.",
+   "accept": "A seller filter leaves only that seller's leads and the count agrees."
+  },
+  {
+   "id": "O-DATA-01.R2",
+   "feature": "O-DATA-01",
+   "featureName": "Data table with database filters",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Combine filters rather than replacing one with another.",
+   "accept": "Seller plus DND shows only that seller's blocked leads."
+  },
+  {
+   "id": "O-DATA-02.R1",
+   "feature": "O-DATA-02",
+   "featureName": "Saved filters",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save the current filter set with a name and reapply it exactly.",
+   "accept": "Applying a saved set restores the same rows as when it was saved."
+  },
+  {
+   "id": "O-DATA-02.R2",
+   "feature": "O-DATA-02",
+   "featureName": "Saved filters",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Clear all filters in one press.",
+   "accept": "«مسح الفلاتر» returns the unfiltered table."
+  },
+  {
+   "id": "O-DATA-03.R1",
+   "feature": "O-DATA-03",
+   "featureName": "Columns, sorting and paging",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Sort by any sortable column in both directions and page without losing the sort.",
+   "accept": "Sorting by last call then paging keeps the order."
+  },
+  {
+   "id": "O-DATA-03.R2",
+   "feature": "O-DATA-03",
+   "featureName": "Columns, sorting and paging",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Remember the chosen columns per user.",
+   "accept": "A reload keeps the column set."
+  },
+  {
+   "id": "O-DATA-04.R1",
+   "feature": "O-DATA-04",
+   "featureName": "CSV export",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "07-csv",
+   "currentTestFile": "tests/07-csv.spec.ts",
+   "must": "Export the current filter as crm-leads-YYYY-MM-DD.csv with a UTF-8 BOM and the Arabic header row.",
+   "accept": "The file starts with EF BB BF and the header contains «العميل» and «التليفون»."
+  },
+  {
+   "id": "O-DATA-04.R2",
+   "feature": "O-DATA-04",
+   "featureName": "CSV export",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "07-csv",
+   "currentTestFile": "tests/07-csv.spec.ts",
+   "must": "Neutralise any cell that starts with = + - @ or a tab, except plain numbers.",
+   "accept": "A name beginning with = is written so it cannot run as a formula."
+  },
+  {
+   "id": "O-DATA-04.R3",
+   "feature": "O-DATA-04",
+   "featureName": "CSV export",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "covered",
+   "currentTest": "07-csv",
+   "currentTestFile": "tests/07-csv.spec.ts",
+   "must": "Leave voided attempts out of the exported counts.",
+   "accept": "The attempts column matches the panel's count."
+  },
+  {
+   "id": "O-DATA-05.R1",
+   "feature": "O-DATA-05",
+   "featureName": "Label a lead from the data table",
+   "area": "O-DATA",
+   "areaTitle": "Data table and CSV",
+   "roles": [
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Add a label to a lead from the data row and repaint the row.",
+   "accept": "The chosen label appears on the row without a reload."
+  },
+  {
+   "id": "O-IMPORT-01.R1",
+   "feature": "O-IMPORT-01",
+   "featureName": "Import list details",
+   "area": "O-IMPORT",
+   "areaTitle": "Import and add client",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save a list with name, vendor, optional price and kind, and attach the chosen labels to its leads.",
+   "accept": "Imported leads show the list's labels."
+  },
+  {
+   "id": "O-IMPORT-01.R2",
+   "feature": "O-IMPORT-01",
+   "featureName": "Import list details",
+   "area": "O-IMPORT",
+   "areaTitle": "Import and add client",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Let a new label be created from the import form without leaving it.",
+   "accept": "A label created there is ticked and applied to this import."
+  },
+  {
+   "id": "O-IMPORT-02.R1",
+   "feature": "O-IMPORT-02",
+   "featureName": "Excel or CSV upload with column mapping",
+   "area": "O-IMPORT",
+   "areaTitle": "Import and add client",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Read xlsx, xls and csv, offer the sheets, and map every column to a field or to Ignore.",
+   "accept": "A three-column sheet maps to name, phone and project and imports those only."
+  },
+  {
+   "id": "O-IMPORT-02.R2",
+   "feature": "O-IMPORT-02",
+   "featureName": "Excel or CSV upload with column mapping",
+   "area": "O-IMPORT",
+   "areaTitle": "Import and add client",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse an import with no phone column mapped.",
+   "accept": "«ظبط عمود الموبايل الأول» shows and nothing is written."
+  },
+  {
+   "id": "O-IMPORT-03.R1",
+   "feature": "O-IMPORT-03",
+   "featureName": "Paste rows and drop duplicates",
+   "area": "O-IMPORT",
+   "areaTitle": "Import and add client",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Accept pasted lines with comma-separated fields and import them under the same rules.",
+   "accept": "A pasted row becomes a lead with its mapped fields."
+  },
+  {
+   "id": "O-IMPORT-03.R2",
+   "feature": "O-IMPORT-03",
+   "featureName": "Paste rows and drop duplicates",
+   "area": "O-IMPORT",
+   "areaTitle": "Import and add client",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Skip phones already in the database or on the suppression list and report the counts.",
+   "accept": "Re-importing the same file adds nothing and says so."
+  },
+  {
+   "id": "O-IMPORT-04.R1",
+   "feature": "O-IMPORT-04",
+   "featureName": "Owner adds a client by hand",
+   "area": "O-IMPORT",
+   "areaTitle": "Import and add client",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Create a lead with an assigned seller and labels from the owner form.",
+   "accept": "The lead shows in the chosen seller's pipeline immediately."
+  },
+  {
+   "id": "O-USERS-01.R1",
+   "feature": "O-USERS-01",
+   "featureName": "Users list and new user",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Create an account with a unique username, a password of at least 6 characters and a role.",
+   "accept": "The new user signs in and sees their role's screens."
+  },
+  {
+   "id": "O-USERS-01.R2",
+   "feature": "O-USERS-01",
+   "featureName": "Users list and new user",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse a username that already exists and say which one.",
+   "accept": "A duplicate username is refused with a clear message."
+  },
+  {
+   "id": "O-USERS-02.R1",
+   "feature": "O-USERS-02",
+   "featureName": "Edit a user, disable, reset password, change phone",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save name, role and N+1 manager, and keep a history of phone changes.",
+   "accept": "The user's role changes their screens at next sign-in."
+  },
+  {
+   "id": "O-USERS-02.R2",
+   "feature": "O-USERS-02",
+   "featureName": "Edit a user, disable, reset password, change phone",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Set a new password and a new phone for a user, refusing one already in use.",
+   "accept": "The new password signs in; a taken phone is refused by name."
+  },
+  {
+   "id": "O-USERS-03.R1",
+   "feature": "O-USERS-03",
+   "featureName": "Delete an account",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Delete a non-owner account other than the caller's own, and refuse those two cases.",
+   "accept": "A deleted user cannot sign in; the delete button is absent on the owner's own row."
+  },
+  {
+   "id": "O-USERS-04.R1",
+   "feature": "O-USERS-04",
+   "featureName": "Org chart",
+   "area": "O-USERS",
+   "areaTitle": "Users and org chart",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Draw every user under their manager and save a manager change made on the chart.",
+   "accept": "A dragged user appears under the new manager after a reload."
+  },
+  {
+   "id": "O-DIST-01.R1",
+   "feature": "O-DIST-01",
+   "featureName": "Pick leads to distribute",
+   "area": "O-DIST",
+   "areaTitle": "Distribution",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List unassigned leads in buckets with a count per bucket and select all or some.",
+   "accept": "The selected count equals the ticks; «اختار الكل» ticks the visible bucket."
+  },
+  {
+   "id": "O-DIST-02.R1",
+   "feature": "O-DIST-02",
+   "featureName": "Route to a seller or return to the pool",
+   "area": "O-DIST",
+   "areaTitle": "Distribution",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Assign the selected leads to the chosen seller in one action.",
+   "accept": "The seller sees them at their next load and the unassigned count drops."
+  },
+  {
+   "id": "O-DIST-02.R2",
+   "feature": "O-DIST-02",
+   "featureName": "Route to a seller or return to the pool",
+   "area": "O-DIST",
+   "areaTitle": "Distribution",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Return selected leads to the pool, clearing the owner and notifying the previous seller.",
+   "accept": "A returned lead shows as unassigned and the seller gets the «ليد اتسحب منك» notification."
+  },
+  {
+   "id": "O-ATT-01.R1",
+   "feature": "O-ATT-01",
+   "featureName": "Attendance log",
+   "area": "O-ATT",
+   "areaTitle": "Attendance",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "List check-in and check-out per user for a range or a day, in Cairo time, with lateness and early-leave minutes.",
+   "accept": "A 09:15 check-in against 09:00 work hours shows 15 minutes late."
+  },
+  {
+   "id": "O-ATT-01.R2",
+   "feature": "O-ATT-01",
+   "featureName": "Attendance log",
+   "area": "O-ATT",
+   "areaTitle": "Attendance",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Show the last movement per seller.",
+   "accept": "Each seller's latest punch appears in the last-movement list."
+  },
+  {
+   "id": "O-ATT-02.R1",
+   "feature": "O-ATT-02",
+   "featureName": "Office locations (geofence)",
+   "area": "O-ATT",
+   "areaTitle": "Attendance",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Create, edit, pause and delete an office point with its radius.",
+   "accept": "A paused point stops accepting punches."
+  },
+  {
+   "id": "O-ATT-02.R2",
+   "feature": "O-ATT-02",
+   "featureName": "Office locations (geofence)",
+   "area": "O-ATT",
+   "areaTitle": "Attendance",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse a punch outside every active radius and say how far the user is.",
+   "accept": "A punch 2 km away is refused with the distance and the radius."
+  },
+  {
+   "id": "O-ATT-03.R1",
+   "feature": "O-ATT-03",
+   "featureName": "Work hours",
+   "area": "O-ATT",
+   "areaTitle": "Attendance",
+   "roles": [
+    "O"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Save the work start and end times and use them for lateness and early leave.",
+   "accept": "Moving the start to 10:00 makes a 09:15 check-in on time."
+  },
+  {
+   "id": "S-ATT-01.R1",
+   "feature": "S-ATT-01",
+   "featureName": "Punch in and out from the site",
+   "area": "O-ATT",
+   "areaTitle": "Attendance",
+   "roles": [
+    "S",
+    "T",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Record check-in then check-out once each per day, with the distance from the office.",
+   "accept": "The button reads «تسجيل حضور», then «تسجيل انصراف», then the time and disabled."
+  },
+  {
+   "id": "S-ATT-01.R2",
+   "feature": "S-ATT-01",
+   "featureName": "Punch in and out from the site",
+   "area": "O-ATT",
+   "areaTitle": "Attendance",
+   "roles": [
+    "S",
+    "T",
+    "H"
+   ],
+   "coverage": "uncovered",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Refuse a second check-in, a check-out without a check-in, and a punch with no location.",
+   "accept": "Each case shows its own message and writes nothing."
+  }
+ ]
+}

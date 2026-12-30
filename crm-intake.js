@@ -1339,7 +1339,7 @@
     };
     /* O-DIST-01.R1: each bucket carries its own count in a [data-t="bucket-count"]
        span rather than only inside the tab's label. */
-    var bucketTabs = [['all', T('الكل'), (unR.count === null ? un.length : unR.count)]].concat(bucketKeys.map(function (k) {
+    var bucketTabs = [['all', T('الكل'), (unR.count === null ? un.length : Math.max(0, unR.count - cooling.length))]].concat(bucketKeys.map(function (k) {
       return [k, bucketName(k), buckets[k].length];
     }));
 

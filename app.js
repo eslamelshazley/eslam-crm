@@ -5514,8 +5514,10 @@ async function drawLeadsAdminCampaign(body) {
     if (!list.length) return toast('مفيش ليدز مختارة', true);
     const { data, error } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: to });
     if (error) return toast(error.message, true);
+    const routedN = (data && data.routed) || 0;
+    if (routedN) logHandover('route', null, to, routedN, 'campaign');
     campState.sel = new Set();
-    toast('اتوزّع ' + ((data && data.routed) || 0) + ' ليد');
+    toast('اتوزّع ' + routedN + ' ليد');
     renderOwnerBody();
   };
   const bSel = $('camp-route-sel');
@@ -9852,6 +9854,26 @@ async function invokeAdmin(payload) {
 
 const distState = { sel: new Set(), target: '', rpcOk: undefined, seller: '', bucket: 'all' };
 
+/* O-AUDIT-04.R1: one audit row per handover — who gave, who took, how many, and why. The
+   database's own writer (crm_audit_write) is the one that records it, kind 'distribution',
+   because that is the kind crm-admin's distribution log already reads; nothing wrote one
+   until now. assumption: the reason is the distribution screen's own reason field when it is
+   filled, otherwise the control that made the move (hand over, return to pool), because the
+   rule asks for a reason and the return path has no free-text field. */
+async function logHandover(action, fromId, toId, count, reason) {
+  try {
+    await sb.rpc('crm_audit_write', {
+      p_kind: 'distribution',
+      p_target_table: 'leads',
+      p_target_id: null,
+      p_field: action,
+      p_old: fromId || null,
+      p_new: toId || null,
+      p_meta: { action: action, from: fromId || null, to: toId || null, count: count || 0, reason: reason || '' },
+    });
+  } catch (e) { /* the move stands even if the row did not land */ }
+}
+
 function distRpcMsg(err) {
   const m = (err && err.message) || '';
   if (/Could not find the function|PGRST202|does not exist/i.test(m)) {
@@ -10129,6 +10151,7 @@ async function drawDist(body) {
     const { data, error } = await sb.rpc('crm_return_to_pool', { p_leads: list });
     b.disabled = false; b.textContent = 'رجّع للبول';
     if (error) return toast(distRpcMsg(error), true);
+    logHandover('return', null, null, (data && data.returned) || 0, distState.reason || 'return');
     const n = (data && data.returned) || 0;
     const ready = (data && data.pool_ready) || 0;
     /* O-DIST-02.R2 / LLD-1242: crm_return_to_pool clears the owner, the lock and the
@@ -10162,7 +10185,9 @@ async function drawDist(body) {
     const { data, error } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: to });
     b.disabled = false; b.textContent = 'حوّل';
     if (error) return toast(distRpcMsg(error), true);
-    toast('اتحوّل ' + ((data && data.routed) || 0) + ' ليد');
+    const movedN = (data && data.routed) || 0;
+    if (movedN) logHandover('route', distState.seller || null, to, movedN, distState.reason || 'hand over');
+    toast('اتحوّل ' + movedN + ' ليد');
     distState.sel = new Set();
     await renderOwnerBody();
   });

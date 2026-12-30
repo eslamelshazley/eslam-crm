@@ -365,7 +365,7 @@
       '</div>' +
       '<label class="chk"><input type="checkbox" data-f="active"' + (f.active ? ' checked' : '') + '> ' + T('نشط') + '</label>' +
       '<div class="actions">' +
-        '<button type="button" class="primary small" data-act="save-freelancer">' + T('حفظ') + '</button>' +
+        '<button type="button" class="primary small" data-act="save-freelancer" data-testid="free-save">' + T('حفظ') + '</button>' +
         '<button type="button" class="ghost small" data-act="cancel-freelancer">' + T('إلغاء') + '</button>' +
       '</div>' +
       '<p class="msg" data-out hidden></p>' +

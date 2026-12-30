@@ -5942,6 +5942,13 @@ async function drawLeadsAdminCampaign(body) {
     ${moreRowsHtml('campaign', shown.length)}
   </div>
 
+  <div class="card" data-t="campaign-report">
+    <h2>تقرير الكامبين</h2>
+    <p class="muted">الليدز اللي دخلت من الكامبين ده، واتسلّم منهم كام، ووصلوا لفين.</p>
+    <div class="actions"><button class="primary small" type="button" id="camp-report">اعرض التقرير</button></div>
+    <div id="camp-report-out"></div>
+  </div>
+
   <div class="card">
     <h2>ارفع ليدز الكامبين</h2>
     <p class="muted">سطر لكل ليد: رقم الموبايل، الاسم، المشروع (الاسم والمشروع اختياريين). المكرر والمحظور بيتشالوا لوحدهم.</p>
@@ -5987,6 +5994,23 @@ async function drawLeadsAdminCampaign(body) {
     if (!lid) return toast('اختار الكامبين الأول', true);
     openLabelDist(lid, () => renderOwnerBody());
   });
+  const repBtn = $('camp-report');
+  if (repBtn) repBtn.addEventListener('click', async () => {
+    const lid = $('camp-label') ? $('camp-label').value : '';
+    if (!lid) return toast('اختار الكامبين الأول', true);
+    const outEl = $('camp-report-out');
+    repBtn.disabled = true; repBtn.textContent = 'بيجيب…';
+    /* O-PIPE-05: the campaign's report is crm_campaign_report's, not a count of the rows on
+       screen; the keys below are the ones the function returns */
+    const { data, error } = await sb.rpc('crm_campaign_report', { p_label: lid });
+    repBtn.disabled = false; repBtn.textContent = 'اعرض التقرير';
+    if (error) return toast(error.message, true);
+    const rep = data || {};
+    const LAB = [['leads', 'ليدز'], ['handed_out', 'اتسلّموا'], ['left', 'فاضل'], ['calls', 'مكالمات'],
+      ['answered', 'ردّوا'], ['interested', 'مهتمين'], ['meetings', 'ميتنجات'], ['held', 'ميتنج تم'], ['sales', 'بيعات']];
+    outEl.innerHTML = '<div class="lt-meta">' + LAB.map(([k, t]) => `<span class="tag">${esc(tr(t))}: <b>${esc(String(rep[k] == null ? 0 : rep[k]))}</b></span>`).join(' ') + '</div>';
+  });
+
   const upl = $('camp-up-label');
   if (upl) upl.addEventListener('change', () => { const w = $('camp-up-namewrap'); if (w) w.hidden = upl.value !== '__new'; });
 

@@ -1045,7 +1045,7 @@
       '</div>' +
       (rows ?
         '<div class="reptable-wrap" style="margin-top:10px"><table class="reptable"><thead><tr>' +
-        '<th>' + T('البياع') + '</th><th class="num">' + T('سحبات') + '</th><th class="num">' + T('ليد') + '</th>' +
+        '<th>' + T('البياع') + '</th><th>' + T('الحالة') + '</th><th class="num">' + T('سحبات') + '</th><th class="num">' + T('ليد') + '</th>' +
         '<th class="num">' + T('رد') + '</th><th class="num">' + T('فولو') + '</th><th class="num">' + T('فولو متأخر') + '</th>' +
         '<th class="num">' + T('ميتنج') + '</th><th class="num">' + T('مفتوح في السحبة') + '</th>' +
         '</tr></thead><tbody>' + rows + '</tbody></table></div>' :

@@ -8752,12 +8752,15 @@ async function loadLabelsDist() {
 }
 
 async function openLabelDist(labelId, after) {
-  /* LLD-1161 / O-PIPE-05.R6-R7: routing a label is the owner's and the head of sales'
-     control. A team lead reaching this path is refused before anything is painted or
-     written, in the same err.* family as the split refusal. */
-  if (!isCompanyWide()) { toast(tr('err.split_not_yours'), true); return; }
+  /* S-LABEL-03.R6 and O-PIPE-05.R7: one dialog, two roles. A label's shares belong to a team
+     lead and above; the campaign's mode, priority and caps stay with the head of sales and
+     the owner. A team lead gets the shares and nothing else, and a forced campaign write is
+     refused err.split_not_yours. */
+  const tlOnly = !!(me && me.role_code === 'team_lead');
+  if (!isCompanyWide() && !tlOnly) { toast(tr('err.split_not_yours'), true); return; }
   const T = (x) => (window.crmTr ? window.crmTr(x) : x);
-  const sellers = (ownerState.sellers || []).filter((x) => x.role_code !== 'owner' && x.role_code !== 'head_of_sales' && x.active !== false);
+  const sellers = (ownerState.sellers || []).filter((x) => x.role_code !== 'owner' && x.role_code !== 'head_of_sales' && x.active !== false)
+    .filter((x) => !tlOnly || x.team_lead_id === me.id || x.id === me.id);
   const lbl = (ownerState.labels || []).find((x) => x.id === labelId) || { name: '' };
   const { data: row } = await sb.from('labels').select('id, dist_mode, dist_seller_id, auto').eq('id', labelId).maybeSingle();
   const cur = row || {};
@@ -8775,6 +8778,7 @@ async function openLabelDist(labelId, after) {
   ov.innerHTML = `<div class="pop-card lbl-pop">
       <h3>${T('التوزيع')} — ${esc(lbl.name)}</h3>
       <p class="muted">${T('أي ليد ياخد الليبل ده يتعمل فيه إيه على طول.')}</p>
+      <div id="dist-mode-wrap" ${tlOnly ? 'hidden' : ''}>
       <label for="dist-mode">${T('الوضع')}</label>
       <select id="dist-mode" data-f="route-mode" data-testid="dist-mode">
         <option value="none" ${mode === 'none' ? 'selected' : ''}>${T('مفيش — يفضل من غير سيلز')}</option>
@@ -8782,6 +8786,7 @@ async function openLabelDist(labelId, after) {
         <option value="route" ${mode === 'route' ? 'selected' : ''}>${T('روت بالترتيب — حسب أولويات الليبل')}</option>
         <option value="share" ${mode === 'share' ? 'selected' : ''}>${T('نسب % — يتقسم بين السيلز بالنسبة')}</option>
       </select>
+      </div>
 
       <div id="dist-seller-wrap" ${mode === 'seller' ? '' : 'hidden'}>
         <label for="dist-seller">${T('السيلز')}</label>
@@ -8790,7 +8795,7 @@ async function openLabelDist(labelId, after) {
         </select>
       </div>
 
-      <div id="dist-share-wrap" ${mode === 'share' ? '' : 'hidden'}>
+      <div id="dist-share-wrap" ${(tlOnly || mode === 'share') ? '' : 'hidden'}>
         <p class="muted">${T('حدّد نسبة كل سيلز. المجموع لازم يكون 100%.')}</p>
         <div class="share-list">
           ${sellers.map((x) => {

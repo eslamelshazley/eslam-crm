@@ -1,0 +1,109 @@
+/* Leads CRM service worker.
+   القاعدة: index.html عمره ما يتقدم من الكاش وهو فيه نت.
+   الكاش متسمّى بالبيلد، وأي بيلد جديد بيمسح القديم. */
+const BUILD = '20261230-0611';
+const CACHE = 'crm-' + BUILD;
+const SHELL = [
+  './index.html',
+  './styles.css',
+  './i18n.js',
+  './app.js',
+  './config.js',
+  './vendor-supabase.js',
+  './vendor-leaflet.js',
+  './vendor-leaflet.css',
+  './vendor-xlsx.js',
+  './bg-gold.png',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data === 'skip-waiting') self.skipWaiting();
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; /* سوبابيز وخلافه: نت وخلاص */
+
+  const isDoc = req.mode === 'navigate' || url.pathname === '/' ||
+    url.pathname.endsWith('/index.html');
+
+  if (isDoc) {
+    /* نت الأول دايماً. لو النت قطع، آخر نسخة اتخزنت. */
+    e.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((r) => {
+          if (r && r.ok) {
+            const cp = r.clone();
+            caches.open(CACHE).then((c) => c.put('./index.html', cp));
+          }
+          return r;
+        })
+        .catch(() => caches.match('./index.html').then((hit) => hit || Response.error()))
+    );
+    return;
+  }
+
+  /* الملفات الثابتة متسمّاة بالبيلد في ?v=، فالكاش آمن */
+  e.respondWith(
+    caches.match(req).then((hit) => hit || fetch(req).then((r) => {
+      if (r && r.ok) {
+        const cp = r.clone();
+        caches.open(CACHE).then((c) => c.put(req, cp));
+      }
+      return r;
+    }))
+  );
+});
+
+/* ===== 0575: البوش ===== */
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = {}; }
+  const title = d.title || 'Leads CRM';
+  const opts = {
+    body: d.body || '',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    tag: d.tag || 'crm',
+    renotify: false,
+    data: { url: d.url || './index.html' }
+  };
+  e.waitUntil(self.registration.showNotification(title, opts));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || './index.html';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ws) => {
+      for (const w of ws) {
+        if (w.url.indexOf(self.location.origin) === 0) {
+          w.focus();
+          if (w.navigate) return w.navigate(url);
+          return;
+        }
+      }
+      return self.clients.openWindow(url);
+    })
+  );
+});

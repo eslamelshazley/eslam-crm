@@ -497,7 +497,18 @@
       pool: poolCount, calls: callsWeek, qualified: Object.keys(qualifiedLeads).length, meetings: meetingsWeek,
       openBatches: openBatches, owned: ownedLeads, newest: newestR.data || [], rollup: rollup, teams: teams,
       poolWait: { count: poolLeads.length, oldest: Math.round(oldest * 10) / 10, neverPulled: neverPulled, neverCalled: neverCalled },
-      exceptions: { late: lateRows, silent: silent, pastMeetings: pastMeetings.length, longOpen: longOpen.length, lockHours: lockHours }
+      exceptions: {
+        late: lateRows, silent: silent, pastMeetings: pastMeetings.length, longOpen: longOpen.length, lockHours: lockHours,
+        /* O-OVER-03.R1: five cases, each opening its rows. The two that used to
+           be a count only are read here as rows, from the same query that
+           already counted them. */
+        pastMeetingRows: pastMeetings.slice(0, 15).map(function (m) {
+          return [m.lead_id ? String(m.lead_id).slice(0, 8) : '—', sellerName(m.seller_id), dt(m.scheduled_at)];
+        }),
+        longOpenRows: longOpen.slice(0, 15).map(function (b) {
+          return [String(b.id).slice(0, 8), sellerName(b.seller_id), b.size === null || b.size === undefined ? '—' : b.size, dt(b.opened_at)];
+        })
+      }
     };
   };
 

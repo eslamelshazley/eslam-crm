@@ -8971,8 +8971,8 @@ async function drawLabels(body, refresh) {
         <label for="rt-label">${T('الليبل')}</label>
         <select id="rt-label">${ownerState.labels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
         <div class="row">
-          <div><label for="rt-priority">${T('الأولوية (1 أعلى)')}</label><input id="rt-priority" type="number" min="1" value="1"></div>
-          <div><label for="rt-cap">${T('سقف يومي')}</label><input id="rt-cap" type="number" min="1" placeholder="${T('اختياري')}"></div>
+          <div><label for="rt-priority">${T('الأولوية (1 أعلى)')}</label><input id="rt-priority" data-f="route-priority" type="number" min="1" value="1"></div>
+          <div><label for="rt-cap">${T('سقف يومي')}</label><input id="rt-cap" data-f="route-cap" type="number" min="1" placeholder="${T('اختياري')}"></div>
         </div>
         <button class="primary" id="rt-add">${T('حفظ')}</button>
       </div>

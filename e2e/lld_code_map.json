@@ -1,46 +1,17 @@
 {
  "generated": "2026-12-30",
- "build": "20261230-0679",
- "method": "every LLD id in LLD-INDEX.md appears at least once. One row is one file implementing one section; the same id may appear in several files and the id takes the best status among its rows. An id no map claimed is present with status missing and a gap that says whether it is a document section, a container heading, or simply unclaimed. A missing row carries no line range when there is nothing to point at.",
+ "build": "20261230-0680",
+ "method": "every LLD id in LLD-INDEX.md appears at least once. One row is one file implementing one section; the same id may appear in several files and the id takes the best status among its rows. An id no file claimed is present with status missing and a gap that says whether it is a document section, a container heading, or simply unclaimed. A missing row carries no line range when there is nothing to point at.",
  "notes": [
   "The repository has no supabase/migrations: the SQL lives in migrations/*.sql (0082 to 0118) and sql/*.sql (53 to 59), and nothing before 0082 is in the repo at all, so a live table often has no DDL to cite."
  ],
  "counts": {
-  "ids": 143,
+  "ids": 139,
   "mapped": 104,
   "covered": 19,
   "partial": 73,
-  "missing": 51,
-  "rows": 215,
-  "gaps_by_file": {
-   "crm-admin.js": 21,
-   "app.js": 18,
-   "crm-intake.js": 17,
-   "no code claimed": 15,
-   "container heading: its sub-sections carry the code": 13,
-   "crm-people.js": 13,
-   "migrations": 12,
-   "document section: no code by design": 11,
-   "crm-deals.js": 5,
-   "crm-report.js": 5,
-   "migrations/0093_freelancers.sql": 3,
-   "migrations/0106_save_internal_flag.sql": 3,
-   "migrations/0090_policy_rewrite.sql": 3,
-   "migrations/0091_policy_rewrite_rest.sql": 3,
-   "index.html": 3,
-   "migrations/0094_sales.sql": 2,
-   "migrations/README.md": 2,
-   "migrations/0092_lead_attribution.sql": 2,
-   "migrations/0100_sale_closes_lead.sql": 2,
-   "migrations/0115_reporting_tables.sql": 2,
-   "sql/57_security_fixes.sql": 2,
-   "sql/56_revoke_public_execute.sql": 2,
-   "migrations/0104b_pool_clock_cooling.sql": 1,
-   "migrations/0105_pull_open_batch_link.sql": 1,
-   "migrations/0111_backup_jobs.sql": 1,
-   "migrations/0113_freelancer_payout_reversal.sql": 1,
-   "sql/59_team_scope_and_suppression.sql": 1
-  },
+  "missing": 47,
+  "rows": 212,
   "gaps_grouped": {
    "migrations/*.sql": 38,
    "crm-admin.js": 21,
@@ -49,7 +20,7 @@
    "no code claimed": 15,
    "container heading: its sub-sections carry the code": 13,
    "crm-people.js": 13,
-   "document section: no code by design": 11,
+   "document section: no code by design": 8,
    "sql/*.sql": 5,
    "crm-deals.js": 5,
    "crm-report.js": 5,
@@ -94,12 +65,12 @@
    "gap": "container heading: its sub-sections carry the code"
   },
   {
-   "lld_id": "LLD-005",
+   "lld_id": "LLD-004",
    "status": "partial",
    "file": "migrations/0094_sales.sql",
    "symbol": "sales",
    "lines": "25-25",
-   "evidence": "creates sales with a uuid primary key and gen_random_uuid(), the convention this section states",
+   "evidence": "folded from LLD-005: creates sales with a uuid primary key and gen_random_uuid(), the convention this section states",
    "gap": "the conventions govern every table; the ones that predate 0082 are not in the repo, so this cites one table that follows them"
   },
   {
@@ -1939,25 +1910,7 @@
    "gap": "container heading: its sub-sections carry the code"
   },
   {
-   "lld_id": "LLD-138",
-   "status": "missing",
-   "file": "",
-   "symbol": "",
-   "lines": "",
-   "evidence": "",
-   "gap": "document section: no code by design"
-  },
-  {
    "lld_id": "LLD-139",
-   "status": "missing",
-   "file": "",
-   "symbol": "",
-   "lines": "",
-   "evidence": "",
-   "gap": "document section: no code by design"
-  },
-  {
-   "lld_id": "LLD-140",
    "status": "missing",
    "file": "",
    "symbol": "",
@@ -1982,15 +1935,15 @@
    "lines": "",
    "evidence": "",
    "gap": "document section: no code by design"
-  },
-  {
-   "lld_id": "LLD-143",
-   "status": "missing",
-   "file": "",
-   "symbol": "",
-   "lines": "",
-   "evidence": "",
-   "gap": "document section: no code by design"
   }
- ]
+ ],
+ "retired": {
+  "ids": [
+   "LLD-005",
+   "LLD-138",
+   "LLD-140",
+   "LLD-143"
+  ],
+  "note": "folded into their host sections; the ids are retired and never reused. HLD ids were retired in the same pass: HLD-003, HLD-004, HLD-022, HLD-068, HLD-069."
+ }
 }

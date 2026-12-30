@@ -8866,13 +8866,22 @@ async function drawOverview(body) {
       <div><b>${qualified.count ?? 0}</b><span>متأهل</span></div>
       <div><b>${meetings.count ?? 0}</b><span>ميتنج آخر 7 أيام</span></div>
     </div>
-    <div class="card" style="margin-top:14px">
+    <div class="card" data-t="newest-leads" style="margin-top:14px">
       <h2>آخر الليدز الداخلة</h2>
       <ul class="plain">
-        ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
+        ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span> <button class="ghost small" type="button" data-open-data="${esc(l.id)}">${esc(tr('افتح في البيانات'))}</button></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
       </ul>
     </div>
   </div>`;
+  /* O-OVER-01.R2: the row is a way into the data screen, and it lands on that lead: the
+     phone goes into the search box the data screen always shows. */
+  body.querySelectorAll('[data-open-data]').forEach((b) => b.addEventListener('click', async () => {
+    const l = (recent.data || []).find((x) => String(x.id) === String(b.dataset.openData));
+    dataState.q = l && l.phone_e164 ? l.phone_e164 : '';
+    dataState.page = 0;
+    ownerState.tab = 'data';
+    await renderOwnerBody();
+  }));
 }
 
 /* ---------- توزيع الليبل ---------- */

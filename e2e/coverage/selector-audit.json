@@ -1,10 +1,10 @@
 {
   "app": "/workspace/crm",
   "app_files": 19,
-  "ids": 499,
-  "testids": 210,
+  "ids": 498,
+  "testids": 229,
   "classes": 513,
-  "checked": 4558,
+  "checked": 4546,
   "misses": [
     {
       "file": "helpers.ts",
@@ -55,12 +55,6 @@
       "missing": "id lead-search-count"
     },
     {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 19,
-      "selector": "[data-att-last=\\\"1\\\"]",
-      "missing": "attr data-att-last=\\1\\"
-    },
-    {
       "file": "req/gen/o-audit.spec.ts",
       "line": 97,
       "selector": "[data-testid=account-log]",
@@ -95,18 +89,6 @@
       "line": 233,
       "selector": "hook not in the build: [data-testid=dist-log]",
       "missing": "testid dist-log"
-    },
-    {
-      "file": "req/gen/o-dist.spec.ts",
-      "line": 19,
-      "selector": "[data-testid=dist-bucket]",
-      "missing": "testid dist-bucket"
-    },
-    {
-      "file": "req/gen/o-dist.spec.ts",
-      "line": 23,
-      "selector": "hook not in the build: [data-testid=dist-bucket]",
-      "missing": "testid dist-bucket"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -755,18 +737,6 @@
       "line": 222,
       "selector": "hook not in the build: [data-testid=bcast-people]",
       "missing": "testid bcast-people"
-    },
-    {
-      "file": "req/gen/s-cal.spec.ts",
-      "line": 20,
-      "selector": "[data-testid=cal-dot]",
-      "missing": "testid cal-dot"
-    },
-    {
-      "file": "req/gen/s-cal.spec.ts",
-      "line": 24,
-      "selector": "hook not in the build: [data-testid=cal-dot]",
-      "missing": "testid cal-dot"
     },
     {
       "file": "req/gen/s-cal.spec.ts",

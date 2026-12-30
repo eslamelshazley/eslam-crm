@@ -20,7 +20,7 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-bucket]",
+  "skip": "named query not in the hook layer: dist_buckets",
   "setup": null
  },
  {
@@ -31,7 +31,7 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-bucket]",
+  "skip": "the hook names no boundary value for O-DIST-01.R1",
   "setup": null
  },
  {
@@ -42,7 +42,7 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-bucket]",
+  "skip": "the hook names no refusal path for O-DIST-01.R1",
   "setup": null
  },
  {
@@ -53,7 +53,7 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-bucket]",
+  "skip": "named query not in the hook layer: dist_buckets",
   "setup": null
  },
  {
@@ -64,7 +64,7 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-bucket]",
+  "skip": "the hook names no second role for O-DIST-01.R1",
   "setup": null
  },
  {
@@ -75,7 +75,7 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-bucket]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-01.R1",
   "setup": null
  },
  {

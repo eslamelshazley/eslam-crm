@@ -74,5 +74,6 @@
  "[data-testid=cal-month]": "[data-view=month]",
  "[data-testid=att-row]": ".att-table tbody tr",
  "[data-testid=set-work-hours]": "#att-save",
- "[data-testid=hist-batch]": "[data-testid=hist-group]"
+ "[data-testid=hist-batch]": "[data-testid=hist-group]",
+ "[data-testid=att-last]": "[data-att-last=\"1\"]"
 }

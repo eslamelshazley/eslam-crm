@@ -16,66 +16,66 @@ const ROWS = [
   "code": "O-ATT-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=att-last]"
+   "[data-att-last=\"1\"]"
   ],
   "call": "`drawAttendance()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-last]",
+  "skip": "named query not in the hook layer: last_punch",
   "setup": null
  },
  {
   "code": "O-ATT-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=att-last]"
+   "[data-att-last=\"1\"]"
   ],
   "call": "`drawAttendance()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-last]",
+  "skip": "the hook names no boundary value for O-ATT-01.R2",
   "setup": null
  },
  {
   "code": "O-ATT-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=att-last]"
+   "[data-att-last=\"1\"]"
   ],
   "call": "`drawAttendance()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-last]",
+  "skip": "the hook names no refusal path for O-ATT-01.R2",
   "setup": null
  },
  {
   "code": "O-ATT-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=att-last]"
+   "[data-att-last=\"1\"]"
   ],
   "call": "`drawAttendance()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-last]",
+  "skip": "named query not in the hook layer: last_punch",
   "setup": null
  },
  {
   "code": "O-ATT-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=att-last]"
+   "[data-att-last=\"1\"]"
   ],
   "call": "`drawAttendance()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-last]",
+  "skip": "the hook names no second role for O-ATT-01.R2",
   "setup": null
  },
  {
   "code": "O-ATT-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=att-last]"
+   "[data-att-last=\"1\"]"
   ],
   "call": "`drawAttendance()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=att-last]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-ATT-01.R2",
   "setup": null
  },
  {

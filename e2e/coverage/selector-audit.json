@@ -4,7 +4,7 @@
   "ids": 499,
   "testids": 210,
   "classes": 513,
-  "checked": 4564,
+  "checked": 4558,
   "misses": [
     {
       "file": "helpers.ts",
@@ -57,14 +57,8 @@
     {
       "file": "req/gen/o-att.spec.ts",
       "line": 19,
-      "selector": "[data-testid=att-last]",
-      "missing": "testid att-last"
-    },
-    {
-      "file": "req/gen/o-att.spec.ts",
-      "line": 23,
-      "selector": "hook not in the build: [data-testid=att-last]",
-      "missing": "testid att-last"
+      "selector": "[data-att-last=\\\"1\\\"]",
+      "missing": "attr data-att-last=\\1\\"
     },
     {
       "file": "req/gen/o-audit.spec.ts",

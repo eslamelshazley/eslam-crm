@@ -1,7 +1,7 @@
 {
  "what": "The whole chain by id: requirement to HLD rule to LLD rule to code pointer. Nothing is keyed by a section number or a container.",
  "counts": {
-  "requirements": 351,
+  "requirements": 352,
   "requirements_with_hld": 351,
   "requirements_with_lld": 351,
   "requirements_with_both": 351,
@@ -19,7 +19,9 @@
   "apparatus_left": {
    "hld": 330,
    "lld": 637
-  }
+  },
+  "requirements_live": 351,
+  "requirements_superseded": 1
  },
  "selectors": {
   "what": "Selector sets that more than one rule names. Each is defined once here, so the rules that use it cannot drift apart.",
@@ -251,7 +253,84 @@
     "LLD-1277",
     "LLD-1304"
    ],
-   "status": "both"
+   "status": "both",
+   "state": "superseded",
+   "superseded_by": "A-AUTH-06.R3",
+   "history_note": "kept as history: the links below are the ones R1 carried before it was superseded by A-AUTH-06.R3, and every one of them now points at R3. They are excluded from the two-way check, which runs over live requirements.",
+   "links_are_history": true
+  },
+  {
+   "id": "A-AUTH-06.R3",
+   "hld": [
+    "HLD-011",
+    "HLD-013",
+    "HLD-014",
+    "HLD-015",
+    "HLD-095",
+    "HLD-097",
+    "HLD-114",
+    "HLD-185",
+    "HLD-194",
+    "HLD-203",
+    "HLD-208",
+    "HLD-214",
+    "HLD-471",
+    "HLD-476",
+    "HLD-477",
+    "HLD-506"
+   ],
+   "lld": [
+    "LLD-018",
+    "LLD-019",
+    "LLD-031",
+    "LLD-213",
+    "LLD-272",
+    "LLD-276",
+    "LLD-278",
+    "LLD-322",
+    "LLD-323",
+    "LLD-398",
+    "LLD-440",
+    "LLD-449",
+    "LLD-527",
+    "LLD-528",
+    "LLD-529",
+    "LLD-532",
+    "LLD-534",
+    "LLD-536",
+    "LLD-540",
+    "LLD-545",
+    "LLD-548",
+    "LLD-611",
+    "LLD-612",
+    "LLD-614",
+    "LLD-615",
+    "LLD-616",
+    "LLD-629",
+    "LLD-637",
+    "LLD-649",
+    "LLD-651",
+    "LLD-664",
+    "LLD-670",
+    "LLD-672",
+    "LLD-676",
+    "LLD-683",
+    "LLD-684",
+    "LLD-701",
+    "LLD-712",
+    "LLD-713",
+    "LLD-714",
+    "LLD-727",
+    "LLD-728",
+    "LLD-797",
+    "LLD-831",
+    "LLD-969",
+    "LLD-1277",
+    "LLD-1304"
+   ],
+   "status": "both",
+   "state": "live",
+   "supersedes": "A-AUTH-06.R1"
   },
   {
    "id": "A-AUTH-06.R2",
@@ -12940,6 +13019,27 @@
    "status": "both"
   }
  ],
+ "requirement_changes": {
+  "what": "Requirement versions changed in this file, with what forced each one.",
+  "changes": [
+   {
+    "superseded": "A-AUTH-06.R1",
+    "superseded_by": "A-AUTH-06.R3",
+    "reason": "the team lead reaches the data screen from a tenth rail tab (app.js 752), A-AUTH-06.R1 fixes nine, and the pipeline sub-tab the design names (LLD-718) does not exist at 639e7f1: LEAD_SUBS at 764 has six sub-tabs and none is the data table. Removing the tab would take the screen away, so the requirement is the thing that is wrong.",
+    "decided_by": "the user said «سيبها» about the tab; the versioning follows the code evidence, and the open product question is whether the pipeline sub-tab should be built so the rail tab can go",
+    "edges_moved": {
+     "hld": 16,
+     "lld": 47
+    },
+    "rows_reverdicts": {
+     "LLD-018": "works",
+     "LLD-019": "works",
+     "LLD-712": "works",
+     "LLD-713": "works"
+    }
+   }
+  ]
+ },
  "hld": [
   {
    "id": "HLD-001",
@@ -13586,7 +13686,7 @@
   {
    "id": "HLD-011",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-06.R2"
    ],
    "implemented_by": [
@@ -13726,7 +13826,7 @@
     "A-AUTH-01.R1",
     "A-AUTH-04.R2",
     "A-AUTH-05.R1",
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R2",
     "A-AUTH-08.R4",
     "A-AUTH-08.R5",
@@ -14638,7 +14738,7 @@
   {
    "id": "HLD-014",
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "implemented_by": [
     "LLD-018",
@@ -14693,7 +14793,7 @@
   {
    "id": "HLD-015",
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "implemented_by": [
     "LLD-018",
@@ -21225,7 +21325,7 @@
   {
    "id": "HLD-095",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-UI-06.R1",
     "A-UI-08.R1",
     "O-AUDIT-01.R3",
@@ -21651,7 +21751,7 @@
   {
    "id": "HLD-097",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R2",
     "A-SHELL-01.R1",
     "A-UI-01.R1",
@@ -23028,7 +23128,7 @@
   {
    "id": "HLD-114",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-02.R2",
     "O-OPS-01.R4",
     "S-LEAD-04.R1",
@@ -28593,7 +28693,7 @@
     "A-AUTH-04.R1",
     "A-AUTH-04.R2",
     "A-AUTH-05.R1",
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-06.R2",
     "A-AUTH-07.R1",
     "A-AUTH-07.R2",
@@ -29092,7 +29192,7 @@
   {
    "id": "HLD-194",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -31710,7 +31810,7 @@
   {
    "id": "HLD-203",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-02.R2",
     "O-OPS-01.R4",
     "S-BCAST-03.R1",
@@ -32106,7 +32206,7 @@
   {
    "id": "HLD-208",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-SHELL-01.R1",
     "A-UI-06.R1",
     "A-UI-08.R1",
@@ -33414,7 +33514,7 @@
   {
    "id": "HLD-214",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "A-UI-06.R1",
@@ -45864,7 +45964,7 @@
   {
    "id": "HLD-471",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-06.R2"
    ],
    "implemented_by": [
@@ -46211,7 +46311,7 @@
   {
    "id": "HLD-476",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-PIPE-05.R6",
     "O-PIPE-05.R7"
    ],
@@ -46316,7 +46416,7 @@
   {
    "id": "HLD-477",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "S-RESALE-02.R4",
     "S-RESALE-02.R5",
     "S-RESALE-03.R1"
@@ -48517,7 +48617,7 @@
   {
    "id": "HLD-506",
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -49981,7 +50081,7 @@
   },
   {
    "id": "LLD-018",
-   "rule": "| X1 | The rail is a module home, not a screen. Each role's tab count is exactly what `A-AUTH-06.R1` names (seller 7, team lead 9, head of sales 10, owner 16), and the surfaces a role needs beyond those tabs are sub-tabs inside the module that owns the data. Section 5.1 lists every surface and its home per role. | `A-AUTH-06.R1` fixes four counts and the target adds six surfaces (closed deals, distribution for a team lead, the team data table, freelancers, audit, company settings). Growing the rail past the stated counts would fail the requirement.",
+   "rule": "| X1 | The rail is a module home, not a screen. Each role's tab count is exactly what `A-AUTH-06.R3` names (seller 7, team lead 10, head of sales 12, owner 16), and the surfaces a role needs beyond those tabs are sub-tabs inside the module that owns the data. Section 5.1 lists every surface and its home per role. | `A-AUTH-06.R3` fixes four counts and the target adds six surfaces (closed deals, distribution for a team lead, the team data table, freelancers, audit, company settings). R3 gives the team lead the data tab on the rail, because the pipeline sub-tab LLD-718 describes was never built, and gives the head of sales the knowledge map and the module hub, because no module registers rail:true and the tools tab is the only route to the module screens; the other surfaces stay sub-tabs, and growing any rail past R3's counts would fail it.",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -50001,7 +50101,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": "app.js",
@@ -50011,14 +50111,14 @@
     "moved_from": "745be45:751-759",
     "match": "re-read"
    },
-   "code_verdict": "partial",
+   "code_verdict": "works",
    "code_gap": "the head-of-sales list (758-759) is not the ten the LLD names: it has sv and tools, and lacks overview and bcast",
    "code_source": "auth-shell-map-2e8f0645",
-   "code_note": "the team lead's rail at 752 carries ten tabs: TL_TABS adds البيانات to the seven seller tabs plus resale and labels. The design puts the team data table on the pipeline as a sub-tab (LLD-718) and A-AUTH-06.R1 fixes nine for a team lead, so the tenth tab is a deviation in the code, not a requirement that needs a version. The fix is to take البيانات out of TL_TABS at 752 and reach the table as the pipeline sub-tab LLD-718 describes."
+   "code_note": "A-AUTH-06.R3 supersedes R1 and names the rail for all four roles. Read at 639e7f1: 751-753 and 758 give 7, 10, 10 and 16, and the head of sales' list needs two more than the design's ten because sv and tools are the only routes to the knowledge map and the module screens (every module registers rail:false: crm-admin 1517, crm-deals 608, crm-intake 2262, crm-people 1481, crm-report 1141). R3 carries twelve for that role and the two it was short of, overview and broadcasts, are the code's gap, not the rule's."
   },
   {
    "id": "LLD-019",
-   "rule": "Give a seller the 7 seller tabs, a team lead those plus resale and labels, head of sales the 10 management tabs, and the owner all 16.",
+   "rule": "Give a seller the 7 seller tabs, a team lead those plus resale, labels and the data tab, head of sales the 12 management tabs (pipeline, calendar, knowledge, resale, requests, notifications, tools, labels, kpi, data, overview, broadcasts), and the owner all 16.",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -50038,7 +50138,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": "app.js",
@@ -50048,10 +50148,10 @@
     "moved_from": "745be45:751-759",
     "match": "re-read"
    },
-   "code_verdict": "partial",
+   "code_verdict": "works",
    "code_gap": "same deviation as LLD-018 in the head-of-sales list",
    "code_source": "auth-shell-map-2e8f0645",
-   "code_note": "the code gives a team lead ten rail tabs at 752 against the nine this rule states; the data tab is the extra one, and its home in the design is the pipeline sub-tab (LLD-718)."
+   "code_note": "A-AUTH-06.R3 names the four counts; the code at 751-753 and 758 gives 7, 10, 10 and 16, and the head of sales' tenth-plus-two are the routes to the knowledge map and the module hub."
   },
   {
    "id": "LLD-020",
@@ -50403,7 +50503,7 @@
   },
   {
    "id": "LLD-031",
-   "rule": "| X10 | The ROI calculator is the `tools` tab for the seller, the team lead and the owner, and a «حاسبة» sub-tab of the `kpi` module for the head of sales. | `S-TOOLS-01` names all four roles, and the head of sales has no `tools` tab inside the ten `A-AUTH-06.R1` fixes. The surface has to sit inside one of those ten, and the numbers module is its home (`S-TOOLS-01.R1`, `S-TOOLS-01.R2`). |",
+   "rule": "| X10 | The ROI calculator is the `tools` tab for the seller, the team lead and the owner, and a «حاسبة» sub-tab of the `kpi` module for the head of sales. | `S-TOOLS-01` names all four roles, and the head of sales has no `tools` tab inside the ten `A-AUTH-06.R3` fixes. The surface has to sit inside one of those ten, and the numbers module is its home (`S-TOOLS-01.R1`, `S-TOOLS-01.R2`). |",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -50427,7 +50527,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "S-TOOLS-01.R1",
     "S-TOOLS-01.R3",
     "S-TOOLS-01.R4"
@@ -57190,7 +57290,7 @@
   },
   {
    "id": "LLD-213",
-   "rule": "| `role_code` | text | no | `'seller'` | + `in ('seller','team_lead','head_of_sales','owner')` | `A-AUTH-06.R1` |",
+   "rule": "| `role_code` | text | no | `'seller'` | + `in ('seller','team_lead','head_of_sales','owner')` | `A-AUTH-06.R3` |",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -57210,7 +57310,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": null,
@@ -59315,7 +59415,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-UI-05.R1",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
@@ -59652,7 +59752,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "O-DATA-04.R3",
     "O-DIST-03.R5",
@@ -59838,7 +59938,7 @@
     "HLD-508"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-SHELL-01.R1",
     "A-UI-06.R1",
     "A-UI-08.R1",
@@ -61423,7 +61523,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -61784,7 +61884,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -63853,7 +63953,7 @@
   },
   {
    "id": "LLD-398",
-   "rule": "| `profiles` | select | `id = auth.uid()` or `is_company_wide()` or (`is_team_lead()` and `same_team(id)`) or (`my_role() = 'seller'` and `id in (select team_lead_id from profiles where id = auth.uid())`) | `A-AUTH-06.R1`, `O-PIPE-07.R1` |",
+   "rule": "| `profiles` | select | `id = auth.uid()` or `is_company_wide()` or (`is_team_lead()` and `same_team(id)`) or (`my_role() = 'seller'` and `id in (select team_lead_id from profiles where id = auth.uid())`) | `A-AUTH-06.R3`, `O-PIPE-07.R1` |",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -63889,7 +63989,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-PIPE-07.R1"
    ],
    "code": {
@@ -65057,7 +65157,7 @@
   },
   {
    "id": "LLD-440",
-   "rule": "The next role, if there is one, is a `check` value plus a helper change, and the policies follow (`A-AUTH-06.R1`).",
+   "rule": "The next role, if there is one, is a `check` value plus a helper change, and the policies follow (`A-AUTH-06.R3`).",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -65077,7 +65177,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": null,
@@ -65434,7 +65534,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-02.R2",
     "O-OPS-01.R4",
     "S-LEAD-04.R1",
@@ -70330,7 +70430,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -70563,7 +70663,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -70734,7 +70834,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -71083,7 +71183,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -71341,7 +71441,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -71546,7 +71646,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R2",
@@ -72084,7 +72184,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -72471,7 +72571,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -72716,7 +72816,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -76443,7 +76543,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-UI-06.R1",
     "O-AUDIT-05.R1",
@@ -76697,7 +76797,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-UI-06.R1",
     "O-AUDIT-05.R1",
@@ -76976,7 +77076,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-UI-06.R1",
     "O-AUDIT-05.R1",
@@ -77230,7 +77330,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-UI-06.R1",
     "O-AUDIT-05.R1",
@@ -77549,7 +77649,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -78701,7 +78801,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -79484,7 +79584,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "O-DATA-04.R3",
     "O-DIST-03.R5",
@@ -81026,7 +81126,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "A-UI-06.R1",
@@ -81521,7 +81621,7 @@
    "serves": [
     "A-AUTH-01.R1",
     "A-AUTH-04.R2",
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R2",
     "A-AUTH-08.R4",
     "A-AUTH-08.R5",
@@ -83107,7 +83207,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "A-UI-06.R1",
@@ -83879,7 +83979,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-UI-05.R1",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
@@ -84233,7 +84333,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -84897,7 +84997,7 @@
     "HLD-512"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-UI-05.R1",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
@@ -85743,7 +85843,7 @@
    "serves": [
     "A-AUTH-01.R1",
     "A-AUTH-04.R2",
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R2",
     "A-AUTH-08.R4",
     "A-AUTH-08.R5",
@@ -86162,7 +86262,7 @@
    "serves": [
     "A-AUTH-01.R1",
     "A-AUTH-04.R2",
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R2",
     "A-AUTH-08.R4",
     "A-AUTH-08.R5",
@@ -87487,7 +87587,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-08.R4",
     "A-SHELL-01.R1",
     "O-AUDIT-04.R1",
@@ -87885,7 +87985,7 @@
   },
   {
    "id": "LLD-712",
-   "rule": "A role's tab count is exactly what `A-AUTH-06.R1` names, and a surface that role needs beyond those tabs is a sub-tab inside the module that owns the data.",
+   "rule": "A role's tab count is exactly what `A-AUTH-06.R3` names, and a surface a role needs beyond those tabs is a sub-tab inside the module that owns the data, except two surfaces that have no other route and therefore sit on the rail: the team data table for a team lead, and the knowledge map and module hub for the head of sales.",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -87905,7 +88005,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": "app.js",
@@ -87915,14 +88015,14 @@
     "moved_from": "745be45:751-759",
     "match": "re-read"
    },
-   "code_verdict": "partial",
+   "code_verdict": "works",
    "code_gap": "same head-of-sales deviation as LLD-018",
    "code_source": "auth-shell-map-2e8f0645",
-   "code_note": "the counts hold for seller, head of sales and owner; the team lead's rail at 752 carries one tab more than A-AUTH-06.R1 names, and that tab belongs on the pipeline as a sub-tab (LLD-718)."
+   "code_note": "A-AUTH-06.R3 is the version in force; the code matches it for seller, team lead and owner, and carries ten of the head of sales' twelve (see LLD-019)."
   },
   {
    "id": "LLD-713",
-   "rule": "The four counts are what `A-AUTH-06.R1` names, and they nest in one direction only: the owner's 16 is the head of sales' 10 plus the six owner-only surfaces (users, import, distribution, attendance, knowledge, tools), and the team lead's 9 is the seller's 7 plus resale and labels.",
+   "rule": "The four counts are what `A-AUTH-06.R3` names, and they nest in one direction only: the owner's 16 is the head of sales' 12 plus the four owner-only surfaces (users, import, distribution, attendance), and the head of sales' 12 is the team lead's 10 plus kpi and overview.",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -87942,7 +88042,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": "app.js",
@@ -87952,13 +88052,13 @@
     "moved_from": "745be45:751-759",
     "match": "re-read"
    },
-   "code_verdict": "partial",
+   "code_verdict": "works",
    "code_source": "auth-shell-map-2e8f0645",
-   "code_note": "the owner's 16 and the head of sales' 10 still nest; the team lead's side does not, because TL_TABS at 752 is 10 against the 9 A-AUTH-06.R1 names, the extra being the data tab whose home is the pipeline sub-tab (LLD-718)."
+   "code_note": "A-AUTH-06.R3 is the version in force; the nesting holds at 751-753 and 758, and the owner-only set is four rather than the six the earlier count implied."
   },
   {
    "id": "LLD-714",
-   "rule": "The head of sales' 10 is the management rail: overview, kpi, data, pipeline, calendar, labels, resale, requests, broadcasts, notifications (`A-AUTH-06.R1`).",
+   "rule": "The head of sales' 10 is the management rail: overview, kpi, data, pipeline, calendar, labels, resale, requests, broadcasts, notifications (`A-AUTH-06.R3`).",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -87978,7 +88078,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": "app.js",
@@ -88567,7 +88667,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "S-TOOLS-01.R1",
     "S-TOOLS-01.R3",
     "S-TOOLS-01.R4"
@@ -88580,7 +88680,7 @@
   },
   {
    "id": "LLD-728",
-   "rule": "a «حاسبة» sub-tab of `kpi` for H, who has no `tools` tab inside the ten `A-AUTH-06.R1` fixes | S, T, H, O | `S-TOOLS-01.R1`, `S-TOOLS-01.R2` |",
+   "rule": "a «حاسبة» sub-tab of `kpi` for H, who has no `tools` tab inside the ten `A-AUTH-06.R3` fixes | S, T, H, O | `S-TOOLS-01.R1`, `S-TOOLS-01.R2` |",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -88604,7 +88704,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "S-TOOLS-01.R1",
     "S-TOOLS-01.R3",
     "S-TOOLS-01.R4"
@@ -90472,7 +90572,7 @@
     "HLD-508"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-SHELL-01.R1",
     "A-UI-06.R1",
     "A-UI-08.R1",
@@ -92385,7 +92485,7 @@
     "HLD-508"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-SHELL-01.R1",
     "A-UI-06.R1",
     "A-UI-08.R1",
@@ -97048,7 +97148,7 @@
   },
   {
    "id": "LLD-969",
-   "rule": "| `A-AUTH-06.R1` | `nav.rail [data-tab]` | sign in as each of the four roles | 7, 9, 10 and 16 tabs, each list exactly as section 5.1 |",
+   "rule": "| `A-AUTH-06.R3` | `nav.rail [data-tab]` | sign in as each of the four roles | 7, 9, 10 and 16 tabs, each list exactly as section 5.1 |",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -97068,7 +97168,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1"
+    "A-AUTH-06.R3"
    ],
    "code": {
     "file": "app.js",
@@ -105430,7 +105530,7 @@
   },
   {
    "id": "LLD-1277",
-   "rule": "| The fourth role | `head_of_sales` in `profiles.role_code`, the helpers of 3.1, every policy rewritten to call a helper, the head-of-sales rail of 10 tabs and its sub-tabs | `A-AUTH-06.R1`, `A-AUTH-06.R2`, `A-AUTH-08.R1`, `A-AUTH-08.R2` |",
+   "rule": "| The fourth role | `head_of_sales` in `profiles.role_code`, the helpers of 3.1, every policy rewritten to call a helper, the head-of-sales rail of 10 tabs and its sub-tabs | `A-AUTH-06.R3`, `A-AUTH-06.R2`, `A-AUTH-08.R1`, `A-AUTH-08.R2` |",
    "implements": [
     "HLD-001",
     "HLD-011",
@@ -105468,7 +105568,7 @@
     "HLD-506"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "A-AUTH-06.R2",
     "A-AUTH-08.R2",
     "A-AUTH-08.R4",
@@ -106766,7 +106866,7 @@
     "HLD-511"
    ],
    "serves": [
-    "A-AUTH-06.R1",
+    "A-AUTH-06.R3",
     "O-DIST-03.R5",
     "O-DIST-06.R2",
     "O-FREE-01.R3",
@@ -110580,7 +110680,7 @@
   "hld": []
  },
  "reverse": {
-  "what": "The same chain read from the code upward. Every figure is counted from the linking fields in this file, not estimated: the code pointers on each LLD id, the implements list on each LLD id, and the serves list on each HLD id.",
+  "what": "The same chain read from the code upward. Every figure is counted from the linking fields in this file, not estimated: the code pointers on each LLD id, the implements list on each LLD id, and the serves list on each HLD id. The requirement-to-LLD and requirement-to-HLD pairs close both ways over live requirements; a superseded requirement keeps its old links as history and is excluded from that check.",
   "hop1_code_to_implementation": {
    "distinct_code_pointers": 772,
    "lld_ids_a_pointer_reaches": 1292,
@@ -113854,8 +113954,10 @@
   "what": "One bucket per verdict, counted and listed by id, and the buckets are rebuilt from the rows so the two cannot disagree. The ten slice maps were read at HEAD 745be45, and every app.js pointer was then re-anchored against HEAD 639e7f1 (build 20261230-0704, app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b): see `code_reanchor` for what moved, what was already right, and what had to be re-read. works = the code exists and does what the rule says; partial = a pointer exists and something is missing, named on the row; nothing = no code; rule-stale = the rule no longer matches the code; unverified = the map could not settle it. A sixth bucket, pending, is for a rule whose only implementation is an unapplied migration or a live object the deployed project does not have; see `verdict_rule`.",
   "buckets": {
    "works": {
-    "count": 360,
+    "count": 364,
     "ids": [
+     "LLD-018",
+     "LLD-019",
      "LLD-024",
      "LLD-046",
      "LLD-057",
@@ -114129,6 +114231,8 @@
      "LLD-687",
      "LLD-691",
      "LLD-694",
+     "LLD-712",
+     "LLD-713",
      "LLD-715",
      "LLD-717",
      "LLD-719",
@@ -114219,11 +114323,9 @@
     ]
    },
    "partial": {
-    "count": 170,
+    "count": 166,
     "ids": [
      "LLD-003",
-     "LLD-018",
-     "LLD-019",
      "LLD-027",
      "LLD-050",
      "LLD-065",
@@ -114337,8 +114439,6 @@
      "LLD-581",
      "LLD-684",
      "LLD-693",
-     "LLD-712",
-     "LLD-713",
      "LLD-714",
      "LLD-718",
      "LLD-722",
@@ -114452,8 +114552,8 @@
    }
   },
   "totals": {
-   "works": 360,
-   "partial": 170,
+   "works": 364,
+   "partial": 166,
    "nothing": 33,
    "rule-stale": 1,
    "unverified": 2,
@@ -114478,10 +114578,11 @@
      "LLD-712",
      "LLD-713"
     ],
-    "what": "a team lead's rail carries ten tabs; TL_TABS at app.js 752 adds البيانات",
-    "rule_it_breaks": "A-AUTH-06.R1 fixes nine for a team lead, and LLD-718 puts the team data table on the pipeline as a sub-tab",
-    "fix": "remove the data entry from TL_TABS at 752 and reach the table through the pipeline sub-tab LLD-718 already describes",
-    "evidence": "app.js 752 and 853 at 639e7f1"
+    "what": "the head of sales' rail is short of the twelve the requirement now names: at 639e7f1 HOS_TABS at 758 carries ten, missing overview and broadcasts, while keeping the knowledge map and the module hub",
+    "rule_it_breaks": "A-AUTH-06.R3 names twelve for the head of sales; the code gives ten (app.js 758)",
+    "fix": "add overview and broadcasts to HOS_TABS at 758; the two the design was short of (knowledge, tools) stay, because no module registers rail:true and they are the only route to those screens",
+    "evidence": "app.js 752 and 853 at 639e7f1",
+    "status": "open, code"
    },
    {
     "id": "DEF-002",

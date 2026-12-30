@@ -40,5 +40,6 @@ Numbering: 82 starts the second run. 68 to 81 and 86 never existed as files, so 
 | 0110 | `0110_settings_log.sql` | live | A trigger on settings and office_points writes one audit_log row per changed field, and crm_settings_log() reads it for the settings-log screen (owner and head of sales). Renumbered from 100, which was already taken. |
 | 0111 | `0111_backup_jobs.sql` | live | The backup_jobs table behind the O-OPS screen (kind, tables, rows, checksum, file, status), with RLS and the owner read policy. Reconstructed from the live catalogue, not the original script; the header says so. |
 | 0112 | `0112_freelancer_money_fixes.sql` | live | Five freelancer money fixes, functions only: the lead's own freelancer as the crm_create_sale fallback, voided sales out of the statement and payout, void inside an unpaid payout detaches and shrinks it and is refused once paid, and a sale cannot move out of its payout's month. |
+| 0113 | `0113_freelancer_payout_reversal.sql` | live | Schema change: adds voided_at/void_reason to freelancer_payouts and a new freelancer_adjustments table. Unpaid payouts can be reversed and their sales released, voiding a sale inside a paid payout records a next-month clawback, and the statement reports overpaid separately. |
 
 All dates are 2026-12-30 (Africa/Cairo). Source md5s are in each file's header.

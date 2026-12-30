@@ -1600,10 +1600,20 @@
       var g = await guardMove(ids, fromSeller);
       if (g.error) return toast(g.error, true);
       pool.disabled = true;
-      /* the design releases through crm_reassign with no target, which is the
-         per-lead crm_release_lead; the live return call is the fallback. */
-      var res = await callFn('crm_reassign', { p_from_seller: fromSeller, p_lead_ids: ids, p_to_seller: null, p_reason: why });
-      if (res.missing || res.error) {
+      /* O-DIST-02.R2 / LLD-799: the return is crm_release_lead, one call per
+         lead, which is the function that clears the owner, restarts the cooling
+         clock and keeps the source. crm_reassign with a null target cannot serve
+         it: crm_claim_leads requires a target profile. The batch return is the
+         fallback for a database without the per-lead function. */
+      var res = { data: { released: 0 } };
+      var missingLead = false;
+      for (var pi = 0; pi < ids.length; pi++) {
+        var one = await callFn('crm_release_lead', { p_lead_id: ids[pi], p_kind: 'pool', p_reason: why || null });
+        if (one.missing) { missingLead = true; break; }
+        if (one.error) { res = one; break; }
+        res.data.released += 1;
+      }
+      if (missingLead) {
         var rr = await sb.rpc('crm_return_to_pool', { p_leads: ids });
         res = rr.error ? { error: rr.error } : { data: rr.data };
       }

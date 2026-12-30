@@ -6219,6 +6219,10 @@ async function drawResale(which, body) {
     else el.innerHTML = html;
   };
   const { units, ints, owners, reqs, dps, error } = await resaleLoad();
+  /* LLD-1122 and LLD-779: the figure is the whole inventory and does not move when the
+     status filter narrows the list, so a filtered view never reads as a smaller inventory. */
+  const { count: unitTotal } = await sb.from('resale_units').select('id', { count: 'exact', head: true });
+  const inventory = (unitTotal === null || unitTotal === undefined) ? units.length : unitTotal;
   if (error) {
     paint(`<div class="card"><p class="msg err">${esc(error.message)}</p></div>`);
     return;
@@ -6254,6 +6258,7 @@ async function drawResale(which, body) {
             ${RESALE_STATUS.map(([v, t]) => `<option value="${v}"${resaleState.status === v ? ' selected' : ''}>${t}</option>`).join('')}
           </select>
         </div>
+        <div class="tag" data-t="count"><b>${inventory}</b> وحدة${resaleState.status === 'all' ? '' : ' · ' + units.length + ' معروضين'}${resaleState.status === 'all' ? '' : ' من ' + inventory}</div>
       </div>
     </div>
 

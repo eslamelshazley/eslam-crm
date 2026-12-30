@@ -3615,7 +3615,7 @@ function redrawLeadLabels(i) {
 }
 
 async function saveLeadLabels(i, wantedIds) {
-  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return false; }
+  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return false; }
   const l = (sellerState.leads || [])[i];
   if (!l) return false;
   const cur = (sellerState.lblsByLead.get(l.id) || []).slice();
@@ -3734,7 +3734,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   const add = e.target.closest ? e.target.closest('[data-lbladd]') : null;
-  if (add) { e.preventDefault(); if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; } openLblPicker(Number(add.dataset.lbladd)); return; }
+  if (add) { e.preventDefault(); if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; } openLblPicker(Number(add.dataset.lbladd)); return; }
   const del = e.target.closest ? e.target.closest('[data-lbldel]') : null;
   if (del) {
     e.preventDefault();

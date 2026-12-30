@@ -1812,6 +1812,12 @@ function drawList() {
         <li class="item"><b>عمولة الفريلانسر</b><span>${esc(money(sale.freelancer_commission || 0))}</span></li>
         <li class="item"><b>الباقي للشركة</b><span>${esc(money(net))}</span></li>
       </ul>
+      ${isCompanyWide() ? `<div class="fld"><label for="sale-split-now-${i}">${esc(tr('نسبة اللي قفل (%)'))}</label>
+        <div class="row">
+          <input id="sale-split-now-${i}" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="${esc(String(sale.split_pct_closing))}">
+          <button class="ghost small" type="button" data-splitsave="${i}" data-sale-id="${sale.id}" data-testid="deal-save">${esc(tr('حفظ النسبة'))}</button>
+        </div>
+        <p class="muted" id="sale-split-out-${i}" hidden></p></div>` : ''}
       ${lead.closed_at ? `<p class="muted" data-t="closed">${esc(tr('الليد مقفول بالبيعة دي'))} · ${esc((sellerState.names.get(lead.closed_by) || '—'))} · ${esc(crmDT(lead.closed_at))}</p>` : ''}
       ${voidable ? `<div class="actions"><button class="ghost small" type="button" data-salevoid="${i}" data-sale-id="${sale.id}" data-testid="deal-void">${esc(tr('الغي البيعة وافتح الليد'))}</button></div>
         <p class="muted" id="salevoid-out-${i}" hidden></p>` : ''}`;
@@ -1861,6 +1867,27 @@ function drawList() {
     const det = $('det-' + i);
     if (det) det.hidden = true;
     setTimeout(() => { try { loadSellerTab(sellerState.tab || 'batch'); } catch (e) { /* ignore */ } }, 600);
+  }));
+
+  el.querySelectorAll('[data-splitsave]').forEach((b) => b.addEventListener('click', async () => {
+    const i = b.dataset.splitsave;
+    const out = $('sale-split-out-' + i);
+    const input = $('sale-split-now-' + i);
+    const pct = Number((input || {}).value);
+    if (!(pct >= 0 && pct <= 100)) {
+      if (out) { out.hidden = false; out.className = 'msg err'; out.textContent = tr('النسبة لازم تكون بين 0 و 100'); }
+      return;
+    }
+    b.disabled = true;
+    const { error } = await sb.rpc('crm_set_sale_split', { p_sale_id: b.dataset.saleId, p_split_pct_closing: pct });
+    b.disabled = false;
+    if (error) {
+      if (out) { out.hidden = false; out.className = 'msg err'; out.textContent = error.message || 'مش عارف أحفظ النسبة'; }
+      return;
+    }
+    toast(tr('النسبة اتحفظت'));
+    const reload = document.querySelector('[data-saleload="' + i + '"]');
+    if (reload) reload.click();
   }));
 
   el.querySelectorAll('[data-salevoid]').forEach((b) => b.addEventListener('click', async () => {

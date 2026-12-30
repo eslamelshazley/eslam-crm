@@ -1,6 +1,10 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "نسبة اللي قفل (%)": "Closing seller share (%)",
+    "حفظ النسبة": "Save the split",
+    "النسبة اتحفظت": "Split saved",
+    "النسبة لازم تكون بين 0 و 100": "The split has to be between 0 and 100",
     "مقفول": "Closed",
     "الليد مقفول بالبيعة دي": "This lead is closed by this sale",
     "الغي البيعة وافتح الليد": "Void the sale and reopen the lead",

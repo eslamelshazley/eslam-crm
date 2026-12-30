@@ -386,6 +386,8 @@ $('login-form').addEventListener('submit', async (e) => {
     msg.hidden = false;
     msg.dataset.code = 'err.login_failed';
     msg.textContent = 'اسم المستخدم أو الباسورد غلط.';
+    /* O-OPS-02.R1: a wrong password is info, never a fault */
+    if (window.CRM_OPS) { try { window.CRM_OPS.fault('login', 'login_failed', { screen: 'login', user: username }, 'info'); } catch (_) {} }
     return;
   }
   $('password').value = '';

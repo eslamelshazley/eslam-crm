@@ -8070,7 +8070,7 @@ async function drawKpi(body) {
   }).join('');
 
   body.innerHTML = `
-    <div class="card" id="screen-kpi">
+    <div class="card">
       <div class="kfilters">
         <select id="kpi-range" data-testid="kpi-range">
           <option value="today" ${range === 'today' ? 'selected' : ''}>النهارده</option>

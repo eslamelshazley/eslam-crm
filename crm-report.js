@@ -695,6 +695,10 @@
 
     var mt = await meetingsAll();
     var meetsOf = new Map();
+    /* LLD-1182: the company screen counts meetings, not leads that have one, so
+       this screen counts them the same way; a lead with two meetings in the
+       period is two on both screens. */
+    var meetsCountOf = new Map();
     mt.rows.forEach(function (m) {
       var sid = m.seller_id;
       if (!sid || !idSet.has(sid)) return;
@@ -703,6 +707,7 @@
       if (untilIso && when > untilIso) return;
       if (!meetsOf.has(sid)) meetsOf.set(sid, new Set());
       meetsOf.get(sid).add(m.lead_id);
+      meetsCountOf.set(sid, (meetsCountOf.get(sid) || 0) + 1);
     });
 
     /* follow-ups now, on time and late, by the lead's current owner */
@@ -761,7 +766,7 @@
         answered: (answeredOf.get(s.id) || new Set()).size,
         follow: onTimeOf.get(s.id) || 0,
         late: lateOf.get(s.id) || 0,
-        meetings: (meetsOf.get(s.id) || new Set()).size,
+        meetings: meetsCountOf.get(s.id) || 0,
         open: openOf.get(s.id) || 0
       };
     });
@@ -1092,7 +1097,7 @@
         '</tr></thead><tbody>' + rows + '</tbody></table></div>' :
         '<p class="repempty" style="margin-top:10px">' + T('مفيش بيانات') + '</p>') +
       '<p class="muted" style="margin-top:8px">' +
-        T('سحبات = السحبات اللي اتفتحت في الفترة. ليد مسحوب = ليدز مختلفة نزلت في سحباته في الفترة. مكالمات، وليدز مختلفة، واتجاوب عليهم، ومتأهل، ومتابعات هي نفس أرقام شاشة أرقام الشركة بنفس التعريف، فالبياع بيقرا واحد في المكانين. فولو جاي = عليه ميعاد متابعة لسه جاي، فولو متأخر = الميعاد عدى. ميتنج = ليدز عليهم ميتنج في الفترة. مفتوح في السحبة = اللي في إيده دلوقتي، مش رقم الفترة.') +
+        T('سحبات = السحبات اللي اتفتحت في الفترة. ليد مسحوب = ليدز مختلفة نزلت في سحباته في الفترة. مكالمات، وليدز مختلفة، واتجاوب عليهم، ومتأهل، ومتابعات هي نفس أرقام شاشة أرقام الشركة بنفس التعريف، فالبياع بيقرا واحد في المكانين. فولو جاي = عليه ميعاد متابعة لسه جاي، فولو متأخر = الميعاد عدى. ميتنج = عدد الميتنجز في الفترة، مش الليدز اللي عليهم ميتنج. مفتوح في السحبة = اللي في إيده دلوقتي، مش رقم الفترة.') +
         ' ' + T('البياع الموقوف لسه بيظهر بأرقام الفترة اللي اشتغلها، وعليه علامة موقوف.') +
       '</p>' +
       (notes.length ? '<p class="muted">' + notes.map(esc).join(' · ') + '</p>' : '') +

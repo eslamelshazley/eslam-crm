@@ -88,3 +88,15 @@ No question is left open now.
 
 1. **The matrix changed for campaign routing, and you confirmed it.** The old matrix gave campaign routing to the owner alone while `O-PIPE-05.R2` gave it to the head of sales and the owner. The matrix now follows the requirement: head of sales and owner.
 2. **`O-OPS-01` still carries the pending cost decision** on the backup plan ($25 a month for Pro). It was pending before this pass and I left it as it stands; it is not one of the four questions you asked me to hold open.
+
+## 7. The private pool is time-limited now
+
+The rule he gave after the review, written as one rule in two parts so the two do not fight:
+
+- **`S-PIPE-15.R1` is the first part: a result decides the tab.** Follow-up, meeting and future interest keep the lead in the seller's private pool; every other result releases it at once; D4 says what that does to the number.
+- **`S-PIPE-22.R1` is the second part: the clock decides how long the tab holds it.** The private pool is every lead a seller holds outside the general pool, whether he added it, a result kept it or it was handed to him. The clock starts when the lead enters and restarts on activity; when the period passes with nothing happening the lead returns to the general pool unowned and flagged, and the first seller who pulls it takes it. No tab is exempt, future interest included. The period is configurable by a team lead and above, per team and per seller, 14 days to start.
+- **`S-PIPE-22.R2` now holds the self-added case:** a lead a seller adds himself is recorded with that seller as its source and may take a result in the same action (meeting, follow-up, future interest), and it enters the private pool with the clock already running. `S-PIPE-14.R1` says the same at the add form.
+- **`D2` defines activity** as a recorded attempt or a saved result, and says a note, a label, a status or DND edit, or a change of owner is not activity.
+- **One point is left open as `Q5`:** whether a booked callback or meeting date extends the clock. The wording counts from the last activity and marks that case as the open one, so nothing is decided on his behalf.
+
+Three sub-feature descriptions that still said follow-up leads stay with the seller for good were corrected with it (`S-PIPE-03`, `S-LEAD-06`, `S-PIPE-15`).

@@ -1,7 +1,7 @@
 {
  "build": "20261230-0609",
  "generated": "2026-12-30",
- "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. No new scope was added. The owner decided all 4 questions he raised (Q1, Q2, Q3, Q4) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
+ "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. No new scope was added. 4 questions are decided in decisions and 1 remain open in openQuestions.",
  "counts": {
   "features": 147,
   "requirements": 257,
@@ -204,7 +204,7 @@
    {
     "id": "D2",
     "title": "Attempts, the cap and the inactivity counter",
-    "body": "An attempt is written only by a save (S-LEAD-10.R1): pressing «اتصال» or «واتساب» writes nothing. The cap is 3 attempts inside a rolling 3 days, counted across every seller and «مردش» included. The window is rolling: cooling does not reset it and a return to the pool does not restart it, only time clears it. Per-batch history is a different thing from the cap: each batch keeps its own attempts and its own result (S-PIPE-17.R2, S-LEAD-13.R3) while the cap counts them all together. The inactivity counter that makes a lead available in the pool (S-PIPE-22) restarts on a recorded attempt only: a note, a label, a status or DND edit, or a change of owner does not restart it."
+    "body": "An attempt is written only by a save (S-LEAD-10.R1): pressing «اتصال» or «واتساب» writes nothing. The cap is 3 attempts inside a rolling 3 days, counted across every seller and «مردش» included. The window is rolling: cooling does not reset it and a return to the pool does not restart it, only time clears it. Per-batch history is a different thing from the cap: each batch keeps its own attempts and its own result (S-PIPE-17.R2, S-LEAD-13.R3) while the cap counts them all together. Activity, which restarts the private pool's clock (S-PIPE-22.R1), is a recorded attempt or a saved result. A note, a label, a status or DND edit, or a change of owner is not activity and restarts nothing. Whether a booked callback or meeting date counts as activity and extends the clock is open question Q5."
    },
    {
     "id": "D3",
@@ -214,7 +214,7 @@
    {
     "id": "D4",
     "title": "Final states",
-    "body": "One table for what each result does: «جديد» stays with nobody and returns to the pool unblocked; «رقم غلط», «مش مهتم» and «بروكر» return the lead to the pool and block the number, so it is never pulled again until a manager lifts the block (O-DND-01); «ريسيل» returns it to the pool unblocked; «مهتم ومتابعة», «الالتزام بالميتنج» and «اهتمام مستقبلي» keep it with the seller; a sale closes it. A lead that returns to the pool goes back with its result at جديد (S-PIPE-15.R3) and keeps only its block, which is what keeps a blocked lead out of distribution."
+    "body": "One table for what each result does: «جديد» stays with nobody and returns to the pool unblocked; «رقم غلط», «مش مهتم» and «بروكر» return the lead to the pool and block the number, so it is never pulled again until a manager lifts the block (O-DND-01); «ريسيل» returns it to the pool unblocked; «مهتم ومتابعة», «الالتزام بالميتنج» and «اهتمام مستقبلي» keep it in the seller's private pool for as long as the clock in S-PIPE-22.R1 allows; a sale closes it. A lead that returns to the pool goes back with its result at جديد (S-PIPE-15.R3) and keeps only its block, which is what keeps a blocked lead out of distribution."
    },
    {
     "id": "D5",
@@ -437,14 +437,26 @@
    "The split on a sale is set by the owner or the head of sales, either one alone, and both may change it afterwards; every change is recorded (S-DEAL-01.R2). A team lead and a seller cannot change it, and the source seller is never editable (D3)."
   ]
  },
- "openQuestions": [],
+ "openQuestions": [
+  {
+   "id": "Q5",
+   "title": "Does a booked callback or meeting date extend the private pool's clock",
+   "question": "The private pool's clock (S-PIPE-22.R1) counts activity, and D2 defines activity as a recorded attempt or a saved result. A lead carrying a callback booked for day 20, or a meeting set for day 30, has a date in the future and no activity since. Does that booked date hold the lead in the seller's private pool past the 14 days?",
+   "options": [
+    "A. No. The clock counts activity only, so a lead with a callback booked for day 20 still returns to the general pool on day 14 if nothing else happened to it.",
+    "B. Yes, for a callback and a meeting alike: a booked date holds the lead until that date, plus the same period after it.",
+    "C. Yes, but only a meeting date, not a callback: a committed meeting holds the lead, an interested callback does not."
+   ],
+   "effect": "A keeps the rule simple and the pool moving but can take a lead away from a seller who booked a real appointment; B lets a seller park a lead by booking a far-out callback, and the pool count and the exception list would have to show leads held by a future date; C protects the meeting a developer is attending while leaving callbacks on the clock."
+  }
+ ],
  "decisions": [
   {
    "id": "Q1",
    "title": "Who owns a stale lead that is also in the pool",
    "decision": "Option B. A stale lead becomes unowned as soon as the «متاح في البول» flag appears, like a no-answer return, and the pool hands it to whoever pulls it first.",
    "decided": "30 December 2026",
-   "changed": "S-PIPE-22.R1, R2 and R3 now return the lead to the pool unowned and flagged, keep the seller who last held it as its source (D3), and give it to the first seller who pulls it through D5. A flagged lead counts in the pool because nobody owns it."
+   "changed": "S-PIPE-15.R1 and S-PIPE-22.R1, R2 and R3 now hold one rule: a result decides the tab, the private pool's clock decides how long that tab holds the lead, and when the clock runs out the lead returns to the general pool unowned and flagged, keeping the seller who last held it as its source (D3), for the first seller who pulls it to take through D5. A flagged lead counts in the pool because nobody owns it."
   },
   {
    "id": "Q2",
@@ -848,7 +860,7 @@
    "roles": [
     "S"
    ],
-   "desc": "Closing asks for confirmation and returns the unqualified leads to the pool; only follow-up, meeting and future interest stay with the seller. Done = «السحبة اتقفلت» and the tab returns to its empty state.",
+   "desc": "Closing asks for confirmation and returns the leads the release rule frees to the pool; which leads stay is S-PIPE-15.R1, and how long they stay is the private pool's clock (S-PIPE-22.R1). Done = «السحبة اتقفلت» and the tab returns to its empty state.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1031,7 +1043,7 @@
    "roles": [
     "S"
    ],
-   "desc": "The one rule for where a result sends a lead: follow-up, meeting and future interest keep it with the seller, every other result releases it to the pool with its result reset. What each result does about blocking the number is the final-states table (D4). Done = after a save the lead is either in the seller's own tab or back in the pool, never both and never neither.",
+   "desc": "The one rule for where a result sends a lead: follow-up, meeting and future interest keep it in the seller's private pool while it is active, every other result releases it to the pool at once with its result reset, and no lead stays in the private pool past the inactivity period that S-PIPE-22.R1 states. What each result does about blocking the number is D4. Done = after a save the lead is either in the seller's own tab or back in the pool, never both and never neither, and never parked in a tab forever.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1220,7 +1232,7 @@
    "roles": [
     "S"
    ],
-   "desc": "A lead for later; note only, and the lead stays with the seller in the future-interest tab. Done = the field set is note-only and the lead moves to that tab.",
+   "desc": "A lead for later; note only, and the lead moves to the future-interest tab inside the seller's private pool, where the clock in S-PIPE-22.R1 applies to it like any other. Done = the field set is note-only and the lead moves to that tab.",
    "test": "02-results",
    "testFile": "`tests/02-results.spec.ts`",
    "coverage": "covered",
@@ -1503,14 +1515,14 @@
   },
   {
    "code": "S-PIPE-22",
-   "name": "A lead with no attempt goes back to the pool",
+   "name": "The private pool's clock",
    "roles": [
     "S",
     "T",
     "H",
     "O"
    ],
-   "desc": "After a configurable period with no attempt, 14 days by default and changeable by a team lead and above per team and per seller, a lead returns to the general pool at once, the way a no-answer lead does: unowned, flagged «متاح في البول», offered to every seller, with the seller who last held it kept as its source. One lead, never a second copy, and one seller at a time. Done = the flag shows, the lead is in the pool, and the first seller to pull it holds it.",
+   "desc": "Every lead a seller holds outside the general pool, whether he added it, a result kept it, or it was handed to him, sits there on a clock: it restarts on activity, and when the period passes with nothing happening the lead returns to the general pool unowned and flagged, with the seller who last held it kept as its source. A lead a seller adds himself is sourced to him and may take a result at the moment of adding. The period is configurable by a team lead and above, per team and per seller, 14 days to start. Whether a booked callback or meeting date extends the clock is open question Q5. Done = the flag shows, the lead is in the pool, and one seller at a time holds it.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -4045,9 +4057,12 @@
    "newlyAdded": null,
    "currentTest": "03-batch",
    "currentTestFile": "tests/03-batch.spec.ts",
-   "must": "Create a lead from the popup with name and phone required, and put it in the list at once.",
-   "accept": "The new lead's row is visible without a reload and its panel opens.",
-   "cites": []
+   "must": "Create a lead from the popup with name and phone required, and put it in the list at once. The lead is recorded with the seller it is created for as its source (D3), and a result may be set in the same action: meeting, follow-up or future interest, which puts it in that seller's private pool with the clock in S-PIPE-22.R1 running.",
+   "accept": "The lead appears in the list at once, carries the seller as its source, and a follow-up or meeting result set in the same action lands it in the right tab.",
+   "cites": [
+    "D3",
+    "S-PIPE-22.R1"
+   ]
   },
   {
    "id": "S-PIPE-14.R2",
@@ -4086,10 +4101,11 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Hold the one rule for where a result sends a lead: follow-up (interested), meeting commitment (meeting_set) and future interest (future_potential) keep it with the seller; every other result releases it. What each result does about the pool and about blocking the number is the final-states table (D4).",
-   "accept": "A follow-up, meeting or future-interest lead stays in its tab after the save; a lead saved as جديد, رقم غلط, مش مهتم, بروكر or ريسيل leaves the seller's ownership.",
+   "must": "Hold the one rule for where a result sends a lead, in two parts and in one place. A result decides where the lead sits: follow-up (interested), meeting commitment (meeting_set) and future interest (future_potential) keep it in the seller's private pool; every other result releases it to the general pool at once, and the final-states table (D4) says whether the number is also blocked. Time decides how long it may stay in the private pool: no lead stays there past the inactivity period, which S-PIPE-22.R1 states once. The two never fight: the result decides the tab, the clock decides how long that tab holds the lead.",
+   "accept": "A follow-up, meeting or future-interest lead stays in its own tab while it is active and returns to the general pool when the inactivity period passes with no activity; a lead saved as جديد, رقم غلط, مش مهتم, بروكر or ريسيل leaves the seller at the save.",
    "cites": [
-    "D4"
+    "D4",
+    "S-PIPE-22.R1"
    ],
    "alias": [
     "S-PIPE-03.R2"
@@ -4460,13 +4476,15 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Make a lead that sat with no attempt for the configurable period go back to the pool at once, the way a no-answer return does: the lead becomes unowned when the «متاح في البول» flag appears, it is offered to every seller, and the first seller who pulls it takes it through the one assignment operation (D5). One lead, never a second copy. The counter restarts on a recorded attempt only (D2), and the seller who last held it stays on the lead as its source (D3). The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value.",
-   "accept": "After 14 days with no attempt, or after the period set for that team or that seller, the lead is unowned, shows the flag and appears in the pool; the first seller to pull it holds it, and the seller who had it still reads as its source.",
+   "must": "Hold the one rule for the private pool's clock. The private pool is every lead a seller holds outside the general pool: one he added himself, one a result kept with him, and one handed to him. The clock starts when the lead enters the pool and restarts on activity (D2). When the period passes with no activity the lead leaves the private pool: it returns to the general pool at once, unowned, carrying the «متاح في البول» flag, and the first seller who pulls it takes it through the one assignment operation (D5). No tab is exempt, future interest included. The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value. One lead, never a second copy, and the seller who last held it stays on the lead as its source (D3). Whether a booked callback or meeting date extends the clock is the one open point (Q5).",
+   "accept": "A follow-up lead with no activity for 14 days is unowned, flagged and pullable; the seller who had it still reads as its source; one seller holds it at a time.",
    "cites": [
     "D2",
     "D3",
-    "D5"
-   ]
+    "D5",
+    "Q5"
+   ],
+   "openQuestion": "Q5"
   },
   {
    "id": "S-PIPE-22.R2",
@@ -4486,11 +4504,11 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Treat a future-interest lead the same way when the period passes: it returns to the pool unowned and flagged like any other, so no tab keeps a lead nobody is working.",
-   "accept": "A future-interest lead with no attempt for the period is unowned, flagged and pullable, and its previous seller still reads as its source.",
+   "must": "Record a lead a seller adds himself with that seller as its source (D3), and let him set a result at the moment of adding: meeting, follow-up or future interest. The lead then enters his private pool with the clock in S-PIPE-22.R1 already running, so a self-added lead is time-limited the same way a pulled one is.",
+   "accept": "A lead added by a seller shows that seller as its source, takes a follow-up or meeting result in the same action, and appears in the private pool with the clock running.",
    "cites": [
-    "D2",
-    "D3"
+    "D3",
+    "S-PIPE-22.R1"
    ]
   },
   {

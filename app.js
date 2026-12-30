@@ -3986,6 +3986,15 @@ async function calLoad() {
   }
   const nameOf = new Map((profs || []).map((p) => [p.id, p.full_name || p.username || '']));
 
+  /* LLD-883: the day list renders a lead's history as a count in read mode, not as a list */
+  const histCount = new Map();
+  if (leadIds.length) {
+    for (let i = 0; i < leadIds.length; i += 100) {
+      const { data: at } = await sb.from('attempts').select('lead_id, voided_at').in('lead_id', leadIds.slice(i, i + 100));
+      (at || []).forEach((a) => { if (!a.voided_at) histCount.set(a.lead_id, (histCount.get(a.lead_id) || 0) + 1); });
+    }
+  }
+
   const ev = [];
   (mtg || []).forEach((x) => {
     ev.push({
@@ -4066,7 +4075,7 @@ async function paintCal() {
              not only for a seller. A manager opens the same panel the data table gives them. */
           const openable = !!e.leadId;
           return `
-          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span>
+          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span><span class="tag" data-t="history-count" data-count="${histCount.get(e.leadId) || 0}">${esc(tr('مكالمات') + ' ' + (histCount.get(e.leadId) || 0))}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',

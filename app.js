@@ -5272,7 +5272,7 @@ async function drawLeadsAdminBatch(body) {
     const { data } = await sb.from('batches')
       .select('id, seller_id, size, opened_at, closed_at, status')
       .in('seller_id', ids)
-      .order('opened_at', { ascending: false }).limit(200);
+      .order('opened_at', { ascending: false }).limit(adminCap.batches);
     rowsB = data || [];
   }
   const counts = new Map();
@@ -5328,6 +5328,7 @@ async function drawLeadsAdminBatch(body) {
         <thead><tr><th>السيلز</th><th>الحجم</th><th>الليدز</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش سحبات</p>'}
+    ${moreRowsHtml('batches', rowsB.length)}
   </div>`;
 
   /* LLD-805: the row opens the batch's leads under itself, one line each */
@@ -5369,7 +5370,8 @@ async function drawLeadsAdminFollow(body) {
     const { data: sts } = await sb.from('lead_state')
       .select('lead_id, status_code, callback_at, note')
       .eq('status_code', 'interested')
-      .order('callback_at', { ascending: true, nullsFirst: false });
+      .order('callback_at', { ascending: true, nullsFirst: false })
+      .limit(adminCap.follow);
     const lids = (sts || []).map((x) => x.lead_id);
     const stMap = new Map((sts || []).map((x) => [x.lead_id, x]));
     if (lids.length) {
@@ -5416,6 +5418,7 @@ async function drawLeadsAdminFollow(body) {
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ليدز عليها متابعة دلوقتي.</p>'}
+    ${moreRowsHtml('follow', rows.length)}
   </div>`;
   bindSearch('follow-search', '.dtable tbody tr', 'follow-search-count', body);
 }
@@ -5429,7 +5432,7 @@ async function drawLeadsAdminMeet(body) {
     const { data } = await sb.from('meetings')
       .select('id, lead_id, seller_id, scheduled_at, held, result')
       .in('seller_id', ids).gte('scheduled_at', daysAgo(14))
-      .order('scheduled_at', { ascending: true }).limit(400);
+      .order('scheduled_at', { ascending: true }).limit(adminCap.meet);
     mt = data || [];
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
@@ -5463,6 +5466,7 @@ async function drawLeadsAdminMeet(body) {
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>الميعاد</th><th>الحالة</th><th>النتيجة</th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات في الفترة دي.</p>'}
+    ${moreRowsHtml('meet', mt.length)}
   </div>`;
   bindSearch('meet-search', '.dtable tbody tr', 'meet-search-count', body);
 }
@@ -5477,7 +5481,7 @@ async function drawLeadsAdminDone(body) {
       .select('id, lead_id, seller_id, scheduled_at, held, result')
       .in('seller_id', ids).eq('held', true)
       .gte('scheduled_at', daysAgo(60))
-      .order('scheduled_at', { ascending: false }).limit(400);
+      .order('scheduled_at', { ascending: false }).limit(adminCap.done);
     mt = data || [];
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
@@ -5513,11 +5517,29 @@ async function drawLeadsAdminDone(body) {
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات اتعملت في الفترة دي.</p>'}
+    ${moreRowsHtml('done', mt.length)}
   </div>`;
   bindSearch('done-search', '.dtable tbody tr', 'done-search-count', body);
 }
 
 const campState = { label: '', sel: new Set() };
+
+/* O-PERF-01.R2: every list pages, none truncates. The manager lists read a cap and raise it
+   with the same control the seller list carries, so a list of 25,000 leads is reachable. */
+const adminCap = { batches: 200, follow: 500, meet: 400, done: 400, campaign: 2000 };
+function moreRowsHtml(key, shownN) {
+  const cap = adminCap[key] || 0;
+  if (!cap || shownN < cap) return '';
+  return `<div class="actions"><button class="ghost small" type="button" data-act="load-more" data-more="${esc(key)}">${esc(tr('هات كذا كمان'))}</button></div>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-more]') : null;
+  if (!b) return;
+  const k = b.dataset.more;
+  if (!k || !(k in adminCap)) return;
+  adminCap[k] += 300;
+  try { if (isBossRole()) renderOwnerBody({ force: true }); } catch (_) { /* the list repaints on the next open */ }
+});
 
 function campParseLines(text) {
   const out = [];
@@ -5596,7 +5618,7 @@ async function drawLeadsAdminCampaign(body) {
 
   let links = [];
   if (campIds.length) {
-    const { data } = await sb.from('lead_labels').select('lead_id, label_id').in('label_id', campIds).limit(2000);
+    const { data } = await sb.from('lead_labels').select('lead_id, label_id').in('label_id', campIds).limit(adminCap.campaign);
     links = data || [];
   }
   const campOf = new Map();
@@ -5656,6 +5678,7 @@ async function drawLeadsAdminCampaign(body) {
       <button class="ghost small" type="button" id="camp-route-all" data-act="distribute"${unassigned ? '' : ' disabled'}>وزّع الكل غير الموزع</button>
       <span class="tag" data-t="camp-left">${shown.length} ليد · فاضل <b>${unassigned}</b></span>
     </div>
+    ${moreRowsHtml('campaign', shown.length)}
   </div>
 
   <div class="card">

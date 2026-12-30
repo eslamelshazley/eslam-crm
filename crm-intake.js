@@ -1649,7 +1649,7 @@
     }).join('');
 
     body.innerHTML =
-      '<div class="card">' +
+      '<div class="card" data-sub="blocked">' +
         '<h2>' + T('أرقام محظورة') + ' (' + blocks.length + ')</h2>' +
         '<p class="muted">' + (canLift
           ? T('الحظر بيتشال من هنا بس، وبعدها الليد يرجع يتسحب عادي.')

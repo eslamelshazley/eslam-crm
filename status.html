@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0694";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0694">
+<script>window.CRM_BUILD="20261230-0695";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0695">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -83,7 +83,7 @@
   <main class="card status-card">
     <h1>Platform status</h1>
     <p class="sub">Read from traceability.json at load. Every figure is counted from the file, never typed.</p>
-    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0694</b> <i>the only figure on this page that is not counted from the file</i></p>
+    <p class="status-build">build <b dir="ltr" id="page-build">20261230-0695</b> <i>the only figure on this page that is not counted from the file</i></p>
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
@@ -168,6 +168,41 @@
         (un > 0 ? ' \u00b7 the ' + un + ' unlinked are listed below' : '') + '</div></div>';
   }
 
+  /* 0695: the test hop, read from the other side, and the four-hop agreement */
+  function revTestRow(th) {
+    if (!th || !th.reverse_test_to_requirement) return '';
+    var r = th.reverse_test_to_requirement;
+    var other = [];
+    if (r.rows_naming_a_retired_id) other.push(figNum(r.rows_naming_a_retired_id) + ' name a retired id');
+    if (r.rows_naming_no_requirement) other.push(figNum(r.rows_naming_no_requirement) + ' name no requirement at all');
+    return '<div class="tr-row rev"><div class="tr-row-h">\u21a9 from the other side \u00b7 test_hop.reverse_test_to_requirement</div>' +
+      pairHtml('case rows', r.case_rows, null) +
+      pairHtml('naming a surviving requirement', r.rows_naming_a_surviving_requirement, r.case_rows, null) +
+      '<div class="tr-row-n">read from test_hop.reverse_test_to_requirement in traceability.json' +
+        (other.length ? (' \u00b7 ' + other.join(' \u00b7 ')) : '') + '</div></div>';
+  }
+
+  function agreeLine(ch) {
+    if (!ch) return '';
+    var a = (ch.reverse && ch.reverse.agreement) || {};
+    var t = (ch.test_hop && ch.test_hop.agreement) || {};
+    var pairs = [
+      ['code pointers \u2192 LLD', a.forward_lld_with_code_pointer, a.reverse_lld_ids_a_pointer_reaches],
+      ['LLD \u2192 HLD', a.forward_lld_with_hld, a.reverse_lld_ids_with_an_hld_id],
+      ['HLD \u2192 requirements', a.forward_hld_with_lld, a.reverse_hld_ids_with_an_implementation],
+      ['requirements \u2192 HLD', a.forward_requirements_with_hld, a.reverse_requirements_with_an_hld_id],
+      ['requirements \u2192 LLD', a.forward_requirements_with_lld, a.reverse_requirements_with_an_lld_id],
+      ['requirements with a case', t.forward_requirements_with_a_case, t.reverse_distinct_requirements_reached],
+      ['case rows', t.case_rows_total, t.reverse_rows_partition]
+    ].filter(function (x) { return x[1] !== undefined && x[2] !== undefined; });
+    if (!pairs.length) return '';
+    var allMatch = pairs.every(function (x) { return x[1] === x[2]; });
+    return '<div class="tr-row rev"><div class="tr-row-h">\u21a9 agreement \u00b7 both ends of every hop</div>' +
+      '<div class="tr-row-n">' + pairs.map(function (x) {
+        return esc(x[0]) + ' ' + figNum(x[1]) + ' \u00b7 ' + figNum(x[2]);
+      }).join('  |  ') + (allMatch ? ' \u2014 every pair matches' : ' \u2014 a pair does not match, read the file') + '</div></div>';
+  }
+
   function renderRows() {
     var wrap = document.getElementById('tr-rows-wrap');
     if (!wrap) return;
@@ -181,6 +216,7 @@
     /* 0692: the chain read from the other side. Every figure comes from reverse.* in the file;
        if the block is absent the three rows simply do not render. */
     var rv = (ch && ch.reverse) || {};
+    var th0 = (ch && ch.test_hop) || {};
 
     wrap.innerHTML =
       rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', c.requirements, null,
@@ -200,10 +236,17 @@
       rowHtml('4 \u00b7 Testing', 'requirements', tmc.reqs_total, null,
         'covered by a test', tmc.covered, tmc.reqs_total, (tmc.none === undefined ? null : (tmc.none + ' with no test')),
         tm ? ('re-cut to the ' + figNum(tmc.reqs_total) + ' \u00b7 ' + figNum(tmc.partial) + ' partial \u00b7 ' +
-              figNum(tmc.cases_total) + ' cases in the suite, ' + figNum(tmc.cases_mapped) + ' mapped, ' +
-              figNum(tmc.orphan_cases) + ' orphan \u00b7 covered moved 41 \u2192 45 because four children got a real row, ' +
+              figNum(tmc.cases_total) + ' case rows' +
+              (th0 && th0.reverse_test_to_requirement
+                ? (': ' + figNum(th0.reverse_test_to_requirement.rows_naming_a_surviving_requirement) + ' name a surviving requirement, ' +
+                   figNum(th0.reverse_test_to_requirement.rows_naming_a_retired_id) + ' name a retired id, ' +
+                   figNum(th0.reverse_test_to_requirement.rows_naming_no_requirement) + ' name none')
+                : (', ' + figNum(tmc.cases_mapped) + ' mapped, ' + figNum(tmc.orphan_cases) + ' orphan')) +
+              ' \u00b7 covered moved 41 \u2192 45 because four children got a real row, ' +
               'not because anything was recounted \u00b7 test_map.json, generated ' + esc(tm.generated_at || ''))
-           : 'test_map.json \u2014 not published yet');
+           : 'test_map.json \u2014 not published yet') +
+      revTestRow((ch && ch.test_hop) || null) +
+      agreeLine(ch);
 
     var note = document.getElementById('tr-note');
     if (note) {
@@ -275,6 +318,25 @@
           byReason.map(function (g) {
             return '<li><b>' + figNum(g.requirements) + '</b> \u2014 ' + esc(g.reason || '') + '</li>';
           }).join('') + '</ul>');
+      }
+      var th = (ch && ch.test_hop) || {};
+      var rt = th.reverse_test_to_requirement || {};
+      var retMap = rt.retired_ids_and_their_row_counts;
+      if (retMap && (Array.isArray(retMap) ? retMap.length : Object.keys(retMap).length)) {
+        var rowsR = Array.isArray(retMap) ? retMap.map(function (x) { return [x.id || x.retired_id || x, x.rows || x.count || x.case_rows || '']; })
+          : Object.keys(retMap).map(function (k) { return [k, retMap[k]]; });
+        tbits.push('<details class="tr-retired"><summary>' + rowsR.length + ' retired ids are named by ' +
+          figNum(rt.rows_naming_a_retired_id) + ' case rows</summary><div class="tr-wrap"><table class="tr-table"><thead><tr><th>retired id</th><th>rows</th></tr></thead><tbody>' +
+          rowsR.map(function (x) { return '<tr><td dir="ltr"><span class="tid">' + esc(String(x[0])) + '</span></td><td>' + esc(String(x[1])) + '</td></tr>'; }).join('') +
+          '</tbody></table></div></details>');
+      }
+      var noReq = rt.rows_naming_no_requirement_list;
+      if (noReq && noReq.length) {
+        tbits.push('<details class="tr-retired"><summary>' + noReq.length + ' case rows name no requirement at all</summary><ul>' +
+          noReq.map(function (c) {
+            var t2 = (typeof c === 'string') ? c : ((c.name || '') + (c.file ? (' \u2014 ' + c.file) : ''));
+            return '<li><b dir="ltr">' + esc(t2) + '</b></li>';
+          }).join('') + '</ul></details>');
       }
       if (tbits.length) { tBox.innerHTML = tbits.join(''); tBox.hidden = false; } else { tBox.hidden = true; }
     }

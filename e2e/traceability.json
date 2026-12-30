@@ -106411,5 +106411,246 @@
    "forward_requirements_with_lld": 349,
    "reverse_requirements_with_an_lld_id": 349
   }
+ },
+ "test_hop": {
+  "what": "The test hop, read from test_map.json and counted at both ends: each requirement against the cases that name it, and each case against the requirement it names.",
+  "forward_requirement_to_test": {
+   "requirements": 349,
+   "requirements_with_at_least_one_case": 346,
+   "requirements_with_no_case": 3,
+   "requirements_with_no_case_ids": [
+    "O-DATA-07.R1",
+    "S-PIPE-02.R2",
+    "S-PIPE-15.R4"
+   ],
+   "status_as_reported_by_the_map": {
+    "covered": 45,
+    "partial": 301,
+    "none": 3
+   },
+   "blocked_by_reason": [
+    {
+     "reason": "hook not in the build",
+     "requirements": 196
+    },
+    {
+     "reason": "the read back is prose, not a machine-checkable read",
+     "requirements": 85
+    },
+    {
+     "reason": "named query not in the hook layer: a named query",
+     "requirements": 11
+    },
+    {
+     "reason": "the hook names no selector for <code>",
+     "requirements": 9
+    }
+   ]
+  },
+  "reverse_test_to_requirement": {
+   "case_rows": 2537,
+   "rows_naming_a_surviving_requirement": 2158,
+   "rows_naming_a_retired_id": 347,
+   "rows_naming_no_requirement": 32,
+   "distinct_requirements_reached": 346,
+   "distinct_retired_ids_named": 56,
+   "retired_ids_and_their_row_counts": {
+    "A-AUTH-08.R1": 6,
+    "A-SHELL-02.R1": 6,
+    "A-SHELL-07.R1": 6,
+    "A-SHELL-09.R1": 6,
+    "A-UI-03.R1": 6,
+    "O-ATT-01.R1": 6,
+    "O-AUDIT-01.R1": 6,
+    "O-DATA-04.R4": 6,
+    "O-DIST-03.R1": 6,
+    "O-DIST-03.R2": 6,
+    "O-DIST-06.R1": 6,
+    "O-DND-01.R1": 6,
+    "O-FREE-01.R1": 7,
+    "O-FREE-02.R1": 7,
+    "O-FREE-03.R1": 7,
+    "O-FREE-05.R1": 7,
+    "O-OPS-01.R1": 6,
+    "O-PIPE-05.R2": 6,
+    "O-PIPE-06.R1": 6,
+    "O-PIPE-07.R3": 6,
+    "O-USERS-02.R1": 6,
+    "O-USERS-03.R1": 6,
+    "O-USERS-04.R1": 6,
+    "O-USERS-05.R1": 6,
+    "S-BCAST-01.R1": 6,
+    "S-DEAL-01.R2": 7,
+    "S-DEAL-02.R1": 7,
+    "S-KNOW-03.R1": 6,
+    "S-LABEL-03.R1": 6,
+    "S-LABEL-03.R2": 6,
+    "S-LEAD-03.R1": 6,
+    "S-LEAD-05.R1": 6,
+    "S-LEAD-09.R1": 6,
+    "S-LEAD-12.R2": 6,
+    "S-LEAD-15.R3": 6,
+    "S-LEAD-18.R1": 6,
+    "S-NOTIF-03.R5": 6,
+    "S-NOTIF-05.R2": 6,
+    "S-PIPE-01.R1": 6,
+    "S-PIPE-04.R1": 7,
+    "S-PIPE-08.R1": 6,
+    "S-PIPE-14.R1": 6,
+    "S-PIPE-14.R3": 6,
+    "S-PIPE-15.R1": 7,
+    "S-PIPE-16.R1": 7,
+    "S-PIPE-16.R2": 7,
+    "S-PIPE-17.R2": 6,
+    "S-PIPE-18.R1": 7,
+    "S-PIPE-21.R1": 6,
+    "S-PIPE-21.R2": 6,
+    "S-PIPE-22.R1": 6,
+    "S-PIPE-22.R2": 6,
+    "S-REQ-02.R1": 6,
+    "S-REQ-03.R1": 6,
+    "S-RESALE-02.R1": 6,
+    "S-TOOLS-01.R2": 6
+   },
+   "rows_naming_no_requirement_list": [
+    {
+     "file": "req/stress.spec.ts",
+     "case": "O-PERF-01-a · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G"
+    },
+    {
+     "file": "tests/00-smoke.spec.ts",
+     "case": "صفحة الدخول بتفتح وباين فيها اسم المستخدم والباسورد"
+    },
+    {
+     "file": "tests/00-smoke.spec.ts",
+     "case": "باسورد غلط بيترفض والرسالة بتظهر"
+    },
+    {
+     "file": "tests/01-auth.spec.ts",
+     "case": "السيلز بيدخل ويشوف شغله وبعدين يخرج"
+    },
+    {
+     "file": "tests/01-auth.spec.ts",
+     "case": "الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل"
+    },
+    {
+     "file": "tests/02-results.spec.ts",
+     "case": "نتيجة "
+    },
+    {
+     "file": "tests/02-results.spec.ts",
+     "case": "نتيجة "
+    },
+    {
+     "file": "tests/02-results.spec.ts",
+     "case": "فولو من غير معاد مكالمة مايتحفظش"
+    },
+    {
+     "file": "tests/02-results.spec.ts",
+     "case": "ميتنج من غير معاد اجتماع مايتحفظش"
+    },
+    {
+     "file": "tests/02-results.spec.ts",
+     "case": "حفظ نتيجة عادية بيتم وبيرجّع توست اتسجل"
+    },
+    {
+     "file": "tests/03-batch.spec.ts",
+     "case": "سحب سحبة بينزّل ليدز على الشاشة"
+    },
+    {
+     "file": "tests/03-batch.spec.ts",
+     "case": "السيلز يضيف عميل ويلاقيه في اللستة على طول ويسجّل عليه"
+    },
+    {
+     "file": "tests/03-batch.spec.ts",
+     "case": "الباتش المفتوح بيوريّ عدد الليدز وزر القفل"
+    },
+    {
+     "file": "tests/04-dnc.spec.ts",
+     "case": "حط Do Not Call على ليد وشيله تاني"
+    },
+    {
+     "file": "tests/05-tabs.spec.ts",
+     "case": "تاب الفولو بيفتح من غير أخطاء"
+    },
+    {
+     "file": "tests/05-tabs.spec.ts",
+     "case": "تاب الميتنج بيفتح من غير أخطاء"
+    },
+    {
+     "file": "tests/05-tabs.spec.ts",
+     "case": "تاب الاهتمام المستقبلي بيفتح من غير أخطاء"
+    },
+    {
+     "file": "tests/06-calendar.spec.ts",
+     "case": "صف ميعاد في الكالندر بيفتح الليد"
+    },
+    {
+     "file": "tests/07-csv.spec.ts",
+     "case": "التصدير بينزل ملف سليم: BOM وهيدر عربي ومفيش خلية تتنفذ كمعادلة"
+    },
+    {
+     "file": "tests/08-language.spec.ts",
+     "case": "شاشة الدخول — "
+    },
+    {
+     "file": "tests/08-language.spec.ts",
+     "case": "تابات البايبلاين — "
+    },
+    {
+     "file": "tests/08-language.spec.ts",
+     "case": "بانل الليد — "
+    },
+    {
+     "file": "tests/08-language.spec.ts",
+     "case": "الكالندر والإشعارات والأدوات — "
+    },
+    {
+     "file": "tests/08-language.spec.ts",
+     "case": "إضافة عميل — "
+    },
+    {
+     "file": "tests/09-hos.spec.ts",
+     "case": "شاشته: كل البيانات، ومن غير شاشات المالك"
+    },
+    {
+     "file": "tests/09-hos.spec.ts",
+     "case": "البيانات و KPI بيشوفوا كل السيلز"
+    },
+    {
+     "file": "tests/09-hos.spec.ts",
+     "case": "من غير سحبة خاصة"
+    },
+    {
+     "file": "tests/09-hos.spec.ts",
+     "case": "اللغة على شاشته — "
+    },
+    {
+     "file": "tests/10-undo.spec.ts",
+     "case": "لمسة مردش بتعرض تراجع، والتراجع بيرجّع الصف ومابيسيبش مكالمة"
+    },
+    {
+     "file": "tests/11-budget.spec.ts",
+     "case": "كل باند فيه وحدته ومفيش باندين بيتشاركوا نفس الحد"
+    },
+    {
+     "file": "tests/11-budget.spec.ts",
+     "case": "نفس الباندات بالإنجليزي"
+    },
+    {
+     "file": "tests/12-future-date.spec.ts",
+     "case": "اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ"
+    }
+   ]
+  },
+  "agreement": {
+   "forward_requirements_with_a_case": 346,
+   "reverse_distinct_requirements_reached": 346,
+   "forward_requirements_without_a_case": 3,
+   "reverse_requirements_never_named_by_a_row": 3,
+   "case_rows_total": 2537,
+   "reverse_rows_partition": 2537
+  },
+  "note": "The map's own counts block says 1,757 testing rows; the case rows in this file number 2,537 and partition exactly into the three groups above. I counted the file, not the summary line."
  }
 }

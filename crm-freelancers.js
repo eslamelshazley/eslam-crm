@@ -90,6 +90,36 @@
      The refusal strings are here too: the database raises them in Arabic and
      they reach the screen as they are. */
   var EN = {
+    /* LLD-054 / 057 / 058: the statement's own words. i18n.js is the app's
+       dictionary and should carry these too; they are here so English mode does
+       not fall back to Arabic for the new lines. */
+    'طباعة': 'Print',
+    'الملف نزل': 'The file was downloaded',
+    'التسويات': 'Adjustments',
+    'تسويات': 'Adjustments',
+    'مستخلصات ملغية': 'Reversed payouts',
+    'مدفوع زيادة': 'Overpaid',
+    'بدون سبب': 'No reason',
+    'السبب': 'Reason',
+    'اتخصمت': 'Applied',
+    'مفيش تسويات على الشهر ده.': 'No adjustments on this month.',
+    'اعكس المستخلص': 'Reverse the payout',
+    'سبب عكس المستخلص': 'Reason for reversing payout',
+    'اكتب سبب العكس': 'Write the reason for the reversal',
+    'عكس المستخلص': 'Reverse payout',
+    'البيع اللي كان فيه هيرجع غير محسوب.': 'The sales it held go back to unpaid.',
+    'المستخلص اتلغى': 'The payout was reversed',
+    'بيعة اترجعت': 'sale(s) released',
+    'تسوية (بالمبلغ، سالب للخصم)': 'Adjustment (amount, negative to deduct)',
+    'سبب التسوية': 'Reason for the adjustment',
+    'أضف تسوية': 'Add the adjustment',
+    'اكتب مبلغ التسوية': 'Write the adjustment amount',
+    'التسوية اتسجلت': 'The adjustment was recorded',
+    'السبب (اختياري)': 'Reason (optional)',
+    'اعكس': 'Reverse',
+    'بيعكس': 'Reversing',
+    'هيتلغي المستخلص': 'Payout',
+    'الشهر وباقي المستخلصات مش هيتأثروا.': 'The month and the other payouts are not touched.',
     'البيع اتقفل': 'Closed deals',
     'الفريلانسرز': 'Freelancers',
     'إجمالي': 'Total',
@@ -220,6 +250,41 @@
     el.className = 'toast' + (bad ? ' err' : '');
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { el.hidden = true; }, bad ? 5000 : 2600);
+  }
+
+  /* LLD-1324: a destructive action asks for confirmation in place, in the row it
+     acts on, never in a browser dialog. The button is replaced by one sentence
+     that names what goes and what is left alone, the yes carries the action's own
+     verb, and the box closes when the action runs or when it is cancelled. Same
+     shape as app.js:8709 (inlineConfirm), and it reuses that helper's .iconfirm
+     class from styles.css:649 instead of styling a second copy.
+     One addition: a reason field, because crm_freelancer_payout_reverse stores
+     p_reason and the reversal is the thing a person will have to explain later. */
+  function inlineConfirm(host, text, yesLabel, onYes) {
+    if (!host) return;
+    var old = host.querySelector('.iconfirm');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.className = 'iconfirm';
+    box.innerHTML = '<p>' + esc(text) + '</p>' +
+      '<input type="text" data-f="iconfirm-reason" placeholder="' + esc(T('السبب (اختياري)')) + '">' +
+      '<div class="actions">' +
+        '<button type="button" class="danger small" data-testid="confirm-yes">' + esc(yesLabel || T('اعكس')) + '</button>' +
+        '<button type="button" class="ghost small" data-testid="confirm-no">' + T('إلغاء') + '</button>' +
+      '</div>';
+    host.appendChild(box);
+    var btns = box.querySelectorAll('button');
+    var yes = btns[0], no = btns[1];
+    var reasonEl = box.querySelector('[data-f="iconfirm-reason"]');
+    no.addEventListener('click', function () { box.remove(); });
+    yes.addEventListener('click', async function () {
+      yes.disabled = true; yes.textContent = T('بيعكس') + '…';
+      try {
+        await onYes(String((reasonEl && reasonEl.value) || '').trim());
+      } finally {
+        box.remove();
+      }
+    });
   }
 
   function isWide() { return S.role === 'owner' || S.role === 'head_of_sales'; }
@@ -395,6 +460,28 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     LLD-054: the statement a freelancer is handed. The month's sales, the
+     month's adjustments and the month's reversed payouts as their own lines, the
+     payouts themselves, and a print and a CSV export so it can leave the screen.
+     LLD-057 / LLD-058: the reverse and the adjustment actions live on this card,
+     because this is where a payout and its month are on screen together.
+     --------------------------------------------------------------------- */
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    /* a cell that opens with = + - @ or a tab is a formula to Excel, so it is
+       prefixed with a quote — the same rule the data screen's export uses. */
+    if (/^[=+\-@\t]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function downloadText(name, text, mime) {
+    var url = URL.createObjectURL(new Blob([text], { type: mime || 'text/csv;charset=utf-8' }));
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+
   async function renderStatement(host, freelancerId) {
     var slot = host.querySelector('[data-slot="statement"]');
     var month = slot.getAttribute('data-month') || monthKey();
@@ -404,16 +491,45 @@
     var st = r.data || {};
     var lines = st.sales || [];
     var payouts = st.payouts || [];
+    /* 0113 §5: the statement itself returns this month's adjustments
+       (adjustments, adjustments_total), excludes voided payouts from `payouts`
+       and from `paid`, folds the adjustments into `owed`, and reports `overpaid`
+       so a negative remaining is never read as a debt. Everything below reads
+       those fields; the screen does no money arithmetic of its own. */
+    var hasAdj = Array.isArray(st.adjustments);
+    var adjustments = hasAdj ? st.adjustments : [];
+    var adjSum = Number(st.adjustments_total || 0);
+    var overpaid = Number(st.overpaid || 0);
     slot.setAttribute('data-month', month);
+
+    /* The one thing the function does not return is the payout it voided: 0113
+       filters voided payouts out of the statement on purpose. The reversal lines
+       are read from the table so a reversed payout still has a line to point at.
+       Without 0113 the column does not exist, the read fails, and the block stays
+       empty — no made-up history. */
+    var reversed = [];
+    try {
+      var pr = await sb.from('freelancer_payouts')
+        .select('id, seq, amount, voided_at, void_reason')
+        .eq('freelancer_id', freelancerId).eq('period_month', month + '-01')
+        .not('voided_at', 'is', null).order('seq');
+      if (!pr.error) reversed = pr.data || [];
+    } catch (e) { /* pre-0113 database */ }
+    var revSum = reversed.reduce(function (a, x) { return a + Number(x.amount || 0); }, 0);
+
     slot.innerHTML = '' +
       '<div class="card" data-t="statement">' +
         '<div class="dbar"><h3 class="dhead">' + T('مستخلص') + ' ' + esc(st.name || '') + '</h3>' +
           '<input type="month" data-f="period" value="' + esc(month) + '" aria-label="' + T('الشهر') + '">' +
+          '<button type="button" class="ghost small" data-act="print-statement">' + T('طباعة') + '</button>' +
+          '<button type="button" class="ghost small" data-act="export-statement">' + T('تصدير') + '</button>' +
           '<button type="button" class="ghost small" data-act="close-statement">' + T('إغلاق') + '</button></div>' +
         '<div class="dbar">' +
           '<div class="tag">' + T('عمولة الشهر') + ' <b data-t="owed">' + money(st.owed) + '</b></div>' +
           '<div class="tag">' + T('اتدفع') + ' <b data-t="paid">' + money(st.paid) + '</b></div>' +
+          '<div class="tag">' + T('تسويات') + ' <b data-t="adjustments">' + money(adjSum) + '</b></div>' +
           '<div class="tag">' + T('الباقي') + ' <b data-t="remaining">' + money(st.remaining) + '</b></div>' +
+          (overpaid > 0 ? '<div class="tag">' + T('مدفوع زيادة') + ' <b data-t="overpaid">' + money(overpaid) + '</b></div>' : '') +
           '<div class="tag">' + T('ليدز جابها') + ' <b data-t="leads-brought">' + (st.leads_brought_period || 0) + '</b> ' + T('الشهر ده ·') + ' ' + (st.leads_brought || 0) + ' ' + T('الإجمالي') + '</div>' +
         '</div>' +
         (lines.length ? '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
@@ -424,27 +540,85 @@
               '<td>' + (l.payout_id ? T('اتحسب') : T('لسه')) + '</td></tr>';
           }).join('') + '</tbody></table></div>'
           : '<p class="muted">' + T('مفيش بيعات للفريلانسر ده في الشهر ده.') + '</p>') +
+        (adjustments.length
+          ? '<h4 class="dhead">' + T('التسويات') + '</h4><ul class="plain" data-t="adjustment-lines">' + adjustments.map(function (a) {
+              return '<li class="item"><b' + LTR() + '>' + money(a.amount) + '</b> · ' + esc(a.reason || T('بدون سبب')) +
+                ' <span class="tag">' + day(a.created_at) + '</span>' +
+                (a.applied_payout_id ? ' <span class="tag">' + T('اتخصمت') + '</span>' : '') + '</li>';
+            }).join('') + '</ul>'
+          : (hasAdj ? '<p class="muted" data-t="adjustment-lines">' + T('مفيش تسويات على الشهر ده.') + '</p>' : '')) +
+        (reversed.length
+          ? '<h4 class="dhead">' + T('مستخلصات ملغية') + '</h4><ul class="plain" data-t="reversal-lines">' + reversed.map(function (x) {
+              return '<li class="item"><b>' + T('مستخلص') + ' #' + esc(x.seq) + '</b> · <b' + LTR() + '>' + money(x.amount) + '</b>' +
+                ' <span class="tag">' + esc(x.void_reason || T('بدون سبب')) + '</span> <span class="tag">' + day(x.voided_at) + '</span></li>';
+            }).join('') + '</ul>'
+          : '') +
         (payouts.length ? '<ul class="plain">' + payouts.map(function (p) {
-          return '<li class="item"><b>' + T('مستخلص') + ' #' + p.seq + '</b> <span>' + money(p.amount) + ' · ' +
+          return '<li class="item" data-payout="' + esc(p.payout_id) + '"><b>' + T('مستخلص') + ' #' + p.seq + '</b> <span>' + money(p.amount) + ' · ' +
             (p.paid_at ? T('مدفوع') + ' ' + day(p.paid_at) : T('مستني')) + '</span> ' +
-            (p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-testid="free-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>') +
+            (!p.paid_at ? '<button type="button" class="ghost small" data-act="payout-paid" data-testid="free-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>' : '') +
+            (!p.paid_at ? '<button type="button" class="ghost small" data-act="payout-reverse" data-testid="free-reverse" data-id="' + esc(p.payout_id) + '" data-seq="' + esc(p.seq) + '" data-amount="' + esc(p.amount) + '">' + T('اعكس المستخلص') + '</button>' : '') +
             '</li>';
         }).join('') + '</ul>' : '') +
         '<div class="actions"><button type="button" class="primary small" data-act="payout">' + T('اعمل مستخلص للشهر') + '</button></div>' +
+        '<div class="row" style="margin-top:10px">' +
+          '<div><label for="free-adj-amount">' + T('تسوية (بالمبلغ، سالب للخصم)') + '</label>' +
+            '<input id="free-adj-amount" type="number" step="0.01" data-f="adj-amount" inputmode="decimal"></div>' +
+          '<div><label for="free-adj-reason">' + T('سبب التسوية') + '</label>' +
+            '<input id="free-adj-reason" type="text" data-f="adj-reason"></div>' +
+          '<div style="display:flex;align-items:end"><button type="button" class="ghost small" data-act="adjustment-add" data-testid="free-adjust">' + T('أضف تسوية') + '</button></div>' +
+        '</div>' +
         '<p class="msg" data-out hidden></p>' +
       '</div>';
 
     var out = slot.querySelector('[data-out]');
+    var showErr = function (e) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(e); };
     slot.querySelector('[data-act="close-statement"]').addEventListener('click', function () { slot.innerHTML = ''; });
     slot.querySelector('[data-f="period"]').addEventListener('change', function (e) {
       slot.setAttribute('data-month', e.target.value || monthKey());
       renderStatement(host, freelancerId);
     });
+
+    /* LLD-054: the statement leaves the screen — printed on its own, and as a
+       CSV of the same lines. Nothing is recomputed for the file: the same
+       values the card shows are the ones written out. */
+    slot.querySelector('[data-act="print-statement"]').addEventListener('click', function () {
+      if (!document.getElementById('crmfree-print')) {
+        var ps = document.createElement('style');
+        ps.id = 'crmfree-print';
+        ps.textContent = '@media print{body *{visibility:hidden}[data-t="statement"],[data-t="statement"] *{visibility:visible}' +
+          '[data-t="statement"]{position:absolute;inset-inline-start:0;top:0;width:100%;box-shadow:none}}';
+        document.head.appendChild(ps);
+      }
+      window.print();
+    });
+    slot.querySelector('[data-act="export-statement"]').addEventListener('click', function () {
+      var rows = [[T('مستخلص'), st.name || '', month]];
+      rows.push([T('التاريخ'), T('العميل'), T('قيمة البيع'), T('عمولته'), T('مستخلص')]);
+      lines.forEach(function (l) { rows.push([l.sale_date, l.lead_name || '', l.amount, l.freelancer_commission, l.payout_id ? T('اتحسب') : T('لسه')]); });
+      if (adjustments.length) {
+        rows.push([T('التسويات'), T('المبلغ'), T('السبب')]);
+        adjustments.forEach(function (a) { rows.push([a.created_at, a.amount, a.reason || '']); });
+      }
+      if (reversed.length) {
+        rows.push([T('مستخلصات ملغية'), '#', T('المبلغ'), T('السبب'), T('التاريخ')]);
+        reversed.forEach(function (x) { rows.push(['', x.seq, x.amount, x.void_reason || '', x.voided_at]); });
+      }
+      rows.push([T('مستخلص'), '#', T('المبلغ'), T('الحالة')]);
+      payouts.forEach(function (p) { rows.push(['', p.seq, p.amount, p.paid_at ? T('مدفوع') : T('مستني')]); });
+      rows.push([T('عمولة الشهر'), st.owed], [T('اتدفع'), st.paid], [T('تسويات'), adjSum], [T('الباقي'), st.remaining]);
+      if (overpaid > 0) rows.push([T('مدفوع زيادة'), overpaid]);
+      if (reversed.length) rows.push([T('مستخلصات ملغية'), revSum]);
+      downloadText('freelancer-' + (st.name || freelancerId) + '-' + month + '.csv',
+        '\ufeff' + rows.map(function (r2) { return r2.map(csvCell).join(','); }).join('\r\n'));
+      toast(T('الملف نزل'));
+    });
+
     slot.querySelector('[data-act="payout"]').addEventListener('click', async function () {
       var btn = this; btn.disabled = true; btn.textContent = T('بيعمل') + '…';
       var r2 = await sb.rpc('crm_freelancer_payout', { p_freelancer_id: freelancerId, p_period: month + '-01' });
       btn.disabled = false; btn.textContent = T('اعمل مستخلص للشهر');
-      if (r2.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r2.error); return; }
+      if (r2.error) { showErr(r2.error); return; }
       toast(T('المستخلص اتعمل') + ': ' + money(r2.data && r2.data.amount));
       renderStatement(host, freelancerId);
     });
@@ -453,18 +627,57 @@
         b.disabled = true;
         var r3 = await sb.rpc('crm_freelancer_payout_paid', { p_payout_id: b.getAttribute('data-id') });
         b.disabled = false;
-        if (r3.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r3.error); return; }
+        if (r3.error) { showErr(r3.error); return; }
         toast(T('اتعلم مدفوع'));
         renderStatement(host, freelancerId);
       });
     });
+    /* LLD-057: crm_freelancer_payout_reverse (0113 §2) voids an unpaid payout and
+       releases its sales back to due. It refuses a paid payout on its own — the
+       money that left is settled with a clawback on the next month — so a paid
+       payout gets no button rather than a button that fails.
+       LLD-1324: the confirmation is in the payout's own row, in the rule's shape:
+       what goes (this payout and the sales it held), what is left alone (the
+       month, the other payouts), and a yes that carries the action's verb. */
+    slot.querySelectorAll('[data-act="payout-reverse"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var seq = b.getAttribute('data-seq'), amt = b.getAttribute('data-amount');
+        var row = b.closest ? b.closest('li[data-payout]') : b.parentNode;
+        inlineConfirm(row,
+          T('هيتلغي المستخلص') + ' #' + seq + ' (' + money(amt) + ') والبيع اللي كان فيه هيرجع مستحق. ' +
+            T('الشهر وباقي المستخلصات مش هيتأثروا.'),
+          T('اعكس المستخلص'),
+          async function (reason) {
+            b.disabled = true;
+            var r4 = await sb.rpc('crm_freelancer_payout_reverse', {
+              p_payout_id: b.getAttribute('data-id'), p_reason: reason || null
+            });
+            b.disabled = false;
+            if (r4.error) { showErr(r4.error); return; }
+            toast(T('المستخلص اتلغى') + (r4.data && r4.data.released_sales ? ' · ' + r4.data.released_sales + ' ' + T('بيعة اترجعت') : ''));
+            renderStatement(host, freelancerId);
+          });
+      });
+    });
+    /* LLD-058: a signed adjustment on this month (0113 §3). The next payout of
+       the month absorbs it; a negative one is the clawback. */
+    slot.querySelector('[data-act="adjustment-add"]').addEventListener('click', async function () {
+      var b = this;
+      var amtEl = slot.querySelector('[data-f="adj-amount"]');
+      var whyEl = slot.querySelector('[data-f="adj-reason"]');
+      var amount = Number(String(amtEl.value || '').replace(',', '.'));
+      if (!isFinite(amount) || amount === 0) { toast(T('اكتب مبلغ التسوية'), true); return; }
+      b.disabled = true;
+      var r5 = await sb.rpc('crm_freelancer_adjustment_add', {
+        p_freelancer_id: freelancerId, p_amount: amount, p_reason: String(whyEl.value || '').trim() || null, p_period: month + '-01'
+      });
+      b.disabled = false;
+      if (r5.error) { showErr(r5.error); return; }
+      toast(T('التسوية اتسجلت'));
+      renderStatement(host, freelancerId);
+    });
   }
 
-  /* ------------------------------------------------------------------------
-     Mounting. The app owns app.js, so this file adds its two sub-tabs to the
-     pipeline strip and paints into the pane that is already on screen. When
-     the app re-renders a tab, the strip is rebuilt and the tabs are re-added.
-     --------------------------------------------------------------------- */
   function paneEl() { return document.querySelector('.pane .panel'); }
 
   function tabStrip() { return document.querySelector('.leads-nav .sub-tabs'); }

@@ -46,6 +46,12 @@
   var DAY = 86400000;
   var ROW_CAP = 20000;          /* per read; a read that hits it says so */
   var INTERESTED = ['interested', 'meeting_set', 'has_resale'];
+  /* The campaign report's set, and only its set: crm_campaign_report (0119:2487)
+     counts `outcome in ('interested','meeting_set','future_potential')`. A resale
+     is a different outcome from a future-potential lead, so the two sets are not
+     interchangeable. INTERESTED above stays as the overview's qualified rule,
+     which no campaign rule governs. */
+  var CAMPAIGN_INTERESTED = ['interested', 'meeting_set', 'future_potential'];
 
   var S = {
     me: null, role: null, ready: false,
@@ -542,33 +548,34 @@
       return q.eq('kind', 'campaign').order('name');
     }, 500);
     var labels = lr.rows || [];
+    /* LLD-080 / crm_campaign_report: a campaign's leads are the leads whose
+       source_campaign_id is the label. The list and the report behind it must
+       count the same rows, or the list promises a number the report contradicts. */
     var counts = await Promise.all(labels.map(function (l) {
-      return countOf('lead_labels', function (q) { return q.eq('label_id', l.id); });
+      return countOf('leads', function (q) { return q.eq('source_campaign_id', l.id); });
     }));
     return labels.map(function (l, i) { return { id: l.id, name: l.name, leads: counts[i] || 0, mode: l.dist_mode || null, auto: !!l.auto }; });
   }
 
   async function loadCampaignReport(labelId, sinceIso) {
-    var links = await read('lead_labels', 'lead_id', function (q) { return q.eq('label_id', labelId); }, ROW_CAP);
+    /* LLD-080: campaign membership is leads.source_campaign_id = the label, the
+       same rule crm_campaign_report applies (0119:2456). It used to be the
+       lead_labels links, which counts a lead labelled after its import in the
+       screen and not in the function; the label link is a label, not the source
+       the lead came in on. The keys below are the function's own names. */
+    var lr = await read('leads', 'id, owner_id', function (q) { return q.eq('source_campaign_id', labelId); }, ROW_CAP);
     var set = new Set();
-    links.rows.forEach(function (r) { if (r.lead_id) set.add(r.lead_id); });
+    var handedOut = 0;
+    lr.rows.forEach(function (l) { if (!l.id) return; set.add(l.id); if (l.owner_id) handedOut++; });
     var ids = Array.from(set);
     var out = {
-      leads: ids.length, handed: 0, left: 0, attempts: 0, answered: 0, interested: 0, meetings: 0,
+      leads: ids.length, handed_out: handedOut, left: 0, calls: 0, answered: 0, interested: 0, meetings: 0,
       /* LLD-1163: the campaign report carries held and sales as well as meetings */
       held: 0, sales: 0,
-      capped: links.capped, attemptCapped: false, since: sinceIso
+      capped: lr.capped, attemptCapped: false, since: sinceIso
     };
+    out.left = out.leads - out.handed_out;
     if (!ids.length) return out;
-
-    var leadRows = [];
-    for (var i = 0; i < ids.length; i += 200) {
-      var chunk = ids.slice(i, i + 200);
-      var r = await sb.from('leads').select('id, owner_id').in('id', chunk);
-      if (r.error) throw r.error;
-      leadRows = leadRows.concat(r.data || []);
-    }
-    leadRows.forEach(function (l) { if (l.owner_id) out.handed++; else out.left++; });
 
     var att = await attemptsIn(sinceIso);
     out.attemptCapped = att.capped;
@@ -576,22 +583,26 @@
     var interestedSet = new Set();
     att.rows.forEach(function (a) {
       if (!set.has(a.lead_id)) return;
-      out.attempts++;
+      out.calls++;          /* the function counts attempt rows, not leads */
       if (a.outcome && a.outcome !== 'no_answer') answeredSet.add(a.lead_id);
-      if (INTERESTED.indexOf(a.outcome) >= 0) interestedSet.add(a.lead_id);
+      if (CAMPAIGN_INTERESTED.indexOf(a.outcome) >= 0) interestedSet.add(a.lead_id);
     });
     out.answered = answeredSet.size;
     out.interested = interestedSet.size;
 
     var mt = await meetingsAll();
-    var meetSet = new Set();
+    /* LLD-079 / crm_campaign_report: meetings are meeting rows, not distinct
+       leads. Two meetings on one lead is 2 here and 2 in the function; the set
+       that used to be counted said 1. held stays rows-with-held, which is the
+       function's rule too. */
+    var meetRows = 0;
     mt.rows.forEach(function (m) {
       if (!set.has(m.lead_id)) return;
       if (sinceIso && m.scheduled_at && m.scheduled_at < sinceIso) return;
-      meetSet.add(m.lead_id);
+      meetRows++;
       if (m.held) out.held++;          /* LLD-1163 */
     });
-    out.meetings = meetSet.size;
+    out.meetings = meetRows;
 
     /* LLD-1163: the sales closed on the campaign's leads in the period. Counted
        per sale row, voided ones out, the same rule the KPI functions use. */
@@ -944,7 +955,7 @@
     var r = await loadCampaignReport(c.id, since);
 
     var headline = '<p class="muted" style="margin:6px 0 0">' +
-      n(r.leads) + ' ' + T('ليد') + ' · ' + n(r.handed) + ' ' + T('اتوزعوا') + ' · ' +
+      n(r.leads) + ' ' + T('ليد') + ' · ' + n(r.handed_out) + ' ' + T('اتوزعوا') + ' · ' +
       n(r.left) + ' ' + T('فاضل') + ' · ' + n(r.answered) + ' ' + T('ردود') + ' · ' +
       n(r.meetings) + ' ' + T('ميتنجز') + ' · ' + n(r.held) + ' ' + T('ميتنجز حصلت') + ' · ' +
       n(r.sales) + ' ' + T('بيعة') + '</p>';
@@ -953,9 +964,9 @@
       '<th>' + T('البند') + '</th><th class="num">' + T('العدد') + '</th>' +
       '</tr></thead><tbody>' +
       '<tr><td>' + T('الليدز في الحملة') + '</td><td class="num">' + n(r.leads) + '</td></tr>' +
-      '<tr><td>' + T('اتوزعوا على سيلز') + '</td><td class="num">' + n(r.handed) + '</td></tr>' +
+      '<tr><td>' + T('اتوزعوا على سيلز') + '</td><td class="num">' + n(r.handed_out) + '</td></tr>' +
       '<tr><td>' + T('فاضل في البول') + '</td><td class="num">' + n(r.left) + '</td></tr>' +
-      '<tr><td>' + T('محاولات') + ' (' + days + ' ' + T('يوم') + ')</td><td class="num">' + n(r.attempts) + '</td></tr>' +
+      '<tr><td>' + T('محاولات') + ' (' + days + ' ' + T('يوم') + ')</td><td class="num">' + n(r.calls) + '</td></tr>' +
       '<tr><td>' + T('ردود') + '</td><td class="num">' + n(r.answered) + '</td></tr>' +
       '<tr><td>' + T('مهتم') + '</td><td class="num">' + n(r.interested) + '</td></tr>' +
       '<tr><td>' + T('ميتنجز') + '</td><td class="num">' + n(r.meetings) + '</td></tr>' +
@@ -981,7 +992,8 @@
       (notes.length ? '<p class="muted" style="margin-top:8px">' + notes.map(esc).join(' · ') + '</p>' : '') +
       '<p class="muted" style="margin-top:8px">' +
         T('الليدز واللي اتوزع واللي فاضل على الحملة كلها. المحاولات والردود والمهتم والميتنجز عن الفترة المختارة.') +
-        ' ' + T('مهتم') + ': ' + T('ليد اتسجل عليه في الفترة نتيجة مهتم أو ميتنج أو ريسيل') + '.' +
+        ' ' + T('مهتم') + ': ' + T('ليد اتسجل عليه في الفترة نتيجة مهتم أو ميتنج أو مستقبلي') + '.' +
+        ' ' + T('الميتنجز بتتعد بالميتنج نفسه، مش بالليد.') +
       '</p>' +
       '</div>';
   }

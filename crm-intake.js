@@ -336,15 +336,23 @@
     cooling: 'الليد في فترة تبريد، جرّب بعدين',
     second_sale: 'فيه بيعة متسجلة على الليد ده'
   };
+  /* LLD-037: one place the words for a code live. i18n.js's err.<code> first,
+     then the Arabic the LLD names in 4.0; another module asks for a code's words
+     here (CRM_INTAKE.refuse) instead of copying the sentence. */
+  function refuseWords(code) {
+    var c = String(code || '').toLowerCase();
+    var dict = window.crmTr && lang() === 'en' ? (window.crmTr('err.' + c) || '') : '';
+    if (dict && dict !== 'err.' + c) return dict;
+    return REFUSE[c] || c;
+  }
   function refMsg(err) {
     var raw = (err && (err.message || err.detail || err)) || '';
     var s = String(raw);
     var m = s.match(/refused:([a-z_]+)/i);
     if (m) {
       var code = m[1].toLowerCase();
-      var dict = window.crmTr && lang() === 'en' ? (window.crmTr('err.' + code) || '') : '';
-      if (dict && dict !== 'err.' + code) return dict;
-      return REFUSE[code] || s;
+      var words = refuseWords(code);
+      return words && words !== code ? words : s;
     }
     return s || 'حصلت مشكلة';
   }
@@ -2291,6 +2299,8 @@
     renderInto: function (host, view) { return renderInto(host, view); },
     close: function () { if (!MOUNTED_BY_SHELL) legacyClose(); },
     refresh: function () { return loadMe(true).then(function () { if (HOST) return render(); }); },
-    view: function () { return S.view; }
+    view: function () { return S.view; },
+    /* LLD-037: the words for a refusal code, so no second module keeps a copy. */
+    refuse: function (code) { return refuseWords(code); }
   };
 })();

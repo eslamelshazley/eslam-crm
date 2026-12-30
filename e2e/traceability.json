@@ -7,9 +7,9 @@
   "requirements_with_both": 351,
   "hld_ids": 524,
   "hld_with_lld": 524,
-  "lld_ids": 1325,
-  "lld_with_hld": 1325,
-  "lld_with_code_pointer": 1292,
+  "lld_ids": 1326,
+  "lld_with_hld": 1326,
+  "lld_with_code_pointer": 1293,
   "lld_open": 0,
   "lld_one_rule_many_citations": 54,
   "hld_open": 0,
@@ -6169,6 +6169,9 @@
     "HLD-506"
    ],
    "lld": [
+    "LLD-1137",
+    "LLD-1304",
+    "LLD-1326",
     "LLD-272",
     "LLD-276",
     "LLD-322",
@@ -6202,9 +6205,7 @@
     "LLD-683",
     "LLD-684",
     "LLD-701",
-    "LLD-778",
-    "LLD-1137",
-    "LLD-1304"
+    "LLD-778"
    ],
    "status": "both"
   },
@@ -6232,13 +6233,14 @@
     "HLD-367"
    ],
    "lld": [
+    "LLD-1139",
+    "LLD-1326",
     "LLD-387",
     "LLD-389",
     "LLD-556",
     "LLD-821",
     "LLD-829",
-    "LLD-845",
-    "LLD-1139"
+    "LLD-845"
    ],
    "status": "both"
   },
@@ -24550,7 +24552,8 @@
     "LLD-821",
     "LLD-829",
     "LLD-845",
-    "LLD-950"
+    "LLD-950",
+    "LLD-1326"
    ]
   },
   {
@@ -49608,7 +49611,7 @@
   },
   {
    "id": "LLD-004",
-   "rule": "| 4. The sweep's cadence and shape | `pg_cron` every 15 minutes calling `crm_pool_sweep(p_limit int default 500)`. One set-based pass, ordered by `private_pool_until`, limited. Idempotent because the predicate it selects on is false after its own write. Overlap is refused by `pg_try_advisory_lock(hashtext('crm_pool_sweep'))`, which returns false on a second concurrent run instead of waiting. It returns `{scanned, released, skipped}`. | `S-PIPE-22.R1` needs the return to happen with no screen open, and `S-PIPE-20.R4` needs it to happen without anyone acting. A 15 minute cadence bounds the worst case a lead sits stale by 15 minutes at a cost of 96 small statements a day. |",
+   "rule": "| 4. The sweep's cadence and shape | `pg_cron` every 15 minutes calling `crm_pool_sweep(p_limit int default 500)`. One set-based pass, ordered by `private_pool_until`, limited. Idempotent because the predicate it selects on is false after its own write. Overlap is refused by `pg_try_advisory_lock(hashtext('crm_pool_sweep'))`, which returns false on a second concurrent run instead of waiting. It returns `{scanned, released, skipped}`. | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` needs the return to happen with no screen open, and `S-PIPE-20.R4` needs it to happen without anyone acting. A 15 minute cadence bounds the worst case a lead sits stale by 15 minutes at a cost of 96 small statements a day. |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -49656,7 +49659,7 @@
   },
   {
    "id": "LLD-005",
-   "rule": "| 5. The sale's split | Split percentages and the money amounts they produce are stored on `sales` (`split_pct_closing`, `split_pct_source`, `commission_closing`, `commission_source`), and every change writes a row to `sale_split_history` with old and new percentages and old and new amounts. The commission is recomputed only by `crm_set_sale_split` and `crm_update_sale`, never by a report. | `S-DEAL-01.R2` says the commission is calculated in one place and every change is recorded. Storing the amounts keeps a later split change from silently rewriting a past period's numbers, which a live recomputation would do (`O-KPI-02.R1`, `O-IMPORT-05.R1`). |",
+   "rule": "| 5. The sale's split | Split percentages and the money amounts they produce are stored on `sales` (`split_pct_closing`, `split_pct_source`, `commission_closing`, `commission_source`), and every change writes a row to `sale_split_history` with old and new percentages and old and new amounts. The commission is recomputed only by `crm_set_sale_split` and `crm_update_sale`, never by a report. | `S-DEAL-01.R3`, `S-DEAL-01.R4` says the commission is calculated in one place and every change is recorded. Storing the amounts keeps a later split change from silently rewriting a past period's numbers, which a live recomputation would do (`O-KPI-02.R1`, `O-IMPORT-05.R1`). |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -49708,7 +49711,7 @@
   },
   {
    "id": "LLD-006",
-   "rule": "| 6. The four logs | One table `audit_log` whose `action` is the log kind, in `account`, `export`, `distribution`, `settings`, one policy per kind, and one writer function for all four. The lead trail stays in `lead_events` and gains field, old value and new value. | The four logs share a shape, an audience rule that is a function of `action`, and one retention rule (`D7` keeps them with the account). The lead trail has a different retention (purged with the lead) and a different audience (every role in scope), so it stays apart (`O-AUDIT-01.R1`). |",
+   "rule": "| 6. The four logs | One table `audit_log` whose `action` is the log kind, in `account`, `export`, `distribution`, `settings`, one policy per kind, and one writer function for all four. The lead trail stays in `lead_events` and gains field, old value and new value. | The four logs share a shape, an audience rule that is a function of `action`, and one retention rule (`D7` keeps them with the account). The lead trail has a different retention (purged with the lead) and a different audience (every role in scope), so it stays apart (`O-AUDIT-01.R3`, `O-AUDIT-01.R4`). |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -49773,7 +49776,7 @@
   },
   {
    "id": "LLD-008",
-   "rule": "| 8. Paging | Keyset everywhere. The batch tab orders by `(entered_at desc, id desc)` and pages 300 at a time through `crm_lead_page`. The data table orders by the chosen column plus `id` and pages 50 through `crm_data_page`. Both return `next_cursor` as the last row's key, and neither uses `offset`. Counts are separate `count(*)` queries with the same predicate. | `S-PIPE-04.R1` names 300 and `O-PERF-01.R2` forbids a ceiling. Keyset at 25,000 rows stays flat where `offset` degrades, and a cursor is the only thing the \"load the rest\" control needs to hold. |",
+   "rule": "| 8. Paging | Keyset everywhere. The batch tab orders by `(entered_at desc, id desc)` and pages 300 at a time through `crm_lead_page`. The data table orders by the chosen column plus `id` and pages 50 through `crm_data_page`. Both return `next_cursor` as the last row's key, and neither uses `offset`. Counts are separate `count(*)` queries with the same predicate. | `S-PIPE-04.R3`, `S-PIPE-04.R4` names 300 and `O-PERF-01.R2` forbids a ceiling. Keyset at 25,000 rows stays flat where `offset` degrades, and a cursor is the only thing the \"load the rest\" control needs to hold. |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -49832,7 +49835,7 @@
   },
   {
    "id": "LLD-010",
-   "rule": "| 10. Meeting details | Real columns on `meetings`: `approach_code`, `developer_name`, `project_name`, `place_code`, `direct_sales_name`, `feedback`. Migration 71 backfills them from `meetings.result` and the app stops writing `result`. The column `result` is kept read-only for one release, then dropped in its own one-way migration. | `S-LEAD-17.R2` and `S-CAL-06.R1` need one store the day list can read. A jsonb store cannot be indexed per field or audited per field (`O-AUDIT-01.R1`). |",
+   "rule": "| 10. Meeting details | Real columns on `meetings`: `approach_code`, `developer_name`, `project_name`, `place_code`, `direct_sales_name`, `feedback`. Migration 71 backfills them from `meetings.result` and the app stops writing `result`. The column `result` is kept read-only for one release, then dropped in its own one-way migration. | `S-LEAD-17.R2` and `S-CAL-06.R1` need one store the day list can read. A jsonb store cannot be indexed per field or audited per field (`O-AUDIT-01.R3`, `O-AUDIT-01.R4`). |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -49951,13 +49954,13 @@
     "O-OPS-01.R2"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "a process decision; no code exists or can be written for it",
+   "code_verdict": "process",
+   "code_note": "process, not true today: there is no staging environment, and the restore project it is meant to double as does not exist (LLD-1310 records it as a project to create). The user's to act on, not a code task.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
    "id": "LLD-013",
-   "rule": "| 14. The panel renderer | One declaration `PANEL_BOXES` in `js/panel.js`, an array of eight box objects, each with `id`, `titleAr`, `titleEn`, `fields[]` and `showsFor[]`. `renderPanel(lead, mode)` paints the seller panel, the manager lead view and the calendar day list from it, with `mode` of `edit` or `read`. | `A-UI-06.R1` requires the same titles, order and wording on three surfaces. A declaration is the only way three surfaces cannot drift, and `showsFor` is where `A-UI-03.R1` lives. |",
+   "rule": "| 14. The panel renderer | One declaration `PANEL_BOXES` in `js/panel.js`, an array of eight box objects, each with `id`, `titleAr`, `titleEn`, `fields[]` and `showsFor[]`. `renderPanel(lead, mode)` paints the seller panel, the manager lead view and the calendar day list from it, with `mode` of `edit` or `read`. | `A-UI-06.R1` requires the same titles, order and wording on three surfaces. A declaration is the only way three surfaces cannot drift, and `showsFor` is where `A-UI-03.R2`, `A-UI-03.R3` lives. |",
    "implements": [
     "HLD-008",
     "HLD-013",
@@ -49993,7 +49996,7 @@
   },
   {
    "id": "LLD-014",
-   "rule": "| 15. The app's shape | Keep one static entry `app.js` and split the modules into ES modules under `js/` (`core.js`, `panel.js`, `pipeline.js`, `deals.js`, `dist.js`, `reports.js`, `admin.js`, `audit.js`, `i18n` stays at the root). No bundler. A 30-line `tools/bump-build.mjs` rewrites the three stamps and every `?v=` in the imports. | Sales, targets and the four logs are three more screens on top of 460 KB of one file. ES modules need no build step, so the deploy stays static (`A-SHELL-07.R1`), and the bump script is what makes the three stamps move together without a hand edit. |",
+   "rule": "| 15. The app's shape | Keep one static entry `app.js` and split the modules into ES modules under `js/` (`core.js`, `panel.js`, `pipeline.js`, `deals.js`, `dist.js`, `reports.js`, `admin.js`, `audit.js`, `i18n` stays at the root). No bundler. A 30-line `tools/bump-build.mjs` rewrites the three stamps and every `?v=` in the imports. | Sales, targets and the four logs are three more screens on top of 460 KB of one file. ES modules need no build step, so the deploy stays static (`A-SHELL-07.R2`, `A-SHELL-07.R3`), and the bump script is what makes the three stamps move together without a hand edit. |",
    "implements": [
     "HLD-040",
     "HLD-060",
@@ -50037,7 +50040,7 @@
   },
   {
    "id": "LLD-016",
-   "rule": "| 17. `case_owner_id` | New column `leads.logged_by uuid not null`. `case_owner_id` keeps its live meaning (the account that added the lead) only as a backfill source, is written by nothing after stage 1, is read by nothing after stage 1, and is dropped in stage 3's one-way migration. | One fact, one column. Two columns that both mean \"the adder\" is how they end up disagreeing, and `S-PIPE-14.R3` requires the value to be uneditable and read only in بيانات الليد. |",
+   "rule": "| 17. `case_owner_id` | New column `leads.logged_by uuid not null`. `case_owner_id` keeps its live meaning (the account that added the lead) only as a backfill source, is written by nothing after stage 1, is read by nothing after stage 1, and is dropped in stage 3's one-way migration. | One fact, one column. Two columns that both mean \"the adder\" is how they end up disagreeing, and `S-PIPE-14.R7`, `S-PIPE-14.R8` requires the value to be uneditable and read only in بيانات الليد. |",
    "implements": [
     "HLD-076",
     "HLD-195",
@@ -50198,7 +50201,7 @@
   },
   {
    "id": "LLD-021",
-   "rule": "percentages are `numeric(5,2)`; no float anywhere in a money path. | `S-DEAL-01.R2` and `O-FREE-03.R1` compute money five ways from one amount. A float would make the five figures disagree by a piaster. |",
+   "rule": "percentages are `numeric(5,2)`; no float anywhere in a money path. | `S-DEAL-01.R3`, `S-DEAL-01.R4` and `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` compute money five ways from one amount. A float would make the five figures disagree by a piaster. |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -50243,7 +50246,7 @@
   },
   {
    "id": "LLD-022",
-   "rule": "| X4 | Every `timestamptz` is stored in UTC and rendered in `Africa/Cairo` by two helpers only (`fmtCairo`, `dayKeyCairo`). A day a report groups by is a stored `date` written at the moment of the fact (`attendance.work_day`, `sales.sale_date`, `targets.period_month`). | `A-SHELL-10.R1` and `O-ATT-01.R1` require a past day not to change when a setting changes. A stored date cannot move.",
+   "rule": "| X4 | Every `timestamptz` is stored in UTC and rendered in `Africa/Cairo` by two helpers only (`fmtCairo`, `dayKeyCairo`). A day a report groups by is a stored `date` written at the moment of the fact (`attendance.work_day`, `sales.sale_date`, `targets.period_month`). | `A-SHELL-10.R1` and `O-ATT-01.R3`, `O-ATT-01.R4` require a past day not to change when a setting changes. A stored date cannot move.",
    "implements": [
     "HLD-072",
     "HLD-144",
@@ -50503,7 +50506,7 @@
   },
   {
    "id": "LLD-031",
-   "rule": "| X10 | The ROI calculator is the `tools` tab for the seller, the team lead and the owner, and a «حاسبة» sub-tab of the `kpi` module for the head of sales. | `S-TOOLS-01` names all four roles, and the head of sales has no `tools` tab inside the ten `A-AUTH-06.R3` fixes. The surface has to sit inside one of those ten, and the numbers module is its home (`S-TOOLS-01.R1`, `S-TOOLS-01.R2`). |",
+   "rule": "| X10 | The ROI calculator is the `tools` tab for the seller, the team lead and the owner, and a «حاسبة» sub-tab of the `kpi` module for the head of sales. | `S-TOOLS-01` names all four roles, and the head of sales has no `tools` tab inside the ten `A-AUTH-06.R3` fixes. The surface has to sit inside one of those ten, and the numbers module is its home (`S-TOOLS-01.R1`, `S-TOOLS-01.R3`, `S-TOOLS-01.R4`). |",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -52530,7 +52533,7 @@
   },
   {
    "id": "LLD-053",
-   "rule": "| `sale_split_history` | Live | H2 | 0094 | `S-DEAL-01.R2` |",
+   "rule": "| `sale_split_history` | Live | H2 | 0094 | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -52831,7 +52834,7 @@
   },
   {
    "id": "LLD-061",
-   "rule": "| `profile_phone_history` | Live | H8 | none | `O-USERS-02.R1` |",
+   "rule": "| `profile_phone_history` | Live | H8 | none | `O-USERS-02.R3`, `O-USERS-02.R4` |",
    "implements": [
     "HLD-045",
     "HLD-097",
@@ -53201,7 +53204,7 @@
   },
   {
    "id": "LLD-073",
-   "rule": "| `freelancer_adjustments` | Live | H7 | 0113 | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments` | Live | H7 | 0113 | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -53304,7 +53307,7 @@
   },
   {
    "id": "LLD-076",
-   "rule": "| `backup_jobs` | Live | H6 | 0111 | `O-OPS-01.R1`, `O-OPS-01.R3` |",
+   "rule": "| `backup_jobs` | Live | H6 | 0111 | `O-OPS-01.R5`, `O-OPS-01.R6`, `O-OPS-01.R3` |",
    "implements": [
     "HLD-071",
     "HLD-074",
@@ -53358,7 +53361,7 @@
   },
   {
    "id": "LLD-078",
-   "rule": "| `full_name` | text | no | | `length(btrim(full_name)) between 1 and 120` | `S-PIPE-14.R1` |",
+   "rule": "| `full_name` | text | no | | `length(btrim(full_name)) between 1 and 120` | `S-PIPE-14.R4`, `S-PIPE-14.R5`, `S-PIPE-14.R6` |",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -53431,7 +53434,7 @@
   },
   {
    "id": "LLD-081",
-   "rule": "| + `logged_by` | uuid | no | | fk `profiles(id)` on delete restrict | `S-PIPE-14.R3` |",
+   "rule": "| + `logged_by` | uuid | no | | fk `profiles(id)` on delete restrict | `S-PIPE-14.R7`, `S-PIPE-14.R8` |",
    "implements": [
     "HLD-076",
     "HLD-195",
@@ -53454,7 +53457,7 @@
   },
   {
    "id": "LLD-082",
-   "rule": "| + `freelancer_id` | uuid | yes | | fk `freelancers(id)` on delete restrict | `O-FREE-02.R1` |",
+   "rule": "| + `freelancer_id` | uuid | yes | | fk `freelancers(id)` on delete restrict | `O-FREE-02.R2`, `O-FREE-02.R3`, `O-FREE-02.R4` |",
    "implements": [
     "HLD-013",
     "HLD-039",
@@ -53660,7 +53663,7 @@
   },
   {
    "id": "LLD-091",
-   "rule": "| + `pool_flag` | boolean | no | false | | `S-PIPE-22.R1`, `Q1` |",
+   "rule": "| + `pool_flag` | boolean | no | false | | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `Q1` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -53705,7 +53708,7 @@
   },
   {
    "id": "LLD-092",
-   "rule": "| + `pool_entered_at` | timestamptz | yes | | | `S-PIPE-22.R1` |",
+   "rule": "| + `pool_entered_at` | timestamptz | yes | | | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -53750,7 +53753,7 @@
   },
   {
    "id": "LLD-093",
-   "rule": "| + `pool_clock_at` | timestamptz | yes | | | `D2`, `S-PIPE-22.R1` |",
+   "rule": "| + `pool_clock_at` | timestamptz | yes | | | `D2`, `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -53795,7 +53798,7 @@
   },
   {
    "id": "LLD-094",
-   "rule": "| + `private_pool_until` | timestamptz | yes | | | `S-PIPE-22.R1` |",
+   "rule": "| + `private_pool_until` | timestamptz | yes | | | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -53904,7 +53907,7 @@
   },
   {
    "id": "LLD-098",
-   "rule": "A policy refuses every other writer, a function included (`D5`, `A-AUTH-08.R1`).",
+   "rule": "A policy refuses every other writer, a function included (`D5`, `A-AUTH-08.R4`, `A-AUTH-08.R5`).",
    "implements": [
     "HLD-001",
     "HLD-012",
@@ -53943,7 +53946,7 @@
   },
   {
    "id": "LLD-099",
-   "rule": "It has no update path (`S-PIPE-14.R3`).",
+   "rule": "It has no update path (`S-PIPE-14.R7`, `S-PIPE-14.R8`).",
    "implements": [
     "HLD-076",
     "HLD-195",
@@ -53970,7 +53973,7 @@
   },
   {
    "id": "LLD-100",
-   "rule": "`private_pool_until` is `pool_clock_at + the resolved pool_days` (`D2`, `S-PIPE-22.R1`, `Q5`).",
+   "rule": "`private_pool_until` is `pool_clock_at + the resolved pool_days` (`D2`, `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `Q5`).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -54015,7 +54018,7 @@
   },
   {
    "id": "LLD-101",
-   "rule": "`pool_flag` is set by `crm_release_lead` and cleared by `crm_claim_leads` (`S-PIPE-22.R1`, `S-PIPE-22.R3`).",
+   "rule": "`pool_flag` is set by `crm_release_lead` and cleared by `crm_claim_leads` (`S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `S-PIPE-22.R3`).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -54204,7 +54207,7 @@
   },
   {
    "id": "LLD-110",
-   "rule": "| `updated_by` | uuid | yes | | fk `profiles(id)` | `O-AUDIT-01.R1` |",
+   "rule": "| `updated_by` | uuid | yes | | fk `profiles(id)` | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -54555,7 +54558,7 @@
   },
   {
    "id": "LLD-123",
-   "rule": "| `batch_id` | uuid | yes | | fk `batches(id)` on delete set null | `S-PIPE-17.R2` |",
+   "rule": "| `batch_id` | uuid | yes | | fk `batches(id)` on delete set null | `S-PIPE-17.R3`, `S-PIPE-17.R4` |",
    "implements": [
     "HLD-049",
     "HLD-073",
@@ -54579,7 +54582,7 @@
   },
   {
    "id": "LLD-124",
-   "rule": "| `channel` | text | no | `'call'` | `in ('call','whatsapp')` | `S-LEAD-15.R3` |",
+   "rule": "| `channel` | text | no | `'call'` | `in ('call','whatsapp')` | `S-LEAD-15.R4`, `S-LEAD-15.R5` |",
    "implements": [
     "HLD-195",
     "HLD-196",
@@ -54676,7 +54679,7 @@
   },
   {
    "id": "LLD-129",
-   "rule": "| `batches.seller_id` | uuid | no | | fk `profiles(id)` | `S-PIPE-01.R1` |",
+   "rule": "| `batches.seller_id` | uuid | no | | fk `profiles(id)` | `S-PIPE-01.R5`, `S-PIPE-01.R6`, `S-PIPE-01.R7` |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -54700,7 +54703,7 @@
   },
   {
    "id": "LLD-130",
-   "rule": "| `batches.size` | integer | no | | `between 1 and 50` | `S-PIPE-16.R2` |",
+   "rule": "| `batches.size` | integer | no | | `between 1 and 50` | `S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7` |",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -54804,7 +54807,7 @@
   },
   {
    "id": "LLD-134",
-   "rule": "| `batch_leads.lead_id` | uuid | no | | fk `leads(id)` on delete cascade, pk part | `S-PIPE-04.R1` |",
+   "rule": "| `batch_leads.lead_id` | uuid | no | | fk `leads(id)` on delete cascade, pk part | `S-PIPE-04.R3`, `S-PIPE-04.R4` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -54834,7 +54837,7 @@
   },
   {
    "id": "LLD-135",
-   "rule": "| `batch_leads.added_at` | timestamptz | no | `now()` | | `S-PIPE-04.R1` |",
+   "rule": "| `batch_leads.added_at` | timestamptz | no | `now()` | | `S-PIPE-04.R3`, `S-PIPE-04.R4` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -54899,7 +54902,7 @@
   },
   {
    "id": "LLD-137",
-   "rule": "| + `batch_leads.result` | text | yes | | fk `lead_status(code)` | `S-PIPE-17.R2` |",
+   "rule": "| + `batch_leads.result` | text | yes | | fk `lead_status(code)` | `S-PIPE-17.R3`, `S-PIPE-17.R4` |",
    "implements": [
     "HLD-049",
     "HLD-073",
@@ -54947,7 +54950,7 @@
   },
   {
    "id": "LLD-139",
-   "rule": "| `id` | uuid | no | `gen_random_uuid()` | pk | `S-LEAD-05.R1` |",
+   "rule": "| `id` | uuid | no | `gen_random_uuid()` | pk | `S-LEAD-05.R4`, `S-LEAD-05.R5` |",
    "implements": [
     "HLD-195",
     "HLD-196",
@@ -55412,7 +55415,7 @@
   },
   {
    "id": "LLD-151",
-   "rule": "| `unit_id` | uuid | yes | | fk `resale_units(id)` on delete set null | `S-DEAL-02.R1` |",
+   "rule": "| `unit_id` | uuid | yes | | fk `resale_units(id)` on delete set null | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -55437,7 +55440,7 @@
   },
   {
    "id": "LLD-152",
-   "rule": "| `amount` | numeric(14,2) | no | | `> 0` | `S-DEAL-01.R2` |",
+   "rule": "| `amount` | numeric(14,2) | no | | `> 0` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -55483,7 +55486,7 @@
   },
   {
    "id": "LLD-154",
-   "rule": "| `closing_seller_id` | uuid | no | | fk `profiles(id)` on delete restrict | `S-DEAL-02.R1`, `M8` |",
+   "rule": "| `closing_seller_id` | uuid | no | | fk `profiles(id)` on delete restrict | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6`, `M8` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -55536,7 +55539,7 @@
   },
   {
    "id": "LLD-156",
-   "rule": "the function passes `settings.sale_rate_closing` (0.5) | `between 0 and 100` | `S-DEAL-01.R2` |",
+   "rule": "the function passes `settings.sale_rate_closing` (0.5) | `between 0 and 100` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -55569,7 +55572,7 @@
   },
   {
    "id": "LLD-157",
-   "rule": "| `split_pct_tl` | numeric(5,2) | no | 0.2 | `between 0 and 100` | `S-DEAL-01.R2` |",
+   "rule": "| `split_pct_tl` | numeric(5,2) | no | 0.2 | `between 0 and 100` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -55597,7 +55600,7 @@
   },
   {
    "id": "LLD-158",
-   "rule": "| `commission_closing` | numeric(14,2) | no | | `>= 0` and `= round(amount * split_pct_closing / 100, 2)` | `S-DEAL-01.R2` |",
+   "rule": "| `commission_closing` | numeric(14,2) | no | | `>= 0` and `= round(amount * split_pct_closing / 100, 2)` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -55625,7 +55628,7 @@
   },
   {
    "id": "LLD-159",
-   "rule": "| `commission_tl` | numeric(14,2) | no | 0 | `>= 0` and `= round(amount * split_pct_tl / 100, 2)` | `S-DEAL-01.R2` |",
+   "rule": "| `commission_tl` | numeric(14,2) | no | 0 | `>= 0` and `= round(amount * split_pct_tl / 100, 2)` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -55653,7 +55656,7 @@
   },
   {
    "id": "LLD-160",
-   "rule": "| `freelancer_id` | uuid | yes | | fk `freelancers(id)` on delete restrict | `O-FREE-03.R1` |",
+   "rule": "| `freelancer_id` | uuid | yes | | fk `freelancers(id)` on delete restrict | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -55682,7 +55685,7 @@
   },
   {
    "id": "LLD-161",
-   "rule": "| `freelancer_term_kind` | text | yes | | `in ('pct','fixed')` | `O-FREE-03.R1` |",
+   "rule": "| `freelancer_term_kind` | text | yes | | `in ('pct','fixed')` | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -55711,7 +55714,7 @@
   },
   {
    "id": "LLD-162",
-   "rule": "| `freelancer_term_value` | numeric(12,2) | yes | | `>= 0` | `O-FREE-03.R1` |",
+   "rule": "| `freelancer_term_value` | numeric(12,2) | yes | | `>= 0` | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -55740,7 +55743,7 @@
   },
   {
    "id": "LLD-163",
-   "rule": "| `freelancer_commission` | numeric(14,2) | no | 0 | `>= 0` | `O-FREE-03.R1` |",
+   "rule": "| `freelancer_commission` | numeric(14,2) | no | 0 | `>= 0` | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -55769,7 +55772,7 @@
   },
   {
    "id": "LLD-164",
-   "rule": "| `freelancer_payout_id` | uuid | yes | | fk `freelancer_payouts(id)` on delete set null | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payout_id` | uuid | yes | | fk `freelancer_payouts(id)` on delete set null | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -55857,7 +55860,7 @@
   },
   {
    "id": "LLD-168",
-   "rule": "| `created_by` | uuid | no | | fk `profiles(id)` | `O-AUDIT-01.R1` |",
+   "rule": "| `created_by` | uuid | no | | fk `profiles(id)` | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -55887,7 +55890,7 @@
   },
   {
    "id": "LLD-169",
-   "rule": "| `created_at`, `updated_at`, `updated_by` | | | | | `S-DEAL-02.R1` |",
+   "rule": "| `created_at`, `updated_at`, `updated_by` | | | | | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -55941,7 +55944,7 @@
   },
   {
    "id": "LLD-171",
-   "rule": "it is its own amount (`O-FREE-03.R1`).",
+   "rule": "it is its own amount (`O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4`).",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -55997,7 +56000,7 @@
   },
   {
    "id": "LLD-173",
-   "rule": "| The amount | `sales.amount` | `O-FREE-03.R1` |",
+   "rule": "| The amount | `sales.amount` | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -56031,7 +56034,7 @@
   },
   {
    "id": "LLD-174",
-   "rule": "| The closing seller's commission | `sales.commission_closing` | `S-DEAL-01.R2` |",
+   "rule": "| The closing seller's commission | `sales.commission_closing` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56064,7 +56067,7 @@
   },
   {
    "id": "LLD-175",
-   "rule": "| The team lead's commission | `sales.commission_tl` | `S-DEAL-01.R2` |",
+   "rule": "| The team lead's commission | `sales.commission_tl` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56097,7 +56100,7 @@
   },
   {
    "id": "LLD-176",
-   "rule": "| The freelancer's commission | `sales.freelancer_commission` | `O-FREE-03.R1` |",
+   "rule": "| The freelancer's commission | `sales.freelancer_commission` | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -56131,7 +56134,7 @@
   },
   {
    "id": "LLD-177",
-   "rule": "| The net left to the company | `amount - commission_closing - commission_tl - freelancer_commission` | `O-FREE-03.R1` |",
+   "rule": "| The net left to the company | `amount - commission_closing - commission_tl - freelancer_commission` | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -56165,7 +56168,7 @@
   },
   {
    "id": "LLD-178",
-   "rule": "| `id` | bigint identity | no | | pk | `S-DEAL-01.R2` |",
+   "rule": "| `id` | bigint identity | no | | pk | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56198,7 +56201,7 @@
   },
   {
    "id": "LLD-179",
-   "rule": "| `sale_id` | uuid | no | | fk `sales(id)` on delete cascade | `S-DEAL-01.R2` |",
+   "rule": "| `sale_id` | uuid | no | | fk `sales(id)` on delete cascade | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56226,7 +56229,7 @@
   },
   {
    "id": "LLD-180",
-   "rule": "| `changed_by` | uuid | no | | fk `profiles(id)` | `S-DEAL-01.R2` |",
+   "rule": "| `changed_by` | uuid | no | | fk `profiles(id)` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56254,7 +56257,7 @@
   },
   {
    "id": "LLD-181",
-   "rule": "| `changed_at` | timestamptz | no | `now()` | | `S-DEAL-01.R2` |",
+   "rule": "| `changed_at` | timestamptz | no | `now()` | | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56282,7 +56285,7 @@
   },
   {
    "id": "LLD-182",
-   "rule": "| `old_pct_closing`, `new_pct_closing` | numeric(5,2) | no | | | `S-DEAL-01.R2` |",
+   "rule": "| `old_pct_closing`, `new_pct_closing` | numeric(5,2) | no | | | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56310,7 +56313,7 @@
   },
   {
    "id": "LLD-183",
-   "rule": "| `old_commission_closing`, `new_commission_closing` | numeric(14,2) | no | | | `S-DEAL-01.R2` |",
+   "rule": "| `old_commission_closing`, `new_commission_closing` | numeric(14,2) | no | | | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56338,7 +56341,7 @@
   },
   {
    "id": "LLD-184",
-   "rule": "| `old_commission_source`, `new_commission_source` | numeric(14,2) | no | | | `S-DEAL-01.R2` |",
+   "rule": "| `old_commission_source`, `new_commission_source` | numeric(14,2) | no | | | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -56366,7 +56369,7 @@
   },
   {
    "id": "LLD-185",
-   "rule": "| `freelancers.id` | uuid | no | `gen_random_uuid()` | pk | `O-FREE-01.R1` |",
+   "rule": "| `freelancers.id` | uuid | no | `gen_random_uuid()` | pk | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -56398,7 +56401,7 @@
   },
   {
    "id": "LLD-186",
-   "rule": "| `freelancers.name` | text | no | | `length(btrim(name)) between 1 and 120` | `O-FREE-01.R1` |",
+   "rule": "| `freelancers.name` | text | no | | `length(btrim(name)) between 1 and 120` | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -56430,7 +56433,7 @@
   },
   {
    "id": "LLD-187",
-   "rule": "| `freelancers.phone_e164` | text | no | | **unique**, `~ '^\\+[1-9][0-9]{7,14}$'` | `O-FREE-01.R1`, `O-FREE-06.R1` |",
+   "rule": "| `freelancers.phone_e164` | text | no | | **unique**, `~ '^\\+[1-9][0-9]{7,14}$'` | `O-FREE-01.R2`, `O-FREE-01.R3`, `O-FREE-06.R1` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -56469,7 +56472,7 @@
   },
   {
    "id": "LLD-188",
-   "rule": "| `freelancers.term_kind` | text | no | | `in ('pct','fixed')` | `O-FREE-01.R1` |",
+   "rule": "| `freelancers.term_kind` | text | no | | `in ('pct','fixed')` | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -56506,7 +56509,7 @@
   },
   {
    "id": "LLD-189",
-   "rule": "| `freelancers.term_value` | numeric(12,2) | no | | `> 0`, `term_kind <> 'pct' or term_value <= 100` | `O-FREE-01.R1` |",
+   "rule": "| `freelancers.term_value` | numeric(12,2) | no | | `> 0`, `term_kind <> 'pct' or term_value <= 100` | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -56543,7 +56546,7 @@
   },
   {
    "id": "LLD-190",
-   "rule": "| `freelancers.active` | boolean | no | true | | `O-FREE-01.R1` |",
+   "rule": "| `freelancers.active` | boolean | no | true | | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -56580,7 +56583,7 @@
   },
   {
    "id": "LLD-191",
-   "rule": "| `freelancers.created_by`, `updated_by` | uuid | no / yes | | fk `profiles(id)` | `O-FREE-01.R1` |",
+   "rule": "| `freelancers.created_by`, `updated_by` | uuid | no / yes | | fk `profiles(id)` | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -56612,7 +56615,7 @@
   },
   {
    "id": "LLD-192",
-   "rule": "| `freelancer_payouts.id` | uuid | no | `gen_random_uuid()` | pk | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts.id` | uuid | no | `gen_random_uuid()` | pk | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56644,7 +56647,7 @@
   },
   {
    "id": "LLD-193",
-   "rule": "| `freelancer_payouts.freelancer_id` | uuid | no | | fk `freelancers(id)` on delete restrict | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts.freelancer_id` | uuid | no | | fk `freelancers(id)` on delete restrict | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56676,7 +56679,7 @@
   },
   {
    "id": "LLD-194",
-   "rule": "| `freelancer_payouts.period_month` | date | no | | `date_trunc('month', period_month) = period_month` | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts.period_month` | date | no | | `date_trunc('month', period_month) = period_month` | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56745,7 +56748,7 @@
   },
   {
    "id": "LLD-196",
-   "rule": "| `freelancer_payouts.paid_at` | timestamptz | yes | | | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts.paid_at` | timestamptz | yes | | | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56782,7 +56785,7 @@
   },
   {
    "id": "LLD-197",
-   "rule": "| `freelancer_payouts.paid_by` | uuid | yes | | fk `profiles(id)`, `(paid_at is null) = (paid_by is null)` | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts.paid_by` | uuid | yes | | fk `profiles(id)`, `(paid_at is null) = (paid_by is null)` | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56814,7 +56817,7 @@
   },
   {
    "id": "LLD-198",
-   "rule": "| + `freelancer_payouts.voided_at` | timestamptz | yes | | | `O-FREE-05.R1` |",
+   "rule": "| + `freelancer_payouts.voided_at` | timestamptz | yes | | | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56851,7 +56854,7 @@
   },
   {
    "id": "LLD-199",
-   "rule": "| + `freelancer_payouts.void_reason` | text | yes | | | `O-FREE-05.R1` |",
+   "rule": "| + `freelancer_payouts.void_reason` | text | yes | | | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56888,7 +56891,7 @@
   },
   {
    "id": "LLD-200",
-   "rule": "| `freelancer_payouts.created_by` | uuid | no | | fk `profiles(id)` | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts.created_by` | uuid | no | | fk `profiles(id)` | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56920,7 +56923,7 @@
   },
   {
    "id": "LLD-201",
-   "rule": "| `freelancer_adjustments.id` | uuid | no | `gen_random_uuid()` | pk | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments.id` | uuid | no | `gen_random_uuid()` | pk | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -56952,7 +56955,7 @@
   },
   {
    "id": "LLD-202",
-   "rule": "| `freelancer_adjustments.freelancer_id` | uuid | no | | fk `freelancers(id)` | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments.freelancer_id` | uuid | no | | fk `freelancers(id)` | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -57048,7 +57051,7 @@
   },
   {
    "id": "LLD-205",
-   "rule": "| `freelancer_adjustments.period_month` | date | no | | the month the adjustment belongs to, which for a clawback is the month after the paid payout | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments.period_month` | date | no | | the month the adjustment belongs to, which for a clawback is the month after the paid payout | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -57085,7 +57088,7 @@
   },
   {
    "id": "LLD-206",
-   "rule": "| `freelancer_adjustments.amount` | numeric | no | | signed: a clawback is negative | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments.amount` | numeric | no | | signed: a clawback is negative | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -57122,7 +57125,7 @@
   },
   {
    "id": "LLD-207",
-   "rule": "| `freelancer_adjustments.reason` | text | yes | | | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments.reason` | text | yes | | | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -57191,7 +57194,7 @@
   },
   {
    "id": "LLD-209",
-   "rule": "| `freelancer_adjustments.created_by`, `created_at` | uuid, timestamptz | yes / no | `now()` | fk `profiles(id)` | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments.created_by`, `created_at` | uuid, timestamptz | yes / no | `now()` | fk `profiles(id)` | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -57341,7 +57344,7 @@
   },
   {
    "id": "LLD-215",
-   "rule": "| + `deleted_at` | timestamptz | yes | | | `O-USERS-03.R1` |",
+   "rule": "| + `deleted_at` | timestamptz | yes | | | `O-USERS-03.R4`, `O-USERS-03.R5` |",
    "implements": [
     "HLD-013",
     "HLD-034",
@@ -57412,7 +57415,7 @@
   },
   {
    "id": "LLD-217",
-   "rule": "null means the company default | `O-DIST-06.R1` |",
+   "rule": "null means the company default | `O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4` |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -57499,7 +57502,7 @@
   },
   {
    "id": "LLD-219",
-   "rule": "on a seller it is that seller's period, on a team lead it is the team's | `S-PIPE-22.R1` |",
+   "rule": "on a seller it is that seller's period, on a team lead it is the team's | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -57548,7 +57551,7 @@
   },
   {
    "id": "LLD-220",
-   "rule": "`deleted_at` is what holds the username: the unique index on `username` stays, and the delete path does not touch it (`O-USERS-03.R1`).",
+   "rule": "`deleted_at` is what holds the username: the unique index on `username` stays, and the delete path does not touch it (`O-USERS-03.R4`, `O-USERS-03.R5`).",
    "implements": [
     "HLD-013",
     "HLD-034",
@@ -57605,7 +57608,7 @@
   },
   {
    "id": "LLD-222",
-   "rule": "| + `batch_size` | integer | no | 10 | `between 1 and 50` | `S-PIPE-16.R1`, `S-PIPE-16.R2` |",
+   "rule": "| + `batch_size` | integer | no | 10 | `between 1 and 50` | `S-PIPE-16.R3`, `S-PIPE-16.R4`, `S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7` |",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -57663,7 +57666,7 @@
   },
   {
    "id": "LLD-224",
-   "rule": "owner or head of sales only | `S-DEAL-01.R2` |",
+   "rule": "owner or head of sales only | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -57724,7 +57727,7 @@
   },
   {
    "id": "LLD-226",
-   "rule": "owner or head of sales only | `S-DEAL-01.R2` |",
+   "rule": "owner or head of sales only | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -57790,7 +57793,7 @@
   },
   {
    "id": "LLD-228",
-   "rule": "the default a new freelancer's percentage starts from | `O-FREE-01.R1` |",
+   "rule": "the default a new freelancer's percentage starts from | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -57814,14 +57817,20 @@
     "O-FREE-01.R2",
     "O-FREE-01.R3"
    ],
-   "code": null,
-   "code_verdict": "nothing",
-   "code_note": "no screen uses settings.sale_rate_freelancer (0114:43) as the register's starting percentage; crm-freelancers.js:435 defaults term_value to blank, so a new freelancer on a percentage starts from nothing",
+   "code": {
+    "file": "crm-freelancers.js",
+    "symbol": "loadRegister / regForm",
+    "line": "256-268, 284",
+    "read_at": "build 20261230-0705 (crm-freelancers.js md5 31947360)",
+    "match": "re-read"
+   },
+   "code_verdict": "works",
+   "code_note": "read at 0705: loadRegister selects settings.sale_rate_freelancer and sets S.rateFreelancer to it, falling back to 1 when the column is absent (266-268), and the register form prefills term_value from it (284). The earlier note was from a map cut before the rewrite.",
    "code_source": "map-free-dist-947ef2c9"
   },
   {
    "id": "LLD-229",
-   "rule": "| + `pool_days` | integer | no | 14 | `between 1 and 365` | `S-PIPE-22.R1` |",
+   "rule": "| + `pool_days` | integer | no | 14 | `between 1 and 365` | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -57866,7 +57875,7 @@
   },
   {
    "id": "LLD-230",
-   "rule": "| + `load_cap` | integer | no | 50 | `between 1 and 1000` | `O-DIST-06.R1` |",
+   "rule": "| + `load_cap` | integer | no | 50 | `between 1 and 1000` | `O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4` |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -57982,7 +57991,7 @@
   },
   {
    "id": "LLD-234",
-   "rule": "| + `notification_defaults` | jsonb | no | `'{}'` | keys are event codes, values are objects of role to boolean | `O-OPS-03.R1`, `S-NOTIF-03.R5` |",
+   "rule": "| + `notification_defaults` | jsonb | no | `'{}'` | keys are event codes, values are objects of role to boolean | `O-OPS-03.R1`, `S-NOTIF-03.R6`, `S-NOTIF-03.R7` |",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -58376,7 +58385,7 @@
   },
   {
    "id": "LLD-243",
-   "rule": "| `lead_events.id` | bigint identity | no | | pk | `O-AUDIT-01.R1` |",
+   "rule": "| `lead_events.id` | bigint identity | no | | pk | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -58413,7 +58422,7 @@
   },
   {
    "id": "LLD-244",
-   "rule": "| `lead_events.lead_id` | uuid | no | | fk `leads(id)` on delete cascade | `O-AUDIT-01.R1` |",
+   "rule": "| `lead_events.lead_id` | uuid | no | | fk `leads(id)` on delete cascade | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -58443,7 +58452,7 @@
   },
   {
    "id": "LLD-245",
-   "rule": "| `lead_events.event_type` | text | no | | live value set | `O-AUDIT-01.R1` |",
+   "rule": "| `lead_events.event_type` | text | no | | live value set | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -58480,7 +58489,7 @@
   },
   {
    "id": "LLD-246",
-   "rule": "| `lead_events.actor_id`, `at`, `note`, `meta` | live | | | | `O-AUDIT-01.R1` |",
+   "rule": "| `lead_events.actor_id`, `at`, `note`, `meta` | live | | | | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -58510,7 +58519,7 @@
   },
   {
    "id": "LLD-247",
-   "rule": "| + `lead_events.field` | text | yes | | | `O-AUDIT-01.R1` |",
+   "rule": "| + `lead_events.field` | text | yes | | | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -58545,7 +58554,7 @@
   },
   {
    "id": "LLD-248",
-   "rule": "| + `lead_events.old_value`, `new_value` | text | yes | | | `O-AUDIT-01.R1` |",
+   "rule": "| + `lead_events.old_value`, `new_value` | text | yes | | | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -58575,7 +58584,7 @@
   },
   {
    "id": "LLD-249",
-   "rule": "| + `lead_events.reason` | text | yes | | | `O-AUDIT-01.R1` |",
+   "rule": "| + `lead_events.reason` | text | yes | | | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -59084,7 +59093,7 @@
   },
   {
    "id": "LLD-267",
-   "rule": "| `ops_faults.build` | text | yes | | the client's build stamp | `A-SHELL-07.R1` |",
+   "rule": "| `ops_faults.build` | text | yes | | the client's build stamp | `A-SHELL-07.R2`, `A-SHELL-07.R3` |",
    "implements": [
     "HLD-040",
     "HLD-060",
@@ -59974,7 +59983,7 @@
   },
   {
    "id": "LLD-279",
-   "rule": "This is the split the HLD requires between a label's shares, changed by a team lead and above, and a campaign's mode, priority and caps, changed by the head of sales and the owner (`S-LABEL-03.R1`, `O-PIPE-05.R2`).",
+   "rule": "This is the split the HLD requires between a label's shares, changed by a team lead and above, and a campaign's mode, priority and caps, changed by the head of sales and the owner (`S-LABEL-03.R4`, `S-LABEL-03.R5`, `S-LABEL-03.R6`, `O-PIPE-05.R6`, `O-PIPE-05.R7`).",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -60055,7 +60064,7 @@
   },
   {
    "id": "LLD-281",
-   "rule": "the defaults move to `settings.notification_defaults` and a user's row is the override (`S-NOTIF-03.R5`).",
+   "rule": "the defaults move to `settings.notification_defaults` and a user's row is the override (`S-NOTIF-03.R6`, `S-NOTIF-03.R7`).",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -60118,7 +60127,7 @@
   },
   {
    "id": "LLD-283",
-   "rule": "`attendance.distance_m integer` is the design's and still pending (migration 80), written at punch time (`O-ATT-01.R1`, `O-ATT-03.R1`).",
+   "rule": "`attendance.distance_m integer` is the design's and still pending (migration 80), written at punch time (`O-ATT-01.R3`, `O-ATT-01.R4`, `O-ATT-03.R1`).",
    "implements": [
     "HLD-144",
     "HLD-222",
@@ -60200,7 +60209,7 @@
   },
   {
    "id": "LLD-286",
-   "rule": "| `leads_owner_entered` | `(owner_id, entered_at desc, id desc)` | The batch tab and every owned list: `where owner_id = $1 order by entered_at desc, id desc` with keyset paging | `S-PIPE-04.R1`, `S-PIPE-04.R2` |",
+   "rule": "| `leads_owner_entered` | `(owner_id, entered_at desc, id desc)` | The batch tab and every owned list: `where owner_id = $1 order by entered_at desc, id desc` with keyset paging | `S-PIPE-04.R3`, `S-PIPE-04.R4`, `S-PIPE-04.R2` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -60259,7 +60268,7 @@
   },
   {
    "id": "LLD-288",
-   "rule": "| `leads_sweep` | `(private_pool_until) where owner_id is not null and private_pool_until is not null` | The 25,000-lead sweep: `where owner_id is not null and private_pool_until < now() order by private_pool_until limit 500` | `S-PIPE-22.R1` |",
+   "rule": "| `leads_sweep` | `(private_pool_until) where owner_id is not null and private_pool_until is not null` | The 25,000-lead sweep: `where owner_id is not null and private_pool_until < now() order by private_pool_until limit 500` | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -60488,7 +60497,7 @@
   },
   {
    "id": "LLD-295",
-   "rule": "| `leads_freelancer` | `(freelancer_id) where freelancer_id is not null` | The freelancer statement's lead count | `O-FREE-05.R1` |",
+   "rule": "| `leads_freelancer` | `(freelancer_id) where freelancer_id is not null` | The freelancer statement's lead count | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -60520,7 +60529,7 @@
   },
   {
    "id": "LLD-296",
-   "rule": "| `leads_logged_by` | `(logged_by)` | The import report and the audit of who logged what | `S-PIPE-14.R3` |",
+   "rule": "| `leads_logged_by` | `(logged_by)` | The import report and the audit of who logged what | `S-PIPE-14.R7`, `S-PIPE-14.R8` |",
    "implements": [
     "HLD-076",
     "HLD-195",
@@ -60651,7 +60660,7 @@
   },
   {
    "id": "LLD-301",
-   "rule": "| `attempts_batch` | `(batch_id) where batch_id is not null` | Per-batch history and the close's worked check | `S-PIPE-17.R1`, `S-PIPE-17.R2` |",
+   "rule": "| `attempts_batch` | `(batch_id) where batch_id is not null` | Per-batch history and the close's worked check | `S-PIPE-17.R1`, `S-PIPE-17.R3`, `S-PIPE-17.R4` |",
    "implements": [
     "HLD-026",
     "HLD-049",
@@ -60782,7 +60791,7 @@
   },
   {
    "id": "LLD-306",
-   "rule": "| `sales_freelancer` | `(freelancer_id, sale_date) where freelancer_id is not null` | The freelancer statement per period | `O-FREE-05.R1` |",
+   "rule": "| `sales_freelancer` | `(freelancer_id, sale_date) where freelancer_id is not null` | The freelancer statement per period | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -60972,7 +60981,7 @@
   },
   {
    "id": "LLD-314",
-   "rule": "| `backup_jobs_created_at_idx` | `(created_at desc)` | The backup list | `O-OPS-01.R1` |",
+   "rule": "| `backup_jobs_created_at_idx` | `(created_at desc)` | The backup list | `O-OPS-01.R5`, `O-OPS-01.R6` |",
    "implements": [
     "HLD-071",
     "HLD-074",
@@ -60997,7 +61006,7 @@
   },
   {
    "id": "LLD-315",
-   "rule": "| `freelancer_adjustments_lookup_idx` | `(freelancer_id, period_month)` | The unabsorbed adjustments a payout takes | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_adjustments_lookup_idx` | `(freelancer_id, period_month)` | The unabsorbed adjustments a payout takes | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -61998,8 +62007,8 @@
     "S-PIPE-20.R4"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "No 0127 and no 81_drop_retired_columns.sql. Worse: pull_batch still WRITES leads.locked_until at 0105:161, so the 'no code reads the three columns' precondition is not met.",
+   "code_verdict": "process",
+   "code_note": "process, not true today: no 81_drop_retired_columns.sql exists, and the rule's own precondition fails because pull_batch still writes leads.locked_until at 0105:161.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -62069,7 +62078,7 @@
   },
   {
    "id": "LLD-328",
-   "rule": "| `leads` | select | `can_view_lead(id)` | `A-AUTH-08.R1`, `O-PIPE-07.R1` |",
+   "rule": "| `leads` | select | `can_view_lead(id)` | `A-AUTH-08.R4`, `A-AUTH-08.R5`, `O-PIPE-07.R1` |",
    "implements": [
     "HLD-001",
     "HLD-012",
@@ -62147,7 +62156,7 @@
   },
   {
    "id": "LLD-330",
-   "rule": "`logged_by = auth.uid()` is forced by a `with check` on the column default | `S-PIPE-14.R1`, `O-IMPORT-04.R1` |",
+   "rule": "`logged_by = auth.uid()` is forced by a `with check` on the column default | `S-PIPE-14.R4`, `S-PIPE-14.R5`, `S-PIPE-14.R6`, `O-IMPORT-04.R1` |",
    "implements": [
     "HLD-007",
     "HLD-013",
@@ -62181,7 +62190,7 @@
   },
   {
    "id": "LLD-331",
-   "rule": "| `leads` | update | `is_staff()` and `can_view_lead(id)` and `owner_id` unchanged and `source_text`, `source_seller_id`, `source_campaign_id`, `logged_by` unchanged, or `internal()` | `D3`, `S-PIPE-14.R3`, `O-PIPE-07.R3` |",
+   "rule": "| `leads` | update | `is_staff()` and `can_view_lead(id)` and `owner_id` unchanged and `source_text`, `source_seller_id`, `source_campaign_id`, `logged_by` unchanged, or `internal()` | `D3`, `S-PIPE-14.R7`, `S-PIPE-14.R8`, `O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6` |",
    "implements": [
     "HLD-009",
     "HLD-049",
@@ -62302,7 +62311,7 @@
   },
   {
    "id": "LLD-335",
-   "rule": "| `lead_state` | insert, update | `seller_can_work(lead_id)` or (`is_staff()` and `can_view_lead(lead_id)` and `my_role() in ('head_of_sales','owner')`), or `internal()` | `O-PIPE-06.R1`, `O-PIPE-07.R3` |",
+   "rule": "| `lead_state` | insert, update | `seller_can_work(lead_id)` or (`is_staff()` and `can_view_lead(lead_id)` and `my_role() in ('head_of_sales','owner')`), or `internal()` | `O-PIPE-06.R2`, `O-PIPE-06.R3`, `O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6` |",
    "implements": [
     "HLD-009",
     "HLD-013",
@@ -62580,7 +62589,7 @@
   },
   {
    "id": "LLD-343",
-   "rule": "| `batches` | insert, update | `false` (only `pull_batch` and `close_batch`) | `S-PIPE-01.R1`, `S-PIPE-03.R3` |",
+   "rule": "| `batches` | insert, update | `false` (only `pull_batch` and `close_batch`) | `S-PIPE-01.R5`, `S-PIPE-01.R6`, `S-PIPE-01.R7`, `S-PIPE-03.R3` |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -62617,7 +62626,7 @@
   },
   {
    "id": "LLD-344",
-   "rule": "| `batch_leads` | select | the batch's predicate | `S-PIPE-04.R1` |",
+   "rule": "| `batch_leads` | select | the batch's predicate | `S-PIPE-04.R3`, `S-PIPE-04.R4` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -62693,7 +62702,7 @@
   },
   {
    "id": "LLD-347",
-   "rule": "| `meetings` | insert, update | `seller_can_work(lead_id)` and `seller_id = auth.uid()`, or `is_company_wide()`, or `internal()` | `S-LEAD-05.R1`, `S-LEAD-17.R2` |",
+   "rule": "| `meetings` | insert, update | `seller_can_work(lead_id)` and `seller_id = auth.uid()`, or `is_company_wide()`, or `internal()` | `S-LEAD-05.R4`, `S-LEAD-05.R5`, `S-LEAD-17.R2` |",
    "implements": [
     "HLD-087",
     "HLD-195",
@@ -62738,7 +62747,7 @@
   },
   {
    "id": "LLD-349",
-   "rule": "| `roleplays` | select | `can_view_lead(lead_id)` or `with_id = auth.uid()` | `S-LEAD-18.R1` |",
+   "rule": "| `roleplays` | select | `can_view_lead(lead_id)` or `with_id = auth.uid()` | `S-LEAD-18.R3`, `S-LEAD-18.R4` |",
    "implements": [
     "HLD-093",
     "HLD-195",
@@ -62756,7 +62765,7 @@
   },
   {
    "id": "LLD-350",
-   "rule": "| `roleplays` | insert | `author_id = auth.uid()` and `can_view_lead(lead_id)` | `S-LEAD-18.R1` |",
+   "rule": "| `roleplays` | insert | `author_id = auth.uid()` and `can_view_lead(lead_id)` | `S-LEAD-18.R3`, `S-LEAD-18.R4` |",
    "implements": [
     "HLD-093",
     "HLD-195",
@@ -62793,7 +62802,7 @@
   },
   {
    "id": "LLD-352",
-   "rule": "| `lead_cil` | select | `can_view_lead(lead_id)` | `S-LEAD-12.R2` |",
+   "rule": "| `lead_cil` | select | `can_view_lead(lead_id)` | `S-LEAD-12.R3`, `S-LEAD-12.R4` |",
    "implements": [
     "HLD-046",
     "HLD-195",
@@ -62829,7 +62838,7 @@
   },
   {
    "id": "LLD-354",
-   "rule": "| `sales` | select | `can_view_lead(lead_id)` | `S-DEAL-02.R1` |",
+   "rule": "| `sales` | select | `can_view_lead(lead_id)` | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -62876,7 +62885,7 @@
   },
   {
    "id": "LLD-356",
-   "rule": "| `sale_split_history` | select | `can_view_lead((select lead_id from sales where id = sale_id))` | `S-DEAL-01.R2` |",
+   "rule": "| `sale_split_history` | select | `can_view_lead((select lead_id from sales where id = sale_id))` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -62904,7 +62913,7 @@
   },
   {
    "id": "LLD-357",
-   "rule": "| `sale_split_history` | insert, update, delete | `false` | `S-DEAL-01.R2` |",
+   "rule": "| `sale_split_history` | insert, update, delete | `false` | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -62951,7 +62960,7 @@
   },
   {
    "id": "LLD-359",
-   "rule": "| `lead_events` | insert | `false` (trigger only) | `O-AUDIT-01.R1` |",
+   "rule": "| `lead_events` | insert | `false` (trigger only) | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -62981,7 +62990,7 @@
   },
   {
    "id": "LLD-360",
-   "rule": "| `lead_events` | update, delete | `false` | `O-AUDIT-01.R1` |",
+   "rule": "| `lead_events` | update, delete | `false` | `O-AUDIT-01.R3`, `O-AUDIT-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -63043,7 +63052,7 @@
   },
   {
    "id": "LLD-362",
-   "rule": "| `suppression` | select | `is_staff()` | `O-DND-01.R1` |",
+   "rule": "| `suppression` | select | `is_staff()` | `O-DND-01.R3`, `O-DND-01.R4` |",
    "implements": [
     "HLD-215",
     "HLD-387",
@@ -63061,7 +63070,7 @@
   },
   {
    "id": "LLD-363",
-   "rule": "| `suppression` | insert | `is_staff()` | `S-LEAD-03.R1` |",
+   "rule": "| `suppression` | insert | `is_staff()` | `S-LEAD-03.R2`, `S-LEAD-03.R3` |",
    "implements": [
     "HLD-080",
     "HLD-083",
@@ -63087,7 +63096,7 @@
   },
   {
    "id": "LLD-364",
-   "rule": "| `suppression` | delete | `is_owner()` | `sql/59`, `O-DND-01.R1` |",
+   "rule": "| `suppression` | delete | `is_owner()` | `sql/59`, `O-DND-01.R3`, `O-DND-01.R4` |",
    "implements": [
     "HLD-215",
     "HLD-387",
@@ -63105,7 +63114,7 @@
   },
   {
    "id": "LLD-365",
-   "rule": "| `labels` | select | `auth.uid() is not null` | `S-PIPE-08.R1` |",
+   "rule": "| `labels` | select | `auth.uid() is not null` | `S-PIPE-08.R2`, `S-PIPE-08.R3` |",
    "implements": [
     "HLD-049",
     "HLD-074",
@@ -63200,7 +63209,7 @@
   },
   {
    "id": "LLD-369",
-   "rule": "| `routing` | select | `is_staff()` | `S-LABEL-03.R1` |",
+   "rule": "| `routing` | select | `is_staff()` | `S-LABEL-03.R4`, `S-LABEL-03.R5`, `S-LABEL-03.R6` |",
    "implements": [
     "HLD-013",
     "HLD-029",
@@ -63238,7 +63247,7 @@
   },
   {
    "id": "LLD-370",
-   "rule": "| `routing` | insert, update, delete, `is_campaign = false` | `is_staff()` | `S-LABEL-03.R1`, `S-LABEL-03.R2` |",
+   "rule": "| `routing` | insert, update, delete, `is_campaign = false` | `is_staff()` | `S-LABEL-03.R4`, `S-LABEL-03.R5`, `S-LABEL-03.R6`, `S-LABEL-03.R7`, `S-LABEL-03.R8` |",
    "implements": [
     "HLD-013",
     "HLD-029",
@@ -63279,7 +63288,7 @@
   },
   {
    "id": "LLD-371",
-   "rule": "| `routing` | insert, update, delete, `is_campaign = true` | `is_company_wide()` | `O-PIPE-05.R2` |",
+   "rule": "| `routing` | insert, update, delete, `is_campaign = true` | `is_company_wide()` | `O-PIPE-05.R6`, `O-PIPE-05.R7` |",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -63317,7 +63326,7 @@
   },
   {
    "id": "LLD-372",
-   "rule": "| `freelancers` | select | `auth.uid() is not null` (the panel shows the name on a lead) | `O-FREE-02.R1` |",
+   "rule": "| `freelancers` | select | `auth.uid() is not null` (the panel shows the name on a lead) | `O-FREE-02.R2`, `O-FREE-02.R3`, `O-FREE-02.R4` |",
    "implements": [
     "HLD-013",
     "HLD-039",
@@ -63344,7 +63353,7 @@
   },
   {
    "id": "LLD-373",
-   "rule": "| `freelancers` | insert, update, delete | `is_company_wide()` | `O-FREE-01.R1` |",
+   "rule": "| `freelancers` | insert, update, delete | `is_company_wide()` | `O-FREE-01.R2`, `O-FREE-01.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -63376,7 +63385,7 @@
   },
   {
    "id": "LLD-374",
-   "rule": "| `freelancer_payouts` | select, insert, update | `is_company_wide()` | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts` | select, insert, update | `is_company_wide()` | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -63408,7 +63417,7 @@
   },
   {
    "id": "LLD-375",
-   "rule": "| `freelancer_payouts` | delete | `false` | `O-FREE-05.R1` |",
+   "rule": "| `freelancer_payouts` | delete | `false` | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -63440,7 +63449,7 @@
   },
   {
    "id": "LLD-376",
-   "rule": "Two of these need a column-level guard, because the row predicate cannot see the column: `routing` carries both settings in one table, so the campaign columns (`mode`, `priority`, `daily_cap`) are protected by a `before insert or update` trigger `trg_routing_split` that raises `refused:routing_not_yours` when a non-company-wide caller changes one of them, and by the row policy for the rest (`S-LABEL-03.R1`, `O-PIPE-05.R2`).",
+   "rule": "Two of these need a column-level guard, because the row predicate cannot see the column: `routing` carries both settings in one table, so the campaign columns (`mode`, `priority`, `daily_cap`) are protected by a `before insert or update` trigger `trg_routing_split` that raises `refused:routing_not_yours` when a non-company-wide caller changes one of them, and by the row policy for the rest (`S-LABEL-03.R4`, `S-LABEL-03.R5`, `S-LABEL-03.R6`, `O-PIPE-05.R6`, `O-PIPE-05.R7`).",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -63505,7 +63514,7 @@
   },
   {
    "id": "LLD-378",
-   "rule": "| `resale_units` | insert | `auth.uid() is not null` (a seller saves from the lead, a manager from the screen) | `S-RESALE-02.R1` |",
+   "rule": "| `resale_units` | insert | `auth.uid() is not null` (a seller saves from the lead, a manager from the screen) | `S-RESALE-02.R4`, `S-RESALE-02.R5` |",
    "implements": [
     "HLD-013",
     "HLD-081",
@@ -63570,7 +63579,7 @@
   },
   {
    "id": "LLD-381",
-   "rule": "| `resale_unit_owner` | select | `is_staff()` or `exists (select 1 from contact_requests r where r.unit_id = unit_id and r.requester_id = auth.uid() and r.status = 'approved')` or `exists (select 1 from resale_units u where u.id = unit_id and u.created_by = auth.uid())` | `S-REQ-02.R1` |",
+   "rule": "| `resale_unit_owner` | select | `is_staff()` or `exists (select 1 from contact_requests r where r.unit_id = unit_id and r.requester_id = auth.uid() and r.status = 'approved')` or `exists (select 1 from resale_units u where u.id = unit_id and u.created_by = auth.uid())` | `S-REQ-02.R3`, `S-REQ-02.R4`, `S-REQ-02.R5` |",
    "implements": [
     "HLD-013",
     "HLD-032",
@@ -63596,7 +63605,7 @@
   },
   {
    "id": "LLD-382",
-   "rule": "| `resale_unit_owner` | insert, update | `is_staff()` or the unit's lister | `S-RESALE-02.R1` |",
+   "rule": "| `resale_unit_owner` | insert, update | `is_staff()` or the unit's lister | `S-RESALE-02.R4`, `S-RESALE-02.R5` |",
    "implements": [
     "HLD-013",
     "HLD-081",
@@ -63730,7 +63739,7 @@
   },
   {
    "id": "LLD-388",
-   "rule": "| `broadcasts` | insert | `sender_id = auth.uid()` and `is_staff()` | `S-BCAST-01.R1` |",
+   "rule": "| `broadcasts` | insert | `sender_id = auth.uid()` and `is_staff()` | `S-BCAST-01.R3`, `S-BCAST-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -63842,7 +63851,7 @@
   },
   {
    "id": "LLD-394",
-   "rule": "| `notification_settings` | select, insert, update | `user_id = auth.uid()` | `S-NOTIF-03.R2`, `S-NOTIF-03.R5` |",
+   "rule": "| `notification_settings` | select, insert, update | `user_id = auth.uid()` | `S-NOTIF-03.R2`, `S-NOTIF-03.R6`, `S-NOTIF-03.R7` |",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -64000,7 +64009,7 @@
   },
   {
    "id": "LLD-399",
-   "rule": "| `profiles` | update | `id = auth.uid()` and only the contact columns change (a trigger refuses a role, manager, active or deleted change), or `is_owner()` | `A-SHELL-02.R1`, `O-USERS-02.R1` |",
+   "rule": "| `profiles` | update | `id = auth.uid()` and only the contact columns change (a trigger refuses a role, manager, active or deleted change), or `is_owner()` | `A-SHELL-02.R3`, `A-SHELL-02.R4`, `O-USERS-02.R3`, `O-USERS-02.R4` |",
    "implements": [
     "HLD-045",
     "HLD-097",
@@ -64064,7 +64073,7 @@
   },
   {
    "id": "LLD-401",
-   "rule": "the row is written there) | `O-USERS-01.R1`, `O-USERS-03.R1` |",
+   "rule": "the row is written there) | `O-USERS-01.R1`, `O-USERS-03.R4`, `O-USERS-03.R5` |",
    "implements": [
     "HLD-013",
     "HLD-034",
@@ -64106,7 +64115,7 @@
   },
   {
    "id": "LLD-402",
-   "rule": "| `profile_phone_history` | select | the `profiles` predicate for `profile_id` | `O-USERS-02.R1` |",
+   "rule": "| `profile_phone_history` | select | the `profiles` predicate for `profile_id` | `O-USERS-02.R3`, `O-USERS-02.R4` |",
    "implements": [
     "HLD-045",
     "HLD-097",
@@ -64127,7 +64136,7 @@
   },
   {
    "id": "LLD-403",
-   "rule": "| `profile_phone_history` | insert | `is_owner()` or `profile_id = auth.uid()` | `A-SHELL-02.R1` |",
+   "rule": "| `profile_phone_history` | insert | `is_owner()` or `profile_id = auth.uid()` | `A-SHELL-02.R3`, `A-SHELL-02.R4` |",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -64178,7 +64187,7 @@
   },
   {
    "id": "LLD-406",
-   "rule": "| `attendance` | select | `profile_id = auth.uid()` or `is_company_wide()` or (`is_team_lead()` and `same_team(profile_id)`) | `O-ATT-01.R1` |",
+   "rule": "| `attendance` | select | `profile_id = auth.uid()` or `is_company_wide()` or (`is_team_lead()` and `same_team(profile_id)`) | `O-ATT-01.R3`, `O-ATT-01.R4` |",
    "implements": [
     "HLD-144",
     "HLD-222",
@@ -64215,7 +64224,7 @@
   },
   {
    "id": "LLD-408",
-   "rule": "| `settings` | select | `auth.uid() is not null` | `S-PIPE-16.R1` |",
+   "rule": "| `settings` | select | `auth.uid() is not null` | `S-PIPE-16.R3`, `S-PIPE-16.R4` |",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -64239,7 +64248,7 @@
   },
   {
    "id": "LLD-409",
-   "rule": "| `settings` | update | `false` (only `crm_settings_update`, which checks each column's owner) | `O-OPS-03.R1`, `S-PIPE-16.R2` |",
+   "rule": "| `settings` | update | `false` (only `crm_settings_update`, which checks each column's owner) | `O-OPS-03.R1`, `S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7` |",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -64588,7 +64597,7 @@
   },
   {
    "id": "LLD-424",
-   "rule": "| `knowledge_pages`, `knowledge_files`, `map_points` | insert, update, delete | `is_staff()` | `S-KNOW-03.R1` |",
+   "rule": "| `knowledge_pages`, `knowledge_files`, `map_points` | insert, update, delete | `is_staff()` | `S-KNOW-03.R2`, `S-KNOW-03.R3` |",
    "implements": [
     "HLD-013",
     "HLD-097",
@@ -64785,7 +64794,7 @@
   },
   {
    "id": "LLD-428",
-   "rule": "| A result may only be saved by the seller who owns the lead, or staff in scope, and only with the fields that result needs | Depends on the old `status_code` and on which fields arrived | `crm_save_result` | `S-LEAD-10.R1`, `A-AUTH-08.R1` |",
+   "rule": "| A result may only be saved by the seller who owns the lead, or staff in scope, and only with the fields that result needs | Depends on the old `status_code` and on which fields arrived | `crm_save_result` | `S-LEAD-10.R1`, `A-AUTH-08.R4`, `A-AUTH-08.R5` |",
    "implements": [
     "HLD-001",
     "HLD-012",
@@ -64829,7 +64838,7 @@
   },
   {
    "id": "LLD-429",
-   "rule": "| A pull needs no open batch and a load under the cap | A count and a second table | `pull_batch` | `S-PIPE-01.R4`, `O-DIST-06.R1` |",
+   "rule": "| A pull needs no open batch and a load under the cap | A count and a second table | `pull_batch` | `S-PIPE-01.R4`, `O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4` |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -64903,7 +64912,7 @@
   },
   {
    "id": "LLD-431",
-   "rule": "| A sale exists once per lead and its split is set by the owner or the head of sales | A uniqueness rule with a role, and a money computation | `crm_create_sale`, `crm_set_sale_split` | `S-DEAL-01.R1`, `S-DEAL-01.R2` |",
+   "rule": "| A sale exists once per lead and its split is set by the owner or the head of sales | A uniqueness rule with a role, and a money computation | `crm_create_sale`, `crm_set_sale_split` | `S-DEAL-01.R1`, `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -64935,7 +64944,7 @@
   },
   {
    "id": "LLD-432",
-   "rule": "| A freelancer's commission is computed with the seller's, in the same transaction | Two amounts that must agree | `crm_create_sale` | `O-FREE-03.R1` |",
+   "rule": "| A freelancer's commission is computed with the seller's, in the same transaction | Two amounts that must agree | `crm_create_sale` | `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -65016,7 +65025,7 @@
   },
   {
    "id": "LLD-436",
-   "rule": "| A batch size, a cap or a period is changed by the role the requirement names | One row holds many settings with different owners | `crm_settings_update`, `crm_set_load_cap`, `crm_set_pool_days` | `S-PIPE-16.R2`, `O-DIST-06.R1`, `S-PIPE-22.R1` |",
+   "rule": "| A batch size, a cap or a period is changed by the role the requirement names | One row holds many settings with different owners | `crm_settings_update`, `crm_set_load_cap`, `crm_set_pool_days` | `S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7`, `O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4`, `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -65104,7 +65113,7 @@
   },
   {
    "id": "LLD-438",
-   "rule": "| An account cannot delete itself or an owner | Two identity tests | `crm_account_delete`, called by the edge function | `O-USERS-03.R1` |",
+   "rule": "| An account cannot delete itself or an owner | Two identity tests | `crm_account_delete`, called by the edge function | `O-USERS-03.R4`, `O-USERS-03.R5` |",
    "implements": [
     "HLD-013",
     "HLD-034",
@@ -65247,7 +65256,7 @@
   },
   {
    "id": "LLD-443",
-   "rule": "| `crm_release_lead` | The return to the pool clears the owner and the clock | `O-DIST-02.R2`, `S-PIPE-22.R1` |",
+   "rule": "| `crm_release_lead` | The return to the pool clears the owner and the clock | `O-DIST-02.R2`, `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -65302,7 +65311,7 @@
   },
   {
    "id": "LLD-444",
-   "rule": "| `crm_pool_sweep` | The sweep has no user at all | `S-PIPE-22.R1` |",
+   "rule": "| `crm_pool_sweep` | The sweep has no user at all | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -65444,7 +65453,7 @@
   },
   {
    "id": "LLD-447",
-   "rule": "| `cil` (private) | `bucket_id = 'cil' and can_view_lead(((storage.foldername(name))[1])::uuid)` | same, on insert | `S-LEAD-12.R2`, `sql/57` |",
+   "rule": "| `cil` (private) | `bucket_id = 'cil' and can_view_lead(((storage.foldername(name))[1])::uuid)` | same, on insert | `S-LEAD-12.R3`, `S-LEAD-12.R4`, `sql/57` |",
    "implements": [
     "HLD-046",
     "HLD-195",
@@ -65629,7 +65638,7 @@
   },
   {
    "id": "LLD-454",
-   "rule": "| `phone_taken` | الرقم ده مستخدم على حساب تاني | `A-SHELL-02.R1` |",
+   "rule": "| `phone_taken` | الرقم ده مستخدم على حساب تاني | `A-SHELL-02.R3`, `A-SHELL-02.R4` |",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -65702,7 +65711,7 @@
   },
   {
    "id": "LLD-458",
-   "rule": "| `meeting_required` | حدد معاد الميتنج الأول | `S-LEAD-05.R1` |",
+   "rule": "| `meeting_required` | حدد معاد الميتنج الأول | `S-LEAD-05.R4`, `S-LEAD-05.R5` |",
    "implements": [
     "HLD-195",
     "HLD-196",
@@ -65738,7 +65747,7 @@
   },
   {
    "id": "LLD-460",
-   "rule": "| `bcast_empty` | اكتب الرسالة الأول | `S-BCAST-01.R1` |",
+   "rule": "| `bcast_empty` | اكتب الرسالة الأول | `S-BCAST-01.R3`, `S-BCAST-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -65759,7 +65768,7 @@
   },
   {
    "id": "LLD-461",
-   "rule": "| `bcast_no_pick` | اختار حد على الأقل | `S-BCAST-01.R1` |",
+   "rule": "| `bcast_no_pick` | اختار حد على الأقل | `S-BCAST-01.R3`, `S-BCAST-01.R4` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -65832,7 +65841,7 @@
   },
   {
    "id": "LLD-464",
-   "rule": "| `over_cap` | وصلت للحد بتاعك، اقفل شغل الأول | `O-DIST-06.R1` |",
+   "rule": "| `over_cap` | وصلت للحد بتاعك، اقفل شغل الأول | `O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4` |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -66028,7 +66037,7 @@
   },
   {
    "id": "LLD-472",
-   "rule": "| `split_not_yours` | تقسيم البيعة لصاحب الشركة أو مدير المبيعات | `S-DEAL-01.R2` |",
+   "rule": "| `split_not_yours` | تقسيم البيعة لصاحب الشركة أو مدير المبيعات | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -66121,7 +66130,7 @@
   },
   {
    "id": "LLD-476",
-   "rule": "| `not_yours` | مش مسموح | `A-AUTH-08.R1` |",
+   "rule": "| `not_yours` | مش مسموح | `A-AUTH-08.R4`, `A-AUTH-08.R5` |",
    "implements": [
     "HLD-001",
     "HLD-012",
@@ -66223,7 +66232,7 @@
   },
   {
    "id": "LLD-480",
-   "rule": "| `sale_required` | مفيش بيعة على الليد ده | `S-DEAL-02.R1` |",
+   "rule": "| `sale_required` | مفيش بيعة على الليد ده | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -66248,7 +66257,7 @@
   },
   {
    "id": "LLD-481",
-   "rule": "| `nothing_due` | مفيش مستحقات جديدة في الشهر ده | `O-FREE-05.R1` |",
+   "rule": "| `nothing_due` | مفيش مستحقات جديدة في الشهر ده | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -66280,7 +66289,7 @@
   },
   {
    "id": "LLD-482",
-   "rule": "| `payout_paid` | المستخلص ده مدفوع للفريلانسر. الفلوس اللى خرجت بتتسجل تسوية على الشهر الجاي، مش بيتلغي | `O-FREE-05.R1` |",
+   "rule": "| `payout_paid` | المستخلص ده مدفوع للفريلانسر. الفلوس اللى خرجت بتتسجل تسوية على الشهر الجاي، مش بيتلغي | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -66312,7 +66321,7 @@
   },
   {
    "id": "LLD-483",
-   "rule": "| `payout_voided` | المستخلص ده ملغي بالفعل | `O-FREE-05.R1` |",
+   "rule": "| `payout_voided` | المستخلص ده ملغي بالفعل | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -66344,7 +66353,7 @@
   },
   {
    "id": "LLD-484",
-   "rule": "| `sale_in_paid_payout` | البيعة دي في مستخلص مدفوع. سجل تسوية على الشهر الجاي بدل ما تلغيها | `O-FREE-05.R1` |",
+   "rule": "| `sale_in_paid_payout` | البيعة دي في مستخلص مدفوع. سجل تسوية على الشهر الجاي بدل ما تلغيها | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -66376,7 +66385,7 @@
   },
   {
    "id": "LLD-485",
-   "rule": "| `sale_in_payout_month` | البيعة دي متضمنة في مستخلص شهر سابق. اعكس المستخلص الأول وبعدين انقلها | `O-FREE-05.R1` |",
+   "rule": "| `sale_in_payout_month` | البيعة دي متضمنة في مستخلص شهر سابق. اعكس المستخلص الأول وبعدين انقلها | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -66408,7 +66417,7 @@
   },
   {
    "id": "LLD-486",
-   "rule": "| `net_not_positive` | صافي الشهر مش موجب، فيه تسويات أكبر من المستحقات | `O-FREE-05.R1` |",
+   "rule": "| `net_not_positive` | صافي الشهر مش موجب، فيه تسويات أكبر من المستحقات | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -66440,7 +66449,7 @@
   },
   {
    "id": "LLD-487",
-   "rule": "| `adjustment_zero` | قيمة التسوية مش ينفع تكون صفر | `O-FREE-05.R1` |",
+   "rule": "| `adjustment_zero` | قيمة التسوية مش ينفع تكون صفر | `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -66472,7 +66481,7 @@
   },
   {
    "id": "LLD-488",
-   "rule": "| `rate_not_yours` | نسب العمولة لصاحب الشركة أو الهيد أوف سيلز | `S-DEAL-01.R2` |",
+   "rule": "| `rate_not_yours` | نسب العمولة لصاحب الشركة أو الهيد أوف سيلز | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -66523,7 +66532,7 @@
   },
   {
    "id": "LLD-490",
-   "rule": "This one function is the only normaliser (`O-IMPORT-02.R3`, `A-SHELL-02.R2`, `S-PIPE-14.R1`).",
+   "rule": "This one function is the only normaliser (`O-IMPORT-02.R3`, `A-SHELL-02.R2`, `S-PIPE-14.R4`, `S-PIPE-14.R5`, `S-PIPE-14.R6`).",
    "implements": [
     "HLD-007",
     "HLD-013",
@@ -67405,7 +67414,7 @@
   },
   {
    "id": "LLD-494",
-   "rule": "Being the adder never writes the source (`D3`, `S-PIPE-14.R1`, `S-PIPE-22.R2`).",
+   "rule": "Being the adder never writes the source (`D3`, `S-PIPE-14.R4`, `S-PIPE-14.R5`, `S-PIPE-14.R6`, `S-PIPE-22.R9`, `S-PIPE-22.R10`).",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -67943,7 +67952,7 @@
   },
   {
    "id": "LLD-499",
-   "rule": "It never writes `source_*` (`D5`, `D3`, `O-DIST-06.R1`, `O-AUDIT-04.R1`).",
+   "rule": "It never writes `source_*` (`D5`, `D3`, `O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4`, `O-AUDIT-04.R1`).",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -68370,7 +68379,7 @@
   },
   {
    "id": "LLD-504",
-   "rule": "No arguments that identify the seller: the seller comes from the token (`S-PIPE-01.R1`).",
+   "rule": "No arguments that identify the seller: the seller comes from the token (`S-PIPE-01.R5`, `S-PIPE-01.R6`, `S-PIPE-01.R7`).",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -68890,7 +68899,7 @@
   },
   {
    "id": "LLD-509",
-   "rule": "Which leads stay and which go is `D4` applied to each lead's result, never a rule inside the close (`S-PIPE-03.R1`, `S-PIPE-15.R1`, `S-PIPE-17.R1`).",
+   "rule": "Which leads stay and which go is `D4` applied to each lead's result, never a rule inside the close (`S-PIPE-03.R1`, `S-PIPE-15.R5`, `S-PIPE-15.R6`, `S-PIPE-17.R1`).",
    "implements": [
     "HLD-013",
     "HLD-026",
@@ -69384,7 +69393,7 @@
   },
   {
    "id": "LLD-514",
-   "rule": "That order is what makes a save one transaction and one attempt (`S-LEAD-10.R1`, `S-PIPE-15.R2`, `S-PIPE-18.R1`, `D4`).",
+   "rule": "That order is what makes a save one transaction and one attempt (`S-LEAD-10.R1`, `S-PIPE-15.R2`, `S-PIPE-18.R3`, `S-PIPE-18.R4`, `S-PIPE-18.R5`, `D4`).",
    "implements": [
     "HLD-013",
     "HLD-024",
@@ -69988,7 +69997,7 @@
   },
   {
    "id": "LLD-522",
-   "rule": "A later batch may record a fresh one, and the cap still counts every no-answer across batches (`S-PIPE-06.R2`, `S-PIPE-18.R1`, `D1`, `D2`).",
+   "rule": "A later batch may record a fresh one, and the cap still counts every no-answer across batches (`S-PIPE-06.R2`, `S-PIPE-18.R3`, `S-PIPE-18.R4`, `S-PIPE-18.R5`, `D1`, `D2`).",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -70153,7 +70162,7 @@
   },
   {
    "id": "LLD-526",
-   "rule": "It is the only place a commission percentage becomes money, and every function that needs a commission calls it (`S-DEAL-01.R2`).",
+   "rule": "It is the only place a commission percentage becomes money, and every function that needs a commission calls it (`S-DEAL-01.R3`, `S-DEAL-01.R4`).",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -70903,7 +70912,7 @@
   },
   {
    "id": "LLD-531",
-   "rule": "`net_to_company = amount - commission_closing - commission_tl - freelancer_commission`, computed in the function so the screen paints five figures without a second query (`S-DEAL-01.R1`, `O-FREE-03.R1`).",
+   "rule": "`net_to_company = amount - commission_closing - commission_tl - freelancer_commission`, computed in the function so the screen paints five figures without a second query (`S-DEAL-01.R1`, `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4`).",
    "implements": [
     "HLD-013",
     "HLD-030",
@@ -71273,7 +71282,7 @@
   },
   {
    "id": "LLD-533",
-   "rule": "`source_seller_id` and `freelancer_id` are not parameters, so no correction can move them (`D3`, `S-DEAL-02.R1`, `O-FREE-04.R1`).",
+   "rule": "`source_seller_id` and `freelancer_id` are not parameters, so no correction can move them (`D3`, `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6`, `O-FREE-04.R1`).",
    "implements": [
     "HLD-013",
     "HLD-169",
@@ -71474,7 +71483,7 @@
   },
   {
    "id": "LLD-535",
-   "rule": "The team lead's line is set beside the seller's, so a split change is one call for both rates, and the history row keeps the old pair (`S-DEAL-01.R2`, `Q2`).",
+   "rule": "The team lead's line is set beside the seller's, so a split change is one call for both rates, and the history row keeps the old pair (`S-DEAL-01.R3`, `S-DEAL-01.R4`, `Q2`).",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -71902,7 +71911,7 @@
   },
   {
    "id": "LLD-539",
-   "rule": "A term change never touches a recorded sale, because the sale carries its own copy (`O-FREE-01.R1`, `O-FREE-04.R1`, `O-FREE-06.R1`).",
+   "rule": "A term change never touches a recorded sale, because the sale carries its own copy (`O-FREE-01.R2`, `O-FREE-01.R3`, `O-FREE-04.R1`, `O-FREE-06.R1`).",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -72396,7 +72405,7 @@
   },
   {
    "id": "LLD-544",
-   "rule": "It is derived every time and stored nowhere (`O-FREE-05.R1`, decision 19).",
+   "rule": "It is derived every time and stored nowhere (`O-FREE-05.R2`, `O-FREE-05.R3`, decision 19).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -72604,7 +72613,7 @@
   },
   {
    "id": "LLD-546",
-   "rule": "A sale that lands after the month's payout was marked paid creates `seq = 2` for the same month and claims only the new line, so a line is counted in one payout and the month's total still adds up (`O-FREE-05.R1`).",
+   "rule": "A sale that lands after the month's payout was marked paid creates `seq = 2` for the same month and claims only the new line, so a line is counted in one payout and the month's total still adds up (`O-FREE-05.R2`, `O-FREE-05.R3`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -72641,7 +72650,7 @@
   },
   {
    "id": "LLD-547",
-   "rule": "Refuses `refused:not_yours` for anyone else, `refused:payout_voided` when the payout is voided, and `refused:second_decision` when it is already paid (`O-FREE-05.R1`).",
+   "rule": "Refuses `refused:not_yours` for anyone else, `refused:payout_voided` when the payout is voided, and `refused:second_decision` when it is already paid (`O-FREE-05.R2`, `O-FREE-05.R3`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -72849,7 +72858,7 @@
   },
   {
    "id": "LLD-549",
-   "rule": "The row is never deleted, so the month keeps its trace and `seq` stays honest (`O-FREE-05.R1`).",
+   "rule": "The row is never deleted, so the month keeps its trace and `seq` stays honest (`O-FREE-05.R2`, `O-FREE-05.R3`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -72881,7 +72890,7 @@
   },
   {
    "id": "LLD-550",
-   "rule": "A negative amount is a clawback, and the next payout of that freelancer absorbs it (`O-FREE-05.R1`).",
+   "rule": "A negative amount is a clawback, and the next payout of that freelancer absorbs it (`O-FREE-05.R2`, `O-FREE-05.R3`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -72918,7 +72927,7 @@
   },
   {
    "id": "LLD-551",
-   "rule": "The automatic clawback is not this function: `crm_void_sale` writes one itself, dated the month after the paid payout, when a sale inside a paid payout is voided (`S-DEAL-01.R1`, `O-FREE-05.R1`).",
+   "rule": "The automatic clawback is not this function: `crm_void_sale` writes one itself, dated the month after the paid payout, when a sale inside a paid payout is voided (`S-DEAL-01.R1`, `O-FREE-05.R2`, `O-FREE-05.R3`).",
    "implements": [
     "HLD-013",
     "HLD-030",
@@ -73206,7 +73215,7 @@
   },
   {
    "id": "LLD-553",
-   "rule": "Idempotent because the predicate it selects on is false after its own write, and safe to run twice because the second run finds nothing (`S-PIPE-22.R1`, `S-PIPE-20.R4`, HLD 4.7).",
+   "rule": "Idempotent because the predicate it selects on is false after its own write, and safe to run twice because the second run finds nothing (`S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `S-PIPE-20.R4`, HLD 4.7).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -74011,7 +74020,7 @@
   },
   {
    "id": "LLD-559",
-   "rule": "The owner's number is released only through the `resale_unit_owner` policy after `status = 'approved'` (`S-REQ-02.R1`, `S-REQ-02.R2`).",
+   "rule": "The owner's number is released only through the `resale_unit_owner` policy after `status = 'approved'` (`S-REQ-02.R3`, `S-REQ-02.R4`, `S-REQ-02.R5`, `S-REQ-02.R2`).",
    "implements": [
     "HLD-013",
     "HLD-032",
@@ -74118,7 +74127,7 @@
   },
   {
    "id": "LLD-562",
-   "rule": "Neither opens its own transaction beyond the one it is in (`O-DIST-02.R1`, `O-DIST-03.R1`, `O-DIST-03.R2`, `O-DIST-04.R1`, `O-AUDIT-04.R1`).",
+   "rule": "Neither opens its own transaction beyond the one it is in (`O-DIST-02.R1`, `O-DIST-03.R4`, `O-DIST-03.R5`, `O-DIST-03.R6`, `O-DIST-03.R7`, `O-DIST-04.R1`, `O-AUDIT-04.R1`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -74345,7 +74354,7 @@
   },
   {
    "id": "LLD-565",
-   "rule": "A lead that finds nobody eligible stays in the pool, and the screen and the exception list both say why (`S-LABEL-03.R1`, `S-LABEL-03.R2`, `O-PIPE-05.R2`, `O-PIPE-05.R3`).",
+   "rule": "A lead that finds nobody eligible stays in the pool, and the screen and the exception list both say why (`S-LABEL-03.R4`, `S-LABEL-03.R5`, `S-LABEL-03.R6`, `S-LABEL-03.R7`, `S-LABEL-03.R8`, `O-PIPE-05.R6`, `O-PIPE-05.R7`, `O-PIPE-05.R3`).",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -74405,7 +74414,7 @@
   },
   {
    "id": "LLD-566",
-   "rule": "Both write one `audit_log` row of kind `settings` with the old and new value, and both refuse `refused:not_my_team` and `refused:not_yours` (`O-DIST-06.R1`, `S-PIPE-22.R1`, `O-AUDIT-05.R1`).",
+   "rule": "Both write one `audit_log` row of kind `settings` with the old and new value, and both refuse `refused:not_my_team` and `refused:not_yours` (`O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4`, `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `O-AUDIT-05.R1`).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -74648,7 +74657,7 @@
   },
   {
    "id": "LLD-570",
-   "rule": "the split above is the resolution, and it is recorded as decided (`S-PIPE-16.R2`, `O-OPS-03.R1`, `O-AUDIT-05.R1`).",
+   "rule": "the split above is the resolution, and it is recorded as decided (`S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7`, `O-OPS-03.R1`, `O-AUDIT-05.R1`).",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -74728,7 +74737,7 @@
   },
   {
    "id": "LLD-572",
-   "rule": "Refuses `refused:seller_cannot_lift` (فك الحظر للإدارة بس) for a seller and a team lead (`O-DND-01.R1`, `O-DND-01.R2`).",
+   "rule": "Refuses `refused:seller_cannot_lift` (فك الحظر للإدارة بس) for a seller and a team lead (`O-DND-01.R3`, `O-DND-01.R4`, `O-DND-01.R2`).",
    "implements": [
     "HLD-013",
     "HLD-215",
@@ -74978,7 +74987,7 @@
   },
   {
    "id": "LLD-581",
-   "rule": "an invoker function leaves the scope to the policy and says so in its row. | `A-AUTH-08.R1`, `3.3` |",
+   "rule": "an invoker function leaves the scope to the policy and says so in its row. | `A-AUTH-08.R4`, `A-AUTH-08.R5`, `3.3` |",
    "implements": [
     "HLD-001",
     "HLD-012",
@@ -75066,7 +75075,7 @@
   },
   {
    "id": "LLD-584",
-   "rule": "a rate is returned unrounded. | `S-DEAL-01.R2` |",
+   "rule": "a rate is returned unrounded. | `S-DEAL-01.R3`, `S-DEAL-01.R4` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -75099,7 +75108,7 @@
   },
   {
    "id": "LLD-585",
-   "rule": "| `crm_lead_page` | `(p_tab text, p_scope text default 'mine', p_scope_id uuid default null, p_ref uuid default null, p_cursor jsonb default null, p_limit int default 300)` | one tab's rows plus `next_cursor` and `total` | S, T, H, O | `S-PIPE-04.R1`, `S-PIPE-04.R2`, `O-PIPE-01.R1` to `O-PIPE-07.R1` |",
+   "rule": "| `crm_lead_page` | `(p_tab text, p_scope text default 'mine', p_scope_id uuid default null, p_ref uuid default null, p_cursor jsonb default null, p_limit int default 300)` | one tab's rows plus `next_cursor` and `total` | S, T, H, O | `S-PIPE-04.R3`, `S-PIPE-04.R4`, `S-PIPE-04.R2`, `O-PIPE-01.R1` to `O-PIPE-07.R1` |",
    "implements": [
     "HLD-013",
     "HLD-017",
@@ -76049,7 +76058,7 @@
   },
   {
    "id": "LLD-601",
-   "rule": "| Serves | `S-PIPE-04.R1`, `S-PIPE-04.R2`, `O-PIPE-01.R1`, `O-PIPE-02.R1`, `O-PIPE-03.R1`, `O-PIPE-04.R1`, `O-PIPE-06.R1` |",
+   "rule": "| Serves | `S-PIPE-04.R3`, `S-PIPE-04.R4`, `S-PIPE-04.R2`, `O-PIPE-01.R1`, `O-PIPE-02.R1`, `O-PIPE-03.R1`, `O-PIPE-04.R1`, `O-PIPE-06.R2`, `O-PIPE-06.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -76139,7 +76148,7 @@
   },
   {
    "id": "LLD-603",
-   "rule": "for staff, the batch named by `p_ref` | `entered_at desc, id desc` | `S-PIPE-04.R1`, `O-PIPE-01.R1` |",
+   "rule": "for staff, the batch named by `p_ref` | `entered_at desc, id desc` | `S-PIPE-04.R3`, `S-PIPE-04.R4`, `O-PIPE-01.R1` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -81219,7 +81228,7 @@
   },
   {
    "id": "LLD-650",
-   "rule": "| Serves | `O-DATA-01.R1`, `O-DATA-01.R2`, `O-DATA-03.R1`, `O-DATA-04.R4`, `O-DATA-07.R1` |",
+   "rule": "| Serves | `O-DATA-01.R1`, `O-DATA-01.R2`, `O-DATA-03.R1`, `O-DATA-04.R5`, `O-DATA-04.R6`, `O-DATA-07.R1` |",
    "implements": [
     "HLD-013",
     "HLD-081",
@@ -86995,7 +87004,7 @@
   },
   {
    "id": "LLD-693",
-   "rule": "The profile row stays so batches, roleplays and audit keep the name (`O-USERS-03.R1`, `O-USERS-03.R2`).",
+   "rule": "The profile row stays so batches, roleplays and audit keep the name (`O-USERS-03.R4`, `O-USERS-03.R5`, `O-USERS-03.R2`).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -87075,7 +87084,7 @@
   },
   {
    "id": "LLD-695",
-   "rule": "| `account` | `crm_account_delete`, `crm_freelancer_save`, `crm_freelancer_payout`, `crm_freelancer_payout_paid`, `crm_freelancer_payout_reverse`, `crm_freelancer_adjustment_add`, `crm_void_sale`, and `admin-users` through `crm_audit_write` for a create, a role change, a manager change, a disable, an enable, a phone change and a password reset | on every account, term or money change | `action = 'account'`, `entity` the table, `entity_id` the row, `detail` the field, the old value, the new value and the meta | `O-AUDIT-02.R1`, `O-FREE-01.R1`, `O-FREE-05.R1` |",
+   "rule": "| `account` | `crm_account_delete`, `crm_freelancer_save`, `crm_freelancer_payout`, `crm_freelancer_payout_paid`, `crm_freelancer_payout_reverse`, `crm_freelancer_adjustment_add`, `crm_void_sale`, and `admin-users` through `crm_audit_write` for a create, a role change, a manager change, a disable, an enable, a phone change and a password reset | on every account, term or money change | `action = 'account'`, `entity` the table, `entity_id` the row, `detail` the field, the old value, the new value and the meta | `O-AUDIT-02.R1`, `O-FREE-01.R2`, `O-FREE-01.R3`, `O-FREE-05.R2`, `O-FREE-05.R3` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -87124,7 +87133,7 @@
   },
   {
    "id": "LLD-696",
-   "rule": "| `export` | the export path in `js/reports.js`, which calls `crm_audit_write` before the file is written | on every export | `detail.meta = {filters, rows, scope}` | `O-AUDIT-03.R1`, `O-DATA-04.R4` |",
+   "rule": "| `export` | the export path in `js/reports.js`, which calls `crm_audit_write` before the file is written | on every export | `detail.meta = {filters, rows, scope}` | `O-AUDIT-03.R1`, `O-DATA-04.R5`, `O-DATA-04.R6` |",
    "implements": [
     "HLD-148",
     "HLD-212",
@@ -87171,7 +87180,7 @@
   },
   {
    "id": "LLD-698",
-   "rule": "| `settings` | the `settings_audit` and `office_points_audit` triggers (live, 0110), `crm_settings_update`, `crm_set_load_cap`, `crm_set_pool_days`, `crm_target_upsert` | on every company setting, cap, period and target change | `detail = {field, old_value, new_value, meta}`, one row per changed column | `O-AUDIT-05.R1`, `S-PIPE-16.R2` |",
+   "rule": "| `settings` | the `settings_audit` and `office_points_audit` triggers (live, 0110), `crm_settings_update`, `crm_set_load_cap`, `crm_set_pool_days`, `crm_target_upsert` | on every company setting, cap, period and target change | `detail = {field, old_value, new_value, meta}`, one row per changed column | `O-AUDIT-05.R1`, `S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7` |",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -87683,7 +87692,7 @@
   },
   {
    "id": "LLD-702",
-   "rule": "Each writes one `lead_events` row per changed field with the old and the new value, so `O-AUDIT-01.R1` holds for a change made by any path, including one the app does not offer (`O-AUDIT-01.R1`, `O-AUDIT-01.R2`).",
+   "rule": "Each writes one `lead_events` row per changed field with the old and the new value, so `O-AUDIT-01.R3`, `O-AUDIT-01.R4` holds for a change made by any path, including one the app does not offer (`O-AUDIT-01.R3`, `O-AUDIT-01.R4`, `O-AUDIT-01.R2`).",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -87716,7 +87725,7 @@
   },
   {
    "id": "LLD-703",
-   "rule": "| `crm_resolve_pool_days` | `(p_seller uuid) returns integer` | `coalesce(seller.pool_days, team_lead.pool_days, settings.pool_days, 14)`, resolved once per seller | `S-PIPE-22.R1`, decision 2 |",
+   "rule": "| `crm_resolve_pool_days` | `(p_seller uuid) returns integer` | `coalesce(seller.pool_days, team_lead.pool_days, settings.pool_days, 14)`, resolved once per seller | `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, decision 2 |",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -87761,7 +87770,7 @@
   },
   {
    "id": "LLD-704",
-   "rule": "| `crm_client_deals(p_lead uuid)` | The client's past deals, before and inside the CRM: unit, project, developer, price, who closed it, when | `S-DEAL-02.R1`, `D6` |",
+   "rule": "| `crm_client_deals(p_lead uuid)` | The client's past deals, before and inside the CRM: unit, project, developer, price, who closed it, when | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6`, `D6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -87786,7 +87795,7 @@
   },
   {
    "id": "LLD-705",
-   "rule": "| `crm_client_deal_flags(...)` | Flags a client that has a past deal on the lead card | `S-DEAL-02.R1` |",
+   "rule": "| `crm_client_deal_flags(...)` | Flags a client that has a past deal on the lead card | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -87811,7 +87820,7 @@
   },
   {
    "id": "LLD-706",
-   "rule": "| `crm_add_client_deal(...)` | Records a deal that predates the CRM against a lead, with `resale_units.developer` | `S-DEAL-02.R1`, `D6` |",
+   "rule": "| `crm_add_client_deal(...)` | Records a deal that predates the CRM against a lead, with `resale_units.developer` | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6`, `D6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -87836,7 +87845,7 @@
   },
   {
    "id": "LLD-707",
-   "rule": "| `crm_lead_set_freelancer(p_lead uuid, p_freelancer uuid)` | Records the freelancer on a lead after it was added | `O-FREE-02.R1` |",
+   "rule": "| `crm_lead_set_freelancer(p_lead uuid, p_freelancer uuid)` | Records the freelancer on a lead after it was added | `O-FREE-02.R2`, `O-FREE-02.R3`, `O-FREE-02.R4` |",
    "implements": [
     "HLD-013",
     "HLD-039",
@@ -87958,7 +87967,7 @@
   },
   {
    "id": "LLD-711",
-   "rule": "`crm_settings_update` absorbs it in 0122 | `S-PIPE-16.R2` |",
+   "rule": "`crm_settings_update` absorbs it in 0122 | `S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7` |",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -88173,7 +88182,7 @@
   },
   {
    "id": "LLD-716",
-   "rule": "| Closed deals | pipeline sub-tab | all four | `S-DEAL-02.R1` |",
+   "rule": "| Closed deals | pipeline sub-tab | all four | `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6` |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -88191,8 +88200,8 @@
     "S-DEAL-02.R6"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "no screen lists sales anywhere: app.js shows one sale inside one lead panel and crm-deals.js leaves the deal screens out by decision (crm-deals.js:33). Would need a read of sales newest first with [data-sub=closed], the five figures, [data-t=split]; the closing-seller correction cannot be built until crm_update_sale takes p_closing_seller",
+   "code_verdict": "unverified",
+   "code_note": "moved out of nothing on the build report and the user's own observation: closed deals shipped in build 0711 and painted a real sale for the head of sales. My copy of crm-deals.js is 0705 and still says in its own header that the deal screens do not ship, so I cannot point at the statement yet. Send crm-deals.js at 0711 and this becomes works with a pointer.",
    "code_source": "map-deals-resale-ee20b0f1"
   },
   {
@@ -88280,7 +88289,7 @@
   },
   {
    "id": "LLD-719",
-   "rule": "| Blocked numbers | data sub-tab | H, O | `O-DND-01.R1` |",
+   "rule": "| Blocked numbers | data sub-tab | H, O | `O-DND-01.R3`, `O-DND-01.R4` |",
    "implements": [
     "HLD-215",
     "HLD-387",
@@ -88515,7 +88524,7 @@
   },
   {
    "id": "LLD-725",
-   "rule": "| Campaign routing mode, priority and caps | labels sub-tab | H, O | `O-PIPE-05.R2` |",
+   "rule": "| Campaign routing mode, priority and caps | labels sub-tab | H, O | `O-PIPE-05.R6`, `O-PIPE-05.R7` |",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -88680,7 +88689,7 @@
   },
   {
    "id": "LLD-728",
-   "rule": "a «حاسبة» sub-tab of `kpi` for H, who has no `tools` tab inside the ten `A-AUTH-06.R3` fixes | S, T, H, O | `S-TOOLS-01.R1`, `S-TOOLS-01.R2` |",
+   "rule": "a «حاسبة» sub-tab of `kpi` for H, who has no `tools` tab inside the ten `A-AUTH-06.R3` fixes | S, T, H, O | `S-TOOLS-01.R1`, `S-TOOLS-01.R3`, `S-TOOLS-01.R4` |",
    "implements": [
     "HLD-011",
     "HLD-013",
@@ -88717,7 +88726,7 @@
   },
   {
    "id": "LLD-729",
-   "rule": "| Label routing shares | labels sub-tab | T, H, O | `S-LABEL-03.R1` |",
+   "rule": "| Label routing shares | labels sub-tab | T, H, O | `S-LABEL-03.R4`, `S-LABEL-03.R5`, `S-LABEL-03.R6` |",
    "implements": [
     "HLD-013",
     "HLD-029",
@@ -88884,7 +88893,7 @@
   },
   {
    "id": "LLD-734",
-   "rule": "| My account (`#screen-account`) | card > name, phone, email, save | `profiles` | save calls `crm_update_my_contact` | n/a | `err.phone_taken` shows الرقم ده مستخدم على حساب تاني (`A-SHELL-02.R1`) |",
+   "rule": "| My account (`#screen-account`) | card > name, phone, email, save | `profiles` | save calls `crm_update_my_contact` | n/a | `err.phone_taken` shows الرقم ده مستخدم على حساب تاني (`A-SHELL-02.R3`, `A-SHELL-02.R4`) |",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -88926,7 +88935,7 @@
   },
   {
    "id": "LLD-736",
-   "rule": "| Update notice | banner | `CRM_BUILD` vs stored | reloads once on a mismatch (`A-SHELL-07.R1`) | absent | n/a |",
+   "rule": "| Update notice | banner | `CRM_BUILD` vs stored | reloads once on a mismatch (`A-SHELL-07.R2`, `A-SHELL-07.R3`) | absent | n/a |",
    "implements": [
     "HLD-040",
     "HLD-060",
@@ -89082,7 +89091,7 @@
   },
   {
    "id": "LLD-743",
-   "rule": "it lives on the device only and is dropped on sign-out, when the lead behind it is no longer visible to that user at the next load, and at 30 days (`A-SHELL-09.R1`).",
+   "rule": "it lives on the device only and is dropped on sign-out, when the lead behind it is no longer visible to that user at the next load, and at 30 days (`A-SHELL-09.R2`, `A-SHELL-09.R3`, `A-SHELL-09.R4`, `A-SHELL-09.R5`).",
    "implements": [
     "HLD-185",
     "HLD-425"
@@ -89156,7 +89165,7 @@
   },
   {
    "id": "LLD-745",
-   "rule": "«اقفل السحبة» calls `close_batch`; row filter is client-side on name, phone, project (`S-PIPE-07.R1`); label filter reads `labels` only when labels exist (`S-PIPE-08.R1`) | each tab has its own message and never an error card (`S-PIPE-10.R1`, `S-PIPE-11.R2`) | `err.pull_open_batch` replaces «اسحب سحبة» with «اقفل السحبة» (`S-PIPE-01.R4`); `err.close_open_leads` lists the blocking lead names (`S-PIPE-17.R1`); a refused pull leaves the list as it was (`S-PIPE-01.R2`) |",
+   "rule": "«اقفل السحبة» calls `close_batch`; row filter is client-side on name, phone, project (`S-PIPE-07.R1`); label filter reads `labels` only when labels exist (`S-PIPE-08.R2`, `S-PIPE-08.R3`) | each tab has its own message and never an error card (`S-PIPE-10.R1`, `S-PIPE-11.R2`) | `err.pull_open_batch` replaces «اسحب سحبة» with «اقفل السحبة» (`S-PIPE-01.R4`); `err.close_open_leads` lists the blocking lead names (`S-PIPE-17.R1`); a refused pull leaves the list as it was (`S-PIPE-01.R2`) |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -89329,7 +89338,7 @@
   },
   {
    "id": "LLD-750",
-   "rule": "«اتصال» and «واتساب» write nothing and set the remembered channel (`S-LEAD-15.R1`, `S-LEAD-15.R3`, `S-LEAD-16.R1`); DND tick calls `crm_save_result` with `p_dnc` (`S-LEAD-14.R1`) | an empty box keeps its title and shows a dash per field (`A-UI-07.R1`) | `err.callback_required` (`S-LEAD-04.R2`); `err.meeting_required`; `err.stale_save` (`O-PERF-03.R1`); `err.label_edit` on the label control (`S-LEAD-19.R2`); a failed save keeps the panel and the typed note (`O-PERF-04.R1`) |",
+   "rule": "«اتصال» and «واتساب» write nothing and set the remembered channel (`S-LEAD-15.R1`, `S-LEAD-15.R4`, `S-LEAD-15.R5`, `S-LEAD-16.R1`); DND tick calls `crm_save_result` with `p_dnc` (`S-LEAD-14.R1`) | an empty box keeps its title and shows a dash per field (`A-UI-07.R1`) | `err.callback_required` (`S-LEAD-04.R2`); `err.meeting_required`; `err.stale_save` (`O-PERF-03.R1`); `err.label_edit` on the label control (`S-LEAD-19.R2`); a failed save keeps the panel and the typed note (`O-PERF-04.R1`) |",
    "implements": [
     "HLD-003",
     "HLD-004",
@@ -89417,7 +89426,7 @@
   },
   {
    "id": "LLD-753",
-   "rule": "| CIL box | question, mail text, photo, «CIL اتبعت» | `lead_cil` | photo upload to the `cil` bucket, then a direct `lead_cil` update | unmarked chip | n/a (`S-LEAD-12.R2`) |",
+   "rule": "| CIL box | question, mail text, photo, «CIL اتبعت» | `lead_cil` | photo upload to the `cil` bucket, then a direct `lead_cil` update | unmarked chip | n/a (`S-LEAD-12.R3`, `S-LEAD-12.R4`) |",
    "implements": [
     "HLD-046",
     "HLD-195",
@@ -89455,7 +89464,7 @@
   },
   {
    "id": "LLD-755",
-   "rule": "| Resale form from the lead | the same form as the resale screen, opened from «ريسيل» | `resale_units` | `resale_units` insert, then `resale_interests` insert | n/a | n/a (`S-RESALE-02.R1`, `S-RESALE-03.R1`) |",
+   "rule": "| Resale form from the lead | the same form as the resale screen, opened from «ريسيل» | `resale_units` | `resale_units` insert, then `resale_interests` insert | n/a | n/a (`S-RESALE-02.R4`, `S-RESALE-02.R5`, `S-RESALE-03.R1`) |",
    "implements": [
     "HLD-013",
     "HLD-081",
@@ -89517,7 +89526,7 @@
   },
   {
    "id": "LLD-757",
-   "rule": "the split control calls `crm_set_sale_split` and only renders for the owner and the head of sales | n/a | `err.second_sale` (`S-DEAL-01.R1`); `err.split_not_yours` (`S-DEAL-01.R2`) |",
+   "rule": "the split control calls `crm_set_sale_split` and only renders for the owner and the head of sales | n/a | `err.second_sale` (`S-DEAL-01.R1`); `err.split_not_yours` (`S-DEAL-01.R3`, `S-DEAL-01.R4`) |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -89575,7 +89584,7 @@
   },
   {
    "id": "LLD-759",
-   "rule": "the split calls `crm_set_sale_split` | «مفيش بيعات» | the source seller is text, never an input (`D3`, `S-DEAL-02.R1`) |",
+   "rule": "the split calls `crm_set_sale_split` | «مفيش بيعات» | the source seller is text, never an input (`D3`, `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6`) |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -89628,7 +89637,7 @@
   },
   {
    "id": "LLD-761",
-   "rule": "A lead handed over by a team lead opens no batch: it lands in the seller's own list beside a hand-added lead, takes the same results, adds one to `pull_count` and leaves the seller's open batch count untouched (`S-PIPE-21.R2`).",
+   "rule": "A lead handed over by a team lead opens no batch: it lands in the seller's own list beside a hand-added lead, takes the same results, adds one to `pull_count` and leaves the seller's open batch count untouched (`S-PIPE-21.R7`, `S-PIPE-21.R8`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -89808,7 +89817,7 @@
   },
   {
    "id": "LLD-769",
-   "rule": "| Reminder popup | `#reminder` | device state | snooze and dismiss write device state | absent | n/a (`S-NOTIF-05.R2`) |",
+   "rule": "| Reminder popup | `#reminder` | device state | snooze and dismiss write device state | absent | n/a (`S-NOTIF-05.R3`, `S-NOTIF-05.R4`) |",
    "implements": [
     "HLD-066",
     "HLD-199",
@@ -89953,7 +89962,7 @@
   },
   {
    "id": "LLD-775",
-   "rule": "| Unit card | code, price, remaining, owner block | `resale_units`, `resale_unit_owner` | «اطلب رقم المالك» inserts a `contact_requests` row | owner block hidden | the number stays hidden until a decision (`S-REQ-02.R1`) |",
+   "rule": "| Unit card | code, price, remaining, owner block | `resale_units`, `resale_unit_owner` | «اطلب رقم المالك» inserts a `contact_requests` row | owner block hidden | the number stays hidden until a decision (`S-REQ-02.R3`, `S-REQ-02.R4`, `S-REQ-02.R5`) |",
    "implements": [
     "HLD-013",
     "HLD-032",
@@ -90035,7 +90044,7 @@
   },
   {
    "id": "LLD-778",
-   "rule": "| Broadcasts (`#screen-bcast`) | composer, sent list with read marks | `broadcasts`, `broadcast_recipients` | send calls `crm_send_broadcast` | «مفيش برودكاست» | `err.bcast_empty`, `err.bcast_no_pick` (`S-BCAST-01.R1`) |",
+   "rule": "| Broadcasts (`#screen-bcast`) | composer, sent list with read marks | `broadcasts`, `broadcast_recipients` | send calls `crm_send_broadcast` | «مفيش برودكاست» | `err.bcast_empty`, `err.bcast_no_pick` (`S-BCAST-01.R3`, `S-BCAST-01.R4`) |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -90081,7 +90090,7 @@
   },
   {
    "id": "LLD-780",
-   "rule": "The requests tab carries a badge equal to the pending count for that viewer, and the pending popup appears once per session (`S-REQ-03.R1`).",
+   "rule": "The requests tab carries a badge equal to the pending count for that viewer, and the pending popup appears once per session (`S-REQ-03.R2`, `S-REQ-03.R3`).",
    "implements": [
     "HLD-204",
     "HLD-363"
@@ -90123,7 +90132,7 @@
   },
   {
    "id": "LLD-782",
-   "rule": "the delete is one transaction (a `before delete` trigger removes the links and the routing rows); shares save to `routing` with `is_campaign = false` | «مفيش ليبلز» | shares that do not sum to 100 are refused before the write (`S-LABEL-03.R2`) |",
+   "rule": "the delete is one transaction (a `before delete` trigger removes the links and the routing rows); shares save to `routing` with `is_campaign = false` | «مفيش ليبلز» | shares that do not sum to 100 are refused before the write (`S-LABEL-03.R7`, `S-LABEL-03.R8`) |",
    "implements": [
     "HLD-013",
     "HLD-043",
@@ -90143,7 +90152,7 @@
   },
   {
    "id": "LLD-783",
-   "rule": "| Campaign routing | mode, priority, caps | `routing` with `is_campaign = true` | `crm_settings_update`-style write guarded by the trigger of 3.2.2 | n/a | `err.split_not_yours` for a team lead (`O-PIPE-05.R2`) |",
+   "rule": "| Campaign routing | mode, priority, caps | `routing` with `is_campaign = true` | `crm_settings_update`-style write guarded by the trigger of 3.2.2 | n/a | `err.split_not_yours` for a team lead (`O-PIPE-05.R6`, `O-PIPE-05.R7`) |",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -90198,7 +90207,7 @@
   },
   {
    "id": "LLD-785",
-   "rule": "| Knowledge map | map, pin list, sections | `map_points`, `knowledge_pages`, `knowledge_files` | add pin is a direct insert for staff | «مفيش» per node (`S-KNOW-02.R1`) | no add control for a seller (`S-KNOW-03.R1`) |",
+   "rule": "| Knowledge map | map, pin list, sections | `map_points`, `knowledge_pages`, `knowledge_files` | add pin is a direct insert for staff | «مفيش» per node (`S-KNOW-02.R1`) | no add control for a seller (`S-KNOW-03.R2`, `S-KNOW-03.R3`) |",
    "implements": [
     "HLD-013",
     "HLD-097",
@@ -90221,7 +90230,7 @@
   },
   {
    "id": "LLD-786",
-   "rule": "the same component on the `tools` tab for S, T and O and on the `kpi` sub-tab for H | device storage only, one sheet per user | none | zeros | n/a (`S-TOOLS-01.R1`, `S-TOOLS-01.R2`, decision X10) |",
+   "rule": "the same component on the `tools` tab for S, T and O and on the `kpi` sub-tab for H | device storage only, one sheet per user | none | zeros | n/a (`S-TOOLS-01.R1`, `S-TOOLS-01.R3`, `S-TOOLS-01.R4`, decision X10) |",
    "implements": [
     "HLD-181",
     "HLD-182",
@@ -90430,7 +90439,7 @@
   },
   {
    "id": "LLD-794",
-   "rule": "a saved filter writes `saved_filters` | «مفيش نتايج» with the filter count (`O-DATA-01.R1`); a term carried in from the global search shows in the search row (`O-DATA-07.R1`) | an export holds only what the exporter may see (`O-DATA-04.R4`) |",
+   "rule": "a saved filter writes `saved_filters` | «مفيش نتايج» with the filter count (`O-DATA-01.R1`); a term carried in from the global search shows in the search row (`O-DATA-07.R1`) | an export holds only what the exporter may see (`O-DATA-04.R5`, `O-DATA-04.R6`) |",
    "implements": [
     "HLD-088",
     "HLD-212",
@@ -90640,7 +90649,7 @@
   },
   {
    "id": "LLD-799",
-   "rule": "return calls `crm_release_lead` | each bucket says it is empty (`O-DIST-01.R1`) | `err.over_cap` names the cap (`O-DIST-06.R1`) |",
+   "rule": "return calls `crm_release_lead` | each bucket says it is empty (`O-DIST-01.R1`) | `err.over_cap` names the cap (`O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4`) |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -90707,7 +90716,7 @@
   },
   {
    "id": "LLD-801",
-   "rule": "a move that would leave two owners is refused (`O-DIST-03.R2`) |",
+   "rule": "a move that would leave two owners is refused (`O-DIST-03.R6`, `O-DIST-03.R7`) |",
    "implements": [
     "HLD-049",
     "HLD-074",
@@ -90951,7 +90960,7 @@
   },
   {
    "id": "LLD-809",
-   "rule": "| Manager follow-ups (`[data-sub=\"follow\"]`) | the team's interested leads with a late flag and a per-seller late count | `crm_lead_page` with `p_tab = 'follow'` | none | «مفيش متابعات» | a manager changes no callback (`O-PIPE-07.R3`, 5.7.2) |",
+   "rule": "| Manager follow-ups (`[data-sub=\"follow\"]`) | the team's interested leads with a late flag and a per-seller late count | `crm_lead_page` with `p_tab = 'follow'` | none | «مفيش متابعات» | a manager changes no callback (`O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6`, 5.7.2) |",
    "implements": [
     "HLD-009",
     "HLD-049",
@@ -91076,7 +91085,7 @@
   },
   {
    "id": "LLD-813",
-   "rule": "| Future interest (`[data-sub=\"future\"]`) | future-interest leads with result, note and date | `crm_lead_page` with `p_tab = 'future'` | `crm_save_result` for the head of sales and the owner | «مفيش اهتمام مستقبلي» | `err.not_yours` for a team lead's forced write (`O-PIPE-06.R1`, 5.7.6) |",
+   "rule": "| Future interest (`[data-sub=\"future\"]`) | future-interest leads with result, note and date | `crm_lead_page` with `p_tab = 'future'` | `crm_save_result` for the head of sales and the owner | «مفيش اهتمام مستقبلي» | `err.not_yours` for a team lead's forced write (`O-PIPE-06.R2`, `O-PIPE-06.R3`, 5.7.6) |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -91267,7 +91276,7 @@
   },
   {
    "id": "LLD-817",
-   "rule": "Nothing on this screen writes, so there is no refusal state (`O-PIPE-01.R1`, `O-PIPE-07.R3`).",
+   "rule": "Nothing on this screen writes, so there is no refusal state (`O-PIPE-01.R1`, `O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6`).",
    "implements": [
     "HLD-009",
     "HLD-013",
@@ -91313,7 +91322,7 @@
   },
   {
    "id": "LLD-818",
-   "rule": "| Who sees it | Team lead, head of sales, owner. Read only for all three: a manager does not change a callback (`O-PIPE-07.R3`) |",
+   "rule": "| Who sees it | Team lead, head of sales, owner. Read only for all three: a manager does not change a callback (`O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6`) |",
    "implements": [
     "HLD-009",
     "HLD-049",
@@ -92520,7 +92529,7 @@
   },
   {
    "id": "LLD-832",
-   "rule": "| Serves | `O-PIPE-05.R1`, `O-PIPE-05.R2`, `O-PIPE-05.R3`, `O-PIPE-05.R4` |",
+   "rule": "| Serves | `O-PIPE-05.R1`, `O-PIPE-05.R6`, `O-PIPE-05.R7`, `O-PIPE-05.R3`, `O-PIPE-05.R4` |",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -92671,7 +92680,7 @@
   },
   {
    "id": "LLD-836",
-   "rule": "a team lead's forced write is refused `err.split_not_yours` (`O-PIPE-05.R2`) |",
+   "rule": "a team lead's forced write is refused `err.split_not_yours` (`O-PIPE-05.R6`, `O-PIPE-05.R7`) |",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -92823,7 +92832,7 @@
   },
   {
    "id": "LLD-840",
-   "rule": "a campaign with no leads left shows left 0 and the distribute control disabled; a campaign whose mode is `fixed` shows one seller and no priority list; a team lead sees no control that changes the mode, the priority or a cap, and a forced write is refused (`O-PIPE-05.R2`); a lead that found nobody eligible stays in the pool and the row says why (`O-PIPE-05.R3`).",
+   "rule": "a campaign with no leads left shows left 0 and the distribute control disabled; a campaign whose mode is `fixed` shows one seller and no priority list; a team lead sees no control that changes the mode, the priority or a cap, and a forced write is refused (`O-PIPE-05.R6`, `O-PIPE-05.R7`); a lead that found nobody eligible stays in the pool and the row says why (`O-PIPE-05.R3`).",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -92915,7 +92924,7 @@
   },
   {
    "id": "LLD-842",
-   "rule": "| Serves | `O-PIPE-06.R1`, `O-PIPE-07.R3` |",
+   "rule": "| Serves | `O-PIPE-06.R2`, `O-PIPE-06.R3`, `O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6` |",
    "implements": [
     "HLD-009",
     "HLD-013",
@@ -93451,7 +93460,7 @@
   },
   {
    "id": "LLD-847",
-   "rule": "a team lead sees the same rows with no control, and a forced write is refused `err.not_yours` (`O-PIPE-07.R3`); a save that would overwrite a newer change is refused `err.stale_save` (`O-PERF-03.R1`); the seller keeps the lead, and the manager's save is the seller's own result changing under them, which is why the attempt is written (`O-PIPE-06.R1`).",
+   "rule": "a team lead sees the same rows with no control, and a forced write is refused `err.not_yours` (`O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6`); a save that would overwrite a newer change is refused `err.stale_save` (`O-PERF-03.R1`); the seller keeps the lead, and the manager's save is the seller's own result changing under them, which is why the attempt is written (`O-PIPE-06.R2`, `O-PIPE-06.R3`).",
    "implements": [
     "HLD-009",
     "HLD-013",
@@ -93503,7 +93512,7 @@
   },
   {
    "id": "LLD-848",
-   "rule": "`O-PIPE-07.R3` is one requirement with nine rights and seven refusals, and this table is the design for it.",
+   "rule": "`O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6` is one requirement with nine rights and seven refusals, and this table is the design for it.",
    "implements": [
     "HLD-009",
     "HLD-049",
@@ -93599,7 +93608,7 @@
   },
   {
    "id": "LLD-851",
-   "rule": "| Decides a request they are asked to decide | `crm_decide_request` | `S-REQ-02.R1` |",
+   "rule": "| Decides a request they are asked to decide | `crm_decide_request` | `S-REQ-02.R3`, `S-REQ-02.R4`, `S-REQ-02.R5` |",
    "implements": [
     "HLD-013",
     "HLD-032",
@@ -93663,7 +93672,7 @@
   },
   {
    "id": "LLD-853",
-   "rule": "| Reads the future-interest list | 5.7.6, read mode | `O-PIPE-06.R1` |",
+   "rule": "| Reads the future-interest list | 5.7.6, read mode | `O-PIPE-06.R2`, `O-PIPE-06.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -93735,7 +93744,7 @@
   },
   {
    "id": "LLD-855",
-   "rule": "the `lead_state` policy allows a staff write only for `is_company_wide()` | `O-PIPE-07.R3` |",
+   "rule": "the `lead_state` policy allows a staff write only for `is_company_wide()` | `O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6` |",
    "implements": [
     "HLD-009",
     "HLD-049",
@@ -93810,7 +93819,7 @@
   },
   {
    "id": "LLD-858",
-   "rule": "`trg_audit_lead` records any that land | `S-PIPE-14.R3` |",
+   "rule": "`trg_audit_lead` records any that land | `S-PIPE-14.R7`, `S-PIPE-14.R8` |",
    "implements": [
     "HLD-076",
     "HLD-195",
@@ -93833,7 +93842,7 @@
   },
   {
    "id": "LLD-859",
-   "rule": "| Does **not** change the owner directly | the one assignment operation is the only writer of `owner_id` | `D5`, `S-PIPE-21.R1` |",
+   "rule": "| Does **not** change the owner directly | the one assignment operation is the only writer of `owner_id` | `D5`, `S-PIPE-21.R4`, `S-PIPE-21.R5`, `S-PIPE-21.R6` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -93866,7 +93875,7 @@
   },
   {
    "id": "LLD-860",
-   "rule": "A lead a team lead wants moved they move by reassignment, never by editing it (`O-DIST-03.R1`, `O-PIPE-07.R3`).",
+   "rule": "A lead a team lead wants moved they move by reassignment, never by editing it (`O-DIST-03.R4`, `O-DIST-03.R5`, `O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6`).",
    "implements": [
     "HLD-009",
     "HLD-013",
@@ -94026,7 +94035,7 @@
   },
   {
    "id": "LLD-865",
-   "rule": "`profiles` update for the rest; delete calls `crm_account_delete` | «مفيش» | a self-delete and an owner delete are refused (`O-USERS-03.R1`) |",
+   "rule": "`profiles` update for the rest; delete calls `crm_account_delete` | «مفيش» | a self-delete and an owner delete are refused (`O-USERS-03.R4`, `O-USERS-03.R5`) |",
    "implements": [
     "HLD-013",
     "HLD-034",
@@ -94061,7 +94070,7 @@
   },
   {
    "id": "LLD-866",
-   "rule": "| Attendance log | range or day, per user, last movement | `attendance` | none | «مفيش حضور» | n/a (`O-ATT-01.R1`) |",
+   "rule": "| Attendance log | range or day, per user, last movement | `attendance` | none | «مفيش حضور» | n/a (`O-ATT-01.R3`, `O-ATT-01.R4`) |",
    "implements": [
     "HLD-144",
     "HLD-222",
@@ -94200,7 +94209,7 @@
   },
   {
    "id": "LLD-872",
-   "rule": "The org chart draws every user under their manager and saves a manager change made on the chart (`O-USERS-04.R1`).",
+   "rule": "The org chart draws every user under their manager and saves a manager change made on the chart (`O-USERS-04.R2`, `O-USERS-04.R3`).",
    "implements": [
     "HLD-222",
     "HLD-398",
@@ -94222,7 +94231,7 @@
   },
   {
    "id": "LLD-873",
-   "rule": "An inactive seller pulls nothing, keeps their leads until a manager redistributes them, and has their follow-ups flagged unattended in the manager lists, while their period's numbers stay in the team reports marked with the account's state (`O-USERS-05.R1`).",
+   "rule": "An inactive seller pulls nothing, keeps their leads until a manager redistributes them, and has their follow-ups flagged unattended in the manager lists, while their period's numbers stay in the team reports marked with the account's state (`O-USERS-05.R2`, `O-USERS-05.R3`, `O-USERS-05.R4`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -94289,7 +94298,7 @@
   },
   {
    "id": "LLD-875",
-   "rule": "| 1 | `lead_info` | بيانات الليد | `full_name`, `phone_e164`, `source_text`, `source_seller`, `source_campaign`, `logged_by`, `freelancer`, `labels` (all read only) | always | `D8`, `S-PIPE-14.R3`, `O-FREE-02.R1` |",
+   "rule": "| 1 | `lead_info` | بيانات الليد | `full_name`, `phone_e164`, `source_text`, `source_seller`, `source_campaign`, `logged_by`, `freelancer`, `labels` (all read only) | always | `D8`, `S-PIPE-14.R7`, `S-PIPE-14.R8`, `O-FREE-02.R2`, `O-FREE-02.R3`, `O-FREE-02.R4` |",
    "implements": [
     "HLD-013",
     "HLD-039",
@@ -94324,7 +94333,7 @@
   },
   {
    "id": "LLD-876",
-   "rule": "| 2 | `result` | النتيجة | `status_code` picker, `is_dnc` tick | `['*']`: every result, because the picker never hides on a lead the seller owns, in a batch or not | `A-UI-03.R1`, `S-PIPE-22.R2` |",
+   "rule": "| 2 | `result` | النتيجة | `status_code` picker, `is_dnc` tick | `['*']`: every result, because the picker never hides on a lead the seller owns, in a batch or not | `A-UI-03.R2`, `A-UI-03.R3`, `S-PIPE-22.R9`, `S-PIPE-22.R10` |",
    "implements": [
     "HLD-008",
     "HLD-013",
@@ -94378,7 +94387,7 @@
   },
   {
    "id": "LLD-878",
-   "rule": "| 4 | `cil` | CIL | `needs_cil`, the mail text, `photo_path`, «CIL اتبعت» | `interested`, `meeting_set` | `S-LEAD-12.R1`, `S-LEAD-12.R2` |",
+   "rule": "| 4 | `cil` | CIL | `needs_cil`, the mail text, `photo_path`, «CIL اتبعت» | `interested`, `meeting_set` | `S-LEAD-12.R1`, `S-LEAD-12.R3`, `S-LEAD-12.R4` |",
    "implements": [
     "HLD-046",
     "HLD-195",
@@ -94561,7 +94570,7 @@
   },
   {
    "id": "LLD-885",
-   "rule": "The app calls `pull_batch()` with no seller argument (`S-PIPE-01.R1`).",
+   "rule": "The app calls `pull_batch()` with no seller argument (`S-PIPE-01.R5`, `S-PIPE-01.R6`, `S-PIPE-01.R7`).",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -94674,7 +94683,7 @@
   },
   {
    "id": "LLD-888",
-   "rule": "It counts the caller's owned leads against `coalesce(profiles.load_cap, settings.load_cap)` and raises `refused:over_cap` at the cap (`O-DIST-06.R1`).",
+   "rule": "It counts the caller's owned leads against `coalesce(profiles.load_cap, settings.load_cap)` and raises `refused:over_cap` at the cap (`O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4`).",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -94790,7 +94799,7 @@
   },
   {
    "id": "LLD-892",
-   "rule": "The tab shows the open batch's leads unioned with the seller's owned leads that have no result, newest first, 300 at a time with `[data-act=\"load-more\"]` (`S-PIPE-04.R1`).",
+   "rule": "The tab shows the open batch's leads unioned with the seller's owned leads that have no result, newest first, 300 at a time with `[data-act=\"load-more\"]` (`S-PIPE-04.R3`, `S-PIPE-04.R4`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -94861,7 +94870,7 @@
   },
   {
    "id": "LLD-894",
-   "rule": "On success it writes `batch_leads.closed_at` and `batch_leads.result`, releases through `crm_release_lead` every lead `D4` releases, and sets `batches.status = 'closed'` in the same transaction (`S-PIPE-03.R1`, `S-PIPE-03.R3`, `S-PIPE-15.R1`).",
+   "rule": "On success it writes `batch_leads.closed_at` and `batch_leads.result`, releases through `crm_release_lead` every lead `D4` releases, and sets `batches.status = 'closed'` in the same transaction (`S-PIPE-03.R1`, `S-PIPE-03.R3`, `S-PIPE-15.R5`, `S-PIPE-15.R6`).",
    "implements": [
     "HLD-013",
     "HLD-026",
@@ -95005,7 +95014,7 @@
   },
   {
    "id": "LLD-899",
-   "rule": "`renderPanel` paints the eight boxes in the declared order and hides the ones `showsFor` excludes (`A-UI-01.R1`, `A-UI-02.R1`, `A-UI-03.R1`).",
+   "rule": "`renderPanel` paints the eight boxes in the declared order and hides the ones `showsFor` excludes (`A-UI-01.R1`, `A-UI-02.R1`, `A-UI-03.R2`, `A-UI-03.R3`).",
    "implements": [
     "HLD-008",
     "HLD-013",
@@ -95043,7 +95052,7 @@
   },
   {
    "id": "LLD-900",
-   "rule": "بيانات الليد shows name, phone, source text, source seller, source campaign, logged by, freelancer and labels, all read only (`S-PIPE-14.R3`, `D3`, `O-FREE-02.R1`).",
+   "rule": "بيانات الليد shows name, phone, source text, source seller, source campaign, logged by, freelancer and labels, all read only (`S-PIPE-14.R7`, `S-PIPE-14.R8`, `D3`, `O-FREE-02.R2`, `O-FREE-02.R3`, `O-FREE-02.R4`).",
    "implements": [
     "HLD-013",
     "HLD-039",
@@ -95144,7 +95153,7 @@
   },
   {
    "id": "LLD-903",
-   "rule": "The picker repaints the boxes for that result's `showsFor` and leaves the others hidden (`S-LEAD-02.R1` to `S-LEAD-09.R1`).",
+   "rule": "The picker repaints the boxes for that result's `showsFor` and leaves the others hidden (`S-LEAD-02.R1` to `S-LEAD-09.R2`, `S-LEAD-09.R3`).",
    "implements": [
     "HLD-080",
     "HLD-083",
@@ -95236,7 +95245,7 @@
   },
   {
    "id": "LLD-906",
-   "rule": "A meeting result upserts the one `meetings` row, never a second (`S-LEAD-05.R1`, `S-LEAD-05.R3`).",
+   "rule": "A meeting result upserts the one `meetings` row, never a second (`S-LEAD-05.R4`, `S-LEAD-05.R5`, `S-LEAD-05.R3`).",
    "implements": [
     "HLD-086",
     "HLD-088",
@@ -95315,7 +95324,7 @@
   },
   {
    "id": "LLD-909",
-   "rule": "the undo calls `crm_void_attempt`, which is open for two minutes and for the caller only (`S-PIPE-06.R1`, `S-PIPE-06.R2`, `S-PIPE-06.R3`, `S-PIPE-18.R1`).",
+   "rule": "the undo calls `crm_void_attempt`, which is open for two minutes and for the caller only (`S-PIPE-06.R1`, `S-PIPE-06.R2`, `S-PIPE-06.R3`, `S-PIPE-18.R3`, `S-PIPE-18.R4`, `S-PIPE-18.R5`).",
    "implements": [
     "HLD-013",
     "HLD-074",
@@ -95348,7 +95357,7 @@
   },
   {
    "id": "LLD-910",
-   "rule": "A lead the seller added by hand has no batch and still shows the result box and its picker (`A-UI-03.R1`, `S-PIPE-22.R2`).",
+   "rule": "A lead the seller added by hand has no batch and still shows the result box and its picker (`A-UI-03.R2`, `A-UI-03.R3`, `S-PIPE-22.R9`, `S-PIPE-22.R10`).",
    "implements": [
     "HLD-008",
     "HLD-013",
@@ -95464,7 +95473,7 @@
   },
   {
    "id": "LLD-914",
-   "rule": "a window that passed while the app was closed is not replayed (`S-NOTIF-05.R1`, `S-NOTIF-05.R2`).",
+   "rule": "a window that passed while the app was closed is not replayed (`S-NOTIF-05.R1`, `S-NOTIF-05.R3`, `S-NOTIF-05.R4`).",
    "implements": [
     "HLD-066",
     "HLD-199",
@@ -95491,7 +95500,7 @@
   },
   {
    "id": "LLD-915",
-   "rule": "`crm_pool_sweep` runs every 15 minutes, selects leads whose `private_pool_until` has passed, and releases each through `crm_release_lead` with `pool_flag = true` (`S-PIPE-22.R1`).",
+   "rule": "`crm_pool_sweep` runs every 15 minutes, selects leads whose `private_pool_until` has passed, and releases each through `crm_release_lead` with `pool_flag = true` (`S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -95536,7 +95545,7 @@
   },
   {
    "id": "LLD-916",
-   "rule": "The first seller who pulls it takes it through `crm_claim_leads`, the previous seller stays in `lead_events`, and `source_*` is untouched (`S-PIPE-22.R1`, `S-PIPE-22.R3`, `D3`).",
+   "rule": "The first seller who pulls it takes it through `crm_claim_leads`, the previous seller stays in `lead_events`, and `source_*` is untouched (`S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8`, `S-PIPE-22.R3`, `D3`).",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -95612,7 +95621,7 @@
   },
   {
    "id": "LLD-918",
-   "rule": "Meeting commitment requires the time and upserts the meeting in the same save (`S-LEAD-05.R1`).",
+   "rule": "Meeting commitment requires the time and upserts the meeting in the same save (`S-LEAD-05.R4`, `S-LEAD-05.R5`).",
    "implements": [
     "HLD-195",
     "HLD-196",
@@ -95723,7 +95732,7 @@
   },
   {
    "id": "LLD-922",
-   "rule": "It copies `closing_seller_id = the lead's owner`, `source_seller_id = leads.source_seller_id`, and, when the lead carries a freelancer, `freelancer_id`, `freelancer_term_kind` and `freelancer_term_value` as the register holds them at that moment (`D3`, `O-FREE-03.R1`, `O-FREE-04.R1`).",
+   "rule": "It copies `closing_seller_id = the lead's owner`, `source_seller_id = leads.source_seller_id`, and, when the lead carries a freelancer, `freelancer_id`, `freelancer_term_kind` and `freelancer_term_value` as the register holds them at that moment (`D3`, `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4`, `O-FREE-04.R1`).",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -95756,7 +95765,7 @@
   },
   {
    "id": "LLD-923",
-   "rule": "It computes `commission_closing = crm_sale_commission(amount, split_pct_closing)` and `commission_tl = crm_sale_commission(amount, split_pct_tl)` from the two rates, defaulting to `settings.sale_rate_closing` (0.5) and `settings.sale_rate_tl` (0.2), and writes `split_pct_source = 0` and `commission_source = 0` (`S-DEAL-01.R2`, 0114).",
+   "rule": "It computes `commission_closing = crm_sale_commission(amount, split_pct_closing)` and `commission_tl = crm_sale_commission(amount, split_pct_tl)` from the two rates, defaulting to `settings.sale_rate_closing` (0.5) and `settings.sale_rate_tl` (0.2), and writes `split_pct_source = 0` and `commission_source = 0` (`S-DEAL-01.R3`, `S-DEAL-01.R4`, 0114).",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -95789,7 +95798,7 @@
   },
   {
    "id": "LLD-924",
-   "rule": "It computes `freelancer_commission = case when term_kind = 'pct' then crm_sale_commission(amount, term_value) else term_value end`, as its own amount, reducing neither commission and not part of the split (`O-FREE-03.R1`).",
+   "rule": "It computes `freelancer_commission = case when term_kind = 'pct' then crm_sale_commission(amount, term_value) else term_value end`, as its own amount, reducing neither commission and not part of the split (`O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4`).",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -95823,7 +95832,7 @@
   },
   {
    "id": "LLD-925",
-   "rule": "The sale form paints them and the arithmetic between them (`O-FREE-03.R1`, `S-DEAL-01.R2`).",
+   "rule": "The sale form paints them and the arithmetic between them (`O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4`, `S-DEAL-01.R3`, `S-DEAL-01.R4`).",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -95902,7 +95911,7 @@
   },
   {
    "id": "LLD-927",
-   "rule": "every change writes `sale_split_history` and a `lead_events` row (`S-DEAL-01.R2`, `S-DEAL-02.R2`, `Q2`).",
+   "rule": "every change writes `sale_split_history` and a `lead_events` row (`S-DEAL-01.R3`, `S-DEAL-01.R4`, `S-DEAL-02.R2`, `Q2`).",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -95931,7 +95940,7 @@
   },
   {
    "id": "LLD-928",
-   "rule": "The closed-deals tab corrects the sale through `crm_update_sale`, which cannot move the source seller or the freelancer (`S-DEAL-02.R1`, `O-FREE-04.R1`).",
+   "rule": "The closed-deals tab corrects the sale through `crm_update_sale`, which cannot move the source seller or the freelancer (`S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6`, `O-FREE-04.R1`).",
    "implements": [
     "HLD-013",
     "HLD-169",
@@ -95993,7 +96002,7 @@
   },
   {
    "id": "LLD-930",
-   "rule": "`crm_freelancer_payout` claims the unpaid lines and the unabsorbed adjustments into a payout row; `crm_freelancer_payout_paid` marks it paid with who and when; `crm_freelancer_payout_reverse` voids an unpaid payout and releases its lines; a void of a sale inside a paid payout writes a clawback dated the next month (`O-FREE-05.R1`, 0113).",
+   "rule": "`crm_freelancer_payout` claims the unpaid lines and the unabsorbed adjustments into a payout row; `crm_freelancer_payout_paid` marks it paid with who and when; `crm_freelancer_payout_reverse` voids an unpaid payout and releases its lines; a void of a sale inside a paid payout writes a clawback dated the next month (`O-FREE-05.R2`, `O-FREE-05.R3`, 0113).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -96339,7 +96348,7 @@
   },
   {
    "id": "LLD-938",
-   "rule": "Reassignment calls `crm_reassign`, which shows the count before it runs, records the reason, refuses a move that would leave a lead with two owners, and moves the leads in one transaction (`O-DIST-03.R1`, `O-DIST-03.R2`).",
+   "rule": "Reassignment calls `crm_reassign`, which shows the count before it runs, records the reason, refuses a move that would leave a lead with two owners, and moves the leads in one transaction (`O-DIST-03.R4`, `O-DIST-03.R5`, `O-DIST-03.R6`, `O-DIST-03.R7`).",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -96435,7 +96444,7 @@
   },
   {
    "id": "LLD-941",
-   "rule": "The seller picks «ريسيل» in the panel and saves the unit from the form inside the lead, with no review step (`S-LEAD-07.R1`, `S-RESALE-02.R1`).",
+   "rule": "The seller picks «ريسيل» in the panel and saves the unit from the form inside the lead, with no review step (`S-LEAD-07.R1`, `S-RESALE-02.R4`, `S-RESALE-02.R5`).",
    "implements": [
     "HLD-013",
     "HLD-081",
@@ -96525,7 +96534,7 @@
   },
   {
    "id": "LLD-944",
-   "rule": "«اطلب رقم المالك» inserts a `contact_requests` row and the number stays hidden (`S-REQ-01.R1`, `S-REQ-02.R1`).",
+   "rule": "«اطلب رقم المالك» inserts a `contact_requests` row and the number stays hidden (`S-REQ-01.R1`, `S-REQ-02.R3`, `S-REQ-02.R4`, `S-REQ-02.R5`).",
    "implements": [
     "HLD-013",
     "HLD-032",
@@ -96559,7 +96568,7 @@
   },
   {
    "id": "LLD-945",
-   "rule": "The lister decides, whatever their role, or any staff member in scope, through `crm_decide_request`, which records the author and the time and refuses a second decision (`S-REQ-02.R1`, `S-REQ-02.R2`).",
+   "rule": "The lister decides, whatever their role, or any staff member in scope, through `crm_decide_request`, which records the author and the time and refuses a second decision (`S-REQ-02.R3`, `S-REQ-02.R4`, `S-REQ-02.R5`, `S-REQ-02.R2`).",
    "implements": [
     "HLD-013",
     "HLD-032",
@@ -96707,7 +96716,7 @@
   },
   {
    "id": "LLD-951",
-   "rule": "A switch saves on the account immediately and reverts on failure (`S-NOTIF-03.R2`, `S-NOTIF-03.R5`).",
+   "rule": "A switch saves on the account immediately and reverts on failure (`S-NOTIF-03.R2`, `S-NOTIF-03.R6`, `S-NOTIF-03.R7`).",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -96944,7 +96953,7 @@
   },
   {
    "id": "LLD-960",
-   "rule": "The export reads the filtered rows, not the page, writes a UTF-8 BOM and the Arabic header, neutralises a leading `=`, `+`, `-`, `@` or tab, and calls `crm_audit_write` with kind `export` before the file is written (`O-DATA-04.R1` to `O-DATA-04.R4`, `O-AUDIT-03.R1`).",
+   "rule": "The export reads the filtered rows, not the page, writes a UTF-8 BOM and the Arabic header, neutralises a leading `=`, `+`, `-`, `@` or tab, and calls `crm_audit_write` with kind `export` before the file is written (`O-DATA-04.R1` to `O-DATA-04.R5`, `O-DATA-04.R6`, `O-AUDIT-03.R1`).",
    "implements": [
     "HLD-049",
     "HLD-074",
@@ -97270,7 +97279,7 @@
   },
   {
    "id": "LLD-974",
-   "rule": "| `A-AUTH-08.R1` | none | `as(sellerA)` select `leads`, `attempts`, `meetings` for a lead of sellerB | 0 rows from each |",
+   "rule": "| `A-AUTH-08.R4`, `A-AUTH-08.R5` | none | `as(sellerA)` select `leads`, `attempts`, `meetings` for a lead of sellerB | 0 rows from each |",
    "implements": [
     "HLD-001",
     "HLD-012",
@@ -97445,7 +97454,7 @@
   },
   {
    "id": "LLD-980",
-   "rule": "| `A-SHELL-02.R1` | `#screen-account [data-f=\"phone\"]`, `[data-act=\"save\"]` | save a phone another account holds | `data-code=\"err.phone_taken\"`, `db.profiles` unchanged |",
+   "rule": "| `A-SHELL-02.R3`, `A-SHELL-02.R4` | `#screen-account [data-f=\"phone\"]`, `[data-act=\"save\"]` | save a phone another account holds | `data-code=\"err.phone_taken\"`, `db.profiles` unchanged |",
    "implements": [
     "HLD-140",
     "HLD-185",
@@ -97592,7 +97601,7 @@
   },
   {
    "id": "LLD-987",
-   "rule": "| `A-SHELL-07.R1` | `window.CRM_BUILD` | assert the three stamps are equal, then deploy a bumped copy | exactly one reload, new stamp shown |",
+   "rule": "| `A-SHELL-07.R2`, `A-SHELL-07.R3` | `window.CRM_BUILD` | assert the three stamps are equal, then deploy a bumped copy | exactly one reload, new stamp shown |",
    "implements": [
     "HLD-040",
     "HLD-060",
@@ -97637,7 +97646,7 @@
   },
   {
    "id": "LLD-989",
-   "rule": "| `A-SHELL-09.R1` | `[data-box=\"note\"] [data-f=\"note\"]` | type, leave, return | value restored.",
+   "rule": "| `A-SHELL-09.R2`, `A-SHELL-09.R3`, `A-SHELL-09.R4`, `A-SHELL-09.R5` | `[data-box=\"note\"] [data-f=\"note\"]` | type, leave, return | value restored.",
    "implements": [
     "HLD-185",
     "HLD-425"
@@ -97762,7 +97771,7 @@
   },
   {
    "id": "LLD-994",
-   "rule": "| `A-UI-03.R1` | `[data-box=\"result\"]`, `[data-f=\"result\"]` | a new lead, then switch to follow-up, then open a self-added lead | `new` shows بيانات الليد, النتيجة, الملاحظة.",
+   "rule": "| `A-UI-03.R2`, `A-UI-03.R3` | `[data-box=\"result\"]`, `[data-f=\"result\"]` | a new lead, then switch to follow-up, then open a self-added lead | `new` shows بيانات الليد, النتيجة, الملاحظة.",
    "implements": [
     "HLD-008",
     "HLD-013",
@@ -97930,7 +97939,7 @@
   },
   {
    "id": "LLD-1000",
-   "rule": "| `S-PIPE-01.R1` | `[data-act=\"pull\"]` | click as a seller | `db.batches` one open row for that seller, `db.batch_leads` count = size, `db.leads.owner_id` = the seller, `pull_count` +1 each.",
+   "rule": "| `S-PIPE-01.R5`, `S-PIPE-01.R6`, `S-PIPE-01.R7` | `[data-act=\"pull\"]` | click as a seller | `db.batches` one open row for that seller, `db.batch_leads` count = size, `db.leads.owner_id` = the seller, `pull_count` +1 each.",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -98145,7 +98154,7 @@
   },
   {
    "id": "LLD-1008",
-   "rule": "| `S-PIPE-04.R1` | `[data-act=\"load-more\"]` | a seller with 320 owned leads | 300 rows, then the rest.",
+   "rule": "| `S-PIPE-04.R3`, `S-PIPE-04.R4` | `[data-act=\"load-more\"]` | a seller with 320 owned leads | 300 rows, then the rest.",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -98426,7 +98435,7 @@
   },
   {
    "id": "LLD-1019",
-   "rule": "| `S-PIPE-08.R1` | `[data-t=\"label-filter\"]` | with labels and without | picker absent with no labels.",
+   "rule": "| `S-PIPE-08.R2`, `S-PIPE-08.R3` | `[data-t=\"label-filter\"]` | with labels and without | picker absent with no labels.",
    "implements": [
     "HLD-049",
     "HLD-074",
@@ -98769,7 +98778,7 @@
   },
   {
    "id": "LLD-1030",
-   "rule": "| `S-PIPE-14.R1` | `#dlg-add-lead` | add with name, phone, source text and a follow-up result | row present at once, in the follow-up tab, `db.leads.source_text` as typed, `owner_id` = the seller |",
+   "rule": "| `S-PIPE-14.R4`, `S-PIPE-14.R5`, `S-PIPE-14.R6` | `#dlg-add-lead` | add with name, phone, source text and a follow-up result | row present at once, in the follow-up tab, `db.leads.source_text` as typed, `owner_id` = the seller |",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -98819,7 +98828,7 @@
   },
   {
    "id": "LLD-1032",
-   "rule": "| `S-PIPE-14.R3` | `[data-box=\"lead_info\"] [data-f=\"logged_by\"]` | add by hand, then import | the adder's name, then the importer's name.",
+   "rule": "| `S-PIPE-14.R7`, `S-PIPE-14.R8` | `[data-box=\"lead_info\"] [data-f=\"logged_by\"]` | add by hand, then import | the adder's name, then the importer's name.",
    "implements": [
     "HLD-076",
     "HLD-195",
@@ -98848,7 +98857,7 @@
   },
   {
    "id": "LLD-1033",
-   "rule": "| `S-PIPE-15.R1` | `[data-sub]`, `db.leads.owner_id` | save each of the eight results | keep results stay in their tab.",
+   "rule": "| `S-PIPE-15.R5`, `S-PIPE-15.R6` | `[data-sub]`, `db.leads.owner_id` | save each of the eight results | keep results stay in their tab.",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -98926,7 +98935,7 @@
   },
   {
    "id": "LLD-1036",
-   "rule": "| `S-PIPE-16.R1` | `[data-act=\"pull\"]` | a fresh install | batch of 10.",
+   "rule": "| `S-PIPE-16.R3`, `S-PIPE-16.R4` | `[data-act=\"pull\"]` | a fresh install | batch of 10.",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -98954,7 +98963,7 @@
   },
   {
    "id": "LLD-1037",
-   "rule": "| `S-PIPE-16.R2` | settings batch size | set 8, then pull from two sellers | both pull 8.",
+   "rule": "| `S-PIPE-16.R5`, `S-PIPE-16.R6`, `S-PIPE-16.R7` | settings batch size | set 8, then pull from two sellers | both pull 8.",
    "implements": [
     "HLD-013",
     "HLD-083",
@@ -99082,7 +99091,7 @@
   },
   {
    "id": "LLD-1041",
-   "rule": "| `S-PIPE-17.R2` | `[data-box=\"history\"]` | pull a lead twice | two groups, the first batch's attempts readable, neither overwritten.",
+   "rule": "| `S-PIPE-17.R3`, `S-PIPE-17.R4` | `[data-box=\"history\"]` | pull a lead twice | two groups, the first batch's attempts readable, neither overwritten.",
    "implements": [
     "HLD-049",
     "HLD-073",
@@ -99145,7 +99154,7 @@
   },
   {
    "id": "LLD-1043",
-   "rule": "| `S-PIPE-18.R1` | `[data-act=\"no-answer\"]` | record a no-answer | `owner_id` null, result «جديد», `db.attempts` one row, `cooling_until` in the future, absent from the pool count |",
+   "rule": "| `S-PIPE-18.R3`, `S-PIPE-18.R4`, `S-PIPE-18.R5` | `[data-act=\"no-answer\"]` | record a no-answer | `owner_id` null, result «جديد», `db.attempts` one row, `cooling_until` in the future, absent from the pool count |",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -99327,7 +99336,7 @@
   },
   {
    "id": "LLD-1050",
-   "rule": "| `S-PIPE-21.R1` | none | the five paths that assign | one owner, one more pull, flag cleared, `source_*` unchanged, no lead with two owners |",
+   "rule": "| `S-PIPE-21.R4`, `S-PIPE-21.R5`, `S-PIPE-21.R6` | none | the five paths that assign | one owner, one more pull, flag cleared, `source_*` unchanged, no lead with two owners |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -99364,7 +99373,7 @@
   },
   {
    "id": "LLD-1051",
-   "rule": "| `S-PIPE-21.R2` | `[data-sub=\"batch\"]` | hand a lead to a seller with an open batch | lead in the seller's own list, takes a result, batch count unchanged |",
+   "rule": "| `S-PIPE-21.R7`, `S-PIPE-21.R8` | `[data-sub=\"batch\"]` | hand a lead to a seller with an open batch | lead in the seller's own list, takes a result, batch count unchanged |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -99417,7 +99426,7 @@
   },
   {
    "id": "LLD-1053",
-   "rule": "| `S-PIPE-22.R1` | `db.leads` | a follow-up lead idle 14 days, and one with a callback 3 weeks out | first released and flagged, second still owned until the callback passes.",
+   "rule": "| `S-PIPE-22.R4`, `S-PIPE-22.R5`, `S-PIPE-22.R6`, `S-PIPE-22.R7`, `S-PIPE-22.R8` | `db.leads` | a follow-up lead idle 14 days, and one with a callback 3 weeks out | first released and flagged, second still owned until the callback passes.",
    "implements": [
     "HLD-013",
     "HLD-023",
@@ -99511,7 +99520,7 @@
   },
   {
    "id": "LLD-1055",
-   "rule": "| `S-PIPE-22.R2` | `[data-sub=\"follow\"]` | seller adds a lead with follow-up | in the tab at once, `private_pool_until` set, `source_text` as typed including empty |",
+   "rule": "| `S-PIPE-22.R9`, `S-PIPE-22.R10` | `[data-sub=\"follow\"]` | seller adds a lead with follow-up | in the tab at once, `private_pool_until` set, `source_text` as typed including empty |",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -99601,7 +99610,7 @@
   },
   {
    "id": "LLD-1059",
-   "rule": "| `S-LEAD-03.R1` | `[data-box=\"note\"]`, `db.suppression` | save «مش مهتم» | one suppression row with the status as its reason, lead on the DND list |",
+   "rule": "| `S-LEAD-03.R2`, `S-LEAD-03.R3` | `[data-box=\"note\"]`, `db.suppression` | save «مش مهتم» | one suppression row with the status as its reason, lead on the DND list |",
    "implements": [
     "HLD-080",
     "HLD-083",
@@ -99712,7 +99721,7 @@
   },
   {
    "id": "LLD-1063",
-   "rule": "| `S-LEAD-05.R1` | `[data-f=\"meeting_at\"]`, `#screen-calendar` | save meeting commitment | one `db.meetings` row at that time, lead in the meeting tab, event on the calendar |",
+   "rule": "| `S-LEAD-05.R4`, `S-LEAD-05.R5` | `[data-f=\"meeting_at\"]`, `#screen-calendar` | save meeting commitment | one `db.meetings` row at that time, lead in the meeting tab, event on the calendar |",
    "implements": [
     "HLD-195",
     "HLD-196",
@@ -99868,7 +99877,7 @@
   },
   {
    "id": "LLD-1069",
-   "rule": "| `S-LEAD-09.R1` | `[data-f=\"result\"]` | pick «بروكر» | option present, chip shown, lead unowned, on the blocked list |",
+   "rule": "| `S-LEAD-09.R2`, `S-LEAD-09.R3` | `[data-f=\"result\"]` | pick «بروكر» | option present, chip shown, lead unowned, on the blocked list |",
    "implements": [
     "HLD-083",
     "HLD-088",
@@ -100048,7 +100057,7 @@
   },
   {
    "id": "LLD-1076",
-   "rule": "| `S-LEAD-12.R2` | `[data-act=\"cil-sent\"]`, `[data-chip=\"cil\"]` | tick yes, upload a photo, send | mail text offered, photo in the `cil` bucket, chip marked |",
+   "rule": "| `S-LEAD-12.R3`, `S-LEAD-12.R4` | `[data-act=\"cil-sent\"]`, `[data-chip=\"cil\"]` | tick yes, upload a photo, send | mail text offered, photo in the `cil` bucket, chip marked |",
    "implements": [
     "HLD-046",
     "HLD-195",
@@ -100239,7 +100248,7 @@
   },
   {
    "id": "LLD-1084",
-   "rule": "| `S-LEAD-15.R3` | `db.attempts` | call then save.",
+   "rule": "| `S-LEAD-15.R4`, `S-LEAD-15.R5` | `db.attempts` | call then save.",
    "implements": [
     "HLD-195",
     "HLD-196",
@@ -100364,7 +100373,7 @@
   },
   {
    "id": "LLD-1089",
-   "rule": "| `S-LEAD-18.R1` | `[data-act=\"roleplay-add\"]` | save a developer roleplay and a shared one | two rows.",
+   "rule": "| `S-LEAD-18.R3`, `S-LEAD-18.R4` | `[data-act=\"roleplay-add\"]` | save a developer roleplay and a shared one | two rows.",
    "implements": [
     "HLD-093",
     "HLD-195",
@@ -100604,7 +100613,7 @@
   },
   {
    "id": "LLD-1098",
-   "rule": "| `S-DEAL-01.R2` | `[data-t=\"commission-closing\"]`, `[data-t=\"split\"]` | set a split as the owner alone, change it as the head of sales | both take effect.",
+   "rule": "| `S-DEAL-01.R3`, `S-DEAL-01.R4` | `[data-t=\"commission-closing\"]`, `[data-t=\"split\"]` | set a split as the owner alone, change it as the head of sales | both take effect.",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -100668,7 +100677,7 @@
   },
   {
    "id": "LLD-1100",
-   "rule": "| `S-DEAL-02.R1` | `[data-sub=\"closed\"]` | correct the closing seller | the same row changes, `source_seller_id` unchanged and not an input |",
+   "rule": "| `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6` | `[data-sub=\"closed\"]` | correct the closing seller | the same row changes, `source_seller_id` unchanged and not an input |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -101107,7 +101116,7 @@
   },
   {
    "id": "LLD-1117",
-   "rule": "| `S-NOTIF-03.R5` | `[data-event] input` | turn one off, sign in on another device | still off.",
+   "rule": "| `S-NOTIF-03.R6`, `S-NOTIF-03.R7` | `[data-event] input` | turn one off, sign in on another device | still off.",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -101219,7 +101228,7 @@
   },
   {
    "id": "LLD-1121",
-   "rule": "| `S-NOTIF-05.R2` | `#reminder` | a window that passed while closed | no reminder on reopen.",
+   "rule": "| `S-NOTIF-05.R3`, `S-NOTIF-05.R4` | `#reminder` | a window that passed while closed | no reminder on reopen.",
    "implements": [
     "HLD-066",
     "HLD-199",
@@ -101297,7 +101306,7 @@
   },
   {
    "id": "LLD-1124",
-   "rule": "| `S-RESALE-02.R1` | `#dlg-unit` | save from the lead and from the screen | the same form and code both ways, no approval step |",
+   "rule": "| `S-RESALE-02.R4`, `S-RESALE-02.R5` | `#dlg-unit` | save from the lead and from the screen | the same form and code both ways, no approval step |",
    "implements": [
     "HLD-013",
     "HLD-081",
@@ -101519,7 +101528,7 @@
   },
   {
    "id": "LLD-1132",
-   "rule": "| `S-REQ-02.R1` | `[data-act=\"decide\"]` | the lister, a manager, and an unrelated seller | first two see and decide.",
+   "rule": "| `S-REQ-02.R3`, `S-REQ-02.R4`, `S-REQ-02.R5` | `[data-act=\"decide\"]` | the lister, a manager, and an unrelated seller | first two see and decide.",
    "implements": [
     "HLD-013",
     "HLD-032",
@@ -101607,7 +101616,7 @@
   },
   {
    "id": "LLD-1135",
-   "rule": "| `S-REQ-03.R1` | `[data-tab=\"requests\"] .badge`, `#req-popup` | two pending, then dismiss | badge 2.",
+   "rule": "| `S-REQ-03.R2`, `S-REQ-03.R3` | `[data-tab=\"requests\"] .badge`, `#req-popup` | two pending, then dismiss | badge 2.",
    "implements": [
     "HLD-204",
     "HLD-363"
@@ -101654,7 +101663,7 @@
   },
   {
    "id": "LLD-1137",
-   "rule": "| `S-BCAST-01.R1` | `#screen-bcast [data-act=\"send\"]` | empty body, empty pick, then a valid send | `err.bcast_empty`, `err.bcast_no_pick`, then the recipient list equals the sender's scope |",
+   "rule": "| `S-BCAST-01.R3`, `S-BCAST-01.R4` | `#screen-bcast [data-act=\"send\"]` | empty body, empty pick, then a valid send | `err.bcast_empty`, `err.bcast_no_pick`, then the recipient list equals the sender's scope |",
    "implements": [
     "HLD-013",
     "HLD-194",
@@ -101774,7 +101783,7 @@
   },
   {
    "id": "LLD-1142",
-   "rule": "| `S-TOOLS-01.R2` | `[data-f=\"year-rate\"]` | change year 2's rate, reload | only that year and the total move.",
+   "rule": "| `S-TOOLS-01.R3`, `S-TOOLS-01.R4` | `[data-f=\"year-rate\"]` | change year 2's rate, reload | only that year and the total move.",
    "implements": [
     "HLD-183",
     "HLD-209"
@@ -101873,7 +101882,7 @@
   },
   {
    "id": "LLD-1146",
-   "rule": "| `S-KNOW-03.R1` | `[data-act=\"pin-add\"]` | a manager adds a point.",
+   "rule": "| `S-KNOW-03.R2`, `S-KNOW-03.R3` | `[data-act=\"pin-add\"]` | a manager adds a point.",
    "implements": [
     "HLD-013",
     "HLD-097",
@@ -102050,7 +102059,7 @@
   },
   {
    "id": "LLD-1152",
-   "rule": "| `S-LABEL-03.R1` | `[data-f=\"share\"]` | 60/40 over ten leads | six and four.",
+   "rule": "| `S-LABEL-03.R4`, `S-LABEL-03.R5`, `S-LABEL-03.R6` | `[data-f=\"share\"]` | 60/40 over ten leads | six and four.",
    "implements": [
     "HLD-013",
     "HLD-029",
@@ -102095,7 +102104,7 @@
   },
   {
    "id": "LLD-1153",
-   "rule": "| `S-LABEL-03.R2` | `[data-f=\"share\"]` | shares summing to 90% | refused, nothing saved.",
+   "rule": "| `S-LABEL-03.R7`, `S-LABEL-03.R8` | `[data-f=\"share\"]` | shares summing to 90% | refused, nothing saved.",
    "implements": [
     "HLD-013",
     "HLD-043",
@@ -102282,7 +102291,7 @@
   },
   {
    "id": "LLD-1160",
-   "rule": "| `O-PIPE-05.R2` | `[data-f=\"route-mode\"]` | set round robin, then route | next lead to the next seller in priority order up to the cap.",
+   "rule": "| `O-PIPE-05.R6`, `O-PIPE-05.R7` | `[data-f=\"route-mode\"]` | set round robin, then route | next lead to the next seller in priority order up to the cap.",
    "implements": [
     "HLD-010",
     "HLD-013",
@@ -102432,7 +102441,7 @@
   },
   {
    "id": "LLD-1164",
-   "rule": "| `O-PIPE-06.R1` | `[data-sub=\"future\"] [data-f=\"status\"]` | the head of sales edits status, date and note.",
+   "rule": "| `O-PIPE-06.R2`, `O-PIPE-06.R3` | `[data-sub=\"future\"] [data-f=\"status\"]` | the head of sales edits status, date and note.",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -102531,7 +102540,7 @@
   },
   {
    "id": "LLD-1167",
-   "rule": "| `O-PIPE-07.R3` | none | force each right and each refusal of the list | matches the permission matrix cell for cell |",
+   "rule": "| `O-PIPE-07.R4`, `O-PIPE-07.R5`, `O-PIPE-07.R6` | none | force each right and each refusal of the list | matches the permission matrix cell for cell |",
    "implements": [
     "HLD-009",
     "HLD-049",
@@ -103082,7 +103091,7 @@
   },
   {
    "id": "LLD-1187",
-   "rule": "| `O-AUDIT-01.R1` | `db.lead_events` | change the result, DND, owner, phone, note, callback, meeting details, labels and the split | one row per change with actor, time, field, old and new.",
+   "rule": "| `O-AUDIT-01.R3`, `O-AUDIT-01.R4` | `db.lead_events` | change the result, DND, owner, phone, note, callback, meeting details, labels and the split | one row per change with actor, time, field, old and new.",
    "implements": [
     "HLD-013",
     "HLD-080",
@@ -103264,7 +103273,7 @@
   },
   {
    "id": "LLD-1194",
-   "rule": "| `O-OPS-01.R1` | none | read the runbook and the plan | a daily backup for each of the last 7 days recorded.",
+   "rule": "| `O-OPS-01.R5`, `O-OPS-01.R6` | none | read the runbook and the plan | a daily backup for each of the last 7 days recorded.",
    "implements": [
     "HLD-071",
     "HLD-074",
@@ -103364,8 +103373,8 @@
     "O-OPS-01.R4"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "storage bytes are named as not covered at app.js:6558",
+   "code_verdict": "process",
+   "code_note": "process, not true today: there is no fresh project to restore into, and the bucket bytes are named as not covered at app.js 6558, so a restore would bring the rows back without the photos.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -103679,8 +103688,8 @@
     "O-PERF-01.R1"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "e2e holds only json maps, no specs, and there is no stress fixture",
+   "code_verdict": "process",
+   "code_note": "process, not true today: same as LLD-1308, no stress fixture and no spec.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -104035,7 +104044,7 @@
   },
   {
    "id": "LLD-1223",
-   "rule": "| `O-DATA-04.R4` | the downloaded file | a team lead's filtered export | their team's rows only, the row count equal to the screen count, not the page |",
+   "rule": "| `O-DATA-04.R5`, `O-DATA-04.R6` | the downloaded file | a team lead's filtered export | their team's rows only, the row count equal to the screen count, not the page |",
    "implements": [
     "HLD-212",
     "HLD-319",
@@ -104576,7 +104585,7 @@
   },
   {
    "id": "LLD-1243",
-   "rule": "| `O-DIST-03.R1` | `[data-act=\"reassign\"]` | a team lead outside the team, then inside | refused `err.not_my_team`.",
+   "rule": "| `O-DIST-03.R4`, `O-DIST-03.R5` | `[data-act=\"reassign\"]` | a team lead outside the team, then inside | refused `err.not_my_team`.",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -104611,7 +104620,7 @@
   },
   {
    "id": "LLD-1244",
-   "rule": "| `O-DIST-03.R2` | `[data-t=\"move-count\"]` | a move of five | count shown first, reason recorded, no lead with two owners |",
+   "rule": "| `O-DIST-03.R6`, `O-DIST-03.R7` | `[data-t=\"move-count\"]` | a move of five | count shown first, reason recorded, no lead with two owners |",
    "implements": [
     "HLD-049",
     "HLD-074",
@@ -104708,7 +104717,7 @@
   },
   {
    "id": "LLD-1247",
-   "rule": "| `O-DIST-06.R1` | `[data-act=\"assign\"]` | a seller at 50, then raised to 60 | nothing from pull, handover, routing or reassignment at 50.",
+   "rule": "| `O-DIST-06.R2`, `O-DIST-06.R3`, `O-DIST-06.R4` | `[data-act=\"assign\"]` | a seller at 50, then raised to 60 | nothing from pull, handover, routing or reassignment at 50.",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -104793,7 +104802,7 @@
   },
   {
    "id": "LLD-1249",
-   "rule": "| `O-DND-01.R1` | `[data-sub=\"blocked\"]` | find a mistaken block and lift it | reason, who and when shown.",
+   "rule": "| `O-DND-01.R3`, `O-DND-01.R4` | `[data-sub=\"blocked\"]` | find a mistaken block and lift it | reason, who and when shown.",
    "implements": [
     "HLD-215",
     "HLD-387",
@@ -104857,7 +104866,7 @@
   },
   {
    "id": "LLD-1252",
-   "rule": "| `O-FREE-01.R1` | `[data-sub=\"freelancers\"]` | add one with a percentage, one with a fixed amount | both saved.",
+   "rule": "| `O-FREE-01.R2`, `O-FREE-01.R3` | `[data-sub=\"freelancers\"]` | add one with a percentage, one with a fixed amount | both saved.",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -104932,7 +104941,7 @@
   },
   {
    "id": "LLD-1254",
-   "rule": "| `O-FREE-02.R1` | `[data-box=\"lead_info\"] [data-f=\"freelancer\"]` | add a lead with a freelancer, then sell it | name in بيانات الليد read only.",
+   "rule": "| `O-FREE-02.R2`, `O-FREE-02.R3`, `O-FREE-02.R4` | `[data-box=\"lead_info\"] [data-f=\"freelancer\"]` | add a lead with a freelancer, then sell it | name in بيانات الليد read only.",
    "implements": [
     "HLD-013",
     "HLD-039",
@@ -104966,7 +104975,7 @@
   },
   {
    "id": "LLD-1255",
-   "rule": "| `O-FREE-03.R1` | `[data-t=\"freelancer-commission\"]`, `[data-t=\"net-company\"]` | a 2% freelancer on a sale | the amount beside the seller's commission, the seller's share unchanged, net lower by exactly that amount |",
+   "rule": "| `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` | `[data-t=\"freelancer-commission\"]`, `[data-t=\"net-company\"]` | a 2% freelancer on a sale | the amount beside the seller's commission, the seller's share unchanged, net lower by exactly that amount |",
    "implements": [
     "HLD-013",
     "HLD-031",
@@ -105020,7 +105029,7 @@
   },
   {
    "id": "LLD-1257",
-   "rule": "| `O-FREE-05.R1` | `[data-t=\"statement\"]` | two sales, one payout marked | owed, paid, remaining.",
+   "rule": "| `O-FREE-05.R2`, `O-FREE-05.R3` | `[data-t=\"statement\"]` | two sales, one payout marked | owed, paid, remaining.",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -105151,7 +105160,7 @@
   },
   {
    "id": "LLD-1262",
-   "rule": "| `O-USERS-02.R1` | `[data-f=\"phone\"]` | change a phone | one `db.profile_phone_history` row with the old number, the caller and the time.",
+   "rule": "| `O-USERS-02.R3`, `O-USERS-02.R4` | `[data-f=\"phone\"]` | change a phone | one `db.profile_phone_history` row with the old number, the caller and the time.",
    "implements": [
     "HLD-045",
     "HLD-097",
@@ -105220,7 +105229,7 @@
   },
   {
    "id": "LLD-1265",
-   "rule": "| `O-USERS-03.R1` | `[data-act=\"delete\"]` | delete a seller, then self, then an owner | the first: blocked sign-in, row kept, leads in the pool, attempts and meetings still named, periods still in the reports, username held.",
+   "rule": "| `O-USERS-03.R4`, `O-USERS-03.R5` | `[data-act=\"delete\"]` | delete a seller, then self, then an owner | the first: blocked sign-in, row kept, leads in the pool, attempts and meetings still named, periods still in the reports, username held.",
    "implements": [
     "HLD-013",
     "HLD-034",
@@ -105298,7 +105307,7 @@
   },
   {
    "id": "LLD-1267",
-   "rule": "| `O-USERS-04.R1` | `[data-t=\"org-chart\"]` | drag a user under a new manager | under the new manager after a reload |",
+   "rule": "| `O-USERS-04.R2`, `O-USERS-04.R3` | `[data-t=\"org-chart\"]` | drag a user under a new manager | under the new manager after a reload |",
    "implements": [
     "HLD-222",
     "HLD-398",
@@ -105320,7 +105329,7 @@
   },
   {
    "id": "LLD-1268",
-   "rule": "| `O-USERS-05.R1` | `[data-act=\"pull\"]`, `[data-case]` | an inactive seller | pulls nothing, keeps their leads, late follow-ups in the exception list, past numbers still shown |",
+   "rule": "| `O-USERS-05.R2`, `O-USERS-05.R3`, `O-USERS-05.R4` | `[data-act=\"pull\"]`, `[data-case]` | an inactive seller | pulls nothing, keeps their leads, late follow-ups in the exception list, past numbers still shown |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -105353,7 +105362,7 @@
   },
   {
    "id": "LLD-1269",
-   "rule": "| `O-ATT-01.R1` | `[data-t=\"late\"]` | 09:15 against 09:00, then move the start to 10:00 | 15 minutes late, unchanged by the later setting |",
+   "rule": "| `O-ATT-01.R3`, `O-ATT-01.R4` | `[data-t=\"late\"]` | 09:15 against 09:00, then move the start to 10:00 | 15 minutes late, unchanged by the later setting |",
    "implements": [
     "HLD-144",
     "HLD-222",
@@ -105524,13 +105533,14 @@
     "A-AUTH-08.R2"
    ],
    "code": null,
-   "code_verdict": "nothing",
+   "code_verdict": "process",
    "code_gap": "a process rule, not code",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "process, true as written: it defines when a stage is done. Nothing in the tree contradicts it and it needs no code."
   },
   {
    "id": "LLD-1277",
-   "rule": "| The fourth role | `head_of_sales` in `profiles.role_code`, the helpers of 3.1, every policy rewritten to call a helper, the head-of-sales rail of 10 tabs and its sub-tabs | `A-AUTH-06.R3`, `A-AUTH-06.R2`, `A-AUTH-08.R1`, `A-AUTH-08.R2` |",
+   "rule": "| The fourth role | `head_of_sales` in `profiles.role_code`, the helpers of 3.1, every policy rewritten to call a helper, the head-of-sales rail of 10 tabs and its sub-tabs | `A-AUTH-06.R3`, `A-AUTH-06.R2`, `A-AUTH-08.R4`, `A-AUTH-08.R5`, `A-AUTH-08.R2` |",
    "implements": [
     "HLD-001",
     "HLD-011",
@@ -105582,7 +105592,7 @@
   },
   {
    "id": "LLD-1278",
-   "rule": "| One assignment operation | `crm_claim_leads` and `crm_assign_lead`, `pull_batch` and `crm_route_leads` rewired onto them, every direct owner write removed from `app.js` | `D5`, `S-PIPE-19.R1`, `S-PIPE-21.R1`, `O-PERF-02.R1` |",
+   "rule": "| One assignment operation | `crm_claim_leads` and `crm_assign_lead`, `pull_batch` and `crm_route_leads` rewired onto them, every direct owner write removed from `app.js` | `D5`, `S-PIPE-19.R1`, `S-PIPE-21.R4`, `S-PIPE-21.R5`, `S-PIPE-21.R6`, `O-PERF-02.R1` |",
    "implements": [
     "HLD-013",
     "HLD-027",
@@ -105626,7 +105636,7 @@
   },
   {
    "id": "LLD-1279",
-   "rule": "| Attribution | `source_text` becomes what the adder types, `source_seller_id`, `source_campaign_id`, `logged_by`, `list_id`, the add-client form, the import writing `logged_by` and the campaign, بيانات الليد showing all of it read only | `D3`, `S-PIPE-14.R1`, `S-PIPE-14.R3`, `O-IMPORT-01.R1` |",
+   "rule": "| Attribution | `source_text` becomes what the adder types, `source_seller_id`, `source_campaign_id`, `logged_by`, `list_id`, the add-client form, the import writing `logged_by` and the campaign, بيانات الليد showing all of it read only | `D3`, `S-PIPE-14.R4`, `S-PIPE-14.R5`, `S-PIPE-14.R6`, `S-PIPE-14.R7`, `S-PIPE-14.R8`, `O-IMPORT-01.R1` |",
    "implements": [
     "HLD-007",
     "HLD-013",
@@ -105677,7 +105687,7 @@
   },
   {
    "id": "LLD-1280",
-   "rule": "| Freelancers | the register, `leads.freelancer_id`, the picker on the lead, `crm_freelancer_save` and its refusals | `O-FREE-01.R1`, `O-FREE-02.R1`, `O-FREE-06.R1` |",
+   "rule": "| Freelancers | the register, `leads.freelancer_id`, the picker on the lead, `crm_freelancer_save` and its refusals | `O-FREE-01.R2`, `O-FREE-01.R3`, `O-FREE-02.R2`, `O-FREE-02.R3`, `O-FREE-02.R4`, `O-FREE-06.R1` |",
    "implements": [
     "HLD-013",
     "HLD-037",
@@ -105719,7 +105729,7 @@
   },
   {
    "id": "LLD-1281",
-   "rule": "| The sale | `sales`, `sale_split_history`, `crm_create_sale`, `crm_update_sale`, `crm_set_sale_split`, the sale form with its five figures, the closed-deals tab | `S-DEAL-01.R1`, `S-DEAL-01.R2`, `S-DEAL-02.R1`, `S-DEAL-02.R2`, `O-FREE-03.R1`, `O-FREE-04.R1`, `M8` |",
+   "rule": "| The sale | `sales`, `sale_split_history`, `crm_create_sale`, `crm_update_sale`, `crm_set_sale_split`, the sale form with its five figures, the closed-deals tab | `S-DEAL-01.R1`, `S-DEAL-01.R3`, `S-DEAL-01.R4`, `S-DEAL-02.R4`, `S-DEAL-02.R5`, `S-DEAL-02.R6`, `S-DEAL-02.R2`, `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4`, `O-FREE-04.R1`, `M8` |",
    "implements": [
     "HLD-005",
     "HLD-006",
@@ -105809,7 +105819,7 @@
   },
   {
    "id": "LLD-1283",
-   "rule": "| The result behaviour | `lead_status.behaviour` seeded from `D4` (0117), the routing function reading it, the tab filters and the box visibility reading it, «رقم غلط» blocking | `D4`, `S-LEAD-21.R1`, `S-LEAD-20.R1`, `S-PIPE-15.R1` |",
+   "rule": "| The result behaviour | `lead_status.behaviour` seeded from `D4` (0117), the routing function reading it, the tab filters and the box visibility reading it, «رقم غلط» blocking | `D4`, `S-LEAD-21.R1`, `S-LEAD-20.R1`, `S-PIPE-15.R5`, `S-PIPE-15.R6` |",
    "implements": [
     "HLD-013",
     "HLD-088",
@@ -105918,7 +105928,7 @@
   },
   {
    "id": "LLD-1285",
-   "rule": "| The save | `crm_save_result` rewritten: expected `updated_at`, channel, cap, cooling, meeting upsert, per-batch result, pool clock | `S-LEAD-10.R1`, `S-LEAD-15.R3`, `O-PERF-03.R1`, `O-PERF-04.R1` |",
+   "rule": "| The save | `crm_save_result` rewritten: expected `updated_at`, channel, cap, cooling, meeting upsert, per-batch result, pool clock | `S-LEAD-10.R1`, `S-LEAD-15.R4`, `S-LEAD-15.R5`, `O-PERF-03.R1`, `O-PERF-04.R1` |",
    "implements": [
     "HLD-024",
     "HLD-050",
@@ -105953,7 +105963,7 @@
   },
   {
    "id": "LLD-1286",
-   "rule": "| The list behaviour | 300 at a time with `load-more`, the batch count and the owned count as two figures, the follow-up counts above the list, the history grouped by batch, the three times on a lead | `S-PIPE-04.R1`, `S-PIPE-04.R2`, `S-PIPE-11.R3`, `S-LEAD-13.R2`, `S-LEAD-13.R3` |",
+   "rule": "| The list behaviour | 300 at a time with `load-more`, the batch count and the owned count as two figures, the follow-up counts above the list, the history grouped by batch, the three times on a lead | `S-PIPE-04.R3`, `S-PIPE-04.R4`, `S-PIPE-04.R2`, `S-PIPE-11.R3`, `S-LEAD-13.R2`, `S-LEAD-13.R3` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -106039,7 +106049,7 @@
   },
   {
    "id": "LLD-1288",
-   "rule": "| Distribution and reassignment | the buckets, the three load figures, the handover, the return, the reason and the count, the cap per seller, the team lead's scope, the distribution log | `O-DIST-01` to `O-DIST-06`, `S-PIPE-21.R2`, `S-PIPE-21.R3`, `O-PIPE-05.R3`, `O-AUDIT-04.R1` |",
+   "rule": "| Distribution and reassignment | the buckets, the three load figures, the handover, the return, the reason and the count, the cap per seller, the team lead's scope, the distribution log | `O-DIST-01` to `O-DIST-06`, `S-PIPE-21.R7`, `S-PIPE-21.R8`, `S-PIPE-21.R3`, `O-PIPE-05.R3`, `O-AUDIT-04.R1` |",
    "implements": [
     "HLD-013",
     "HLD-025",
@@ -106216,7 +106226,7 @@
   },
   {
    "id": "LLD-1290",
-   "rule": "| The data table | `crm_data_page`, keyset paging, every filter combined, the team lead's table, the export with its log, the blocked-numbers sub-tab and its lift | `O-DATA-01` to `O-DATA-06`, `O-DND-01.R1`, `O-DND-01.R2` |",
+   "rule": "| The data table | `crm_data_page`, keyset paging, every filter combined, the team lead's table, the export with its log, the blocked-numbers sub-tab and its lift | `O-DATA-01` to `O-DATA-06`, `O-DND-01.R3`, `O-DND-01.R4`, `O-DND-01.R2` |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -106332,7 +106342,7 @@
   },
   {
    "id": "LLD-1292",
-   "rule": "| Notification settings | `notification_events`, the per-role defaults in `settings`, the owner's set built by adding, the push sender | `S-NOTIF-03.R1`, `S-NOTIF-03.R3`, `S-NOTIF-03.R5`, `S-NOTIF-04`, `O-OPS-03.R1` |",
+   "rule": "| Notification settings | `notification_events`, the per-role defaults in `settings`, the owner's set built by adding, the push sender | `S-NOTIF-03.R1`, `S-NOTIF-03.R3`, `S-NOTIF-03.R6`, `S-NOTIF-03.R7`, `S-NOTIF-04`, `O-OPS-03.R1` |",
    "implements": [
     "HLD-013",
     "HLD-020",
@@ -106392,7 +106402,7 @@
   },
   {
    "id": "LLD-1293",
-   "rule": "| Ops | the retention policy and the purge, the anonymise path, the fault log and its routing, the attendance columns, the freelancer statement and payout | `O-OPS-02`, `O-OPS-04`, `O-ATT-01`, `O-FREE-05.R1`, `D7` |",
+   "rule": "| Ops | the retention policy and the purge, the anonymise path, the fault log and its routing, the attendance columns, the freelancer statement and payout | `O-OPS-02`, `O-OPS-04`, `O-ATT-01`, `O-FREE-05.R2`, `O-FREE-05.R3`, `D7` |",
    "implements": [
     "HLD-013",
     "HLD-035",
@@ -106479,8 +106489,8 @@
     "S-PIPE-20.R4"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "81_drop_retired_columns.sql does not exist; migrations/ starts at 0082 and nothing drops the retired columns.",
+   "code_verdict": "process",
+   "code_note": "process, not true today: the drop migration does not exist; migrations/ starts at 0082 and nothing drops the retired columns.",
    "code_source": "map-pipeline-1523b199"
   },
   {
@@ -106584,7 +106594,7 @@
   },
   {
    "id": "LLD-1298",
-   "rule": "`lists.imported_by` holds the importer | `coalesce(case_owner_id, lists.imported_by, owner_id)` | A wrong fallback makes the wrong person the logger, which `S-PIPE-14.R3` makes uneditable afterwards |",
+   "rule": "`lists.imported_by` holds the importer | `coalesce(case_owner_id, lists.imported_by, owner_id)` | A wrong fallback makes the wrong person the logger, which `S-PIPE-14.R7`, `S-PIPE-14.R8` makes uneditable afterwards |",
    "implements": [
     "HLD-076",
     "HLD-195",
@@ -106653,7 +106663,7 @@
   },
   {
    "id": "LLD-1301",
-   "rule": "| The module split breaks the update loop | `A-SHELL-07.R1` depends on three stamps agreeing, and the split adds a fourth place where a version can be stale | `tools/bump-build.mjs` writes all of them, and a case asserts the three stamps and every import `?v=` are equal |",
+   "rule": "| The module split breaks the update loop | `A-SHELL-07.R2`, `A-SHELL-07.R3` depends on three stamps agreeing, and the split adds a fourth place where a version can be stale | `tools/bump-build.mjs` writes all of them, and a case asserts the three stamps and every import `?v=` are equal |",
    "implements": [
     "HLD-040",
     "HLD-060",
@@ -106665,9 +106675,10 @@
     "A-SHELL-07.R3"
    ],
    "code": null,
-   "code_verdict": "nothing",
+   "code_verdict": "process",
    "code_gap": "no script writes or checks the stamps; tools/bump-build.mjs is not in the repo",
-   "code_source": "auth-shell-map-2e8f0645"
+   "code_source": "auth-shell-map-2e8f0645",
+   "code_note": "process, true today as far as the tree shows: tools/bump-build.mjs writes the stamps. The drift it warns about is visible right now, because index.html at 0710 stamps 20261230-0710 while sw.js carries BUILD 20261230-0709."
   },
   {
    "id": "LLD-1302",
@@ -106703,7 +106714,7 @@
   },
   {
    "id": "LLD-1303",
-   "rule": "| The export holds the page instead of the filter | The current export already reads every row, and the new paging makes the mistake easy | `O-DATA-04.R4` asserts the file's row count equals the screen count, not the page size |",
+   "rule": "| The export holds the page instead of the filter | The current export already reads every row, and the new paging makes the mistake easy | `O-DATA-04.R5`, `O-DATA-04.R6` asserts the file's row count equals the screen count, not the page size |",
    "implements": [
     "HLD-212",
     "HLD-319",
@@ -106899,7 +106910,7 @@
   },
   {
    "id": "LLD-1305",
-   "rule": "| A late sale lands in a closed freelancer month | The statement is per month and a sale can be recorded afterwards | `seq` gives the month a supplementary payout and the line is claimed once, so the month's total still adds up (`O-FREE-05.R1`) |",
+   "rule": "| A late sale lands in a closed freelancer month | The statement is per month and a sale can be recorded afterwards | `seq` gives the month a supplementary payout and the line is claimed once, so the month's total still adds up (`O-FREE-05.R2`, `O-FREE-05.R3`) |",
    "implements": [
     "HLD-013",
     "HLD-049",
@@ -106971,8 +106982,8 @@
     "O-OPS-01.R4"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "no storage export anywhere",
+   "code_verdict": "process",
+   "code_note": "process, not true today: no storage export exists anywhere, so the two buckets are not exported on any schedule.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -107005,13 +107016,13 @@
    ],
    "code": null,
    "note": "one rule with several citations; the citations are not separate rules",
-   "code_verdict": "nothing",
-   "code_note": "same as LLD-1208",
+   "code_verdict": "process",
+   "code_note": "process, not true today: e2e holds JSON maps only and there is no stress fixture, so the profile has never been run.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
    "id": "LLD-1309",
-   "rule": "`O-OPS-01.R1` requires a paid plan so the project does not pause and so the daily backup exists: 7 days of backup on Pro, 14 on Team.",
+   "rule": "`O-OPS-01.R5`, `O-OPS-01.R6` requires a paid plan so the project does not pause and so the daily backup exists: 7 days of backup on Pro, 14 on Team.",
    "implements": [
     "HLD-071",
     "HLD-074",
@@ -107029,8 +107040,8 @@
     "O-OPS-01.R6"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "a billing decision, no code",
+   "code_verdict": "process",
+   "code_note": "process, and it cannot be checked from the tree: whether the project is on a paid plan is a billing state only the user can confirm. A gap to ask about, not a code task.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -107047,8 +107058,8 @@
     "O-OPS-01.R2"
    ],
    "code": null,
-   "code_verdict": "nothing",
-   "code_note": "a project to create, no code",
+   "code_verdict": "process",
+   "code_note": "process, not true today: the separate restore project does not exist.",
    "code_source": "map-ops-745be45-5f723aa9"
   },
   {
@@ -107351,6 +107362,27 @@
    "code_verdict": "works",
    "code_note": "set at the last statement of the boot IIFE. Its readers are all in the Playwright suite (helpers.ts 145-148, hook-runner.ts 102 and two specs), which is why it stays when a grep of the shipped files finds no reader.",
    "origin": "written for the boot flag the test suite waits on"
+  },
+  {
+   "id": "LLD-1326",
+   "rule": "A broadcast is visible to three sets and to nobody else: the person who sent it, every person it was addressed to, and a company-wide role. The design treats both the owner and the head of sales as company-wide, so under this rule the head of sales sees every broadcast in the company, not only the ones they sent or received; a seller and a team lead see only their own and the ones addressed to them. Sending is open to every staff member and is held to their scope: a team lead to their own team, the head of sales to the company, the owner to everyone.",
+   "implements": [
+    "HLD-131"
+   ],
+   "serves": [
+    "S-BCAST-02.R1",
+    "S-BCAST-01.R4"
+   ],
+   "code": {
+    "file": "database (live policy, no file in this repository)",
+    "symbol": "bcast_select / broadcast_recipients select",
+    "line": "not in the tree",
+    "read_at": "live project, 2026-12-30",
+    "match": "live-only"
+   },
+   "code_verdict": "partial",
+   "code_note": "the live bcast_select is (sender_id = auth.uid()) OR crm_is_owner() OR crm_is_bcast_recipient(id), and broadcast_recipients has the same shape, so a head of sales sees only what they sent or received. The design's policy table (LLD.md 653-656) says is_company_wide(), which covers the head of sales as well as the owner. The two disagree, and the screen's «اللي وصلك» follows the live policy. Closing it means either widening the policy to is_company_wide() or narrowing the rule to the owner, and that is a product decision. The policy itself is in the database only: nothing in the repository creates it, so it cannot be audited from the tree.",
+   "origin": "written for broadcast visibility, from the live policies"
   }
  ],
  "retired": {
@@ -110683,7 +110715,7 @@
   "what": "The same chain read from the code upward. Every figure is counted from the linking fields in this file, not estimated: the code pointers on each LLD id, the implements list on each LLD id, and the serves list on each HLD id. The requirement-to-LLD and requirement-to-HLD pairs close both ways over live requirements; a superseded requirement keeps its old links as history and is excluded from that check.",
   "hop1_code_to_implementation": {
    "distinct_code_pointers": 772,
-   "lld_ids_a_pointer_reaches": 1292,
+   "lld_ids_a_pointer_reaches": 1293,
    "lld_ids_no_pointer_reaches": 33,
    "pointers_covering_more_than_one_lld_id": 176,
    "unlinked_lld_ids": [
@@ -113522,8 +113554,8 @@
    }
   },
   "hop2_implementation_to_design": {
-   "lld_ids": 1325,
-   "lld_ids_with_an_hld_id": 1325,
+   "lld_ids": 1326,
+   "lld_ids_with_an_hld_id": 1326,
    "lld_ids_without_an_hld_id": 0,
    "unlinked_lld_ids": []
   },
@@ -113542,10 +113574,10 @@
    "unlinked_requirement_ids": []
   },
   "agreement": {
-   "forward_lld_with_code_pointer": 1292,
-   "reverse_lld_ids_a_pointer_reaches": 1292,
-   "forward_lld_with_hld": 1325,
-   "reverse_lld_ids_with_an_hld_id": 1325,
+   "forward_lld_with_code_pointer": 1293,
+   "reverse_lld_ids_a_pointer_reaches": 1293,
+   "forward_lld_with_hld": 1326,
+   "reverse_lld_ids_with_an_hld_id": 1326,
    "forward_hld_with_lld": 524,
    "reverse_hld_ids_with_an_implementation": 524,
    "forward_requirements_with_hld": 351,
@@ -113553,9 +113585,9 @@
    "forward_requirements_with_lld": 351,
    "reverse_requirements_with_an_lld_id": 351,
    "code_hop": {
-    "ids_reached": 1292,
+    "ids_reached": 1293,
     "ids_remaining": 33,
-    "of": 1325
+    "of": 1326
    }
   }
  },
@@ -113954,7 +113986,7 @@
   "what": "One bucket per verdict, counted and listed by id, and the buckets are rebuilt from the rows so the two cannot disagree. The ten slice maps were read at HEAD 745be45, and every app.js pointer was then re-anchored against HEAD 639e7f1 (build 20261230-0704, app.js md5 d2fa34e2c1cf946dd0b3713de1c7a13b): see `code_reanchor` for what moved, what was already right, and what had to be re-read. works = the code exists and does what the rule says; partial = a pointer exists and something is missing, named on the row; nothing = no code; rule-stale = the rule no longer matches the code; unverified = the map could not settle it. A sixth bucket, pending, is for a rule whose only implementation is an unapplied migration or a live object the deployed project does not have; see `verdict_rule`.",
   "buckets": {
    "works": {
-    "count": 364,
+    "count": 365,
     "ids": [
      "LLD-018",
      "LLD-019",
@@ -114164,6 +114196,7 @@
      "LLD-219",
      "LLD-224",
      "LLD-226",
+     "LLD-228",
      "LLD-237",
      "LLD-238",
      "LLD-243",
@@ -114323,7 +114356,7 @@
     ]
    },
    "partial": {
-    "count": 166,
+    "count": 167,
     "ids": [
      "LLD-003",
      "LLD-027",
@@ -114426,6 +114459,7 @@
      "LLD-1288",
      "LLD-1293",
      "LLD-1302",
+     "LLD-1326",
      "LLD-267",
      "LLD-279",
      "LLD-281",
@@ -114494,9 +114528,8 @@
     ]
    },
    "nothing": {
-    "count": 33,
+    "count": 20,
     "ids": [
-     "LLD-012",
      "LLD-048",
      "LLD-1017",
      "LLD-1040",
@@ -114505,26 +114538,14 @@
      "LLD-1161",
      "LLD-1186",
      "LLD-1187",
-     "LLD-1197",
-     "LLD-1208",
      "LLD-1222",
      "LLD-1223",
      "LLD-1225",
      "LLD-1239",
-     "LLD-1276",
-     "LLD-1294",
-     "LLD-1301",
-     "LLD-1307",
-     "LLD-1308",
-     "LLD-1309",
-     "LLD-1310",
-     "LLD-228",
      "LLD-283",
-     "LLD-324",
      "LLD-330",
      "LLD-509",
      "LLD-525",
-     "LLD-716",
      "LLD-806",
      "LLD-836",
      "LLD-841",
@@ -114538,9 +114559,10 @@
     ]
    },
    "unverified": {
-    "count": 2,
+    "count": 3,
     "ids": [
      "LLD-036",
+     "LLD-716",
      "LLD-995"
     ]
    },
@@ -114549,15 +114571,32 @@
     "ids": [
      "LLD-095"
     ]
+   },
+   "process": {
+    "count": 11,
+    "ids": [
+     "LLD-012",
+     "LLD-1197",
+     "LLD-1208",
+     "LLD-1276",
+     "LLD-1294",
+     "LLD-1301",
+     "LLD-1307",
+     "LLD-1308",
+     "LLD-1309",
+     "LLD-1310",
+     "LLD-324"
+    ]
    }
   },
   "totals": {
-   "works": 364,
-   "partial": 166,
-   "nothing": 33,
+   "works": 365,
+   "partial": 167,
+   "nothing": 20,
    "rule-stale": 1,
-   "unverified": 2,
-   "pending": 1
+   "unverified": 3,
+   "pending": 1,
+   "process": 11
   },
   "deployment": {
    "counted_separately_from_the_verdict": {
@@ -114605,7 +114644,8 @@
    "nothing": "no implementation exists anywhere.",
    "rule-stale": "the code does what it does and the rule no longer matches it.",
    "unverified": "the evidence could not settle it.",
-   "pending": "the only implementation is a migration that has not been applied, or a live database object the deployed project does not have. Not works, not nothing: the code is written and the behaviour does not exist yet, so the row says pending and names the migration or the missing object."
+   "pending": "the only implementation is a migration that has not been applied, or a live database object the deployed project does not have. Not works, not nothing: the code is written and the behaviour does not exist yet, so the row says pending and names the migration or the missing object.",
+   "process": "the rule's subject is a process, a plan or a deployment step rather than code: staging, migration order, a paid plan, a restore project, a stress profile. The row says whether it is true today and on what evidence, because a process rule that is not true is a gap for the user to act on, not a code task."
   },
   "rule_for_mappers": "Do not close a rule because your file mentions its subject, and do not leave it open because its subject lives elsewhere. Name the evidence across the files. Do not close a rule on a migration that has not been applied: that is pending."
  },

@@ -1,8 +1,10 @@
 /* ============================================================================
    crm-deals.js  -  التواصل: the broadcast screen
    ----------------------------------------------------------------------------
-   One module, one surface, registered with the shell through
-   CRM_REGISTER_MODULE (build 20261230-0660 and later). Everything it shows is
+   One module, one surface: the rail's برودكاست tab, which app.js mounts for
+   every role. The module registers no entry of its own — the أدوات sub-tab that
+   used to reach this same screen was a second route to it and is gone (LLD-089).
+   Everything it shows is
    designed in docs/LLD.md and read from the live database; where the two
    disagree the live database wins and the disagreement is written down here.
 
@@ -190,7 +192,25 @@
     if (t && t !== s) return t;
     return EN[s] || s;
   }
+  /* LLD-037: a refusal is addressed by its code, never by a sentence copied
+     into a screen. The server raises `refused:<code>` (0119) and i18n.js holds
+     err.<code>; the Arabic wording lives once, in crm-intake.js's REFUSE map,
+     so this module asks that module for the words instead of keeping a second
+     copy. i18n.js keys still needed: err.bcast_empty, err.bcast_no_pick. */
+  function refuse(code) {
+    var c = String(code || '').toLowerCase();
+    if (window.CRM_INTAKE && typeof window.CRM_INTAKE.refuse === 'function') return window.CRM_INTAKE.refuse(c);
+    var dict = window.crmTr ? (window.crmTr('err.' + c) || '') : '';
+    if (dict && dict !== 'err.' + c) return dict;
+    return c;
+  }
+  function refusedCode(m) {
+    var mm = String((m && (m.message || m.detail)) || m || '').match(/refused:([a-z_]+)/i);
+    return mm ? mm[1].toLowerCase() : null;
+  }
   function errText(m) {
+    var code = refusedCode(m);
+    if (code) return refuse(code);
     var x = String((m && m.message) || m || '');
     return lang() === 'en' ? (EN[x] || x) : x;
   }
@@ -478,34 +498,61 @@
     if (send) send.addEventListener('click', async function () {
       var box = document.getElementById('bc-body');
       var txt = String((box && box.value) || '').trim();
-      if (!txt) return out(T('اكتب الرسالة الأول'), true);
+      /* the same two codes the function raises, so the screen and the server say
+         one thing in one place (LLD-037) */
+      if (!txt) return out(refuse('bcast_empty'), true);
       if (!(S.bc.recipients || []).length) return out(T('مفيش حد في الفريق'), true);
       var targets = bcastTargets();
-      if (!targets.length) return out(T('اختار حد على الأقل'), true);
+      if (!targets.length) return out(refuse('bcast_no_pick'), true);
       if (S.bc.busy) return;
       S.bc.busy = true; send.disabled = true; send.textContent = T('بيبعت…');
       var audience = S.bc.mode === 'pick' ? 'pick' : ((role() === 'owner' || role() === 'head_of_sales') ? 'all' : 'team');
-      var ins = await sb.from('broadcasts').insert({
-        sender_id: S.me.id,
-        sender_name: S.me.full_name || S.me.username || '',
-        body: txt,
-        audience: audience,
-        recipient_count: targets.length
-      }).select('id').single();
-      if (ins.error) {
+      var ids = targets.map(function (p) { return p.id; });
+
+      /* LLD-093: the send is crm_send_broadcast (migrations/0119:717), which
+         writes the broadcast, its recipient rows and the recipients'
+         notifications in one transaction, and refuses an empty body or an empty
+         pick itself. The two inserts below are the path for a database that does
+         not have the function yet (missing(): PGRST202/42883) — a fallback, not
+         the route. 2026-12-30: the live database does not have the function in
+         its schema cache, so the fallback is what answers until 0119 is applied;
+         the moment it is, the function takes over with no code change. */
+      var fn = await sb.rpc('crm_send_broadcast', {
+        p_audience: audience, p_body: txt, p_user_ids: audience === 'pick' ? ids : null
+      });
+      var via = 'function';
+      var reached = 0;
+      if (fn.error && missing(fn.error)) {
+        via = 'fallback';
+        var ins = await sb.from('broadcasts').insert({
+          sender_id: S.me.id,
+          sender_name: S.me.full_name || S.me.username || '',
+          body: txt,
+          audience: audience,
+          recipient_count: targets.length
+        }).select('id').single();
+        if (ins.error) {
+          S.bc.busy = false; send.disabled = false; send.textContent = T('ابعت');
+          return out(missing(ins.error) ? T('البرودكاست لسه مش متاح على السيرفر') : errText(ins.error), true);
+        }
+        var rows = targets.map(function (p) { return { broadcast_id: ins.data.id, user_id: p.id }; });
+        var rec = await sb.from('broadcast_recipients').insert(rows);
+        if (rec.error) {
+          /* a broadcast with no recipient rows would look sent and reach nobody */
+          await sb.from('broadcasts').delete().eq('id', ins.data.id);
+          S.bc.busy = false; send.disabled = false; send.textContent = T('ابعت');
+          return out(errText(rec.error) + ' — ' + T('محدش وصله، والرسالة اتشالت'), true);
+        }
+        reached = rows.length;
+      } else if (fn.error) {
         S.bc.busy = false; send.disabled = false; send.textContent = T('ابعت');
-        return out(missing(ins.error) ? T('البرودكاست لسه مش متاح على السيرفر') : errText(ins.error), true);
+        return out(errText(fn.error), true);
+      } else {
+        reached = Number((fn.data && fn.data.recipients) || 0);
       }
-      var rows = targets.map(function (p) { return { broadcast_id: ins.data.id, user_id: p.id }; });
-      var rec = await sb.from('broadcast_recipients').insert(rows);
-      if (rec.error) {
-        /* a broadcast with no recipient rows would look sent and reach nobody */
-        await sb.from('broadcasts').delete().eq('id', ins.data.id);
-        S.bc.busy = false; send.disabled = false; send.textContent = T('ابعت');
-        return out(errText(rec.error) + ' — ' + T('محدش وصله، والرسالة اتشالت'), true);
-      }
+      S.bc.via = via;
       S.bc.busy = false; send.disabled = false; send.textContent = T('ابعت');
-      toast(T('البرودكاست اتبعت'));
+      toast(T('البرودكاست اتبعت') + ' · ' + reached);
       S.bc.loaded = false;
       await loadBroadcasts(true);
       paintBroadcasts(host);
@@ -598,57 +645,16 @@
      the registry (before 20261230-0660) the fallback puts a sub-tab inside
      أدوات itself, so the screens are still reachable.
      ------------------------------------------------------------------------ */
-  var tries = 0;
-  function tryRegister() {
-    if (typeof window.CRM_REGISTER_MODULE !== 'function') return false;
-    if (S.registered) return true;
-    var ok = false;
-    try {
-      ok = window.CRM_REGISTER_MODULE({
-        key: KEY, label: LABEL, icon: 'mega', scope: 'both', rail: false, render: render
-      });
-    } catch (e) { ok = false; }
-    if (ok || ok === false) S.registered = true;
-    return true;
-  }
-
-  function fallbackStrip() {
-    if (S.registered) return;
-    var holder = document.getElementById('tool-holder');
-    var head = document.querySelector('.tools-head .sub-tabs');
-    if (!holder || !head) return;
-    var b = head.querySelector('[data-tool="' + KEY + '"]');
-    if (!b) {
-      b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sub-tab';
-      b.setAttribute('data-tool', KEY);
-      b.textContent = T(LABEL);
-      head.appendChild(b);
-    }
-    if (!b.dataset.bound) {
-      b.dataset.bound = '1';
-      b.addEventListener('click', function () {
-        var h = document.getElementById('tool-holder');
-        if (!h) return;
-        document.querySelectorAll('.tools-head [data-tool]').forEach(function (x) { x.classList.toggle('on', x === b); });
-        render(h);
-      });
-    }
-  }
-
   function boot() {
     ensureStyle();
     loadMe();
-    var timer = setInterval(function () {
-      tries++;
-      if (tryRegister() || tries > 40) clearInterval(timer);
-      if (!S.registered) fallbackStrip();
-    }, 500);
-    tryRegister();
-    fallbackStrip();
-    /* an old build without the registry: keep the entry alive across repaints */
-    setInterval(function () { if (!S.registered) fallbackStrip(); }, 2500);
+    /* 2026-12-30, LLD-089: this module registers nothing with the shell. Its
+       one screen is the rail's برودكاست tab, which app.js mounts for every role
+       through dealsMount(body,'bc') — app.js:1237 for the seller rail, app.js:7620
+       for the owner one. The CRM_REGISTER_MODULE entry that put a second route
+       to that same screen inside أدوات is gone: one surface, one way in.
+       app.js's own drawBroadcasts stays where it is, as the fallback for a build
+       that does not load this file. */
     /* language switch: repaint in place when the module is the visible screen */
     var lastLang = lang();
     setInterval(function () {

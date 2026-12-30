@@ -5118,6 +5118,9 @@ async function drawLeadsAdminBatch(body) {
   const people = leadScopePeople();
   const ids = people.map((p) => p.id);
   const names = new Map(people.map((p) => [p.id, p.full_name || p.username || '']));
+  /* LLD-816: the limit is the owner's setting, not a constant on the screen */
+  const { data: bcfg } = await sb.from('settings').select('batch_age_alert_hours').eq('id', 1).maybeSingle();
+  const ageH = (bcfg && bcfg.batch_age_alert_hours) || 48;
   let rowsB = [];
   if (ids.length) {
     const { data } = await sb.from('batches')
@@ -5141,12 +5144,14 @@ async function drawLeadsAdminBatch(body) {
   const rowsHtml = rowsB.map((b) => {
     const c = counts.get(b.id) || { total: 0, left: 0 };
     const isOpen = b.status !== 'closed';
-    return `<tr data-ref="${esc(b.id)}">
+    const hoursOpen = b.opened_at ? (Date.now() - new Date(b.opened_at).getTime()) / 3600000 : 0;
+    const tooOld = isOpen && hoursOpen > ageH;
+    return `<tr data-ref="${esc(b.id)}" data-act="expand-batch">
       <td class="dname" data-t="batch-seller"><b>${esc(names.get(b.seller_id) || '—')}</b></td>
       <td class="num" data-t="batch-size">${b.size || 0}</td>
       <td class="num">${c.total}</td>
       <td class="num">${c.left}</td>
-      <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span></td>
+      <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
       <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>
     </tr>`;

@@ -672,6 +672,7 @@
     att.forEach(function (x) { allLeads[x.lead_id] = true; if (x.outcome && x.outcome !== 'no_answer') allAns[x.lead_id] = true; });
     ev.forEach(function (e) { if (QUAL.indexOf(String(e.to_value || '')) >= 0) { allQual[e.lead_id] = true; allFu[e.lead_id] = true; } });
     var total = {
+      calls: att.length,
       batches: batches.length, leads: Object.keys(allLeads).length, answered: Object.keys(allAns).length,
       qualified: Object.keys(allQual).length, fu: Object.keys(allFu).length,
       meetings: meet.length, held: meet.filter(function (m) { return m.held; }).length, sales: sales.length

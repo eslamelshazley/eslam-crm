@@ -1585,14 +1585,14 @@ async function renderLeadData(i) {
     if (f) fl = f.name + (f.term_kind === 'pct' ? ' · ' + f.term_value + '%' : ' · ' + money(f.term_value));
   }
   const who = (id) => (id ? (sellerState.names.get(id) || '—') : '—');
-  const row = (k, v, key) => `<li class="ldata-row"><b>${esc(tr(k))}</b>`
-    + `<span data-t="${key}"${key === 'phone' ? ' dir="ltr"' : ''}>${esc(v || '—')}</span></li>`;
+  const row = (k, v, key, fieldKey) => `<li class="ldata-row"><b>${esc(tr(k))}</b>`
+    + `<span${fieldKey ? ` data-f="${fieldKey}"` : ''} data-t="${key}"${key === 'phone' ? ' dir="ltr"' : ''}>${esc(v || '—')}</span></li>`;
   box.innerHTML = `<ul class="plain ldata-list">
     ${row('الاسم', data.full_name, 'name')}
     ${row('التليفون', data.phone_e164, 'phone')}
-    ${row('المصدر', data.source_text, 'source_text')}
-    ${row('مصدر الليد (سيلز)', who(data.source_seller_id), 'source_seller')}
-    ${row('الكامبين', camp, 'source_campaign')}
+    ${row('المصدر', data.source_text, 'source_text', 'source')}
+    ${row('مصدر الليد (سيلز)', who(data.source_seller_id), 'source_seller', 'source')}
+    ${row('الكامبين', camp, 'source_campaign', 'source')}
     ${row('اللي دخّل الليد', who(data.logged_by), 'logged_by')}
     <li class="ldata-row"><b>${esc(tr('الفريلانسر'))}</b><span data-t="freelancer" data-f="freelancer">${esc(fl || '—')}</span></li>
     ${row('صاحب الليد', who(lead.owner_id), 'owner')}
@@ -5414,6 +5414,18 @@ function fieldHelpOf(key) {
   try { return (typeof window.fieldHelp === 'function' && window.fieldHelp(key)) || ''; } catch (_) { return ''; }
 }
 
+function fieldMarker(key) {
+  const m = document.createElement('span');
+  m.className = 'fhelp-mark';
+  m.setAttribute('data-mark', key);
+  m.setAttribute('aria-hidden', 'true');
+  m.textContent = '؟';
+  m.style.cssText = 'display:inline-block;margin-inline-start:4px;width:14px;height:14px;line-height:14px;'
+    + 'text-align:center;border-radius:50%;border:1px solid currentColor;font-size:10px;opacity:.65;cursor:help;'
+    + 'vertical-align:middle;user-select:none';
+  return m;
+}
+
 function fieldMarks(root) {
   const scope = root || document;
   scope.querySelectorAll('label[for]').forEach((lb) => {
@@ -5425,15 +5437,17 @@ function fieldMarks(root) {
     const key = ctl.dataset.help || ctl.dataset.f;
     if (!key) return;
     if (!fieldHelpOf(key)) return;
-    const m = document.createElement('span');
-    m.className = 'fhelp-mark';
-    m.setAttribute('data-mark', key);
-    m.setAttribute('aria-hidden', 'true');
-    m.textContent = '؟';
-    m.style.cssText = 'display:inline-block;margin-inline-start:4px;width:14px;height:14px;line-height:14px;'
-      + 'text-align:center;border-radius:50%;border:1px solid currentColor;font-size:10px;opacity:.65;cursor:help;'
-      + 'vertical-align:middle;user-select:none';
-    lb.appendChild(m);
+    lb.appendChild(fieldMarker(key));
+  });
+  /* a read-only row in the lead detail has no label element, only its bold name, so the
+     marker goes inside that name: a field that cannot be edited still explains itself */
+  scope.querySelectorAll('.ldata-row').forEach((li) => {
+    const b = li.querySelector('b');
+    const ctl = li.querySelector('[data-f]');
+    if (!b || !ctl || b.querySelector('[data-mark]')) return;
+    const key = ctl.dataset.help || ctl.dataset.f;
+    if (!key || !fieldHelpOf(key)) return;
+    b.appendChild(fieldMarker(key));
   });
 }
 

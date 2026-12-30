@@ -91,6 +91,12 @@
     'اعمل الحساب': 'Create the account',
     'مالك': 'Owner',
     'هيد أوف سيلز': 'Head of sales',
+    'إعدادات الشركة': 'Company settings',
+    'عدد الليدز في السحبة': 'Leads per batch',
+    'عدد الليدز في السحبة الواحدة. نفس الإعداد اللي في تاب الأدوات، والقيمة واحدة.': 'How many leads one batch holds. The same setting as the tools tab; there is one value.',
+    'اكتب عدد صحيح من 1 لـ 100': 'Type a whole number from 1 to 100',
+    'تغيير العدد للهيد أوف سيلز أو المالك بس': 'Only the head of sales or the owner may change it',
+    'عدد الليدز في السحبة بقى': 'Leads per batch is now',
     'تيم ليدر': 'Team lead',
     'سيلز': 'Seller',
     'مفعّل': 'Active',
@@ -215,12 +221,13 @@
   }
   function LTR() { return lang() === 'en' ? ' dir="ltr"' : ''; }
 
-  function toast(msg, bad) {
+  function toast(msg, bad, code) {
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
     el.hidden = false;
     el.className = 'toast' + (bad ? ' err' : '');
+    if (code) el.setAttribute('data-code', code); else el.removeAttribute('data-code');
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { el.hidden = true; }, bad ? 5000 : 2600);
   }
@@ -702,7 +709,7 @@
     var phone = normPhone(raw);
     if (!phone) return toast(T('رقم الموبايل مش صح'), true);
     var taken = (S.users || []).filter(function (x) { return x.id !== id && x.phone_e164 === phone; })[0];
-    if (taken) return toast(T('الرقم ده مستخدم مع') + ' ' + userLabel(taken), true);
+    if (taken) return toast(T('الرقم ده مستخدم مع') + ' ' + userLabel(taken), true, 'err.phone_taken');
     btn.disabled = true;
     if (u.phone_e164 && u.phone_e164 !== phone) {
       var h = await sb.from('profile_phone_history').insert({
@@ -782,7 +789,7 @@
     if (dup) return toast(T('اسم المستخدم موجود بالفعل') + ': ' + username, true);
     if (phone) {
       var takenPhone = (S.users || []).filter(function (x) { return x.phone_e164 === phone; })[0];
-      if (takenPhone) return toast(T('الرقم ده مستخدم مع') + ' ' + userLabel(takenPhone), true);
+      if (takenPhone) return toast(T('الرقم ده مستخدم مع') + ' ' + userLabel(takenPhone), true, 'err.phone_taken');
     }
     btn.disabled = true;
     var r = await invokeAdmin({ action: 'create', username: username, password: password, full_name: full_name, role: role });
@@ -1039,7 +1046,8 @@
       '</div>' +
       lastMoveHtml(byId) +
       pointsHtml() +
-      hoursHtml(hours);
+      hoursHtml(hours) +
+      companySettingsHtml(a.hours);
 
     wireAttendance();
   }
@@ -1118,6 +1126,24 @@
             (editing ? '<button class="ghost small" type="button" data-act="point-cancel">' + T('إلغاء') + '</button>' : '') +
           '</div>'
         : '') +
+    '</div>';
+  }
+
+  /* LLD-722: the attendance tab carries the company settings it needs, not only
+     the hours. The batch size is the one setting that also sits in the tools
+     tab; both write through crm_set_batch_size, so there is one value and one
+     rule about who may change it. */
+  function companySettingsHtml(hours) {
+    if (!isOwner()) return '';
+    var bs = (hours && hours.batch_size !== null && hours.batch_size !== undefined) ? Number(hours.batch_size) : 10;
+    return '<div class="card" data-t="company-settings">' +
+      '<div class="ppl-bar"><h2>' + T('إعدادات الشركة') + '</h2></div>' +
+      '<p class="ppl-sub">' + esc(T('عدد الليدز في السحبة الواحدة. نفس الإعداد اللي في تاب الأدوات، والقيمة واحدة.')) + '</p>' +
+      '<div class="att-grid">' +
+        '<div><label for="ppl-batch">' + T('عدد الليدز في السحبة') + '</label>' +
+          '<input id="ppl-batch" data-f="batch_size" type="number" min="1" max="100" step="1" value="' + esc(bs) + '"></div>' +
+      '</div>' +
+      '<div class="actions"><button class="primary small" type="button" data-act="save-batch">' + T('حفظ') + '</button></div>' +
     '</div>';
   }
 
@@ -1218,6 +1244,20 @@
         toast(T('اتحذفت'));
         await drawAttendance();
       });
+    });
+    var bsave = b.querySelector('[data-act="save-batch"]');
+    if (bsave) bsave.addEventListener('click', async function () {
+      var v = Math.max(1, Math.min(100, Number(val('ppl-batch')) || 0));
+      if (!v) return toast(T('اكتب عدد صحيح من 1 لـ 100'), true);
+      bsave.disabled = true;
+      var rb = await sb.rpc('crm_set_batch_size', { p_size: v });
+      bsave.disabled = false;
+      if (rb.error) {
+        var mm = String(rb.error.message || '');
+        return toast(/policy|permission|head_of_sales|الهيد/i.test(mm) ? T('تغيير العدد للهيد أوف سيلز أو المالك بس') : mm, true);
+      }
+      toast(T('عدد الليدز في السحبة بقى') + ' ' + (rb.data || v));
+      await drawAttendance();
     });
     var hs = b.querySelector('[data-act="hours-save"]');
     if (hs) hs.addEventListener('click', async function () {

@@ -1980,8 +1980,12 @@
         '</li>';
     };
 
+    /* S-RESALE-04.R1: the screen the item names, and each of the three lists
+       under its own key, so a pending request can be read in [data-list="waiting"]
+       and followed to [data-list="answered"]. */
     body.innerHTML =
-      '<div class="card">' +
+      '<div id="screen-requests">' +
+      '<div class="card" data-list="waiting">' +
         '<h2>' + T('مستنية ردك') + ' (' + waiting.length + ')</h2>' +
         (waiting.length ? '<ul class="plain">' + waiting.map(function (x) { return item(x, true); }).join('') + '</ul>'
           : '<p class="muted">' + T('مفيش طلبات مستنية منك.') + '</p>') +

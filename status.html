@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0682";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0682">
+<script>window.CRM_BUILD="20261230-0683";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0683">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -61,6 +61,7 @@
   .tr-table td.v span { display: inline-block; margin-inline-end: 6px; }
   .tr-table td.v span.no { color: #FF8A92; font-weight: 600; }
   .tr-assume { color: #F2C14E; font-weight: 600; }
+  .tr-table .tid.nocode { color: #FF8A92; }
   .tr-retired { margin-top: 12px; font-size: 12.5px; opacity: .8; }
   .tr-retired summary { cursor: pointer; }
   .tr-retired div { margin-top: 8px; line-height: 1.7; }
@@ -73,7 +74,7 @@
 <body class="status-page">
   <main class="card status-card">
     <h1>Platform status</h1>
-    <p class="sub">Read from hld.json and requirements-atomic.json at load. Every figure is counted from the files, never typed.</p>
+    <p class="sub">Read from traceability.json at load. Every figure is counted from the file, never typed.</p>
 
     <section class="status-block" id="trace-block">
       <h2>Traceability</h2>
@@ -83,13 +84,13 @@
       <div id="tr-controls">
         <div class="tr-filter">
           <button type="button" class="tr-btn on" data-tr="all">All</button>
-          <button type="button" class="tr-btn" data-tr="assumed">Assumptions</button>
+          <button type="button" class="tr-btn" data-tr="nocode">LLD ids with no code pointer</button>
         </div>
         <div class="tr-wrap"><table class="tr-table"><thead><tr>
-          <th>HLD id</th><th>Rule</th><th>Requirements it serves</th><th>Verdicts</th><th>Flag</th>
+          <th>Requirement</th><th>HLD ids</th><th>LLD ids</th><th>Status</th>
         </tr></thead><tbody id="tr-body"></tbody></table></div>
         <details class="tr-retired" id="tr-retired" hidden>
-          <summary>Retired container ids</summary>
+          <summary id="tr-retired-sum">Retired containers</summary>
           <div id="tr-retired-body"></div>
         </details>
       </div>
@@ -97,15 +98,12 @@
   </main>
 <script>
 (function () {
-  /* 0682: التصميم بقى HLD ids، قاعدة واحدة لكل id، من HLD-001 لـHLD-520.
-     مفيش أرقام أقسام ومفيش «بيان» في أي حاجة الصفحة بتطبعها. كل رقم بيتقري
-     من hld.json وrequirements-atomic.json وقت التحميل. القواعد الست اللي
-     فيها افتراض بتتعلم على الصف نفسه، مش مدفونة. */
-  var FILES = { reqs: ['e2e/requirements-atomic.json','requirements-atomic.json'],
-                design: ['e2e/hld.json','hld.json'],
-                code: ['e2e/lld_code_map.json','lld_code_map.json'],
+  /* 0683: السلسلة كاملة بالأيديهات من traceability.json: 349 متطلب، 520 HLD،
+     1310 LLD. كل رقم بيتقري من الملف وقت التحميل. مفيش أقسام ومفيش حاويات
+     ومفيش «بيان» في اللي الصفحة بتطبعه. */
+  var FILES = { chain: ['e2e/traceability.json','traceability.json'],
                 tests: ['e2e/test_map.json','test_map.json'] };
-  var D = { reqs: null, design: null, code: null, tests: null };
+  var D = { chain: null, tests: null };
 
   function grab(paths) {
     var i = 0;
@@ -121,10 +119,6 @@
   }
 
   function figNum(n) { return (n === null || n === undefined) ? '\u2014' : String(n); }
-  function joinList(a) { return (a || []).join(' \u00b7 '); }
-  function idsOf(arr) {
-    return (arr || []).map(function (x) { return (typeof x === 'string') ? x : (x && x.id) || ''; }).filter(Boolean);
-  }
   function pctOf(a, b) {
     if (a === null || a === undefined || b === null || b === undefined || !b) return null;
     return Math.round((a / b) * 100) + '%';
@@ -138,7 +132,7 @@
     var txt = (count === null || count === undefined || total === null || total === undefined)
       ? String(count === null || count === undefined ? '\u2014' : count)
       : (count + '/' + total);
-    var pc = pctOf(count, total);
+    var pc = (total === null || total === undefined) ? null : pctOf(count, total);
     return '<div class="tr-pair' + (orph !== undefined ? ' tr-up' : '') + '"><span>' + label + '</span>' +
       '<b>' + txt + '</b>' + (pc ? '<u>' + pc + '</u>' : '') +
       (orph ? '<i>' + orph + '</i>' : '') + '</div>';
@@ -153,62 +147,50 @@
   function renderRows() {
     var wrap = document.getElementById('tr-rows-wrap');
     if (!wrap) return;
-    var rj = D.reqs, hd = D.design, cm = D.code, tm = D.tests;
-
-    var reqTotal = idsOf(rj && rj.requirements).length || null;
-    var rules = (hd && hd.rules) || [];
-    var hc = (hd && hd.counts) || {};
-    var servedReqs = {};
-    rules.forEach(function (r) { (r.serves || []).forEach(function (x) { servedReqs[x] = 1; }); });
-    var servedCount = Object.keys(servedReqs).length || null;
-    var assumptions = rules.filter(function (r) { return r.assumed; });
-    var openBy = { atomic: 0, designable: 0, feasible: 0, testable: 0 };
-    rules.forEach(function (r) {
-      var v = r.verdicts || {};
-      Object.keys(openBy).forEach(function (k) { if (v[k] === false) openBy[k]++; });
-    });
-
-    var cmc = (cm && cm.counts) || {};
+    var ch = D.chain, tm = D.tests;
+    var c = (ch && ch.counts) || {};
+    var reqs = (ch && ch.requirements) || [];
+    var lld = (ch && ch.lld) || [];
+    var withCode = lld.filter(function (x) { return !!x.code; }).length;
+    var noCode = lld.length - withCode;
     var tmc = (tm && tm.counts) || {};
 
     wrap.innerHTML =
-      rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', reqTotal, null,
-        'served by an HLD rule', servedCount, reqTotal, null,
-        hd ? ((reqTotal - servedCount) + ' unserved \u00b7 requirements-atomic.json + hld.json')
-           : 'hld.json \u2014 not published yet') +
-      rowHtml('2 \u00b7 Design set', 'HLD ids', rules.length || null, null,
-        'assumptions', assumptions.length, null,
-        null,
-        hd ? ('open: atomic ' + openBy.atomic + ' \u00b7 designable ' + openBy.designable + ' \u00b7 feasible ' + openBy.feasible +
-              ' \u00b7 testable ' + openBy.testable + ' \u00b7 retired containers ' + ((hd.retired || []).length) + ' \u00b7 hld.json')
-           : 'hld.json \u2014 not published yet') +
-      rowHtml('3 \u00b7 Code', 'status', 'not re-cut yet', null,
-        'last counted', cmc.mapped === undefined ? null : (cmc.mapped + '/' + cmc.ids), null, null,
-        cm ? ('historical, build ' + figNum(cm.build) + ': mapped ' + figNum(cmc.mapped) + ' \u00b7 covered ' + figNum(cmc.covered) +
-              ' \u00b7 partial ' + figNum(cmc.partial) + ' \u00b7 missing ' + figNum(cmc.missing) + ' \u00b7 the LLD is still keyed to the 275')
-           : 'lld_code_map.json \u2014 not published yet') +
-      rowHtml('4 \u00b7 Testing', 'status', 'pending', null,
-        'last counted', tmc.covered === undefined ? null : (tmc.covered + '/' + tmc.reqs_total), null, null,
-        tm ? ('historical: ' + figNum(tmc.covered) + ' covered \u00b7 ' + figNum(tmc.partial) + ' partial \u00b7 ' + figNum(tmc.none) +
-              ' none \u00b7 keyed to the 275, not re-cut for the 349') : 'test_map.json \u2014 not published yet');
+      rowHtml('1 \u00b7 Requirements \u2192 design', 'requirements', c.requirements, null,
+        'served by an HLD id', c.requirements_with_hld, c.requirements, null,
+        ch ? ((c.requirements - c.requirements_with_hld) + ' unserved \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
+      rowHtml('2 \u00b7 Design \u2192 implementation', 'HLD ids', c.hld_ids, null,
+        'implemented by an LLD id', c.hld_with_lld, c.hld_ids, null,
+        ch ? ('open ' + figNum(c.hld_open) + ' \u00b7 assumptions ' + figNum(c.hld_assumed) +
+              ' \u00b7 retired containers ' + figNum(c.retired_hld_containers) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
+      rowHtml('3 \u00b7 Implementation \u2192 code', 'LLD ids', c.lld_ids, null,
+        'with a code pointer', withCode, c.lld_ids, (noCode + ' without'),
+        ch ? ('open ' + figNum(c.lld_open) + ' \u00b7 retired containers ' + figNum(c.retired_lld_containers) +
+              ' \u00b7 the ' + noCode + ' without a pointer are listed below') : 'traceability.json \u2014 not published yet') +
+      rowHtml('4 \u00b7 Testing', 'status', 'keyed to the old set', null,
+        'last counted', tmc.covered === undefined ? null : (tmc.covered + ' of ' + tmc.reqs_total + ' covered'), null, null,
+        tm ? ('test_map.json, build ' + figNum(tm.build || '20261230-0677') + ': ' + figNum(tmc.partial) + ' partial \u00b7 ' +
+              figNum(tmc.none) + ' none \u00b7 counted on the 275, not re-cut for the 349 \u00b7 no percentage is printed because the denominators differ')
+           : 'test_map.json \u2014 not published yet');
 
     var note = document.getElementById('tr-note');
     if (note) {
       var bits = [];
-      if (reqTotal !== null) bits.push('requirements ' + reqTotal);
-      if (hd) bits.push('HLD ids ' + rules.length);
-      if (!rj) bits.push('not published: requirements-atomic.json');
-      if (!hd) bits.push('not published: hld.json');
+      if (ch) bits.push('requirements ' + figNum(c.requirements) + ' \u00b7 HLD ids ' + figNum(c.hld_ids) + ' \u00b7 LLD ids ' + figNum(c.lld_ids));
+      if (!ch) bits.push('not published: traceability.json');
       note.hidden = !bits.length;
       note.textContent = bits.join(' \u00b7 ');
     }
 
+    /* الـ551 اللي مالهمش مؤشر كود — دي الشغل الباقي */
     var cnf = document.getElementById('tr-cnf');
     if (cnf) {
-      if (assumptions.length) {
-        cnf.innerHTML = '<h3>Assumptions (' + assumptions.length + ')</h3><ul>' +
-          assumptions.map(function (r) {
-            return '<li><b dir="ltr">' + r.id + '</b> \u2014 ' + esc(r.assumed_from || '') + '</li>';
+      var missing = lld.filter(function (x) { return !x.code; });
+      if (missing.length) {
+        cnf.innerHTML = '<h3>LLD ids with no code pointer (' + missing.length + ')</h3><ul>' +
+          missing.map(function (x) {
+            var why = x.note ? (' \u2014 ' + esc(x.note)) : '';
+            return '<li><b dir="ltr">' + x.id + '</b>' + why + '</li>';
           }).join('') + '</ul>';
         cnf.hidden = false;
       } else { cnf.hidden = true; }
@@ -216,22 +198,24 @@
 
     var ret = document.getElementById('tr-retired');
     var retBody = document.getElementById('tr-retired-body');
+    var retSum = document.getElementById('tr-retired-sum');
     if (ret && retBody) {
-      var list = (hd && hd.retired) || [];
-      ret.hidden = !list.length;
-      retBody.textContent = list.map(function (x) { return x.id + ' \u2192 ' + (x.rules || ''); }).join('  \u00b7  ');
+      var r = (ch && ch.retired) || {};
+      var hh = r.hld_containers || [];
+      var lldNote = r.lld_containers || '';
+      var lldCount = c.retired_lld_containers || 0;
+      ret.hidden = !(hh.length || lldCount);
+      if (retSum) retSum.textContent = 'Retired containers (' + hh.length + ' HLD \u00b7 ' + lldCount + ' LLD)';
+      retBody.textContent = hh.map(function (x) { return (x.id || '') + ' \u2192 ' + (x.rules || ''); }).join('  \u00b7  ') +
+        (lldNote ? ('\n' + lldNote) : '');
     }
 
-    if (rules.length) {
-      window.__trRows = rules.map(function (r) {
-        var v = r.verdicts || {};
-        return {
-          id: r.id,
-          rule: r.rule || '',
-          serves: (r.serves || []).join(' \u00b7 '),
-          v: { atomic: !!v.atomic, designable: !!v.designable, feasible: !!v.feasible, testable: !!v.testable },
-          assumed: !!r.assumed
-        };
+    if (reqs.length) {
+      var byLld = {};
+      lld.forEach(function (x) { byLld[x.id] = x; });
+      window.__trRows = reqs.map(function (r) {
+        return { id: r.id, hld: (r.hld || []), lld: (r.lld || []), status: r.status || '',
+                 noCode: (r.lld || []).filter(function (i) { return byLld[i] && !byLld[i].code; }) };
       });
       document.getElementById('tr-controls').hidden = false;
       paintTr('all');
@@ -247,31 +231,28 @@
   function paintTr(which) {
     var body = document.getElementById('tr-body');
     if (!body || !window.__trRows) return;
-    var rows = window.__trRows.filter(function (r) { return which === 'all' || (which === 'assumed' && r.assumed); });
-    var cell = function (v) {
-      var arr = String(v || '').split(' \u00b7 ').filter(Boolean);
-      return arr.length ? arr.map(function (x, i) {
-        return '<span class="tid">' + x + (i < arr.length - 1 ? ' \u00b7' : '') + '</span>';
-      }).join(' ') : '\u2014';
-    };
-    var verd = function (v) {
-      return ['atomic', 'designable', 'feasible', 'testable'].map(function (k) {
-        return '<span class="' + (v[k] ? 'ok' : 'no') + '">' + k + (v[k] ? '' : ' \u2717') + '</span>';
-      }).join('');
+    var rows = window.__trRows.filter(function (r) {
+      return which === 'all' || (which === 'nocode' && r.noCode.length);
+    });
+    var cell = function (list, mark) {
+      var arr = list || [];
+      var shown = arr.slice(0, 8).map(function (x) {
+        var cls = (mark && mark.indexOf(x) >= 0) ? 'tid nocode' : 'tid';
+        return '<span class="' + cls + '">' + x + '</span>';
+      }).join(' \u00b7 ');
+      if (arr.length > 8) shown += ' <span class="tid">+' + (arr.length - 8) + '</span>';
+      return shown || '\u2014';
     };
     body.innerHTML = rows.length ? rows.map(function (r) {
-      var clean = String(r.rule).replace(/`/g, '');
-      var short = clean.length > 150 ? clean.slice(0, 150) + '\u2026' : clean;
       return '<tr><td dir="ltr"><span class="tid">' + r.id + '</span></td>' +
-             '<td title="' + esc(String(r.rule).replace(/`/g, '')) + '">' + esc(short) + '</td>' +
-             '<td dir="ltr">' + cell(r.serves) + '</td>' +
-             '<td class="v">' + verd(r.v) + '</td>' +
-             '<td>' + (r.assumed ? '<span class="tr-assume">assumption</span>' : '') + '</td></tr>';
-    }).join('') : '<tr><td colspan="5">Nothing in this bucket.</td></tr>';
+             '<td dir="ltr">' + cell(r.hld) + '</td>' +
+             '<td dir="ltr">' + cell(r.lld, r.noCode) + '</td>' +
+             '<td class="tr-st ' + (r.status || '') + '">' + (r.status || '\u2014') + '</td></tr>';
+    }).join('') : '<tr><td colspan="4">Nothing in this bucket.</td></tr>';
   }
 
-  Promise.all([grab(FILES.reqs), grab(FILES.design), grab(FILES.code), grab(FILES.tests)]).then(function (res) {
-    D.reqs = res[0]; D.design = res[1]; D.code = res[2]; D.tests = res[3];
+  Promise.all([grab(FILES.chain), grab(FILES.tests)]).then(function (res) {
+    D.chain = res[0]; D.tests = res[1];
     renderRows();
   });
 

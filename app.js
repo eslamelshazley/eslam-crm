@@ -7977,6 +7977,14 @@ async function drawRequests(which, body) {
     .order('created_at', { ascending: false }).limit(300);
   if (error) { paint(`<div class="card"><p class="msg err">${esc(error.message)}</p></div>`); return; }
   const rows = reqs || [];
+  /* crm_decide_request records the decider by id, not by name, so the name is read here
+     instead of writing a second time into a row that is already decided. */
+  const deciderIds = [...new Set(rows.filter((r) => r.decided_by && !r.decided_by_name).map((r) => r.decided_by))];
+  if (deciderIds.length) {
+    const { data: ppl } = await sb.from('profiles').select('id, full_name, username').in('id', deciderIds);
+    const dn = new Map((ppl || []).map((p) => [p.id, p.full_name || p.username || '']));
+    rows.forEach((r) => { if (!r.decided_by_name && r.decided_by) r.decided_by_name = dn.get(r.decided_by) || ''; });
+  }
   const ids = [...new Set(rows.map((r) => r.unit_id))];
   let units = [];
   if (ids.length) {

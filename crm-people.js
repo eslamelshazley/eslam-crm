@@ -469,7 +469,7 @@
   }
 
   function newUserHtml() {
-    return '<div class="card" id="ppl-new">' +
+    return '<div class="card" id="ppl-new" data-testid="user-new">' +
       '<h2>' + T('مستخدم جديد') + '</h2>' +
       '<label for="ppl-n-name">' + T('الاسم') + '</label>' +
       '<input id="ppl-n-name" data-f="full_name" placeholder="أحمد محمد">' +
@@ -1058,10 +1058,12 @@
           '<th>' + T('اليوم') + '</th><th>' + T('السيلز') + '</th><th>' + T('حضور') + '</th><th>' + T('انصراف') + '</th>' +
           '<th>' + T('متأخر') + '</th><th>' + T('بدري') + '</th><th>' + T('المسافة') + '</th><th>' + T('المكان') + '</th>' +
         '</tr></thead><tbody>' +
-        rows.map(function (r) {
+        rows.map(function (r, ri) {
           var c = punchCells(r, startMin, endMin);
           var s = byId.get(r.profile_id);
-          return '<tr data-att="' + esc(r.id) + '">' +
+          /* att-last is the newest row: the first in the list as sorted, not a date the case
+             would have to read. */
+          return '<tr data-att="' + esc(r.id) + '" data-testid="att-row"' + (ri === 0 ? ' data-att-last="1"' : '') + '>' +
             '<td>' + esc(dayText(r.work_day)) + '</td>' +
             '<td>' + esc(s ? userLabel(s) : '—') + '</td>' +
             '<td' + LTR() + '>' + (c.inHH ? esc(c.inHH) : '<span class="muted">—</span>') + '</td>' +
@@ -1212,7 +1214,7 @@
         '<div><label for="ppl-h-start">' + T('بداية اليوم') + '</label><input id="ppl-h-start" data-f="work_start" type="time" value="' + esc(start) + '"' + (canWrite ? '' : ' disabled') + '></div>' +
         '<div><label for="ppl-h-end">' + T('نهاية اليوم') + '</label><input id="ppl-h-end" data-f="work_end" type="time" value="' + esc(end) + '"' + (canWrite ? '' : ' disabled') + '></div>' +
       '</div>' +
-      (canWrite ? '<div class="actions"><button class="primary small" type="button" data-act="hours-save">' + T('حفظ المواعيد') + '</button></div>' : '') +
+      (canWrite ? '<div class="actions"><button class="primary small" type="button" data-act="hours-save" data-testid="set-work-hours">' + T('حفظ المواعيد') + '</button></div>' : '') +
     '</div>';
   }
 

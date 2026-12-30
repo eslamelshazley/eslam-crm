@@ -659,7 +659,7 @@
     }).concat(Object.keys(rows).filter(function (k) { return !seen[k] && k !== '—'; }).map(function (k) {
       var r = rows[k];
       return {
-        id: k, name: sellerName(k), batches: r.batches,
+        id: k, name: sellerName(k), calls: r.calls || 0, batches: r.batches,
         leads: Object.keys(r.leads).length, answered: Object.keys(r.answered).length,
         qualified: Object.keys(r.qualified).length, fu: Object.keys(r.fu).length,
         meetings: r.meetings, held: r.held, sales: r.sales, stopped: false, openBatches: openBatches[k] || 0

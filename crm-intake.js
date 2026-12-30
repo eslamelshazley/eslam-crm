@@ -1402,6 +1402,9 @@
       '<div class="card">' +
         '<h2>' + T('ليدز من غير سيلز') + '</h2>' +
         '<p class="muted">' + T('كل ليد مالوش صاحب، مقسوم على اللستة اللي جت منها. علّم اللي عايزه وحوّله لسيلز في خطوة واحدة.') + '</p>' +
+        (cooling.length
+          ? '<p class="muted" data-t="cooling-line">' + cooling.length + ' ' + T('ليد في فترة تبريد — مش في أي باكِت، ومش بيتحوّل لحد ما الساعة تخلص.') + '</p>'
+          : '') +
         '<div class="sub-tabs ci-buckets">' + bucketTabs.map(function (t) {
           return '<button type="button" class="sub-tab' + (st.bucket === t[0] ? ' on' : '') + '" data-bucket="' + esc(t[0]) + '" data-cibucket="' + esc(t[0]) + '" data-testid="dist-bucket">' + esc(t[1]) + ' <span class="muted" data-t="bucket-count">' + t[2] + '</span></button>';
         }).join('') + '</div>' +

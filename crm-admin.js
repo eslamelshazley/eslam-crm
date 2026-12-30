@@ -856,7 +856,7 @@
       '<div class="card" style="min-width:150px" data-t="pool"><p class="muted" style="margin:0">' + T('البول') + '</p>' +
       '<div style="font-size:26px;font-weight:700" dir="ltr" data-testid="admin-kpi-pool">' + num(F.pool || 0) + '</div></div></div>';
     html += card('البائع', kpiSellerTable(rows), ' data-t="seller-rows"');
-    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'));
+    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'), ' data-t="funnel"');
     html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
     html += card('الأهداف', '<div data-slot="targets"><p class="muted">' + T('بيقرأ') + '…</p></div>', ' data-testid="admin-targets"');
     /* 0701: the card carries no title of its own — compareCard paints «مقارنة» once, in the row

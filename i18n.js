@@ -1292,6 +1292,23 @@
   window.crmErrText = function (code) { return ERR_AR[code] || ""; };
   window.crmTr = function (text) { return lang === "en" ? (lookup(text) || text) : (ERR_AR[text] || text); };
 
+  /* LLD-1327 / A-UI-10.R1: the explanation text of a field, held once, keyed by
+     the field key the schema and the forms already use (callback_at,
+     split_pct_closing), in both languages, beside the interface dictionary and
+     not on any screen. A field the design does not define has no entry, so
+     fieldHelp answers "" and the marker app.js paints inside the field's label
+     is not painted at all. Nothing else writes to this object: the definitions
+     are the design's (LLD-1327's own table), not a screen's. */
+  var FIELD_HELP = {
+  };
+
+  window.fieldHelp = function (key) {
+    var e = FIELD_HELP[String(key == null ? "" : key)];
+    if (!e) return "";
+    return lang === "en" ? (e.en || "") : (e.ar || "");
+  };
+  window.FIELD_HELP = FIELD_HELP;
+
   var ATTRS = ["placeholder", "aria-label", "title"];
   var lang = localStorage.getItem("crm_lang") === "en" ? "en" : "ar";
   var orig = new WeakMap();

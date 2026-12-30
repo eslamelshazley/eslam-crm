@@ -1213,11 +1213,14 @@ async function loadSellerTabInner(tab, opts) {
   let doneMt = [];
   if (sellerState.tab === 'batch') {
     const inBatch = new Set();
+    sellerState.batchLinks = 0;
     if (batch) {
       const { data: links } = await sb.from('batch_leads')
         .select('lead_id, added_at').eq('batch_id', batch.id).is('closed_at', null)
         .order('added_at').order('lead_id');
       const ids = (links || []).map((l) => l.lead_id);
+      /* 0636: عدد السحبة نفسه — قبل ما الليدز اللي اتحركت للمتابعة/الميتنج يتشالوا من التاب */
+      sellerState.batchLinks = ids.length;
       ids.forEach((id) => inBatch.add(id));
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
@@ -1245,6 +1248,7 @@ async function loadSellerTabInner(tab, opts) {
       (moved || []).forEach((x) => movedOn.add(x.lead_id));
     }
     rows = rows.filter((r) => !movedOn.has(r.id));
+    sellerState.batchTodo = rows.length;
   } else if (sellerState.tab === 'follow') {
     const { data: states } = await sb.from('lead_state').select('lead_id, callback_at')
       .eq('status_code', 'interested').order('callback_at', { ascending: true, nullsFirst: false }).order('lead_id');
@@ -1609,6 +1613,18 @@ function drawList(hostEl, opts) {
         $('pull').addEventListener('click', pullBatch);
         return;
       }
+      /* 0636: سحبة فيها ليدز ومفيش ولا ليد مستني مش «فاضية» — كلهم اتحركوا للمتابعة
+         أو الميتنج، والشاشة لازم تقول كده بدل ما تناقض العدد اللي فوق. */
+      const linksN = Number(sellerState.batchLinks || 0);
+      if (linksN > 0) {
+        paint(`<div class="card" data-testid="batch-moved-on">
+            <p>${esc(tr('مفيش ليد مستني في السحبة'))} — ${linksN} ${esc(tr('ليد اتحركوا للمتابعة أو الميتنج.'))}</p>
+            <p class="muted">${esc(tr('تلاقيهم في تاب المتابعة أو الميتنج.'))}</p>
+            <div class="actions"><button class="ghost" id="close">${esc(tr('اقفل السحبة'))}</button></div>
+          </div>`);
+        $('close').addEventListener('click', closeBatch);
+        return;
+      }
       paint(`<div class="card"><p>السحبة فاضية.</p><div class="actions"><button class="ghost" id="close">اقفل السحبة</button></div></div>`);
       $('close').addEventListener('click', closeBatch);
       return;
@@ -1908,7 +1924,9 @@ function drawList(hostEl, opts) {
           bid = (ob && ob[0] && ob[0].id) || null;
         }
         if (!bid) bEl.textContent = '0';
-        else if (tab === 'batch' && sellerState.batch && sellerState.batch.id === bid) bEl.textContent = String(leads.length);
+        else if (tab === 'batch' && sellerState.batch && sellerState.batch.id === bid) {
+          bEl.textContent = String(Number(sellerState.batchLinks != null ? sellerState.batchLinks : leads.length));
+        }
         else {
           const { count } = await sb.from('batch_leads').select('lead_id', { count: 'exact', head: true })
             .eq('batch_id', bid).is('closed_at', null);
@@ -7500,8 +7518,12 @@ async function drawAttendance(body) {
 async function drawOverview(body) {
   const week = daysAgo(7);
   /* 0612: البول من غير ليدز الاختبار (اللي اسمها بيبدأ بـ QA) */
+  /* 0636: الليد اللي في فترة تبريد مش في البول — العدّاد والباكِتس بيستبعدوه
+     بنفس الشرط اللي pull_batch بيستبعده بيه (pool_clock_at) */
+  const nowIso = new Date().toISOString();
   const poolQ = await sb.from('leads').select('id', { count: 'exact', head: true })
-    .is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %');
+    .is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %')
+    .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso);
   const pool = poolQ;
   const [attempts, qualified, meetings, recentOld] = await Promise.all([
     sb.from('attempts').select('id', { count: 'exact', head: true }).is('voided_at', null).gte('attempted_at', week),
@@ -7511,6 +7533,7 @@ async function drawOverview(body) {
   ]);
   let recent = await sb.from('leads').select('id, full_name, phone_e164, project, entered_at')
     .is('owner_id', null).not('full_name', 'ilike', 'QA %')
+    .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso)
     .order('entered_at', { ascending: false }).limit(5);
   if (recent.error) recent = recentOld;
 

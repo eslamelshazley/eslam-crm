@@ -1,6 +1,9 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "مفيش ليد مستني في السحبة": "No lead waiting in the batch",
+    "ليد اتحركوا للمتابعة أو الميتنج.": "leads have moved on to follow-up or meeting.",
+    "تلاقيهم في تاب المتابعة أو الميتنج.": "You will find them in the follow-up or meeting tab.",
     "كل ليدزك": "All your leads",
     "مستحق النهاردة": "Due today",
     "بدون ميعاد": "No date set",

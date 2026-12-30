@@ -4,7 +4,7 @@
  "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. That pass added no scope. Two areas were added after it on 30 December 2026 with the owner's approval: A-UI, how the lead panel's boxes are laid out, 8 sub-features and 8 requirements, with the box inventory held once in D8; and O-FREE, freelancers who bring leads, 6 sub-features and 6 requirements, with the freelancer rule held once in D9. All 14 are marked newly added and uncovered. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
  "counts": {
   "features": 162,
-  "requirements": 273,
+  "requirements": 274,
   "areas": 27,
   "modules": 8,
   "covered": 15,
@@ -12,7 +12,7 @@
   "uncovered": 134,
   "reqCovered": 28,
   "reqPartial": 18,
-  "reqUncovered": 227
+  "reqUncovered": 228
  },
  "coverageNote": "The coverage summary counts SUB-FEATURES, not requirements. 161 sub-features: 15 covered, 13 partial, 133 uncovered. 272 requirements: 28 covered, 18 partial, 226 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.",
  "modules": [
@@ -1002,7 +1002,7 @@
    "coverage": "covered",
    "new": false,
    "note": "",
-   "reqCount": 1,
+   "reqCount": 2,
    "reqCovered": 1
   },
   {
@@ -9038,6 +9038,25 @@
    "currentTestFile": null,
    "must": "Keep the data table's search row on screen at all times: a profile that has never saved a filter still gets the search box, and a search carried in from the global search shows its term in that box instead of filtering invisibly.",
    "accept": "On a fresh profile the البيانات screen opens with the search box visible; typing a phone fragment narrows the rows and the count to the matches; a term arriving from the global search is visible in the box.",
+   "cites": []
+  },
+  {
+   "id": "S-PIPE-02.R2",
+   "feature": "S-PIPE-02",
+   "featureName": "Open batch header and close button",
+   "module": "H1",
+   "moduleName": "The seller's pipeline",
+   "area": "S-PIPE",
+   "areaTitle": "Seller pipeline",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-30",
+   "currentTest": null,
+   "currentTestFile": null,
+   "must": "Never call an open batch empty while it still holds leads: when every lead in the batch has moved on to follow-up, meeting commitment or future interest, the tab says that and names how many moved, instead of showing the empty-batch card, and the batch figure in the header counts the batch's own leads, not the ones still waiting.",
+   "accept": "With an open batch of two leads that both became follow-ups, the batch tab says no lead is waiting and that two moved on, the batch figure reads 2, and the close button is there.",
    "cites": []
   }
  ]

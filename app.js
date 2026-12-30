@@ -1327,6 +1327,41 @@ function cilMail(l) {
   return { href, body };
 }
 
+/* 0618: بيانات الليد — قراءة فقط. المصدر، اللي دخّل الليد، الكامبين، الفريلانسر.
+   بتتقرأ عند فتح البانل مرة واحدة، ومفيش أي إدخال فيها. */
+async function renderLeadData(i) {
+  const box = $('ldata-' + i);
+  const lead = sellerState.leads[i];
+  if (!box || !lead || box.dataset.done === '1') return;
+  const { data, error } = await sb.from('leads')
+    .select('id, full_name, phone_e164, source_text, source_seller_id, source_campaign_id, logged_by, freelancer_id')
+    .eq('id', lead.id).maybeSingle();
+  if (error || !data) { box.hidden = true; return; }
+
+  let camp = '';
+  if (data.source_campaign_id) {
+    const { data: lb } = await sb.from('labels').select('name').eq('id', data.source_campaign_id).maybeSingle();
+    camp = (lb && lb.name) || '';
+  }
+  let fl = '';
+  if (data.freelancer_id) {
+    const { data: f } = await sb.from('freelancers').select('name, term_kind, term_value').eq('id', data.freelancer_id).maybeSingle();
+    if (f) fl = f.name + (f.term_kind === 'pct' ? ' · ' + f.term_value + '%' : ' · ' + money(f.term_value));
+  }
+  const who = (id) => (id ? (sellerState.names.get(id) || '—') : '—');
+  const row = (k, v) => `<li class="item"><b>${k}</b><span>${esc(v || '—')}</span></li>`;
+  box.innerHTML = `<h3 class="dhead">بيانات الليد</h3><ul class="plain ldata-list">
+    ${row('الاسم', data.full_name)}
+    ${row('التليفون', data.phone_e164)}
+    ${row('المصدر', data.source_text)}
+    ${row('مصدر الليد (سيلز)', who(data.source_seller_id))}
+    ${row('الكامبين', camp)}
+    ${row('اللي دخّل الليد', who(data.logged_by))}
+    ${row('الفريلانسر', fl)}
+  </ul>`;
+  box.dataset.done = '1';
+}
+
 function cilBoxHtml(i) {
   const l = (sellerState.leads || [])[i];
   if (!l) return '';
@@ -1497,6 +1532,7 @@ function drawList() {
         ${canLabelLeads() ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}">+ ليبل</button>` : ''}
       </div>
       <p class="muted ownerline"><span class="olbl">صاحب الليد:</span> ${esc((sellerState.names.get(l.owner_id) || '—'))} · <span class="olbl">صاحب الكيس:</span> ${esc((sellerState.names.get(l.case_owner_id) || '—'))}</p>
+      <div class="ldata" id="ldata-${i}"></div>
       <div class="actions">
         <a class="btn" href="tel:${esc(l.phone_e164 || '')}" id="call-${i}"><button class="primary small" style="margin:0" type="button">اتصال</button></a>
         <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
@@ -1678,6 +1714,7 @@ function drawList() {
     d.hidden = false;
     /* 0595: أول ما البانل يتفتح، البوكسات تتبع النتيجة المحفوظة من غير ما تلمس السلِكت */
     applyResultVis(i);
+    renderLeadData(i);
     const lead = sellerState.leads[i];
     restoreUnsaved(i);
     if (!lead || lead.future_note !== undefined) return;

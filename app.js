@@ -4054,7 +4054,7 @@ async function paintCal() {
       : null;
     const dayList = dayKey ? (byDay.get(dayKey) || []) : [];
     bodyHtml = `<div class="cal-grid">${WD.join('')}${cells.join('')}</div>
-      <div class="cal-legend">
+      <div class="cal-legend" data-t="legend">
         <span><i class="dot meeting" data-testid="cal-dot"></i> ميتنج</span>
         <span><i class="dot follow" data-testid="cal-dot"></i> فولو</span>
       </div>

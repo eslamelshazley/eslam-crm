@@ -877,22 +877,28 @@
      because two cells carry their own data-t hooks. */
   function kpiSellerTable(rows) {
     if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
+    /* O-KPI-02 / O-KPI-05: every cell carries the [data-col] key the items read,
+       so a column can be followed from one screen to the other and a figure
+       read off the row rather than out of the page. */
+    var COLS = [['name', 'البائع'], ['state', 'الحالة'], ['calls', 'مكالمات'], ['batches', 'الباتشات'],
+      ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
+      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة']];
     return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-kpi-row"><thead><tr>' +
-      ['البائع', 'الحالة', 'الباتشات', 'باتشات مفتوحة', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة']
-        .map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) {
         return '<tr>' +
-          '<td>' + esc(r.name) + '</td>' +
-          '<td data-t="seller-state">' + (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))) + '</td>' +
-          '<td dir="ltr">' + num(r.batches) + '</td>' +
-          '<td dir="ltr" data-t="open-batch-leads">' + num(r.openBatches || 0) + '</td>' +
-          '<td dir="ltr">' + num(r.leads) + '</td>' +
-          '<td dir="ltr">' + num(r.answered) + '</td>' +
-          '<td dir="ltr">' + num(r.qualified) + '</td>' +
-          '<td dir="ltr">' + num(r.fu) + '</td>' +
-          '<td dir="ltr">' + num(r.meetings) + '</td>' +
-          '<td dir="ltr">' + num(r.held) + '</td>' +
-          '<td dir="ltr">' + num(r.sales) + '</td>' +
+          '<td data-col="name">' + esc(r.name) + '</td>' +
+          '<td data-col="state" data-t="seller-state">' + (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))) + '</td>' +
+          '<td dir="ltr" data-col="calls">' + num(r.calls || 0) + '</td>' +
+          '<td dir="ltr" data-col="batches">' + num(r.batches) + '</td>' +
+          '<td dir="ltr" data-col="open-batch-leads" data-t="open-batch-leads">' + num(r.openBatches || 0) + '</td>' +
+          '<td dir="ltr" data-col="leads">' + num(r.leads) + '</td>' +
+          '<td dir="ltr" data-col="answered">' + num(r.answered) + '</td>' +
+          '<td dir="ltr" data-col="qualified">' + num(r.qualified) + '</td>' +
+          '<td dir="ltr" data-col="fu">' + num(r.fu) + '</td>' +
+          '<td dir="ltr" data-col="meetings">' + num(r.meetings) + '</td>' +
+          '<td dir="ltr" data-col="held">' + num(r.held) + '</td>' +
+          '<td dir="ltr" data-col="sales">' + num(r.sales) + '</td>' +
         '</tr>';
       }).join('') + '</tbody></table></div>';
   }

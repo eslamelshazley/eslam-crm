@@ -6786,13 +6786,13 @@ async function drawResale(which, body) {
   });
 
   const decide = async (id, status) => {
-    const { error: e } = await sb.from('contact_requests').update({
-      status,
-      decided_by: me.id,
-      decided_by_name: me.full_name || me.username || '',
-      decided_at: new Date().toISOString(),
-    }).eq('id', id);
-    if (e) return toast(e.message, true);
+    /* S-REQ-02.R2: crm_decide_request is the only path that decides a request; it refuses
+       a second decision with refused:second_decision and notifies the requester itself. */
+    const { error: e } = await sb.rpc('crm_decide_request', { p_request_id: id, p_approve: status === 'approved' });
+    if (e) {
+      if (/second_decision|refused/i.test(e.message || '')) return toast(tr('الريكوست ده اترد عليه خلاص'), true, 'err.second_decision');
+      return toast(e.message || 'مش عارف أرد على الطلب', true);
+    }
     toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');
     drawResale(which, body);
   };
@@ -8031,15 +8031,16 @@ async function drawRequests(which, body) {
    </div>`);
 
   const decide = async (id, status) => {
+    /* the row's own status is only the pre-check that keeps an answered row from firing;
+       the decision is crm_decide_request's (S-REQ-02.R2), which refuses a second one and
+       notifies the requester itself */
     const row = (rows || []).find((r) => String(r.id) === String(id));
     if (row && row.status !== 'pending') return toast(tr('الطلب ده اترد عليه خلاص'), true, 'err.second_decision');
-    const { error: e } = await sb.from('contact_requests').update({
-      status,
-      decided_by: me.id,
-      decided_by_name: me.full_name || me.username || '',
-      decided_at: new Date().toISOString(),
-    }).eq('id', id);
-    if (e) return toast(e.message, true);
+    const { error: e } = await sb.rpc('crm_decide_request', { p_request_id: id, p_approve: status === 'approved' });
+    if (e) {
+      if (/second_decision|refused/i.test(e.message || '')) return toast(tr('الريكوست ده اترد عليه خلاص'), true, 'err.second_decision');
+      return toast(e.message || 'مش عارف أرد على الطلب', true);
+    }
     toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');
     drawRequests(which, body);
   };

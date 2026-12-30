@@ -6630,9 +6630,12 @@ async function drawBackup(holder) {
 /* 0660: نقطة تسجيل واحدة للوحدات اللي بتيجي في ملفات برّه app.js
    (crm-admin / crm-intake / crm-people / crm-deals / crm-report).
    كل ملف بينادي CRM_REGISTER_MODULE مرة واحدة على التحميل:
-     CRM_REGISTER_MODULE({ key:'admin', label:'الإدارة', icon:'bars',
+     CRM_REGISTER_MODULE({ key:'<مفتاح الوحدة>', label:'<اسمها>', icon:'bars',
                            scope:'owner'|'seller'|'both', rail:false|true,
                            render: function(host){ ... } })
+   ملحوظة: المفتاح 'admin' محجوز لـ crm-admin.js، و'intake' لـ crm-intake.js،
+   و'people' / 'deals' / 'report' للثلاثة التانيين — app.js نفسه مش بيسجّل
+   أي وحدة، والشكل اللي فوق مثال في تعليق مش نداء.
    الشل بيعرضها: sub-tab جوه «أدوات» لو rail مش متحدد، أو مدخل في الشريط
    لو rail:true. لو الملف مش محمّل، مفيش حاجة بتتغير ومفيش خطأ. */
 window.CRM_MODULES = window.CRM_MODULES || [];

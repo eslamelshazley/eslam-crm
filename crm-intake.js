@@ -405,7 +405,7 @@
         '<div><label for="ci-imp-price">' + T('السعر') + '</label><input id="ci-imp-price" type="number" min="0" data-f="price" placeholder="اختياري"></div>' +
       '</div>' +
       '<label for="ci-imp-kind">' + T('الداتا دي إيه؟') + '</label>' +
-      '<select id="ci-imp-kind">' +
+      '<select id="ci-imp-kind" data-f="kind">' +
         '<option value="list">لستة مشترية</option>' +
         '<option value="campaign">حملة (كامبين)</option>' +
         '<option value="project">ملاك مشروع</option>' +

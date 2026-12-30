@@ -5275,17 +5275,42 @@ async function drawLeadsAdminBatch(body) {
     rowsB = data || [];
   }
   const counts = new Map();
+  const batchLeadIds = new Set();
   if (rowsB.length) {
     for (const part of chunkIds(rowsB.map((b) => b.id), 100)) {
       const { data: links } = await sb.from('batch_leads').select('batch_id, lead_id, closed_at').in('batch_id', part);
       (links || []).forEach((l) => {
-        const c = counts.get(l.batch_id) || { total: 0, left: 0, leads: new Set(), closed: new Set() };
+        const c = counts.get(l.batch_id) || { total: 0, left: 0, leads: new Set(), closed: new Set(), open: new Set() };
         c.total++;
         c.leads.add(l.lead_id);
-        if (!l.closed_at) c.left++; else c.closed.add(l.lead_id);
+        batchLeadIds.add(l.lead_id);
+        if (!l.closed_at) { c.left++; c.open.add(l.lead_id); } else c.closed.add(l.lead_id);
         counts.set(l.batch_id, c);
       });
     }
+  }
+  /* LLD-505: the pool figure is the batch's leads joined to suppression and lead_state, so a
+     blocked number and a lead that already carries a result are not counted as still there. */
+  const notPool = new Set();
+  {
+    const leadIds = Array.from(batchLeadIds);
+    const phoneOf = new Map();
+    for (let i = 0; i < leadIds.length; i += 100) {
+      const part = leadIds.slice(i, i + 100);
+      const [{ data: ls }, { data: sts }] = await Promise.all([
+        sb.from('leads').select('id, phone_e164, is_dnc').in('id', part),
+        sb.from('lead_state').select('lead_id, status_code').in('lead_id', part),
+      ]);
+      (ls || []).forEach((l) => { phoneOf.set(l.id, l.phone_e164 || ''); if (l.is_dnc) notPool.add(l.id); });
+      (sts || []).forEach((s) => { if (s.status_code && s.status_code !== 'new') notPool.add(s.lead_id); });
+    }
+    const phones = Array.from(new Set(Array.from(phoneOf.values()).filter(Boolean)));
+    const blockedPhones = new Set();
+    for (let i = 0; i < phones.length; i += 100) {
+      const { data: sup } = await sb.from('suppression').select('phone_e164').in('phone_e164', phones.slice(i, i + 100));
+      (sup || []).forEach((x) => blockedPhones.add(x.phone_e164));
+    }
+    phoneOf.forEach((ph, id) => { if (ph && blockedPhones.has(ph)) notPool.add(id); });
   }
   /* LLD-815: worked is a lead with a result or a non-voided attempt in this batch; left is the rest */
   const touched = new Map();
@@ -5304,6 +5329,7 @@ async function drawLeadsAdminBatch(body) {
     const c = counts.get(b.id) || { total: 0, left: 0, leads: new Set(), closed: new Set() };
     const hit = touched.get(b.id) || new Set();
     const workedN = [...c.leads].filter((id) => c.closed.has(id) || hit.has(id)).length;
+    const leftN = [...c.open].filter((id) => !notPool.has(id)).length;
     const isOpen = b.status !== 'closed';
     const hoursOpen = b.opened_at ? (Date.now() - new Date(b.opened_at).getTime()) / 3600000 : 0;
     const tooOld = isOpen && hoursOpen > ageH;
@@ -5312,7 +5338,7 @@ async function drawLeadsAdminBatch(body) {
       <td class="num" data-t="batch-size">${b.size || 0}</td>
       <td class="num">${c.total}</td>
       <td class="num" data-t="batch-worked">${workedN}</td>
-      <td class="num">${c.left}</td>
+      <td class="num" data-t="batch-left">${leftN}</td>
       <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
       <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>

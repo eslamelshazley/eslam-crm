@@ -664,8 +664,41 @@
       }
     });
 
+    /* LLD-1182 / LLD-1183 / LLD-1184: the same seller has to read the same on
+       this screen as on the company numbers screen, so the five figures that
+       screen defines are computed here by its definitions (crm-admin.js
+       LOCAL.kpi): calls is the count of attempts, leads is the distinct leads
+       attempted, answered is the distinct leads with an outcome other than
+       no_answer, and qualified and fu are the distinct leads whose event moved
+       to one of the qualified results. This screen's own figures - pulled, the
+       on-time follow-ups and the late ones - are untouched. */
+    var callsOf = new Map();
+    att.rows.forEach(function (a) {
+      var sid = a.seller_id;
+      if (!sid || !idSet.has(sid)) return;
+      callsOf.set(sid, (callsOf.get(sid) || 0) + 1);
+    });
+    var QUAL = ['interested', 'qualified', 'meeting_set', 'meeting_held', 'future_potential', 'callback'];
+    var qualRead = await read('lead_events', 'id, lead_id, at, to_value, actor_id', function (q) {
+      q = q.gte('at', sinceIso);
+      if (untilIso) q = q.lte('at', untilIso);
+      return q;
+    }, 20000);
+    var qualOf = new Map();
+    qualRead.rows.forEach(function (e) {
+      if (QUAL.indexOf(String(e.to_value || '')) < 0) return;
+      var sid = e.actor_id;
+      if (!sid || !idSet.has(sid)) return;
+      if (!qualOf.has(sid)) qualOf.set(sid, new Set());
+      qualOf.get(sid).add(e.lead_id);
+    });
+
     var mt = await meetingsAll();
     var meetsOf = new Map();
+    /* LLD-1182: the company screen counts meetings, not leads that have one, so
+       this screen counts them the same way; a lead with two meetings in the
+       period is two on both screens. */
+    var meetsCountOf = new Map();
     mt.rows.forEach(function (m) {
       var sid = m.seller_id;
       if (!sid || !idSet.has(sid)) return;
@@ -674,6 +707,7 @@
       if (untilIso && when > untilIso) return;
       if (!meetsOf.has(sid)) meetsOf.set(sid, new Set());
       meetsOf.get(sid).add(m.lead_id);
+      meetsCountOf.set(sid, (meetsCountOf.get(sid) || 0) + 1);
     });
 
     /* follow-ups now, on time and late, by the lead's current owner */
@@ -725,10 +759,14 @@
         batches: batchesOf.get(s.id) || 0,
         pulled: (pulledOf.get(s.id) || new Set()).size,
         called: (calledOf.get(s.id) || new Set()).size,
+        calls: callsOf.get(s.id) || 0,
+        leads: (calledOf.get(s.id) || new Set()).size,
+        qualified: (qualOf.get(s.id) || new Set()).size,
+        fu: (qualOf.get(s.id) || new Set()).size,
         answered: (answeredOf.get(s.id) || new Set()).size,
         follow: onTimeOf.get(s.id) || 0,
         late: lateOf.get(s.id) || 0,
-        meetings: (meetsOf.get(s.id) || new Set()).size,
+        meetings: meetsCountOf.get(s.id) || 0,
         open: openOf.get(s.id) || 0
       };
     });
@@ -1024,8 +1062,14 @@
         '<td data-col="state" data-t="seller-state">' + (r.active ? esc(T('شغال')) : '<span class="chip mini">' + T('موقوف') + '</span>') + '</td>' +
         '<td class="num" data-col="batches">' + n(r.batches) + '</td>' +
         '<td class="num" data-col="pulled">' + n(r.pulled) + '</td>' +
+        /* LLD-1182: these five are the company screen's figures, by its definitions */
+        '<td class="num" data-col="calls">' + n(r.calls) + '</td>' +
+        '<td class="num" data-col="leads">' + n(r.leads) + '</td>' +
         '<td class="num" data-col="answered">' + n(r.answered) + '</td>' +
-        '<td class="num" data-col="fu">' + n(r.follow) + '</td>' +
+        '<td class="num" data-col="qualified">' + n(r.qualified) + '</td>' +
+        '<td class="num" data-col="fu">' + n(r.fu) + '</td>' +
+        /* this screen's own two, kept rather than dropped */
+        '<td class="num" data-col="follow">' + n(r.follow) + '</td>' +
         '<td class="num" data-col="late">' + n(r.late) + '</td>' +
         '<td class="num" data-col="meetings">' + n(r.meetings) + '</td>' +
         '<td class="num" data-col="open-batch-leads" data-t="open-batch-leads">' + n(r.open) + '</td></tr>';
@@ -1045,13 +1089,15 @@
       '</div>' +
       (rows ?
         '<div class="reptable-wrap" style="margin-top:10px"><table class="reptable"><thead><tr>' +
-        '<th>' + T('البياع') + '</th><th>' + T('الحالة') + '</th><th class="num">' + T('سحبات') + '</th><th class="num">' + T('ليد') + '</th>' +
-        '<th class="num">' + T('رد') + '</th><th class="num">' + T('فولو') + '</th><th class="num">' + T('فولو متأخر') + '</th>' +
+        '<th>' + T('البياع') + '</th><th>' + T('الحالة') + '</th><th class="num">' + T('سحبات') + '</th><th class="num">' + T('ليد مسحوب') + '</th>' +
+        '<th class="num">' + T('مكالمات') + '</th><th class="num">' + T('ليدز مختلفة') + '</th><th class="num">' + T('اتجاوب عليهم') + '</th>' +
+        '<th class="num">' + T('متأهل') + '</th><th class="num">' + T('متابعات') + '</th>' +
+        '<th class="num">' + T('فولو جاي') + '</th><th class="num">' + T('فولو متأخر') + '</th>' +
         '<th class="num">' + T('ميتنج') + '</th><th class="num">' + T('مفتوح في السحبة') + '</th>' +
         '</tr></thead><tbody>' + rows + '</tbody></table></div>' :
         '<p class="repempty" style="margin-top:10px">' + T('مفيش بيانات') + '</p>') +
       '<p class="muted" style="margin-top:8px">' +
-        T('سحبات = السحبات اللي اتفتحت في الفترة. ليد = ليدز مختلفة نزلت في سحباته في الفترة. رد = ليد رد مرة واحدة على الأقل. فولو = عليه ميعاد متابعة لسه جاي، فولو متأخر = الميعاد عدى. ميتنج = ميتنج في الفترة. مفتوح في السحبة = اللي في إيده دلوقتي، مش رقم الفترة.') +
+        T('سحبات = السحبات اللي اتفتحت في الفترة. ليد مسحوب = ليدز مختلفة نزلت في سحباته في الفترة. مكالمات، وليدز مختلفة، واتجاوب عليهم، ومتأهل، ومتابعات هي نفس أرقام شاشة أرقام الشركة بنفس التعريف، فالبياع بيقرا واحد في المكانين. فولو جاي = عليه ميعاد متابعة لسه جاي، فولو متأخر = الميعاد عدى. ميتنج = عدد الميتنجز في الفترة، مش الليدز اللي عليهم ميتنج. مفتوح في السحبة = اللي في إيده دلوقتي، مش رقم الفترة.') +
         ' ' + T('البياع الموقوف لسه بيظهر بأرقام الفترة اللي اشتغلها، وعليه علامة موقوف.') +
       '</p>' +
       (notes.length ? '<p class="muted">' + notes.map(esc).join(' · ') + '</p>' : '') +

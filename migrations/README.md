@@ -46,5 +46,7 @@ Numbering: 82 starts the second run. 68 to 81 and 86 never existed as files, so 
 | 0116 | `0116_attendance_late_minutes.sql` | live | Schema change: attendance.late_minutes and early_minutes plus a trigger that stamps them on every punch from the hours in force at that moment, and a backfill of the existing rows. Serves O-ATT-01.R1. |
 | 0117 | `0117_settings_alert_thresholds.sql` | live | Schema change: settings.batch_age_alert_hours and settings.pool_alert_days, so the exception screens read the owner's threshold instead of a fallback and crm-report.js stops logging a 400. Serves O-OVER-03.R1 and O-KPI-05.R1. |
 | 0118 | `0118_request_decision_note.sql` | live | Schema change: decision_note, decided_by and decided_at on contact_requests, so a decline reason lives in its own column and the requester's note stays theirs. Serves S-REQ-02.R2. |
+| 0121 | `0121_missing_columns.sql` | pending deploy | Schema change, additive only: the columns 2.3 specifies and the live database lacks, one alter table add column each. Not applied yet. |
+| 0122 | `0122_backfill.sql` | pending deploy | Data, not schema: attempts.voided from voided_at, the six meeting details from the meetings.result blob, and crm_lead_result_routing moved onto lead_status.behaviour. Not applied yet. |
 
 All dates are 2026-12-30 (Africa/Cairo). Source md5s are in each file's header.

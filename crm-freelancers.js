@@ -241,8 +241,31 @@
     return m ? 'err.' + m[1].toLowerCase() : '';
   };
 
+  /* LLD-481, LLD-483, LLD-485, LLD-487: a refusal is a code, and the words for
+     it are the dictionary's err.<code> (i18n.js) or crm-intake's REFUSE map -
+     never the raw refused:<code> string. sale_in_payout_month arrives with a
+     month placeholder in the detail, so the fixed sentence is what is shown. */
+  var refusedCode = function (msg) {
+    var m = String((msg && (msg.message || msg.detail)) || msg || '').match(/refused:([a-z_]+)/i);
+    return m ? m[1].toLowerCase() : '';
+  };
+
+  var refuse = function (code) {
+    var c = String(code || '').toLowerCase();
+    if (!c) return '';
+    if (window.CRM_INTAKE && typeof window.CRM_INTAKE.refuse === 'function') {
+      var w = window.CRM_INTAKE.refuse(c);
+      if (w && w !== c) return w;
+    }
+    var dict = window.crmTr ? (window.crmTr('err.' + c) || '') : '';
+    if (dict && dict !== 'err.' + c) return dict;
+    return '';
+  };
+
   var errText = function (msg) {
     var m = String((msg && msg.message) || msg || '');
+    var words = refuse(refusedCode(msg));
+    if (words) return words;
     if (lang() !== 'en') return m;
     return EN[m] || m;
   };

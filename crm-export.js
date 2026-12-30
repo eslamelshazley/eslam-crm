@@ -226,6 +226,9 @@
        and the column takes one name; p_field is 'json' where the CSV path says
        'csv'; p_meta.tables is the table count, which is the one fact that makes
        the row useful a year later.
+       LLD-696 / O-AUDIT-03.R1 names detail.meta as {filters, rows, scope}:
+       filters is empty because a full dump applies none, and scope is 'all'
+       because every table in TABLES is in the file.
        This path fails closed, unlike crm-admin's CSV path: a dump of every
        table is not allowed to leave without a trace, so a refused audit row
        stops the download and says so. */
@@ -234,7 +237,7 @@
       var au = await sb.rpc('crm_audit_write', {
         p_kind: 'export', p_target_table: 'all', p_target_id: null,
         p_field: 'json', p_old: null, p_new: String(total),
-        p_meta: { filters: null, rows: total, tables: TABLES.length, file: fileName }
+        p_meta: { filters: {}, rows: total, scope: 'all', tables: TABLES.length, file: fileName }
       });
       audited = !(au && au.error);
     } catch (e) { audited = false; }

@@ -1321,8 +1321,10 @@
       if (k === 'returned') return T('رجع من البول');
       return T('إدخال يدوي');
     };
-    var bucketTabs = [['all', T('الكل') + ' (' + (unR.count === null ? un.length : unR.count) + ')']].concat(bucketKeys.map(function (k) {
-      return [k, bucketName(k) + ' (' + buckets[k].length + ')'];
+    /* O-DIST-01.R1: each bucket carries its own count in a [data-t="bucket-count"]
+       span rather than only inside the tab's label. */
+    var bucketTabs = [['all', T('الكل'), (unR.count === null ? un.length : unR.count)]].concat(bucketKeys.map(function (k) {
+      return [k, bucketName(k), buckets[k].length];
     }));
 
     var rowsHtml = shown.map(function (l) {

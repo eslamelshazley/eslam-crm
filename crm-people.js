@@ -1103,6 +1103,7 @@
       lastMoveHtml(byId) +
       pointsHtml() +
       hoursHtml(hours) +
+      holidaysHtml(a.hours) +
       companySettingsHtml(a.hours);
 
     wireAttendance();

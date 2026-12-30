@@ -427,7 +427,7 @@ async function saveMyAccount() {
   const res = data || {};
   if (res.ok === false) {
     if (res.error === 'email_taken') return toast('الإيميل ده مستخدم على حساب تاني: ' + (res.who || ''), true);
-    if (res.error === 'phone_taken') return toast('الرقم ده مستخدم على حساب تاني: ' + (res.who || ''), true, 'err.phone_taken');
+    if (res.error === 'phone_taken') return toast('الرقم ده مستخدم على حساب تاني', true, 'err.phone_taken');
     if (res.error === 'email_invalid') return toast('الإيميل مش صح', true);
     if (res.error === 'phone_invalid') return toast('الرقم مش صح', true);
     return toast(res.error || 'مش اتحفظ، جرب تاني', true);

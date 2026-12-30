@@ -1,0 +1,241 @@
+/* Generated from hooks.json by scripts/gen-cases.mjs. Do not edit by hand:
+   change the hook table or the generator and re-run it. */
+import { test } from '../../fixtures';
+import { runHookCase, HOOKS } from '../../hook-runner';
+import { reset } from '../../hooks';
+
+const ROWS = [
+ {
+  "code": "O-DND-01.R2",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R2",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R2",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R2",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R2",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R2",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R3",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R3",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R3",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R3",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R3",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R3",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R4",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R4",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R4",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R4",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R4",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ },
+ {
+  "code": "O-DND-01.R4",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=dnd-row]",
+   "[data-testid=dnd-lift]"
+  ],
+  "call": "`liftBlock(phone)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=dnd-row], [data-testid=dnd-lift]",
+  "setup": null
+ }
+] as any[];
+const SLOW = new Set([]);
+
+test.describe('O-DND · Blocked numbers (generated)', () => {
+  /* a generated case leaves no seeded lead behind */
+  test.afterEach(async ({ page }) => {
+    if (page.isClosed()) return;
+    /* clean up only what this case seeded, and always leave the account as it was found */
+    if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
+    if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+  });
+
+  for (const row of ROWS) {
+    /* a blocked row is skipped at collection, so it never opens a browser:
+       that is what keeps a big file cheap to run and dense to shard */
+    (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
+      /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
+      if (SLOW.has(row.code)) test.slow();
+      await runHookCase(page, row);
+    });
+  }
+});
+
+void HOOKS;

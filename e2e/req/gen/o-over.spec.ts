@@ -12,10 +12,7 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "overview",
-   "raw": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-figure]",
   "setup": null
  },
@@ -26,10 +23,7 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "overview",
-   "raw": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-figure]",
   "setup": null
  },
@@ -40,10 +34,7 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "overview",
-   "raw": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-figure]",
   "setup": null
  },
@@ -54,10 +45,7 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "overview",
-   "raw": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-figure]",
   "setup": null
  },
@@ -68,10 +56,7 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "overview",
-   "raw": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-figure]",
   "setup": null
  },
@@ -82,10 +67,7 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "overview",
-   "raw": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-figure]",
   "setup": null
  },
@@ -96,11 +78,7 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "table": "leads",
-   "column": "entered_at",
-   "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-recent]",
   "setup": null
  },
@@ -111,11 +89,7 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "table": "leads",
-   "column": "entered_at",
-   "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-recent]",
   "setup": null
  },
@@ -126,11 +100,7 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "table": "leads",
-   "column": "entered_at",
-   "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-recent]",
   "setup": null
  },
@@ -141,11 +111,7 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "table": "leads",
-   "column": "entered_at",
-   "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-recent]",
   "setup": null
  },
@@ -156,11 +122,7 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "table": "leads",
-   "column": "entered_at",
-   "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-recent]",
   "setup": null
  },
@@ -171,11 +133,7 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "table": "leads",
-   "column": "entered_at",
-   "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-recent]",
   "setup": null
  },
@@ -252,10 +210,7 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "pool_age",
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-pool-age]",
   "setup": null
  },
@@ -266,10 +221,7 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "pool_age",
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-pool-age]",
   "setup": null
  },
@@ -280,10 +232,7 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "pool_age",
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-pool-age]",
   "setup": null
  },
@@ -294,10 +243,7 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "pool_age",
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-pool-age]",
   "setup": null
  },
@@ -308,10 +254,7 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "pool_age",
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-pool-age]",
   "setup": null
  },
@@ -322,10 +265,7 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "pool_age",
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=ov-pool-age]",
   "setup": null
  },
@@ -336,10 +276,7 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "exceptions",
-   "raw": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=exc-row]",
   "setup": null
  },
@@ -350,10 +287,7 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "exceptions",
-   "raw": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=exc-row]",
   "setup": null
  },
@@ -364,10 +298,7 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "exceptions",
-   "raw": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=exc-row]",
   "setup": null
  },
@@ -378,10 +309,7 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "exceptions",
-   "raw": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=exc-row]",
   "setup": null
  },
@@ -392,10 +320,7 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "exceptions",
-   "raw": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=exc-row]",
   "setup": null
  },
@@ -406,22 +331,17 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": {
-   "missingQuery": "exceptions",
-   "raw": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=exc-row]",
   "setup": null
  }
 ] as any[];
-const SLOW = new Set(['S-PIPE-03.R3']);
+const SLOW = new Set([]);
 
 test.describe('O-OVER · Overview (generated)', () => {
   /* a generated case leaves no seeded lead behind */
   test.afterEach(async ({ page }) => {
     if (page.isClosed()) return;
-    /* every scenario the runner can seed comes back out here, in the same run: a batch left
-       open, or a lead left in the private pool, is shared state somebody else is reading */
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
@@ -429,7 +349,7 @@ test.describe('O-OVER · Overview (generated)', () => {
 
   for (const row of ROWS) {
     /* a blocked row is skipped at collection, so it never opens a browser:
-       that is what keeps a 1,600-case file cheap to run and dense to shard */
+       that is what keeps a big file cheap to run and dense to shard */
     (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
       /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
       if (SLOW.has(row.code)) test.slow();

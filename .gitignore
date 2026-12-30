@@ -1,3 +1,10 @@
 # Secrets and live state never enter git.
 e2e/.env
 e2e/state/
+
+# the suite's own install and output never enter git
+e2e/node_modules/
+e2e/e2e-report/
+e2e/test-results/
+e2e/playwright-report/
+e2e/package-lock.json

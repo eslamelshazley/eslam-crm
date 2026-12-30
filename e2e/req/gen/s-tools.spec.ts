@@ -12,10 +12,7 @@ const ROWS = [
    "[data-testid=roi-calc]"
   ],
   "call": "`roiCalc()`",
-  "rb": {
-   "missingQuery": "roi",
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=roi-calc]",
   "setup": null
  },
@@ -26,10 +23,7 @@ const ROWS = [
    "[data-testid=roi-calc]"
   ],
   "call": "`roiCalc()`",
-  "rb": {
-   "missingQuery": "roi",
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=roi-calc]",
   "setup": null
  },
@@ -40,10 +34,7 @@ const ROWS = [
    "[data-testid=roi-calc]"
   ],
   "call": "`roiCalc()`",
-  "rb": {
-   "missingQuery": "roi",
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=roi-calc]",
   "setup": null
  },
@@ -54,10 +45,7 @@ const ROWS = [
    "[data-testid=roi-calc]"
   ],
   "call": "`roiCalc()`",
-  "rb": {
-   "missingQuery": "roi",
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=roi-calc]",
   "setup": null
  },
@@ -68,10 +56,7 @@ const ROWS = [
    "[data-testid=roi-calc]"
   ],
   "call": "`roiCalc()`",
-  "rb": {
-   "missingQuery": "roi",
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=roi-calc]",
   "setup": null
  },
@@ -82,77 +67,8 @@ const ROWS = [
    "[data-testid=roi-calc]"
   ],
   "call": "`roiCalc()`",
-  "rb": {
-   "missingQuery": "roi",
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=roi-calc]",
-  "setup": null
- },
- {
-  "code": "S-TOOLS-01.R2",
-  "kind": "happy",
-  "hook": [
-   "[data-testid=roi-year-rate]"
-  ],
-  "call": "`roiSave()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-TOOLS-01.R3, S-TOOLS-01.R4",
-  "setup": null
- },
- {
-  "code": "S-TOOLS-01.R2",
-  "kind": "boundary",
-  "hook": [
-   "[data-testid=roi-year-rate]"
-  ],
-  "call": "`roiSave()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-TOOLS-01.R3, S-TOOLS-01.R4",
-  "setup": null
- },
- {
-  "code": "S-TOOLS-01.R2",
-  "kind": "refusal",
-  "hook": [
-   "[data-testid=roi-year-rate]"
-  ],
-  "call": "`roiSave()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-TOOLS-01.R3, S-TOOLS-01.R4",
-  "setup": null
- },
- {
-  "code": "S-TOOLS-01.R2",
-  "kind": "read-back",
-  "hook": [
-   "[data-testid=roi-year-rate]"
-  ],
-  "call": "`roiSave()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-TOOLS-01.R3, S-TOOLS-01.R4",
-  "setup": null
- },
- {
-  "code": "S-TOOLS-01.R2",
-  "kind": "second-role",
-  "hook": [
-   "[data-testid=roi-year-rate]"
-  ],
-  "call": "`roiSave()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-TOOLS-01.R3, S-TOOLS-01.R4",
-  "setup": null
- },
- {
-  "code": "S-TOOLS-01.R2",
-  "kind": "idempotence",
-  "hook": [
-   "[data-testid=roi-year-rate]"
-  ],
-  "call": "`roiSave()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-TOOLS-01.R3, S-TOOLS-01.R4",
   "setup": null
  },
  {
@@ -288,14 +204,12 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set(['S-PIPE-03.R3']);
+const SLOW = new Set([]);
 
 test.describe('S-TOOLS · ROI calculator (generated)', () => {
   /* a generated case leaves no seeded lead behind */
   test.afterEach(async ({ page }) => {
     if (page.isClosed()) return;
-    /* every scenario the runner can seed comes back out here, in the same run: a batch left
-       open, or a lead left in the private pool, is shared state somebody else is reading */
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
@@ -303,7 +217,7 @@ test.describe('S-TOOLS · ROI calculator (generated)', () => {
 
   for (const row of ROWS) {
     /* a blocked row is skipped at collection, so it never opens a browser:
-       that is what keeps a 1,600-case file cheap to run and dense to shard */
+       that is what keeps a big file cheap to run and dense to shard */
     (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
       /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
       if (SLOW.has(row.code)) test.slow();

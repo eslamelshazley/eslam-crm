@@ -84,10 +84,7 @@ const ROWS = [
    "[data-testid=lbl-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": {
-   "missingQuery": "label_lead_count",
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=lbl-count]",
   "setup": null
  },
@@ -98,10 +95,7 @@ const ROWS = [
    "[data-testid=lbl-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": {
-   "missingQuery": "label_lead_count",
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=lbl-count]",
   "setup": null
  },
@@ -112,10 +106,7 @@ const ROWS = [
    "[data-testid=lbl-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": {
-   "missingQuery": "label_lead_count",
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=lbl-count]",
   "setup": null
  },
@@ -126,10 +117,7 @@ const ROWS = [
    "[data-testid=lbl-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": {
-   "missingQuery": "label_lead_count",
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=lbl-count]",
   "setup": null
  },
@@ -140,10 +128,7 @@ const ROWS = [
    "[data-testid=lbl-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": {
-   "missingQuery": "label_lead_count",
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=lbl-count]",
   "setup": null
  },
@@ -154,10 +139,7 @@ const ROWS = [
    "[data-testid=lbl-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": {
-   "missingQuery": "label_lead_count",
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=lbl-count]",
   "setup": null
  },
@@ -291,138 +273,6 @@ const ROWS = [
   "call": "`assignByLabel(label,leads)`",
   "rb": null,
   "skip": "hook not in the build: [data-testid=lbl-assign]",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R1",
-  "kind": "happy",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`applyLabelDist()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R4, S-LABEL-03.R5, S-LABEL-03.R6",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R1",
-  "kind": "boundary",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`applyLabelDist()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R4, S-LABEL-03.R5, S-LABEL-03.R6",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R1",
-  "kind": "refusal",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`applyLabelDist()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R4, S-LABEL-03.R5, S-LABEL-03.R6",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R1",
-  "kind": "read-back",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`applyLabelDist()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R4, S-LABEL-03.R5, S-LABEL-03.R6",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R1",
-  "kind": "second-role",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`applyLabelDist()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R4, S-LABEL-03.R5, S-LABEL-03.R6",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R1",
-  "kind": "idempotence",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`applyLabelDist()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R4, S-LABEL-03.R5, S-LABEL-03.R6",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R2",
-  "kind": "happy",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`saveLabelShares()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R7, S-LABEL-03.R8",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R2",
-  "kind": "boundary",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`saveLabelShares()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R7, S-LABEL-03.R8",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R2",
-  "kind": "refusal",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`saveLabelShares()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R7, S-LABEL-03.R8",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R2",
-  "kind": "read-back",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`saveLabelShares()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R7, S-LABEL-03.R8",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R2",
-  "kind": "second-role",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`saveLabelShares()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R7, S-LABEL-03.R8",
-  "setup": null
- },
- {
-  "code": "S-LABEL-03.R2",
-  "kind": "idempotence",
-  "hook": [
-   "[data-testid=lbl-share]"
-  ],
-  "call": "`saveLabelShares()`",
-  "rb": null,
-  "skip": "requirement retired in the atomic re-cut: replaced by S-LABEL-03.R7, S-LABEL-03.R8",
   "setup": null
  },
  {
@@ -756,14 +606,12 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set(['S-PIPE-03.R3']);
+const SLOW = new Set([]);
 
 test.describe('S-LABEL · Labels and routing (generated)', () => {
   /* a generated case leaves no seeded lead behind */
   test.afterEach(async ({ page }) => {
     if (page.isClosed()) return;
-    /* every scenario the runner can seed comes back out here, in the same run: a batch left
-       open, or a lead left in the private pool, is shared state somebody else is reading */
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
@@ -771,7 +619,7 @@ test.describe('S-LABEL · Labels and routing (generated)', () => {
 
   for (const row of ROWS) {
     /* a blocked row is skipped at collection, so it never opens a browser:
-       that is what keeps a 1,600-case file cheap to run and dense to shard */
+       that is what keeps a big file cheap to run and dense to shard */
     (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
       /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
       if (SLOW.has(row.code)) test.slow();

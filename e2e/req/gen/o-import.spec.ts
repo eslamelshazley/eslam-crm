@@ -30,7 +30,7 @@ const ROWS = [
   ],
   "call": "`drawImport()` upload",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "skip": "the hook names no boundary value for O-IMPORT-01.R1",
   "setup": null
  },
  {
@@ -44,7 +44,7 @@ const ROWS = [
   ],
   "call": "`drawImport()` upload",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "skip": "the hook names no refusal path for O-IMPORT-01.R1",
   "setup": null
  },
  {
@@ -72,7 +72,7 @@ const ROWS = [
   ],
   "call": "`drawImport()` upload",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "skip": "the hook names no second role for O-IMPORT-01.R1",
   "setup": null
  },
  {
@@ -86,7 +86,7 @@ const ROWS = [
   ],
   "call": "`drawImport()` upload",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R1",
   "setup": null
  },
  {
@@ -176,7 +176,7 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "skip": "the hook names no boundary value for O-IMPORT-02.R1",
   "setup": null
  },
  {
@@ -188,7 +188,7 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "skip": "the hook names no refusal path for O-IMPORT-02.R1",
   "setup": null
  },
  {
@@ -212,7 +212,7 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "skip": "the hook names no second role for O-IMPORT-02.R1",
   "setup": null
  },
  {
@@ -224,7 +224,7 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R1",
   "setup": null
  },
  {
@@ -246,7 +246,7 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+  "skip": "the hook names no boundary value for O-IMPORT-02.R2",
   "setup": null
  },
  {
@@ -257,7 +257,7 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+  "skip": "the hook names no refusal path for O-IMPORT-02.R2",
   "setup": null
  },
  {
@@ -279,7 +279,7 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+  "skip": "the hook names no second role for O-IMPORT-02.R2",
   "setup": null
  },
  {
@@ -290,7 +290,7 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R2",
   "setup": null
  },
  {
@@ -302,7 +302,7 @@ const ROWS = [
   "call": "`normalizePhone()` per row",
   "rb": {
    "table": "leads",
-   "column": "phone_e",
+   "column": "phone_e164",
    "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
   },
   "skip": null,
@@ -315,11 +315,7 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": {
-   "table": "leads",
-   "column": "phone_e",
-   "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
-  },
+  "rb": null,
   "skip": "the hook names no boundary value for O-IMPORT-02.R3",
   "setup": null
  },
@@ -330,11 +326,7 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": {
-   "table": "leads",
-   "column": "phone_e",
-   "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
-  },
+  "rb": null,
   "skip": "the hook names no refusal path for O-IMPORT-02.R3",
   "setup": null
  },
@@ -347,7 +339,7 @@ const ROWS = [
   "call": "`normalizePhone()` per row",
   "rb": {
    "table": "leads",
-   "column": "phone_e",
+   "column": "phone_e164",
    "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
   },
   "skip": null,
@@ -360,11 +352,7 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": {
-   "table": "leads",
-   "column": "phone_e",
-   "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
-  },
+  "rb": null,
   "skip": "the hook names no second role for O-IMPORT-02.R3",
   "setup": null
  },
@@ -375,11 +363,7 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": {
-   "table": "leads",
-   "column": "phone_e",
-   "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
-  },
+  "rb": null,
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R3",
   "setup": null
  },
@@ -590,11 +574,7 @@ const ROWS = [
    "[data-testid=own-labels]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": {
-   "table": "leads",
-   "column": "owner_id",
-   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
   "setup": null
  },
@@ -607,11 +587,7 @@ const ROWS = [
    "[data-testid=own-labels]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": {
-   "table": "leads",
-   "column": "owner_id",
-   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
   "setup": null
  },
@@ -624,11 +600,7 @@ const ROWS = [
    "[data-testid=own-labels]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": {
-   "table": "leads",
-   "column": "owner_id",
-   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
   "setup": null
  },
@@ -641,11 +613,7 @@ const ROWS = [
    "[data-testid=own-labels]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": {
-   "table": "leads",
-   "column": "owner_id",
-   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
   "setup": null
  },
@@ -658,11 +626,7 @@ const ROWS = [
    "[data-testid=own-labels]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": {
-   "table": "leads",
-   "column": "owner_id",
-   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
   "setup": null
  },
@@ -675,11 +639,7 @@ const ROWS = [
    "[data-testid=own-labels]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": {
-   "table": "leads",
-   "column": "owner_id",
-   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
-  },
+  "rb": null,
   "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
   "setup": null
  },
@@ -816,14 +776,12 @@ const ROWS = [
   "setup": null
  }
 ] as any[];
-const SLOW = new Set(['S-PIPE-03.R3']);
+const SLOW = new Set([]);
 
 test.describe('O-IMPORT · Import and what a list produced (generated)', () => {
   /* a generated case leaves no seeded lead behind */
   test.afterEach(async ({ page }) => {
     if (page.isClosed()) return;
-    /* every scenario the runner can seed comes back out here, in the same run: a batch left
-       open, or a lead left in the private pool, is shared state somebody else is reading */
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
@@ -831,7 +789,7 @@ test.describe('O-IMPORT · Import and what a list produced (generated)', () => {
 
   for (const row of ROWS) {
     /* a blocked row is skipped at collection, so it never opens a browser:
-       that is what keeps a 1,600-case file cheap to run and dense to shard */
+       that is what keeps a big file cheap to run and dense to shard */
     (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
       /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
       if (SLOW.has(row.code)) test.slow();

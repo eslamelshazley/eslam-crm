@@ -1,0 +1,907 @@
+/* Generated from hooks.json by scripts/gen-cases.mjs. Do not edit by hand:
+   change the hook table or the generator and re-run it. */
+import { test } from '../../fixtures';
+import { runHookCase, HOOKS } from '../../hook-runner';
+import { reset } from '../../hooks';
+
+const ROWS = [
+ {
+  "code": "O-DATA-01.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=data-filter]",
+   "[data-testid=data-count]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=data-filter]",
+   "[data-testid=data-count]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=data-filter]",
+   "[data-testid=data-count]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=data-filter]",
+   "[data-testid=data-count]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=data-filter]",
+   "[data-testid=data-count]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=data-filter]",
+   "[data-testid=data-count]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter], [data-testid=data-count]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R2",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=data-filter]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R2",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=data-filter]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R2",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=data-filter]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R2",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=data-filter]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R2",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=data-filter]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-01.R2",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=data-filter]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-filter]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=filter-save]",
+   "[data-testid=filter-apply]"
+  ],
+  "call": "`saveFilter()`, `applySnapshot()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=filter-save]",
+   "[data-testid=filter-apply]"
+  ],
+  "call": "`saveFilter()`, `applySnapshot()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=filter-save]",
+   "[data-testid=filter-apply]"
+  ],
+  "call": "`saveFilter()`, `applySnapshot()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=filter-save]",
+   "[data-testid=filter-apply]"
+  ],
+  "call": "`saveFilter()`, `applySnapshot()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=filter-save]",
+   "[data-testid=filter-apply]"
+  ],
+  "call": "`saveFilter()`, `applySnapshot()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=filter-save]",
+   "[data-testid=filter-apply]"
+  ],
+  "call": "`saveFilter()`, `applySnapshot()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-save], [data-testid=filter-apply]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R2",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=filter-clear]"
+  ],
+  "call": "`resetFilterValue()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R2",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=filter-clear]"
+  ],
+  "call": "`resetFilterValue()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R2",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=filter-clear]"
+  ],
+  "call": "`resetFilterValue()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R2",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=filter-clear]"
+  ],
+  "call": "`resetFilterValue()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R2",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=filter-clear]"
+  ],
+  "call": "`resetFilterValue()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-02.R2",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=filter-clear]"
+  ],
+  "call": "`resetFilterValue()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=filter-clear]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=sort]",
+   "[data-testid=page-next]"
+  ],
+  "call": "`dataQuery({sort,page})`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=page-next]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=sort]",
+   "[data-testid=page-next]"
+  ],
+  "call": "`dataQuery({sort,page})`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=page-next]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=sort]",
+   "[data-testid=page-next]"
+  ],
+  "call": "`dataQuery({sort,page})`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=page-next]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=sort]",
+   "[data-testid=page-next]"
+  ],
+  "call": "`dataQuery({sort,page})`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=page-next]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=sort]",
+   "[data-testid=page-next]"
+  ],
+  "call": "`dataQuery({sort,page})`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=page-next]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=sort]",
+   "[data-testid=page-next]"
+  ],
+  "call": "`dataQuery({sort,page})`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=page-next]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R2",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=col-pick]"
+  ],
+  "call": "`saveCols()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=col-pick]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R2",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=col-pick]"
+  ],
+  "call": "`saveCols()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=col-pick]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R2",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=col-pick]"
+  ],
+  "call": "`saveCols()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=col-pick]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R2",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=col-pick]"
+  ],
+  "call": "`saveCols()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=col-pick]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R2",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=col-pick]"
+  ],
+  "call": "`saveCols()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=col-pick]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-03.R2",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=col-pick]"
+  ],
+  "call": "`saveCols()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=col-pick]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook names no boundary value for O-DATA-04.R1",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook names no refusal path for O-DATA-04.R1",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook names no second role for O-DATA-04.R1",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R1",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R2",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`csvCell()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R2",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`csvCell()`",
+  "rb": null,
+  "skip": "the hook names no boundary value for O-DATA-04.R2",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R2",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`csvCell()`",
+  "rb": null,
+  "skip": "the hook names no refusal path for O-DATA-04.R2",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R2",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`csvCell()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R2",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`csvCell()`",
+  "rb": null,
+  "skip": "the hook names no second role for O-DATA-04.R2",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R2",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`csvCell()`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R2",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R3",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: attempt counts in the file equal the screen, voided attempts absent",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R3",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook names no boundary value for O-DATA-04.R3",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R3",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook names no refusal path for O-DATA-04.R3",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R3",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: attempt counts in the file equal the screen, voided attempts absent",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R3",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook names no second role for O-DATA-04.R3",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R3",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`exportCsv()`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R3",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-05.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=data-lbl]"
+  ],
+  "call": "`openLblPickerFor(lead)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-05.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=data-lbl]"
+  ],
+  "call": "`openLblPickerFor(lead)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-05.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=data-lbl]"
+  ],
+  "call": "`openLblPickerFor(lead)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-05.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=data-lbl]"
+  ],
+  "call": "`openLblPickerFor(lead)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-05.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=data-lbl]"
+  ],
+  "call": "`openLblPickerFor(lead)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-05.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=data-lbl]"
+  ],
+  "call": "`openLblPickerFor(lead)`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-lbl]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-06.R1",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=data-row]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-row]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-06.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=data-row]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-row]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-06.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=data-row]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-row]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-06.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=data-row]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-row]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-06.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=data-row]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-row]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-06.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=data-row]"
+  ],
+  "call": "`dataQuery()`",
+  "rb": null,
+  "skip": "hook not in the build: [data-testid=data-row]",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R5",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R5",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook names no boundary value for O-DATA-04.R5",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R5",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook names no refusal path for O-DATA-04.R5",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R5",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R5",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook names no second role for O-DATA-04.R5",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R5",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R5",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R6",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R6",
+  "kind": "boundary",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook names no boundary value for O-DATA-04.R6",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R6",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook names no refusal path for O-DATA-04.R6",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R6",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R6",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook names no second role for O-DATA-04.R6",
+  "setup": null
+ },
+ {
+  "code": "O-DATA-04.R6",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=export]"
+  ],
+  "call": "`fetchAllDataRows()`",
+  "rb": null,
+  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R6",
+  "setup": null
+ }
+] as any[];
+const SLOW = new Set([]);
+
+test.describe('O-DATA · The data table and export (generated)', () => {
+  /* a generated case leaves no seeded lead behind */
+  test.afterEach(async ({ page }) => {
+    if (page.isClosed()) return;
+    /* clean up only what this case seeded, and always leave the account as it was found */
+    if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
+    if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+  });
+
+  for (const row of ROWS) {
+    /* a blocked row is skipped at collection, so it never opens a browser:
+       that is what keeps a big file cheap to run and dense to shard */
+    (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
+      /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
+      if (SLOW.has(row.code)) test.slow();
+      await runHookCase(page, row);
+    });
+  }
+});
+
+void HOOKS;

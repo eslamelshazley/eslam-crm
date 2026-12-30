@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حالة المنصة · Platform status</title>
+<link rel="stylesheet" href="styles.css?v=20261230-0618">
+<style>
+  body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .status-card { width: min(680px, 100%); padding: 28px; border-radius: 20px; }
+  .status-card h1 { margin: 0 0 6px; font-size: 26px; }
+  .status-card .sub { margin: 0 0 22px; opacity: .75; font-size: 14px; }
+  .status-figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .status-fig { padding: 18px 14px; border-radius: 16px; text-align: center; }
+  .status-fig b { display: block; font-size: 34px; line-height: 1.1; }
+  .status-fig span { display: block; margin-top: 6px; font-size: 13px; opacity: .8; }
+  .status-when { font-size: 13px; opacity: .7; }
+  .status-en { direction: ltr; text-align: left; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); }
+  .status-err { color: #FF8A92; font-size: 14px; }
+</style>
+</head>
+<body class="status-page">
+  <main class="card status-card">
+    <h1>حالة المنصة</h1>
+    <p class="sub">أرقام آخر تشغيل كامل للاختبارات — تُكتب من نفس التشغيل، لا تُقدَّر.</p>
+    <div class="status-figs">
+      <div class="status-fig"><b id="n-impl">—</b><span>متطلب مبني</span></div>
+      <div class="status-fig"><b id="n-run">—</b><span>متطلب اختباره بيشتغل</span></div>
+      <div class="status-fig"><b id="n-pass">—</b><span>متطلب عدّى</span></div>
+    </div>
+    <p class="status-when" id="when">بنجيب آخر تشغيل…</p>
+    <p class="status-err" id="err" hidden></p>
+    <div class="status-en">
+      <strong>Platform status</strong>
+      <p class="status-when" id="when-en">Loading the last run…</p>
+    </div>
+  </main>
+<script src="config.js?v=20261230-0618"></script>
+<script>
+(function () {
+  var cfg = window.CRM_CONFIG || {};
+  var err = document.getElementById('err');
+  function fail(msg) { err.hidden = false; err.textContent = msg; }
+  if (!cfg.url || !cfg.anonKey) { fail('الإعدادات مش محمّلة · config not loaded'); return; }
+  fetch(cfg.url + '/rest/v1/suite_status_public?select=implemented,can_run,passed,updated_at', {
+    headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey }
+  }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (rows) {
+    var row = (rows && rows[0]) || null;
+    if (!row) { fail('مفيش تشغيل متسجل لسه · no run recorded yet'); return; }
+    document.getElementById('n-impl').textContent = row.implemented;
+    document.getElementById('n-run').textContent = row.can_run;
+    document.getElementById('n-pass').textContent = row.passed;
+    var d = new Date(row.updated_at);
+    var ar = d.toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    var en = d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    document.getElementById('when').textContent = 'آخر تشغيل: ' + ar;
+    document.getElementById('when-en').textContent = 'Last run: ' + en;
+  }).catch(function (e) { fail('مش عارف أقرأ الحالة · ' + e.message); });
+})();
+</script>
+</body>
+</html>

@@ -8877,7 +8877,7 @@ async function openLabelDist(labelId, after) {
       </select>
       </div>
 
-      <div id="dist-seller-wrap" ${mode === 'seller' ? '' : 'hidden'}>
+      <div id="dist-seller-wrap" ${(!tlOnly && mode === 'seller') ? '' : 'hidden'}>
         <label for="dist-seller">${T('السيلز')}</label>
         <select id="dist-seller" data-testid="dist-seller"><option value="">${T('اختار سيلز…')}</option>
         ${sellers.map((x) => `<option value="${x.id}" ${cur.dist_seller_id === x.id ? 'selected' : ''}>${esc(x.full_name || x.username || '')}</option>`).join('')}

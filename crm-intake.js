@@ -966,7 +966,7 @@
         p_full_name: name, p_phone: phone, p_project: project,
         p_labels: picked, p_assign_to: ownerId, p_source_text: null
       });
-      if (r.missing || r.error) {
+      if (r.missing) {
         var r2 = await sb.rpc('crm_add_lead', {
           p_full_name: name,
           p_phone_e164: phone,
@@ -1262,33 +1262,6 @@
      crm_reassign are not on the database. It is a check, not the designed
      enforcement, and the screen says so: two reads (who holds each lead now,
      and how loaded the target is) before one call. */
-  async function guardMove(ids, fromSeller) {
-    var held = {};
-    for (var i = 0; i < ids.length; i += 100) {
-      var part = ids.slice(i, i + 100);
-      var r = await sb.from('leads').select('id, owner_id, full_name').in('id', part);
-      if (r.error) return { error: r.error.message };
-      (r.data || []).forEach(function (l) { held[l.id] = l; });
-    }
-    var clash = [];
-    ids.forEach(function (id) {
-      var l = held[id];
-      if (!l) return;
-      /* moving a seller's leads: a lead someone else now holds would end with
-         two owners. Returning to the pool: a lead that already went to someone
-         else is not ours to release. */
-      if (fromSeller ? (l.owner_id && l.owner_id !== fromSeller) : !!l.owner_id) clash.push(l);
-    });
-    if (clash.length) {
-      return {
-        error: clash.length + ' ' + T('ليد بقى مع سيلز تاني (' + clash.slice(0, 3).map(function (l) {
-          return l.full_name || l.id;
-        }).join('، ') + ') — مش هينفع يتحرك، وإلا يبقى له صاحبين')
-      };
-    }
-    return { ok: true };
-  }
-
   async function renderDist(body) {
     body.innerHTML = '<div class="card"><p class="muted">' + T('لحظة…') + '</p></div>';
     var d = await distData();
@@ -1538,7 +1511,7 @@
         if (!v || v < 1) return toast(T('السقف لازم يكون رقم أكبر من صفر'), true);
         b.disabled = true;
         var res = await callFn('crm_set_load_cap', { p_seller: sid, p_cap: v });
-        if (res.missing || res.error) {
+        if (res.missing) {
           var rr = await sb.from('profiles').update({ load_cap: v }).eq('id', sid);
           res = rr.error ? { error: rr.error } : { data: rr.data };
         }
@@ -1590,9 +1563,24 @@
         renderDist(body);
         return;
       }
-      var g = await guardMove(ids, fromSeller);
-      if (g.error) return toast(g.error, true);
       route.disabled = true;
+      /* LLD-938: the count comes from the function that will do the move, so the
+         screen cannot promise a number the database will not honour, and the
+         function's own refusal (lead_moved when a selected lead is no longer the
+         seller's) is what stops the move - this screen no longer decides it.
+         p_preview moves nothing; a database without the parameter answers
+         PGRST202 and the screen keeps the count it already painted. */
+      if (fromSeller) {
+        var pv = await callFn('crm_reassign', {
+          p_from_seller: fromSeller, p_lead_ids: ids, p_to_seller: to, p_reason: why, p_preview: true
+        });
+        if (pv.error) { route.disabled = false; return toast(refMsg(pv.error), true); }
+        if (!pv.missing && pv.data) {
+          var cnt = pv.data.count !== undefined ? pv.data.count : pv.data.assigned;
+          var pc = document.getElementById('ci-move-preview');
+          if (pc && cnt !== undefined) pc.textContent = cnt + ' ' + T('ليد هيتحرك');
+        }
+      }
       /* the design's writer first: crm_reassign when the leads come off a
          seller, crm_distribute when they go out of the pool. Both check the
          team and the cap. The live route call is the fallback. */
@@ -1602,7 +1590,10 @@
       } else {
         res = await callFn('crm_distribute', { p_lead_ids: ids, p_to_seller: to, p_reason: why });
       }
-      if (res.missing || res.error) {
+      /* LLD-938 / LLD-037: only a database without the function falls back. A
+         refusal is the answer, and routing around it would move leads the
+         function just refused to move. */
+      if (res.missing) {
         var rr = await sb.rpc('crm_route_leads', { p_leads: ids, p_to: to });
         res = rr.error ? { error: rr.error } : { data: rr.data };
       }
@@ -1623,8 +1614,6 @@
       if (!ids.length) return toast(T('اختار ليدز الأول'), true);
       var why = (document.getElementById('ci-dist-reason') || {}).value || '';
       var fromSeller = st.selFrom === 'seller' ? st.seller : null;
-      var g = await guardMove(ids, fromSeller);
-      if (g.error) return toast(g.error, true);
       pool.disabled = true;
       /* O-DIST-02.R2 / LLD-799: the return is crm_release_lead, one call per
          lead, which is the function that clears the owner, restarts the cooling
@@ -1758,7 +1747,7 @@
              function matches on; the id the button carries is no longer sent. */
           res = await callFn('crm_lift_block', { p_phone: phone });
         }
-        if (res.missing || res.error) {
+        if (res.missing) {
           /* the live path: clear the flag on the lead, then the block row */
           var l = byPhone[phone];
           if (l) {
@@ -2101,7 +2090,7 @@
          refuses a second decision with second_decision. The guarded update is
          the live path, and it refuses a second decision the same way. */
       var res = await callFn('crm_decide_request', { p_request_id: id, p_approve: approve });
-      if (res.missing || res.error) {
+      if (res.missing) {
         var upd = await sb.from('contact_requests').update({
           status: status,
           decided_by: S.me.id,
@@ -2266,7 +2255,7 @@
         p_body: txt,
         p_user_ids: st.mode === 'pick' ? targets.map(function (p) { return p.id; }) : null
       });
-      if (res.missing || res.error) {
+      if (res.missing) {
         var made = await sb.from('broadcasts').insert({
           sender_id: S.me.id,
           sender_name: S.me.full_name || S.me.username || '',

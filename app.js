@@ -8900,6 +8900,7 @@ async function drawLabels(body, refresh) {
     } else txt = T('مفيش');
     return `<li class="item lbrow">
       <b>${esc(l.name)}</b> <span class="tag">${esc(l.kind)}</span>
+      <span class="tag" data-t="label-count" data-label="${esc(l.id)}">…</span>
       <span class="lbspace"></span>
       <span class="tag lbdist ${mode}">${esc(txt)}</span>
       <span class="lbbtns">
@@ -9002,6 +9003,16 @@ async function drawLabels(body, refresh) {
     }
     if (dl) await deleteLabel(dl.dataset.lbdel);
   });
+
+  /* LLD-1149: the count of leads carrying a label belongs on the row, not only inside the
+     delete confirmation. One exact count per label, filled in after the list paints. */
+  (async () => {
+    for (const l of (ownerState.labels || [])) {
+      const { count } = await sb.from('lead_labels').select('id', { count: 'exact', head: true }).eq('label_id', l.id);
+      const cell = body.querySelector('[data-t="label-count"][data-label="' + l.id + '"]');
+      if (cell) cell.textContent = String(count || 0);
+    }
+  })();
 
   $('lb-add').addEventListener('click', async () => {
     const name = $('lb-name').value.trim();

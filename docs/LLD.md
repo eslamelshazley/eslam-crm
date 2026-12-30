@@ -2,7 +2,7 @@
 
 Status: build-ready, 30 December 2026, revised the same day against the live database at 0116. No app code, no migration applied by this document, no repo push, no deploy.
 Audience: the build agent, then the reviewer.
-Inputs: `requirements.json` at the requirements head (272 requirements, 161 sub-features, 27 areas, definitions D1-D9, metrics M1-M9, decisions Q1-Q5, the permission matrix), the HLD `docs/HLD.md` (sections 3 to 11), the repository `github.com/eslamelshazley/eslam-crm` at `main` (`sql/53` to `sql/59`, `app.js`, `sw.js`, `index.html`, `config.js`, `builds/20261230-0611/ROLLBACK.md`), and the live app `https://eslam-crm.vercel.app`. The repository's `index.html` carries build `20261230-0601`, its newest snapshot folder is `builds/20261230-0611`, and the repository's own notes report the live build as `20261230-0607`; this design does not depend on which of the three is live, because every change is additive and the stamps move together (`A-SHELL-07.R1`).
+Inputs: `requirements.json` at the requirements head (275 requirements, 163 sub-features, 27 areas, definitions D1-D9, metrics M1-M9, decisions Q1-Q5, the permission matrix), the HLD `docs/HLD.md` (sections 3 to 11), the repository `github.com/eslamelshazley/eslam-crm` at `main` (`sql/53` to `sql/59`, `app.js`, `sw.js`, `index.html`, `config.js`, `builds/20261230-0611/ROLLBACK.md`), and the live app `https://eslam-crm.vercel.app`. The repository's `index.html` carries build `20261230-0601`, its newest snapshot folder is `builds/20261230-0611`, and the repository's own notes report the live build as `20261230-0607`; this design does not depend on which of the three is live, because every change is additive and the stamps move together (`A-SHELL-07.R1`).
 
 The live database moved while this document was being written: 0112 to 0115 changed the commission model, the freelancer payout model, the audit table's use and the reporting tables, and 0116 added the attendance lateness columns. Sections 2 and 4 are reconciled to it, and where the live database and the first draft disagreed the database won and the difference is named where it sits.
 
@@ -924,6 +924,8 @@ Signature: `crm_save_result(p_lead_id uuid, p_status text, p_callback_at timesta
 | Refuses | `refused:not_yours` (owner or staff in scope only); `refused:callback_required` (حدد معاد المكالمة الجاية الأول) when the result is follow-up with no time; `refused:meeting_required` when the result is meeting commitment with no time; `refused:stale_save` (حد تاني عدّل الليد) when `p_expected_updated_at` is older than `lead_state.updated_at`; `refused:attempt_cap` when the rolling count is at the cap |
 | Returns | `{ok, attempt_id, meeting_id, returned_to_pool, status, cooling_until, pool_until, stale_check}` |
 
+A save that changes nothing writes nothing: `crm_save_result` compares the incoming fields with the stored `lead_state` and the meeting, and when none of them differs it returns `{ok: true, unchanged: true}` with no attempt, no `lead_events` row and no meeting update (`S-PIPE-15.R4`). That check sits before the attempt insert, so the no-op path cannot bump the cap either.
+
 Order inside the transaction, which matters: resolve the caller, read the lead and the old state, check the clock and the cap, call `crm_lead_result_routing` (which decides keep, return or block from `lead_status.behaviour` and calls `crm_release_lead` when the result returns the lead), write the state, write the attempt, upsert the meeting, write the DND and the suppression row, write the pool clock. That order is what makes a save one transaction and one attempt (`S-LEAD-10.R1`, `S-PIPE-15.R2`, `S-PIPE-18.R1`, `D4`).
 
 ### 4.9 `crm_lead_result_routing(p_lead_id uuid, p_new_status text) returns boolean` `LLD-046`
@@ -1560,6 +1562,8 @@ Every surface and its home, so nothing is unreachable:
 | Update notice | banner | `CRM_BUILD` vs stored | reloads once on a mismatch (`A-SHELL-07.R1`) | absent | n/a |
 | Crash screen | `#fatal` | the thrown error | lands the user on the pipeline with a toast (`A-SHELL-08.R1`) | n/a | the message names the failure |
 
+At boot the app restores an existing session and skips the login card, and when it cannot read the session it falls back to the card within about seven seconds rather than hanging on a blank screen (`A-AUTH-07.R1`, `A-AUTH-07.R2`). The avatar menu's «خروج» is the control that ends the session, and the only one (`A-AUTH-03.R1`). The landing tab is the one saved for the user and the role home is only the fallback, so a reload returns to the last tab and a first sign-in opens the pipeline (`A-AUTH-06.R2`). Theme and language are read from device storage before the first paint, so a reload in dark shows dark from the first frame and a reload in Arabic opens in Arabic and RTL (`A-SHELL-03.R1`, `A-SHELL-04.R2`), and the dictionary covers the management screens as well as the seller ones, table headers and empty states included (`A-SHELL-05.R1`). A draft is written per user, screen and field as it is typed and restored on redraw; it lives on the device only and is dropped on sign-out, when the lead behind it is no longer visible to that user at the next load, and at 30 days (`A-SHELL-09.R1`).
+
 ### 5.3 H2 Working the pipeline `LLD-091`
 
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
@@ -1576,6 +1580,10 @@ Every surface and its home, so nothing is unreachable:
 | Sale form (`#dlg-sale`) | amount, unit, date, closing seller, split (read-only for a seller), the five figures | `sales`, `leads`, `resale_units` | «سجّل البيعة» calls `crm_create_sale`; the split control calls `crm_set_sale_split` and only renders for the owner and the head of sales | n/a | `err.second_sale` (`S-DEAL-01.R1`); `err.split_not_yours` (`S-DEAL-01.R2`) |
 | Closed deals (`#sub-closed`) | table newest first > row > correction form | `sales` | corrections call `crm_update_sale`; the split calls `crm_set_sale_split` | «مفيش بيعات» | the source seller is text, never an input (`D3`, `S-DEAL-02.R1`) |
 
+The pull count is a column on every list of leads, not only the seller's tabs: the six pipeline tabs, the data table, the distribution screen and the CSV export all render `pull_count` from `crm_lead_page` or the export query, so one lead shows one number everywhere (`S-PIPE-19.R2`). A lead handed over by a team lead opens no batch: it lands in the seller's own list beside a hand-added lead, takes the same results, adds one to `pull_count` and leaves the seller's open batch count untouched (`S-PIPE-21.R2`).
+
+The row's CIL chip has two states, not sent and sent, and «CIL اتبعت» is what moves it to the second (`S-PIPE-05.R2`). A row is read from the database when the list loads and is never patched from a live stream: another user's change, a manager setting DND for instance, shows at the next load of that tab (`S-PIPE-05.R4`).
+
 ### 5.4 H3 Calendar and notifications `LLD-092`
 
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
@@ -1585,7 +1593,11 @@ Every surface and its home, so nothing is unreachable:
 | Seller picker | select | `profiles` by scope | reloads the range | n/a | a team lead sees their team and themselves only (`S-CAL-05.R1`) |
 | Notifications (`#screen-notifs`) | list newest first, «علّم الكل مقروء» | `notifications` | mark all read is a direct update of `read_at` | «مفيش إشعارات» | n/a (`S-NOTIF-02.R1`) |
 | Switches (`#notif-settings`) | one row per event in the role's list, each a switch | `notification_events`, `notification_settings`, `settings.notification_defaults` | save is a direct `notification_settings` write, reverted on failure | n/a | a failed save reverts and says so (`S-NOTIF-03.R2`) |
+
+Month and week are two renderings of one selected day: the switch keeps the day the user picked, and «التالي» and «السابق» step one month or one week to match the view in hand (`S-CAL-02.R1`, `S-CAL-04.R1`).
 | Reminder popup | `#reminder` | device state | snooze and dismiss write device state | absent | n/a (`S-NOTIF-05.R2`) |
+
+Every notice carries the screen it belongs to: a request opens the requests screen, a broadcast the broadcasts screen, a meeting the calendar, and everything else the notifications list (`S-NOTIF-01.R2`).
 
 ### 5.5 H4 Resale and team coordination `LLD-093`
 
@@ -1593,6 +1605,8 @@ Every surface and its home, so nothing is unreachable:
 | --- | --- | --- | --- | --- | --- |
 | Units (`#screen-resale`) | filter > list > card > photos > interested clients | `resale_units`, `resale_unit_owner`, `resale_interests` | status change is a direct `resale_units` update | «مفيش وحدات» | n/a (`S-RESALE-01.R1`, `S-RESALE-05.R1`) |
 | Unit form (`#dlg-unit`) | fields, photos, save | nothing | `resale_units` insert; the code comes back from the server | n/a | n/a (`S-RESALE-02.R3`) |
+
+The units filter narrows the list and leaves the count where it was, so a filtered view never reads as a smaller inventory (`S-RESALE-01.R2`). The requests tab carries a badge equal to the pending count for that viewer, and the pending popup appears once per session (`S-REQ-03.R1`).
 | Unit card | code, price, remaining, owner block | `resale_units`, `resale_unit_owner` | «اطلب رقم المالك» inserts a `contact_requests` row | owner block hidden | the number stays hidden until a decision (`S-REQ-02.R1`) |
 | Requests (`#screen-requests`) | three lists with counts, decide buttons | `contact_requests` | decide calls `crm_decide_request`; remind calls `remind_contact_request` | each list says it is empty (`S-REQ-01.R1`) | `err.second_decision` (`S-REQ-02.R2`) |
 | Broadcasts (`#screen-bcast`) | composer, sent list with read marks | `broadcasts`, `broadcast_recipients` | send calls `crm_send_broadcast` | «مفيش برودكاست» | `err.bcast_empty`, `err.bcast_no_pick` (`S-BCAST-01.R1`) |
@@ -1601,6 +1615,8 @@ Every surface and its home, so nothing is unreachable:
 
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
+
+Pressing a name in the pin list centres the map on that pin (`S-KNOW-01.R2`). Labels are added to chosen leads and removed from them on the labels screen, and the row's chips repaint from the write (`S-LABEL-02.R1`).
 | Labels (`#screen-labels`) | list with counts, create, rename, delete, shares | `labels`, `lead_labels`, `routing` | create, rename, delete are direct writes; the delete is one transaction (a `before delete` trigger removes the links and the routing rows); shares save to `routing` with `is_campaign = false` | «مفيش ليبلز» | shares that do not sum to 100 are refused before the write (`S-LABEL-03.R2`) |
 | Campaign routing | mode, priority, caps | `routing` with `is_campaign = true` | `crm_settings_update`-style write guarded by the trigger of 3.2.2 | n/a | `err.split_not_yours` for a team lead (`O-PIPE-05.R2`) |
 | Campaign upload | file or paste, mapping, report | `labels`, `lists` | `crm_import_rows` | n/a | `err.import_no_phone` (`O-IMPORT-02.R2`) |
@@ -1624,6 +1640,8 @@ Every surface and its home, so nothing is unreachable:
 | Exception list | five cases with counts | `crm_exceptions` | opens the rows behind a case | each case says it is empty (`O-OVER-03.R1`) | n/a |
 | Settings | company hours, holidays, batch size, caps, periods, notification defaults | `settings` | `crm_settings_update` | n/a | per-column role refusal of 4.27 |
 | Manager batches (`[data-sub="batches"]`) | one row per batch in scope | `crm_lead_page` with `p_tab = 'batches'` | none; a row expands its leads | «مفيش سحبات» | n/a (`O-PIPE-01.R1`, 5.7.1) |
+
+The comparison puts two periods, two teams or two sellers side by side on the same metric definitions the KPI table uses, so a figure means the same thing on both sides (`O-KPI-06.R2`). The data screen clears every filter in one press (`O-DATA-02.R2`), remembers each user's chosen columns across reloads (`O-DATA-03.R2`), and labels a lead from its row and repaints that row without a reload (`O-DATA-05.R1`). An export and a print are scoped to the exporter's role and scope exactly as the screens behind them are, and each export writes its scope to the audit log (`O-OPS-04.R2`).
 | Manager follow-ups (`[data-sub="follow"]`) | the team's interested leads with a late flag and a per-seller late count | `crm_lead_page` with `p_tab = 'follow'` | none | «مفيش متابعات» | a manager changes no callback (`O-PIPE-07.R3`, 5.7.2) |
 | Manager meetings (`[data-sub="meeting"]`) | meetings in scope with held state, result and a late flag | `crm_lead_page` with `p_tab = 'meeting'` | none | «مفيش ميتنجز» | n/a (`O-PIPE-03.R1`, 5.7.3) |
 | Held meetings (`[data-sub="held"]`) | held meetings newest first with seller and the six details | `crm_lead_page` with `p_tab = 'held'` | none | «مفيش ميتنجز اتعملت» | n/a (`O-PIPE-04.R1`, 5.7.4) |
@@ -1808,11 +1826,13 @@ A lead a team lead wants moved they move by reassignment, never by editing it (`
 
 | Screen | Component tree | Reads | Actions, and the function each calls | Empty state | Refusal state |
 | --- | --- | --- | --- | --- | --- |
-| List report | per list: leads, called, answered, meetings, held, sales, cost per sale | `crm_list_report` | none | zeros | n/a (`O-IMPORT-05.R1`) |
+| List report | per list: leads, called, answered, meetings, held, sales, cost per sale (price over sales, zero when a list has no sale yet) | `crm_list_report` | none | zeros | n/a (`O-IMPORT-05.R1`) |
 | Owner add-client | as the seller's dialog plus an assigned seller | `profiles`, `labels` | `crm_add_lead` with `p_assign_to` | n/a | `err.over_cap` (`O-IMPORT-04.R1`) |
 | Users (`#screen-users`) | list, new user, edit, disable, delete, phone history, org chart | `profiles`, `profile_phone_history` | `admin-users` edge function for create, delete and reset; `profiles` update for the rest; delete calls `crm_account_delete` | «مفيش» | a self-delete and an owner delete are refused (`O-USERS-03.R1`) |
 | Attendance log | range or day, per user, last movement | `attendance` | none | «مفيش حضور» | n/a (`O-ATT-01.R1`) |
 | Punch button | button in the header | `attendance`, `office_points` | `crm_attendance_punch` | «تسجيل حضور» | `err.outside_radius` with the distance (`O-ATT-02.R2`); `err.location_unreadable` (`S-ATT-01.R2`) |
+
+A new label is created from inside the import form and reaches the pickers without leaving it (`O-IMPORT-01.R2`). The upload reads xlsx, xls and csv, offers the workbook's sheets, and requires every column to be mapped to a field or to Ignore before the import runs (`O-IMPORT-02.R1`); pasted lines follow the same rules as a file, one lead per line with its fields comma-separated (`O-IMPORT-03.R1`). A user's password and phone are set from the users screen, and a phone already on another account is refused (`O-USERS-02.R2`). The org chart draws every user under their manager and saves a manager change made on the chart (`O-USERS-04.R1`). An inactive seller pulls nothing, keeps their leads until a manager redistributes them, and has their follow-ups flagged unattended in the manager lists, while their period's numbers stay in the team reports marked with the account's state (`O-USERS-05.R1`).
 
 ### 5.9 The box declaration `LLD-104`
 
@@ -1851,7 +1871,11 @@ Each step names the function or the read. The codes are the acceptance.
 8. «اقفل السحبة» calls `close_batch(p_batch_id)`. It refuses with the names of the leads that have neither a result nor an attempt, `no_answer` counted as worked (`S-PIPE-17.R1`).
 9. On success it writes `batch_leads.closed_at` and `batch_leads.result`, releases through `crm_release_lead` every lead `D4` releases, and sets `batches.status = 'closed'` in the same transaction (`S-PIPE-03.R1`, `S-PIPE-03.R3`, `S-PIPE-15.R1`).
 
+The batch tab is never called empty while the batch still holds leads: when every lead in it has moved to follow-up, meeting commitment or future interest, the tab says no lead is waiting and names how many moved on instead of painting the empty-batch card, and `[data-t="batch-count"]` counts the batch's own leads, not only those still waiting (`S-PIPE-02.R2`). A refused pull leaves the tab as it was and shows the server's message; the app never clears the list before the call returns (`S-PIPE-01.R2`).
+
 ### 6.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01` to `S-LEAD-09`, `D4`, `D8`) `LLD-107`
+
+«رقم غلط» blocks the number the way «مش مهتم» and «بروكر» do, so a wrong number is never handed out again (`S-LEAD-20.R1`, `D4`).
 
 1. The seller opens a row. `renderPanel` paints the eight boxes in the declared order and hides the ones `showsFor` excludes (`A-UI-01.R1`, `A-UI-02.R1`, `A-UI-03.R1`).
 2. بيانات الليد shows name, phone, source text, source seller, source campaign, logged by, freelancer and labels, all read only (`S-PIPE-14.R3`, `D3`, `O-FREE-02.R1`).
@@ -1902,6 +1926,7 @@ Each step names the function or the read. The codes are the acceptance.
 
 1. The seller picks «ريسيل» in the panel and saves the unit from the form inside the lead, with no review step (`S-LEAD-07.R1`, `S-RESALE-02.R1`).
 2. The code comes back from the server, so two simultaneous saves get two codes (`S-RESALE-02.R3`).
+
 3. The save links the lead as an interested client through `resale_interests` (`S-RESALE-03.R1`, `D6`).
 4. «اطلب رقم المالك» inserts a `contact_requests` row and the number stays hidden (`S-REQ-01.R1`, `S-REQ-02.R1`).
 5. The lister decides, whatever their role, or any staff member in scope, through `crm_decide_request`, which records the author and the time and refuses a second decision (`S-REQ-02.R1`, `S-REQ-02.R2`).
@@ -1915,6 +1940,8 @@ Each step names the function or the read. The codes are the acceptance.
 4. Each role's switch list is a filter over `notification_events`, and the owner's list is the manager set plus the owner events (`S-NOTIF-03.R1`).
 5. A switch saves on the account immediately and reverts on failure (`S-NOTIF-03.R2`, `S-NOTIF-03.R5`).
 6. The push sender reads `notifications` where `pushed_at is null`, joins `push_subscriptions` and `notification_settings`, sends, and stamps `pushed_at` (`S-NOTIF-04.R1`, `S-NOTIF-04.R2`).
+
+7. Every event names who receives it, its priority and whether it needs an action, and those three are owner-set settings rather than values fixed here, so a manager can tell a notice that demands work from one that is only news (`S-NOTIF-03.R3`).
 
 ### 6.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`) `LLD-113`
 
@@ -2013,6 +2040,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-PIPE-07.R1` | `[data-t="row-filter"]` | type a phone fragment in mixed case | only matching rows, count matches |
 | `S-PIPE-08.R1` | `[data-t="label-filter"]` | with labels and without | picker absent with no labels; picking one filters, «كل الليبلز» restores |
 | `S-PIPE-09.R1` | `[data-sub="campaign"]` | a lead with a campaign label and no open batch | listed with its campaign name |
+| `S-PIPE-02.R2` | `[data-sub="batch"]`, `[data-t="batch-count"]` | an open batch of two leads, both saved as follow-ups | the tab says no lead is waiting and names two moved on, no empty-batch card, the figure reads 2, the close button present |
 | `S-PIPE-10.R1` | `[data-sub="future"]` | open with and without future leads | rows or the empty message, never an error card |
 | `S-PIPE-10.R2` | `[data-f="future_note"]` | type, save, reopen | `db.leads.future_note` holds it |
 | `S-PIPE-11.R1` | `[data-sub="follow"] tr[data-lead]` | two leads, one overdue | overdue first, then by `callback_at` |
@@ -2305,7 +2333,7 @@ The element ids 5.7.1 to 5.7.7 declare, so a case and the build agree on one nam
 | `S-ATT-01.R1` | `[data-act="punch"]` | check in, then out | «تسجيل حضور», then «تسجيل انصراف», then the time and disabled |
 | `S-ATT-01.R2` | `[data-act="punch"]` | a second check-in, an out without an in, an unreadable location | each refused, nothing written, the location message `err.location_unreadable` |
 
-Counting the rows above gives 272 requirements, which is the whole set. A case is one flow: sign in as the role the requirement names, reach the selector, act, read the row back. No case drives a helper that owns the element, because that is what lost the element in the current suite.
+Counting the rows above gives 275 requirements, which is the whole set. A case is one flow: sign in as the role the requirement names, reach the selector, act, read the row back. No case drives a helper that owns the element, because that is what lost the element in the current suite.
 
 ---
 
@@ -2451,6 +2479,8 @@ Nothing the requirement set asks for, except the four items in section 10 that n
 | The export holds the page instead of the filter | The current export already reads every row, and the new paging makes the mistake easy | `O-DATA-04.R4` asserts the file's row count equals the screen count, not the page size |
 | The team lead's commission has no person on the sale | `sales` carries `commission_tl` and no `tl_id`, so a report must attribute the line through the closing seller's current team lead, and a seller who moves team moves their history | The reports of 0123 attribute by the closing seller's `profiles.team_lead_id` as it stands, the row is named in 2.3.7, and section 10 asks the owner whether the sale should store the team lead before a report pays it |
 | A late sale lands in a closed freelancer month | The statement is per month and a sale can be recorded afterwards | `seq` gives the month a supplementary payout and the line is claimed once, so the month's total still adds up (`O-FREE-05.R1`) |
+
+**The operational checks that keep a restore possible.** `O-OPS-01.R2` is a quarterly test on a separate project: the database restored, the `resale` and `cil` buckets restored, the policies, the roles and the permissions re-applied, the relationships read back, and any custom role password the backup does not carry reset by hand, with the date, the duration and what failed written down. `O-OPS-01.R4` exports those two buckets on the same schedule as the database dump, because a dump carries their metadata and not their bytes. `O-PERF-01.R1` is met on the stress profile of `46-stress`: 50 sellers, 25,000 leads, a low-end Android phone on 3G and 25 concurrent users, with the first screen under 3 s, a list page under 2 s, a search under 1 s and a lead's panel under 1 s, and it is its own case rather than a note on another one (`O-OPS-01.R2`, `O-OPS-01.R4`, `O-PERF-01.R1`).
 
 ---
 

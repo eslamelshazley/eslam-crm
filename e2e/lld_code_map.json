@@ -1,0 +1,1996 @@
+{
+ "generated": "2026-12-30",
+ "build": "20261230-0679",
+ "method": "every LLD id in LLD-INDEX.md appears at least once. One row is one file implementing one section; the same id may appear in several files and the id takes the best status among its rows. An id no map claimed is present with status missing and a gap that says whether it is a document section, a container heading, or simply unclaimed. A missing row carries no line range when there is nothing to point at.",
+ "notes": [
+  "The repository has no supabase/migrations: the SQL lives in migrations/*.sql (0082 to 0118) and sql/*.sql (53 to 59), and nothing before 0082 is in the repo at all, so a live table often has no DDL to cite."
+ ],
+ "counts": {
+  "ids": 143,
+  "mapped": 104,
+  "covered": 19,
+  "partial": 73,
+  "missing": 51,
+  "rows": 215,
+  "gaps_by_file": {
+   "crm-admin.js": 21,
+   "app.js": 18,
+   "crm-intake.js": 17,
+   "no code claimed": 15,
+   "container heading: its sub-sections carry the code": 13,
+   "crm-people.js": 13,
+   "migrations": 12,
+   "document section: no code by design": 11,
+   "crm-deals.js": 5,
+   "crm-report.js": 5,
+   "migrations/0093_freelancers.sql": 3,
+   "migrations/0106_save_internal_flag.sql": 3,
+   "migrations/0090_policy_rewrite.sql": 3,
+   "migrations/0091_policy_rewrite_rest.sql": 3,
+   "index.html": 3,
+   "migrations/0094_sales.sql": 2,
+   "migrations/README.md": 2,
+   "migrations/0092_lead_attribution.sql": 2,
+   "migrations/0100_sale_closes_lead.sql": 2,
+   "migrations/0115_reporting_tables.sql": 2,
+   "sql/57_security_fixes.sql": 2,
+   "sql/56_revoke_public_execute.sql": 2,
+   "migrations/0104b_pool_clock_cooling.sql": 1,
+   "migrations/0105_pull_open_batch_link.sql": 1,
+   "migrations/0111_backup_jobs.sql": 1,
+   "migrations/0113_freelancer_payout_reversal.sql": 1,
+   "sql/59_team_scope_and_suppression.sql": 1
+  },
+  "gaps_grouped": {
+   "migrations/*.sql": 38,
+   "crm-admin.js": 21,
+   "app.js": 18,
+   "crm-intake.js": 17,
+   "no code claimed": 15,
+   "container heading: its sub-sections carry the code": 13,
+   "crm-people.js": 13,
+   "document section: no code by design": 11,
+   "sql/*.sql": 5,
+   "crm-deals.js": 5,
+   "crm-report.js": 5,
+   "index.html": 3
+  }
+ },
+ "rows": [
+  {
+   "lld_id": "LLD-001",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-002",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-003",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-004",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-005",
+   "status": "partial",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "sales",
+   "lines": "25-25",
+   "evidence": "creates sales with a uuid primary key and gen_random_uuid(), the convention this section states",
+   "gap": "the conventions govern every table; the ones that predate 0082 are not in the repo, so this cites one table that follows them"
+  },
+  {
+   "lld_id": "LLD-006",
+   "status": "partial",
+   "file": "migrations/README.md",
+   "symbol": "0082",
+   "lines": "10-48",
+   "evidence": "one row per applied migration, the only inventory of what reached the database",
+   "gap": "the inventory covers 0082 to 0118 only; the tables created before 0082 are not in the repo"
+  },
+  {
+   "lld_id": "LLD-007",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-008",
+   "status": "partial",
+   "file": "migrations/0092_lead_attribution.sql",
+   "symbol": "leads",
+   "lines": "29-203",
+   "evidence": "declares or alters leads",
+   "gap": "the table predates 0082 and its DDL is not in the repo; this migration alters it"
+  },
+  {
+   "lld_id": "LLD-008",
+   "status": "partial",
+   "file": "migrations/0093_freelancers.sql",
+   "symbol": "leads",
+   "lines": "60-169",
+   "evidence": "declares or alters leads",
+   "gap": "the table predates 0082 and its DDL is not in the repo; this migration alters it"
+  },
+  {
+   "lld_id": "LLD-008",
+   "status": "partial",
+   "file": "migrations/0100_sale_closes_lead.sql",
+   "symbol": "leads",
+   "lines": "44-210",
+   "evidence": "declares or alters leads",
+   "gap": "the table predates 0082 and its DDL is not in the repo; this migration alters it"
+  },
+  {
+   "lld_id": "LLD-009",
+   "status": "partial",
+   "file": "migrations/0106_save_internal_flag.sql",
+   "symbol": "lead_state",
+   "lines": "66-168",
+   "evidence": "lead_state is read and written here",
+   "gap": "the table is live and used by this migration, but its DDL predates 0082 and is not in the repo"
+  },
+  {
+   "lld_id": "LLD-010",
+   "status": "partial",
+   "file": "migrations/0100_sale_closes_lead.sql",
+   "symbol": "lead_status",
+   "lines": "20-21",
+   "evidence": "lead_status is read and written here",
+   "gap": "the table is live and used by this migration, but its DDL predates 0082 and is not in the repo"
+  },
+  {
+   "lld_id": "LLD-011",
+   "status": "partial",
+   "file": "migrations/0106_save_internal_flag.sql",
+   "symbol": "attempts",
+   "lines": "130-205",
+   "evidence": "attempts is read and written here",
+   "gap": "the table is live and used by this migration, but its DDL predates 0082 and is not in the repo"
+  },
+  {
+   "lld_id": "LLD-012",
+   "status": "partial",
+   "file": "migrations/0104b_pool_clock_cooling.sql",
+   "symbol": "batches",
+   "lines": "115-138",
+   "evidence": "batches is read and written here",
+   "gap": "the table is live and used by this migration, but its DDL predates 0082 and is not in the repo"
+  },
+  {
+   "lld_id": "LLD-012",
+   "status": "partial",
+   "file": "migrations/0105_pull_open_batch_link.sql",
+   "symbol": "batch_leads",
+   "lines": "5-155",
+   "evidence": "batch_leads is read and written here",
+   "gap": "the table is live and used by this migration, but its DDL predates 0082 and is not in the repo"
+  },
+  {
+   "lld_id": "LLD-013",
+   "status": "partial",
+   "file": "migrations/0106_save_internal_flag.sql",
+   "symbol": "meetings",
+   "lines": "193-199",
+   "evidence": "meetings is read and written here",
+   "gap": "the table is live and used by this migration, but its DDL predates 0082 and is not in the repo"
+  },
+  {
+   "lld_id": "LLD-014",
+   "status": "covered",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "sales",
+   "lines": "24-80",
+   "evidence": "declares or alters sales",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-014",
+   "status": "covered",
+   "file": "migrations/0100_sale_closes_lead.sql",
+   "symbol": "sales",
+   "lines": "55-207",
+   "evidence": "declares or alters sales",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-014",
+   "status": "covered",
+   "file": "migrations/0114_sale_commission_lines.sql",
+   "symbol": "sales",
+   "lines": "30-301",
+   "evidence": "declares or alters sales",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-015",
+   "status": "covered",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "sale_split_history",
+   "lines": "62-81",
+   "evidence": "declares or alters sale_split_history",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-016",
+   "status": "covered",
+   "file": "migrations/0093_freelancers.sql",
+   "symbol": "freelancers",
+   "lines": "21-69",
+   "evidence": "declares or alters freelancers",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-016",
+   "status": "covered",
+   "file": "migrations/0113_freelancer_payout_reversal.sql",
+   "symbol": "freelancer_payouts",
+   "lines": "36-56",
+   "evidence": "declares or alters freelancer_payouts",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-017",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "saveUser",
+   "lines": "661-695",
+   "evidence": "saveUser and savePhone write the profile row the section describes: full_name, email, role_code, active and team_lead_id on the update, plus the phone pair with the old number moved into profile_phone_history first; drawUsers reads the row back with its role, manager, active and deleted state.",
+   "gap": "The table and its columns are the migration's. This file neither creates nor deletes a profile row (the admin-users edge function does) and writes none of the columns the section adds for other areas."
+  },
+  {
+   "lld_id": "LLD-018",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "loadAttendance",
+   "lines": "936-952",
+   "evidence": "loadAttendance reads the one settings row for work_start and work_end and hands them to punchCells; wireAttendance saves both back from the attendance screen.",
+   "gap": "Only the two attendance columns are read or written here; the rest of the one-row settings table (batch size, caps, periods, notification defaults) belongs to other files."
+  },
+  {
+   "lld_id": "LLD-019",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "auditAccount",
+   "lines": "597-609",
+   "evidence": "auditAccount writes one audit_log row per change this screen makes, through crm_audit_write with kind account, the table, the target id, the field, the old and the new value; loadLog and paintLog read the same table by action.",
+   "gap": "The lead_events half of the section is the lead panel's, not this file's, and nothing here writes an audit row of kind distribution or export."
+  },
+  {
+   "lld_id": "LLD-020",
+   "status": "covered",
+   "file": "migrations/0115_reporting_tables.sql",
+   "symbol": "targets",
+   "lines": "23-65",
+   "evidence": "declares or alters targets",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-021",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "drawAttendance",
+   "lines": "972-1045",
+   "evidence": "drawAttendance reads attendance for a day or a range with the stored late_minutes and early_minutes (punchCells prefers them over its own subtraction); pointsHtml and wireAttendance create, edit, pause and delete office_points with label, lat, lng, radius_m and active.",
+   "gap": "The columns themselves come from the migrations, and the punch that writes an attendance row is the header button in app.js, not this file."
+  },
+  {
+   "lld_id": "LLD-022",
+   "status": "partial",
+   "file": "migrations/0092_lead_attribution.sql",
+   "symbol": "leads_source_campaign",
+   "lines": "132-134",
+   "evidence": "creates 3 of the indexes this section lists",
+   "gap": "the section lists indexes the repo does not create"
+  },
+  {
+   "lld_id": "LLD-022",
+   "status": "partial",
+   "file": "migrations/0093_freelancers.sql",
+   "symbol": "leads_freelancer",
+   "lines": "39-63",
+   "evidence": "creates 2 of the indexes this section lists",
+   "gap": "the section lists indexes the repo does not create"
+  },
+  {
+   "lld_id": "LLD-022",
+   "status": "partial",
+   "file": "migrations/0111_backup_jobs.sql",
+   "symbol": "backup_jobs_created_at_idx",
+   "lines": "32-32",
+   "evidence": "creates 1 of the indexes this section lists",
+   "gap": "the section lists indexes the repo does not create"
+  },
+  {
+   "lld_id": "LLD-022",
+   "status": "partial",
+   "file": "migrations/0113_freelancer_payout_reversal.sql",
+   "symbol": "freelancer_adjustments_lookup_idx",
+   "lines": "53-53",
+   "evidence": "creates 1 of the indexes this section lists",
+   "gap": "the section lists indexes the repo does not create"
+  },
+  {
+   "lld_id": "LLD-022",
+   "status": "partial",
+   "file": "migrations/0115_reporting_tables.sql",
+   "symbol": "targets_unique_idx",
+   "lines": "38-52",
+   "evidence": "creates 2 of the indexes this section lists",
+   "gap": "the section lists indexes the repo does not create"
+  },
+  {
+   "lld_id": "LLD-023",
+   "status": "partial",
+   "file": "migrations/README.md",
+   "symbol": "0118",
+   "lines": "10-48",
+   "evidence": "one dated row per applied migration, live or superseded, with the md5 of its source file",
+   "gap": "the repo carries 0082 to 0118 only; 0001 to 0081 are not in it, so the record cannot be complete"
+  },
+  {
+   "lld_id": "LLD-024",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-025",
+   "status": "covered",
+   "file": "migrations/0089_stage1_roles_helpers.sql",
+   "symbol": "is_company_wide, my_team_lead_id",
+   "lines": "75-77",
+   "evidence": "defines the helper predicate is_company_wide()",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-025",
+   "status": "partial",
+   "file": "migrations/0090_policy_rewrite.sql",
+   "symbol": "is_staff",
+   "lines": "49-169",
+   "evidence": "defines the helper predicate is_staff()",
+   "gap": "this file redefines is_staff() only; is_owner, is_team_lead, my_role live but are not defined in any file here, and internal, my_load_cap do not exist yet"
+  },
+  {
+   "lld_id": "LLD-026",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-027",
+   "status": "partial",
+   "file": "migrations/0091_policy_rewrite_rest.sql",
+   "symbol": "lead_cil_read",
+   "lines": "72-114",
+   "evidence": "declares 8 policies on the tables this section lists",
+   "gap": "no policy in the repo for attempts, batch_leads, batches, lead_events, lead_state, lead_status, meetings"
+  },
+  {
+   "lld_id": "LLD-027",
+   "status": "partial",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "sales_read",
+   "lines": "84-96",
+   "evidence": "declares 4 policies on the tables this section lists",
+   "gap": "no policy in the repo for attempts, batch_leads, batches, lead_events, lead_state, lead_status, meetings"
+  },
+  {
+   "lld_id": "LLD-028",
+   "status": "partial",
+   "file": "migrations/0090_policy_rewrite.sql",
+   "symbol": "labels_read",
+   "lines": "55-116",
+   "evidence": "declares 9 policies on the tables this section lists",
+   "gap": "no policy in the repo for lead_labels"
+  },
+  {
+   "lld_id": "LLD-028",
+   "status": "partial",
+   "file": "sql/57_security_fixes.sql",
+   "symbol": "suppression_delete",
+   "lines": "35-35",
+   "evidence": "declares 1 policy on the tables this section lists",
+   "gap": "no policy in the repo for lead_labels"
+  },
+  {
+   "lld_id": "LLD-028",
+   "status": "partial",
+   "file": "sql/59_team_scope_and_suppression.sql",
+   "symbol": "suppression_delete",
+   "lines": "37-37",
+   "evidence": "declares 1 policy on the tables this section lists",
+   "gap": "no policy in the repo for lead_labels"
+  },
+  {
+   "lld_id": "LLD-028",
+   "status": "partial",
+   "file": "migrations/0091_policy_rewrite_rest.sql",
+   "symbol": "labels_delete_staff",
+   "lines": "54-67",
+   "evidence": "declares 4 policies on the tables this section lists",
+   "gap": "no policy in the repo for lead_labels"
+  },
+  {
+   "lld_id": "LLD-028",
+   "status": "partial",
+   "file": "migrations/0093_freelancers.sql",
+   "symbol": "freelancers_read",
+   "lines": "72-84",
+   "evidence": "declares 4 policies on the tables this section lists",
+   "gap": "no policy in the repo for lead_labels"
+  },
+  {
+   "lld_id": "LLD-029",
+   "status": "partial",
+   "file": "migrations/0090_policy_rewrite.sql",
+   "symbol": "resale_units_read",
+   "lines": "73-125",
+   "evidence": "declares 8 policies on the tables this section lists",
+   "gap": "no policy in the repo for broadcast_recipients, broadcasts, resale_unit_owner"
+  },
+  {
+   "lld_id": "LLD-030",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-031",
+   "status": "partial",
+   "file": "migrations/0091_policy_rewrite_rest.sql",
+   "symbol": "attendance_read",
+   "lines": "24-50",
+   "evidence": "declares 3 policies on the tables this section lists",
+   "gap": "no policy in the repo for audit_log, office_points, profile_phone_history, profiles, saved_filters, settings"
+  },
+  {
+   "lld_id": "LLD-031",
+   "status": "partial",
+   "file": "migrations/0115_reporting_tables.sql",
+   "symbol": "targets_company_all",
+   "lines": "68-81",
+   "evidence": "declares 4 policies on the tables this section lists",
+   "gap": "no policy in the repo for audit_log, office_points, profile_phone_history, profiles, saved_filters, settings"
+  },
+  {
+   "lld_id": "LLD-032",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "deleteUser",
+   "lines": "747-760",
+   "evidence": "deleteUser refuses the caller's own account and any owner's account before any call, then hands the deletion to the admin-users edge function, which calls crm_account_delete with the caller's token.",
+   "gap": "The rule is enforced inside the database function; this file only refuses early and invokes it, and never performs the release of the leads itself."
+  },
+  {
+   "lld_id": "LLD-033",
+   "status": "covered",
+   "file": "migrations/0090_policy_rewrite.sql",
+   "symbol": "is_staff",
+   "lines": "49-169",
+   "evidence": "defines is_staff(), the role helper the rewrite turns on",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-033",
+   "status": "covered",
+   "file": "migrations/0089_stage1_roles_helpers.sql",
+   "symbol": "is_company_wide",
+   "lines": "75-77",
+   "evidence": "defines is_company_wide(), the role helper the rewrite turns on",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-034",
+   "status": "covered",
+   "file": "sql/57_security_fixes.sql",
+   "symbol": "crm.internal",
+   "lines": "25-27",
+   "evidence": "reads the transaction-local crm.internal setting",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-034",
+   "status": "covered",
+   "file": "sql/59_team_scope_and_suppression.sql",
+   "symbol": "crm.internal",
+   "lines": "27-29",
+   "evidence": "reads the transaction-local crm.internal setting",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-035",
+   "status": "missing",
+   "file": "crm-intake.js",
+   "symbol": "unitForm",
+   "lines": "1740-1774",
+   "evidence": "The unit form collects the unit's fields but no photo: there is no storage call in this file.",
+   "gap": "the resale bucket upload and the signed or public link the storage section describes are not implemented here"
+  },
+  {
+   "lld_id": "LLD-035",
+   "status": "partial",
+   "file": "sql/57_security_fixes.sql",
+   "symbol": "cil_photos_read",
+   "lines": "38-42",
+   "evidence": "declares a storage policy",
+   "gap": "only 2 storage policies are in the repo; the bucket matrix cannot be checked from here"
+  },
+  {
+   "lld_id": "LLD-036",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-057",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-058",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-037",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "errText",
+   "lines": "276-285",
+   "evidence": "errText maps a missing function or table (PGRST202, 42883, 'does not exist') and a permission refusal (42501, 'policy') to the two Arabic sentences this screen shows, and every refusal the screen raises itself is Arabic with the value named (اسم المستخدم موجود بالفعل: khaled, الرقم ده مستخدم مع نوره).",
+   "gap": "The dictionary half of 4.0 is not here: the server's own refusal strings are rendered as they arrive, and the shared i18n table lives in i18n.js."
+  },
+  {
+   "lld_id": "LLD-037",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "refMsg",
+   "lines": "311-335",
+   "evidence": "REFUSE maps the refusal codes the intake screens can receive and refMsg reads refused:<code> off the error and renders the Arabic string from LLD 4.0.",
+   "gap": "the strings live in the file's own REFUSE map, not in i18n.js as err.<code>, so a language switch does not reach them"
+  },
+  {
+   "lld_id": "LLD-037",
+   "status": "partial",
+   "file": "crm-deals.js",
+   "symbol": "paintRequests",
+   "lines": "421-457",
+   "evidence": "renders the refusal text for three codes on the two screens: second_decision «الريكوست ده اترد عليه خلاص» at line 457, bcast_empty «اكتب الرسالة الأول» at line 681, bcast_no_pick «اختار حد على الأقل» at line 684",
+   "gap": "shows the Arabic text as a literal instead of reading the refused:<code> and looking up err.<code> in i18n.js as 4.0 requires, and covers 3 of the 30 codes"
+  },
+  {
+   "lld_id": "LLD-037",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "toast",
+   "lines": "195-202",
+   "evidence": "every refusal is shown to the user as the server message, but there is no code-to-string map: err.* codes are not translated",
+   "gap": "no refusal-code table; raw messages only"
+  },
+  {
+   "lld_id": "LLD-038",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "normPhone",
+   "lines": "174-186",
+   "evidence": "normPhone applies the one normalisation rule: 00 dropped, an Egyptian local form to +20, any other number keeps its country code, anything that cannot be a phone returns empty. fixPhoneCell restores the leading zero Excel eats.",
+   "gap": "it is a second copy in the browser; the database function crm_normalize_phone is not deployed, so the two can drift"
+  },
+  {
+   "lld_id": "LLD-039",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "addClientCard",
+   "lines": "357-372",
+   "evidence": "The owner's add form and its handler call crm_add_lead with the design's signature first (p_labels, p_assign_to), then the live signature, then write the label rows itself.",
+   "gap": "this is the caller only; the duplicate, the cap and the two result guards are the function's and are not in this file"
+  },
+  {
+   "lld_id": "LLD-040",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_assign_lead",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_assign_lead is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-041",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_claim_leads",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_claim_leads is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-042",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_release_lead",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_release_lead is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-043",
+   "status": "covered",
+   "file": "migrations/0104b_pool_clock_cooling.sql",
+   "symbol": "pull_batch",
+   "lines": "92-159",
+   "evidence": "defines pull_batch, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-043",
+   "status": "covered",
+   "file": "migrations/0105_pull_open_batch_link.sql",
+   "symbol": "pull_batch",
+   "lines": "103-172",
+   "evidence": "defines pull_batch, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-044",
+   "status": "partial",
+   "file": "sql/56_revoke_public_execute.sql",
+   "symbol": "close_batch",
+   "lines": "23-23",
+   "evidence": "close_batch is called here",
+   "gap": "close_batch is live in the database but no migration in the repo defines it; the definition predates 0082"
+  },
+  {
+   "lld_id": "LLD-045",
+   "status": "covered",
+   "file": "migrations/0106_save_internal_flag.sql",
+   "symbol": "crm_save_result",
+   "lines": "103-216",
+   "evidence": "defines crm_save_result, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-045",
+   "status": "covered",
+   "file": "sql/58_crm_save_result.sql",
+   "symbol": "crm_save_result",
+   "lines": "2-111",
+   "evidence": "defines crm_save_result, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-045",
+   "status": "covered",
+   "file": "sql/59_team_scope_and_suppression.sql",
+   "symbol": "crm_save_result",
+   "lines": "39-148",
+   "evidence": "defines crm_save_result, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-046",
+   "status": "covered",
+   "file": "migrations/0104b_pool_clock_cooling.sql",
+   "symbol": "crm_lead_result_routing",
+   "lines": "29-87",
+   "evidence": "defines crm_lead_result_routing, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-046",
+   "status": "covered",
+   "file": "migrations/0105_pull_open_batch_link.sql",
+   "symbol": "crm_lead_result_routing",
+   "lines": "32-98",
+   "evidence": "defines crm_lead_result_routing, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-046",
+   "status": "covered",
+   "file": "migrations/0106_save_internal_flag.sql",
+   "symbol": "crm_lead_result_routing",
+   "lines": "28-98",
+   "evidence": "defines crm_lead_result_routing, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-046",
+   "status": "covered",
+   "file": "sql/53_lead_result_routing.sql",
+   "symbol": "crm_lead_result_routing",
+   "lines": "3-33",
+   "evidence": "defines crm_lead_result_routing, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-046",
+   "status": "covered",
+   "file": "sql/55_remove_showing.sql",
+   "symbol": "crm_lead_result_routing",
+   "lines": "4-32",
+   "evidence": "defines crm_lead_result_routing, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-046",
+   "status": "covered",
+   "file": "sql/57_security_fixes.sql",
+   "symbol": "crm_lead_result_routing",
+   "lines": "2-32",
+   "evidence": "defines crm_lead_result_routing, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-046",
+   "status": "covered",
+   "file": "sql/59_team_scope_and_suppression.sql",
+   "symbol": "crm_lead_result_routing",
+   "lines": "2-34",
+   "evidence": "defines crm_lead_result_routing, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-047",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_mark_no_answer",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_mark_no_answer is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-048",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-049",
+   "status": "covered",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "crm_sale_commission",
+   "lines": "100-102",
+   "evidence": "defines crm_sale_commission, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-050",
+   "status": "covered",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "crm_create_sale",
+   "lines": "105-159",
+   "evidence": "defines crm_create_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-050",
+   "status": "covered",
+   "file": "migrations/0099b_freelancer_and_closed_deals.sql",
+   "symbol": "crm_create_sale",
+   "lines": "202-285",
+   "evidence": "defines crm_create_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-050",
+   "status": "covered",
+   "file": "migrations/0100_sale_closes_lead.sql",
+   "symbol": "crm_create_sale",
+   "lines": "61-132",
+   "evidence": "defines crm_create_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-050",
+   "status": "covered",
+   "file": "migrations/0112_freelancer_money_fixes.sql",
+   "symbol": "crm_create_sale",
+   "lines": "27-107",
+   "evidence": "defines crm_create_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-050",
+   "status": "covered",
+   "file": "migrations/0114_sale_commission_lines.sql",
+   "symbol": "crm_create_sale",
+   "lines": "56-143",
+   "evidence": "defines crm_create_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-051",
+   "status": "covered",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "crm_update_sale",
+   "lines": "202-251",
+   "evidence": "defines crm_update_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-051",
+   "status": "covered",
+   "file": "migrations/0099b_freelancer_and_closed_deals.sql",
+   "symbol": "crm_update_sale",
+   "lines": "292-370",
+   "evidence": "defines crm_update_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-051",
+   "status": "covered",
+   "file": "migrations/0112_freelancer_money_fixes.sql",
+   "symbol": "crm_update_sale",
+   "lines": "297-387",
+   "evidence": "defines crm_update_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-051",
+   "status": "covered",
+   "file": "migrations/0113_freelancer_payout_reversal.sql",
+   "symbol": "crm_update_sale",
+   "lines": "375-464",
+   "evidence": "defines crm_update_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-051",
+   "status": "covered",
+   "file": "migrations/0114_sale_commission_lines.sql",
+   "symbol": "crm_update_sale",
+   "lines": "195-284",
+   "evidence": "defines crm_update_sale, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-052",
+   "status": "covered",
+   "file": "migrations/0094_sales.sql",
+   "symbol": "crm_set_sale_split",
+   "lines": "162-199",
+   "evidence": "defines crm_set_sale_split, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-052",
+   "status": "covered",
+   "file": "migrations/0114_sale_commission_lines.sql",
+   "symbol": "crm_set_sale_split",
+   "lines": "148-192",
+   "evidence": "defines crm_set_sale_split, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-053",
+   "status": "covered",
+   "file": "migrations/0093_freelancers.sql",
+   "symbol": "crm_freelancer_save",
+   "lines": "100-147",
+   "evidence": "defines crm_freelancer_save, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-053",
+   "status": "covered",
+   "file": "migrations/0099b_freelancer_and_closed_deals.sql",
+   "symbol": "crm_freelancer_save",
+   "lines": "75-155",
+   "evidence": "defines crm_freelancer_save, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-054",
+   "status": "covered",
+   "file": "migrations/0099b_freelancer_and_closed_deals.sql",
+   "symbol": "crm_freelancer_statement",
+   "lines": "373-437",
+   "evidence": "defines crm_freelancer_statement, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-054",
+   "status": "covered",
+   "file": "migrations/0112_freelancer_money_fixes.sql",
+   "symbol": "crm_freelancer_statement",
+   "lines": "110-174",
+   "evidence": "defines crm_freelancer_statement, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-054",
+   "status": "covered",
+   "file": "migrations/0113_freelancer_payout_reversal.sql",
+   "symbol": "crm_freelancer_statement",
+   "lines": "214-295",
+   "evidence": "defines crm_freelancer_statement, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-055",
+   "status": "covered",
+   "file": "migrations/0099b_freelancer_and_closed_deals.sql",
+   "symbol": "crm_freelancer_payout",
+   "lines": "440-492",
+   "evidence": "defines crm_freelancer_payout, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-055",
+   "status": "covered",
+   "file": "migrations/0112_freelancer_money_fixes.sql",
+   "symbol": "crm_freelancer_payout",
+   "lines": "177-229",
+   "evidence": "defines crm_freelancer_payout, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-055",
+   "status": "covered",
+   "file": "migrations/0113_freelancer_payout_reversal.sql",
+   "symbol": "crm_freelancer_payout",
+   "lines": "139-211",
+   "evidence": "defines crm_freelancer_payout, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-056",
+   "status": "covered",
+   "file": "migrations/0099b_freelancer_and_closed_deals.sql",
+   "symbol": "crm_freelancer_payout_paid",
+   "lines": "494-522",
+   "evidence": "defines crm_freelancer_payout_paid, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-056",
+   "status": "covered",
+   "file": "migrations/0099c_freelancer_cases_support.sql",
+   "symbol": "crm_freelancer_payout_paid",
+   "lines": "32-56",
+   "evidence": "defines crm_freelancer_payout_paid, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-059",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_pool_sweep",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_pool_sweep is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-060",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "runImport",
+   "lines": "647-860",
+   "evidence": "runImport reads the list row, then calls crm_import_rows with every row and the ticked labels and takes the five categories from its answer.",
+   "gap": "crm_import_rows is not on the live database, so the file falls back to its own chunked insert and its own counting"
+  },
+  {
+   "lld_id": "LLD-061",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "renderReq",
+   "lines": "1833-1932",
+   "evidence": "Each decision calls crm_decide_request with p_approve; when the function is absent it falls back to an update guarded on status = 'pending', which refuses a second decision the same way.",
+   "gap": "the notification to the requester that the section names is the function's and is not written here"
+  },
+  {
+   "lld_id": "LLD-062",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "renderBcast",
+   "lines": "1941-2100",
+   "evidence": "The composer calls crm_send_broadcast with the audience and the picked ids; the fallback writes the broadcasts row and one recipient row per person.",
+   "gap": "the per-recipient notification the section names is not written on the fallback path"
+  },
+  {
+   "lld_id": "LLD-063",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "renderDist",
+   "lines": "1214-1482",
+   "evidence": "The handover calls crm_distribute out of the pool and crm_reassign off a seller, with the reason; the pool return calls crm_reassign with no target. guardMove refuses a lead that now sits with another seller.",
+   "gap": "the audit_log distribution row is not written by this file, and the cap and two-owner rules are client checks until the functions are deployed"
+  },
+  {
+   "lld_id": "LLD-064",
+   "status": "partial",
+   "file": "sql/56_revoke_public_execute.sql",
+   "symbol": "crm_route_leads",
+   "lines": "24-24",
+   "evidence": "crm_route_leads is called here",
+   "gap": "crm_route_leads is live in the database but no migration in the repo defines it; the definition predates 0082"
+  },
+  {
+   "lld_id": "LLD-065",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "capOf",
+   "lines": "1178-1186",
+   "evidence": "The cap is read per seller from profiles.load_cap with settings.load_cap as the default, shown beside the three load figures, and saved through crm_set_load_cap.",
+   "gap": "saving falls back to a direct profiles update when the function is absent, which skips the settings audit row the section names"
+  },
+  {
+   "lld_id": "LLD-066",
+   "status": "missing",
+   "file": "crm-admin.js",
+   "symbol": "drawOps",
+   "lines": "1134-1184",
+   "evidence": "the ops screen reads settings and never writes them",
+   "gap": "no settings editor; crm_settings_update absent"
+  },
+  {
+   "lld_id": "LLD-066",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_settings_update",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_settings_update is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-067",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "renderDnd",
+   "lines": "1510-1603",
+   "evidence": "The blocked list is read from suppression with its reason, source, author and date, and each lift calls crm_lift_block with the row id.",
+   "gap": "when crm_lift_block is absent the fallback clears the lead flag with crm_set_dnc and deletes the suppression row in two calls, not one transaction"
+  },
+  {
+   "lld_id": "LLD-068",
+   "status": "partial",
+   "file": "crm-report.js",
+   "symbol": "loadOverview",
+   "lines": "377-418",
+   "evidence": "loadOverview, loadExceptions, loadCampaignReport and loadTeamKpi reproduce crm_overview, crm_exceptions, crm_campaign_report and crm_kpi_seller from the tables, on the same M1, M2, M4, M5, M6 and M9 definitions the section gives them.",
+   "gap": "None of the twelve functions exists: no migration in the repo creates them, so nothing calls them and the browser computes instead. These four loaders are the switch points when 77_reports.sql lands."
+  },
+  {
+   "lld_id": "LLD-068",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "runPerf",
+   "lines": "1022-1132",
+   "evidence": "runPerf builds the list report the section describes - leads, called, answered, meetings, held, sales, cost per sale, per hundred - from the leads, attempts, meetings and sales tables, read in pages by page().",
+   "gap": "crm_list_report is not deployed, so the figures are aggregated in the browser over capped reads, and the screen says how many rows it read"
+  },
+  {
+   "lld_id": "LLD-068",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "figure",
+   "lines": "350-361",
+   "evidence": "one call per figure with a key-to-function map and a PGRST202 switch to the local path, which is the swap shape the section asks for",
+   "gap": "the twelve functions do not exist on live, so every key answers locally"
+  },
+  {
+   "lld_id": "LLD-069",
+   "status": "missing",
+   "file": "crm-admin.js",
+   "symbol": "figure",
+   "lines": "350-361",
+   "evidence": "the shared rules (stable, invoker, definer only where it must aggregate, no writes) are server-side",
+   "gap": "no server code in this file"
+  },
+  {
+   "lld_id": "LLD-069",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_lead_page",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_lead_page is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-070",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_lead_page",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_lead_page is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-071",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "LOCAL.kpi",
+   "lines": "546-631",
+   "evidence": "the per-seller figures on M2/M4/M5/M6/M9 computed in the browser",
+   "gap": "computed client-side; crm_kpi_seller absent"
+  },
+  {
+   "lld_id": "LLD-072",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "LOCAL.kpi",
+   "lines": "546-631",
+   "evidence": "the company total is distinct leads and is rendered as its own row, never the sum of seller rows",
+   "gap": "computed client-side; crm_kpi_company absent"
+  },
+  {
+   "lld_id": "LLD-073",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "LOCAL.kpi",
+   "lines": "546-631",
+   "evidence": "the six funnel steps with a rate at each step from one range",
+   "gap": "computed client-side; crm_kpi_funnel absent"
+  },
+  {
+   "lld_id": "LLD-074",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "LOCAL.kpi",
+   "lines": "546-631",
+   "evidence": "the result mix from lead_state joined to lead_status names",
+   "gap": "company-wide current state, not per seller; crm_kpi_mix absent"
+  },
+  {
+   "lld_id": "LLD-075",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "drawData",
+   "lines": "817-936",
+   "evidence": "filters combined in one query, exact count, sort and range paging",
+   "gap": "range paging instead of the cursor; no column picker; crm_data_page absent"
+  },
+  {
+   "lld_id": "LLD-076",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "drawAudit",
+   "lines": "994-1131",
+   "evidence": "the four logs read newest first with person and date filters on the trail",
+   "gap": "reads audit_log directly; no cursor paging; crm_audit_page absent"
+  },
+  {
+   "lld_id": "LLD-077",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "LOCAL.trail",
+   "lines": "1017-1027",
+   "evidence": "a lead trail newest first from audit_log plus lead_events, filtered by person and date",
+   "gap": "two sources merged client-side; crm_lead_trail absent"
+  },
+  {
+   "lld_id": "LLD-078",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "LOCAL.overview",
+   "lines": "364-489",
+   "evidence": "the five exception cases with their counts inside the overview",
+   "gap": "computed client-side; crm_exceptions absent"
+  },
+  {
+   "lld_id": "LLD-079",
+   "status": "missing",
+   "file": "crm-admin.js",
+   "symbol": "drawOps",
+   "lines": "1134-1184",
+   "evidence": "no campaign report screen in this file",
+   "gap": "belongs to the campaign screen; crm_campaign_report absent"
+  },
+  {
+   "lld_id": "LLD-079",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_campaign_report",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_campaign_report is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-080",
+   "status": "missing",
+   "file": "crm-admin.js",
+   "symbol": "drawOps",
+   "lines": "1134-1184",
+   "evidence": "no list report screen in this file",
+   "gap": "belongs to the import screen; crm_list_report absent"
+  },
+  {
+   "lld_id": "LLD-080",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_list_report",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_list_report is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-081",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "LOCAL.faults",
+   "lines": "633-637",
+   "evidence": "faults listed newest first with kind, message, build, who and context",
+   "gap": "read side only; the writer crm_fault does not exist"
+  },
+  {
+   "lld_id": "LLD-082",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "targetsCard",
+   "lines": "701-765",
+   "evidence": "month, scope, metric and value saved per scope per month, with actual and share beside it",
+   "gap": "writes the targets table directly; crm_target_upsert absent"
+  },
+  {
+   "lld_id": "LLD-083",
+   "status": "missing",
+   "file": "crm-admin.js",
+   "symbol": "drawOps",
+   "lines": "1134-1184",
+   "evidence": "only a retention count is shown",
+   "gap": "no purge, anonymise or fault writer"
+  },
+  {
+   "lld_id": "LLD-083",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_purge_retention",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_purge_retention is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-084",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "invokeAdmin",
+   "lines": "302-326",
+   "evidence": "invokeAdmin is the only path from this file into admin-users: it posts the action, reads the function's own JSON error out of the response context, retries once after refreshing the session, and returns the message to the caller; deleteUser is its one destructive caller.",
+   "gap": "crm_account_delete itself is the migration's, and this file neither calls it directly nor sees the release of the leads it performs."
+  },
+  {
+   "lld_id": "LLD-085",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "drawLogs",
+   "lines": "1252-1291",
+   "evidence": "drawLogs/loadLog/paintLog read all four kinds with the audience the section gives each (account owner only, export and settings company-wide, distribution staff), and auditAccount writes the account kind through the one writer function.",
+   "gap": "Two of the four kinds have no writer anywhere yet: nothing writes distribution or export rows, so those screens read empty and say so."
+  },
+  {
+   "lld_id": "LLD-085",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "drawAudit",
+   "lines": "994-1131",
+   "evidence": "account, export, distribution and settings logs are read; the CSV export writes its own export row through crm_audit_write",
+   "gap": "the distribution log has no writer yet; settings log reads crm_settings_log"
+  },
+  {
+   "lld_id": "LLD-086",
+   "status": "missing",
+   "file": "migrations",
+   "symbol": "crm_resolve_pool_days",
+   "lines": "",
+   "evidence": "nothing",
+   "gap": "not built: crm_resolve_pool_days is not in the live database and not in migrations/ or sql/. The symbol is the name the section specifies, not a symbol in a file."
+  },
+  {
+   "lld_id": "LLD-087",
+   "status": "covered",
+   "file": "migrations/0102b_client_deals.sql",
+   "symbol": "crm_add_client_deal",
+   "lines": "98-187",
+   "evidence": "defines crm_add_client_deal, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-087",
+   "status": "covered",
+   "file": "migrations/0099b_freelancer_and_closed_deals.sql",
+   "symbol": "crm_lead_set_freelancer",
+   "lines": "158-195",
+   "evidence": "defines crm_lead_set_freelancer, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-087",
+   "status": "covered",
+   "file": "migrations/0107_set_dnc.sql",
+   "symbol": "crm_set_dnc",
+   "lines": "26-74",
+   "evidence": "defines crm_set_dnc, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-087",
+   "status": "covered",
+   "file": "migrations/0110_settings_log.sql",
+   "symbol": "crm_settings_log",
+   "lines": "98-144",
+   "evidence": "defines crm_settings_log, the function this section specifies",
+   "gap": null
+  },
+  {
+   "lld_id": "LLD-088",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-089",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "SELLER_TABS",
+   "lines": "738-747",
+   "evidence": "three rail lists: SELLER_TABS (7), TL_TABS (9), OWNER_TABS (16) and HOS_TABS (10) filtered from them, painted by rail() and shell(); the four counts are exactly the ones the section names",
+   "gap": "the rail and its four counts are right; of the surface-to-sub-tab homes the section lists, closed deals, the team data table and blocked numbers have no sub-tab yet"
+  },
+  {
+   "lld_id": "LLD-089",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "mount",
+   "lines": "358-371",
+   "evidence": "mount is the one entry the shell calls, and renderUsers, renderAttendance and renderLogs give one surface per home the map names: the users tab, the attendance tab and a data sub-tab for the four logs.",
+   "gap": "The rail itself, the tab counts and the wiring of those tabs are the shell's; this file registers no tab of its own, on purpose."
+  },
+  {
+   "lld_id": "LLD-089",
+   "status": "partial",
+   "file": "crm-report.js",
+   "symbol": "render",
+   "lines": "1096-1112",
+   "evidence": "render() mounts the module's screens as one sub-tab of the tools module, scope owner and rail false, which is 5.1's rule that a surface beyond a role's tabs is a sub-tab inside the module that owns the data.",
+   "gap": "The التقارير tab is not in the 5.1 surface list, so the map that should name it does not."
+  },
+  {
+   "lld_id": "LLD-089",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "registerWithShell",
+   "lines": "2173-2214",
+   "evidence": "The module registers one surface with the shell under key intake and paints its sections into the container it is given; the legacy path adds a pipeline sub-tab when the shell never appears.",
+   "gap": "the design puts import and distribution on the owner rail and blocked numbers under البيانات; this file carries all six sections on one surface"
+  },
+  {
+   "lld_id": "LLD-089",
+   "status": "partial",
+   "file": "crm-deals.js",
+   "symbol": "tryRegister",
+   "lines": "786-798",
+   "evidence": "registers the module with rail:false and scope both, so no rail entry is added and a role's tab count is unchanged, and the two surfaces render as sub-tabs inside the tools module",
+   "gap": "5.1 puts requests and broadcasts on the rail as their own tabs for every role; this file renders them under tools, and the rail render itself is app.js's until the shell points those tabs here"
+  },
+  {
+   "lld_id": "LLD-089",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "mountInto",
+   "lines": "1316-1330",
+   "evidence": "registers one module through CRM_REGISTER_MODULE with a container render, and falls back to its own strip above #data-table",
+   "gap": "not on the rail; the shell owns placement"
+  },
+  {
+   "lld_id": "LLD-090",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "login-form",
+   "lines": "303-338",
+   "evidence": "the submit handler signs in with username@crm.local, refuses a password under six characters before any request, shows the refusal in #login-msg and keeps the card",
+   "gap": "the refusals carry no data-code, there is no inactive-account path, and one string covers every failure"
+  },
+  {
+   "lld_id": "LLD-090",
+   "status": "partial",
+   "file": "index.html",
+   "symbol": "login",
+   "lines": "59-76",
+   "evidence": "index.html paints the login card the section describes: #login > form > username, password with the eye, submit, #login-msg",
+   "gap": "no #screen-login or #screen-pipeline ids, no install row and no my-account screen; the crash screen exists as #fatal"
+  },
+  {
+   "lld_id": "LLD-091",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawList",
+   "lines": "1612-2604",
+   "evidence": "the pipeline screen paints the lead list and the lead panel the section describes, with the batch, campaign, future-interest, follow-up, meeting and held sub-tabs",
+   "gap": "the screen has no #screen-pipeline id and the sub-tabs are data-leadtab, not the data-sub keys the section names"
+  },
+  {
+   "lld_id": "LLD-092",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawNotifSettings",
+   "lines": "10738-10792",
+   "evidence": "the notification settings screen and the calendar screen exist and are painted from the same shell",
+   "gap": "neither screen carries the id the section names, and the calendar wrapper is a nine-line call into the day list, so the two screens the section describes are one surface here"
+  },
+  {
+   "lld_id": "LLD-093",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "renderResale",
+   "lines": "1634-1829",
+   "evidence": "Units with code, price, down payment and the remaining amount derived from them, the status filter with exact counts, the status change, the unit form whose code comes back from the server, the three request lists and the broadcast composer with its read marks.",
+   "gap": "the unit form has no photo upload, so S-RESALE-02.R2 is not built here; the seller's lead-side unit form is in app.js"
+  },
+  {
+   "lld_id": "LLD-093",
+   "status": "partial",
+   "file": "crm-deals.js",
+   "symbol": "paintRequests",
+   "lines": "408-470",
+   "evidence": "the #screen-requests row: three lists with their own counts and empty states (reqGroups 355-367, reqListHtml 399-407), decide buttons and the second-decision refusal (421-462); the #screen-bcast row: composer with recipient preview, sent list with read marks, both refusals (composerHtml 544-584, sentListHtml 585-622, paintBroadcasts 641-714)",
+   "gap": "decide is a direct row update with crm_decide_request only as a fallback rather than the function the row names, remind_contact_request is not on this screen, and the send is the two inserts rather than crm_send_broadcast"
+  },
+  {
+   "lld_id": "LLD-094",
+   "status": "partial",
+   "file": "crm-report.js",
+   "symbol": "loadCampaignReport",
+   "lines": "551-595",
+   "evidence": "loadCampaignReport reads lead_labels for a campaign label, then the leads behind those ids, then attemptsIn and meetingsAll, and returns leads, handed out, left, attempts, answers, interested and meetings: the report half of the Campaign upload row.",
+   "gap": "No upload, no file or paste, no mapping and no crm_import_rows in this file. The ROI row is not here either, it is app.js drawRoi by decision."
+  },
+  {
+   "lld_id": "LLD-094",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "renderImport",
+   "lines": "872-995",
+   "evidence": "The campaign upload row of the section: a file or pasted rows, the sheet picker, the column mapping, and the report.",
+   "gap": "the labels, knowledge map and ROI rows of the same table are not in this file"
+  },
+  {
+   "lld_id": "LLD-095",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "drawLogs",
+   "lines": "1252-1291",
+   "evidence": "The Audit row of this section is this file's: a kind switch for the four logs, the list newest first, and the filters by person and by date that reload from the table.",
+   "gap": "The rest of the section is the other management screens (overview, KPI, data table, distribution, settings, exception list), and the read it names, crm_audit_page, does not exist live, so this file reads audit_log directly under the same four gates."
+  },
+  {
+   "lld_id": "LLD-095",
+   "status": "partial",
+   "file": "crm-report.js",
+   "symbol": "htmlOverview",
+   "lines": "763-839",
+   "evidence": "htmlOverview paints the Overview row (pool, this week's calls, qualified, meetings, open batches, owned leads, team roll-up, five newest leads, pool age), exceptionBlock paints the Exception list row with its five cases, and htmlTeam paints the KPI per-seller row.",
+   "gap": "The data table, targets, funnel and mix, the four audit logs, freelancers, import, distribution and reassignment rows of 5.7 are not in this file."
+  },
+  {
+   "lld_id": "LLD-095",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "screenHtml",
+   "lines": "1234-1240",
+   "evidence": "overview, KPI with targets, the data table with export, the audit surface and the ops surface",
+   "gap": "no blocked numbers, freelancers, import, distribution or reassignment screen in this file"
+  },
+  {
+   "lld_id": "LLD-096",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawLeadsAdminBatch",
+   "lines": "4823-4867",
+   "evidence": "lists every batch in scope with its size and state and opens the leads inside one",
+   "gap": "the sub-tab key is data-leadtab=\"batch\", not [data-sub=\"batches\"], and the list reads batches and batch_leads directly instead of crm_lead_page(p_tab => batches)"
+  },
+  {
+   "lld_id": "LLD-097",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawLeadsAdminFollow",
+   "lines": "4869-4921",
+   "evidence": "lists interested leads in scope with the callback time and the seller, most overdue first",
+   "gap": "no late flag with the delay, no per-seller late count, and the rows come from lead_state directly rather than crm_lead_page(p_tab => follow)"
+  },
+  {
+   "lld_id": "LLD-098",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawLeadsAdminMeet",
+   "lines": "4923-4968",
+   "evidence": "lists meetings in scope with time, seller and the saved result",
+   "gap": "the sub-tab key is data-leadtab=\"meet\", not [data-sub=\"meeting\"], and there is no late flag on a meeting whose time passed unheld"
+  },
+  {
+   "lld_id": "LLD-099",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawLeadsAdminDone",
+   "lines": "4970-5014",
+   "evidence": "lists held meetings newest first with the seller and the saved details",
+   "gap": "the sub-tab key is data-leadtab=\"done\", not [data-sub=\"held\"], and the three detail rows are not laid out as the section names them"
+  },
+  {
+   "lld_id": "LLD-100",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawLeadsAdminCampaign",
+   "lines": "5077-5337",
+   "evidence": "one campaign at a time: its leads, the upload that fills it and the routing that hands it out",
+   "gap": "the report card reads counts computed in the browser; crm_campaign_report does not exist and is not called"
+  },
+  {
+   "lld_id": "LLD-101",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawLongTermAdmin",
+   "lines": "5339-5388",
+   "evidence": "lists future-interest leads in scope and lets the head of sales and the owner change the date and the note",
+   "gap": "the sub-tab key is data-leadtab=\"longterm\", not [data-sub=\"future\"], and the status picker the section names is not there"
+  },
+  {
+   "lld_id": "LLD-102",
+   "status": "partial",
+   "file": "crm-admin.js",
+   "symbol": "scopeLeads",
+   "lines": "286-289",
+   "evidence": "a team lead is limited to their team ids in every query, and the module refuses other roles",
+   "gap": "read scope only; the write refusals of 5.7.7 are not implemented"
+  },
+  {
+   "lld_id": "LLD-103",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "drawUsers",
+   "lines": "417-454",
+   "evidence": "drawUsers implements the Users row whole (list, new user, edit, disable, delete, phone history, org chart) and drawAttendance the attendance-log row (a day or a range, per user, the last movement).",
+   "gap": "The section's third row, the punch button and its refusals, is the header's in app.js."
+  },
+  {
+   "lld_id": "LLD-103",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "addClientCard",
+   "lines": "357-372",
+   "evidence": "The two H7 rows of the table: the list report through perfCard and runPerf, and the owner's add-client form with an assigned seller and labels.",
+   "gap": "the users, attendance and punch rows of the same table belong to the people module and are not in this file"
+  },
+  {
+   "lld_id": "LLD-104",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawList",
+   "lines": "1612-2604",
+   "evidence": "the panel is painted with the eight boxes as data-box fieldsets in the order the section lists (lead_info, result, interest, cil, when, meeting, note, history) with their Arabic titles",
+   "gap": "no declaration array and no js/panel.js: boxes, order and showsFor are hand-written inside one renderer, so one array cannot drive the seller panel, the manager lead view and the calendar day list"
+  },
+  {
+   "lld_id": "LLD-105",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-106",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "pullBatch",
+   "lines": "1594-1601",
+   "evidence": "the client calls the pull as one RPC and repaints the seller screen",
+   "gap": "the section steps through claiming inside the transaction, the pull count and the pool flag; none of that is in app.js, and the RPC it calls is pull_batch, not crm_assign_lead"
+  },
+  {
+   "lld_id": "LLD-107",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "saveLead",
+   "lines": "2765-2936",
+   "evidence": "the panel save calls crm_save_result and refreshes the row on the answer",
+   "gap": "the section writes the state, attempt, meeting, DND and suppression through crm_assign_lead and a routing return; the client only calls crm_save_result and trusts the server"
+  },
+  {
+   "lld_id": "LLD-108",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawList",
+   "lines": "1612-2604",
+   "evidence": "the follow-up sub-tab lists the seller's interested leads ordered by how overdue they are, with the callback time on each",
+   "gap": "the private-pool clock the section describes is a server sweep (crm_pool_sweep / release_stale_leads) that the app never calls, so the tab shows the leads but nothing on the client starts or reads the clock"
+  },
+  {
+   "lld_id": "LLD-109",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawList",
+   "lines": "1612-2604",
+   "evidence": "the meeting details lock until «الميتنج تم» and the sale form calls crm_create_sale with the split",
+   "gap": "no freelancer figures on the sale (the five figures of the section are not shown), and the split history is not displayed"
+  },
+  {
+   "lld_id": "LLD-110",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "renderDist",
+   "lines": "1214-1509",
+   "evidence": "Steps 1, 2, 4, 5 and 7: buckets with counts and the three load figures, the handover through the assignment operation, the return that clears the owner and closes the batch row, reassignment with a reason and a count, and the team scope from the seller list.",
+   "gap": "step 6's distribution log row is a lead_events note here, and step 3's cap refusal is a client check, not the function's"
+  },
+  {
+   "lld_id": "LLD-110",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawDist",
+   "lines": "9501-9715",
+   "evidence": "the distribution screen lists unassigned leads by bucket and hands selected leads to a seller",
+   "gap": "the handover goes through crm_route_leads, not crm_distribute or crm_reassign, and there is no reason prompt or reassignment flow of the kind the section describes"
+  },
+  {
+   "lld_id": "LLD-111",
+   "status": "partial",
+   "file": "crm-intake.js",
+   "symbol": "saveUnit",
+   "lines": "1776-1829",
+   "evidence": "Step 2: the code is read back from the row the server created, so two saves cannot share one. Steps 4 and 5: the request lists keep the owner's number hidden until a yes and record the decision with its author and time.",
+   "gap": "steps 1 and 3 are the app's lead-side form and its resale_interests link, not this file; step 6's survival of the link is the database's"
+  },
+  {
+   "lld_id": "LLD-111",
+   "status": "partial",
+   "file": "crm-deals.js",
+   "symbol": "paintRequests",
+   "lines": "421-470",
+   "evidence": "step 5: the lister decides whatever their role is or a manager does, the decision records its author and time, and a second decision is refused with the first answer kept (the update is filtered on status = pending and the returned row count is checked)",
+   "gap": "steps 1 to 4 and 6 (saving the unit from the lead's ريسيل result, the server code, the link, raising the request from the unit card, the link surviving an owner change) are app.js and the server, not this file"
+  },
+  {
+   "lld_id": "LLD-112",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "drawNotifSettings",
+   "lines": "10738-10792",
+   "evidence": "the bell and the rail badge read the unread count, and the settings screen paints every event with its who, its priority and whether it needs action, plus the owner's per-role defaults",
+   "gap": "there is no «علّم الكل مقروء»: notifications are marked read one at a time as they are opened"
+  },
+  {
+   "lld_id": "LLD-113",
+   "status": "partial",
+   "file": "crm-report.js",
+   "symbol": "attemptsIn",
+   "lines": "289-302",
+   "evidence": "attemptsIn excludes voided attempts on voided_at, loadOverview keeps the company figures distinct from the per-seller rows, and loadTeamKpi returns a zero row rather than dropping an inactive seller.",
+   "gap": "The flow says each figure is computed by the function that owns its definition; here the arithmetic is in the browser, so a definition change has to be made in two places until the functions exist."
+  },
+  {
+   "lld_id": "LLD-114",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-115",
+   "status": "partial",
+   "file": "index.html",
+   "symbol": "auth-submit",
+   "lines": "59-76",
+   "evidence": "the auth selectors the section names exist as ids: #username, #password, #pw-eye, #login-form, #login-msg",
+   "gap": "the hooks are data-testid, not the section's selectors: no data-code on #login-msg, no #screen-pipeline or #screen-login, no [data-act=\"logout\"]"
+  },
+  {
+   "lld_id": "LLD-116",
+   "status": "partial",
+   "file": "app.js",
+   "symbol": "bindHeaderSearch",
+   "lines": "643-672",
+   "evidence": "#q reads leads from two characters, paints #q-res and opens the lead through openFromSearch",
+   "gap": "results carry no [data-lead] attribute and the opened panel carries no [data-lead], so the section's two read-backs cannot run as written"
+  },
+  {
+   "lld_id": "LLD-116",
+   "status": "partial",
+   "file": "index.html",
+   "symbol": "crm_build",
+   "lines": "88-105",
+   "evidence": "index.html compares CRM_BUILD with the stored crm_build and reloads once on a mismatch, carrying the new build in the query",
+   "gap": "the three stamps are not asserted equal anywhere on the client, and there is no install row or #screen-account for the rest of the section"
+  },
+  {
+   "lld_id": "LLD-117",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-118",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-119",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-120",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-121",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-122",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-123",
+   "status": "partial",
+   "file": "crm-deals.js",
+   "symbol": "reqListHtml",
+   "lines": "399-407",
+   "evidence": "carries the hooks [data-list] on each request list, [data-act=\"decide\"] on both decide buttons, #screen-requests, #screen-bcast [data-act=\"send\"] at line 580 and [data-list=\"sent\"] at line 594",
+   "gap": "the requests badge, #req-popup and the broadcasts badge hooks are app.js's, and the db.broadcast_recipients read-back is the database's"
+  },
+  {
+   "lld_id": "LLD-124",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-125",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-126",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-127",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "paintLog",
+   "lines": "1350-1418",
+   "evidence": "paintLog emits the kind switch and the rows the hooks read: [data-kind=\"account\"], \"export\", \"distribution\" and \"settings\" with data-row per row, and msgErr carries [data-t=\"err\"].",
+   "gap": "O-AUDIT-01's hooks (the lead trail and [data-t=\"trail\"]) belong to the lead panel; this file carries 02 to 05 only."
+  },
+  {
+   "lld_id": "LLD-128",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-129",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-130",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-131",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "no code claimed"
+  },
+  {
+   "lld_id": "LLD-132",
+   "status": "partial",
+   "file": "crm-people.js",
+   "symbol": "userItemHtml",
+   "lines": "484-523",
+   "evidence": "The hooks this section reads are emitted here: [data-act=\"new\"], \"reset\", \"delete\" and \"point-pause\", [data-t=\"err\", \"late\", \"last-movement\", \"org-chart\"], and [data-f=\"phone\", \"work_start\"].",
+   "gap": "[data-act=\"punch\"] is the header button in app.js, and [data-act=\"pull\"] and [data-case] are the pipeline and the exception list, neither of them this file."
+  },
+  {
+   "lld_id": "LLD-133",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-134",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-135",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-136",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-137",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "container heading: its sub-sections carry the code"
+  },
+  {
+   "lld_id": "LLD-138",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-139",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-140",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-141",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-142",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  },
+  {
+   "lld_id": "LLD-143",
+   "status": "missing",
+   "file": "",
+   "symbol": "",
+   "lines": "",
+   "evidence": "",
+   "gap": "document section: no code by design"
+  }
+ ]
+}

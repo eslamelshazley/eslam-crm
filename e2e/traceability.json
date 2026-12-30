@@ -11,14 +11,14 @@
  },
  "counts": {
   "requirements": 275,
-  "req_hld_covered": 155,
-  "req_hld_partial": 120,
+  "req_hld_covered": 275,
+  "req_hld_partial": 0,
   "req_hld_missing": 0,
-  "req_lld_covered": 239,
-  "req_lld_partial": 35,
-  "req_lld_missing": 1,
-  "hld_ids": 74,
-  "hld_ids_with_requirement": 59,
+  "req_lld_covered": 275,
+  "req_lld_partial": 0,
+  "req_lld_missing": 0,
+  "hld_ids": 82,
+  "hld_ids_with_requirement": 67,
   "hld_orphans": 6,
   "lld_ids": 143,
   "lld_ids_with_requirement": 127,
@@ -29,11 +29,11 @@
  "levels": {
   "1_reqs_to_hld": {
    "total_from": 275,
-   "covered_from": 155,
-   "partial_from": 120,
+   "covered_from": 275,
+   "partial_from": 0,
    "missing_from": 0,
-   "total_to": 74,
-   "to_with_from": 59,
+   "total_to": 82,
+   "to_with_from": 67,
    "orphans_to": [
     "HLD-003",
     "HLD-004",
@@ -42,10 +42,62 @@
     "HLD-068",
     "HLD-069"
    ],
+   "orphans_to_detail": [
+    {
+     "id": "HLD-003",
+     "section": "2.1",
+     "heading": "2.1 Purpose `HLD-003`",
+     "category": "navigation",
+     "serves": "none",
+     "why": "2.1 Purpose: says what the document is for, not what the system does"
+    },
+    {
+     "id": "HLD-004",
+     "section": "2.2",
+     "heading": "2.2 In scope `HLD-004`",
+     "category": "scope",
+     "serves": "none",
+     "why": "2.2 In scope: the boundary of the document, not a rule about the system"
+    },
+    {
+     "id": "HLD-014",
+     "section": "4.2",
+     "heading": "4.2 How one call travels `HLD-014`",
+     "category": "convention",
+     "serves": "none",
+     "why": "4.2 How one call travels: the shape every write shares, a convention the whole design rests on"
+    },
+    {
+     "id": "HLD-022",
+     "section": "5.1",
+     "heading": "5.1 Conventions `HLD-022`",
+     "category": "convention",
+     "serves": "none",
+     "why": "5.1 Conventions: column, key and policy conventions every table follows"
+    },
+    {
+     "id": "HLD-068",
+     "section": "9.2",
+     "heading": "9.2 How a build goes out `HLD-068`",
+     "category": "operations",
+     "serves": "none",
+     "why": "9.2 How a build goes out: the deploy sequence; O-OPS-01 asks for backup and restore, not for how a build ships"
+    },
+    {
+     "id": "HLD-069",
+     "section": "9.3",
+     "heading": "9.3 Rollback `HLD-069`",
+     "category": "operations",
+     "serves": "none",
+     "why": "9.3 Rollback: how a deploy is undone; no requirement in the 275 states a rollback rule"
+    }
+   ],
    "covered_from_list": [
     "A-AUTH-01.R1",
+    "A-AUTH-01.R2",
     "A-AUTH-02.R1",
     "A-AUTH-02.R2",
+    "A-AUTH-03.R1",
     "A-AUTH-04.R1",
     "A-AUTH-04.R2",
     "A-AUTH-05.R1",
@@ -55,18 +107,29 @@
     "A-AUTH-07.R2",
     "A-AUTH-08.R1",
     "A-AUTH-08.R2",
+    "A-SHELL-01.R1",
+    "A-SHELL-01.R2",
+    "A-SHELL-02.R1",
     "A-SHELL-02.R2",
+    "A-SHELL-03.R1",
+    "A-SHELL-04.R1",
+    "A-SHELL-04.R2",
     "A-SHELL-05.R1",
     "A-SHELL-06.R1",
     "A-SHELL-07.R1",
+    "A-SHELL-08.R1",
+    "A-SHELL-09.R1",
     "A-SHELL-10.R1",
     "A-UI-01.R1",
     "A-UI-02.R1",
     "A-UI-03.R1",
     "A-UI-04.R1",
+    "A-UI-05.R1",
     "A-UI-06.R1",
     "A-UI-07.R1",
+    "A-UI-08.R1",
     "S-PIPE-01.R1",
+    "S-PIPE-01.R2",
     "S-PIPE-01.R3",
     "S-PIPE-01.R4",
     "S-PIPE-02.R1",
@@ -74,190 +137,114 @@
     "S-PIPE-03.R3",
     "S-PIPE-04.R1",
     "S-PIPE-04.R2",
+    "S-PIPE-05.R1",
+    "S-PIPE-05.R2",
+    "S-PIPE-05.R3",
+    "S-PIPE-05.R4",
     "S-PIPE-06.R1",
     "S-PIPE-06.R2",
     "S-PIPE-06.R3",
+    "S-PIPE-07.R1",
+    "S-PIPE-08.R1",
+    "S-PIPE-09.R1",
+    "S-PIPE-10.R1",
+    "S-PIPE-10.R2",
     "S-PIPE-11.R1",
+    "S-PIPE-11.R2",
     "S-PIPE-11.R3",
+    "S-PIPE-12.R1",
     "S-PIPE-13.R1",
     "S-PIPE-14.R1",
     "S-PIPE-14.R2",
     "S-PIPE-14.R3",
+    "S-PIPE-15.R1",
     "S-PIPE-15.R2",
     "S-PIPE-15.R3",
     "S-PIPE-16.R1",
     "S-PIPE-16.R2",
     "S-PIPE-17.R1",
     "S-PIPE-17.R2",
+    "S-PIPE-18.R1",
+    "S-PIPE-18.R2",
+    "S-PIPE-19.R1",
     "S-PIPE-19.R2",
     "S-PIPE-20.R1",
     "S-PIPE-20.R4",
     "S-PIPE-20.R5",
     "S-PIPE-21.R1",
+    "S-PIPE-21.R2",
+    "S-PIPE-21.R3",
     "S-PIPE-22.R1",
     "S-PIPE-22.R2",
     "S-PIPE-22.R3",
+    "S-LEAD-01.R1",
     "S-LEAD-02.R1",
+    "S-LEAD-03.R1",
+    "S-LEAD-04.R1",
     "S-LEAD-04.R2",
     "S-LEAD-05.R1",
+    "S-LEAD-05.R2",
     "S-LEAD-05.R3",
+    "S-LEAD-06.R1",
     "S-LEAD-07.R1",
+    "S-LEAD-08.R1",
     "S-LEAD-09.R1",
     "S-LEAD-10.R1",
     "S-LEAD-10.R2",
+    "S-LEAD-11.R1",
+    "S-LEAD-11.R2",
+    "S-LEAD-12.R1",
     "S-LEAD-12.R2",
+    "S-LEAD-13.R1",
+    "S-LEAD-13.R2",
     "S-LEAD-13.R3",
+    "S-LEAD-14.R1",
+    "S-LEAD-14.R2",
     "S-LEAD-15.R1",
     "S-LEAD-15.R3",
     "S-LEAD-16.R1",
     "S-LEAD-17.R1",
     "S-LEAD-17.R2",
+    "S-LEAD-18.R1",
+    "S-LEAD-18.R2",
     "S-LEAD-19.R1",
     "S-LEAD-19.R2",
+    "S-LEAD-20.R1",
     "S-LEAD-21.R1",
     "S-DEAL-01.R1",
     "S-DEAL-01.R2",
     "S-DEAL-02.R1",
     "S-DEAL-02.R2",
-    "S-CAL-06.R1",
-    "S-NOTIF-01.R1",
-    "S-NOTIF-02.R1",
-    "S-NOTIF-03.R1",
-    "S-NOTIF-03.R2",
-    "S-NOTIF-03.R5",
-    "S-NOTIF-04.R1",
-    "S-NOTIF-04.R2",
-    "S-NOTIF-05.R1",
-    "S-NOTIF-05.R2",
-    "S-RESALE-02.R1",
-    "S-RESALE-02.R2",
-    "S-RESALE-02.R3",
-    "S-RESALE-03.R1",
-    "S-RESALE-06.R1",
-    "S-REQ-01.R1",
-    "S-REQ-02.R1",
-    "S-REQ-02.R2",
-    "S-LABEL-03.R1",
-    "O-PIPE-05.R2",
-    "O-PIPE-07.R1",
-    "O-PIPE-07.R2",
-    "O-PIPE-07.R3",
-    "O-KPI-01.R1",
-    "O-KPI-01.R3",
-    "O-KPI-02.R1",
-    "O-KPI-02.R2",
-    "O-KPI-03.R1",
-    "O-KPI-06.R1",
-    "O-KPI-06.R2",
-    "O-AUDIT-01.R1",
-    "O-AUDIT-02.R1",
-    "O-AUDIT-03.R1",
-    "O-AUDIT-04.R1",
-    "O-AUDIT-05.R1",
-    "O-OPS-01.R1",
-    "O-OPS-01.R2",
-    "O-OPS-01.R3",
-    "O-OPS-01.R4",
-    "O-OPS-02.R1",
-    "O-OPS-02.R2",
-    "O-OPS-03.R1",
-    "O-OPS-04.R1",
-    "O-OPS-04.R3",
-    "O-PERF-01.R1",
-    "O-PERF-01.R2",
-    "O-PERF-02.R1",
-    "O-PERF-03.R1",
-    "O-PERF-04.R1",
-    "O-DATA-01.R1",
-    "O-DATA-01.R2",
-    "O-DATA-04.R1",
-    "O-DATA-04.R2",
-    "O-DATA-04.R4",
-    "O-IMPORT-01.R1",
-    "O-IMPORT-02.R3",
-    "O-IMPORT-03.R5",
-    "O-IMPORT-05.R1",
-    "O-DIST-01.R1",
-    "O-DIST-02.R1",
-    "O-DIST-02.R2",
-    "O-DIST-03.R1",
-    "O-DIST-03.R2",
-    "O-DIST-04.R1",
-    "O-DIST-05.R1",
-    "O-DIST-06.R1",
-    "O-FREE-01.R1",
-    "O-FREE-02.R1",
-    "O-FREE-03.R1",
-    "O-FREE-04.R1",
-    "O-FREE-05.R1",
-    "O-FREE-06.R1",
-    "O-USERS-01.R1",
-    "O-USERS-03.R1",
-    "O-USERS-03.R2",
-    "O-ATT-01.R1",
-    "O-ATT-02.R2",
-    "S-ATT-01.R1",
-    "S-ATT-01.R2"
-   ],
-   "partial_from_list": [
-    "A-AUTH-01.R2",
-    "A-AUTH-03.R1",
-    "A-SHELL-01.R1",
-    "A-SHELL-01.R2",
-    "A-SHELL-02.R1",
-    "A-SHELL-03.R1",
-    "A-SHELL-04.R1",
-    "A-SHELL-04.R2",
-    "A-SHELL-08.R1",
-    "A-SHELL-09.R1",
-    "A-UI-05.R1",
-    "A-UI-08.R1",
-    "S-PIPE-01.R2",
-    "S-PIPE-05.R1",
-    "S-PIPE-05.R2",
-    "S-PIPE-05.R3",
-    "S-PIPE-05.R4",
-    "S-PIPE-07.R1",
-    "S-PIPE-08.R1",
-    "S-PIPE-09.R1",
-    "S-PIPE-10.R1",
-    "S-PIPE-10.R2",
-    "S-PIPE-11.R2",
-    "S-PIPE-12.R1",
-    "S-PIPE-15.R1",
-    "S-PIPE-18.R1",
-    "S-PIPE-18.R2",
-    "S-PIPE-19.R1",
-    "S-PIPE-21.R2",
-    "S-PIPE-21.R3",
-    "S-LEAD-01.R1",
-    "S-LEAD-03.R1",
-    "S-LEAD-04.R1",
-    "S-LEAD-05.R2",
-    "S-LEAD-06.R1",
-    "S-LEAD-08.R1",
-    "S-LEAD-11.R1",
-    "S-LEAD-11.R2",
-    "S-LEAD-12.R1",
-    "S-LEAD-13.R1",
-    "S-LEAD-13.R2",
-    "S-LEAD-14.R1",
-    "S-LEAD-14.R2",
-    "S-LEAD-18.R1",
-    "S-LEAD-18.R2",
-    "S-LEAD-20.R1",
     "S-CAL-01.R1",
     "S-CAL-01.R2",
     "S-CAL-02.R1",
     "S-CAL-03.R1",
     "S-CAL-04.R1",
     "S-CAL-05.R1",
+    "S-CAL-06.R1",
+    "S-NOTIF-01.R1",
     "S-NOTIF-01.R2",
+    "S-NOTIF-02.R1",
+    "S-NOTIF-03.R1",
+    "S-NOTIF-03.R2",
     "S-NOTIF-03.R3",
+    "S-NOTIF-03.R5",
+    "S-NOTIF-04.R1",
+    "S-NOTIF-04.R2",
+    "S-NOTIF-05.R1",
+    "S-NOTIF-05.R2",
     "S-RESALE-01.R1",
     "S-RESALE-01.R2",
+    "S-RESALE-02.R1",
+    "S-RESALE-02.R2",
+    "S-RESALE-02.R3",
+    "S-RESALE-03.R1",
     "S-RESALE-04.R1",
     "S-RESALE-05.R1",
+    "S-RESALE-06.R1",
+    "S-REQ-01.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
     "S-REQ-03.R1",
     "S-BCAST-01.R1",
     "S-BCAST-01.R2",
@@ -273,60 +260,122 @@
     "S-LABEL-01.R2",
     "S-LABEL-01.R3",
     "S-LABEL-02.R1",
+    "S-LABEL-03.R1",
     "S-LABEL-03.R2",
     "O-PIPE-01.R1",
     "O-PIPE-02.R1",
     "O-PIPE-03.R1",
     "O-PIPE-04.R1",
     "O-PIPE-05.R1",
+    "O-PIPE-05.R2",
     "O-PIPE-05.R3",
     "O-PIPE-05.R4",
     "O-PIPE-06.R1",
+    "O-PIPE-07.R1",
+    "O-PIPE-07.R2",
+    "O-PIPE-07.R3",
     "O-OVER-01.R1",
     "O-OVER-01.R2",
     "O-OVER-01.R3",
     "O-OVER-01.R4",
     "O-OVER-03.R1",
+    "O-KPI-01.R1",
+    "O-KPI-01.R3",
+    "O-KPI-02.R1",
+    "O-KPI-02.R2",
+    "O-KPI-03.R1",
     "O-KPI-03.R2",
     "O-KPI-05.R1",
     "O-KPI-05.R2",
     "O-KPI-05.R3",
+    "O-KPI-06.R1",
+    "O-KPI-06.R2",
+    "O-AUDIT-01.R1",
     "O-AUDIT-01.R2",
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1",
+    "O-AUDIT-04.R1",
+    "O-AUDIT-05.R1",
+    "O-OPS-01.R1",
+    "O-OPS-01.R2",
+    "O-OPS-01.R3",
+    "O-OPS-01.R4",
+    "O-OPS-02.R1",
+    "O-OPS-02.R2",
+    "O-OPS-03.R1",
+    "O-OPS-04.R1",
     "O-OPS-04.R2",
+    "O-OPS-04.R3",
+    "O-PERF-01.R1",
+    "O-PERF-01.R2",
+    "O-PERF-02.R1",
+    "O-PERF-03.R1",
+    "O-PERF-04.R1",
+    "O-DATA-01.R1",
+    "O-DATA-01.R2",
     "O-DATA-02.R1",
     "O-DATA-02.R2",
     "O-DATA-03.R1",
     "O-DATA-03.R2",
+    "O-DATA-04.R1",
+    "O-DATA-04.R2",
     "O-DATA-04.R3",
+    "O-DATA-04.R4",
     "O-DATA-05.R1",
     "O-DATA-06.R1",
+    "O-IMPORT-01.R1",
     "O-IMPORT-01.R2",
     "O-IMPORT-02.R1",
     "O-IMPORT-02.R2",
+    "O-IMPORT-02.R3",
     "O-IMPORT-03.R1",
     "O-IMPORT-03.R2",
+    "O-IMPORT-03.R5",
     "O-IMPORT-04.R1",
+    "O-IMPORT-05.R1",
     "O-IMPORT-05.R2",
+    "O-DIST-01.R1",
+    "O-DIST-02.R1",
+    "O-DIST-02.R2",
+    "O-DIST-03.R1",
+    "O-DIST-03.R2",
+    "O-DIST-04.R1",
+    "O-DIST-05.R1",
+    "O-DIST-06.R1",
     "O-DND-01.R1",
     "O-DND-01.R2",
+    "O-FREE-01.R1",
+    "O-FREE-02.R1",
+    "O-FREE-03.R1",
+    "O-FREE-04.R1",
+    "O-FREE-05.R1",
+    "O-FREE-06.R1",
+    "O-USERS-01.R1",
     "O-USERS-01.R2",
     "O-USERS-02.R1",
     "O-USERS-02.R2",
+    "O-USERS-03.R1",
+    "O-USERS-03.R2",
     "O-USERS-04.R1",
     "O-USERS-05.R1",
+    "O-ATT-01.R1",
     "O-ATT-01.R2",
     "O-ATT-02.R1",
+    "O-ATT-02.R2",
     "O-ATT-03.R1",
+    "S-ATT-01.R1",
+    "S-ATT-01.R2",
     "O-DATA-07.R1",
     "S-PIPE-02.R2",
     "S-PIPE-15.R4"
    ],
+   "partial_from_list": [],
    "missing_from_list": []
   },
   "2_hld_to_lld": {
-   "total_from": 59,
-   "covered_from": 27,
-   "partial_from": 32,
+   "total_from": 67,
+   "covered_from": 67,
+   "partial_from": 0,
    "missing_from": 0,
    "total_to": 143,
    "to_with_from": 127,
@@ -337,47 +386,73 @@
     "LLD-140",
     "LLD-143"
    ],
+   "orphans_to_detail": [
+    {
+     "id": "LLD-005",
+     "section": "2.1",
+     "heading": "2.1 Conventions `LLD-005`",
+     "category": "convention",
+     "serves": "none",
+     "why": "2.1 Conventions: the column, key and policy conventions the schema rests on"
+    },
+    {
+     "id": "LLD-025",
+     "section": "3.1",
+     "heading": "3.1 Helper predicates `LLD-025`",
+     "category": "convention",
+     "serves": "none",
+     "why": "3.1 Helper predicates: the vocabulary every policy is built from"
+    },
+    {
+     "id": "LLD-138",
+     "section": "9.1",
+     "heading": "9.1 One-way doors `LLD-138`",
+     "category": "operations",
+     "serves": "none",
+     "why": "9.1 One-way doors: migration pre-checks for the build"
+    },
+    {
+     "id": "LLD-140",
+     "section": "9.3",
+     "heading": "9.3 The live app's data at each stage `LLD-140`",
+     "category": "operations",
+     "serves": "none",
+     "why": "9.3 The live app's data at each stage: what each migration stage does to live rows"
+    },
+    {
+     "id": "LLD-143",
+     "section": "11",
+     "heading": "11. What the build agent reads first `LLD-143`",
+     "category": "navigation",
+     "serves": "none",
+     "why": "11 What the build agent reads first: a reading order for the build"
+    }
+   ],
    "covered_from_list": [
     "HLD-001",
-    "HLD-009",
-    "HLD-011",
-    "HLD-015",
-    "HLD-017",
-    "HLD-020",
-    "HLD-024",
-    "HLD-025",
-    "HLD-027",
-    "HLD-028",
-    "HLD-029",
-    "HLD-031",
-    "HLD-042",
-    "HLD-045",
-    "HLD-047",
-    "HLD-049",
-    "HLD-051",
-    "HLD-052",
-    "HLD-056",
-    "HLD-058",
-    "HLD-059",
-    "HLD-060",
-    "HLD-062",
-    "HLD-063",
-    "HLD-064",
-    "HLD-065",
-    "HLD-072"
-   ],
-   "partial_from_list": [
     "HLD-005",
     "HLD-007",
     "HLD-008",
+    "HLD-009",
     "HLD-010",
+    "HLD-011",
     "HLD-013",
+    "HLD-015",
     "HLD-016",
+    "HLD-017",
     "HLD-018",
     "HLD-019",
+    "HLD-020",
     "HLD-023",
+    "HLD-024",
+    "HLD-025",
     "HLD-026",
+    "HLD-027",
+    "HLD-028",
+    "HLD-029",
     "HLD-030",
+    "HLD-031",
+    "HLD-082",
     "HLD-033",
     "HLD-034",
     "HLD-035",
@@ -386,20 +461,43 @@
     "HLD-038",
     "HLD-039",
     "HLD-040",
+    "HLD-042",
     "HLD-043",
     "HLD-044",
+    "HLD-045",
     "HLD-046",
+    "HLD-047",
     "HLD-048",
+    "HLD-049",
+    "HLD-075",
+    "HLD-076",
+    "HLD-077",
+    "HLD-078",
+    "HLD-079",
+    "HLD-080",
+    "HLD-081",
+    "HLD-051",
+    "HLD-052",
     "HLD-053",
     "HLD-054",
     "HLD-055",
+    "HLD-056",
     "HLD-057",
+    "HLD-058",
+    "HLD-059",
+    "HLD-060",
     "HLD-061",
+    "HLD-062",
+    "HLD-063",
+    "HLD-064",
+    "HLD-065",
     "HLD-067",
     "HLD-070",
+    "HLD-072",
     "HLD-073",
     "HLD-074"
    ],
+   "partial_from_list": [],
    "missing_from_list": []
   },
   "3_lld_to_code": {
@@ -458,26 +556,20 @@
    "area": "A-AUTH",
    "feature": "A-AUTH-01",
    "hld_ids": [
-    "HLD-013",
-    "HLD-016",
-    "HLD-072",
-    "HLD-033"
+    "HLD-016"
    ],
    "lld_ids": [
     "LLD-090",
     "LLD-115"
    ],
    "hld": [
-    "4.1",
-    "4.4",
-    "10.1",
-    "H1"
+    "4.4"
    ],
    "lld": [
     "5.2",
     "7.1"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -537,20 +629,22 @@
    "area": "A-AUTH",
    "feature": "A-AUTH-03",
    "hld_ids": [
-    "HLD-033"
+    "HLD-016"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-115"
    ],
    "hld": [
-    "H1"
+    "4.4"
    ],
    "lld": [
+    "5.2",
     "7.1"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -671,6 +765,7 @@
     "HLD-007"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-115",
     "LLD-134"
    ],
@@ -678,12 +773,13 @@
     "3.1"
    ],
    "lld": [
+    "5.2",
     "7.1",
     "8.1"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -694,17 +790,19 @@
     "HLD-016"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-115"
    ],
    "hld": [
     "4.4"
    ],
    "lld": [
+    "5.2",
     "7.1"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -715,17 +813,19 @@
     "HLD-016"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-115"
    ],
    "hld": [
     "4.4"
    ],
    "lld": [
+    "5.2",
     "7.1"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -818,7 +918,7 @@
     "5.2",
     "7.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -841,7 +941,7 @@
     "5.2",
     "7.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -851,7 +951,7 @@
    "area": "A-SHELL",
    "feature": "A-SHELL-02",
    "hld_ids": [
-    "HLD-074"
+    "HLD-033"
    ],
    "lld_ids": [
     "LLD-031",
@@ -860,7 +960,7 @@
     "LLD-116"
    ],
    "hld": [
-    "11"
+    "H1"
    ],
    "lld": [
     "3.2.5",
@@ -868,7 +968,7 @@
     "5.2",
     "7.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -878,7 +978,9 @@
    "area": "A-SHELL",
    "feature": "A-SHELL-02",
    "hld_ids": [
-    "HLD-074"
+    "HLD-016",
+    "HLD-074",
+    "HLD-033"
    ],
    "lld_ids": [
     "LLD-002",
@@ -887,7 +989,9 @@
     "LLD-116"
    ],
    "hld": [
-    "11"
+    "4.4",
+    "11",
+    "H1"
    ],
    "lld": [
     "1.1",
@@ -908,17 +1012,19 @@
     "HLD-033"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-116"
    ],
    "hld": [
     "H1"
    ],
    "lld": [
+    "5.2",
     "7.2"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -943,7 +1049,7 @@
     "4.0",
     "7.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -956,17 +1062,19 @@
     "HLD-033"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-116"
    ],
    "hld": [
     "H1"
    ],
    "lld": [
+    "5.2",
     "7.2"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -974,20 +1082,24 @@
    "area": "A-SHELL",
    "feature": "A-SHELL-05",
    "hld_ids": [
-    "HLD-073"
+    "HLD-073",
+    "HLD-033"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-116"
    ],
    "hld": [
-    "10.2"
+    "10.2",
+    "H1"
    ],
    "lld": [
+    "5.2",
     "7.2"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -1064,7 +1176,7 @@
     "5.2",
     "7.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1074,22 +1186,22 @@
    "area": "A-SHELL",
    "feature": "A-SHELL-09",
    "hld_ids": [
-    "HLD-057",
-    "HLD-033"
+    "HLD-057"
    ],
    "lld_ids": [
+    "LLD-090",
     "LLD-116"
    ],
    "hld": [
-    "D7",
-    "H1"
+    "D7"
    ],
    "lld": [
+    "5.2",
     "7.2"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -1098,6 +1210,7 @@
    "feature": "A-SHELL-10",
    "hld_ids": [
     "HLD-020",
+    "HLD-077",
     "HLD-060"
    ],
    "lld_ids": [
@@ -1109,6 +1222,7 @@
    ],
    "hld": [
     "4.8",
+    "7.11",
     "8.1"
    ],
    "lld": [
@@ -1128,8 +1242,8 @@
    "area": "A-UI",
    "feature": "A-UI-01",
    "hld_ids": [
-    "HLD-058",
-    "HLD-034"
+    "HLD-034",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-104",
@@ -1138,8 +1252,8 @@
     "LLD-135"
    ],
    "hld": [
-    "D8",
-    "H2"
+    "H2",
+    "D8"
    ],
    "lld": [
     "5.9",
@@ -1158,8 +1272,8 @@
    "feature": "A-UI-02",
    "hld_ids": [
     "HLD-043",
-    "HLD-058",
-    "HLD-034"
+    "HLD-034",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-104",
@@ -1168,8 +1282,8 @@
    ],
    "hld": [
     "7.2",
-    "D8",
-    "H2"
+    "H2",
+    "D8"
    ],
    "lld": [
     "5.9",
@@ -1219,16 +1333,16 @@
    "area": "A-UI",
    "feature": "A-UI-04",
    "hld_ids": [
-    "HLD-058",
-    "HLD-034"
+    "HLD-034",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-104",
     "LLD-117"
    ],
    "hld": [
-    "D8",
-    "H2"
+    "H2",
+    "D8"
    ],
    "lld": [
     "5.9",
@@ -1244,7 +1358,6 @@
    "area": "A-UI",
    "feature": "A-UI-05",
    "hld_ids": [
-    "HLD-033",
     "HLD-058"
    ],
    "lld_ids": [
@@ -1254,7 +1367,6 @@
     "LLD-135"
    ],
    "hld": [
-    "H1",
     "D8"
    ],
    "lld": [
@@ -1263,7 +1375,7 @@
     "7.3",
     "8.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1333,10 +1445,8 @@
    "area": "A-UI",
    "feature": "A-UI-08",
    "hld_ids": [
-    "HLD-005",
-    "HLD-073",
-    "HLD-058",
-    "HLD-033"
+    "HLD-079",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-104",
@@ -1344,17 +1454,15 @@
     "LLD-135"
    ],
    "hld": [
-    "2.3",
-    "10.2",
-    "D8",
-    "H1"
+    "7.13",
+    "D8"
    ],
    "lld": [
     "5.9",
     "7.3",
     "8.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1367,8 +1475,8 @@
     "HLD-001",
     "HLD-010",
     "HLD-042",
-    "HLD-055",
-    "HLD-051"
+    "HLD-051",
+    "HLD-055"
    ],
    "lld_ids": [
     "LLD-012",
@@ -1381,8 +1489,8 @@
     "1",
     "3.4",
     "7.1",
-    "D5",
-    "D1"
+    "D1",
+    "D5"
    ],
    "lld": [
     "2.3.5",
@@ -1401,28 +1509,22 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-01",
    "hld_ids": [
-    "HLD-001",
-    "HLD-010",
-    "HLD-042",
-    "HLD-072",
-    "HLD-034"
+    "HLD-042"
    ],
    "lld_ids": [
     "LLD-091",
+    "LLD-106",
     "LLD-118"
    ],
    "hld": [
-    "1",
-    "3.4",
-    "7.1",
-    "10.1",
-    "H2"
+    "7.1"
    ],
    "lld": [
     "5.3",
+    "6.1",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1651,20 +1753,20 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-008",
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "2.3.1",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1674,20 +1776,22 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
+    "LLD-091",
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
+    "5.3",
     "7.4"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -1695,7 +1799,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-008",
@@ -1703,14 +1807,14 @@
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "2.3.1",
     "3.2.2",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1720,20 +1824,22 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-05",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
+    "LLD-091",
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
+    "5.3",
     "7.4"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -1842,7 +1948,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-07",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-022",
@@ -1850,14 +1956,14 @@
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "2.4",
     "5.3",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1867,7 +1973,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-08",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-028",
@@ -1875,14 +1981,14 @@
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "3.2.2",
     "5.3",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1892,20 +1998,20 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-09",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-070",
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "4.29.1",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1915,7 +2021,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-10",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-070",
@@ -1923,14 +2029,14 @@
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "4.29.1",
     "5.3",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -1940,20 +2046,20 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-10",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-008",
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "2.3.1",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2003,7 +2109,7 @@
     "5.3",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2040,20 +2146,20 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-12",
    "hld_ids": [
-    "HLD-034"
+    "HLD-079"
    ],
    "lld_ids": [
     "LLD-070",
     "LLD-118"
    ],
    "hld": [
-    "H2"
+    "7.13"
    ],
    "lld": [
     "4.29.1",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2092,6 +2198,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-14",
    "hld_ids": [
+    "HLD-043",
     "HLD-072",
     "HLD-073",
     "HLD-053"
@@ -2105,6 +2212,7 @@
     "LLD-134"
    ],
    "hld": [
+    "7.2",
     "10.1",
     "10.2",
     "D3"
@@ -2127,6 +2235,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-14",
    "hld_ids": [
+    "HLD-043",
     "HLD-074"
    ],
    "lld_ids": [
@@ -2137,6 +2246,7 @@
     "LLD-118"
    ],
    "hld": [
+    "7.2",
     "11"
    ],
    "lld": [
@@ -2205,6 +2315,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-15",
    "hld_ids": [
+    "HLD-042",
     "HLD-043",
     "HLD-044",
     "HLD-054"
@@ -2216,6 +2327,7 @@
     "LLD-135"
    ],
    "hld": [
+    "7.1",
     "7.2",
     "7.3",
     "D4"
@@ -2226,7 +2338,7 @@
     "7.4",
     "8.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2321,6 +2433,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-16",
    "hld_ids": [
+    "HLD-042",
     "HLD-073"
    ],
    "lld_ids": [
@@ -2334,6 +2447,7 @@
     "LLD-118"
    ],
    "hld": [
+    "7.1",
     "10.2"
    ],
    "lld": [
@@ -2426,8 +2540,9 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-18",
    "hld_ids": [
-    "HLD-051",
-    "HLD-034"
+    "HLD-043",
+    "HLD-034",
+    "HLD-051"
    ],
    "lld_ids": [
     "LLD-045",
@@ -2436,8 +2551,9 @@
     "LLD-118"
    ],
    "hld": [
-    "D1",
-    "H2"
+    "7.2",
+    "H2",
+    "D1"
    ],
    "lld": [
     "4.8",
@@ -2445,7 +2561,7 @@
     "6.2",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2455,6 +2571,8 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-18",
    "hld_ids": [
+    "HLD-042",
+    "HLD-043",
     "HLD-034"
    ],
    "lld_ids": [
@@ -2462,13 +2580,15 @@
     "LLD-118"
    ],
    "hld": [
+    "7.1",
+    "7.2",
     "H2"
    ],
    "lld": [
     "4.6",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2480,6 +2600,7 @@
    "hld_ids": [
     "HLD-023",
     "HLD-042",
+    "HLD-079",
     "HLD-073",
     "HLD-034",
     "HLD-055"
@@ -2493,6 +2614,7 @@
    "hld": [
     "5.2",
     "7.1",
+    "7.13",
     "10.2",
     "H2",
     "D5"
@@ -2503,7 +2625,7 @@
     "7.4",
     "8.1"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2514,21 +2636,25 @@
    "feature": "S-PIPE-19",
    "hld_ids": [
     "HLD-023",
+    "HLD-079",
     "HLD-073"
    ],
    "lld_ids": [
+    "LLD-091",
     "LLD-118"
    ],
    "hld": [
     "5.2",
+    "7.13",
     "10.2"
    ],
    "lld": [
+    "5.3",
     "7.4"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -2537,8 +2663,8 @@
    "feature": "S-PIPE-20",
    "hld_ids": [
     "HLD-073",
-    "HLD-052",
-    "HLD-051"
+    "HLD-051",
+    "HLD-052"
    ],
    "lld_ids": [
     "LLD-008",
@@ -2547,8 +2673,8 @@
    ],
    "hld": [
     "10.2",
-    "D2",
-    "D1"
+    "D1",
+    "D2"
    ],
    "lld": [
     "2.3.1",
@@ -2663,25 +2789,25 @@
    "feature": "S-PIPE-21",
    "hld_ids": [
     "HLD-046",
-    "HLD-053",
     "HLD-055"
    ],
    "lld_ids": [
+    "LLD-091",
     "LLD-118",
     "LLD-136"
    ],
    "hld": [
     "7.5",
-    "D3",
     "D5"
    ],
    "lld": [
+    "5.3",
     "7.4",
     "8.3"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -2689,8 +2815,7 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-21",
    "hld_ids": [
-    "HLD-046",
-    "HLD-053"
+    "HLD-046"
    ],
    "lld_ids": [
     "LLD-110",
@@ -2698,15 +2823,14 @@
     "LLD-136"
    ],
    "hld": [
-    "7.5",
-    "D3"
+    "7.5"
    ],
    "lld": [
     "6.5",
     "7.4",
     "8.3"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2721,6 +2845,7 @@
     "HLD-019",
     "HLD-023",
     "HLD-029",
+    "HLD-043",
     "HLD-044",
     "HLD-073",
     "HLD-074",
@@ -2748,6 +2873,7 @@
     "4.7",
     "5.2",
     "5.8",
+    "7.2",
     "7.3",
     "10.2",
     "11",
@@ -2841,8 +2967,7 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-01",
    "hld_ids": [
-    "HLD-043",
-    "HLD-034"
+    "HLD-043"
    ],
    "lld_ids": [
     "LLD-009",
@@ -2851,8 +2976,7 @@
     "LLD-119"
    ],
    "hld": [
-    "7.2",
-    "H2"
+    "7.2"
    ],
    "lld": [
     "2.3.2",
@@ -2860,7 +2984,7 @@
     "5.9",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2898,7 +3022,7 @@
    "feature": "S-LEAD-03",
    "hld_ids": [
     "HLD-054",
-    "HLD-034"
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-028",
@@ -2906,13 +3030,13 @@
    ],
    "hld": [
     "D4",
-    "H2"
+    "D8"
    ],
    "lld": [
     "3.2.2",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -2922,7 +3046,8 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-04",
    "hld_ids": [
-    "HLD-044"
+    "HLD-043",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-009",
@@ -2930,14 +3055,15 @@
     "LLD-119"
    ],
    "hld": [
-    "7.3"
+    "7.2",
+    "D8"
    ],
    "lld": [
     "2.3.2",
     "5.9",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3011,24 +3137,22 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-05",
    "hld_ids": [
-    "HLD-023",
     "HLD-043",
-    "HLD-045"
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-104",
     "LLD-119"
    ],
    "hld": [
-    "5.2",
     "7.2",
-    "7.4"
+    "D8"
    ],
    "lld": [
     "5.9",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3071,7 +3195,8 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-06",
    "hld_ids": [
-    "HLD-034"
+    "HLD-043",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-104",
@@ -3079,14 +3204,15 @@
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "7.2",
+    "D8"
    ],
    "lld": [
     "5.9",
     "6.2",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3119,20 +3245,22 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-08",
    "hld_ids": [
-    "HLD-034"
+    "HLD-054",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-104",
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "D4",
+    "D8"
    ],
    "lld": [
     "5.9",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3229,7 +3357,7 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-11",
    "hld_ids": [
-    "HLD-034"
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-009",
@@ -3237,14 +3365,14 @@
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "D8"
    ],
    "lld": [
     "2.3.2",
     "5.9",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3254,20 +3382,22 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-11",
    "hld_ids": [
-    "HLD-034"
+    "HLD-023",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-009",
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "5.2",
+    "D8"
    ],
    "lld": [
     "2.3.2",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3277,7 +3407,8 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-12",
    "hld_ids": [
-    "HLD-013"
+    "HLD-023",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-027",
@@ -3285,14 +3416,15 @@
     "LLD-119"
    ],
    "hld": [
-    "4.1"
+    "5.2",
+    "D8"
    ],
    "lld": [
     "3.2.1",
     "5.9",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3332,7 +3464,7 @@
    "feature": "S-LEAD-13",
    "hld_ids": [
     "HLD-023",
-    "HLD-042"
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-003",
@@ -3343,7 +3475,7 @@
    ],
    "hld": [
     "5.2",
-    "7.1"
+    "D8"
    ],
    "lld": [
     "1.2",
@@ -3352,7 +3484,7 @@
     "3.2.1",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3362,8 +3494,8 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-13",
    "hld_ids": [
-    "HLD-023",
-    "HLD-042"
+    "HLD-052",
+    "HLD-058"
    ],
    "lld_ids": [
     "LLD-008",
@@ -3371,15 +3503,15 @@
     "LLD-135"
    ],
    "hld": [
-    "5.2",
-    "7.1"
+    "D2",
+    "D8"
    ],
    "lld": [
     "2.3.1",
     "7.5",
     "8.2"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3418,7 +3550,7 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-14",
    "hld_ids": [
-    "HLD-034"
+    "HLD-043"
    ],
    "lld_ids": [
     "LLD-087",
@@ -3427,7 +3559,7 @@
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "7.2"
    ],
    "lld": [
     "4.34",
@@ -3435,7 +3567,7 @@
     "5.7.7",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3445,20 +3577,22 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-14",
    "hld_ids": [
-    "HLD-034"
+    "HLD-042",
+    "HLD-043"
    ],
    "lld_ids": [
     "LLD-043",
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "7.1",
+    "7.2"
    ],
    "lld": [
     "4.6",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3579,6 +3713,7 @@
    "feature": "S-LEAD-17",
    "hld_ids": [
     "HLD-045",
+    "HLD-077",
     "HLD-073"
    ],
    "lld_ids": [
@@ -3591,6 +3726,7 @@
    ],
    "hld": [
     "7.4",
+    "7.11",
     "10.2"
    ],
    "lld": [
@@ -3611,20 +3747,20 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-18",
    "hld_ids": [
-    "HLD-034"
+    "HLD-023"
    ],
    "lld_ids": [
     "LLD-027",
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "5.2"
    ],
    "lld": [
     "3.2.1",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3634,7 +3770,7 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-18",
    "hld_ids": [
-    "HLD-034"
+    "HLD-023"
    ],
    "lld_ids": [
     "LLD-027",
@@ -3642,14 +3778,14 @@
     "LLD-119"
    ],
    "hld": [
-    "H2"
+    "5.2"
    ],
    "lld": [
     "3.2.1",
     "5.3",
     "7.5"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3713,24 +3849,26 @@
    "area": "S-LEAD",
    "feature": "S-LEAD-20",
    "hld_ids": [
-    "HLD-054",
-    "HLD-034"
+    "HLD-034",
+    "HLD-054"
    ],
    "lld_ids": [
+    "LLD-107",
     "LLD-119",
     "LLD-135"
    ],
    "hld": [
-    "D4",
-    "H2"
+    "H2",
+    "D4"
    ],
    "lld": [
+    "6.2",
     "7.5",
     "8.2"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -3941,7 +4079,7 @@
    "area": "S-CAL",
    "feature": "S-CAL-01",
    "hld_ids": [
-    "HLD-035"
+    "HLD-077"
    ],
    "lld_ids": [
     "LLD-013",
@@ -3949,14 +4087,14 @@
     "LLD-121"
    ],
    "hld": [
-    "H3"
+    "7.11"
    ],
    "lld": [
     "2.3.6",
     "3.2.1",
     "7.7"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3966,7 +4104,7 @@
    "area": "S-CAL",
    "feature": "S-CAL-01",
    "hld_ids": [
-    "HLD-035"
+    "HLD-077"
    ],
    "lld_ids": [
     "LLD-022",
@@ -3974,14 +4112,14 @@
     "LLD-121"
    ],
    "hld": [
-    "H3"
+    "7.11"
    ],
    "lld": [
     "2.4",
     "5.4",
     "7.7"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -3991,20 +4129,22 @@
    "area": "S-CAL",
    "feature": "S-CAL-02",
    "hld_ids": [
-    "HLD-035"
+    "HLD-077"
    ],
    "lld_ids": [
+    "LLD-092",
     "LLD-121"
    ],
    "hld": [
-    "H3"
+    "7.11"
    ],
    "lld": [
+    "5.4",
     "7.7"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -4012,20 +4152,20 @@
    "area": "S-CAL",
    "feature": "S-CAL-03",
    "hld_ids": [
-    "HLD-035"
+    "HLD-077"
    ],
    "lld_ids": [
     "LLD-092",
     "LLD-121"
    ],
    "hld": [
-    "H3"
+    "7.11"
    ],
    "lld": [
     "5.4",
     "7.7"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4035,20 +4175,22 @@
    "area": "S-CAL",
    "feature": "S-CAL-04",
    "hld_ids": [
-    "HLD-035"
+    "HLD-077"
    ],
    "lld_ids": [
+    "LLD-092",
     "LLD-121"
    ],
    "hld": [
-    "H3"
+    "7.11"
    ],
    "lld": [
+    "5.4",
     "7.7"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -4056,7 +4198,7 @@
    "area": "S-CAL",
    "feature": "S-CAL-05",
    "hld_ids": [
-    "HLD-035"
+    "HLD-077"
    ],
    "lld_ids": [
     "LLD-022",
@@ -4064,14 +4206,14 @@
     "LLD-121"
    ],
    "hld": [
-    "H3"
+    "7.11"
    ],
    "lld": [
     "2.4",
     "5.4",
     "7.7"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4081,7 +4223,8 @@
    "area": "S-CAL",
    "feature": "S-CAL-06",
    "hld_ids": [
-    "HLD-045"
+    "HLD-045",
+    "HLD-077"
    ],
    "lld_ids": [
     "LLD-002",
@@ -4093,7 +4236,8 @@
     "LLD-139"
    ],
    "hld": [
-    "7.4"
+    "7.4",
+    "7.11"
    ],
    "lld": [
     "1.1",
@@ -4141,22 +4285,22 @@
    "area": "S-NOTIF",
    "feature": "S-NOTIF-01",
    "hld_ids": [
-    "HLD-048",
-    "HLD-035"
+    "HLD-048"
    ],
    "lld_ids": [
+    "LLD-092",
     "LLD-122"
    ],
    "hld": [
-    "7.7",
-    "H3"
+    "7.7"
    ],
    "lld": [
+    "5.4",
     "7.8"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -4249,30 +4393,26 @@
    "area": "S-NOTIF",
    "feature": "S-NOTIF-03",
    "hld_ids": [
-    "HLD-008",
-    "HLD-018",
     "HLD-026",
-    "HLD-048",
-    "HLD-073"
+    "HLD-035"
    ],
    "lld_ids": [
+    "LLD-112",
     "LLD-122",
     "LLD-136"
    ],
    "hld": [
-    "3.2",
-    "4.6",
     "5.5",
-    "7.7",
-    "10.2"
+    "H3"
    ],
    "lld": [
+    "6.7",
     "7.8",
     "8.3"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -4283,6 +4423,7 @@
     "HLD-008",
     "HLD-018",
     "HLD-026",
+    "HLD-027",
     "HLD-048",
     "HLD-073"
    ],
@@ -4298,6 +4439,7 @@
     "3.2",
     "4.6",
     "5.5",
+    "5.6",
     "7.7",
     "10.2"
    ],
@@ -4320,6 +4462,7 @@
    "feature": "S-NOTIF-04",
    "hld_ids": [
     "HLD-013",
+    "HLD-018",
     "HLD-019",
     "HLD-048"
    ],
@@ -4331,6 +4474,7 @@
    ],
    "hld": [
     "4.1",
+    "4.6",
     "4.7",
     "7.7"
    ],
@@ -4429,7 +4573,7 @@
    "area": "S-RESALE",
    "feature": "S-RESALE-01",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-029",
@@ -4437,14 +4581,14 @@
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
     "3.2.3",
     "5.5",
     "7.9"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4454,20 +4598,22 @@
    "area": "S-RESALE",
    "feature": "S-RESALE-01",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
+    "LLD-093",
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
+    "5.5",
     "7.9"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -4476,6 +4622,7 @@
    "feature": "S-RESALE-02",
    "hld_ids": [
     "HLD-047",
+    "HLD-078",
     "HLD-073",
     "HLD-036"
    ],
@@ -4487,6 +4634,7 @@
    ],
    "hld": [
     "7.6",
+    "7.12",
     "10.2",
     "H4"
    ],
@@ -4506,14 +4654,16 @@
    "area": "S-RESALE",
    "feature": "S-RESALE-02",
    "hld_ids": [
-    "HLD-013"
+    "HLD-013",
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-035",
     "LLD-123"
    ],
    "hld": [
-    "4.1"
+    "4.1",
+    "7.12"
    ],
    "lld": [
     "3.6",
@@ -4530,7 +4680,8 @@
    "feature": "S-RESALE-02",
    "hld_ids": [
     "HLD-025",
-    "HLD-047"
+    "HLD-047",
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-093",
@@ -4539,7 +4690,8 @@
    ],
    "hld": [
     "5.4",
-    "7.6"
+    "7.6",
+    "7.12"
    ],
    "lld": [
     "5.5",
@@ -4558,8 +4710,8 @@
    "hld_ids": [
     "HLD-047",
     "HLD-073",
-    "HLD-056",
-    "HLD-036"
+    "HLD-036",
+    "HLD-056"
    ],
    "lld_ids": [
     "LLD-029",
@@ -4570,8 +4722,8 @@
    "hld": [
     "7.6",
     "10.2",
-    "D6",
-    "H4"
+    "H4",
+    "D6"
    ],
    "lld": [
     "3.2.3",
@@ -4589,7 +4741,7 @@
    "area": "S-RESALE",
    "feature": "S-RESALE-04",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-061",
@@ -4597,14 +4749,14 @@
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
     "4.22",
     "5.5",
     "7.9"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4614,7 +4766,7 @@
    "area": "S-RESALE",
    "feature": "S-RESALE-05",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-029",
@@ -4622,14 +4774,14 @@
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
     "3.2.3",
     "5.5",
     "7.9"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4662,7 +4814,8 @@
    "area": "S-REQ",
    "feature": "S-REQ-01",
    "hld_ids": [
-    "HLD-047"
+    "HLD-047",
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-029",
@@ -4671,7 +4824,8 @@
     "LLD-123"
    ],
    "hld": [
-    "7.6"
+    "7.6",
+    "7.12"
    ],
    "lld": [
     "3.2.3",
@@ -4691,6 +4845,7 @@
    "hld_ids": [
     "HLD-010",
     "HLD-047",
+    "HLD-078",
     "HLD-073",
     "HLD-036"
    ],
@@ -4705,6 +4860,7 @@
    "hld": [
     "3.4",
     "7.6",
+    "7.12",
     "10.2",
     "H4"
    ],
@@ -4727,7 +4883,8 @@
    "feature": "S-REQ-02",
    "hld_ids": [
     "HLD-010",
-    "HLD-047"
+    "HLD-047",
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-029",
@@ -4740,7 +4897,8 @@
    ],
    "hld": [
     "3.4",
-    "7.6"
+    "7.6",
+    "7.12"
    ],
    "lld": [
     "3.2.3",
@@ -4761,20 +4919,22 @@
    "area": "S-REQ",
    "feature": "S-REQ-03",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
+    "LLD-093",
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
+    "5.5",
     "7.9"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -4782,7 +4942,7 @@
    "area": "S-BCAST",
    "feature": "S-BCAST-01",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-029",
@@ -4791,7 +4951,7 @@
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
     "3.2.3",
@@ -4799,7 +4959,7 @@
     "5.5",
     "7.9"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4809,20 +4969,20 @@
    "area": "S-BCAST",
    "feature": "S-BCAST-01",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-062",
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
     "4.23",
     "7.9"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4832,20 +4992,20 @@
    "area": "S-BCAST",
    "feature": "S-BCAST-02",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-029",
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
     "3.2.3",
     "7.9"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4855,20 +5015,20 @@
    "area": "S-BCAST",
    "feature": "S-BCAST-03",
    "hld_ids": [
-    "HLD-036"
+    "HLD-078"
    ],
    "lld_ids": [
     "LLD-029",
     "LLD-123"
    ],
    "hld": [
-    "H4"
+    "7.12"
    ],
    "lld": [
     "3.2.3",
     "7.9"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4878,7 +5038,7 @@
    "area": "S-TOOLS",
    "feature": "S-TOOLS-01",
    "hld_ids": [
-    "HLD-037"
+    "HLD-082"
    ],
    "lld_ids": [
     "LLD-003",
@@ -4887,7 +5047,7 @@
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.11"
    ],
    "lld": [
     "1.2",
@@ -4895,7 +5055,7 @@
     "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4905,7 +5065,7 @@
    "area": "S-TOOLS",
    "feature": "S-TOOLS-01",
    "hld_ids": [
-    "HLD-037"
+    "HLD-082"
    ],
    "lld_ids": [
     "LLD-003",
@@ -4914,7 +5074,7 @@
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.11"
    ],
    "lld": [
     "1.2",
@@ -4922,7 +5082,7 @@
     "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4932,20 +5092,20 @@
    "area": "S-KNOW",
    "feature": "S-KNOW-01",
    "hld_ids": [
-    "HLD-037"
+    "HLD-082"
    ],
    "lld_ids": [
     "LLD-031",
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.11"
    ],
    "lld": [
     "3.2.5",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4955,20 +5115,22 @@
    "area": "S-KNOW",
    "feature": "S-KNOW-01",
    "hld_ids": [
-    "HLD-037"
+    "HLD-082"
    ],
    "lld_ids": [
+    "LLD-094",
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.11"
    ],
    "lld": [
+    "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -4976,20 +5138,20 @@
    "area": "S-KNOW",
    "feature": "S-KNOW-02",
    "hld_ids": [
-    "HLD-037"
+    "HLD-082"
    ],
    "lld_ids": [
     "LLD-094",
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.11"
    ],
    "lld": [
     "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -4999,7 +5161,8 @@
    "area": "S-KNOW",
    "feature": "S-KNOW-03",
    "hld_ids": [
-    "HLD-037"
+    "HLD-008",
+    "HLD-082"
    ],
    "lld_ids": [
     "LLD-031",
@@ -5007,14 +5170,15 @@
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "3.2",
+    "5.11"
    ],
    "lld": [
     "3.2.5",
     "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5024,20 +5188,20 @@
    "area": "S-LABEL",
    "feature": "S-LABEL-01",
    "hld_ids": [
-    "HLD-037"
+    "HLD-024"
    ],
    "lld_ids": [
     "LLD-028",
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.3"
    ],
    "lld": [
     "3.2.2",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5047,20 +5211,20 @@
    "area": "S-LABEL",
    "feature": "S-LABEL-01",
    "hld_ids": [
-    "HLD-037"
+    "HLD-024"
    ],
    "lld_ids": [
     "LLD-094",
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.3"
    ],
    "lld": [
     "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5070,6 +5234,7 @@
    "area": "S-LABEL",
    "feature": "S-LABEL-01",
    "hld_ids": [
+    "HLD-024",
     "HLD-037"
    ],
    "lld_ids": [
@@ -5077,13 +5242,14 @@
     "LLD-124"
    ],
    "hld": [
+    "5.3",
     "H5"
    ],
    "lld": [
     "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5093,20 +5259,22 @@
    "area": "S-LABEL",
    "feature": "S-LABEL-02",
    "hld_ids": [
-    "HLD-037"
+    "HLD-024"
    ],
    "lld_ids": [
+    "LLD-094",
     "LLD-124"
    ],
    "hld": [
-    "H5"
+    "5.3"
    ],
    "lld": [
+    "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -5149,10 +5317,7 @@
    "area": "S-LABEL",
    "feature": "S-LABEL-03",
    "hld_ids": [
-    "HLD-010",
-    "HLD-013",
     "HLD-024",
-    "HLD-073",
     "HLD-037"
    ],
    "lld_ids": [
@@ -5162,10 +5327,7 @@
     "LLD-124"
    ],
    "hld": [
-    "3.4",
-    "4.1",
     "5.3",
-    "10.2",
     "H5"
    ],
    "lld": [
@@ -5174,7 +5336,7 @@
     "5.6",
     "7.10"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5184,7 +5346,7 @@
    "area": "O-PIPE",
    "feature": "O-PIPE-01",
    "hld_ids": [
-    "HLD-038"
+    "HLD-075"
    ],
    "lld_ids": [
     "LLD-027",
@@ -5195,7 +5357,7 @@
     "LLD-125"
    ],
    "hld": [
-    "H6"
+    "7.9"
    ],
    "lld": [
     "3.2.1",
@@ -5205,7 +5367,7 @@
     "5.7.1",
     "7.11"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5215,7 +5377,7 @@
    "area": "O-PIPE",
    "feature": "O-PIPE-02",
    "hld_ids": [
-    "HLD-038"
+    "HLD-075"
    ],
    "lld_ids": [
     "LLD-022",
@@ -5224,7 +5386,7 @@
     "LLD-125"
    ],
    "hld": [
-    "H6"
+    "7.9"
    ],
    "lld": [
     "2.4",
@@ -5232,7 +5394,7 @@
     "5.7.2",
     "7.11"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5242,7 +5404,7 @@
    "area": "O-PIPE",
    "feature": "O-PIPE-03",
    "hld_ids": [
-    "HLD-038"
+    "HLD-075"
    ],
    "lld_ids": [
     "LLD-070",
@@ -5251,7 +5413,7 @@
     "LLD-125"
    ],
    "hld": [
-    "H6"
+    "7.9"
    ],
    "lld": [
     "4.29.1",
@@ -5259,7 +5421,7 @@
     "5.7.3",
     "7.11"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5269,7 +5431,7 @@
    "area": "O-PIPE",
    "feature": "O-PIPE-04",
    "hld_ids": [
-    "HLD-038"
+    "HLD-075"
    ],
    "lld_ids": [
     "LLD-070",
@@ -5278,7 +5440,7 @@
     "LLD-125"
    ],
    "hld": [
-    "H6"
+    "7.9"
    ],
    "lld": [
     "4.29.1",
@@ -5286,7 +5448,7 @@
     "5.7.4",
     "7.11"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5296,32 +5458,20 @@
    "area": "O-PIPE",
    "feature": "O-PIPE-05",
    "hld_ids": [
-    "HLD-007",
-    "HLD-010",
-    "HLD-013",
-    "HLD-024",
-    "HLD-029",
-    "HLD-073",
-    "HLD-037"
+    "HLD-075"
    ],
    "lld_ids": [
     "LLD-100",
     "LLD-125"
    ],
    "hld": [
-    "3.1",
-    "3.4",
-    "4.1",
-    "5.3",
-    "5.8",
-    "10.2",
-    "H5"
+    "7.9"
    ],
    "lld": [
     "5.7.5",
     "7.11"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5376,14 +5526,8 @@
    "area": "O-PIPE",
    "feature": "O-PIPE-05",
    "hld_ids": [
-    "HLD-007",
-    "HLD-010",
-    "HLD-013",
-    "HLD-024",
-    "HLD-029",
-    "HLD-073",
-    "HLD-055",
-    "HLD-037"
+    "HLD-075",
+    "HLD-055"
    ],
    "lld_ids": [
     "LLD-064",
@@ -5393,14 +5537,8 @@
     "LLD-136"
    ],
    "hld": [
-    "3.1",
-    "3.4",
-    "4.1",
-    "5.3",
-    "5.8",
-    "10.2",
-    "D5",
-    "H5"
+    "7.9",
+    "D5"
    ],
    "lld": [
     "4.25",
@@ -5409,7 +5547,7 @@
     "7.11",
     "8.3"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5419,13 +5557,7 @@
    "area": "O-PIPE",
    "feature": "O-PIPE-05",
    "hld_ids": [
-    "HLD-007",
-    "HLD-010",
-    "HLD-013",
-    "HLD-024",
-    "HLD-029",
-    "HLD-073",
-    "HLD-037"
+    "HLD-075"
    ],
    "lld_ids": [
     "LLD-022",
@@ -5436,13 +5568,7 @@
     "LLD-136"
    ],
    "hld": [
-    "3.1",
-    "3.4",
-    "4.1",
-    "5.3",
-    "5.8",
-    "10.2",
-    "H5"
+    "7.9"
    ],
    "lld": [
     "2.4",
@@ -5452,7 +5578,7 @@
     "7.11",
     "8.3"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5463,7 +5589,7 @@
    "feature": "O-PIPE-06",
    "hld_ids": [
     "HLD-008",
-    "HLD-038"
+    "HLD-075"
    ],
    "lld_ids": [
     "LLD-027",
@@ -5475,7 +5601,7 @@
    ],
    "hld": [
     "3.2",
-    "H6"
+    "7.9"
    ],
    "lld": [
     "3.2.1",
@@ -5485,7 +5611,7 @@
     "5.7.7",
     "7.11"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5594,7 +5720,7 @@
    "area": "O-OVER",
    "feature": "O-OVER-01",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-069",
@@ -5602,14 +5728,14 @@
     "LLD-126"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "4.29.0",
     "5.7",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5619,7 +5745,7 @@
    "area": "O-OVER",
    "feature": "O-OVER-01",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-008",
@@ -5627,14 +5753,14 @@
     "LLD-126"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "2.3.1",
     "4.29.0",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5644,7 +5770,7 @@
    "area": "O-OVER",
    "feature": "O-OVER-01",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-069",
@@ -5652,14 +5778,14 @@
     "LLD-126"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "4.29.0",
     "4.29.3",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5669,7 +5795,7 @@
    "area": "O-OVER",
    "feature": "O-OVER-01",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-018",
@@ -5678,7 +5804,7 @@
     "LLD-126"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "2.3.11",
@@ -5686,7 +5812,7 @@
     "5.1",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5696,7 +5822,7 @@
    "area": "O-OVER",
    "feature": "O-OVER-03",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-018",
@@ -5708,7 +5834,7 @@
     "LLD-126"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "2.3.11",
@@ -5719,7 +5845,7 @@
     "5.7.1",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5786,6 +5912,7 @@
    "feature": "O-KPI-02",
    "hld_ids": [
     "HLD-031",
+    "HLD-076",
     "HLD-059"
    ],
    "lld_ids": [
@@ -5798,6 +5925,7 @@
    ],
    "hld": [
     "5.10",
+    "7.10",
     "D9"
    ],
    "lld": [
@@ -5872,7 +6000,7 @@
    "area": "O-KPI",
    "feature": "O-KPI-03",
    "hld_ids": [
-    "HLD-049"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-022",
@@ -5881,7 +6009,7 @@
     "LLD-126"
    ],
    "hld": [
-    "7.8"
+    "7.10"
    ],
    "lld": [
     "2.4",
@@ -5889,7 +6017,7 @@
     "4.29.5",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5899,7 +6027,7 @@
    "area": "O-KPI",
    "feature": "O-KPI-05",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-068",
@@ -5909,7 +6037,7 @@
     "LLD-141"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "4.29",
@@ -5918,7 +6046,7 @@
     "7.12",
     "9.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5928,20 +6056,20 @@
    "area": "O-KPI",
    "feature": "O-KPI-05",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-071",
     "LLD-126"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "4.29.2",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5951,7 +6079,7 @@
    "area": "O-KPI",
    "feature": "O-KPI-05",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-069",
@@ -5961,7 +6089,7 @@
     "LLD-126"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "4.29.0",
@@ -5970,7 +6098,7 @@
     "5.7.2",
     "7.12"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -5981,6 +6109,7 @@
    "feature": "O-KPI-06",
    "hld_ids": [
     "HLD-028",
+    "HLD-076",
     "HLD-073"
    ],
    "lld_ids": [
@@ -5996,6 +6125,7 @@
    ],
    "hld": [
     "5.7",
+    "7.10",
     "10.2"
    ],
    "lld": [
@@ -6019,6 +6149,7 @@
    "area": "O-KPI",
    "feature": "O-KPI-06",
    "hld_ids": [
+    "HLD-076",
     "HLD-073"
    ],
    "lld_ids": [
@@ -6027,6 +6158,7 @@
     "LLD-126"
    ],
    "hld": [
+    "7.10",
     "10.2"
    ],
    "lld": [
@@ -6035,8 +6167,8 @@
     "7.12"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -6081,9 +6213,7 @@
    "area": "O-AUDIT",
    "feature": "O-AUDIT-01",
    "hld_ids": [
-    "HLD-028",
-    "HLD-073",
-    "HLD-038"
+    "HLD-028"
    ],
    "lld_ids": [
     "LLD-022",
@@ -6094,9 +6224,7 @@
     "LLD-127"
    ],
    "hld": [
-    "5.7",
-    "10.2",
-    "H6"
+    "5.7"
    ],
    "lld": [
     "2.4",
@@ -6106,7 +6234,7 @@
     "4.32",
     "7.13"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -6229,6 +6357,7 @@
    "area": "O-AUDIT",
    "feature": "O-AUDIT-05",
    "hld_ids": [
+    "HLD-026",
     "HLD-028"
    ],
    "lld_ids": [
@@ -6244,6 +6373,7 @@
     "LLD-127"
    ],
    "hld": [
+    "5.5",
     "5.7"
    ],
    "lld": [
@@ -6307,6 +6437,7 @@
    "lld_ids": [
     "LLD-002",
     "LLD-128",
+    "LLD-141",
     "LLD-142"
    ],
    "hld": [
@@ -6316,11 +6447,12 @@
    "lld": [
     "1.1",
     "7.14",
+    "9.4",
     "10"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -6359,18 +6491,20 @@
     "HLD-073"
    ],
    "lld_ids": [
-    "LLD-128"
+    "LLD-128",
+    "LLD-141"
    ],
    "hld": [
     "9.4",
     "10.2"
    ],
    "lld": [
-    "7.14"
+    "7.14",
+    "9.4"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -6522,32 +6656,22 @@
    "area": "O-OPS",
    "feature": "O-OPS-04",
    "hld_ids": [
-    "HLD-010",
-    "HLD-013",
-    "HLD-019",
-    "HLD-030",
-    "HLD-073",
-    "HLD-038",
-    "HLD-057"
+    "HLD-030"
    ],
    "lld_ids": [
+    "LLD-095",
     "LLD-128"
    ],
    "hld": [
-    "3.4",
-    "4.1",
-    "4.7",
-    "5.9",
-    "10.2",
-    "H6",
-    "D7"
+    "5.9"
    ],
    "lld": [
+    "5.7",
     "7.14"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -6585,17 +6709,19 @@
     "HLD-061"
    ],
    "lld_ids": [
-    "LLD-128"
+    "LLD-128",
+    "LLD-141"
    ],
    "hld": [
     "8.2"
    ],
    "lld": [
-    "7.14"
+    "7.14",
+    "9.4"
    ],
    "hld_status": "covered",
-   "lld_status": "partial",
-   "status": "partial",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -6787,20 +6913,20 @@
    "area": "O-DATA",
    "feature": "O-DATA-02",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-031",
     "LLD-129"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "3.2.5",
     "7.15"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -6810,20 +6936,22 @@
    "area": "O-DATA",
    "feature": "O-DATA-02",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
+    "LLD-095",
     "LLD-129"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
+    "5.7",
     "7.15"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -6831,7 +6959,7 @@
    "area": "O-DATA",
    "feature": "O-DATA-03",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-022",
@@ -6840,7 +6968,7 @@
     "LLD-129"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "2.4",
@@ -6848,7 +6976,7 @@
     "4.29.6",
     "7.15"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -6858,22 +6986,22 @@
    "area": "O-DATA",
    "feature": "O-DATA-03",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-095",
     "LLD-129"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "5.7",
     "7.15"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -6929,8 +7057,7 @@
    "area": "O-DATA",
    "feature": "O-DATA-04",
    "hld_ids": [
-    "HLD-049",
-    "HLD-063"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-068",
@@ -6939,8 +7066,7 @@
     "LLD-129"
    ],
    "hld": [
-    "7.8",
-    "8.4"
+    "7.10"
    ],
    "lld": [
     "4.29",
@@ -6948,7 +7074,7 @@
     "6.8",
     "7.15"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -6991,20 +7117,22 @@
    "area": "O-DATA",
    "feature": "O-DATA-05",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
+    "LLD-095",
     "LLD-129"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
+    "5.7",
     "7.15"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -7012,20 +7140,20 @@
    "area": "O-DATA",
    "feature": "O-DATA-06",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-089",
     "LLD-129"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "5.1",
     "7.15"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7035,7 +7163,8 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-01",
    "hld_ids": [
-    "HLD-023"
+    "HLD-023",
+    "HLD-080"
    ],
    "lld_ids": [
     "LLD-008",
@@ -7046,7 +7175,8 @@
     "LLD-134"
    ],
    "hld": [
-    "5.2"
+    "5.2",
+    "7.14"
    ],
    "lld": [
     "2.3.1",
@@ -7066,24 +7196,22 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-01",
    "hld_ids": [
-    "HLD-005",
-    "HLD-023",
-    "HLD-039"
+    "HLD-080"
    ],
    "lld_ids": [
+    "LLD-103",
     "LLD-130"
    ],
    "hld": [
-    "2.3",
-    "5.2",
-    "H7"
+    "7.14"
    ],
    "lld": [
+    "5.8",
     "7.16"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -7091,20 +7219,22 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-02",
    "hld_ids": [
-    "HLD-074"
+    "HLD-080"
    ],
    "lld_ids": [
+    "LLD-103",
     "LLD-130"
    ],
    "hld": [
-    "11"
+    "7.14"
    ],
    "lld": [
+    "5.8",
     "7.16"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -7112,7 +7242,7 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-02",
    "hld_ids": [
-    "HLD-074"
+    "HLD-080"
    ],
    "lld_ids": [
     "LLD-037",
@@ -7120,14 +7250,14 @@
     "LLD-130"
    ],
    "hld": [
-    "11"
+    "7.14"
    ],
    "lld": [
     "4.0",
     "5.6",
     "7.16"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7137,6 +7267,7 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-02",
    "hld_ids": [
+    "HLD-080",
     "HLD-074"
    ],
    "lld_ids": [
@@ -7146,6 +7277,7 @@
     "LLD-130"
    ],
    "hld": [
+    "7.14",
     "11"
    ],
    "lld": [
@@ -7164,20 +7296,22 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-03",
    "hld_ids": [
-    "HLD-039"
+    "HLD-080"
    ],
    "lld_ids": [
+    "LLD-103",
     "LLD-130"
    ],
    "hld": [
-    "H7"
+    "7.14"
    ],
    "lld": [
+    "5.8",
     "7.16"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -7185,20 +7319,20 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-03",
    "hld_ids": [
-    "HLD-039"
+    "HLD-080"
    ],
    "lld_ids": [
     "LLD-022",
     "LLD-130"
    ],
    "hld": [
-    "H7"
+    "7.14"
    ],
    "lld": [
     "2.4",
     "7.16"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7231,7 +7365,7 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-04",
    "hld_ids": [
-    "HLD-005"
+    "HLD-080"
    ],
    "lld_ids": [
     "LLD-027",
@@ -7239,14 +7373,14 @@
     "LLD-130"
    ],
    "hld": [
-    "2.3"
+    "7.14"
    ],
    "lld": [
     "3.2.1",
     "5.8",
     "7.16"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7257,9 +7391,10 @@
    "feature": "O-IMPORT-05",
    "hld_ids": [
     "HLD-031",
+    "HLD-080",
     "HLD-073",
-    "HLD-059",
-    "HLD-053"
+    "HLD-053",
+    "HLD-059"
    ],
    "lld_ids": [
     "LLD-002",
@@ -7272,9 +7407,10 @@
    ],
    "hld": [
     "5.10",
+    "7.14",
     "10.2",
-    "D9",
-    "D3"
+    "D3",
+    "D9"
    ],
    "lld": [
     "1.1",
@@ -7295,11 +7431,8 @@
    "area": "O-IMPORT",
    "feature": "O-IMPORT-05",
    "hld_ids": [
-    "HLD-031",
-    "HLD-073",
-    "HLD-059",
-    "HLD-053",
-    "HLD-039"
+    "HLD-080",
+    "HLD-053"
    ],
    "lld_ids": [
     "LLD-069",
@@ -7307,18 +7440,15 @@
     "LLD-130"
    ],
    "hld": [
-    "5.10",
-    "10.2",
-    "D9",
-    "D3",
-    "H7"
+    "7.14",
+    "D3"
    ],
    "lld": [
     "4.29.0",
     "4.29.11",
     "7.16"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7384,9 +7514,9 @@
    "hld_ids": [
     "HLD-010",
     "HLD-046",
-    "HLD-056",
+    "HLD-054",
     "HLD-055",
-    "HLD-054"
+    "HLD-056"
    ],
    "lld_ids": [
     "LLD-034",
@@ -7398,9 +7528,9 @@
    "hld": [
     "3.4",
     "7.5",
-    "D6",
+    "D4",
     "D5",
-    "D4"
+    "D6"
    ],
    "lld": [
     "3.5",
@@ -7584,7 +7714,7 @@
    "area": "O-DND",
    "feature": "O-DND-01",
    "hld_ids": [
-    "HLD-039",
+    "HLD-080",
     "HLD-054"
    ],
    "lld_ids": [
@@ -7596,7 +7726,7 @@
     "LLD-136"
    ],
    "hld": [
-    "H7",
+    "7.14",
     "D4"
    ],
    "lld": [
@@ -7607,7 +7737,7 @@
     "7.17",
     "8.3"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7617,7 +7747,7 @@
    "area": "O-DND",
    "feature": "O-DND-01",
    "hld_ids": [
-    "HLD-039"
+    "HLD-080"
    ],
    "lld_ids": [
     "LLD-032",
@@ -7628,7 +7758,7 @@
     "LLD-136"
    ],
    "hld": [
-    "H7"
+    "7.14"
    ],
    "lld": [
     "3.3",
@@ -7638,7 +7768,7 @@
     "7.17",
     "8.3"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7869,8 +7999,8 @@
    "hld_ids": [
     "HLD-011",
     "HLD-031",
-    "HLD-059",
-    "HLD-039"
+    "HLD-039",
+    "HLD-059"
    ],
    "lld_ids": [
     "LLD-016",
@@ -7885,8 +8015,8 @@
    "hld": [
     "3.5",
     "5.10",
-    "D9",
-    "H7"
+    "H7",
+    "D9"
    ],
    "lld": [
     "2.3.9",
@@ -7908,6 +8038,7 @@
    "area": "O-USERS",
    "feature": "O-USERS-01",
    "hld_ids": [
+    "HLD-081",
     "HLD-064"
    ],
    "lld_ids": [
@@ -7915,6 +8046,7 @@
     "LLD-132"
    ],
    "hld": [
+    "7.15",
     "8.5"
    ],
    "lld": [
@@ -7931,24 +8063,20 @@
    "area": "O-USERS",
    "feature": "O-USERS-01",
    "hld_ids": [
-    "HLD-013",
-    "HLD-064",
-    "HLD-040"
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-017",
     "LLD-132"
    ],
    "hld": [
-    "4.1",
-    "8.5",
-    "H8"
+    "7.15"
    ],
    "lld": [
     "2.3.10",
     "7.18"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7958,7 +8086,7 @@
    "area": "O-USERS",
    "feature": "O-USERS-02",
    "hld_ids": [
-    "HLD-013"
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-006",
@@ -7966,14 +8094,14 @@
     "LLD-132"
    ],
    "hld": [
-    "4.1"
+    "7.15"
    ],
    "lld": [
     "2.2",
     "3.2.5",
     "7.18"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -7983,20 +8111,22 @@
    "area": "O-USERS",
    "feature": "O-USERS-02",
    "hld_ids": [
-    "HLD-013"
+    "HLD-081"
    ],
    "lld_ids": [
+    "LLD-103",
     "LLD-132"
    ],
    "hld": [
-    "4.1"
+    "7.15"
    ],
    "lld": [
+    "5.8",
     "7.18"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -8006,8 +8136,9 @@
    "hld_ids": [
     "HLD-010",
     "HLD-030",
-    "HLD-057",
-    "HLD-040"
+    "HLD-081",
+    "HLD-040",
+    "HLD-057"
    ],
    "lld_ids": [
     "LLD-017",
@@ -8020,8 +8151,9 @@
    "hld": [
     "3.4",
     "5.9",
-    "D7",
-    "H8"
+    "7.15",
+    "H8",
+    "D7"
    ],
    "lld": [
     "2.3.10",
@@ -8044,9 +8176,10 @@
     "HLD-009",
     "HLD-010",
     "HLD-030",
+    "HLD-081",
+    "HLD-040",
     "HLD-053",
-    "HLD-055",
-    "HLD-040"
+    "HLD-055"
    ],
    "lld_ids": [
     "LLD-034",
@@ -8057,9 +8190,10 @@
     "3.3",
     "3.4",
     "5.9",
+    "7.15",
+    "H8",
     "D3",
-    "D5",
-    "H8"
+    "D5"
    ],
    "lld": [
     "3.5",
@@ -8076,20 +8210,22 @@
    "area": "O-USERS",
    "feature": "O-USERS-04",
    "hld_ids": [
-    "HLD-040"
+    "HLD-081"
    ],
    "lld_ids": [
+    "LLD-103",
     "LLD-132"
    ],
    "hld": [
-    "H8"
+    "7.15"
    ],
    "lld": [
+    "5.8",
     "7.18"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -8097,20 +8233,22 @@
    "area": "O-USERS",
    "feature": "O-USERS-05",
    "hld_ids": [
-    "HLD-040"
+    "HLD-081"
    ],
    "lld_ids": [
+    "LLD-103",
     "LLD-132"
    ],
    "hld": [
-    "H8"
+    "7.15"
    ],
    "lld": [
+    "5.8",
     "7.18"
    ],
-   "hld_status": "partial",
-   "lld_status": "partial",
-   "status": "partial",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   },
   {
@@ -8119,6 +8257,7 @@
    "feature": "O-ATT-01",
    "hld_ids": [
     "HLD-027",
+    "HLD-081",
     "HLD-073"
    ],
    "lld_ids": [
@@ -8130,6 +8269,7 @@
    ],
    "hld": [
     "5.6",
+    "7.15",
     "10.2"
    ],
    "lld": [
@@ -8149,24 +8289,20 @@
    "area": "O-ATT",
    "feature": "O-ATT-01",
    "hld_ids": [
-    "HLD-027",
-    "HLD-073",
-    "HLD-040"
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-103",
     "LLD-132"
    ],
    "hld": [
-    "5.6",
-    "10.2",
-    "H8"
+    "7.15"
    ],
    "lld": [
     "5.8",
     "7.18"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -8176,7 +8312,7 @@
    "area": "O-ATT",
    "feature": "O-ATT-02",
    "hld_ids": [
-    "HLD-010"
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-031",
@@ -8184,14 +8320,14 @@
     "LLD-132"
    ],
    "hld": [
-    "3.4"
+    "7.15"
    ],
    "lld": [
     "3.2.5",
     "3.4",
     "7.18"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -8201,7 +8337,8 @@
    "area": "O-ATT",
    "feature": "O-ATT-02",
    "hld_ids": [
-    "HLD-010"
+    "HLD-010",
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-037",
@@ -8209,7 +8346,8 @@
     "LLD-132"
    ],
    "hld": [
-    "3.4"
+    "3.4",
+    "7.15"
    ],
    "lld": [
     "4.0",
@@ -8226,20 +8364,20 @@
    "area": "O-ATT",
    "feature": "O-ATT-03",
    "hld_ids": [
-    "HLD-040"
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-021",
     "LLD-132"
    ],
    "hld": [
-    "H8"
+    "7.15"
    ],
    "lld": [
     "2.3.14",
     "7.18"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -8249,14 +8387,16 @@
    "area": "O-ATT",
    "feature": "S-ATT-01",
    "hld_ids": [
-    "HLD-010"
+    "HLD-010",
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-031",
     "LLD-132"
    ],
    "hld": [
-    "3.4"
+    "3.4",
+    "7.15"
    ],
    "lld": [
     "3.2.5",
@@ -8272,7 +8412,8 @@
    "area": "O-ATT",
    "feature": "S-ATT-01",
    "hld_ids": [
-    "HLD-010"
+    "HLD-010",
+    "HLD-081"
    ],
    "lld_ids": [
     "LLD-031",
@@ -8281,7 +8422,8 @@
     "LLD-132"
    ],
    "hld": [
-    "3.4"
+    "3.4",
+    "7.15"
    ],
    "lld": [
     "3.2.5",
@@ -8299,7 +8441,7 @@
    "area": "O-DATA",
    "feature": "O-DATA-07",
    "hld_ids": [
-    "HLD-038"
+    "HLD-076"
    ],
    "lld_ids": [
     "LLD-069",
@@ -8308,7 +8450,7 @@
     "LLD-129"
    ],
    "hld": [
-    "H6"
+    "7.10"
    ],
    "lld": [
     "4.29.0",
@@ -8316,7 +8458,7 @@
     "5.7",
     "7.15"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -8329,8 +8471,6 @@
     "HLD-042"
    ],
    "lld_ids": [
-    "LLD-012",
-    "LLD-027",
     "LLD-043",
     "LLD-044",
     "LLD-106",
@@ -8340,14 +8480,12 @@
     "7.1"
    ],
    "lld": [
-    "2.3.5",
-    "3.2.1",
     "4.6",
     "4.7",
     "6.1",
     "7.4"
    ],
-   "hld_status": "partial",
+   "hld_status": "covered",
    "lld_status": "covered",
    "status": "covered",
    "code": null
@@ -8357,40 +8495,20 @@
    "area": "S-PIPE",
    "feature": "S-PIPE-15",
    "hld_ids": [
-    "HLD-043",
-    "HLD-044"
+    "HLD-042"
    ],
    "lld_ids": [
-    "LLD-034",
-    "LLD-042",
-    "LLD-044",
-    "LLD-045",
-    "LLD-087",
-    "LLD-106",
-    "LLD-107",
-    "LLD-108",
-    "LLD-118",
-    "LLD-135"
+    "LLD-045"
    ],
    "hld": [
-    "7.2",
-    "7.3"
+    "7.1"
    ],
    "lld": [
-    "3.5",
-    "4.5",
-    "4.7",
-    "4.8",
-    "4.34",
-    "6.1",
-    "6.2",
-    "6.3",
-    "7.4",
-    "8.2"
+    "4.8"
    ],
-   "hld_status": "partial",
-   "lld_status": "missing",
-   "status": "missing",
+   "hld_status": "covered",
+   "lld_status": "covered",
+   "status": "covered",
    "code": null
   }
  ],
@@ -8399,19 +8517,18 @@
    "id": "HLD-001",
    "kind": "HLD",
    "section": "1",
-   "heading": "1. How to read this document",
+   "heading": "1. How to read this document `HLD-001`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R1",
-    "S-PIPE-01.R1",
-    "S-PIPE-01.R2"
+    "S-PIPE-01.R1"
    ]
   },
   "HLD-002": {
    "id": "HLD-002",
    "kind": "HLD",
    "section": "2",
-   "heading": "2. Purpose and scope",
+   "heading": "2. Purpose and scope `HLD-002`",
    "container": true,
    "requirements": []
   },
@@ -8419,7 +8536,7 @@
    "id": "HLD-003",
    "kind": "HLD",
    "section": "2.1",
-   "heading": "2.1 Purpose",
+   "heading": "2.1 Purpose `HLD-003`",
    "container": false,
    "requirements": []
   },
@@ -8427,7 +8544,7 @@
    "id": "HLD-004",
    "kind": "HLD",
    "section": "2.2",
-   "heading": "2.2 In scope",
+   "heading": "2.2 In scope `HLD-004`",
    "container": false,
    "requirements": []
   },
@@ -8435,13 +8552,10 @@
    "id": "HLD-005",
    "kind": "HLD",
    "section": "2.3",
-   "heading": "2.3 Out of scope",
+   "heading": "2.3 Out of scope `HLD-005`",
    "container": false,
    "requirements": [
     "A-SHELL-06.R1",
-    "A-UI-08.R1",
-    "O-IMPORT-01.R2",
-    "O-IMPORT-04.R1",
     "S-DEAL-01.R2",
     "S-LEAD-15.R1",
     "S-LEAD-16.R1"
@@ -8451,7 +8565,7 @@
    "id": "HLD-006",
    "kind": "HLD",
    "section": "3",
-   "heading": "3. Users, roles and where access is enforced",
+   "heading": "3. Users, roles and where access is enforced `HLD-006`",
    "container": true,
    "requirements": []
   },
@@ -8459,16 +8573,13 @@
    "id": "HLD-007",
    "kind": "HLD",
    "section": "3.1",
-   "heading": "3.1 The four roles",
+   "heading": "3.1 The four roles `HLD-007`",
    "container": false,
    "requirements": [
     "A-AUTH-06.R1",
     "A-AUTH-06.R2",
     "A-AUTH-08.R1",
-    "O-PIPE-05.R1",
     "O-PIPE-05.R2",
-    "O-PIPE-05.R3",
-    "O-PIPE-05.R4",
     "O-PIPE-07.R3"
    ]
   },
@@ -8476,7 +8587,7 @@
    "id": "HLD-008",
    "kind": "HLD",
    "section": "3.2",
-   "heading": "3.2 The permission matrix is a database contract",
+   "heading": "3.2 The permission matrix is a database contract `HLD-008`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R1",
@@ -8490,9 +8601,9 @@
     "O-PIPE-07.R3",
     "S-DEAL-01.R2",
     "S-DEAL-02.R2",
+    "S-KNOW-03.R1",
     "S-LEAD-19.R1",
     "S-LEAD-19.R2",
-    "S-NOTIF-03.R3",
     "S-NOTIF-03.R5"
    ]
   },
@@ -8500,7 +8611,7 @@
    "id": "HLD-009",
    "kind": "HLD",
    "section": "3.3",
-   "heading": "3.3 The internal flag",
+   "heading": "3.3 The internal flag `HLD-009`",
    "container": false,
    "requirements": [
     "O-USERS-03.R2",
@@ -8511,22 +8622,17 @@
    "id": "HLD-010",
    "kind": "HLD",
    "section": "3.4",
-   "heading": "3.4 What the function-level check must cover",
+   "heading": "3.4 What the function-level check must cover `HLD-010`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R1",
-    "O-ATT-02.R1",
     "O-ATT-02.R2",
     "O-DIST-02.R2",
     "O-DIST-06.R1",
     "O-FREE-03.R1",
     "O-OPS-04.R1",
-    "O-OPS-04.R2",
     "O-PERF-02.R1",
-    "O-PIPE-05.R1",
     "O-PIPE-05.R2",
-    "O-PIPE-05.R3",
-    "O-PIPE-05.R4",
     "O-USERS-03.R1",
     "O-USERS-03.R2",
     "S-ATT-01.R1",
@@ -8534,10 +8640,8 @@
     "S-DEAL-01.R1",
     "S-DEAL-01.R2",
     "S-LABEL-03.R1",
-    "S-LABEL-03.R2",
     "S-LEAD-10.R1",
     "S-PIPE-01.R1",
-    "S-PIPE-01.R2",
     "S-PIPE-01.R4",
     "S-PIPE-03.R3",
     "S-PIPE-17.R1",
@@ -8549,7 +8653,7 @@
    "id": "HLD-011",
    "kind": "HLD",
    "section": "3.5",
-   "heading": "3.5 The freelancer is not a role",
+   "heading": "3.5 The freelancer is not a role `HLD-011`",
    "container": false,
    "requirements": [
     "O-FREE-01.R1",
@@ -8562,7 +8666,7 @@
    "id": "HLD-012",
    "kind": "HLD",
    "section": "4",
-   "heading": "4. Architecture",
+   "heading": "4. Architecture `HLD-012`",
    "container": true,
    "requirements": []
   },
@@ -8570,23 +8674,13 @@
    "id": "HLD-013",
    "kind": "HLD",
    "section": "4.1",
-   "heading": "4.1 Components",
+   "heading": "4.1 Components `HLD-013`",
    "container": false,
    "requirements": [
-    "A-AUTH-01.R2",
     "A-AUTH-08.R1",
     "A-SHELL-07.R1",
     "O-OPS-04.R1",
-    "O-OPS-04.R2",
-    "O-PIPE-05.R1",
     "O-PIPE-05.R2",
-    "O-PIPE-05.R3",
-    "O-PIPE-05.R4",
-    "O-USERS-01.R2",
-    "O-USERS-02.R1",
-    "O-USERS-02.R2",
-    "S-LABEL-03.R2",
-    "S-LEAD-12.R1",
     "S-LEAD-12.R2",
     "S-NOTIF-04.R1",
     "S-PIPE-22.R1",
@@ -8597,7 +8691,7 @@
    "id": "HLD-014",
    "kind": "HLD",
    "section": "4.2",
-   "heading": "4.2 How one call travels",
+   "heading": "4.2 How one call travels `HLD-014`",
    "container": false,
    "requirements": []
   },
@@ -8605,7 +8699,7 @@
    "id": "HLD-015",
    "kind": "HLD",
    "section": "4.3",
-   "heading": "4.3 Direct reads, function writes",
+   "heading": "4.3 Direct reads, function writes `HLD-015`",
    "container": false,
    "requirements": [
     "O-PERF-02.R1",
@@ -8616,25 +8710,27 @@
    "id": "HLD-016",
    "kind": "HLD",
    "section": "4.4",
-   "heading": "4.4 Identity and the shell",
+   "heading": "4.4 Identity and the shell `HLD-016`",
    "container": false,
    "requirements": [
     "A-AUTH-01.R1",
     "A-AUTH-01.R2",
     "A-AUTH-02.R1",
     "A-AUTH-02.R2",
+    "A-AUTH-03.R1",
     "A-AUTH-04.R1",
     "A-AUTH-04.R2",
     "A-AUTH-05.R1",
     "A-AUTH-07.R1",
-    "A-AUTH-07.R2"
+    "A-AUTH-07.R2",
+    "A-SHELL-02.R2"
    ]
   },
   "HLD-017": {
    "id": "HLD-017",
    "kind": "HLD",
    "section": "4.5",
-   "heading": "4.5 The service worker and the build stamp",
+   "heading": "4.5 The service worker and the build stamp `HLD-017`",
    "container": false,
    "requirements": [
     "A-SHELL-06.R1",
@@ -8645,11 +8741,11 @@
    "id": "HLD-018",
    "kind": "HLD",
    "section": "4.6",
-   "heading": "4.6 Push notifications",
+   "heading": "4.6 Push notifications `HLD-018`",
    "container": false,
    "requirements": [
-    "S-NOTIF-03.R3",
     "S-NOTIF-03.R5",
+    "S-NOTIF-04.R1",
     "S-NOTIF-04.R2",
     "S-NOTIF-05.R1",
     "S-NOTIF-05.R2"
@@ -8659,13 +8755,12 @@
    "id": "HLD-019",
    "kind": "HLD",
    "section": "4.7",
-   "heading": "4.7 Scheduled jobs",
+   "heading": "4.7 Scheduled jobs `HLD-019`",
    "container": false,
    "requirements": [
     "O-OPS-01.R1",
     "O-OPS-01.R3",
     "O-OPS-04.R1",
-    "O-OPS-04.R2",
     "S-NOTIF-04.R1",
     "S-PIPE-20.R4",
     "S-PIPE-22.R1"
@@ -8675,7 +8770,7 @@
    "id": "HLD-020",
    "kind": "HLD",
    "section": "4.8",
-   "heading": "4.8 The clock",
+   "heading": "4.8 The clock `HLD-020`",
    "container": false,
    "requirements": [
     "A-SHELL-10.R1"
@@ -8685,7 +8780,7 @@
    "id": "HLD-021",
    "kind": "HLD",
    "section": "5",
-   "heading": "5. Data model at entity level",
+   "heading": "5. Data model at entity level `HLD-021`",
    "container": true,
    "requirements": []
   },
@@ -8693,7 +8788,7 @@
    "id": "HLD-022",
    "kind": "HLD",
    "section": "5.1",
-   "heading": "5.1 Conventions",
+   "heading": "5.1 Conventions `HLD-022`",
    "container": false,
    "requirements": []
   },
@@ -8701,19 +8796,20 @@
    "id": "HLD-023",
    "kind": "HLD",
    "section": "5.2",
-   "heading": "5.2 The lead and what hangs off it (`H2`, `H7`)",
+   "heading": "5.2 The lead and what hangs off it (`H2`, `H7`) `HLD-023`",
    "container": false,
    "requirements": [
     "O-FREE-02.R1",
     "O-IMPORT-01.R1",
-    "O-IMPORT-01.R2",
     "S-DEAL-01.R1",
     "S-DEAL-01.R2",
-    "S-LEAD-05.R2",
     "S-LEAD-05.R3",
+    "S-LEAD-11.R2",
+    "S-LEAD-12.R1",
     "S-LEAD-13.R1",
-    "S-LEAD-13.R2",
     "S-LEAD-13.R3",
+    "S-LEAD-18.R1",
+    "S-LEAD-18.R2",
     "S-PIPE-06.R3",
     "S-PIPE-14.R3",
     "S-PIPE-17.R2",
@@ -8726,13 +8822,14 @@
    "id": "HLD-024",
    "kind": "HLD",
    "section": "5.3",
-   "heading": "5.3 Labels, lists and routing (`H5`, `H7`)",
+   "heading": "5.3 Labels, lists and routing (`H5`, `H7`) `HLD-024`",
    "container": false,
    "requirements": [
-    "O-PIPE-05.R1",
     "O-PIPE-05.R2",
-    "O-PIPE-05.R3",
-    "O-PIPE-05.R4",
+    "S-LABEL-01.R1",
+    "S-LABEL-01.R2",
+    "S-LABEL-01.R3",
+    "S-LABEL-02.R1",
     "S-LABEL-03.R1",
     "S-LABEL-03.R2"
    ]
@@ -8741,7 +8838,7 @@
    "id": "HLD-025",
    "kind": "HLD",
    "section": "5.4",
-   "heading": "5.4 Resale and requests (`H4`)",
+   "heading": "5.4 Resale and requests (`H4`) `HLD-025`",
    "container": false,
    "requirements": [
     "S-RESALE-02.R3",
@@ -8752,9 +8849,10 @@
    "id": "HLD-026",
    "kind": "HLD",
    "section": "5.5",
-   "heading": "5.5 Notifications (`H3`)",
+   "heading": "5.5 Notifications (`H3`) `HLD-026`",
    "container": false,
    "requirements": [
+    "O-AUDIT-05.R1",
     "O-OPS-03.R1",
     "S-NOTIF-03.R1",
     "S-NOTIF-03.R3",
@@ -8765,19 +8863,19 @@
    "id": "HLD-027",
    "kind": "HLD",
    "section": "5.6",
-   "heading": "5.6 People, attendance and settings (`H8`, `H6`)",
+   "heading": "5.6 People, attendance and settings (`H8`, `H6`) `HLD-027`",
    "container": false,
    "requirements": [
     "O-ATT-01.R1",
-    "O-ATT-01.R2",
-    "O-OPS-03.R1"
+    "O-OPS-03.R1",
+    "S-NOTIF-03.R5"
    ]
   },
   "HLD-028": {
    "id": "HLD-028",
    "kind": "HLD",
    "section": "5.7",
-   "heading": "5.7 Reporting, audit and saved views (`H6`, `H5`)",
+   "heading": "5.7 Reporting, audit and saved views (`H6`, `H5`) `HLD-028`",
    "container": false,
    "requirements": [
     "O-AUDIT-01.R1",
@@ -8793,12 +8891,9 @@
    "id": "HLD-029",
    "kind": "HLD",
    "section": "5.8",
-   "heading": "5.8 Pools and campaigns are views, not tables",
+   "heading": "5.8 Pools and campaigns are views, not tables `HLD-029`",
    "container": false,
    "requirements": [
-    "O-PIPE-05.R1",
-    "O-PIPE-05.R3",
-    "O-PIPE-05.R4",
     "S-PIPE-22.R1"
    ]
   },
@@ -8806,7 +8901,7 @@
    "id": "HLD-030",
    "kind": "HLD",
    "section": "5.9",
-   "heading": "5.9 Deletion and retention",
+   "heading": "5.9 Deletion and retention `HLD-030`",
    "container": false,
    "requirements": [
     "O-OPS-04.R1",
@@ -8820,7 +8915,7 @@
    "id": "HLD-031",
    "kind": "HLD",
    "section": "5.10",
-   "heading": "5.10 Freelancers (`H7`)",
+   "heading": "5.10 Freelancers (`H7`) `HLD-031`",
    "container": false,
    "requirements": [
     "O-FREE-01.R1",
@@ -8830,15 +8925,29 @@
     "O-FREE-05.R1",
     "O-FREE-06.R1",
     "O-IMPORT-05.R1",
-    "O-IMPORT-05.R2",
     "O-KPI-02.R1"
+   ]
+  },
+  "HLD-082": {
+   "id": "HLD-082",
+   "kind": "HLD",
+   "section": "5.11",
+   "heading": "5.11 Knowledge and the ROI calculator `HLD-082`",
+   "container": false,
+   "requirements": [
+    "S-KNOW-01.R1",
+    "S-KNOW-01.R2",
+    "S-KNOW-02.R1",
+    "S-KNOW-03.R1",
+    "S-TOOLS-01.R1",
+    "S-TOOLS-01.R2"
    ]
   },
   "HLD-032": {
    "id": "HLD-032",
    "kind": "HLD",
    "section": "6",
-   "heading": "6. Module map",
+   "heading": "6. Module map `HLD-032`",
    "container": true,
    "requirements": []
   },
@@ -8846,57 +8955,34 @@
    "id": "HLD-033",
    "kind": "HLD",
    "section": "H1",
-   "heading": "H1 Access and the shell (35 requirements, areas `A-AUTH`, `A-SHELL`, `A-UI`)",
+   "heading": "H1 Access and the shell (35 requirements, areas `A-AUTH`, `A-SHELL`, `A-UI`) `HLD-033`",
    "container": false,
    "requirements": [
-    "A-AUTH-01.R2",
-    "A-AUTH-03.R1",
     "A-AUTH-04.R1",
     "A-SHELL-01.R1",
     "A-SHELL-01.R2",
+    "A-SHELL-02.R1",
+    "A-SHELL-02.R2",
     "A-SHELL-03.R1",
     "A-SHELL-04.R1",
     "A-SHELL-04.R2",
+    "A-SHELL-05.R1",
     "A-SHELL-08.R1",
-    "A-SHELL-09.R1",
-    "A-UI-05.R1",
-    "A-UI-06.R1",
-    "A-UI-08.R1"
+    "A-UI-06.R1"
    ]
   },
   "HLD-034": {
    "id": "HLD-034",
    "kind": "HLD",
    "section": "H2",
-   "heading": "H2 Working the pipeline (87 requirements, areas `S-PIPE`, `S-LEAD`, `S-DEAL`)",
+   "heading": "H2 Working the pipeline (87 requirements, areas `S-PIPE`, `S-LEAD`, `S-DEAL`) `HLD-034`",
    "container": false,
    "requirements": [
     "A-UI-01.R1",
     "A-UI-02.R1",
     "A-UI-03.R1",
     "A-UI-04.R1",
-    "S-LEAD-01.R1",
-    "S-LEAD-03.R1",
-    "S-LEAD-06.R1",
-    "S-LEAD-08.R1",
-    "S-LEAD-11.R1",
-    "S-LEAD-11.R2",
-    "S-LEAD-14.R1",
-    "S-LEAD-14.R2",
-    "S-LEAD-18.R1",
-    "S-LEAD-18.R2",
     "S-LEAD-20.R1",
-    "S-PIPE-01.R2",
-    "S-PIPE-05.R1",
-    "S-PIPE-05.R2",
-    "S-PIPE-05.R3",
-    "S-PIPE-05.R4",
-    "S-PIPE-07.R1",
-    "S-PIPE-08.R1",
-    "S-PIPE-09.R1",
-    "S-PIPE-10.R1",
-    "S-PIPE-10.R2",
-    "S-PIPE-12.R1",
     "S-PIPE-18.R1",
     "S-PIPE-18.R2",
     "S-PIPE-19.R1"
@@ -8906,16 +8992,10 @@
    "id": "HLD-035",
    "kind": "HLD",
    "section": "H3",
-   "heading": "H3 Calendar and notifications (18 requirements, areas `S-CAL`, `S-NOTIF`)",
+   "heading": "H3 Calendar and notifications (18 requirements, areas `S-CAL`, `S-NOTIF`) `HLD-035`",
    "container": false,
    "requirements": [
-    "S-CAL-01.R1",
-    "S-CAL-01.R2",
-    "S-CAL-02.R1",
-    "S-CAL-03.R1",
-    "S-CAL-04.R1",
-    "S-CAL-05.R1",
-    "S-NOTIF-01.R2",
+    "S-NOTIF-03.R3",
     "S-NOTIF-05.R2"
    ]
   },
@@ -8923,120 +9003,66 @@
    "id": "HLD-036",
    "kind": "HLD",
    "section": "H4",
-   "heading": "H4 Resale and team coordination (17 requirements, areas `S-RESALE`, `S-REQ`, `S-BCAST`)",
+   "heading": "H4 Resale and team coordination (17 requirements, areas `S-RESALE`, `S-REQ`, `S-BCAST`) `HLD-036`",
    "container": false,
    "requirements": [
-    "S-BCAST-01.R1",
-    "S-BCAST-01.R2",
-    "S-BCAST-02.R1",
-    "S-BCAST-03.R1",
     "S-REQ-02.R1",
-    "S-REQ-03.R1",
-    "S-RESALE-01.R1",
-    "S-RESALE-01.R2",
     "S-RESALE-02.R1",
-    "S-RESALE-03.R1",
-    "S-RESALE-04.R1",
-    "S-RESALE-05.R1"
+    "S-RESALE-03.R1"
    ]
   },
   "HLD-037": {
    "id": "HLD-037",
    "kind": "HLD",
    "section": "H5",
-   "heading": "H5 Labels, knowledge and tools (12 requirements, areas `S-LABEL`, `S-KNOW`, `S-TOOLS`)",
+   "heading": "H5 Labels, knowledge and tools (12 requirements, areas `S-LABEL`, `S-KNOW`, `S-TOOLS`) `HLD-037`",
    "container": false,
    "requirements": [
-    "O-PIPE-05.R1",
     "O-PIPE-05.R2",
-    "O-PIPE-05.R3",
-    "O-PIPE-05.R4",
-    "S-KNOW-01.R1",
-    "S-KNOW-01.R2",
-    "S-KNOW-02.R1",
-    "S-KNOW-03.R1",
-    "S-LABEL-01.R1",
-    "S-LABEL-01.R2",
     "S-LABEL-01.R3",
-    "S-LABEL-02.R1",
     "S-LABEL-03.R1",
-    "S-LABEL-03.R2",
-    "S-TOOLS-01.R1",
-    "S-TOOLS-01.R2"
+    "S-LABEL-03.R2"
    ]
   },
   "HLD-038": {
    "id": "HLD-038",
    "kind": "HLD",
    "section": "H6",
-   "heading": "H6 Management views and reporting (61 requirements, areas `O-PIPE`, `O-OVER`, `O-KPI`, `O-DATA`, `O-AUDIT`, `O-OPS`, `O-PERF`)",
+   "heading": "H6 Management views and reporting (61 requirements, areas `O-PIPE`, `O-OVER`, `O-KPI`, `O-DATA`, `O-AUDIT`, `O-OPS`, `O-PERF`) `HLD-038`",
    "container": false,
    "requirements": [
-    "O-AUDIT-01.R2",
-    "O-DATA-02.R1",
-    "O-DATA-02.R2",
-    "O-DATA-03.R1",
-    "O-DATA-03.R2",
-    "O-DATA-05.R1",
-    "O-DATA-06.R1",
-    "O-DATA-07.R1",
-    "O-KPI-01.R3",
-    "O-KPI-05.R1",
-    "O-KPI-05.R2",
-    "O-KPI-05.R3",
-    "O-OPS-04.R2",
-    "O-OVER-01.R1",
-    "O-OVER-01.R2",
-    "O-OVER-01.R3",
-    "O-OVER-01.R4",
-    "O-OVER-03.R1",
-    "O-PIPE-01.R1",
-    "O-PIPE-02.R1",
-    "O-PIPE-03.R1",
-    "O-PIPE-04.R1",
-    "O-PIPE-06.R1"
+    "O-KPI-01.R3"
    ]
   },
   "HLD-039": {
    "id": "HLD-039",
    "kind": "HLD",
    "section": "H7",
-   "heading": "H7 Lead intake and distribution (27 requirements, areas `O-IMPORT`, `O-DIST`, `O-DND`, `O-FREE`)",
+   "heading": "H7 Lead intake and distribution (27 requirements, areas `O-IMPORT`, `O-DIST`, `O-DND`, `O-FREE`) `HLD-039`",
    "container": false,
    "requirements": [
     "O-DIST-06.R1",
-    "O-DND-01.R1",
-    "O-DND-01.R2",
     "O-FREE-01.R1",
     "O-FREE-06.R1",
-    "O-IMPORT-01.R2",
-    "O-IMPORT-03.R1",
-    "O-IMPORT-03.R2",
-    "O-IMPORT-03.R5",
-    "O-IMPORT-05.R2"
+    "O-IMPORT-03.R5"
    ]
   },
   "HLD-040": {
    "id": "HLD-040",
    "kind": "HLD",
    "section": "H8",
-   "heading": "H8 People and attendance (15 requirements, areas `O-USERS`, `O-ATT`)",
+   "heading": "H8 People and attendance (15 requirements, areas `O-USERS`, `O-ATT`) `HLD-040`",
    "container": false,
    "requirements": [
-    "O-ATT-01.R2",
-    "O-ATT-03.R1",
-    "O-USERS-01.R2",
     "O-USERS-03.R1",
-    "O-USERS-03.R2",
-    "O-USERS-04.R1",
-    "O-USERS-05.R1"
+    "O-USERS-03.R2"
    ]
   },
   "HLD-041": {
    "id": "HLD-041",
    "kind": "HLD",
    "section": "7",
-   "heading": "7. Core flows",
+   "heading": "7. Core flows `HLD-041`",
    "container": true,
    "requirements": []
   },
@@ -9044,14 +9070,13 @@
    "id": "HLD-042",
    "kind": "HLD",
    "section": "7.1",
-   "heading": "7.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`)",
+   "heading": "7.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`) `HLD-042`",
    "container": false,
    "requirements": [
     "O-DIST-06.R1",
     "O-PERF-02.R1",
-    "S-LEAD-13.R1",
-    "S-LEAD-13.R2",
     "S-LEAD-13.R3",
+    "S-LEAD-14.R2",
     "S-PIPE-01.R1",
     "S-PIPE-01.R2",
     "S-PIPE-01.R3",
@@ -9062,9 +9087,13 @@
     "S-PIPE-03.R3",
     "S-PIPE-04.R1",
     "S-PIPE-04.R2",
+    "S-PIPE-15.R1",
+    "S-PIPE-15.R4",
     "S-PIPE-16.R1",
+    "S-PIPE-16.R2",
     "S-PIPE-17.R1",
     "S-PIPE-17.R2",
+    "S-PIPE-18.R2",
     "S-PIPE-19.R1"
    ]
   },
@@ -9072,7 +9101,7 @@
    "id": "HLD-043",
    "kind": "HLD",
    "section": "7.2",
-   "heading": "7.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01`, `S-LEAD-02` to `S-LEAD-09`, `D4`, `D8`)",
+   "heading": "7.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01`, `S-LEAD-02` to `S-LEAD-09`, `D4`, `D8`) `HLD-043`",
    "container": false,
    "requirements": [
     "A-UI-02.R1",
@@ -9080,12 +9109,16 @@
     "O-FREE-02.R1",
     "S-LEAD-01.R1",
     "S-LEAD-02.R1",
+    "S-LEAD-04.R1",
     "S-LEAD-05.R1",
     "S-LEAD-05.R2",
     "S-LEAD-05.R3",
+    "S-LEAD-06.R1",
     "S-LEAD-09.R1",
     "S-LEAD-10.R1",
     "S-LEAD-10.R2",
+    "S-LEAD-14.R1",
+    "S-LEAD-14.R2",
     "S-LEAD-15.R1",
     "S-LEAD-15.R3",
     "S-LEAD-16.R1",
@@ -9093,10 +9126,14 @@
     "S-PIPE-06.R1",
     "S-PIPE-06.R2",
     "S-PIPE-06.R3",
+    "S-PIPE-14.R1",
+    "S-PIPE-14.R2",
     "S-PIPE-14.R3",
     "S-PIPE-15.R1",
     "S-PIPE-15.R2",
-    "S-PIPE-15.R4",
+    "S-PIPE-18.R1",
+    "S-PIPE-18.R2",
+    "S-PIPE-22.R1",
     "S-PIPE-22.R2"
    ]
   },
@@ -9104,10 +9141,9 @@
    "id": "HLD-044",
    "kind": "HLD",
    "section": "7.3",
-   "heading": "7.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`)",
+   "heading": "7.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`) `HLD-044`",
    "container": false,
    "requirements": [
-    "S-LEAD-04.R1",
     "S-LEAD-04.R2",
     "S-NOTIF-05.R1",
     "S-NOTIF-05.R2",
@@ -9116,7 +9152,6 @@
     "S-PIPE-11.R3",
     "S-PIPE-15.R1",
     "S-PIPE-15.R3",
-    "S-PIPE-15.R4",
     "S-PIPE-22.R1",
     "S-PIPE-22.R3"
    ]
@@ -9125,7 +9160,7 @@
    "id": "HLD-045",
    "kind": "HLD",
    "section": "7.4",
-   "heading": "7.4 Meeting commitment, held, sale (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `M5`, `M8`, `Q2`, `D9`)",
+   "heading": "7.4 Meeting commitment, held, sale (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `M5`, `M8`, `Q2`, `D9`) `HLD-045`",
    "container": false,
    "requirements": [
     "O-FREE-03.R1",
@@ -9137,7 +9172,6 @@
     "S-DEAL-02.R1",
     "S-DEAL-02.R2",
     "S-LEAD-05.R1",
-    "S-LEAD-05.R2",
     "S-LEAD-17.R1",
     "S-LEAD-17.R2",
     "S-PIPE-13.R1"
@@ -9147,7 +9181,7 @@
    "id": "HLD-046",
    "kind": "HLD",
    "section": "7.5",
-   "heading": "7.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`)",
+   "heading": "7.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`) `HLD-046`",
    "container": false,
    "requirements": [
     "O-AUDIT-04.R1",
@@ -9168,7 +9202,7 @@
    "id": "HLD-047",
    "kind": "HLD",
    "section": "7.6",
-   "heading": "7.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`)",
+   "heading": "7.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`) `HLD-047`",
    "container": false,
    "requirements": [
     "S-LEAD-07.R1",
@@ -9184,7 +9218,7 @@
    "id": "HLD-048",
    "kind": "HLD",
    "section": "7.7",
-   "heading": "7.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`)",
+   "heading": "7.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`) `HLD-048`",
    "container": false,
    "requirements": [
     "S-NOTIF-01.R1",
@@ -9192,7 +9226,6 @@
     "S-NOTIF-02.R1",
     "S-NOTIF-03.R1",
     "S-NOTIF-03.R2",
-    "S-NOTIF-03.R3",
     "S-NOTIF-03.R5",
     "S-NOTIF-04.R1",
     "S-NOTIF-04.R2"
@@ -9202,27 +9235,180 @@
    "id": "HLD-049",
    "kind": "HLD",
    "section": "7.8",
-   "heading": "7.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`)",
+   "heading": "7.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`) `HLD-049`",
    "container": false,
    "requirements": [
     "O-AUDIT-03.R1",
     "O-DATA-01.R1",
     "O-DATA-01.R2",
     "O-DATA-04.R1",
-    "O-DATA-04.R3",
     "O-DATA-04.R4",
     "O-KPI-01.R1",
     "O-KPI-01.R3",
     "O-KPI-02.R2",
-    "O-KPI-03.R1",
-    "O-KPI-03.R2"
+    "O-KPI-03.R1"
+   ]
+  },
+  "HLD-075": {
+   "id": "HLD-075",
+   "kind": "HLD",
+   "section": "7.9",
+   "heading": "7.9 Manager pipeline reads `HLD-075`",
+   "container": false,
+   "requirements": [
+    "O-PIPE-01.R1",
+    "O-PIPE-02.R1",
+    "O-PIPE-03.R1",
+    "O-PIPE-04.R1",
+    "O-PIPE-05.R1",
+    "O-PIPE-05.R3",
+    "O-PIPE-05.R4",
+    "O-PIPE-06.R1"
+   ]
+  },
+  "HLD-076": {
+   "id": "HLD-076",
+   "kind": "HLD",
+   "section": "7.10",
+   "heading": "7.10 The management screens' rules `HLD-076`",
+   "container": false,
+   "requirements": [
+    "O-DATA-02.R1",
+    "O-DATA-02.R2",
+    "O-DATA-03.R1",
+    "O-DATA-03.R2",
+    "O-DATA-04.R3",
+    "O-DATA-05.R1",
+    "O-DATA-06.R1",
+    "O-DATA-07.R1",
+    "O-KPI-02.R1",
+    "O-KPI-03.R2",
+    "O-KPI-05.R1",
+    "O-KPI-05.R2",
+    "O-KPI-05.R3",
+    "O-KPI-06.R1",
+    "O-KPI-06.R2",
+    "O-OVER-01.R1",
+    "O-OVER-01.R2",
+    "O-OVER-01.R3",
+    "O-OVER-01.R4",
+    "O-OVER-03.R1"
+   ]
+  },
+  "HLD-077": {
+   "id": "HLD-077",
+   "kind": "HLD",
+   "section": "7.11",
+   "heading": "7.11 The calendar and the day list (`S-CAL-01` to `S-CAL-06`) `HLD-077`",
+   "container": false,
+   "requirements": [
+    "A-SHELL-10.R1",
+    "S-CAL-01.R1",
+    "S-CAL-01.R2",
+    "S-CAL-02.R1",
+    "S-CAL-03.R1",
+    "S-CAL-04.R1",
+    "S-CAL-05.R1",
+    "S-CAL-06.R1",
+    "S-LEAD-17.R2"
+   ]
+  },
+  "HLD-078": {
+   "id": "HLD-078",
+   "kind": "HLD",
+   "section": "7.12",
+   "heading": "7.12 Resale, requests and broadcasts `HLD-078`",
+   "container": false,
+   "requirements": [
+    "S-BCAST-01.R1",
+    "S-BCAST-01.R2",
+    "S-BCAST-02.R1",
+    "S-BCAST-03.R1",
+    "S-REQ-01.R1",
+    "S-REQ-02.R1",
+    "S-REQ-02.R2",
+    "S-REQ-03.R1",
+    "S-RESALE-01.R1",
+    "S-RESALE-01.R2",
+    "S-RESALE-02.R1",
+    "S-RESALE-02.R2",
+    "S-RESALE-02.R3",
+    "S-RESALE-04.R1",
+    "S-RESALE-05.R1"
+   ]
+  },
+  "HLD-079": {
+   "id": "HLD-079",
+   "kind": "HLD",
+   "section": "7.13",
+   "heading": "7.13 The seller's lists and their tabs `HLD-079`",
+   "container": false,
+   "requirements": [
+    "A-UI-08.R1",
+    "S-PIPE-05.R1",
+    "S-PIPE-05.R2",
+    "S-PIPE-05.R3",
+    "S-PIPE-05.R4",
+    "S-PIPE-07.R1",
+    "S-PIPE-08.R1",
+    "S-PIPE-09.R1",
+    "S-PIPE-10.R1",
+    "S-PIPE-10.R2",
+    "S-PIPE-12.R1",
+    "S-PIPE-19.R1",
+    "S-PIPE-19.R2"
+   ]
+  },
+  "HLD-080": {
+   "id": "HLD-080",
+   "kind": "HLD",
+   "section": "7.14",
+   "heading": "7.14 Intake and the blocks list `HLD-080`",
+   "container": false,
+   "requirements": [
+    "O-DND-01.R1",
+    "O-DND-01.R2",
+    "O-IMPORT-01.R1",
+    "O-IMPORT-01.R2",
+    "O-IMPORT-02.R1",
+    "O-IMPORT-02.R2",
+    "O-IMPORT-02.R3",
+    "O-IMPORT-03.R1",
+    "O-IMPORT-03.R2",
+    "O-IMPORT-04.R1",
+    "O-IMPORT-05.R1",
+    "O-IMPORT-05.R2"
+   ]
+  },
+  "HLD-081": {
+   "id": "HLD-081",
+   "kind": "HLD",
+   "section": "7.15",
+   "heading": "7.15 People: accounts, the org chart and the working day `HLD-081`",
+   "container": false,
+   "requirements": [
+    "O-ATT-01.R1",
+    "O-ATT-01.R2",
+    "O-ATT-02.R1",
+    "O-ATT-02.R2",
+    "O-ATT-03.R1",
+    "O-USERS-01.R1",
+    "O-USERS-01.R2",
+    "O-USERS-02.R1",
+    "O-USERS-02.R2",
+    "O-USERS-03.R1",
+    "O-USERS-03.R2",
+    "O-USERS-04.R1",
+    "O-USERS-05.R1",
+    "S-ATT-01.R1",
+    "S-ATT-01.R2"
    ]
   },
   "HLD-050": {
    "id": "HLD-050",
    "kind": "HLD",
    "section": "8",
-   "heading": "8. Cross-cutting design constraints",
+   "heading": "8. Cross-cutting design constraints `HLD-050`",
    "container": true,
    "requirements": []
   },
@@ -9230,7 +9416,7 @@
    "id": "HLD-051",
    "kind": "HLD",
    "section": "D1",
-   "heading": "D1 The cooling period",
+   "heading": "D1 The cooling period `HLD-051`",
    "container": false,
    "requirements": [
     "S-PIPE-01.R1",
@@ -9244,9 +9430,10 @@
    "id": "HLD-052",
    "kind": "HLD",
    "section": "D2",
-   "heading": "D2 Attempts, the cap and the inactivity counter",
+   "heading": "D2 Attempts, the cap and the inactivity counter `HLD-052`",
    "container": false,
    "requirements": [
+    "S-LEAD-13.R2",
     "S-PIPE-06.R2",
     "S-PIPE-17.R1",
     "S-PIPE-17.R2",
@@ -9258,7 +9445,7 @@
    "id": "HLD-053",
    "kind": "HLD",
    "section": "D3",
-   "heading": "D3 Source attribution",
+   "heading": "D3 Source attribution `HLD-053`",
    "container": false,
    "requirements": [
     "O-DIST-03.R1",
@@ -9271,8 +9458,6 @@
     "S-PIPE-14.R1",
     "S-PIPE-14.R3",
     "S-PIPE-21.R1",
-    "S-PIPE-21.R2",
-    "S-PIPE-21.R3",
     "S-PIPE-22.R1",
     "S-PIPE-22.R2",
     "S-PIPE-22.R3"
@@ -9282,12 +9467,13 @@
    "id": "HLD-054",
    "kind": "HLD",
    "section": "D4",
-   "heading": "D4 Final states",
+   "heading": "D4 Final states `HLD-054`",
    "container": false,
    "requirements": [
     "O-DIST-02.R2",
     "O-DND-01.R1",
     "S-LEAD-03.R1",
+    "S-LEAD-08.R1",
     "S-LEAD-09.R1",
     "S-LEAD-20.R1",
     "S-LEAD-21.R1",
@@ -9299,7 +9485,7 @@
    "id": "HLD-055",
    "kind": "HLD",
    "section": "D5",
-   "heading": "D5 Assignment of a lead to a seller",
+   "heading": "D5 Assignment of a lead to a seller `HLD-055`",
    "container": false,
    "requirements": [
     "O-DIST-02.R2",
@@ -9320,7 +9506,7 @@
    "id": "HLD-056",
    "kind": "HLD",
    "section": "D6",
-   "heading": "D6 The lead and its resale unit",
+   "heading": "D6 The lead and its resale unit `HLD-056`",
    "container": false,
    "requirements": [
     "O-DIST-02.R2",
@@ -9332,14 +9518,13 @@
    "id": "HLD-057",
    "kind": "HLD",
    "section": "D7",
-   "heading": "D7 Retention per data type",
+   "heading": "D7 Retention per data type `HLD-057`",
    "container": false,
    "requirements": [
     "A-SHELL-09.R1",
     "O-AUDIT-01.R1",
     "O-OPS-01.R3",
     "O-OPS-04.R1",
-    "O-OPS-04.R2",
     "O-OPS-04.R3",
     "O-USERS-03.R1"
    ]
@@ -9348,7 +9533,7 @@
    "id": "HLD-058",
    "kind": "HLD",
    "section": "D8",
-   "heading": "D8 The lead panel's boxes",
+   "heading": "D8 The lead panel's boxes `HLD-058`",
    "container": false,
    "requirements": [
     "A-UI-01.R1",
@@ -9360,6 +9545,16 @@
     "A-UI-07.R1",
     "A-UI-08.R1",
     "O-FREE-02.R1",
+    "S-LEAD-03.R1",
+    "S-LEAD-04.R1",
+    "S-LEAD-05.R2",
+    "S-LEAD-06.R1",
+    "S-LEAD-08.R1",
+    "S-LEAD-11.R1",
+    "S-LEAD-11.R2",
+    "S-LEAD-12.R1",
+    "S-LEAD-13.R1",
+    "S-LEAD-13.R2",
     "S-PIPE-14.R3",
     "S-PIPE-22.R2"
    ]
@@ -9368,7 +9563,7 @@
    "id": "HLD-059",
    "kind": "HLD",
    "section": "D9",
-   "heading": "D9 Freelancers and their commission",
+   "heading": "D9 Freelancers and their commission `HLD-059`",
    "container": false,
    "requirements": [
     "O-FREE-01.R1",
@@ -9377,7 +9572,6 @@
     "O-FREE-05.R1",
     "O-FREE-06.R1",
     "O-IMPORT-05.R1",
-    "O-IMPORT-05.R2",
     "O-KPI-02.R1"
    ]
   },
@@ -9385,7 +9579,7 @@
    "id": "HLD-060",
    "kind": "HLD",
    "section": "8.1",
-   "heading": "8.1 Time",
+   "heading": "8.1 Time `HLD-060`",
    "container": false,
    "requirements": [
     "A-SHELL-10.R1"
@@ -9395,7 +9589,7 @@
    "id": "HLD-061",
    "kind": "HLD",
    "section": "8.2",
-   "heading": "8.2 Volume",
+   "heading": "8.2 Volume `HLD-061`",
    "container": false,
    "requirements": [
     "O-PERF-01.R1",
@@ -9407,7 +9601,7 @@
    "id": "HLD-062",
    "kind": "HLD",
    "section": "8.3",
-   "heading": "8.3 Atomicity, concurrency and failure",
+   "heading": "8.3 Atomicity, concurrency and failure `HLD-062`",
    "container": false,
    "requirements": [
     "O-PERF-02.R1",
@@ -9421,13 +9615,12 @@
    "id": "HLD-063",
    "kind": "HLD",
    "section": "8.4",
-   "heading": "8.4 Output that leaves the system",
+   "heading": "8.4 Output that leaves the system `HLD-063`",
    "container": false,
    "requirements": [
     "O-AUDIT-03.R1",
     "O-DATA-04.R1",
     "O-DATA-04.R2",
-    "O-DATA-04.R3",
     "O-DATA-04.R4"
    ]
   },
@@ -9435,18 +9628,17 @@
    "id": "HLD-064",
    "kind": "HLD",
    "section": "8.5",
-   "heading": "8.5 Security posture",
+   "heading": "8.5 Security posture `HLD-064`",
    "container": false,
    "requirements": [
-    "O-USERS-01.R1",
-    "O-USERS-01.R2"
+    "O-USERS-01.R1"
    ]
   },
   "HLD-065": {
    "id": "HLD-065",
    "kind": "HLD",
    "section": "8.6",
-   "heading": "8.6 Failure visibility",
+   "heading": "8.6 Failure visibility `HLD-065`",
    "container": false,
    "requirements": [
     "O-OPS-02.R1",
@@ -9457,7 +9649,7 @@
    "id": "HLD-066",
    "kind": "HLD",
    "section": "9",
-   "heading": "9. Environments, deploy, rollback and backup",
+   "heading": "9. Environments, deploy, rollback and backup `HLD-066`",
    "container": true,
    "requirements": []
   },
@@ -9465,7 +9657,7 @@
    "id": "HLD-067",
    "kind": "HLD",
    "section": "9.1",
-   "heading": "9.1 What exists",
+   "heading": "9.1 What exists `HLD-067`",
    "container": false,
    "requirements": [
     "O-OPS-01.R1",
@@ -9476,7 +9668,7 @@
    "id": "HLD-068",
    "kind": "HLD",
    "section": "9.2",
-   "heading": "9.2 How a build goes out",
+   "heading": "9.2 How a build goes out `HLD-068`",
    "container": false,
    "requirements": []
   },
@@ -9484,7 +9676,7 @@
    "id": "HLD-069",
    "kind": "HLD",
    "section": "9.3",
-   "heading": "9.3 Rollback",
+   "heading": "9.3 Rollback `HLD-069`",
    "container": false,
    "requirements": []
   },
@@ -9492,7 +9684,7 @@
    "id": "HLD-070",
    "kind": "HLD",
    "section": "9.4",
-   "heading": "9.4 Backup",
+   "heading": "9.4 Backup `HLD-070`",
    "container": false,
    "requirements": [
     "O-OPS-01.R1",
@@ -9505,7 +9697,7 @@
    "id": "HLD-071",
    "kind": "HLD",
    "section": "10",
-   "heading": "10. Current state against the target",
+   "heading": "10. Current state against the target `HLD-071`",
    "container": true,
    "requirements": []
   },
@@ -9513,13 +9705,11 @@
    "id": "HLD-072",
    "kind": "HLD",
    "section": "10.1",
-   "heading": "10.1 What is already built and must not be rebuilt",
+   "heading": "10.1 What is already built and must not be rebuilt `HLD-072`",
    "container": false,
    "requirements": [
-    "A-AUTH-01.R2",
     "A-UI-03.R1",
     "S-LEAD-10.R1",
-    "S-PIPE-01.R2",
     "S-PIPE-14.R1",
     "S-PIPE-22.R2"
    ]
@@ -9528,18 +9718,15 @@
    "id": "HLD-073",
    "kind": "HLD",
    "section": "10.2",
-   "heading": "10.2 The gaps",
+   "heading": "10.2 The gaps `HLD-073`",
    "container": false,
    "requirements": [
     "A-AUTH-04.R1",
     "A-AUTH-06.R1",
     "A-AUTH-08.R1",
     "A-SHELL-05.R1",
-    "A-UI-08.R1",
     "O-ATT-01.R1",
-    "O-ATT-01.R2",
     "O-AUDIT-01.R1",
-    "O-AUDIT-01.R2",
     "O-DIST-03.R1",
     "O-DIST-03.R2",
     "O-DIST-06.R1",
@@ -9548,7 +9735,6 @@
     "O-FREE-03.R1",
     "O-FREE-05.R1",
     "O-IMPORT-05.R1",
-    "O-IMPORT-05.R2",
     "O-KPI-06.R1",
     "O-KPI-06.R2",
     "O-OPS-01.R1",
@@ -9557,18 +9743,12 @@
     "O-OPS-02.R2",
     "O-OPS-03.R1",
     "O-OPS-04.R1",
-    "O-OPS-04.R2",
     "O-OPS-04.R3",
     "O-PERF-01.R2",
-    "O-PIPE-05.R1",
     "O-PIPE-05.R2",
-    "O-PIPE-05.R3",
-    "O-PIPE-05.R4",
     "S-LABEL-03.R1",
-    "S-LABEL-03.R2",
     "S-LEAD-17.R2",
     "S-NOTIF-03.R1",
-    "S-NOTIF-03.R3",
     "S-NOTIF-03.R5",
     "S-PIPE-04.R1",
     "S-PIPE-14.R1",
@@ -9590,15 +9770,12 @@
    "id": "HLD-074",
    "kind": "HLD",
    "section": "11",
-   "heading": "11. Decisions the LLD must make",
+   "heading": "11. Decisions the LLD must make `HLD-074`",
    "container": false,
    "requirements": [
-    "A-SHELL-02.R1",
     "A-SHELL-02.R2",
     "A-UI-06.R1",
     "O-FREE-05.R1",
-    "O-IMPORT-02.R1",
-    "O-IMPORT-02.R2",
     "O-IMPORT-02.R3",
     "S-LEAD-19.R2",
     "S-PIPE-14.R2",
@@ -9610,7 +9787,7 @@
    "id": "LLD-001",
    "kind": "LLD",
    "section": "1",
-   "heading": "1. Decisions",
+   "heading": "1. Decisions `LLD-001`",
    "container": true,
    "requirements": []
   },
@@ -9618,7 +9795,7 @@
    "id": "LLD-002",
    "kind": "LLD",
    "section": "1.1",
-   "heading": "1.1 The HLD's open decisions",
+   "heading": "1.1 The HLD's open decisions `LLD-002`",
    "container": false,
    "requirements": [
     "A-SHELL-02.R2",
@@ -9650,7 +9827,7 @@
    "id": "LLD-003",
    "kind": "LLD",
    "section": "1.2",
-   "heading": "1.2 Decisions the HLD did not list",
+   "heading": "1.2 Decisions the HLD did not list `LLD-003`",
    "container": false,
    "requirements": [
     "A-AUTH-06.R1",
@@ -9672,7 +9849,7 @@
    "id": "LLD-004",
    "kind": "LLD",
    "section": "2",
-   "heading": "2. Schema",
+   "heading": "2. Schema `LLD-004`",
    "container": true,
    "requirements": []
   },
@@ -9680,7 +9857,7 @@
    "id": "LLD-005",
    "kind": "LLD",
    "section": "2.1",
-   "heading": "2.1 Conventions",
+   "heading": "2.1 Conventions `LLD-005`",
    "container": false,
    "requirements": []
   },
@@ -9688,7 +9865,7 @@
    "id": "LLD-006",
    "kind": "LLD",
    "section": "2.2",
-   "heading": "2.2 Table inventory",
+   "heading": "2.2 Table inventory `LLD-006`",
    "container": false,
    "requirements": [
     "O-FREE-05.R1",
@@ -9704,7 +9881,7 @@
    "id": "LLD-007",
    "kind": "LLD",
    "section": "2.3",
-   "heading": "2.3 Tables, column by column",
+   "heading": "2.3 Tables, column by column `LLD-007`",
    "container": true,
    "requirements": []
   },
@@ -9712,7 +9889,7 @@
    "id": "LLD-008",
    "kind": "LLD",
    "section": "2.3.1",
-   "heading": "2.3.1 `leads` (live, extended)",
+   "heading": "2.3.1 `leads` (live, extended) `LLD-008`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R1",
@@ -9738,7 +9915,7 @@
    "id": "LLD-009",
    "kind": "LLD",
    "section": "2.3.2",
-   "heading": "2.3.2 `lead_state` (live)",
+   "heading": "2.3.2 `lead_state` (live) `LLD-009`",
    "container": false,
    "requirements": [
     "O-AUDIT-01.R1",
@@ -9755,7 +9932,7 @@
    "id": "LLD-010",
    "kind": "LLD",
    "section": "2.3.3",
-   "heading": "2.3.3 `lead_status` (live, extended)",
+   "heading": "2.3.3 `lead_status` (live, extended) `LLD-010`",
    "container": false,
    "requirements": [
     "A-SHELL-04.R1",
@@ -9768,7 +9945,7 @@
    "id": "LLD-011",
    "kind": "LLD",
    "section": "2.3.4",
-   "heading": "2.3.4 `attempts` (live, extended)",
+   "heading": "2.3.4 `attempts` (live, extended) `LLD-011`",
    "container": false,
    "requirements": [
     "O-KPI-02.R1",
@@ -9783,13 +9960,12 @@
    "id": "LLD-012",
    "kind": "LLD",
    "section": "2.3.5",
-   "heading": "2.3.5 `batches`, `batch_leads` (live, extended)",
+   "heading": "2.3.5 `batches`, `batch_leads` (live, extended) `LLD-012`",
    "container": false,
    "requirements": [
     "S-PIPE-01.R1",
     "S-PIPE-01.R4",
     "S-PIPE-02.R1",
-    "S-PIPE-02.R2",
     "S-PIPE-03.R1",
     "S-PIPE-04.R1",
     "S-PIPE-16.R2",
@@ -9800,7 +9976,7 @@
    "id": "LLD-013",
    "kind": "LLD",
    "section": "2.3.6",
-   "heading": "2.3.6 `meetings` (live, extended)",
+   "heading": "2.3.6 `meetings` (live, extended) `LLD-013`",
    "container": false,
    "requirements": [
     "S-CAL-01.R1",
@@ -9815,7 +9991,7 @@
    "id": "LLD-014",
    "kind": "LLD",
    "section": "2.3.7",
-   "heading": "2.3.7 `sales` (live since 0094, three commission lines since 0114)",
+   "heading": "2.3.7 `sales` (live since 0094, three commission lines since 0114) `LLD-014`",
    "container": false,
    "requirements": [
     "A-SHELL-10.R1",
@@ -9832,7 +10008,7 @@
    "id": "LLD-015",
    "kind": "LLD",
    "section": "2.3.8",
-   "heading": "2.3.8 `sale_split_history` (new)",
+   "heading": "2.3.8 `sale_split_history` (new) `LLD-015`",
    "container": false,
    "requirements": [
     "S-DEAL-01.R2"
@@ -9842,7 +10018,7 @@
    "id": "LLD-016",
    "kind": "LLD",
    "section": "2.3.9",
-   "heading": "2.3.9 `freelancers`, `freelancer_payouts` and `freelancer_adjustments` (live since 0093 and 0113)",
+   "heading": "2.3.9 `freelancers`, `freelancer_payouts` and `freelancer_adjustments` (live since 0093 and 0113) `LLD-016`",
    "container": false,
    "requirements": [
     "O-FREE-01.R1",
@@ -9854,7 +10030,7 @@
    "id": "LLD-017",
    "kind": "LLD",
    "section": "2.3.10",
-   "heading": "2.3.10 `profiles` (live, extended)",
+   "heading": "2.3.10 `profiles` (live, extended) `LLD-017`",
    "container": false,
    "requirements": [
     "A-AUTH-01.R1",
@@ -9870,7 +10046,7 @@
    "id": "LLD-018",
    "kind": "LLD",
    "section": "2.3.11",
-   "heading": "2.3.11 `settings` (live, extended, one row)",
+   "heading": "2.3.11 `settings` (live, extended, one row) `LLD-018`",
    "container": false,
    "requirements": [
     "O-DIST-06.R1",
@@ -9889,7 +10065,7 @@
    "id": "LLD-019",
    "kind": "LLD",
    "section": "2.3.12",
-   "heading": "2.3.12 `audit_log` (live, in its own shape) and `lead_events` (live, extended)",
+   "heading": "2.3.12 `audit_log` (live, in its own shape) and `lead_events` (live, extended) `LLD-019`",
    "container": false,
    "requirements": [
     "O-AUDIT-01.R1",
@@ -9903,7 +10079,7 @@
    "id": "LLD-020",
    "kind": "LLD",
    "section": "2.3.13",
-   "heading": "2.3.13 `targets`, `retention_policy` and `ops_faults` (live since 0115)",
+   "heading": "2.3.13 `targets`, `retention_policy` and `ops_faults` (live since 0115) `LLD-020`",
    "container": false,
    "requirements": [
     "A-SHELL-07.R1",
@@ -9918,7 +10094,7 @@
    "id": "LLD-021",
    "kind": "LLD",
    "section": "2.3.14",
-   "heading": "2.3.14 Reference tables that do not change",
+   "heading": "2.3.14 Reference tables that do not change `LLD-021`",
    "container": false,
    "requirements": [
     "O-ATT-01.R1",
@@ -9934,7 +10110,7 @@
    "id": "LLD-022",
    "kind": "LLD",
    "section": "2.4",
-   "heading": "2.4 Indexes, and the query each one serves",
+   "heading": "2.4 Indexes, and the query each one serves `LLD-022`",
    "container": false,
    "requirements": [
     "A-SHELL-01.R1",
@@ -9980,7 +10156,7 @@
    "id": "LLD-023",
    "kind": "LLD",
    "section": "2.5",
-   "heading": "2.5 Migrations",
+   "heading": "2.5 Migrations `LLD-023`",
    "container": false,
    "requirements": [
     "S-PIPE-20.R4"
@@ -9990,7 +10166,7 @@
    "id": "LLD-024",
    "kind": "LLD",
    "section": "3",
-   "heading": "3. Row-level security",
+   "heading": "3. Row-level security `LLD-024`",
    "container": true,
    "requirements": []
   },
@@ -9998,7 +10174,7 @@
    "id": "LLD-025",
    "kind": "LLD",
    "section": "3.1",
-   "heading": "3.1 Helper predicates",
+   "heading": "3.1 Helper predicates `LLD-025`",
    "container": false,
    "requirements": []
   },
@@ -10006,7 +10182,7 @@
    "id": "LLD-026",
    "kind": "LLD",
    "section": "3.2",
-   "heading": "3.2 Policies, table by table",
+   "heading": "3.2 Policies, table by table `LLD-026`",
    "container": true,
    "requirements": []
   },
@@ -10014,7 +10190,7 @@
    "id": "LLD-027",
    "kind": "LLD",
    "section": "3.2.1",
-   "heading": "3.2.1 The lead and what hangs off it",
+   "heading": "3.2.1 The lead and what hangs off it `LLD-027`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R1",
@@ -10043,7 +10219,6 @@
     "S-LEAD-18.R2",
     "S-PIPE-01.R1",
     "S-PIPE-02.R1",
-    "S-PIPE-02.R2",
     "S-PIPE-03.R3",
     "S-PIPE-04.R1",
     "S-PIPE-06.R3",
@@ -10055,7 +10230,7 @@
    "id": "LLD-028",
    "kind": "LLD",
    "section": "3.2.2",
-   "heading": "3.2.2 Intake, labels and routing",
+   "heading": "3.2.2 Intake, labels and routing `LLD-028`",
    "container": false,
    "requirements": [
     "O-DND-01.R1",
@@ -10078,7 +10253,7 @@
    "id": "LLD-029",
    "kind": "LLD",
    "section": "3.2.3",
-   "heading": "3.2.3 Resale, requests and broadcasts",
+   "heading": "3.2.3 Resale, requests and broadcasts `LLD-029`",
    "container": false,
    "requirements": [
     "S-BCAST-01.R1",
@@ -10097,7 +10272,7 @@
    "id": "LLD-030",
    "kind": "LLD",
    "section": "3.2.4",
-   "heading": "3.2.4 Notifications",
+   "heading": "3.2.4 Notifications `LLD-030`",
    "container": false,
    "requirements": [
     "S-NOTIF-01.R1",
@@ -10112,7 +10287,7 @@
    "id": "LLD-031",
    "kind": "LLD",
    "section": "3.2.5",
-   "heading": "3.2.5 People, attendance, settings",
+   "heading": "3.2.5 People, attendance, settings `LLD-031`",
    "container": false,
    "requirements": [
     "A-AUTH-06.R1",
@@ -10144,7 +10319,7 @@
    "id": "LLD-032",
    "kind": "LLD",
    "section": "3.3",
-   "heading": "3.3 Rules a policy cannot express, and the function that enforces each",
+   "heading": "3.3 Rules a policy cannot express, and the function that enforces each `LLD-032`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R1",
@@ -10169,7 +10344,7 @@
    "id": "LLD-033",
    "kind": "LLD",
    "section": "3.4",
-   "heading": "3.4 Adding the head-of-sales role without rewriting every policy",
+   "heading": "3.4 Adding the head-of-sales role without rewriting every policy `LLD-033`",
    "container": false,
    "requirements": [
     "A-AUTH-06.R1",
@@ -10182,13 +10357,12 @@
    "id": "LLD-034",
    "kind": "LLD",
    "section": "3.5",
-   "heading": "3.5 The internal flag",
+   "heading": "3.5 The internal flag `LLD-034`",
    "container": false,
    "requirements": [
     "O-DIST-02.R2",
     "O-USERS-03.R2",
     "S-PIPE-15.R2",
-    "S-PIPE-15.R4",
     "S-PIPE-22.R1"
    ]
   },
@@ -10196,7 +10370,7 @@
    "id": "LLD-035",
    "kind": "LLD",
    "section": "3.6",
-   "heading": "3.6 Storage",
+   "heading": "3.6 Storage `LLD-035`",
    "container": false,
    "requirements": [
     "S-LEAD-12.R2",
@@ -10207,7 +10381,7 @@
    "id": "LLD-036",
    "kind": "LLD",
    "section": "4",
-   "heading": "4. Functions",
+   "heading": "4. Functions `LLD-036`",
    "container": true,
    "requirements": []
   },
@@ -10215,7 +10389,7 @@
    "id": "LLD-037",
    "kind": "LLD",
    "section": "4.0",
-   "heading": "4.0 Refusal codes and the strings they render as",
+   "heading": "4.0 Refusal codes and the strings they render as `LLD-037`",
    "container": false,
    "requirements": [
     "A-AUTH-02.R1",
@@ -10254,7 +10428,7 @@
    "id": "LLD-038",
    "kind": "LLD",
    "section": "4.1",
-   "heading": "4.1 `crm_normalize_phone(p_raw text) returns text`",
+   "heading": "4.1 `crm_normalize_phone(p_raw text) returns text` `LLD-038`",
    "container": false,
    "requirements": [
     "A-SHELL-02.R2",
@@ -10266,7 +10440,7 @@
    "id": "LLD-039",
    "kind": "LLD",
    "section": "4.2",
-   "heading": "4.2 `crm_add_lead(...) returns jsonb`",
+   "heading": "4.2 `crm_add_lead(...) returns jsonb` `LLD-039`",
    "container": false,
    "requirements": [
     "S-PIPE-14.R1",
@@ -10277,7 +10451,7 @@
    "id": "LLD-040",
    "kind": "LLD",
    "section": "4.3",
-   "heading": "4.3 `crm_assign_lead(p_lead_id uuid, p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb`",
+   "heading": "4.3 `crm_assign_lead(p_lead_id uuid, p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb` `LLD-040`",
    "container": false,
    "requirements": [
     "O-AUDIT-04.R1",
@@ -10288,7 +10462,7 @@
    "id": "LLD-041",
    "kind": "LLD",
    "section": "4.4",
-   "heading": "4.4 `crm_claim_leads(p_lead_ids uuid[], p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb`",
+   "heading": "4.4 `crm_claim_leads(p_lead_ids uuid[], p_to_seller uuid, p_kind text, p_reason text default null) returns jsonb` `LLD-041`",
    "container": false,
    "requirements": [
     "O-PERF-02.R1"
@@ -10298,19 +10472,18 @@
    "id": "LLD-042",
    "kind": "LLD",
    "section": "4.5",
-   "heading": "4.5 `crm_release_lead(p_lead_id uuid, p_kind text, p_reason text default null) returns jsonb`",
+   "heading": "4.5 `crm_release_lead(p_lead_id uuid, p_kind text, p_reason text default null) returns jsonb` `LLD-042`",
    "container": false,
    "requirements": [
     "O-DIST-02.R2",
-    "S-PIPE-15.R3",
-    "S-PIPE-15.R4"
+    "S-PIPE-15.R3"
    ]
   },
   "LLD-043": {
    "id": "LLD-043",
    "kind": "LLD",
    "section": "4.6",
-   "heading": "4.6 `pull_batch() returns jsonb`",
+   "heading": "4.6 `pull_batch() returns jsonb` `LLD-043`",
    "container": false,
    "requirements": [
     "O-PERF-02.R1",
@@ -10326,13 +10499,12 @@
    "id": "LLD-044",
    "kind": "LLD",
    "section": "4.7",
-   "heading": "4.7 `close_batch(p_batch_id uuid) returns jsonb`",
+   "heading": "4.7 `close_batch(p_batch_id uuid) returns jsonb` `LLD-044`",
    "container": false,
    "requirements": [
     "S-PIPE-02.R2",
     "S-PIPE-03.R1",
     "S-PIPE-15.R1",
-    "S-PIPE-15.R4",
     "S-PIPE-17.R1"
    ]
   },
@@ -10340,7 +10512,7 @@
    "id": "LLD-045",
    "kind": "LLD",
    "section": "4.8",
-   "heading": "4.8 `crm_save_result(...) returns jsonb`",
+   "heading": "4.8 `crm_save_result(...) returns jsonb` `LLD-045`",
    "container": false,
    "requirements": [
     "S-LEAD-10.R1",
@@ -10353,7 +10525,7 @@
    "id": "LLD-046",
    "kind": "LLD",
    "section": "4.9",
-   "heading": "4.9 `crm_lead_result_routing(p_lead_id uuid, p_new_status text) returns boolean`",
+   "heading": "4.9 `crm_lead_result_routing(p_lead_id uuid, p_new_status text) returns boolean` `LLD-046`",
    "container": false,
    "requirements": [
     "S-LEAD-21.R1"
@@ -10363,7 +10535,7 @@
    "id": "LLD-047",
    "kind": "LLD",
    "section": "4.10",
-   "heading": "4.10 `crm_mark_no_answer(p_lead_id uuid, p_batch_id uuid default null) returns jsonb`",
+   "heading": "4.10 `crm_mark_no_answer(p_lead_id uuid, p_batch_id uuid default null) returns jsonb` `LLD-047`",
    "container": false,
    "requirements": [
     "S-PIPE-06.R2",
@@ -10374,7 +10546,7 @@
    "id": "LLD-048",
    "kind": "LLD",
    "section": "4.11",
-   "heading": "4.11 `crm_void_attempt(p_attempt_id bigint) returns jsonb`",
+   "heading": "4.11 `crm_void_attempt(p_attempt_id bigint) returns jsonb` `LLD-048`",
    "container": false,
    "requirements": [
     "S-PIPE-06.R1",
@@ -10385,7 +10557,7 @@
    "id": "LLD-049",
    "kind": "LLD",
    "section": "4.12",
-   "heading": "4.12 `crm_sale_commission(p_amount numeric, p_pct numeric) returns numeric`",
+   "heading": "4.12 `crm_sale_commission(p_amount numeric, p_pct numeric) returns numeric` `LLD-049`",
    "container": false,
    "requirements": [
     "S-DEAL-01.R2"
@@ -10395,7 +10567,7 @@
    "id": "LLD-050",
    "kind": "LLD",
    "section": "4.13",
-   "heading": "4.13 `crm_create_sale(p_lead_id uuid, p_amount numeric, p_split_pct_closing numeric default null, p_unit_id uuid default null, p_freelancer_id uuid default null, p_sale_date date default null, p_split_pct_tl numeric default null) returns jsonb`",
+   "heading": "4.13 `crm_create_sale(p_lead_id uuid, p_amount numeric, p_split_pct_closing numeric default null, p_unit_id uuid default null, p_freelancer_id uuid default null, p_sale_date date default null, p_split_pct_tl numeric default null) returns jsonb` `LLD-050`",
    "container": false,
    "requirements": [
     "O-FREE-03.R1",
@@ -10406,7 +10578,7 @@
    "id": "LLD-051",
    "kind": "LLD",
    "section": "4.14",
-   "heading": "4.14 `crm_update_sale(p_sale_id uuid, p_amount numeric default null, p_unit_id uuid default null, p_sale_date date default null, p_closing_seller uuid default null, p_client_name text default null) returns jsonb`",
+   "heading": "4.14 `crm_update_sale(p_sale_id uuid, p_amount numeric default null, p_unit_id uuid default null, p_sale_date date default null, p_closing_seller uuid default null, p_client_name text default null) returns jsonb` `LLD-051`",
    "container": false,
    "requirements": [
     "O-FREE-04.R1",
@@ -10417,7 +10589,7 @@
    "id": "LLD-052",
    "kind": "LLD",
    "section": "4.15",
-   "heading": "4.15 `crm_set_sale_split(p_sale_id uuid, p_split_pct_closing numeric default null, p_split_pct_tl numeric default null) returns jsonb`",
+   "heading": "4.15 `crm_set_sale_split(p_sale_id uuid, p_split_pct_closing numeric default null, p_split_pct_tl numeric default null) returns jsonb` `LLD-052`",
    "container": false,
    "requirements": [
     "S-DEAL-01.R2"
@@ -10427,7 +10599,7 @@
    "id": "LLD-053",
    "kind": "LLD",
    "section": "4.16",
-   "heading": "4.16 `crm_freelancer_save(p_id uuid default null, p_name text default null, p_phone text default null, p_term_kind text default null, p_term_value numeric default null, p_active boolean default null) returns jsonb`",
+   "heading": "4.16 `crm_freelancer_save(p_id uuid default null, p_name text default null, p_phone text default null, p_term_kind text default null, p_term_value numeric default null, p_active boolean default null) returns jsonb` `LLD-053`",
    "container": false,
    "requirements": [
     "O-FREE-01.R1",
@@ -10439,7 +10611,7 @@
    "id": "LLD-054",
    "kind": "LLD",
    "section": "4.17",
-   "heading": "4.17 `crm_freelancer_statement(p_freelancer_id uuid, p_period date default null) returns jsonb`",
+   "heading": "4.17 `crm_freelancer_statement(p_freelancer_id uuid, p_period date default null) returns jsonb` `LLD-054`",
    "container": false,
    "requirements": [
     "O-FREE-05.R1"
@@ -10449,7 +10621,7 @@
    "id": "LLD-055",
    "kind": "LLD",
    "section": "4.18",
-   "heading": "4.18 `crm_freelancer_payout(p_freelancer_id uuid, p_period date default null) returns jsonb`",
+   "heading": "4.18 `crm_freelancer_payout(p_freelancer_id uuid, p_period date default null) returns jsonb` `LLD-055`",
    "container": false,
    "requirements": [
     "O-FREE-05.R1"
@@ -10459,7 +10631,7 @@
    "id": "LLD-056",
    "kind": "LLD",
    "section": "4.19",
-   "heading": "4.19 `crm_freelancer_payout_paid(p_payout_id uuid) returns jsonb`",
+   "heading": "4.19 `crm_freelancer_payout_paid(p_payout_id uuid) returns jsonb` `LLD-056`",
    "container": false,
    "requirements": [
     "O-FREE-05.R1"
@@ -10469,7 +10641,7 @@
    "id": "LLD-057",
    "kind": "LLD",
    "section": "4",
-   "heading": "4.19a `crm_freelancer_payout_reverse(p_payout_id uuid, p_reason text default null) returns jsonb`",
+   "heading": "4.19a `crm_freelancer_payout_reverse(p_payout_id uuid, p_reason text default null) returns jsonb` `LLD-057`",
    "container": true,
    "requirements": []
   },
@@ -10477,7 +10649,7 @@
    "id": "LLD-058",
    "kind": "LLD",
    "section": "4",
-   "heading": "4.19b `crm_freelancer_adjustment_add(p_freelancer_id uuid, p_amount numeric, p_reason text default null, p_period date default null) returns jsonb`",
+   "heading": "4.19b `crm_freelancer_adjustment_add(p_freelancer_id uuid, p_amount numeric, p_reason text default null, p_period date default null) returns jsonb` `LLD-058`",
    "container": true,
    "requirements": [
     "O-FREE-05.R1",
@@ -10488,7 +10660,7 @@
    "id": "LLD-059",
    "kind": "LLD",
    "section": "4.20",
-   "heading": "4.20 `crm_pool_sweep(p_limit integer default 500) returns jsonb`",
+   "heading": "4.20 `crm_pool_sweep(p_limit integer default 500) returns jsonb` `LLD-059`",
    "container": false,
    "requirements": [
     "S-PIPE-20.R4",
@@ -10499,7 +10671,7 @@
    "id": "LLD-060",
    "kind": "LLD",
    "section": "4.21",
-   "heading": "4.21 `crm_import_rows(p_list_id uuid, p_rows jsonb, p_labels uuid[] default '{}') returns jsonb`",
+   "heading": "4.21 `crm_import_rows(p_list_id uuid, p_rows jsonb, p_labels uuid[] default '{}') returns jsonb` `LLD-060`",
    "container": false,
    "requirements": [
     "O-IMPORT-03.R5"
@@ -10509,7 +10681,7 @@
    "id": "LLD-061",
    "kind": "LLD",
    "section": "4.22",
-   "heading": "4.22 `crm_decide_request(p_request_id uuid, p_approve boolean) returns jsonb`",
+   "heading": "4.22 `crm_decide_request(p_request_id uuid, p_approve boolean) returns jsonb` `LLD-061`",
    "container": false,
    "requirements": [
     "S-REQ-02.R1",
@@ -10521,7 +10693,7 @@
    "id": "LLD-062",
    "kind": "LLD",
    "section": "4.23",
-   "heading": "4.23 `crm_send_broadcast(p_audience text, p_body text, p_user_ids uuid[] default null) returns jsonb`",
+   "heading": "4.23 `crm_send_broadcast(p_audience text, p_body text, p_user_ids uuid[] default null) returns jsonb` `LLD-062`",
    "container": false,
    "requirements": [
     "S-BCAST-01.R2"
@@ -10531,7 +10703,7 @@
    "id": "LLD-063",
    "kind": "LLD",
    "section": "4.24",
-   "heading": "4.24 `crm_distribute(p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb` and `crm_reassign(p_from_seller uuid, p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb`",
+   "heading": "4.24 `crm_distribute(p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb` and `crm_reassign(p_from_seller uuid, p_lead_ids uuid[], p_to_seller uuid, p_reason text) returns jsonb` `LLD-063`",
    "container": false,
    "requirements": [
     "O-AUDIT-04.R1",
@@ -10545,7 +10717,7 @@
    "id": "LLD-064",
    "kind": "LLD",
    "section": "4.25",
-   "heading": "4.25 `crm_route_leads(p_lead_ids uuid[], p_label_id uuid) returns jsonb`",
+   "heading": "4.25 `crm_route_leads(p_lead_ids uuid[], p_label_id uuid) returns jsonb` `LLD-064`",
    "container": false,
    "requirements": [
     "O-PIPE-05.R2",
@@ -10558,7 +10730,7 @@
    "id": "LLD-065",
    "kind": "LLD",
    "section": "4.26",
-   "heading": "4.26 `crm_set_load_cap(p_seller uuid, p_cap integer) returns jsonb`, `crm_set_pool_days(p_scope text, p_id uuid, p_days integer) returns jsonb`",
+   "heading": "4.26 `crm_set_load_cap(p_seller uuid, p_cap integer) returns jsonb`, `crm_set_pool_days(p_scope text, p_id uuid, p_days integer) returns jsonb` `LLD-065`",
    "container": false,
    "requirements": [
     "O-AUDIT-05.R1",
@@ -10570,7 +10742,7 @@
    "id": "LLD-066",
    "kind": "LLD",
    "section": "4.27",
-   "heading": "4.27 `crm_settings_update(p_patch jsonb) returns jsonb`",
+   "heading": "4.27 `crm_settings_update(p_patch jsonb) returns jsonb` `LLD-066`",
    "container": false,
    "requirements": [
     "O-AUDIT-05.R1",
@@ -10582,7 +10754,7 @@
    "id": "LLD-067",
    "kind": "LLD",
    "section": "4.28",
-   "heading": "4.28 `crm_lift_block(p_suppression_id uuid) returns jsonb`",
+   "heading": "4.28 `crm_lift_block(p_suppression_id uuid) returns jsonb` `LLD-067`",
    "container": false,
    "requirements": [
     "O-DND-01.R1",
@@ -10593,7 +10765,7 @@
    "id": "LLD-068",
    "kind": "LLD",
    "section": "4.29",
-   "heading": "4.29 The read functions the reports and the lists call",
+   "heading": "4.29 The read functions the reports and the lists call `LLD-068`",
    "container": true,
    "requirements": [
     "O-DATA-01.R1",
@@ -10605,7 +10777,7 @@
    "id": "LLD-069",
    "kind": "LLD",
    "section": "4.29.0",
-   "heading": "4.29.0 The rules all twelve share",
+   "heading": "4.29.0 The rules all twelve share `LLD-069`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R1",
@@ -10648,7 +10820,7 @@
    "id": "LLD-070",
    "kind": "LLD",
    "section": "4.29.1",
-   "heading": "4.29.1 `crm_lead_page(...) returns jsonb`: the one reader behind every pipeline tab",
+   "heading": "4.29.1 `crm_lead_page(...) returns jsonb`: the one reader behind every pipeline tab `LLD-070`",
    "container": false,
    "requirements": [
     "O-PIPE-01.R1",
@@ -10669,7 +10841,7 @@
    "id": "LLD-071",
    "kind": "LLD",
    "section": "4.29.2",
-   "heading": "4.29.2 `crm_kpi_seller(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "heading": "4.29.2 `crm_kpi_seller(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-071`",
    "container": false,
    "requirements": [
     "O-KPI-02.R1",
@@ -10683,7 +10855,7 @@
    "id": "LLD-072",
    "kind": "LLD",
    "section": "4.29.3",
-   "heading": "4.29.3 `crm_kpi_company(p_from date, p_to date) returns jsonb`",
+   "heading": "4.29.3 `crm_kpi_company(p_from date, p_to date) returns jsonb` `LLD-072`",
    "container": false,
    "requirements": [
     "O-KPI-01.R3",
@@ -10694,7 +10866,7 @@
    "id": "LLD-073",
    "kind": "LLD",
    "section": "4.29.4",
-   "heading": "4.29.4 `crm_kpi_funnel(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "heading": "4.29.4 `crm_kpi_funnel(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-073`",
    "container": false,
    "requirements": [
     "O-KPI-03.R1"
@@ -10704,7 +10876,7 @@
    "id": "LLD-074",
    "kind": "LLD",
    "section": "4.29.5",
-   "heading": "4.29.5 `crm_kpi_mix(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "heading": "4.29.5 `crm_kpi_mix(p_from date, p_to date, p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-074`",
    "container": false,
    "requirements": [
     "O-KPI-03.R2"
@@ -10714,7 +10886,7 @@
    "id": "LLD-075",
    "kind": "LLD",
    "section": "4.29.6",
-   "heading": "4.29.6 `crm_data_page(p_filters jsonb default '{}', p_sort text default 'entered_at', p_dir text default 'desc', p_cursor jsonb default null, p_limit int default 50) returns jsonb`",
+   "heading": "4.29.6 `crm_data_page(p_filters jsonb default '{}', p_sort text default 'entered_at', p_dir text default 'desc', p_cursor jsonb default null, p_limit int default 50) returns jsonb` `LLD-075`",
    "container": false,
    "requirements": [
     "O-DATA-01.R1",
@@ -10729,7 +10901,7 @@
    "id": "LLD-076",
    "kind": "LLD",
    "section": "4.29.7",
-   "heading": "4.29.7 `crm_audit_page(p_action text, p_cursor jsonb default null, p_limit int default 50, p_actor uuid default null, p_from date default null, p_to date default null) returns jsonb`",
+   "heading": "4.29.7 `crm_audit_page(p_action text, p_cursor jsonb default null, p_limit int default 50, p_actor uuid default null, p_from date default null, p_to date default null) returns jsonb` `LLD-076`",
    "container": false,
    "requirements": [
     "O-AUDIT-02.R1",
@@ -10742,7 +10914,7 @@
    "id": "LLD-077",
    "kind": "LLD",
    "section": "4.29.8",
-   "heading": "4.29.8 `crm_lead_trail(p_lead uuid, p_actor uuid default null, p_from date default null, p_to date default null, p_limit int default 200) returns jsonb`",
+   "heading": "4.29.8 `crm_lead_trail(p_lead uuid, p_actor uuid default null, p_from date default null, p_to date default null, p_limit int default 200) returns jsonb` `LLD-077`",
    "container": false,
    "requirements": [
     "O-AUDIT-01.R2"
@@ -10752,7 +10924,7 @@
    "id": "LLD-078",
    "kind": "LLD",
    "section": "4.29.9",
-   "heading": "4.29.9 `crm_exceptions(p_scope text default 'company', p_id uuid default null) returns jsonb`",
+   "heading": "4.29.9 `crm_exceptions(p_scope text default 'company', p_id uuid default null) returns jsonb` `LLD-078`",
    "container": false,
    "requirements": [
     "O-OVER-03.R1"
@@ -10762,7 +10934,7 @@
    "id": "LLD-079",
    "kind": "LLD",
    "section": "4.29.10",
-   "heading": "4.29.10 `crm_campaign_report(p_label uuid, p_from date default null, p_to date default null) returns jsonb`",
+   "heading": "4.29.10 `crm_campaign_report(p_label uuid, p_from date default null, p_to date default null) returns jsonb` `LLD-079`",
    "container": false,
    "requirements": [
     "O-PIPE-05.R4"
@@ -10772,7 +10944,7 @@
    "id": "LLD-080",
    "kind": "LLD",
    "section": "4.29.11",
-   "heading": "4.29.11 `crm_list_report(p_list uuid, p_from date default null, p_to date default null) returns jsonb`",
+   "heading": "4.29.11 `crm_list_report(p_list uuid, p_from date default null, p_to date default null) returns jsonb` `LLD-080`",
    "container": false,
    "requirements": [
     "O-IMPORT-05.R1",
@@ -10783,7 +10955,7 @@
    "id": "LLD-081",
    "kind": "LLD",
    "section": "4.29.12",
-   "heading": "4.29.12 `crm_fault(p_kind text, p_message text default null, p_context jsonb default '{}', p_build text default null, p_severity text default 'info') returns jsonb`",
+   "heading": "4.29.12 `crm_fault(p_kind text, p_message text default null, p_context jsonb default '{}', p_build text default null, p_severity text default 'info') returns jsonb` `LLD-081`",
    "container": false,
    "requirements": [
     "O-OPS-02.R1",
@@ -10794,7 +10966,7 @@
    "id": "LLD-082",
    "kind": "LLD",
    "section": "4.29.13",
-   "heading": "4.29.13 `crm_target_upsert(p_period date, p_scope text, p_seller_id uuid, p_metric text, p_value numeric) returns jsonb`",
+   "heading": "4.29.13 `crm_target_upsert(p_period date, p_scope text, p_seller_id uuid, p_metric text, p_value numeric) returns jsonb` `LLD-082`",
    "container": false,
    "requirements": [
     "O-KPI-06.R1"
@@ -10804,7 +10976,7 @@
    "id": "LLD-083",
    "kind": "LLD",
    "section": "4.30",
-   "heading": "4.30 `crm_purge_retention(p_dry_run boolean default false) returns jsonb`, `crm_anonymize_lead(p_lead_id uuid) returns jsonb`",
+   "heading": "4.30 `crm_purge_retention(p_dry_run boolean default false) returns jsonb`, `crm_anonymize_lead(p_lead_id uuid) returns jsonb` `LLD-083`",
    "container": false,
    "requirements": [
     "O-OPS-02.R1",
@@ -10817,7 +10989,7 @@
    "id": "LLD-084",
    "kind": "LLD",
    "section": "4.31",
-   "heading": "4.31 `crm_account_delete(p_target uuid) returns jsonb`",
+   "heading": "4.31 `crm_account_delete(p_target uuid) returns jsonb` `LLD-084`",
    "container": false,
    "requirements": [
     "O-USERS-03.R1",
@@ -10828,7 +11000,7 @@
    "id": "LLD-085",
    "kind": "LLD",
    "section": "4.32",
-   "heading": "4.32 The four audit logs and the writer behind each",
+   "heading": "4.32 The four audit logs and the writer behind each `LLD-085`",
    "container": false,
    "requirements": [
     "O-AUDIT-01.R1",
@@ -10847,7 +11019,7 @@
    "id": "LLD-086",
    "kind": "LLD",
    "section": "4.33",
-   "heading": "4.33 The cooling clock",
+   "heading": "4.33 The cooling clock `LLD-086`",
    "container": false,
    "requirements": [
     "S-PIPE-22.R1"
@@ -10857,7 +11029,7 @@
    "id": "LLD-087",
    "kind": "LLD",
    "section": "4.34",
-   "heading": "4.34 Functions kept as they are, and the live ones the first draft never named",
+   "heading": "4.34 Functions kept as they are, and the live ones the first draft never named `LLD-087`",
    "container": false,
    "requirements": [
     "O-DIST-02.R2",
@@ -10865,7 +11037,6 @@
     "S-DEAL-02.R1",
     "S-LEAD-14.R1",
     "S-PIPE-15.R2",
-    "S-PIPE-15.R4",
     "S-PIPE-16.R2"
    ]
   },
@@ -10873,7 +11044,7 @@
    "id": "LLD-088",
    "kind": "LLD",
    "section": "5",
-   "heading": "5. Screens",
+   "heading": "5. Screens `LLD-088`",
    "container": true,
    "requirements": []
   },
@@ -10881,7 +11052,7 @@
    "id": "LLD-089",
    "kind": "LLD",
    "section": "5.1",
-   "heading": "5.1 The rail and where every surface lives",
+   "heading": "5.1 The rail and where every surface lives `LLD-089`",
    "container": false,
    "requirements": [
     "A-AUTH-06.R1",
@@ -10903,27 +11074,35 @@
    "id": "LLD-090",
    "kind": "LLD",
    "section": "5.2",
-   "heading": "5.2 H1 Access and the shell",
+   "heading": "5.2 H1 Access and the shell `LLD-090`",
    "container": false,
    "requirements": [
     "A-AUTH-01.R2",
     "A-AUTH-02.R1",
     "A-AUTH-02.R2",
+    "A-AUTH-03.R1",
     "A-AUTH-04.R1",
     "A-AUTH-04.R2",
+    "A-AUTH-06.R2",
+    "A-AUTH-07.R1",
+    "A-AUTH-07.R2",
     "A-SHELL-01.R1",
     "A-SHELL-01.R2",
     "A-SHELL-02.R1",
+    "A-SHELL-03.R1",
+    "A-SHELL-04.R2",
+    "A-SHELL-05.R1",
     "A-SHELL-06.R1",
     "A-SHELL-07.R1",
-    "A-SHELL-08.R1"
+    "A-SHELL-08.R1",
+    "A-SHELL-09.R1"
    ]
   },
   "LLD-091": {
    "id": "LLD-091",
    "kind": "LLD",
    "section": "5.3",
-   "heading": "5.3 H2 Working the pipeline",
+   "heading": "5.3 H2 Working the pipeline `LLD-091`",
    "container": false,
    "requirements": [
     "A-UI-07.R1",
@@ -10944,6 +11123,8 @@
     "S-PIPE-01.R2",
     "S-PIPE-01.R4",
     "S-PIPE-04.R2",
+    "S-PIPE-05.R2",
+    "S-PIPE-05.R4",
     "S-PIPE-06.R1",
     "S-PIPE-06.R2",
     "S-PIPE-06.R3",
@@ -10953,6 +11134,8 @@
     "S-PIPE-11.R2",
     "S-PIPE-14.R2",
     "S-PIPE-17.R1",
+    "S-PIPE-19.R2",
+    "S-PIPE-21.R2",
     "S-RESALE-02.R1",
     "S-RESALE-03.R1"
    ]
@@ -10961,14 +11144,17 @@
    "id": "LLD-092",
    "kind": "LLD",
    "section": "5.4",
-   "heading": "5.4 H3 Calendar and notifications",
+   "heading": "5.4 H3 Calendar and notifications `LLD-092`",
    "container": false,
    "requirements": [
     "A-UI-06.R1",
     "S-CAL-01.R2",
+    "S-CAL-02.R1",
     "S-CAL-03.R1",
+    "S-CAL-04.R1",
     "S-CAL-05.R1",
     "S-CAL-06.R1",
+    "S-NOTIF-01.R2",
     "S-NOTIF-02.R1",
     "S-NOTIF-03.R2",
     "S-NOTIF-05.R2"
@@ -10978,14 +11164,16 @@
    "id": "LLD-093",
    "kind": "LLD",
    "section": "5.5",
-   "heading": "5.5 H4 Resale and team coordination",
+   "heading": "5.5 H4 Resale and team coordination `LLD-093`",
    "container": false,
    "requirements": [
     "S-BCAST-01.R1",
     "S-REQ-01.R1",
     "S-REQ-02.R1",
     "S-REQ-02.R2",
+    "S-REQ-03.R1",
     "S-RESALE-01.R1",
+    "S-RESALE-01.R2",
     "S-RESALE-02.R3",
     "S-RESALE-04.R1",
     "S-RESALE-05.R1",
@@ -10996,15 +11184,17 @@
    "id": "LLD-094",
    "kind": "LLD",
    "section": "5.6",
-   "heading": "5.6 H5 Labels, knowledge and tools",
+   "heading": "5.6 H5 Labels, knowledge and tools `LLD-094`",
    "container": false,
    "requirements": [
     "O-IMPORT-02.R2",
     "O-PIPE-05.R2",
+    "S-KNOW-01.R2",
     "S-KNOW-02.R1",
     "S-KNOW-03.R1",
     "S-LABEL-01.R2",
     "S-LABEL-01.R3",
+    "S-LABEL-02.R1",
     "S-LABEL-03.R2",
     "S-TOOLS-01.R1",
     "S-TOOLS-01.R2"
@@ -11014,12 +11204,14 @@
    "id": "LLD-095",
    "kind": "LLD",
    "section": "5.7",
-   "heading": "5.7 H6 Management views and reporting",
+   "heading": "5.7 H6 Management views and reporting `LLD-095`",
    "container": true,
    "requirements": [
     "O-DATA-01.R1",
+    "O-DATA-02.R2",
     "O-DATA-03.R2",
     "O-DATA-04.R4",
+    "O-DATA-05.R1",
     "O-DATA-07.R1",
     "O-DIST-01.R1",
     "O-DIST-03.R2",
@@ -11030,6 +11222,7 @@
     "O-KPI-05.R3",
     "O-KPI-06.R1",
     "O-KPI-06.R2",
+    "O-OPS-04.R2",
     "O-OVER-01.R1",
     "O-OVER-03.R1",
     "O-PIPE-01.R1",
@@ -11043,7 +11236,7 @@
    "id": "LLD-096",
    "kind": "LLD",
    "section": "5.7.1",
-   "heading": "5.7.1 Manager batches (`[data-sub=\"batches\"]`)",
+   "heading": "5.7.1 Manager batches (`[data-sub=\"batches\"]`) `LLD-096`",
    "container": false,
    "requirements": [
     "O-OVER-03.R1",
@@ -11057,7 +11250,7 @@
    "id": "LLD-097",
    "kind": "LLD",
    "section": "5.7.2",
-   "heading": "5.7.2 Manager follow-ups (`[data-sub=\"follow\"]`)",
+   "heading": "5.7.2 Manager follow-ups (`[data-sub=\"follow\"]`) `LLD-097`",
    "container": false,
    "requirements": [
     "O-KPI-05.R3",
@@ -11071,7 +11264,7 @@
    "id": "LLD-098",
    "kind": "LLD",
    "section": "5.7.3",
-   "heading": "5.7.3 Manager meetings (`[data-sub=\"meeting\"]`)",
+   "heading": "5.7.3 Manager meetings (`[data-sub=\"meeting\"]`) `LLD-098`",
    "container": false,
    "requirements": [
     "O-PIPE-03.R1",
@@ -11082,7 +11275,7 @@
    "id": "LLD-099",
    "kind": "LLD",
    "section": "5.7.4",
-   "heading": "5.7.4 Held meetings (`[data-sub=\"held\"]`)",
+   "heading": "5.7.4 Held meetings (`[data-sub=\"held\"]`) `LLD-099`",
    "container": false,
    "requirements": [
     "A-UI-05.R1",
@@ -11096,7 +11289,7 @@
    "id": "LLD-100",
    "kind": "LLD",
    "section": "5.7.5",
-   "heading": "5.7.5 Campaign (`[data-sub=\"campaign\"]`)",
+   "heading": "5.7.5 Campaign (`[data-sub=\"campaign\"]`) `LLD-100`",
    "container": false,
    "requirements": [
     "O-PIPE-05.R1",
@@ -11109,7 +11302,7 @@
    "id": "LLD-101",
    "kind": "LLD",
    "section": "5.7.6",
-   "heading": "5.7.6 Future interest (`[data-sub=\"future\"]`)",
+   "heading": "5.7.6 Future interest (`[data-sub=\"future\"]`) `LLD-101`",
    "container": false,
    "requirements": [
     "O-PERF-03.R1",
@@ -11121,7 +11314,7 @@
    "id": "LLD-102",
    "kind": "LLD",
    "section": "5.7.7",
-   "heading": "5.7.7 What a team lead may and may not do",
+   "heading": "5.7.7 What a team lead may and may not do `LLD-102`",
    "container": false,
    "requirements": [
     "A-AUTH-08.R2",
@@ -11143,15 +11336,21 @@
    "id": "LLD-103",
    "kind": "LLD",
    "section": "5.8",
-   "heading": "5.8 H7 intake, H8 people",
+   "heading": "5.8 H7 intake, H8 people `LLD-103`",
    "container": false,
    "requirements": [
     "O-ATT-01.R1",
     "O-ATT-01.R2",
     "O-ATT-02.R2",
+    "O-IMPORT-01.R2",
+    "O-IMPORT-02.R1",
+    "O-IMPORT-03.R1",
     "O-IMPORT-04.R1",
     "O-IMPORT-05.R1",
+    "O-USERS-02.R2",
     "O-USERS-03.R1",
+    "O-USERS-04.R1",
+    "O-USERS-05.R1",
     "S-ATT-01.R2"
    ]
   },
@@ -11159,7 +11358,7 @@
    "id": "LLD-104",
    "kind": "LLD",
    "section": "5.9",
-   "heading": "5.9 The box declaration",
+   "heading": "5.9 The box declaration `LLD-104`",
    "container": false,
    "requirements": [
     "A-UI-01.R1",
@@ -11189,7 +11388,7 @@
    "id": "LLD-105",
    "kind": "LLD",
    "section": "6",
-   "heading": "6. The flows",
+   "heading": "6. The flows `LLD-105`",
    "container": true,
    "requirements": []
   },
@@ -11197,12 +11396,13 @@
    "id": "LLD-106",
    "kind": "LLD",
    "section": "6.1",
-   "heading": "6.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`)",
+   "heading": "6.1 The pull and its batch (`S-PIPE-01`, `S-PIPE-02`, `S-PIPE-03`, `S-PIPE-16`, `S-PIPE-17`, `S-PIPE-19`, `D1`, `D2`, `D5`, `O-DIST-06.R1`, `O-PERF-02.R1`) `LLD-106`",
    "container": false,
    "requirements": [
     "O-DIST-06.R1",
     "O-PERF-02.R1",
     "S-PIPE-01.R1",
+    "S-PIPE-01.R2",
     "S-PIPE-01.R4",
     "S-PIPE-02.R2",
     "S-PIPE-03.R1",
@@ -11210,7 +11410,6 @@
     "S-PIPE-04.R1",
     "S-PIPE-04.R2",
     "S-PIPE-15.R1",
-    "S-PIPE-15.R4",
     "S-PIPE-17.R1",
     "S-PIPE-19.R1",
     "S-PIPE-20.R5"
@@ -11220,7 +11419,7 @@
    "id": "LLD-107",
    "kind": "LLD",
    "section": "6.2",
-   "heading": "6.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01` to `S-LEAD-09`, `D4`, `D8`)",
+   "heading": "6.2 The call and the result (`S-LEAD-10`, `S-LEAD-15.R3`, `S-PIPE-06`, `S-LEAD-01` to `S-LEAD-09`, `D4`, `D8`) `LLD-107`",
    "container": false,
    "requirements": [
     "A-UI-01.R1",
@@ -11237,13 +11436,13 @@
     "S-LEAD-15.R1",
     "S-LEAD-15.R3",
     "S-LEAD-16.R1",
+    "S-LEAD-20.R1",
     "S-PIPE-03.R3",
     "S-PIPE-06.R1",
     "S-PIPE-06.R2",
     "S-PIPE-06.R3",
     "S-PIPE-14.R3",
     "S-PIPE-15.R2",
-    "S-PIPE-15.R4",
     "S-PIPE-18.R1",
     "S-PIPE-22.R2"
    ]
@@ -11252,7 +11451,7 @@
    "id": "LLD-108",
    "kind": "LLD",
    "section": "6.3",
-   "heading": "6.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`)",
+   "heading": "6.3 The follow-up and its clock (`S-PIPE-11`, `S-LEAD-04`, `S-PIPE-22`, `D2`, `S-NOTIF-05`, `Q5`) `LLD-108`",
    "container": false,
    "requirements": [
     "S-LEAD-04.R2",
@@ -11261,7 +11460,6 @@
     "S-PIPE-11.R1",
     "S-PIPE-11.R3",
     "S-PIPE-15.R3",
-    "S-PIPE-15.R4",
     "S-PIPE-22.R1",
     "S-PIPE-22.R3"
    ]
@@ -11270,7 +11468,7 @@
    "id": "LLD-109",
    "kind": "LLD",
    "section": "6.4",
-   "heading": "6.4 Meeting, held, sale, and the freelancer's five figures (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `O-FREE-04.R1`, `M5`, `M8`, `Q2`, `D9`)",
+   "heading": "6.4 Meeting, held, sale, and the freelancer's five figures (`S-LEAD-05`, `S-LEAD-17`, `S-CAL-06`, `S-DEAL-01`, `S-DEAL-02`, `O-FREE-03.R1`, `O-FREE-04.R1`, `M5`, `M8`, `Q2`, `D9`) `LLD-109`",
    "container": false,
    "requirements": [
     "O-FREE-03.R1",
@@ -11291,7 +11489,7 @@
    "id": "LLD-110",
    "kind": "LLD",
    "section": "6.5",
-   "heading": "6.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`)",
+   "heading": "6.5 Distribution and reassignment (`O-DIST-01` to `O-DIST-06`, `S-PIPE-21`, `D5`, `O-AUDIT-04`, `Q3`) `LLD-110`",
    "container": false,
    "requirements": [
     "O-AUDIT-04.R1",
@@ -11311,7 +11509,7 @@
    "id": "LLD-111",
    "kind": "LLD",
    "section": "6.6",
-   "heading": "6.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`)",
+   "heading": "6.6 Resale and the owner's number (`S-RESALE`, `S-REQ`, `D6`) `LLD-111`",
    "container": false,
    "requirements": [
     "S-LEAD-07.R1",
@@ -11327,13 +11525,14 @@
    "id": "LLD-112",
    "kind": "LLD",
    "section": "6.7",
-   "heading": "6.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`)",
+   "heading": "6.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`) `LLD-112`",
    "container": false,
    "requirements": [
     "S-NOTIF-01.R1",
     "S-NOTIF-02.R1",
     "S-NOTIF-03.R1",
     "S-NOTIF-03.R2",
+    "S-NOTIF-03.R3",
     "S-NOTIF-03.R5",
     "S-NOTIF-04.R1",
     "S-NOTIF-04.R2"
@@ -11343,7 +11542,7 @@
    "id": "LLD-113",
    "kind": "LLD",
    "section": "6.8",
-   "heading": "6.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`)",
+   "heading": "6.8 Reporting (`M1` to `M9`, `O-OVER`, `O-KPI`, `O-DATA`) `LLD-113`",
    "container": false,
    "requirements": [
     "O-AUDIT-03.R1",
@@ -11363,7 +11562,7 @@
    "id": "LLD-114",
    "kind": "LLD",
    "section": "7",
-   "heading": "7. Test hooks",
+   "heading": "7. Test hooks `LLD-114`",
    "container": true,
    "requirements": []
   },
@@ -11371,7 +11570,7 @@
    "id": "LLD-115",
    "kind": "LLD",
    "section": "7.1",
-   "heading": "7.1 A-AUTH (`e2e/20-auth.spec.ts`)",
+   "heading": "7.1 A-AUTH (`e2e/20-auth.spec.ts`) `LLD-115`",
    "container": false,
    "requirements": [
     "A-AUTH-01.R1",
@@ -11394,7 +11593,7 @@
    "id": "LLD-116",
    "kind": "LLD",
    "section": "7.2",
-   "heading": "7.2 A-SHELL (`e2e/21-shell.spec.ts`)",
+   "heading": "7.2 A-SHELL (`e2e/21-shell.spec.ts`) `LLD-116`",
    "container": false,
    "requirements": [
     "A-SHELL-01.R1",
@@ -11416,7 +11615,7 @@
    "id": "LLD-117",
    "kind": "LLD",
    "section": "7.3",
-   "heading": "7.3 A-UI (`e2e/22-ui.spec.ts`)",
+   "heading": "7.3 A-UI (`e2e/22-ui.spec.ts`) `LLD-117`",
    "container": false,
    "requirements": [
     "A-UI-01.R1",
@@ -11433,7 +11632,7 @@
    "id": "LLD-118",
    "kind": "LLD",
    "section": "7.4",
-   "heading": "7.4 S-PIPE (`e2e/23-pipe.spec.ts`)",
+   "heading": "7.4 S-PIPE (`e2e/23-pipe.spec.ts`) `LLD-118`",
    "container": false,
    "requirements": [
     "S-PIPE-01.R1",
@@ -11469,7 +11668,6 @@
     "S-PIPE-15.R1",
     "S-PIPE-15.R2",
     "S-PIPE-15.R3",
-    "S-PIPE-15.R4",
     "S-PIPE-16.R1",
     "S-PIPE-16.R2",
     "S-PIPE-17.R1",
@@ -11493,7 +11691,7 @@
    "id": "LLD-119",
    "kind": "LLD",
    "section": "7.5",
-   "heading": "7.5 S-LEAD (`e2e/24-lead.spec.ts`)",
+   "heading": "7.5 S-LEAD (`e2e/24-lead.spec.ts`) `LLD-119`",
    "container": false,
    "requirements": [
     "S-LEAD-01.R1",
@@ -11536,7 +11734,7 @@
    "id": "LLD-120",
    "kind": "LLD",
    "section": "7.6",
-   "heading": "7.6 S-DEAL (`e2e/25-deal.spec.ts`)",
+   "heading": "7.6 S-DEAL (`e2e/25-deal.spec.ts`) `LLD-120`",
    "container": false,
    "requirements": [
     "S-DEAL-01.R1",
@@ -11549,7 +11747,7 @@
    "id": "LLD-121",
    "kind": "LLD",
    "section": "7.7",
-   "heading": "7.7 S-CAL (`e2e/26-cal.spec.ts`)",
+   "heading": "7.7 S-CAL (`e2e/26-cal.spec.ts`) `LLD-121`",
    "container": false,
    "requirements": [
     "S-CAL-01.R1",
@@ -11565,7 +11763,7 @@
    "id": "LLD-122",
    "kind": "LLD",
    "section": "7.8",
-   "heading": "7.8 S-NOTIF (`e2e/27-notif.spec.ts`)",
+   "heading": "7.8 S-NOTIF (`e2e/27-notif.spec.ts`) `LLD-122`",
    "container": false,
    "requirements": [
     "S-NOTIF-01.R1",
@@ -11585,7 +11783,7 @@
    "id": "LLD-123",
    "kind": "LLD",
    "section": "7.9",
-   "heading": "7.9 S-RESALE and S-REQ and S-BCAST (`e2e/28-resale`, `29-req`, `30-bcast`)",
+   "heading": "7.9 S-RESALE and S-REQ and S-BCAST (`e2e/28-resale`, `29-req`, `30-bcast`) `LLD-123`",
    "container": false,
    "requirements": [
     "S-BCAST-01.R1",
@@ -11611,7 +11809,7 @@
    "id": "LLD-124",
    "kind": "LLD",
    "section": "7.10",
-   "heading": "7.10 S-TOOLS, S-KNOW, S-LABEL (`e2e/31-tools`, `32-know`, `33-label`)",
+   "heading": "7.10 S-TOOLS, S-KNOW, S-LABEL (`e2e/31-tools`, `32-know`, `33-label`) `LLD-124`",
    "container": false,
    "requirements": [
     "S-KNOW-01.R1",
@@ -11632,7 +11830,7 @@
    "id": "LLD-125",
    "kind": "LLD",
    "section": "7.11",
-   "heading": "7.11 O-PIPE (`e2e/34-opipe.spec.ts`)",
+   "heading": "7.11 O-PIPE (`e2e/34-opipe.spec.ts`) `LLD-125`",
    "container": false,
    "requirements": [
     "O-PIPE-01.R1",
@@ -11653,7 +11851,7 @@
    "id": "LLD-126",
    "kind": "LLD",
    "section": "7.12",
-   "heading": "7.12 O-OVER and O-KPI (`e2e/35-over`, `36-kpi`)",
+   "heading": "7.12 O-OVER and O-KPI (`e2e/35-over`, `36-kpi`) `LLD-126`",
    "container": false,
    "requirements": [
     "O-KPI-01.R1",
@@ -11678,7 +11876,7 @@
    "id": "LLD-127",
    "kind": "LLD",
    "section": "7.13",
-   "heading": "7.13 O-AUDIT (`e2e/37-audit.spec.ts`)",
+   "heading": "7.13 O-AUDIT (`e2e/37-audit.spec.ts`) `LLD-127`",
    "container": false,
    "requirements": [
     "O-AUDIT-01.R1",
@@ -11693,7 +11891,7 @@
    "id": "LLD-128",
    "kind": "LLD",
    "section": "7.14",
-   "heading": "7.14 O-OPS and O-PERF (`e2e/38-ops`, `46-stress`)",
+   "heading": "7.14 O-OPS and O-PERF (`e2e/38-ops`, `46-stress`) `LLD-128`",
    "container": false,
    "requirements": [
     "O-OPS-01.R1",
@@ -11717,7 +11915,7 @@
    "id": "LLD-129",
    "kind": "LLD",
    "section": "7.15",
-   "heading": "7.15 O-DATA (`e2e/39-data.spec.ts`)",
+   "heading": "7.15 O-DATA (`e2e/39-data.spec.ts`) `LLD-129`",
    "container": false,
    "requirements": [
     "O-DATA-01.R1",
@@ -11739,7 +11937,7 @@
    "id": "LLD-130",
    "kind": "LLD",
    "section": "7.16",
-   "heading": "7.16 O-IMPORT (`e2e/40-import.spec.ts`)",
+   "heading": "7.16 O-IMPORT (`e2e/40-import.spec.ts`) `LLD-130`",
    "container": false,
    "requirements": [
     "O-IMPORT-01.R1",
@@ -11759,7 +11957,7 @@
    "id": "LLD-131",
    "kind": "LLD",
    "section": "7.17",
-   "heading": "7.17 O-DIST, O-DND, O-FREE (`e2e/41-dist`, `42-dnd`, `43-free`)",
+   "heading": "7.17 O-DIST, O-DND, O-FREE (`e2e/41-dist`, `42-dnd`, `43-free`) `LLD-131`",
    "container": false,
    "requirements": [
     "O-DIST-01.R1",
@@ -11784,7 +11982,7 @@
    "id": "LLD-132",
    "kind": "LLD",
    "section": "7.18",
-   "heading": "7.18 O-USERS, O-ATT, S-ATT (`e2e/44-users`, `45-att`)",
+   "heading": "7.18 O-USERS, O-ATT, S-ATT (`e2e/44-users`, `45-att`) `LLD-132`",
    "container": false,
    "requirements": [
     "O-ATT-01.R1",
@@ -11808,7 +12006,7 @@
    "id": "LLD-133",
    "kind": "LLD",
    "section": "8",
-   "heading": "8. The staged build plan",
+   "heading": "8. The staged build plan `LLD-133`",
    "container": true,
    "requirements": [
     "A-AUTH-08.R2"
@@ -11818,7 +12016,7 @@
    "id": "LLD-134",
    "kind": "LLD",
    "section": "8.1",
-   "heading": "8.1 Stage 1: the foundations",
+   "heading": "8.1 Stage 1: the foundations `LLD-134`",
    "container": false,
    "requirements": [
     "A-AUTH-06.R1",
@@ -11846,7 +12044,7 @@
    "id": "LLD-135",
    "kind": "LLD",
    "section": "8.2",
-   "heading": "8.2 Stage 2: the panel and the result behaviour",
+   "heading": "8.2 Stage 2: the panel and the result behaviour `LLD-135`",
    "container": false,
    "requirements": [
     "A-UI-01.R1",
@@ -11867,15 +12065,14 @@
     "S-PIPE-04.R1",
     "S-PIPE-04.R2",
     "S-PIPE-11.R3",
-    "S-PIPE-15.R1",
-    "S-PIPE-15.R4"
+    "S-PIPE-15.R1"
    ]
   },
   "LLD-136": {
    "id": "LLD-136",
    "kind": "LLD",
    "section": "8.3",
-   "heading": "8.3 Stage 3: distribution, reports, the logs and the settings",
+   "heading": "8.3 Stage 3: distribution, reports, the logs and the settings `LLD-136`",
    "container": false,
    "requirements": [
     "O-AUDIT-04.R1",
@@ -11897,7 +12094,7 @@
    "id": "LLD-137",
    "kind": "LLD",
    "section": "9",
-   "heading": "9. Risks and the one-way doors",
+   "heading": "9. Risks and the one-way doors `LLD-137`",
    "container": true,
    "requirements": []
   },
@@ -11905,7 +12102,7 @@
    "id": "LLD-138",
    "kind": "LLD",
    "section": "9.1",
-   "heading": "9.1 One-way doors",
+   "heading": "9.1 One-way doors `LLD-138`",
    "container": false,
    "requirements": []
   },
@@ -11913,7 +12110,7 @@
    "id": "LLD-139",
    "kind": "LLD",
    "section": "9.2",
-   "heading": "9.2 Data that must be backfilled",
+   "heading": "9.2 Data that must be backfilled `LLD-139`",
    "container": false,
    "requirements": [
     "O-IMPORT-05.R1",
@@ -11925,7 +12122,7 @@
    "id": "LLD-140",
    "kind": "LLD",
    "section": "9.3",
-   "heading": "9.3 The live app's data at each stage",
+   "heading": "9.3 The live app's data at each stage `LLD-140`",
    "container": false,
    "requirements": []
   },
@@ -11933,20 +12130,23 @@
    "id": "LLD-141",
    "kind": "LLD",
    "section": "9.4",
-   "heading": "9.4 The risks worth naming",
+   "heading": "9.4 The risks worth naming `LLD-141`",
    "container": false,
    "requirements": [
     "A-SHELL-07.R1",
     "O-DATA-04.R4",
     "O-FREE-05.R1",
-    "O-KPI-05.R1"
+    "O-KPI-05.R1",
+    "O-OPS-01.R2",
+    "O-OPS-01.R4",
+    "O-PERF-01.R1"
    ]
   },
   "LLD-142": {
    "id": "LLD-142",
    "kind": "LLD",
    "section": "10",
-   "heading": "10. The short list that needs the owner",
+   "heading": "10. The short list that needs the owner `LLD-142`",
    "container": false,
    "requirements": [
     "O-OPS-01.R1",
@@ -11957,7 +12157,7 @@
    "id": "LLD-143",
    "kind": "LLD",
    "section": "11",
-   "heading": "11. What the build agent reads first",
+   "heading": "11. What the build agent reads first `LLD-143`",
    "container": false,
    "requirements": []
   }

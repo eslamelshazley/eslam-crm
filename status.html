@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261230-0677";</script>
-<link rel="stylesheet" href="styles.css?v=20261230-0677">
+<script>window.CRM_BUILD="20261230-0679";</script>
+<link rel="stylesheet" href="styles.css?v=20261230-0679">
 <style>
   body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
   .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
@@ -50,6 +50,13 @@
   .tr-cnf ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; }
   .tr-cnf li { opacity: .85; }
   .tr-cnf b { font-weight: 600; }
+  .tr-gaps { margin: 14px 0 4px; font-size: 12.5px; }
+  .tr-gaps h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; opacity: .8; }
+  .tr-gaprow { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .tr-gaprow b { min-width: 130px; font-weight: 600; }
+  .tr-gaprow span { opacity: .9; }
+  .tr-gaprow i { font-style: normal; opacity: .55; flex-basis: 100%; }
+  .tr-repo-note { margin: 8px 0 0; font-size: 12px; opacity: .6; }
   .tr-table .tid { white-space: nowrap; }
   @media (max-width: 620px) {
     .status-figs { grid-template-columns: repeat(2, 1fr); }
@@ -86,6 +93,7 @@
       <div class="tr-rows" id="tr-rows-wrap"></div>
       <p class="status-err info" id="tr-note" hidden></p>
       <div class="tr-cnf" id="tr-cnf" hidden></div>
+      <div class="tr-gaps" id="tr-gaps" hidden></div>
       <div id="tr-controls" hidden>
         <div class="tr-filter">
           <button type="button" class="tr-btn on" data-tr="all">All</button>
@@ -95,7 +103,7 @@
           <button type="button" class="tr-btn" data-tr="unmapped">No code entry</button>
         </div>
         <div class="tr-wrap"><table class="tr-table"><thead><tr>
-          <th>Requirement</th><th>HLD ids</th><th>LLD ids</th><th>Code</th><th>Test</th><th>Status</th>
+          <th>Requirement</th><th>HLD ids</th><th>LLD ids</th><th>Test</th><th>Status</th>
         </tr></thead><tbody id="tr-body"></tbody></table></div>
         <div id="tr-orphans"></div>
       </div>
@@ -105,7 +113,7 @@
     <p class="status-err info" id="stale" hidden></p>
     <p class="status-err" id="err" hidden></p>
   </main>
-<script src="config.js?v=20261230-0677"></script>
+<script src="config.js?v=20261230-0679"></script>
 <script>
 (function () {
   var cfg = window.CRM_CONFIG || {};
@@ -121,7 +129,7 @@
      ومش بتظهر هنا. الأربع صفوف زي ما هي، اتجاهين في كل صف، وكل رقم من ملف. */
   var FILES = { reqs: ['e2e/requirements.json'],
                 design: ['e2e/traceability.json','traceability.json'],
-                code: ['e2e/code_map.json','code_map.json'],
+                code: ['e2e/lld_code_map.json','lld_code_map.json'],
                 tests: ['e2e/test_map.json','test_map.json'] };
   var D = { reqs: null, design: null, code: null, tests: null };
 
@@ -190,10 +198,17 @@
     var hldOrph = (dz && dz.orphans && dz.orphans.hld) || [];
     var lldOrph = (dz && dz.orphans && dz.orphans.lld) || [];
     var l2 = (dz && dz.levels && dz.levels['2_hld_to_lld']) || {};
+    var l1 = (dz && dz.levels && dz.levels['1_reqs_to_hld']) || {};
+    var l1with = dz ? l1.to_with_from : null;
+    var l2covered = dz ? l2.covered_from : null;
+    var l2total = dz ? l2.total_from : null;
+    var l2partial = dz ? l2.partial_from : null;
+    var l2missing = dz ? l2.missing_from : null;
     var hldToLld = (l2.covered_from === undefined || l2.partial_from === undefined || !dz) ? null : (l2.covered_from + l2.partial_from);
 
     /* الكود: مدخلات بتشاور على ids تصميم */
-    var entries = (cm && (cm.entries || [])) || [];
+    var out = (cm && (cm.rows || [])) || [];
+    var entries = out;
     var cCov = 0, cPart = 0, cMiss = 0, codeToLld = 0;
     var lldIdsWithCode = {};
     entries.forEach(function (e) {
@@ -213,41 +228,55 @@
     tRows.forEach(function (r) { if (r && r.id) tById[r.id] = r; });
     var absent = (reqTotal === null || !tm) ? [] : reqIds.filter(function (id) { return !tById[id]; });
 
+    /* الصف 3 بيقري lld_code_map.json: الـmapped أولاً، بعده covered، وبعدهم
+       partial وmissing، وبعدهم قائمة الفجوات بالملف. */
+    var cmc = (cm && cm.counts) || {};
+    var codeMapped = cmc.mapped === undefined ? null : cmc.mapped;
+    var codeCovered = cmc.covered === undefined ? null : cmc.covered;
+    var codePartial = cmc.partial === undefined ? null : cmc.partial;
+    var codeMissing = cmc.missing === undefined ? null : cmc.missing;
+    var lldTotal = (dzc.lld_ids === undefined) ? null : dzc.lld_ids;
+    var gapsByFile = (cm && cm.counts && (cm.counts.gaps_grouped || cm.counts.gaps_by_file)) || null;
+    var codeNote = (cm && cm.notes && cm.notes[0]) || null;
+
     wrap.innerHTML =
       rowHtml('1 \u00b7 Requirements \u2194 HLD', 'reqs \u2192 HLD', dz ? dzc.req_hld_covered : null, reqTotal,
-        'HLD \u2192 reqs', hldWith, hldTotal, hldOrph.length ? (hldOrph.length + ' orphans = ' + (pctOf(hldOrph.length, hldTotal) || '\u2014')) : null,
+        'HLD \u2192 reqs', dz ? l1with : null, hldTotal, hldOrph.length ? (hldOrph.length + ' orphans = ' + (pctOf(hldOrph.length, hldTotal) || '\u2014')) : null,
         dz ? ('partial ' + figNum(dzc.req_hld_partial) + ' \u00b7 missing ' + figNum(dzc.req_hld_missing) +
               ' \u00b7 orphan ids: ' + joinList(hldOrph) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
-      rowHtml('2 \u00b7 HLD \u2194 LLD', 'HLD \u2192 LLD', hldToLld, l2.total_from === undefined ? null : l2.total_from,
-        'LLD \u2192 HLD', lldWith, lldTotal, lldOrph.length ? (lldOrph.length + ' orphans = ' + (pctOf(lldOrph.length, lldTotal) || '\u2014')) : null,
-        dz ? ('covered ' + figNum(l2.covered_from) + ' \u00b7 partial ' + figNum(l2.partial_from) +
-              ' \u00b7 per requirement ' + figNum(dzc.req_lld_covered) + ' covered \u00b7 ' + figNum(dzc.req_lld_partial) + ' partial \u00b7 ' + figNum(dzc.req_lld_missing) + ' missing' +
+      rowHtml('2 \u00b7 HLD \u2194 LLD', 'HLD \u2192 LLD', dz ? l2covered : null, dz ? l2total : null,
+        'LLD \u2192 HLD', dz ? lldWith : null, lldTotal, lldOrph.length ? (lldOrph.length + ' orphans = ' + (pctOf(lldOrph.length, lldTotal) || '\u2014')) : null,
+        dz ? ('partial ' + figNum(l2partial) + ' \u00b7 missing ' + figNum(l2missing) +
               ' \u00b7 orphan ids: ' + joinList(lldOrph) + ' \u00b7 traceability.json') : 'traceability.json \u2014 not published yet') +
-      rowHtml('3 \u00b7 LLD \u2194 code', 'LLD \u2192 code', codeLldIds, lldTotal,
-        'code \u2192 LLD', codeToLld, entries.length || null, null,
-        cm ? ('code_map.json \u00b7 ' + cCov + ' covered \u00b7 ' + cPart + ' partial \u00b7 ' + cMiss + ' missing \u00b7 ' +
-              figNum(noCode) + ' of ' + figNum(reqTotal) + ' requirements with no entry \u00b7 ' +
-              (entries.length - codeToLld) + ' of ' + entries.length + ' entries cite no LLD id') : 'code_map.json \u2014 not published yet') +
-      rowHtml('4 \u00b7 Testing \u2194 requirements', 'testing \u2192 reqs', tmc.covered, tmc.reqs_total,
-        'reqs \u2192 testing', tmc.covered, tmc.reqs_total, null,
-        tm ? ('partial ' + figNum(tmc.partial) + ' \u00b7 none ' + figNum(tmc.none) + ' \u00b7 cases ' + figNum(tmc.cases_total) +
-              ' \u00b7 mapped ' + figNum(tmc.cases_mapped) + ' \u00b7 orphans ' + figNum(tmc.orphan_cases) + ' \u00b7 test_map.json') : 'test_map.json \u2014 not published yet');
+      rowHtml('3 \u00b7 LLD \u2194 code', 'LLD \u2192 code mapped', codeMapped, lldTotal,
+        'covered', codeCovered, lldTotal, null,
+        cm ? ('partial ' + figNum(codePartial) + ' \u00b7 missing ' + figNum(codeMissing) + ' \u00b7 lld_code_map.json') : 'lld_code_map.json \u2014 not published yet') +
+      rowHtml('4 \u00b7 Testing \u2194 requirements', 'testing \u2192 reqs', null, null,
+        'reqs \u2192 testing', null, null, null,
+        'pending: the test map is keyed to requirements, not to LLD ids, so level 4 has no rows yet');
 
-    var missing = [];
-    if (!rj) missing.push('requirements.json');
-    if (!dz) missing.push('traceability.json');
-    if (!cm) missing.push('code_map.json');
-    if (!tm) missing.push('test_map.json');
-    var note = document.getElementById('tr-note');
-    if (note) {
-      var bits = [];
-      if (reqTotal !== null) bits.push('requirements.json ' + reqTotal);
-      if (dz) bits.push('traceability.json ' + figNum(dzc.requirements));
-      if (tm) bits.push('test_map.json ' + figNum(tmc.reqs_total));
-      if (absent.length) bits.push('not in the test map: ' + joinList(absent));
-      if (missing.length) bits.push('not published: ' + missing.join(', '));
-      note.hidden = !bits.length;
-      note.textContent = bits.join(' \u00b7 ');
+    /* 0678: الفجوات بالملف — قائمة واحدة مقروءة بدل ما تتوزع على الأرقام */
+    var gapbox = document.getElementById('tr-gaps');
+    if (gapbox) {
+      if (gapsByFile) {
+        var order = Object.keys(gapsByFile).sort(function (a, b) { return gapsByFile[b] - gapsByFile[a]; });
+        var byKey = {};
+        out.forEach(function (r) {
+          if (r.status === 'covered') return;
+          var f = r.file || (r.gap === 'no code claimed' ? 'no code claimed'
+            : (String(r.gap).indexOf('document section') === 0 ? 'document section: no code by design'
+            : (String(r.gap).indexOf('container heading') === 0 ? 'container heading: its sub-sections carry the code' : 'no code claimed')));
+          var key = f.indexOf('migrations') === 0 ? 'migrations/*.sql' : (f.indexOf('sql/') === 0 ? 'sql/*.sql' : f);
+          var arr = byKey[key] = byKey[key] || [];
+          if (arr.indexOf(r.lld_id) < 0) arr.push(r.lld_id);
+        });
+        gapbox.innerHTML = '<h3>Gaps by file</h3>' + order.map(function (f) {
+          var ids = byKey[f] || [];
+          return '<div class="tr-gaprow"><b>' + f + '</b> <span>' + gapsByFile[f] + '</span>' +
+                 '<i>' + ids.slice(0, 60).join(' \u00b7 ') + (ids.length > 60 ? ' \u2026' : '') + '</i></div>';
+        }).join('') + (codeNote ? '<p class="tr-repo-note">' + codeNote + '</p>' : '');
+        gapbox.hidden = false;
+      } else { gapbox.hidden = true; }
     }
 
     /* 0677: اللي مدّعي إنه موجود ومش موجود — ده أهم سطر في الصفحة بعد الأرقام */
@@ -317,9 +346,9 @@
         }).join(' ');
       };
       return '<tr><td dir="ltr"><span class="tid">' + r.id + '</span></td><td dir="ltr">' + cell(r.hld) + '</td><td dir="ltr">' + cell(r.lld) + '</td>' +
-             '<td dir="ltr">' + r.code + '</td><td dir="ltr">' + r.test + '</td>' +
+             '<td dir="ltr">' + r.test + '</td>' +
              '<td class="tr-st ' + r.status + '">' + r.status + '</td></tr>';
-    }).join('') : '<tr><td colspan="6">Nothing in this bucket.</td></tr>';
+    }).join('') : '<tr><td colspan="5">Nothing in this bucket.</td></tr>';
   }
 
   Promise.all([grab(FILES.reqs), grab(FILES.design), grab(FILES.code), grab(FILES.tests)]).then(function (res) {

@@ -674,7 +674,11 @@
     var phoneMapped = Object.keys(V.imp.map).some(function (k) { return V.imp.map[k] === 'phone'; });
     if (!phoneMapped) {
       out.hidden = false; out.className = 'msg err';
-      out.textContent = T('ظبط عمود الموبايل الأول');
+      /* O-IMPORT-02.R2: the refusal is a code and not only words, and it comes
+         before the first insert, so nothing is written. */
+      out.setAttribute('data-t', 'err');
+      out.setAttribute('data-code', 'err.import_no_phone');
+      out.textContent = refuseWords('import_no_phone');
       return;
     }
     if (!V.imp.rows.length) {

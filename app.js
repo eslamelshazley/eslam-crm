@@ -1873,7 +1873,7 @@ function drawList(hostEl, opts) {
             .map((x) => `<span class="chip mini">${esc(x.name)}</span>`).join('');
           return mark + rest;
         })()}</span>
-        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
+        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" data-t="pull-count" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
         ${(l.past_deal && l.past_deal.has_deal) ? `<span class="chip mini deal-before" data-chip="past-deal" title="${esc(tr('عمل ديل قبل كدا'))}">${esc(tr('ديل سابق'))}${l.past_deal.deal_count > 1 ? ' ×' + l.past_deal.deal_count : ''}</span>` : ''}
         ${l.closed_at ? `<span class="chip mini closed" data-chip="closed">${esc(tr('مقفول'))}</span>` : ''}
         ${(() => {
@@ -4731,7 +4731,7 @@ function dataCell(k, l, names) {
   if (k === 'owner') return `<td>${esc(names.get(l.owner_id) || '—')}</td>`;
   if (k === 'status') return `<td><span class="chip mini${l.is_dnc ? ' dnc' : ''}${code === 'future_potential' ? ' future' : ''}">${esc(stt.name_ar)}</span></td>`;
   if (k === 'attempt_count') return `<td class="num">${l.attempt_count || 0}</td>`;
-  if (k === 'pull_count') return `<td class="num">${l.pull_count || 0}</td>`;
+  if (k === 'pull_count') return `<td class="num" data-t="pull-count">${l.pull_count || 0}</td>`;
   if (k === 'last_attempt_at') return `<td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>`;
   if (k === 'entered_at') return `<td>${esc(fmtDate(l.entered_at))}</td>`;
   if (k === 'dnd') return `<td>${l.is_dnc ? '✓' : ''}</td>`;
@@ -10114,7 +10114,7 @@ async function drawDist(body) {
         <span class="chip mini${code === 'new' || code === 'no_answer' ? '' : ' ok'}">${esc(stName(code))}</span>
         ${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}
         ${locked ? '<span class="chip mini">مقفول</span>' : ''}
-        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
+        ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" data-t="pull-count">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
       </span>
     </label>`;
   }).join('');

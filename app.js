@@ -5067,7 +5067,7 @@ async function loadDataRows() {
             </tr>
           </thead>
           <tbody>
-            ${rows.length ? rows.map((l) => `<tr>${dataState.cols.map((k) => dataCell(k, l, names)).join('')}</tr>`).join('') : `<tr><td colspan="${dataState.cols.length}" class="muted">مفيش نتائج بالفلاتر دي</td></tr>`}
+            ${rows.length ? rows.map((l) => `<tr>${dataState.cols.map((k) => dataCell(k, l, names)).join('')}</tr>`).join('') : `<tr><td colspan="${dataState.cols.length}" class="muted">${esc(tr('مفيش نتائج بالفلاتر دي'))} (${(dataState.filters || []).length})</td></tr>`}
           </tbody>
         </table>
       </div>

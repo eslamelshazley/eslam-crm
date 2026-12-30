@@ -1,7 +1,16 @@
 -- ============================================================================
 -- 0196_internal_is_a_function.sql
 --
--- Status: applied on the scratch chain only. Not deployed, not pushed.
+-- Status: applied to the live project on 2026-12-31.
+--
+-- Changed on 2026-12-31, before it was applied anywhere: the live project carries two
+-- hand-made insert policies on leads, leads_insert and leads_insert_hos, that no file in
+-- this repository writes and that a rebuilt database never has, so the create below
+-- collided on live with 42710. This file has no begin/commit, so the two drops that were
+-- already here would have committed and left live with no policy letting a seller insert
+-- their own lead. Two drop-if-exists lines were added for the two live-only names. The
+-- body is otherwise unchanged. The replaced version was md5 0a9964edd48d5cb8ee3793b8d2b29e85;
+-- the version applied is the md5 in this file's row in README.md.
 --
 -- What it does
 --   1. Creates public.internal(), the predicate the design names and the schema never
@@ -105,6 +114,8 @@ create policy leads_update_staff on public.leads for update to authenticated
 
 drop policy if exists leads_insert_own_seller on public.leads;
 drop policy if exists leads_insert_staff on public.leads;
+drop policy if exists leads_insert on public.leads;
+drop policy if exists leads_insert_hos on public.leads;
 create policy leads_insert on public.leads for insert to authenticated
   with check (auth.uid() is not null
               and ((owner_id = auth.uid() and logged_by = auth.uid())

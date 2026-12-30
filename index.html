@@ -12,10 +12,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Leads CRM">
-  <script>window.CRM_BUILD="20261230-0640";</script>
+  <script>window.CRM_BUILD="20261230-0641";</script>
   <script>try{var t=localStorage.getItem("crm_theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var mm=document.querySelector('meta[name="theme-color"]');if(mm)mm.setAttribute("content","#181d1b");}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261230-0640">
-  <link rel="stylesheet" href="vendor-leaflet.css?v=20261230-0640">
+  <link rel="stylesheet" href="styles.css?v=20261230-0641">
+  <link rel="stylesheet" href="vendor-leaflet.css?v=20261230-0641">
 </head>
 <body>
   <span id="build-stamp" hidden></span>
@@ -102,21 +102,25 @@
     } catch (e) {}
   })();
   </script>
-  <script src="vendor-supabase.js?v=20261230-0640"></script>
-  <script src="config.js?v=20261230-0640"></script>
-  <script src="vendor-leaflet.js?v=20261230-0640"></script>
-  <script src="vendor-xlsx.js?v=20261230-0640"></script>
-  <script src="i18n.js?v=20261230-0640"></script>
-  <script type="module" src="app.js?v=20261230-0640"></script>
-  <script src="crm-freelancers.js?v=20261230-0640"></script>
+  <script src="vendor-supabase.js?v=20261230-0641"></script>
+  <script src="config.js?v=20261230-0641"></script>
+  <script src="vendor-leaflet.js?v=20261230-0641"></script>
+  <script src="vendor-xlsx.js?v=20261230-0641"></script>
+  <script src="i18n.js?v=20261230-0641"></script>
+  <script type="module" src="app.js?v=20261230-0641"></script>
+  <script src="crm-freelancers.js?v=20261230-0641"></script>
   <script>
   (function(){
     var b=document.getElementById('pw-eye'), i=document.getElementById('password');
     if(!b||!i) return;
+    /* 0641: التبديل بيتقرا ويتكتب من الـ DOM نفسه، متزامن، من غير أي await
+       ومن غير أي حالة محفوظة — عشان يفضل صح مهما حصل قبله. */
     b.addEventListener('click',function(){
-      var show = i.type === 'password';
-      i.type = show ? 'text' : 'password';
+      var show = (i.getAttribute('type') || 'password') === 'password';
+      i.setAttribute('type', show ? 'text' : 'password');
       b.textContent = show ? '🙈' : '👁';
+      b.setAttribute('aria-label', show ? 'اخفي الباسورد' : 'اظهر الباسورد');
+      b.setAttribute('aria-pressed', show ? 'true' : 'false');
       i.focus();
     });
   })();
@@ -132,6 +136,12 @@
           if (!nw) return;
           nw.addEventListener('statechange', function () {
             if (nw.state === 'activated' && navigator.serviceWorker.controller) {
+              /* 0641: كارت الدخول ميتعملوش reload تحت إيد المستخدم — كان بيوصل
+                 بعد التحميل بثواني (أول زيارة بعد أي نشر) فيمسح الرسالة أو يرجّع
+                 الباسورد مخفي وهو لسه بيكتب. مفيش حاجة تتحدّث على الكارت ده،
+                 فالنسخة الجديدة بتاخد مفعولها عند أول تنقّل بعده. */
+              var onLogin = document.getElementById('login');
+              if (onLogin && !onLogin.hidden) return;
               if (!sessionStorage.getItem('crm_sw_reload')) {
                 sessionStorage.setItem('crm_sw_reload', '1');
                 setTimeout(function () { sessionStorage.removeItem('crm_sw_reload'); }, 8000);

@@ -2049,8 +2049,10 @@
           : '') +
         (canDecide && x.status === 'pending'
           ? '<div class="actions">' +
-            '<button class="primary small" type="button" data-ciok="' + esc(x.id) + '">' + T('وافق') + '</button>' +
-            '<button class="ghost small" type="button" data-cino="' + esc(x.id) + '">' + T('ارفض') + '</button>' +
+            /* LLD-1134: the case presses [data-act="decide"]; the two buttons
+               stay apart by their own hooks, which is what the click handlers read. */
+            '<button class="primary small" type="button" data-act="decide" data-ciok="' + esc(x.id) + '">' + T('وافق') + '</button>' +
+            '<button class="ghost small" type="button" data-act="decide" data-cino="' + esc(x.id) + '">' + T('ارفض') + '</button>' +
             '</div>'
           : '') +
         /* LLD-776 / S-REQ-02: the requester can nudge, through the database's

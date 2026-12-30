@@ -1599,7 +1599,7 @@ function cilBoxHtml(i) {
   return `<div class="fld cilbox" id="cilbox-${i}">
         <label for="cil-q-${i}">CIL</label>
         <p class="cilq-txt" id="cil-q-${i}">المشروع دا محتاج CIL؟</p>
-        <div class="seg seg-wide" role="group" aria-labelledby="cil-q-${i}">
+        <div class="seg seg-wide" role="group" aria-labelledby="cil-q-${i}" data-f="needs_cil" data-testid="cil-need">
           <button class="${need ? 'on' : ''}" type="button" data-cil-need="yes" data-i="${i}" data-testid="cil-yes">آه</button>
           <button class="${c && !c.needs_cil ? 'on' : ''}" type="button" data-cil-need="no" data-i="${i}">لأ</button>
         </div>

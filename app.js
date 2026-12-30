@@ -5498,7 +5498,7 @@ function sellerStateBadge(id) {
   if (!id) return '';
   const s = (ownerState.sellers || []).find((x) => x.id === id);
   if (!s || s.active !== false) return '';
-  return ` <span class="chip mini dnc" data-t="account-state">${esc(tr('حساب موقوف'))}</span>`;
+  return ` <span class="chip mini dnc" data-t="account-state" data-case="inactive">${esc(tr('حساب موقوف'))}</span>`;
 }
 
 /* every paint that adds a field gets its marker, and a field the dictionary does not know

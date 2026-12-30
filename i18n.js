@@ -1042,6 +1042,8 @@
     "err.dup_phone": "That number is already in the database",
     "err.phone_taken": "That number is on another account",
     "err.second_decision": "That request has already been answered",
+    "قفل %": "Closing %",
+    "تيم ليدر %": "Team lead %",
     "err.payout_voided": "That payout is already void",
     "err.adjustment_zero": "An adjustment cannot be zero",
     "err.nothing_due": "Nothing new is due this month",

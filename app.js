@@ -1750,8 +1750,14 @@ async function pullBatch() {
           const { data: lds } = await sb.from('leads').select('id, is_dnc').in('id', lids).eq('is_dnc', true);
           const bad = (lds || []).map((x) => x.id);
           if (bad.length) {
-            const { data: back } = await sb.rpc('crm_return_to_pool', { p_leads: bad });
-            blockedOut = (back && back.returned) || bad.length;
+            /* LLD-710: a single lead's release is crm_release_lead, the function the rule
+               names; the bulk array path is the distribution screen's, not this one. */
+            let released = 0;
+            for (const leadId of bad) {
+              const { error: relErr } = await sb.rpc('crm_release_lead', { p_lead_id: leadId, p_kind: 'pool_blocked', p_reason: 'is_dnc' });
+              if (!relErr) released++;
+            }
+            blockedOut = released;
             if (window.CRM_OPS) window.CRM_OPS.fault('pull', 'blocked lead in pull', { screen: 'pipeline', count: blockedOut, code: 'pool_blocked' }, 'fault');
           }
         }

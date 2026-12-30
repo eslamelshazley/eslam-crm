@@ -127,6 +127,13 @@
     'حفظ النسبة': 'Save the split',
     'رجوع': 'Back',
     'علّمه مدفوع': 'Mark paid',
+    'اعكس المستخلص': 'Reverse the payout',
+    'المستخلص اتعكس': 'Payout reversed',
+    'سبب العكس': 'Reason for the reversal',
+    'ملغي': 'Voided',
+    'مدفوع زيادة': 'Overpaid',
+    'تعديلات': 'Adjustments',
+    'تعديل': 'Adjustment',
     'عمولات فريلانسرز': 'Freelancer commissions',
     'عمولة الشهر': "This month's commission",
     'عمولة الفريلانسر': 'Freelancer commission',
@@ -534,7 +541,12 @@
         '<div class="dbar">' +
           '<div class="tag">' + T('عمولة الشهر') + ' <b data-t="owed">' + money(st.owed) + '</b></div>' +
           '<div class="tag">' + T('اتدفع') + ' <b data-t="paid">' + money(st.paid) + '</b></div>' +
-          '<div class="tag">' + T('الباقي') + ' <b data-t="remaining">' + money(st.remaining) + '</b></div>' +
+          ((Number(st.overpaid) || 0) > 0
+            ? '<div class="tag">' + T('مدفوع زيادة') + ' <b data-t="overpaid">' + money(st.overpaid) + '</b></div>'
+            : '<div class="tag">' + T('الباقي') + ' <b data-t="remaining">' + money(st.remaining) + '</b></div>') +
+          ((Number(st.adjustments_total) || 0) !== 0
+            ? '<div class="tag">' + T('تعديلات') + ' <b data-t="adjustments-total">' + money(st.adjustments_total) + '</b></div>'
+            : '') +
           '<div class="tag">' + T('ليدز جابها') + ' <b data-t="leads-brought">' + (st.leads_brought_period || 0) + '</b> ' + T('الشهر ده ·') + ' ' + (st.leads_brought || 0) + ' ' + T('الإجمالي') + '</div>' +
         '</div>' +
         (lines.length ? '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
@@ -545,10 +557,21 @@
               '<td>' + (l.payout_id ? T('اتحسب') : T('لسه')) + '</td></tr>';
           }).join('') + '</tbody></table></div>'
           : '<p class="muted">' + T('مفيش بيعات للفريلانسر ده في الشهر ده.') + '</p>') +
+        ((st.adjustments || []).length ? '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
+          '<th>' + T('التاريخ') + '</th><th>' + T('تعديل') + '</th><th>' + T('القيمة') + '</th><th>' + T('سبب العكس') + '</th></tr></thead><tbody>' +
+          (st.adjustments || []).map(function (a) {
+            return '<tr><td' + LTR() + '>' + day(a.created_at || a.at || a.period) + '</td>' +
+              '<td>' + esc(a.kind || a.type || T('تعديل')) + '</td>' +
+              '<td' + LTR() + '>' + money(a.amount) + '</td>' +
+              '<td>' + esc(a.reason || '—') + '</td></tr>';
+          }).join('') + '</tbody></table></div>' : '') +
         (payouts.length ? '<ul class="plain">' + payouts.map(function (p) {
+          var voided = !!p.voided_at;
           return '<li class="item"><b>' + T('مستخلص') + ' #' + p.seq + '</b> <span>' + money(p.amount) + ' · ' +
-            (p.paid_at ? T('مدفوع') + ' ' + day(p.paid_at) : T('مستني')) + '</span> ' +
-            (p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-testid="free-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>') +
+            (voided ? T('ملغي') + (p.voided_at ? ' ' + day(p.voided_at) : '')
+              : (p.paid_at ? T('مدفوع') + ' ' + day(p.paid_at) : T('مستني'))) + '</span> ' +
+            (voided || p.paid_at ? '' : ' <button type="button" class="ghost small" data-act="payout-paid" data-testid="free-paid" data-id="' + esc(p.payout_id) + '">' + T('علّمه مدفوع') + '</button>' +
+              ' <button type="button" class="ghost small" data-act="payout-reverse" data-testid="free-reverse" data-id="' + esc(p.payout_id) + '">' + T('اعكس المستخلص') + '</button>') +
             '</li>';
         }).join('') + '</ul>' : '') +
         '<div class="actions"><button type="button" class="primary small" data-act="payout">' + T('اعمل مستخلص للشهر') + '</button></div>' +
@@ -568,6 +591,20 @@
       if (r2.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(r2.error); return; }
       toast(T('المستخلص اتعمل') + ': ' + money(r2.data && r2.data.amount));
       renderStatement(host, freelancerId);
+    });
+    slot.querySelectorAll('[data-act="payout-reverse"]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        var reason = window.prompt(T('سبب العكس'), '');
+        if (reason === null) return;              /* اتلغى — مفيش نداء */
+        reason = String(reason || '').trim();
+        if (!reason) { toast(T('سبب العكس'), true); return; }
+        b.disabled = true;
+        var rr = await sb.rpc('crm_freelancer_payout_reverse', { p_payout_id: b.getAttribute('data-id'), p_reason: reason });
+        b.disabled = false;
+        if (rr.error) { out.hidden = false; out.className = 'msg err'; out.textContent = errText(rr.error); return; }
+        toast(T('المستخلص اتعكس'));
+        renderStatement(host, freelancerId);
+      });
     });
     slot.querySelectorAll('[data-act="payout-paid"]').forEach(function (b) {
       b.addEventListener('click', async function () {

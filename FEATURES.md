@@ -4,7 +4,7 @@ The CRM as 8 high-level features. Under each one are its sub-features, and under
 
 - Build: `20261230-0609` (the build the live app reports).
 - App: https://eslam-crm.vercel.app, walked live as `qa` (seller) and `hos` (head of sales). Owner-only screens (overview, import, users, distribution, attendance) were read from the build source, not walked live, because no owner account was provided.
-- 8 high-level features, 155 sub-features in 26 areas, 265 requirements.
+- 8 high-level features, 155 sub-features in 26 areas, 266 requirements.
 
 This is the consolidated document. It replaces the 275-requirement set built earlier on 30 December 2026: every rule now has one home, duplicated rules were merged and their old codes kept as aliases, and the rules and metrics that several requirements used to restate are defined once in **Definitions** below. That consolidation pass added no scope; the one new area since, **A-UI** (how the lead panel's boxes are laid out), was added after it on 30 December 2026 with the owner's approval, and its 8 requirements are marked newly added. All 5 questions the owner had were decided on 30 December 2026 and are recorded under **Decisions taken**, each with what changed because of it. Nothing is left open.
 
@@ -12,7 +12,7 @@ Roles: **S** seller, **T** team lead, **H** head of sales, **O** owner.
 
 ## Coverage summary
 
-The coverage summary counts SUB-FEATURES, not requirements. 155 sub-features: 15 covered, 13 partial, 127 uncovered. 265 requirements: 28 covered, 18 partial, 219 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.
+The coverage summary counts SUB-FEATURES, not requirements. 155 sub-features: 15 covered, 13 partial, 127 uncovered. 266 requirements: 28 covered, 18 partial, 220 uncovered. A sub-feature is covered when a case asserts it, partial when a case touches it but not every condition, uncovered when no case exists. The requirement numbers are the finer measure: a sub-feature can be covered while some of its requirements are not asserted, so the two sets of numbers are never added together.
 
 | | Measure | Count |
 | --- | --- | --- |
@@ -20,10 +20,10 @@ The coverage summary counts SUB-FEATURES, not requirements. 155 sub-features: 15
 | Sub-features | covered | 15 |
 | Sub-features | partial | 13 |
 | Sub-features | uncovered | 127 |
-| Requirements | total | 265 |
+| Requirements | total | 266 |
 | Requirements | covered | 28 |
 | Requirements | partial | 18 |
-| Requirements | uncovered | 219 |
+| Requirements | uncovered | 220 |
 
 Coverage: **covered** = a case asserts it; **partial** = a case touches it but not every condition; **uncovered** = no case yet.
 
@@ -58,7 +58,7 @@ Every metric is defined once here, with what it counts and the date it counts on
 
 **`D2` Attempts, the cap and the inactivity counter.** An attempt is written only by a save (S-LEAD-10.R1): pressing «اتصال» or «واتساب» writes nothing. The cap is 3 attempts inside a rolling 3 days, counted across every seller and «مردش» included. The window is rolling: cooling does not reset it and a return to the pool does not restart it, only time clears it. Per-batch history is a different thing from the cap: each batch keeps its own attempts and its own result (S-PIPE-17.R2, S-LEAD-13.R3) while the cap counts them all together. Activity, which restarts the private pool's clock (S-PIPE-22.R1), is a recorded attempt or a saved result. A note, a label, a status or DND edit, or a change of owner is not activity and restarts nothing. The clock in S-PIPE-22.R1 runs from the later of the last activity and the lead's next scheduled callback or meeting date, so a booked date holds the lead until it passes; a lead with no scheduled date falls back to its last activity.
 
-**`D3` Source attribution.** A lead's source is a field the person adding the lead fills, naming whoever they want or nobody: adding a lead, pulling it, handing it over, reassigning it or returning it to the pool never writes it. Once written it is fixed at that first capture and never rewritten by a later pull, handover, reassignment, result change or return to the pool, and nobody edits the source seller afterwards: a correction to a sale corrects the closing seller only. When more than one campaign label is applied, the first one captured is the source campaign; a label added later is a tag and does not move the source. A sale keeps both the closing seller and the source seller. Reports credit the source where one was recorded, not whoever happened to hold the lead.
+**`D3` Source attribution.** A lead's source is a field the person adding the lead fills, naming whoever they want or nobody: adding a lead, pulling it, handing it over, reassigning it or returning it to the pool never writes it. Once written it is fixed at that first capture and never rewritten by a later pull, handover, reassignment, result change or return to the pool, and nobody edits the source seller afterwards: a correction to a sale corrects the closing seller only. When more than one campaign label is applied, the first one captured is the source campaign; a label added later is a tag and does not move the source. A sale keeps both the closing seller and the source seller. Reports credit the source where one was recorded, not whoever happened to hold the lead. Every lead also records who logged it: the account that added it by hand, or the account that ran the import that created it, written once at creation, never editable afterwards, and kept apart from the source, which the same person types as they like.
 
 **`D4` Final states.** One table for what each result does: «جديد» stays with nobody and returns to the pool unblocked; «رقم غلط», «مش مهتم» and «بروكر» return the lead to the pool and block the number, so it is never pulled again until a manager lifts the block (O-DND-01); «ريسيل» returns it to the pool unblocked; «مهتم ومتابعة», «الالتزام بالميتنج» and «اهتمام مستقبلي» keep it in the seller's private pool for as long as the clock in S-PIPE-22.R1 allows; a sale closes it. A lead that returns to the pool goes back with its result at جديد (S-PIPE-15.R3) and keeps only its block, which is what keeps a blocked lead out of distribution.
 
@@ -68,7 +68,7 @@ Every metric is defined once here, with what it counts and the date it counts on
 
 **`D7` Retention per data type.** Each data type has its own period: the lead record and its contact data, notes and results are kept 36 months after the last activity and then purged (O-OPS-04.R1); attempts, meetings, meeting details and the lead's audit rows are kept with the lead they belong to and purged in the same pass; resale units and their photos are kept with the unit; an account's row, its role and settings changes, its export log and its distribution log are kept with the account, including a deleted account's marked row (O-USERS-03.R1); drafts live on the device for 30 days and are cleared at sign-out (A-SHELL-09.R1); build, language and theme stay on the device until sign-out (A-AUTH-04.R1); database backups are the plan's daily window of 7 or 14 days with a scheduled dump kept a month (O-OPS-01); a suppressed number stays suppressed while the block stands and after a deletion request permanently (O-OPS-04.R3). The document states no period for the notification log: that row is open, not invented here.
 
-**`D8` The lead panel's boxes.** Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show.
+**`D8` The lead panel's boxes.** Every field of the lead panel lives in exactly one of eight titled boxes, and this is the whole inventory: بيانات الليد (name, phone, source, logged by, labels, read only); النتيجة (the result picker and the DND tick); الاهتمام (budget band, payment type, down-payment, interest type, area); CIL (the CIL question, the mail text, the photo and «CIL اتبعت»); المتابعة (the next-call time); الميتنج (the meeting time, then the details in three labelled rows: who (approach, developer), what (project, place), the outcome (the developer's direct sales name, the feedback)); الملاحظة (the note); تاريخ المكالمات (the attempts grouped by batch). Only the lead's name, its chips and «سجّل» sit outside a box. A-UI-01 to A-UI-08 state how the boxes are laid out, and the stored result decides which of them show.
 
 ### Permission matrix
 
@@ -142,7 +142,7 @@ The owner settled these on 30 December 2026. Each entry says what he chose and w
 | | High-level feature | Areas | Sub-features | Requirements | Covered | Partial | Uncovered |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **H1** | Access and the shell | A-AUTH, A-SHELL, A-UI | 26 | 35 | 5 | 0 | 21 |
-| **H2** | Working the pipeline | S-PIPE, S-LEAD, S-DEAL | 45 | 86 | 9 | 10 | 26 |
+| **H2** | Working the pipeline | S-PIPE, S-LEAD, S-DEAL | 45 | 87 | 9 | 10 | 26 |
 | **H3** | Calendar and notifications | S-CAL, S-NOTIF | 11 | 18 | 1 | 1 | 9 |
 | **H4** | Resale and team coordination | S-RESALE, S-REQ, S-BCAST | 12 | 17 | 0 | 0 | 12 |
 | **H5** | Labels, knowledge and tools | S-LABEL, S-KNOW, S-TOOLS | 7 | 12 | 0 | 1 | 6 |
@@ -229,7 +229,7 @@ Signing in, roles, language, and the frame every screen sits in. 26 sub-features
 
 ## H2 · Working the pipeline
 
-Drawing a batch, calling a lead, recording a result, following it up. 45 sub-features, 86 requirements.
+Drawing a batch, calling a lead, recording a result, following it up. 45 sub-features, 87 requirements.
 
 | Sub-feature | Code | Roles | What it does and what done looks like | Test case | Test file | Coverage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -329,6 +329,7 @@ Drawing a batch, calling a lead, recording a result, following it up. 45 sub-fea
 | `S-PIPE-13.R1` | `S-PIPE-13` Held-meetings tab | List the seller's meetings with held = true, newest first, one row per lead. | A meeting marked held shows in the tab with its details and result. |
 | `S-PIPE-14.R1` | `S-PIPE-14` Add a client from the pipeline | Create a lead from the popup with name and phone required, and put it in the list at once. A result may be set in the same action: meeting, follow-up or future interest, which puts the lead in that seller's private pool with the clock in S-PIPE-22.R1 running. The source is a field the user fills as they like, naming anyone or nobody; adding a lead does not make the adder its source (D3). | The lead appears in the list at once and a result set in the same action lands it in the right tab; its source shows what the user typed, and an empty source is accepted. |
 | `S-PIPE-14.R2` | `S-PIPE-14` Add a client from the pipeline | Refuse a phone that already exists and say «موجود بالفعل». | Re-adding the same phone keeps the popup open with that message and creates nothing. |
+| `S-PIPE-14.R3` | `S-PIPE-14` Add a client from the pipeline | Record the account that logged the lead when it is created, once and automatically: a lead added by hand records the account that added it, and a lead created by an import records the account that ran the import. Show it read-only in بيانات الليد beside the source, and let nobody edit it afterwards, a manager included. It is not the source: the source stays what the person typing it chose (D3). | A lead qa adds by hand shows qa as logged by and a lead created by an import shows the importing account; neither value can be changed from the panel, and changing the source leaves logged by as it was. |
 | `S-PIPE-15.R1` was also `S-PIPE-03.R2` | `S-PIPE-15` Where a lead goes after a result | Hold the one rule for where a result sends a lead, in two parts and in one place. A result decides where the lead sits: follow-up (interested), meeting commitment (meeting_set) and future interest (future_potential) keep it in the seller's private pool; every other result releases it to the general pool at once, and the final-states table (D4) says whether the number is also blocked. Time decides how long it may stay in the private pool: no lead stays there past the inactivity period, which S-PIPE-22.R1 states once. The two never fight: the result decides the tab, the clock decides how long that tab holds the lead. | A follow-up, meeting or future-interest lead stays in its own tab while it is active and returns to the general pool when the inactivity period passes with no activity; a lead saved as جديد, رقم غلط, مش مهتم, بروكر or ريسيل leaves the seller at the save. |
 | `S-PIPE-15.R2` | `S-PIPE-15` Where a lead goes after a result | Release the lead to the general pool when the saved result is any other one, applying the final-states table (D4) for whether the number is also blocked. | A lead saved as «مش مهتم» leaves the seller and cannot be pulled again until a manager lifts its block. |
 | `S-PIPE-15.R3` | `S-PIPE-15` Where a lead goes after a result | Reset a released lead's result to جديد when it goes back to the general pool, and keep its link to any resale unit (D6), so the next seller starts from a clean result while the unit still shows who is working it. | A released lead shows «جديد» for its new holder, and the unit card it was attached to still lists it as an interested client. |

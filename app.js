@@ -1567,8 +1567,9 @@ function drawList() {
       </div>
 
       <label for="f-status-${i}">النتيجة</label>
-      <select id="f-status-${i}">
+      <select id="f-status-${i}" data-f="result">
         ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
+        ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
       </select>
 
       <div class="fld" id="fnwrap-${i}" ${(code === 'future_potential' || l.future_note) ? '' : 'hidden'}>
@@ -1680,9 +1681,9 @@ function drawList() {
 </li>`).join('')}</ul>` : ''}
       </div>` : ''}
 
-      <div class="fld salebox" id="salebox-${i}">
-        <h3 class="dhead">البيعة</h3>
-        <div id="salebody-${i}"><button class="ghost small" type="button" data-saleload="${i}">اعرض أو سجّل البيعة</button></div>
+      <div class="fld salebox" id="salebox-${i}" ${(l.meeting && l.meeting.held) ? '' : 'hidden'}>
+        <h3 class="dhead">${esc(tr('البيعة'))}</h3>
+        <div id="salebody-${i}"><button class="ghost small" type="button" data-saleload="${i}">${esc(tr('اعرض أو سجّل البيعة'))}</button></div>
       </div>
 
       <button class="primary" id="save-${i}" data-save="${i}">سجّل</button>
@@ -1801,10 +1802,10 @@ function drawList() {
       <label for="sale-amount-${i}">قيمة البيع</label>
       <input id="sale-amount-${i}" type="number" min="1" step="0.01" inputmode="decimal">
       ${isCompanyWide() ? `<label for="sale-split-${i}">نسبة اللي قفل (%)</label>
-      <input id="sale-split-${i}" type="number" min="0" max="100" step="0.01" value="100">` : ''}
+      <input id="sale-split-${i}" data-testid="deal-split" type="number" min="0" max="100" step="0.01" value="100">` : ''}
       ${(fls || []).length ? `<label for="sale-fl-${i}">فريلانسر (اختياري)</label>
       <select id="sale-fl-${i}"><option value="">بدون</option>${(fls || []).map((f) => `<option value="${f.id}">${esc(f.name)} · ${f.term_kind === 'pct' ? f.term_value + '%' : money(f.term_value)}</option>`).join('')}</select>` : ''}
-      <div class="actions"><button class="primary small" type="button" data-salesave="${i}">سجّل البيعة</button></div>
+      <div class="actions"><button class="primary small" type="button" data-salesave="${i}" data-testid="deal-create">سجّل البيعة</button></div>
       <p class="muted" id="sale-out-${i}" hidden></p>`;
   }));
 
@@ -1831,11 +1832,15 @@ function drawList() {
         ? 'تسجيل البيعة لسه مش متاح على السيرفر' : (error.message || 'مش عارف أسجل البيعة');
       return;
     }
-    toast('البيعة اتسجلت');
+    toast('البيعة اتسجلت والليد اتقفل');
     out.hidden = false; out.className = 'msg ok';
     out.textContent = 'الباقي للشركة: ' + money(data && data.net_to_company);
     const reload = document.querySelector('[data-saleload="' + i + '"]');
     if (reload) reload.click();
+    /* the sale closes the lead: the panel goes and the list is read again */
+    const det = $('det-' + i);
+    if (det) det.hidden = true;
+    setTimeout(() => { try { loadSellerTab(sellerState.tab || 'batch'); } catch (e) { /* ignore */ } }, 600);
   }));
 
   el.querySelectorAll('.cb-yes').forEach((cb) => cb.addEventListener('change', () => {
@@ -2215,6 +2220,28 @@ function applyResultVis(i) {
   const sel = $('f-status-' + i);
   if (!sel) return;
   const code = sel.value;
+  /* 0624: the sale is the ninth result. It is not a call result: it sits next to the eight,
+     only exists on a lead whose meeting is marked held, and while it is chosen the call
+     results and their save step aside so nobody records both in one press. */
+  if (code === '__sale') {
+    ['bpr', 'typelbl', 'f-type', 'arealbl', 'f-area', 'cilbox', 'cbwrap', 'mtgwrap', 'meetbox', 'notewrap', 'fnwrap', 'rlwrap']
+      .forEach((k) => { const e = $(k + '-' + i); if (e) e.hidden = true; });
+    const sb = $('salebox-' + i);
+    if (sb) sb.hidden = false;
+    const sv = $('save-' + i);
+    if (sv) sv.hidden = true;
+    const ld = $('salebody-' + i);
+    if (ld && !ld.dataset.loaded) {
+      ld.dataset.loaded = '1';
+      const btn = ld.querySelector('[data-saleload]');
+      if (btn) btn.click();
+    }
+    return;
+  }
+  const sv0 = $('save-' + i);
+  if (sv0) sv0.hidden = false;
+  const sb0 = $('salebox-' + i);
+  if (sb0 && !(sb0.dataset.keep === '1')) sb0.hidden = true;
   const rich = RESULT_RICH.indexOf(code) !== -1;
   const isMeet = code === 'meeting_set';
   const show = (id, on) => { const e = $(id); if (e) e.hidden = !on; };

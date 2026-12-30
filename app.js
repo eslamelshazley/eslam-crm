@@ -2078,7 +2078,7 @@ function drawList(hostEl, opts) {
           ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
           ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
         </select>
-        <label class="dnc-toggle"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="is_dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
+        <label class="dnc-toggle" for="dnc-${i}"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="is_dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
       </fieldset>
 
       <div class="fld" id="fnwrap-${i}" ${(code === 'future_potential' || l.future_note) ? '' : 'hidden'}>

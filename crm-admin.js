@@ -555,9 +555,9 @@
         (exc.silent || []).length ? '<ul class="xlist">' + exc.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
       caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0, '') +
       caseBlock('past-meetings', 'ميتنجز فاتت من غير تسجيل', exc.pastMeetings || 0,
-        '<p class="muted">' + T('العدد بس') + ' · ' + T('الشاشة مش بتقرا صفوف الحالة دي') + '</p>') +
+        (exc.pastMeetingRows || []).length ? tableHtml(['الليد', 'البائع', 'الميعاد'], exc.pastMeetingRows, 'admin-exceptions-past-meetings') : '') +
       caseBlock('long-open', 'باتشات مفتوحة أطول من ' + (exc.lockHours || 0) + 'h', exc.longOpen || 0,
-        '<p class="muted">' + T('العدد بس') + ' · ' + T('الشاشة مش بتقرا صفوف الحالة دي') + '</p>'),
+        (exc.longOpenRows || []).length ? tableHtml(['الباتش', 'البائع', 'الحجم', 'اتفتحت'], exc.longOpenRows, 'admin-exceptions-long-open') : ''),
       ' data-testid="admin-exceptions"');
 
     host.innerHTML = html;

@@ -350,6 +350,19 @@
     ]
    },
    {
+    "data": "Sale and its split",
+    "cells": [
+     "own / team / company / company",
+     "yes / yes / yes / yes",
+     "own / team / company / company",
+     "no / no / no / no",
+     "no / team / company / company",
+     "no / no / no / no",
+     "no / no / no / no",
+     "no / no / no / no"
+    ]
+   },
+   {
     "data": "User account",
     "cells": [
      "no / team / company / company",
@@ -420,55 +433,39 @@
    "Campaign routing settings are the head of sales' and the owner's (O-PIPE-05.R2). This corrects the earlier matrix, which gave them to the owner alone.",
    "Label routing shares (S-LABEL-03) are a different setting from campaign routing and follow the Labels row: a team lead and above may change them.",
    "A team lead changes an owner only through distribution (S-PIPE-21) or reassignment (O-DIST-03); there is no direct owner field for them.",
-   "The audit row is one kind of data with four logs behind it: the lead trail is read by every role in its scope, the account log by the owner, the export log by the head of sales and the owner, the distribution log by the team lead and above, the settings log by the head of sales and the owner."
+   "The audit row is one kind of data with four logs behind it: the lead trail is read by every role in its scope, the account log by the owner, the export log by the head of sales and the owner, the distribution log by the team lead and above, the settings log by the head of sales and the owner.",
+   "A sale is the one record whose split is not a changeable field: the owner and the head of sales set it before the save and it locks when the deal is saved (S-DEAL-01.R2). Every other fact of the deal follows the Change cell."
   ]
  },
- "openQuestions": [
+ "openQuestions": [],
+ "decisions": [
   {
    "id": "Q1",
-   "title": "Who owns a stale lead that is also in the pool, against a no-answer lead returning unowned",
-   "question": "A lead that sat with no attempt long enough is flagged «متاح في البول» and another seller may pull it, while it stays owned by its seller (S-PIPE-22). A no-answer lead, by contrast, returns to the pool at once with no owner (S-PIPE-18). Which of the two is the rule for a stale lead?",
-   "options": [
-    "A. As written: it stays owned until another seller pulls it, and the flag is only a signal. A no-answer lead stays the exception, returning unowned at once.",
-    "B. It becomes unowned as soon as the flag appears, like a no-answer return, and the pool hands it out to whoever pulls it first.",
-    "C. It stays owned and a pull by another seller is refused until the original seller's manager releases it through reassignment."
-   ],
-   "effect": "A keeps the original seller on the lead and the source attribution unchanged; B grows the pool count and the pull queue and leaves the lead with no one answerable for it; C needs a release step, a new screen action and a rule for what happens while nobody releases it."
+   "title": "Who owns a stale lead that is also in the pool",
+   "decision": "Option B. A stale lead becomes unowned as soon as the «متاح في البول» flag appears, like a no-answer return, and the pool hands it to whoever pulls it first.",
+   "decided": "30 December 2026",
+   "changed": "S-PIPE-22.R1, R2 and R3 now return the lead to the pool unowned and flagged, keep the seller who last held it as its source (D3), and give it to the first seller who pulls it through D5. A flagged lead counts in the pool because nobody owns it."
   },
   {
    "id": "Q2",
-   "title": "The commission split between the source seller and the closing seller, and who may change it afterwards",
-   "question": "A deal records a closing seller and a source seller (S-DEAL-02.R1), and today one percentage set by a team lead or above produces the commission (S-DEAL-01.R2). How is the commission divided between the two sellers, and who may change it after the deal is recorded?",
-   "options": [
-    "A. All of it to the closing seller; the source seller gets nothing. One percentage, set at closing by a team lead or above.",
-    "B. A company-wide split ratio set once by the owner, applied to every deal; the two sellers share one commission by that ratio.",
-    "C. A split set per deal at closing by a team lead or above, editable afterwards by the same role for a stated number of days, with every change audited.",
-    "D. A split set per deal by the owner only, locked as soon as the deal is saved."
-   ],
-   "effect": "The options change the fields on the deal row, who may edit them, the audit rows, and the per-seller commission report: A needs one percentage and one payee; B needs a company setting; C and D need a second percentage, an editor and an edit window."
-  },
-  {
-   "id": "Q3",
-   "title": "What the load cap counts",
-   "question": "A seller at the load cap takes no new lead from a handover or from automatic routing (O-DIST-06). What does the cap count?",
-   "options": [
-    "A. Owned leads only.",
-    "B. Open follow-ups only.",
-    "C. Owned leads and open follow-ups together, as one figure.",
-    "D. Owned leads plus open batches."
-   ],
-   "effect": "A lets a seller with many follow-ups and few owned leads keep receiving leads; B blocks a seller who is behind on callbacks while their lead count is low; C blocks on either and needs one combined number on the distribution screen; D blocks on batch count, which moves with the batch size setting."
+   "title": "The commission split between the source seller and the closing seller",
+   "decision": "Option D, changed in one point: the split is set per deal by the owner and the head of sales together, and it locks as soon as the deal is saved.",
+   "decided": "30 December 2026",
+   "changed": "S-DEAL-01.R2 computes the commission from the locked split; S-DEAL-02.R1 and R2 set the split before the save and refuse every change afterwards, with a later change to the deal value recomputing both shares from the locked percentages. The permission matrix gained a row for the sale and its split."
   },
   {
    "id": "Q4",
    "title": "The performance test profile",
-   "question": "The speed targets in O-PERF-01 are stated without a profile to measure them on. Which profile is the one the targets are asserted against?",
-   "options": [
-    "A. 30 sellers, 10,000 leads, a mid-range Android phone on 4G, 10 concurrent users.",
-    "B. 50 sellers, 25,000 leads, a low-end Android phone on 3G, 25 concurrent users.",
-    "C. A desktop browser as the baseline plus a phone profile for the list and panel screens."
-   ],
-   "effect": "A is the size the document already names; B changes the targets or the hardware they are met on; C needs two sets of numbers and a rule for which one is the promise to the owner."
+   "decision": "Option B, the worst case: 50 sellers, 25,000 leads, a low-end Android phone on 3G, 25 concurrent users, asserted by its own separate stress-test case rather than folded into the normal suite.",
+   "decided": "30 December 2026",
+   "changed": "O-PERF-01.R1 states the profile and the four speed targets measured on it, and says the stress case is separate from the normal suite; O-PERF-01.R2 now tests at 25,000 leads and 50 sellers."
+  },
+  {
+   "id": "Q3",
+   "title": "What the load cap counts",
+   "decision": "Option A, held per seller: the cap counts the leads a seller owns, one value per seller with 50 as the default, and a team lead or above changes it for a single seller rather than for the whole company. A seller at or over his cap is handed no new lead by any path: pull, manual distribution, automatic routing or reassignment.",
+   "decided": "30 December 2026",
+   "changed": "O-DIST-06.R1 now states the per-seller cap, its default and the four paths it blocks; O-DIST-05.R1 says the owned-lead figure is the one the cap counts; S-PIPE-01.R1, S-PIPE-21.R1, O-PIPE-05.R2 and O-DIST-03.R1 each refuse the path they own for a seller at or over the cap."
   }
  ],
  "aliases": {
@@ -1456,7 +1453,7 @@
     "H",
     "O"
    ],
-   "desc": "The one place a sale is created: a held-meeting lead is marked sold with an amount, the unit, the date and the closing seller, and the commission is computed from the amount and the percentage set on the deal. The closed-deals tab reads the same record. Done = one sale per lead, visible on the lead and in the numbers.",
+   "desc": "The one place a sale is created: a held-meeting lead is marked sold with an amount, the unit, the date and the closing seller, and the commission is computed from the amount and the split set on the deal. The split is set by the owner and the head of sales before the save and locks on save. The closed-deals tab reads the same record. Done = one sale per lead, visible on the lead and in the numbers.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1492,7 +1489,7 @@
     "H",
     "O"
    ],
-   "desc": "The closed-deals tab: a view and edit surface over the sale records S-DEAL-01 creates, showing client, unit, value, date, closing seller and source seller. Only a team lead and above set the percentage. How the commission splits between the two sellers is open question Q2.",
+   "desc": "The closed-deals tab: a view and edit surface over the sale records S-DEAL-01 creates, showing client, unit, value, date, closing seller and source seller. Only the owner and the head of sales set the split, and only before the save; it locks afterwards.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1503,14 +1500,14 @@
   },
   {
    "code": "S-PIPE-22",
-   "name": "A lead with no attempt goes back into play",
+   "name": "A lead with no attempt goes back to the pool",
    "roles": [
     "S",
     "T",
     "H",
     "O"
    ],
-   "desc": "After a configurable period with no attempt a lead is flagged «متاح في البول» while staying with its seller, future-interest leads included; another seller who takes it gets the ownership, the flag clears, and the original seller stays on the lead as its source. Whether the flag also moves ownership is open question Q1. Done = the flag shows, the lead is offered, and one seller holds it at a time.",
+   "desc": "After a configurable period with no attempt a lead returns to the general pool at once, the way a no-answer lead does: unowned, flagged «متاح في البول», offered to every seller, with the seller who last held it kept as its source. One lead, never a second copy, and one seller at a time. Done = the flag shows, the lead is in the pool, and the first seller to pull it holds it.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -2509,7 +2506,7 @@
     "H",
     "O"
    ],
-   "desc": "A stated speed at 10,000 leads on a phone, with no fixed ceiling on leads, sellers or lists: every list pages. The profile the targets are measured on is open question Q4.",
+   "desc": "A stated speed at 50 sellers and 25,000 leads on a low-end Android phone on 3G with 25 concurrent users, asserted by its own stress-test case rather than folded into the normal suite, and no fixed ceiling on leads, sellers or lists: every list pages.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -2750,7 +2747,7 @@
     "H",
     "O"
    ],
-   "desc": "Each seller's load shown before new leads are handed out, as three separate figures: owned leads, open batches and late follow-ups. What the load cap counts is open question Q3.",
+   "desc": "Each seller's load shown before new leads are handed out, as three separate figures: owned leads (the one the load cap counts), open batches and late follow-ups.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -2767,7 +2764,7 @@
     "H",
     "O"
    ],
-   "desc": "A load cap per team and for the company: a seller at the cap takes no new lead from a handover or from automatic routing, and the cap is a separate setting from a campaign's routing caps. What it counts is open question Q3.",
+   "desc": "A load cap held per seller, 50 by default, set by a team lead for their team and by the head of sales or the owner for anyone: it counts the leads a seller owns, and a seller at or over it is handed no new lead by any path, pull, distribution, routing or reassignment. It is a separate setting from a campaign's routing caps.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -3534,11 +3531,12 @@
    "newlyAdded": null,
    "currentTest": "03-batch (only with E2E_ALLOW_PULL=1)",
    "currentTestFile": "tests/03-batch.spec.ts",
-   "must": "Draw a batch for the signed-in seller only through the one assignment operation (D5), and never hand out a lead the pool has blocked or one still inside its cooling period (D1).",
-   "accept": "After a pull the seller sees rows in the batch tab, attempt counts start at zero, and no blocked or cooling lead appears.",
+   "must": "Draw a batch for the signed-in seller only through the one assignment operation (D5), never hand out a lead the pool has blocked or one still inside its cooling period (D1), and refuse the pull of a seller at or over their load cap (O-DIST-06.R1).",
+   "accept": "After a pull the seller sees rows in the batch tab, attempt counts start at zero, and no blocked, cooling or over-cap lead appears.",
    "cites": [
     "D5",
-    "D1"
+    "D1",
+    "O-DIST-06.R1"
    ]
   },
   {
@@ -4231,8 +4229,7 @@
    "must": "Return a no-answer lead to the general pool at once with its result back at جديد and no owner, count the no-answer as a completed attempt on the batch it came from, and keep it out of every seller's pull until the cooling period ends (D1).",
    "accept": "After «مردش» the lead is unowned and shows «جديد»; it cannot be pulled again before the cooling period ends, and then any seller can take it.",
    "cites": [
-    "D1",
-    "Q1"
+    "D1"
    ]
   },
   {
@@ -4389,10 +4386,11 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Give a lead a seller through the one assignment operation only (D5): the pull, manual distribution, campaign routing, reassignment and a flagged lead taken from the pool all go through it, and it sets the owner, the source, the pull count and the pool flag in one transaction. A team lead may hand leads to a seller in their own team in one action, with no batch-size limit, whether or not that seller already has a batch open.",
+   "must": "Give a lead a seller through the one assignment operation only (D5): the pull, manual distribution, campaign routing, reassignment and a flagged lead taken from the pool all go through it, and it sets the owner, the source, the pull count and the pool flag in one transaction. A team lead may hand leads to a seller in their own team in one action, with no batch-size limit, whether or not that seller already has a batch open. A seller at or over their load cap (O-DIST-06.R1) receives nothing from any of these paths.",
    "accept": "Every path that gives a lead a seller produces the same row state: one owner, one more pull, the source written once, and no lead with two owners.",
    "cites": [
-    "D5"
+    "D5",
+    "O-DIST-06.R1"
    ]
   },
   {
@@ -4453,13 +4451,13 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Make a lead available in the general pool once a configurable period passes with no attempt on it, while it stays with its seller: one lead, still owned, carrying an «متاح في البول» flag. Never create a second copy of it. The counter restarts on a recorded attempt only (D2). Whether the flag also moves ownership is open question Q1.",
-   "accept": "After the period with no attempt the lead shows the flag and appears in the pool for other sellers while its owner is unchanged.",
+   "must": "Make a lead that sat with no attempt for the configurable period go back to the pool at once, the way a no-answer return does: the lead becomes unowned when the «متاح في البول» flag appears, it is offered to every seller, and the first seller who pulls it takes it through the one assignment operation (D5). One lead, never a second copy. The counter restarts on a recorded attempt only (D2), and the seller who last held it stays on the lead as its source (D3).",
+   "accept": "After the period with no attempt the lead is unowned, shows the flag and appears in the pool; the first seller to pull it holds it, and the seller who had it still reads as its source.",
    "cites": [
     "D2",
-    "Q1"
-   ],
-   "openQuestion": "Q1"
+    "D3",
+    "D5"
+   ]
   },
   {
    "id": "S-PIPE-22.R2",
@@ -4479,9 +4477,12 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Keep a future-interest lead with its seller when the period passes, and make it available in the general pool the same way, flag and all.",
-   "accept": "A future-interest lead with no attempt for the period stays in the seller's future-interest tab and also appears as available in the pool.",
-   "cites": []
+   "must": "Treat a future-interest lead the same way when the period passes: it returns to the pool unowned and flagged like any other, so no tab keeps a lead nobody is working.",
+   "accept": "A future-interest lead with no attempt for the period is unowned, flagged and pullable, and its previous seller still reads as its source.",
+   "cites": [
+    "D2",
+    "D3"
+   ]
   },
   {
    "id": "S-PIPE-22.R3",
@@ -4501,8 +4502,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "When another seller takes a flagged lead, move the ownership to them through the one assignment operation (D5), clear the flag, and keep the original seller recorded on the lead as its source (D3), so one lead is never worked by two sellers at once.",
-   "accept": "The new seller holds the lead, the flag is gone, the original seller still shows as its source, and the previous owner no longer sees it as theirs.",
+   "must": "When a seller pulls a flagged lead, give it to them through the one assignment operation (D5), clear the flag, and keep the previous seller recorded as its source (D3), so one lead is never worked by two sellers at once.",
+   "accept": "The pulling seller holds the lead, the flag is gone, the previous seller still shows as its source, and no other seller sees it as theirs.",
    "cites": [
     "D5",
     "D3"
@@ -5223,12 +5224,11 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Compute the commission from the sale amount and the percentage set on that deal, and show it per seller per period. This is the only place the commission is calculated. How the commission is split between the closing seller and the source seller, and who may change the split afterwards, is open question Q2.",
-   "accept": "Changing the percentage changes the computed commission and nothing else, and no screen offers a typed commission amount.",
+   "must": "Compute the commission from the sale amount and the split set on that deal, and show it per seller per period. This is the only place the commission is calculated. The split between the closing seller and the source seller, and the percentage that produces each share, is set on the deal by the owner and the head of sales before the deal is saved, and it locks when the deal is saved: no role changes it afterwards, and a later change to the deal value recomputes both shares from the locked split.",
+   "accept": "A deal cannot be saved without a split; after the save the split is refused to every role, and changing the value recomputes both shares from the locked percentages.",
    "cites": [
-    "Q2"
+    "D3"
    ],
-   "openQuestion": "Q2",
    "alias": [
     "S-DEAL-02.R3"
    ]
@@ -5248,11 +5248,11 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Give the seller a closed-deals tab that lists the sale records created by S-DEAL-01.R1, newest first, and lets the facts be edited: the client, the unit, the value, the date, the seller who closed it and the seller who sourced the lead. It is a view and edit surface over one record, not a second way to create one.",
-   "accept": "A deal recorded from the lead appears here once, editing it changes the same record, and the lead shows the edited value.",
+   "must": "Give the seller a closed-deals tab that lists the sale records created by S-DEAL-01.R1, newest first, and lets the facts be edited: the client, the unit, the value, the date, the seller who closed it and the seller who sourced the lead. It is a view and edit surface over one record, not a second way to create one. The split is not editable here: it locks when the deal is saved (S-DEAL-01.R2).",
+   "accept": "A deal recorded from the lead appears here once, editing a fact changes the same record, and no control on this screen changes the split.",
    "cites": [
     "D3",
-    "S-DEAL-01.R1"
+    "S-DEAL-01.R2"
    ]
   },
   {
@@ -5272,12 +5272,12 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Let only a team lead and above set the percentage of a deal that comes to the seller; the seller sees the percentage and the amount it produces and cannot change either. Whether a second percentage exists for the source seller, and who may change it later, is open question Q2.",
-   "accept": "A seller cannot edit the percentage; a team lead can, and the commission follows.",
+   "must": "Set the split of a deal, and the percentage that produces each seller's share, on the deal before it is saved, and let only the owner and the head of sales set it. A team lead and a seller see the split and the amounts it produces and cannot change either, and after the save nobody can.",
+   "accept": "A team lead sees the split and cannot edit it; the owner and the head of sales set it before the save; a saved deal's split is refused to every role afterwards.",
    "cites": [
-    "Q2"
-   ],
-   "openQuestion": "Q2"
+    "S-DEAL-01.R2",
+    "§Permission matrix"
+   ]
   },
   {
    "id": "S-CAL-01.R1",
@@ -6434,10 +6434,11 @@
    "newlyAdded": null,
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Turn automatic routing on for a campaign and route new leads by the label's mode: one fixed seller, round robin in priority order up to each seller's cap, or the percentage shares. This is campaign routing and is a different setting from a label's routing shares (S-LABEL-03.R1). The mode, the priority and the caps belong to the head of sales and the owner; a team lead distributes campaign leads by hand (O-PIPE-05.R3) and changes no routing setting.",
+   "must": "Turn automatic routing on for a campaign and route new leads by the label's mode: one fixed seller, round robin in priority order up to each seller's cap, or the percentage shares, and it routes only to a seller under their own load cap (O-DIST-06.R1). This is campaign routing and is a different setting from a label's routing shares (S-LABEL-03.R1). The mode, the priority and the caps belong to the head of sales and the owner; a team lead distributes campaign leads by hand (O-PIPE-05.R3) and changes no routing setting.",
    "accept": "A campaign set to round robin hands its next lead to the next seller in priority order up to that seller's cap; a team lead sees no control that changes the mode, the priority or a cap, and forcing the change is refused.",
    "cites": [
     "S-LABEL-03.R1",
+    "O-DIST-06.R1",
     "§Permission matrix"
    ],
    "alias": [
@@ -7276,12 +7277,9 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Meet a stated speed at 10,000 leads on a phone: the first screen in under 3 seconds, a list page in under 2 seconds, a search in under 1 second and a lead's panel in under 1 second. The profile these are measured on (concurrent users, device, network, data size) is open question Q4.",
-   "accept": "Each screen meets its number on the profile Q4 settles, and the run records which profile it used.",
-   "cites": [
-    "Q4"
-   ],
-   "openQuestion": "Q4"
+   "must": "Meet a stated speed on the stress profile: 50 sellers, 25,000 leads, a low-end Android phone on 3G, 25 concurrent users. The first screen in under 3 seconds, a list page in under 2 seconds, a search in under 1 second and a lead's panel in under 1 second, measured on that profile. This is its own stress-test case, kept separate from the normal suite: the everyday cases do not carry these numbers, and the stress case does not replace them.",
+   "accept": "The stress case runs on the stated profile and each screen meets its number there, and the normal suite is unchanged by it.",
+   "cites": []
   },
   {
    "id": "O-PERF-01.R2",
@@ -7301,8 +7299,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Keep no fixed ceiling on leads, sellers or lists in the design: page every list and test at 10,000 leads and 30 sellers.",
-   "accept": "A list of 10,000 leads pages instead of stopping, and no screen carries a silent row cap.",
+   "must": "Keep no fixed ceiling on leads, sellers or lists in the design: page every list and test at 25,000 leads and 50 sellers.",
+   "accept": "Every list pages rather than truncating, and the stress profile loads at 25,000 leads and 50 sellers.",
    "cites": []
   },
   {
@@ -7918,11 +7916,12 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Let a manager pick a seller, tick their owned leads and move them to another seller or back to the pool in one action through the one assignment operation (D5), so the leads of a seller who left or is away are not stranded. The scope by role: a team lead moves leads between sellers in their own team only, the head of sales anywhere in the company, and the owner anywhere.",
+   "must": "Let a manager pick a seller, tick their owned leads and move them to another seller or back to the pool in one action through the one assignment operation (D5), so the leads of a seller who left or is away are not stranded. The scope by role: a team lead moves leads between sellers in their own team only, the head of sales anywhere in the company, and the owner anywhere. A seller at or over their load cap receives nothing from this path either (O-DIST-06.R1).",
    "accept": "A team lead's move outside their team is refused; a move inside it reassigns the leads, adds one pull each, and leaves the source seller recorded (D3).",
    "cites": [
     "D5",
     "D3",
+    "O-DIST-06.R1",
     "§Permission matrix"
    ],
    "alias": [
@@ -7986,12 +7985,11 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Show each seller's current load before new leads are handed to them, as separate figures and never one number: owned leads, open batches, late follow-ups. Which of these the load cap counts is open question Q3.",
+   "must": "Show each seller's current load before new leads are handed to them, as separate figures and never one number: owned leads, open batches, late follow-ups. The owned-lead figure is the one the load cap counts (O-DIST-06.R1).",
    "accept": "The screen shows the three figures apart, and a seller with two open batches and 40 owned leads is not described by one number.",
    "cites": [
-    "Q3"
-   ],
-   "openQuestion": "Q3"
+    "O-DIST-06.R1"
+   ]
   },
   {
    "id": "O-DIST-06.R1",
@@ -8010,13 +8008,13 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Let a team lead set a load cap for the sellers in their team, and the head of sales or the owner set it for everyone: a seller at the cap takes no new lead from a handover or from automatic routing. This cap is a separate setting from a campaign's routing caps and the two are never merged. What the cap counts is open question Q3.",
-   "accept": "A seller at the cap receives nothing from a handover or from routing; changing a campaign's cap changes nothing about the load cap.",
+   "must": "Set the load cap one seller at a time: a team lead sets it for the sellers in their team, the head of sales or the owner sets it for any seller, and it is one value per seller with 50 as the default, never one company-wide number. The cap counts the leads a seller owns. A seller at or over their cap is not handed a new lead by any path: not by a pull, not by manual distribution, not by automatic routing, not by reassignment. This is a separate setting from a campaign's routing caps and the two are never merged.",
+   "accept": "A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment; a team lead raises that one seller to 60 and the next handover goes through; changing a campaign's cap changes nothing about this one.",
    "cites": [
-    "Q3",
-    "O-PIPE-05.R2"
-   ],
-   "openQuestion": "Q3"
+    "S-PIPE-21.R1",
+    "O-PIPE-05.R2",
+    "§Permission matrix"
+   ]
   },
   {
    "id": "O-DND-01.R1",

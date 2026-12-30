@@ -1,6 +1,6 @@
 # Change note: the consolidation pass, 30 December 2026
 
-**What this pass did.** It turned the 275-requirement set into one document where every rule has one home. Nothing was added: every requirement, result, screen and number here was already in the old `requirements.json`, in `FEATURES.md`, or in your review list. Four questions are yours and are left open.
+**What this pass did.** It turned the 275-requirement set into one document where every rule has one home. Nothing was added: every requirement, result, screen and number here was already in the old `requirements.json`, in `FEATURES.md`, or in your review list. He then decided all four questions (Q1, Q2, Q3, Q4) and both files record those decisions with what changed because of each.
 
 **Numbers.** 275 requirements became **257**; 18 codes were absorbed and kept as aliases. 147 sub-features and 25 areas are unchanged, with one title per area now. Coverage, both measures: **147 sub-features** (15 covered, 13 partial, 119 uncovered) and **257 requirements** (28 covered, 18 partial, 211 uncovered). The summary says which is which and never adds them.
 
@@ -61,14 +61,19 @@ Metrics, each with what it counts and its date: **M1** calls, **M2** answered, *
 
 D4 is new as a table and settles one more thing I found while merging: `S-LEAD-21` said only «جديد» and «رقم غلط» return a lead to the pool, while `S-PIPE-15` released every result except follow-up, meeting and future interest. D4 now states which results return the lead and which block the number, and both requirements cite it.
 
-## 4. The four open questions
+## 4. Decisions taken
 
-- **Q1. Ownership of a stale lead.** `S-PIPE-22` keeps it owned with an «متاح في البول» flag while a no-answer lead returns unowned at once. Options: A, keep the flag as a signal only; B, make it unowned like a no-answer; C, keep it owned but refuse another seller's pull until a manager releases it. What changes: who is answerable for the lead, the pool count, and whether a release step and a screen action are needed.
-- **Q2. The commission split.** Options: A, all to the closing seller; B, a company-wide ratio set by the owner; C, per deal by a team lead or above, editable for a stated number of days and audited; D, per deal by the owner only, locked on save. What changes: the fields on the deal, who may edit, the audit rows, the per-seller report.
-- **Q3. What the load cap counts.** Options: owned leads only; open follow-ups only; both as one figure; owned leads plus open batches. What changes: whether a seller behind on callbacks keeps receiving leads, and whether the load cap and a campaign's routing caps can disagree.
-- **Q4. The performance profile.** Options: A, 30 sellers, 10,000 leads, a mid-range Android on 4G, 10 concurrent; B, 50 sellers, 25,000 leads, a low-end Android on 3G, 25 concurrent; C, a desktop baseline plus a phone profile. What changes: the numbers in `O-PERF-01.R1` and whether a test asserts them.
+Settled by the owner on 30 December 2026, and now written into both files as decisions rather than questions:
+
+- **Q1, ownership of a stale lead: option B.** A stale lead becomes unowned as soon as the «متاح في البول» flag appears, like a no-answer return, and the pool hands it to whoever pulls it first. `S-PIPE-22.R1`, `R2` and `R3` now return the lead to the pool unowned and flagged, keep the seller who last held it as its source (D3), and give it to the first seller who pulls it through D5. A flagged lead counts in the pool because nobody owns it.
+- **Q2, the commission split: option D, changed in one point.** The split is set per deal by the owner and the head of sales together, and it locks as soon as the deal is saved. `S-DEAL-01.R2` computes the commission from the locked split; `S-DEAL-02.R1` and `R2` set it before the save and refuse every change afterwards; a later change to the deal value recomputes both shares from the locked percentages. The permission matrix gained a row for the sale and its split.
+- **Q4, the performance profile: option B, the worst case.** 50 sellers, 25,000 leads, a low-end Android phone on 3G, 25 concurrent users, asserted by its own separate stress-test case rather than folded into the normal suite. `O-PERF-01.R1` states the profile and the four targets measured on it; `O-PERF-01.R2` now tests at 25,000 leads and 50 sellers.
+
+- **Q3, what the load cap counts: option A, held per seller.** The cap counts the leads a seller owns, one value per seller with 50 as the default, and a team lead or above changes it for a single seller rather than for the whole company. A seller at or over his cap is handed no new lead by any path: pull, manual distribution, automatic routing or reassignment. `O-DIST-06.R1` states the cap, its default and the four paths it blocks; `O-DIST-05.R1` says the owned-lead figure is the one it counts; `S-PIPE-01.R1`, `S-PIPE-21.R1`, `O-PIPE-05.R2` and `O-DIST-03.R1` each refuse the path they own for a seller at or over the cap.
+
+No question is left open now.
 
 ## 5. Two things worth your eye
 
-1. **The matrix changed for campaign routing.** The old matrix gave campaign routing to the owner alone, while `O-PIPE-05.R2` gave it to the head of sales and the owner. The matrix now follows the requirement: head of sales and owner. Say if the matrix was right and the requirement was wrong, and I will flip both.
+1. **The matrix changed for campaign routing, and you confirmed it.** The old matrix gave campaign routing to the owner alone while `O-PIPE-05.R2` gave it to the head of sales and the owner. The matrix now follows the requirement: head of sales and owner.
 2. **`O-OPS-01` still carries the pending cost decision** on the backup plan ($25 a month for Pro). It was pending before this pass and I left it as it stands; it is not one of the four questions you asked me to hold open.

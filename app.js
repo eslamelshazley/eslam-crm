@@ -3622,6 +3622,12 @@ async function paintCal() {
   if (!wrap) return;
   const view = calState.view || 'month';
   const m = calMonth();
+  /* 0645: الكالندر بيفتح على النهارده — يوم متحددش معناه شاشة فاضية لازم
+     المستخدم يشغّلها بنفسه عشان تعرفه أي حاجة. بنسيب الاختيار بره الشهر الحالي. */
+  if (calState.day == null && view === 'month') {
+    const today = new Date();
+    if (m.getFullYear() === today.getFullYear() && m.getMonth() === today.getMonth()) calState.day = today.getDate();
+  }
   const { ev } = await calLoad();
 
   const byDay = new Map();
@@ -9150,6 +9156,19 @@ async function drawDist(body) {
   }
 
   const chosen = distState.seller && names.has(distState.seller) ? distState.seller : '';
+  const others = people.filter((p) => p.id !== chosen);
+  /* 0645: الشريط بيتـرسم من الأول ومقفول، مش بيستخبى لحد ما يتختار سيلز —
+     زرار بيظهر بعد اختيار هو زرار محدش بيلاقيه. */
+  const barHtml = (noSeller) => `<div class="dist-bar">
+        <span id="dist-count" data-testid="dist-count">${distState.sel.size} محدد</span>
+        <button class="ghost small" type="button" id="dist-pool" data-testid="pool-return" ${distState.rpcOk === false || noSeller ? 'disabled' : ''}>رجّع للبول</button>
+        <select id="dist-target" ${noSeller ? 'disabled' : ''}>
+          <option value="">حوّل لـ…</option>
+          ${others.map((p) => `<option value="${p.id}" ${distState.target === p.id ? 'selected' : ''}>${esc(names.get(p.id))}</option>`).join('')}
+        </select>
+        <button class="ghost small" type="button" id="dist-route" data-testid="dist-assign" ${noSeller || distState.rpcOk === false || !others.length ? 'disabled' : ''}>حوّل</button>
+        <label class="dist-all"><input type="checkbox" data-all="1" ${noSeller ? 'disabled' : ''}> اختار الكل</label>
+      </div>`;
 
   const pickerHtml = `<div class="card">
     <h2>توزيع الليدز</h2>
@@ -9177,7 +9196,7 @@ async function drawDist(body) {
   }
 
   if (!chosen) {
-    body.innerHTML = pickerHtml + `<div class="card"><p class="muted">اختار سيلز من فوق عشان تشوف ليدزه وتتحكم فيها.</p></div>`;
+    body.innerHTML = pickerHtml + `<div class="card">${barHtml(true)}<p class="muted">اختار سيلز من فوق عشان تشوف ليدزه وتتحكم فيها.</p></div>`;
     bindPicker();
     return;
   }
@@ -9266,23 +9285,13 @@ async function drawDist(body) {
   const tabs = [['all', 'الكل'], ['batch', 'باتش'], ['follow', 'فولو'], ['meet', 'ميتنج'], ['future', 'مستقبلي']]
     .map(([k, l]) => `<button type="button" class="sub-tab ${bucket === k ? 'on' : ''}" data-distbucket="${k}">${l} <span class="muted">(${counts[k] || 0})</span></button>`).join('');
 
-  const others = people.filter((p) => p.id !== chosen);
 
   body.innerHTML = `
     ${pickerHtml}
     <div class="card">
       ${distState.rpcOk === false ? '<p class="msg err">لازم ملف 24_distribution.sql يتشغل مرة واحدة في Supabase قبل ما الرجوع للبول والتحويل يشتغلوا. العرض والاختيار شغالين عادي.</p>' : ''}
       <div class="sub-tabs dist-tabs">${tabs}</div>
-      <div class="dist-bar">
-        <span id="dist-count" data-testid="dist-count">${distState.sel.size} محدد</span>
-        <button class="ghost small" type="button" id="dist-pool" data-testid="pool-return" ${distState.rpcOk === false ? 'disabled' : ''}>رجّع للبول</button>
-        <select id="dist-target">
-          <option value="">حوّل لـ…</option>
-          ${others.map((p) => `<option value="${p.id}" ${distState.target === p.id ? 'selected' : ''}>${esc(names.get(p.id))}</option>`).join('')}
-        </select>
-        <button class="ghost small" type="button" id="dist-route" data-testid="dist-assign" ${distState.rpcOk === false || !others.length ? 'disabled' : ''}>حوّل</button>
-        <label class="dist-all"><input type="checkbox" data-all="1"> اختار الكل</label>
-      </div>
+      ${barHtml(false)}
       ${searchRowHtml('dist-search', 'dist-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       ${shown.length ? `<div class="dist-group"><div class="dist-rows">${rowsHtml}</div></div>`
         : `<p class="muted">${leads.length ? 'مفيش ليدز في التاب ده.' : 'السيلز ده معندوش ليدز دلوقتي.'}</p>`}

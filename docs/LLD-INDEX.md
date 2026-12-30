@@ -1,6 +1,6 @@
 # LLD index: every id, its section number and its heading
 
-Cite the id, never the section number. A section added later gets the next free id, so ids stop being in document order after the first insert.
+Cite the id, never the section number. Ids are issued in document order and never renumbered; nine ids were retired when their sections were folded, and they are listed at the foot of this index.
 
 | Id | Section | Heading | Container | Requirements it serves now |
 | --- | --- | --- | --- | --- |
@@ -8,7 +8,6 @@ Cite the id, never the section number. A section added later gets the next free 
 | `LLD-002` | 1.1 | 1.1 The HLD's open decisions | no | 23 |
 | `LLD-003` | 1.2 | 1.2 Decisions the HLD did not list | no | 13 |
 | `LLD-004` | 2 | 2. Schema | yes | 0 |
-| `LLD-005` | 2.1 | 2.1 Conventions | no | 0 |
 | `LLD-006` | 2.2 | 2.2 Table inventory | no | 7 |
 | `LLD-007` | 2.3 | 2.3 Tables, column by column | yes | 0 |
 | `LLD-008` | 2.3.1 | 2.3.1 | no | 17 |
@@ -141,9 +140,15 @@ Cite the id, never the section number. A section added later gets the next free 
 | `LLD-135` | 8.2 | 8.2 Stage 2: the panel and the result behaviour | no | 19 |
 | `LLD-136` | 8.3 | 8.3 Stage 3: distribution, reports, the logs and the settings | no | 13 |
 | `LLD-137` | 9 | 9. Risks and the one-way doors | yes | 0 |
-| `LLD-138` | 9.1 | 9.1 One-way doors | no | 0 |
 | `LLD-139` | 9.2 | 9.2 Data that must be backfilled | no | 3 |
-| `LLD-140` | 9.3 | 9.3 The live app's data at each stage | no | 0 |
 | `LLD-141` | 9.4 | 9.4 The risks worth naming | no | 7 |
 | `LLD-142` | 10 | 10. The short list that needs the owner | no | 2 |
-| `LLD-143` | 11 | 11. What the build agent reads first | no | 0 |
+
+## Retired ids
+
+| Id | Was | Folded into | Why |
+| --- | --- | --- | --- |
+| `LLD-005` | 2.1 Conventions | `LLD-004` | folded: the content moved into the host section; the id is retired and never reused |
+| `LLD-138` | 9.1 One-way doors | `LLD-003` | folded: the content moved into the host section; the id is retired and never reused |
+| `LLD-140` | 9.3 The live app's data at each stage | `LLD-023` | folded: the content moved into the host section; the id is retired and never reused |
+| `LLD-143` | 11. What the build agent reads first | `LLD-134` | deleted: a reading order with one rule, the rule moved to LLD-134, the id retired |

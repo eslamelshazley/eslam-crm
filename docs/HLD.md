@@ -22,20 +22,18 @@ Conventions:
 - Requirement text is not restated here. Each statement points at the codes it serves, and the codes carry the wording.
 - The set grew twice on 30 December, first with the `A-UI` area and `D8`, then with the `O-FREE` area and `D9`. Codes are stable across that work.
 
-## 2. Purpose and scope `HLD-002`
+**What this document is for.** This document fixes the shape of the system at a level the LLD can be cut along: the roles and where their authority is enforced, the runtime components, the entities and their relationships, the module boundaries, the core flows, and the constraints that hold across all of them. It answers three questions the LLD would otherwise answer by accident: what runs where, what owns which data, and what a write is allowed to do in one transaction.
 
-### 2.1 Purpose `HLD-003`
-
-This document fixes the shape of the system at a level the LLD can be cut along: the roles and where their authority is enforced, the runtime components, the entities and their relationships, the module boundaries, the core flows, and the constraints that hold across all of them.
-
-It answers three questions the LLD would otherwise answer by accident: what runs where, what owns which data, and what a write is allowed to do in one transaction.
-
-### 2.2 In scope `HLD-004`
+**What is in scope.**
 
 - The eight modules `H1`-`H8` as the requirement set defines them, covering 275 requirements in 27 areas.
 - The database, its access rules, its functions and its scheduled jobs.
 - The web application, its install and cache behaviour, and its device storage.
 - The operating surface: deploy, rollback, backup, retention.
+
+## 2. Purpose and scope `HLD-002`
+
+The purpose and what is in scope are stated in section 1; this section holds what the document leaves out.
 
 ### 2.3 Out of scope `HLD-005`
 
@@ -243,8 +241,6 @@ Every screen reads time in Cairo (`A-SHELL-10.R1`): the calendar day, the follow
 The design is one conversion point. The database stores `timestamptz`. The app renders through one helper that formats in `Africa/Cairo`, and one helper that derives a day key in `Africa/Cairo`. Nothing else is allowed to build a date string. A day column that a report groups by (`attendance.work_day`) is written at punch time in Cairo, not derived at read time.
 
 ## 5. Data model at entity level `HLD-021`
-
-### 5.1 Conventions `HLD-022`
 
 - Primary keys are `uuid`, except `attempts` (a bigint id) and `profiles` (the auth user id).
 - Every table carries `created_at`; rows that people edit carry `updated_at` and `updated_by`.
@@ -822,7 +818,7 @@ A failed save, a refused pull and a refused close are faults; a wrong password i
 
 ## 9. Environments, deploy, rollback and backup `HLD-066`
 
-### 9.1 What exists `HLD-067`
+### 9.1 What exists, how a build goes out, and rollback `HLD-067`
 
 | Environment | What it is | State |
 | --- | --- | --- |
@@ -833,7 +829,7 @@ A failed save, a refused pull and a refused close are faults; a wrong password i
 
 The database sits on a paid plan, so it does not pause after a week without use (`O-OPS-01.R1`).
 
-### 9.2 How a build goes out `HLD-068`
+**How a build goes out.**
 
 1. The build number is bumped in `index.html` and `sw.js`, and every asset link's `?v=` is set to it, by one step rather than by hand.
 2. The database change goes first when it is additive: a new column, a new function, a new policy. The old app keeps working on the new schema.
@@ -841,14 +837,13 @@ The database sits on a paid plan, so it does not pause after a week without use 
 4. An open tab sees the new stamp, reloads once, and the new worker deletes the old cache.
 5. One person deploys, and files are compared by checksum rather than overwritten blind.
 
-### 9.3 Rollback `HLD-069`
+**Rollback.**
 
 | Level | How | What it costs |
 | --- | --- | --- |
 | App | Promote the previous Vercel deployment, which is kept indefinitely, or copy the snapshot folder's files over the site root and redeploy | Minutes, no data loss |
 | Snapshot | Each build's 18 files are kept with their checksums, so a rollback can be verified file by file | Minutes |
 | Database | Migrations are numbered, applied in order, and have no down-migration. Undoing one means writing the reverse SQL by hand | Slow, and the reason the rules below exist |
-
 Two rules follow. **Database changes are additive first**, so rolling the app back never needs a database rollback. **A destructive change is its own deploy**, separated from the app deploy by enough time to prove the app no longer reads the thing being removed.
 
 ### 9.4 Backup `HLD-070`

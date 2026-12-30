@@ -1,4 +1,78 @@
 {
+ "retired": [
+  {
+   "id": "HLD-003",
+   "kind": "HLD",
+   "section": "2.1",
+   "heading": "2.1 Purpose",
+   "host": "HLD-001",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "HLD-004",
+   "kind": "HLD",
+   "section": "2.2",
+   "heading": "2.2 In scope",
+   "host": "HLD-001",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "HLD-022",
+   "kind": "HLD",
+   "section": "5.1",
+   "heading": "5.1 Conventions",
+   "host": "HLD-021",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "HLD-068",
+   "kind": "HLD",
+   "section": "9.2",
+   "heading": "9.2 How a build goes out",
+   "host": "HLD-067",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "HLD-069",
+   "kind": "HLD",
+   "section": "9.3",
+   "heading": "9.3 Rollback",
+   "host": "HLD-067",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "LLD-005",
+   "kind": "LLD",
+   "section": "2.1",
+   "heading": "2.1 Conventions",
+   "host": "LLD-004",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "LLD-138",
+   "kind": "LLD",
+   "section": "9.1",
+   "heading": "9.1 One-way doors",
+   "host": "LLD-003",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "LLD-140",
+   "kind": "LLD",
+   "section": "9.3",
+   "heading": "9.3 The live app's data at each stage",
+   "host": "LLD-023",
+   "reason": "folded: the content moved into the host section; the id is retired and never reused"
+  },
+  {
+   "id": "LLD-143",
+   "kind": "LLD",
+   "section": "11",
+   "heading": "11. What the build agent reads first",
+   "host": "LLD-134",
+   "reason": "deleted: a reading order with one rule, the rule moved to LLD-134, the id retired"
+  }
+ ],
  "generated": "2026-12-30",
  "sources": {
   "requirements": "requirements.json",
@@ -17,12 +91,12 @@
   "req_lld_covered": 275,
   "req_lld_partial": 0,
   "req_lld_missing": 0,
-  "hld_ids": 82,
+  "hld_ids": 77,
   "hld_ids_with_requirement": 68,
-  "hld_orphans": 5,
-  "lld_ids": 143,
+  "hld_orphans": 0,
+  "lld_ids": 139,
   "lld_ids_with_requirement": 128,
-  "lld_orphans": 4,
+  "lld_orphans": 0,
   "hld_containers": 9,
   "lld_containers": 15
  },
@@ -32,57 +106,10 @@
    "covered_from": 275,
    "partial_from": 0,
    "missing_from": 0,
-   "total_to": 82,
+   "total_to": 77,
    "to_with_from": 68,
-   "orphans_to": [
-    "HLD-003",
-    "HLD-004",
-    "HLD-022",
-    "HLD-068",
-    "HLD-069"
-   ],
-   "orphans_to_detail": [
-    {
-     "id": "HLD-003",
-     "section": "2.1",
-     "heading": "2.1 Purpose `HLD-003`",
-     "category": "navigation",
-     "serves": "none",
-     "why": "no rule by design: says what the document is for, not what the system does"
-    },
-    {
-     "id": "HLD-004",
-     "section": "2.2",
-     "heading": "2.2 In scope `HLD-004`",
-     "category": "scope",
-     "serves": "none",
-     "why": "no rule by design: the document's boundary, not a rule about the system"
-    },
-    {
-     "id": "HLD-022",
-     "section": "5.1",
-     "heading": "5.1 Conventions `HLD-022`",
-     "category": "convention",
-     "serves": "none",
-     "why": "no rule by design: the column, key and policy conventions every table follows"
-    },
-    {
-     "id": "HLD-068",
-     "section": "9.2",
-     "heading": "9.2 How a build goes out `HLD-068`",
-     "category": "operations",
-     "serves": "none",
-     "why": "no rule by design: the deploy sequence; O-OPS-01 asks for backup and restore, not for how a build ships"
-    },
-    {
-     "id": "HLD-069",
-     "section": "9.3",
-     "heading": "9.3 Rollback `HLD-069`",
-     "category": "operations",
-     "serves": "none",
-     "why": "no rule by design: how a deploy is undone; no requirement in the 275 states a rollback rule"
-    }
-   ],
+   "orphans_to": [],
+   "orphans_to_detail": [],
    "covered_from_list": [
     "A-AUTH-01.R1",
     "A-AUTH-01.R2",
@@ -368,48 +395,10 @@
    "covered_from": 68,
    "partial_from": 0,
    "missing_from": 0,
-   "total_to": 143,
+   "total_to": 139,
    "to_with_from": 128,
-   "orphans_to": [
-    "LLD-005",
-    "LLD-138",
-    "LLD-140",
-    "LLD-143"
-   ],
-   "orphans_to_detail": [
-    {
-     "id": "LLD-005",
-     "section": "2.1",
-     "heading": "2.1 Conventions `LLD-005`",
-     "category": "convention",
-     "serves": "none",
-     "why": "no rule by design: the column, key and policy conventions the schema rests on"
-    },
-    {
-     "id": "LLD-138",
-     "section": "9.1",
-     "heading": "9.1 One-way doors `LLD-138`",
-     "category": "operations",
-     "serves": "none",
-     "why": "no rule by design: migration pre-checks for the build"
-    },
-    {
-     "id": "LLD-140",
-     "section": "9.3",
-     "heading": "9.3 The live app's data at each stage `LLD-140`",
-     "category": "operations",
-     "serves": "none",
-     "why": "no rule by design: what each migration stage does to live rows"
-    },
-    {
-     "id": "LLD-143",
-     "section": "11",
-     "heading": "11. What the build agent reads first `LLD-143`",
-     "category": "navigation",
-     "serves": "none",
-     "why": "no rule by design: a reading order for the build agent"
-    }
-   ],
+   "orphans_to": [],
+   "orphans_to_detail": [],
    "covered_from_list": [
     "HLD-001",
     "HLD-005",
@@ -485,7 +474,7 @@
   },
   "3_lld_to_code": {
    "owner": "build",
-   "total_from": 143,
+   "total_from": 139,
    "covered_from": null,
    "partial_from": null,
    "missing_from": null,
@@ -8553,22 +8542,6 @@
    "container": true,
    "requirements": []
   },
-  "HLD-003": {
-   "id": "HLD-003",
-   "kind": "HLD",
-   "section": "2.1",
-   "heading": "2.1 Purpose `HLD-003`",
-   "container": false,
-   "requirements": []
-  },
-  "HLD-004": {
-   "id": "HLD-004",
-   "kind": "HLD",
-   "section": "2.2",
-   "heading": "2.2 In scope `HLD-004`",
-   "container": false,
-   "requirements": []
-  },
   "HLD-005": {
    "id": "HLD-005",
    "kind": "HLD",
@@ -8807,14 +8780,6 @@
    "section": "5",
    "heading": "5. Data model at entity level `HLD-021`",
    "container": true,
-   "requirements": []
-  },
-  "HLD-022": {
-   "id": "HLD-022",
-   "kind": "HLD",
-   "section": "5.1",
-   "heading": "5.1 Conventions `HLD-022`",
-   "container": false,
    "requirements": []
   },
   "HLD-023": {
@@ -9682,28 +9647,12 @@
    "id": "HLD-067",
    "kind": "HLD",
    "section": "9.1",
-   "heading": "9.1 What exists `HLD-067`",
+   "heading": "9.1 What exists, how a build goes out, and rollback `HLD-067`",
    "container": false,
    "requirements": [
     "O-OPS-01.R1",
     "O-OPS-01.R2"
    ]
-  },
-  "HLD-068": {
-   "id": "HLD-068",
-   "kind": "HLD",
-   "section": "9.2",
-   "heading": "9.2 How a build goes out `HLD-068`",
-   "container": false,
-   "requirements": []
-  },
-  "HLD-069": {
-   "id": "HLD-069",
-   "kind": "HLD",
-   "section": "9.3",
-   "heading": "9.3 Rollback `HLD-069`",
-   "container": false,
-   "requirements": []
   },
   "HLD-070": {
    "id": "HLD-070",
@@ -9876,14 +9825,6 @@
    "section": "2",
    "heading": "2. Schema `LLD-004`",
    "container": true,
-   "requirements": []
-  },
-  "LLD-005": {
-   "id": "LLD-005",
-   "kind": "LLD",
-   "section": "2.1",
-   "heading": "2.1 Conventions `LLD-005`",
-   "container": false,
    "requirements": []
   },
   "LLD-006": {
@@ -12140,14 +12081,6 @@
    "container": true,
    "requirements": []
   },
-  "LLD-138": {
-   "id": "LLD-138",
-   "kind": "LLD",
-   "section": "9.1",
-   "heading": "9.1 One-way doors `LLD-138`",
-   "container": false,
-   "requirements": []
-  },
   "LLD-139": {
    "id": "LLD-139",
    "kind": "LLD",
@@ -12159,14 +12092,6 @@
     "S-CAL-06.R1",
     "S-PIPE-14.R3"
    ]
-  },
-  "LLD-140": {
-   "id": "LLD-140",
-   "kind": "LLD",
-   "section": "9.3",
-   "heading": "9.3 The live app's data at each stage `LLD-140`",
-   "container": false,
-   "requirements": []
   },
   "LLD-141": {
    "id": "LLD-141",
@@ -12194,29 +12119,10 @@
     "O-OPS-01.R1",
     "O-OPS-01.R2"
    ]
-  },
-  "LLD-143": {
-   "id": "LLD-143",
-   "kind": "LLD",
-   "section": "11",
-   "heading": "11. What the build agent reads first `LLD-143`",
-   "container": false,
-   "requirements": []
   }
  },
  "orphans": {
-  "hld": [
-   "HLD-003",
-   "HLD-004",
-   "HLD-022",
-   "HLD-068",
-   "HLD-069"
-  ],
-  "lld": [
-   "LLD-005",
-   "LLD-138",
-   "LLD-140",
-   "LLD-143"
-  ]
+  "hld": [],
+  "lld": []
  }
 }

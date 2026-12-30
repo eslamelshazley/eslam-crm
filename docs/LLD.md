@@ -61,9 +61,17 @@ The HLD left 19 decisions open in its section 11. All 19 are decided here, none 
 
 ---
 
-## 2. Schema `LLD-004`
+**One-way doors.**
 
-### 2.1 Conventions `LLD-005`
+| Door | Why it cannot be undone | The pre-check before it is run |
+| --- | --- | --- |
+| 0092's backfill of `logged_by` and the source columns | It rewrites a column on every existing lead from three different sources; the original values of `case_owner_id` survive, but the decision about which source won does not | Run on the restore project first and diff the three candidate counts; keep a `pg_dump` of `leads` before it |
+| 0117's backfill of the meeting details from `meetings.result` | A jsonb blob is read once into six columns; the blob is kept, so the door is only half closed, and it closes fully in 81 | Count the meetings with a non-empty `result` and assert the backfilled rows equal it; keep `result` until 81 |
+| 0090 and 0091, the policy rewrite | Replacing 60-odd policies by generated text is the one migration that can open a hole silently | `policy_backup` is written first, the matrix-forcing case runs against the new policies before the deploy is promoted, and the reverse is one `insert` loop from the backup, which is what 0090 and 0091 already did on live |
+| 0127 dropping `case_owner_id`, `locked_until` and `meetings.result` | A dropped column and its data are gone | No code reads any of the three for one full release; `locked_until` has been null on every row for 14 consecutive days; `meetings.result` has been read-only for one release |
+| `crm_save_result` replaced in 0121 | The old definition is the live behaviour; replacing it changes what every save does | The old body is kept under `-- reverse` in the same file, and the save cases run on the restore project before the deploy |
+
+## 2. Schema `LLD-004`
 
 - Primary keys are `uuid default gen_random_uuid()`, except `attempts.id` (`bigint generated always as identity`), `profiles.id` (the auth user id), `settings.id` (always 1) and `audit_log.id` (`bigint identity`).
 - Every table carries `created_at timestamptz not null default now()`. Rows people edit carry `updated_at timestamptz not null default now()` and `updated_by uuid references profiles(id)`.
@@ -558,6 +566,14 @@ Seven live migrations were never in the plan and the design has to carry them: `
 | 0127 | `0127_drop_retired_columns.sql` | 3, separate deploy | Drops `leads.case_owner_id`, `leads.locked_until`, `meetings.result` | **one-way** |
 
 Two ordering notes. 0119 belongs to stage 1 even though it is numbered after 0117 and 0118: stage 1's app calls `crm_assign_lead` from the pull, and stage 1 is deployed before stage 2 starts, so the application order is 0117, 0118, 0119 only if the stages slip together; the build order stays 0119 first, then 0117 and 0118, and the file numbers stay in application order because that is what `builds/*/ROLLBACK.md` records. And 0127 is deployed alone, at least one release after 0126, once no code reads the three columns (`S-PIPE-20.R4`, decision 17).
+
+**What each stage does to live rows.**
+
+| Stage | What the existing rows look like after it | What could look different to a seller |
+| --- | --- | --- |
+| 1 | Every lead has a `logged_by` and its source resolved; every lead keeps its owner, its attempts and its meetings; `pull_count` is already backfilled from `batch_leads` by migration 63 | Nothing in the pipeline changes shape. A pull adds a pull count and clears a flag nobody displays yet. The panel shows three new read-only facts |
+| 2 | Leads gain a pool clock at their next save; a lead with no activity for 14 days starts returning to the pool; a fourth attempt on one lead is refused; `no_answer` results written before the stage are left as they are | A seller can lose a lead to the pool that today they would keep, and a lead can refuse a fourth call. Both are the requirements, and both are visible |
+| 3 | Leads older than 36 months are deleted with their dependants; `case_owner_id`, `locked_until` and `meetings.result` are dropped in 81 | The numbers screens may change a figure that was previously computed differently. The blocked-numbers list and the audit screens appear |
 
 ## 3. Row-level security `LLD-024`
 
@@ -2371,6 +2387,8 @@ A fourth role exists and the owner can create one; the rail for each role is the
 
 The eight boxes, so the panel is still the current long form; the result behaviour table, so routing still carries the literal status list; the cooling period, the attempt cap and the pool clock; the void and the no-answer rewrite; distribution and reassignment; the reports and the KPIs; the four audit logs; the notification settings; the retention and the fault log. The sale is recorded, corrected and split, and no report reads it yet.
 
+Build in stage order, and inside a stage in migration-number order (`LLD-023`).
+
 ### 8.2 Stage 2: the panel and the result behaviour `LLD-135`
 
 **What is in it**
@@ -2438,16 +2456,6 @@ Nothing the requirement set asks for, except the four items in section 10 that n
 
 ## 9. Risks and the one-way doors `LLD-137`
 
-### 9.1 One-way doors `LLD-138`
-
-| Door | Why it cannot be undone | The pre-check before it is run |
-| --- | --- | --- |
-| 0092's backfill of `logged_by` and the source columns | It rewrites a column on every existing lead from three different sources; the original values of `case_owner_id` survive, but the decision about which source won does not | Run on the restore project first and diff the three candidate counts; keep a `pg_dump` of `leads` before it |
-| 0117's backfill of the meeting details from `meetings.result` | A jsonb blob is read once into six columns; the blob is kept, so the door is only half closed, and it closes fully in 81 | Count the meetings with a non-empty `result` and assert the backfilled rows equal it; keep `result` until 81 |
-| 0090 and 0091, the policy rewrite | Replacing 60-odd policies by generated text is the one migration that can open a hole silently | `policy_backup` is written first, the matrix-forcing case runs against the new policies before the deploy is promoted, and the reverse is one `insert` loop from the backup, which is what 0090 and 0091 already did on live |
-| 0127 dropping `case_owner_id`, `locked_until` and `meetings.result` | A dropped column and its data are gone | No code reads any of the three for one full release; `locked_until` has been null on every row for 14 consecutive days; `meetings.result` has been read-only for one release |
-| `crm_save_result` replaced in 0121 | The old definition is the live behaviour; replacing it changes what every save does | The old body is kept under `-- reverse` in the same file, and the save cases run on the restore project before the deploy |
-
 ### 9.2 Data that must be backfilled `LLD-139`
 
 | Data | Where it is now | What the backfill does | The risk if it is wrong |
@@ -2457,14 +2465,6 @@ Nothing the requirement set asks for, except the four items in section 10 that n
 | Meetings stored as JSON | `meetings.result` holds the details; the real columns are written only when they happen to exist (`app.js`, the `update(body)` fallback) | Six columns filled from the blob, the blob kept read-only | A lost detail is a lost history line in the day list (`S-CAL-06.R1`) |
 | `leads.locked_until` written outside this repository | Nothing in the repo writes it; the HLD records that whatever does is outside | Nothing. It is read by nothing after stage 2 and dropped in 81 | Dropping it could break a job nobody in the repository can see, which is why the 14-day null check is a gate and not a formality |
 | `lead_state.status_code = 'no_answer'` on existing rows | The live no-answer path writes it | Kept as an inactive `lead_status` row so the foreign key holds | Removing it would break the existing rows, so it stays and the picker hides it |
-
-### 9.3 The live app's data at each stage `LLD-140`
-
-| Stage | What the existing rows look like after it | What could look different to a seller |
-| --- | --- | --- |
-| 1 | Every lead has a `logged_by` and its source resolved; every lead keeps its owner, its attempts and its meetings; `pull_count` is already backfilled from `batch_leads` by migration 63 | Nothing in the pipeline changes shape. A pull adds a pull count and clears a flag nobody displays yet. The panel shows three new read-only facts |
-| 2 | Leads gain a pool clock at their next save; a lead with no activity for 14 days starts returning to the pool; a fourth attempt on one lead is refused; `no_answer` results written before the stage are left as they are | A seller can lose a lead to the pool that today they would keep, and a lead can refuse a fourth call. Both are the requirements, and both are visible |
-| 3 | Leads older than 36 months are deleted with their dependants; `case_owner_id`, `locked_until` and `meetings.result` are dropped in 81 | The numbers screens may change a figure that was previously computed differently. The blocked-numbers list and the audit screens appear |
 
 ### 9.4 The risks worth naming `LLD-141`
 
@@ -2497,13 +2497,3 @@ Five items, and nothing else in this document waits on him. The design above is 
 Everything else is decided in section 1, and the build agent should treat those decisions as final until a case proves one wrong. The five items above change a cost, a period or one column; none of them changes the shape of the build.
 
 ---
-
-## 11. What the build agent reads first `LLD-143`
-
-1. Section 1, all 27 decisions. They are the contract behind every later section.
-2. Section 2.5, the migration list, and within it the stage column. Build in stage order, and inside a stage in number order.
-3. Section 4, the function signatures. Write the functions before the screens, because every screen action names one.
-4. Section 5.9, the box declaration, before touching the panel.
-5. Section 7, the case for the requirement being built, before the code that satisfies it. A case is one flow: sign in, reach the selector, act, read the row back.
-
-The one rule that overrides a shortcut: no screen assembles a multi-table change out of direct writes, and no path writes `leads.owner_id` outside the one assignment operation (`D5`, HLD 4.3).

@@ -1,13 +1,11 @@
 # HLD index: every id, its section number and its heading
 
-Cite the id, never the section number. A section added later gets the next free id, so ids stop being in document order after the first insert.
+Cite the id, never the section number. Ids are issued in document order and never renumbered; nine ids were retired when their sections were folded, and they are listed at the foot of this index.
 
 | Id | Section | Heading | Container | Requirements it serves now |
 | --- | --- | --- | --- | --- |
 | `HLD-001` | 1 | 1. How to read this document | no | 2 |
 | `HLD-002` | 2 | 2. Purpose and scope | yes | 0 |
-| `HLD-003` | 2.1 | 2.1 Purpose | no | 0 |
-| `HLD-004` | 2.2 | 2.2 In scope | no | 0 |
 | `HLD-005` | 2.3 | 2.3 Out of scope | no | 4 |
 | `HLD-006` | 3 | 3. Users, roles and where access is enforced | yes | 0 |
 | `HLD-007` | 3.1 | 3.1 The four roles | no | 5 |
@@ -25,7 +23,6 @@ Cite the id, never the section number. A section added later gets the next free 
 | `HLD-019` | 4.7 | 4.7 Scheduled jobs | no | 6 |
 | `HLD-020` | 4.8 | 4.8 The clock | no | 1 |
 | `HLD-021` | 5 | 5. Data model at entity level | yes | 0 |
-| `HLD-022` | 5.1 | 5.1 Conventions | no | 0 |
 | `HLD-023` | 5.2 | 5.2 The lead and what hangs off it ( | no | 17 |
 | `HLD-024` | 5.3 | 5.3 Labels, lists and routing ( | no | 7 |
 | `HLD-025` | 5.4 | 5.4 Resale and requests ( | no | 2 |
@@ -61,9 +58,7 @@ Cite the id, never the section number. A section added later gets the next free 
 | `HLD-064` | 8.5 | 8.5 Security posture | no | 1 |
 | `HLD-065` | 8.6 | 8.6 Failure visibility | no | 2 |
 | `HLD-066` | 9 | 9. Environments, deploy, rollback and backup | yes | 0 |
-| `HLD-067` | 9.1 | 9.1 What exists | no | 2 |
-| `HLD-068` | 9.2 | 9.2 How a build goes out | no | 0 |
-| `HLD-069` | 9.3 | 9.3 Rollback | no | 0 |
+| `HLD-067` | 9.1 | 9.1 What exists, how a build goes out, and rollback | no | 2 |
 | `HLD-070` | 9.4 | 9.4 Backup | no | 4 |
 | `HLD-071` | 10 | 10. Current state against the target | yes | 0 |
 | `HLD-072` | 10.1 | 10.1 What is already built and must not be rebuilt | no | 4 |
@@ -86,3 +81,13 @@ Cite the id, never the section number. A section added later gets the next free 
 | `HLD-057` | D7 | D7 Retention per data type | no | 6 |
 | `HLD-058` | D8 | D8 The lead panel's boxes | no | 21 |
 | `HLD-059` | D9 | D9 Freelancers and their commission | no | 7 |
+
+## Retired ids
+
+| Id | Was | Folded into | Why |
+| --- | --- | --- | --- |
+| `HLD-003` | 2.1 Purpose | `HLD-001` | folded: the content moved into the host section; the id is retired and never reused |
+| `HLD-004` | 2.2 In scope | `HLD-001` | folded: the content moved into the host section; the id is retired and never reused |
+| `HLD-022` | 5.1 Conventions | `HLD-021` | folded: the content moved into the host section; the id is retired and never reused |
+| `HLD-068` | 9.2 How a build goes out | `HLD-067` | folded: the content moved into the host section; the id is retired and never reused |
+| `HLD-069` | 9.3 Rollback | `HLD-067` | folded: the content moved into the host section; the id is retired and never reused |

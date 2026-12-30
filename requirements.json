@@ -434,7 +434,7 @@
    "Label routing shares (S-LABEL-03) are a different setting from campaign routing and follow the Labels row: a team lead and above may change them.",
    "A team lead changes an owner only through distribution (S-PIPE-21) or reassignment (O-DIST-03); there is no direct owner field for them.",
    "The audit row is one kind of data with four logs behind it: the lead trail is read by every role in its scope, the account log by the owner, the export log by the head of sales and the owner, the distribution log by the team lead and above, the settings log by the head of sales and the owner.",
-   "A sale is the one record whose split is not a changeable field: the owner and the head of sales set it before the save and it locks when the deal is saved (S-DEAL-01.R2). Every other fact of the deal follows the Change cell."
+   "The split on a sale is set by the owner or the head of sales, either one alone, and both may change it afterwards; every change is recorded (S-DEAL-01.R2). A team lead and a seller cannot change it, and the source seller is never editable (D3)."
   ]
  },
  "openQuestions": [],
@@ -449,9 +449,9 @@
   {
    "id": "Q2",
    "title": "The commission split between the source seller and the closing seller",
-   "decision": "Option D, changed in one point: the split is set per deal by the owner and the head of sales together, and it locks as soon as the deal is saved.",
+   "decision": "Option D, changed in two points: the split is set by the owner or the head of sales, either one alone, and both may change it afterwards rather than it locking on save.",
    "decided": "30 December 2026",
-   "changed": "S-DEAL-01.R2 computes the commission from the locked split; S-DEAL-02.R1 and R2 set the split before the save and refuse every change afterwards, with a later change to the deal value recomputing both shares from the locked percentages. The permission matrix gained a row for the sale and its split."
+   "changed": "S-DEAL-01.R2 computes the commission from the split, lets either of the two set it before or after the save, and records every change; S-DEAL-02.R1 and R2 say the same on the closed-deals tab and refuse a team lead and a seller; O-AUDIT-01.R1 now records the split among the fields it audits; the permission matrix row for the sale carries the rule in its note."
   },
   {
    "id": "Q4",
@@ -1456,7 +1456,7 @@
     "H",
     "O"
    ],
-   "desc": "The one place a sale is created: a held-meeting lead is marked sold with an amount, the unit, the date and the closing seller, and the commission is computed from the amount and the split set on the deal. The split is set by the owner and the head of sales before the save and locks on save. The closed-deals tab reads the same record. Done = one sale per lead, visible on the lead and in the numbers.",
+   "desc": "The one place a sale is created: a held-meeting lead is marked sold with an amount, the unit, the date and the closing seller, and the commission is computed from the amount and the split set on the deal. The owner or the head of sales sets the split, either one alone, and both may change it afterwards with every change recorded. The closed-deals tab reads the same record. Done = one sale per lead, visible on the lead and in the numbers.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1492,7 +1492,7 @@
     "H",
     "O"
    ],
-   "desc": "The closed-deals tab: a view and edit surface over the sale records S-DEAL-01 creates, showing client, unit, value, date, closing seller and source seller. Only the owner and the head of sales set the split, and only before the save; it locks afterwards.",
+   "desc": "The closed-deals tab: a view and edit surface over the sale records S-DEAL-01 creates, showing client, unit, value, date, closing seller and source seller. The source seller is never edited; the split is changed only by the owner or the head of sales, and every change is recorded.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -1510,7 +1510,7 @@
     "H",
     "O"
    ],
-   "desc": "After a configurable period with no attempt, 14 days by default and set per team or per seller, a lead returns to the general pool at once, the way a no-answer lead does: unowned, flagged «متاح في البول», offered to every seller, with the seller who last held it kept as its source. One lead, never a second copy, and one seller at a time. Done = the flag shows, the lead is in the pool, and the first seller to pull it holds it.",
+   "desc": "After a configurable period with no attempt, 14 days by default and changeable by a team lead and above per team and per seller, a lead returns to the general pool at once, the way a no-answer lead does: unowned, flagged «متاح في البول», offered to every seller, with the seller who last held it kept as its source. One lead, never a second copy, and one seller at a time. Done = the flag shows, the lead is in the pool, and the first seller to pull it holds it.",
    "test": "none",
    "testFile": "none",
    "coverage": "uncovered",
@@ -4460,8 +4460,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Make a lead that sat with no attempt for the configurable period go back to the pool at once, the way a no-answer return does: the lead becomes unowned when the «متاح في البول» flag appears, it is offered to every seller, and the first seller who pulls it takes it through the one assignment operation (D5). One lead, never a second copy. The counter restarts on a recorded attempt only (D2), and the seller who last held it stays on the lead as its source (D3). The period is 14 days by default: a team lead sets it for their team and the head of sales or the owner sets it for any seller, one value per team or per seller rather than one company-wide number.",
-   "accept": "After 14 days with no attempt, or after the period set for that team, the lead is unowned, shows the flag and appears in the pool; the first seller to pull it holds it, and the seller who had it still reads as its source.",
+   "must": "Make a lead that sat with no attempt for the configurable period go back to the pool at once, the way a no-answer return does: the lead becomes unowned when the «متاح في البول» flag appears, it is offered to every seller, and the first seller who pulls it takes it through the one assignment operation (D5). One lead, never a second copy. The counter restarts on a recorded attempt only (D2), and the seller who last held it stays on the lead as its source (D3). The period is configurable by a team lead and above, per team and per seller, with 14 days as the starting value.",
+   "accept": "After 14 days with no attempt, or after the period set for that team or that seller, the lead is unowned, shows the flag and appears in the pool; the first seller to pull it holds it, and the seller who had it still reads as its source.",
    "cites": [
     "D2",
     "D3",
@@ -5233,10 +5233,12 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Compute the commission from the sale amount and the split set on that deal, and show it per seller per period. This is the only place the commission is calculated. The split between the closing seller and the source seller, and the percentage that produces each share, is set on the deal by the owner and the head of sales before the deal is saved, and it locks when the deal is saved: no role changes it afterwards, and a later change to the deal value recomputes both shares from the locked split.",
-   "accept": "A deal cannot be saved without a split; after the save the split is refused to every role, and changing the value recomputes both shares from the locked percentages.",
+   "must": "Compute the commission from the sale amount and the split set on that deal, and show it per seller per period. This is the only place the commission is calculated. The split between the closing seller and the source seller, and the percentage that produces each share, is set by the owner or the head of sales: either one is enough, they do not both have to agree, and both may change it afterwards. Every change is recorded with who made it, when, and the old and new value (O-AUDIT-01.R1).",
+   "accept": "Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
    "cites": [
-    "D3"
+    "D3",
+    "O-AUDIT-01.R1",
+    "§Permission matrix"
    ],
    "alias": [
     "S-DEAL-02.R3"
@@ -5257,8 +5259,8 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Give the seller a closed-deals tab that lists the sale records created by S-DEAL-01.R1, newest first, and lets the facts be corrected: the client, the unit, the value, the date and the closing seller. The source seller is shown and never edited (D3): it locked when the lead was first captured, and a correction to a sale corrects the closing seller only. It is a view and edit surface over one record, not a second way to create one, and the split is not editable here either: it locks when the deal is saved (S-DEAL-01.R2).",
-   "accept": "A deal recorded from the lead appears here once, correcting the closing seller changes the same record, and no control on this screen changes the split or the source seller.",
+   "must": "Give the seller a closed-deals tab that lists the sale records created by S-DEAL-01.R1, newest first, and lets the facts be corrected: the client, the unit, the value, the date and the closing seller. The source seller is shown and never edited (D3): it locked when the lead was first captured, and a correction to a sale corrects the closing seller only. The split is shown here and changed only by the owner or the head of sales (S-DEAL-01.R2), with every change recorded. It is a view and edit surface over one record, not a second way to create one.",
+   "accept": "A deal recorded from the lead appears here once, correcting the closing seller changes the same record, the source seller cannot be changed, and the split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
    "cites": [
     "D3",
     "S-DEAL-01.R2"
@@ -5281,10 +5283,11 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Set the split of a deal, and the percentage that produces each seller's share, on the deal before it is saved, and let only the owner and the head of sales set it. A team lead and a seller see the split and the amounts it produces and cannot change either, and after the save nobody can.",
-   "accept": "A team lead sees the split and cannot edit it; the owner and the head of sales set it before the save; a saved deal's split is refused to every role afterwards.",
+   "must": "Let the owner or the head of sales set the split of a deal and the percentage that produces each seller's share: either one alone, before or after the save, and both may change it afterwards, with every change recorded. A team lead and a seller see the split and the amounts it produces and cannot change either.",
+   "accept": "A team lead sees the split and cannot edit it; the owner sets it alone and it takes effect; the head of sales changes it afterwards and the change is recorded.",
    "cites": [
     "S-DEAL-01.R2",
+    "O-AUDIT-01.R1",
     "§Permission matrix"
    ]
   },
@@ -6957,7 +6960,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Record every change to a lead: who made it, when, what changed and from what to what, for the result, the DND flag, the owner, the phone, the note, the callback time, the meeting details and the labels. The rows are kept for the period D7 gives them and purged with the lead.",
+   "must": "Record every change to a lead, and to the split on a sale: who made it, when, what changed and from what to what, for the result, the DND flag, the owner, the phone, the note, the callback time, the meeting details, the labels and the percentage split on a deal. The rows are kept for the period D7 gives them and purged with the lead.",
    "accept": "Each of those fields leaves a row naming the person, the time and both values, and the rows survive until the lead is purged.",
    "cites": [
     "D7"

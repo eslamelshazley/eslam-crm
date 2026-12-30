@@ -5779,6 +5779,7 @@ async function drawLeadsAdminCampaign(body) {
       const dr2 = await applyLabelDist(newIds, [labelId]);
       if (dr2.assigned) autoNote = ` واتوزّع ${dr2.assigned} منهم على طول`;
       else if (dr2.capped) autoNote = ' (السيلز على الليبل وصلوا السقف، مستنيين في البول)';
+      if (dr2.left) autoNote += ` و${dr2.left} مستنيين في البول مفيش سيلز مؤهل خدهم`;
     }
     up.disabled = false; up.textContent = 'ارفع الليدز';
     const dropped = [dupN ? 'مكرر ' + dupN : '', blockedN ? 'محظور ' + blockedN : '', badN ? 'رقم غلط ' + badN : ''].filter(Boolean).join(' · ');
@@ -8876,13 +8877,13 @@ async function assignByShare(labelId, leadIds) {
     const { error: e } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: sid });
     if (!e) assigned += list.length;
   }
-  return { assigned, capped };
+  return { assigned, capped, left: 0 };
 }
 
 async function applyLabelDist(leadIds, labelIds) {
   const ids = (leadIds || []).filter(Boolean);
   const lids = (labelIds || []).filter(Boolean);
-  const out = { assigned: 0, capped: 0 };
+  const out = { assigned: 0, capped: 0, left: 0 };
   if (!ids.length || !lids.length) return out;
   const { data: lbls, error } = await sb.from('labels').select('id, name, auto, dist_mode, dist_seller_id').in('id', lids);
   if (error) return out;
@@ -8913,6 +8914,8 @@ async function applyLabelDist(leadIds, labelIds) {
       }
     }
   }
+  /* O-PIPE-05.R3: what nobody eligible could take stays in the pool, and the caller says so */
+  out.left = free.length;
   return out;
 }
 

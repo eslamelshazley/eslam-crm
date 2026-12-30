@@ -4074,11 +4074,11 @@ async function paintCal() {
         <b>${headTitle}</b>
         <button type="button" class="ghost cal-nav" id="cal-next" data-act="next" data-testid="cal-next">‹</button>
       </div>
-      ${(isOwner && me.role_code !== 'team_lead') ? `
+      ${isOwner ? `
       <div class="kfilters">
-        <select id="cal-seller" data-testid="cal-seller">
-          <option value="all" ${calState.seller === 'all' ? 'selected' : ''}>كل البياعين</option>
-          ${sellers.map((s) => `<option value="${s.id}" ${calState.seller === s.id ? 'selected' : ''}>${esc(s.full_name || s.username || '')}</option>`).join('')}
+        <select id="cal-seller" data-testid="cal-seller" data-t="seller-picker">
+          <option value="all" ${calState.seller === 'all' ? 'selected' : ''}>${me.role_code === 'team_lead' ? 'الفريق وأنا' : 'كل البياعين'}</option>
+          ${(me.role_code === 'team_lead' ? sellers.filter((s) => s.team_lead_id === me.id) : sellers).map((s) => `<option value="${s.id}" ${calState.seller === s.id ? 'selected' : ''}>${esc(s.full_name || s.username || '')}</option>`).join('')}
         </select>
       </div>` : ''}
       ${bodyHtml}

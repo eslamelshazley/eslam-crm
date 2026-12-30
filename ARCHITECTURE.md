@@ -1,3 +1,6 @@
+> **Stale.** This file describes the system as it was at build 0607: 164 requirements, 20 areas, 107 sub-features.
+> `requirements.json` is now at 266 requirements and 26 areas, and `docs/HLD.md` is the current high-level design.
+
 # CRM architecture
 
 The whole CRM split into the parts it is made of: what each module is responsible for, what it talks to, and where its data lives. Written for the owner, not for a developer.

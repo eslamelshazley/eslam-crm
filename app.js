@@ -6418,9 +6418,18 @@ const toolsState = { key: 'roi' };
    التصدير بيكتب ملف JSON بعدد صفوف وبصمة، وكل تصدير بيتسجل في backup_jobs،
    واختبار الاسترجاع بيقرا ملف ويتحقق من شكله ويقول هيرجّع إيه — ومابيكتبش أي حاجة.
    اللي مش داخل التصدير: auth.users وملفات التخزين (الباكِتس مش صفوف). */
-const BACKUP_TABLES = ['leads','lead_state','lead_events','attempts','meetings','batches','batch_leads',
-  'labels','routing','lists','profiles','settings','notification_settings','suppression','requests',
-  'broadcasts','broadcast_recipients','deals','resale_units','office_points','attendance','roleplays'];
+/* 0651: نفس الجداول اللي التصدير بيقراها من قاعدة البيانات بالظبط (37)،
+   مش قايمة من الذاكرة — القايمة القديمة كان فيها requests و deals
+   (مش موجودين؛ الصح contact_requests و sales) وكانت ناقصة 17 جدول. */
+const BACKUP_TABLES = ['profiles','settings','office_points','attendance','profile_phone_history',
+  'leads','lead_state','lead_status','lead_events','attempts',
+  'batches','batch_leads','meetings','roleplays','lead_cil',
+  'labels','lead_labels','routing','lists','saved_filters',
+  'suppression','notifications','notification_settings','push_subscriptions',
+  'resale_units','resale_unit_owner','resale_interests','contact_requests',
+  'broadcasts','broadcast_recipients',
+  'knowledge_pages','knowledge_files','map_points',
+  'freelancers','freelancer_payouts','sales','sale_split_history'];
 
 function backupCoverNote() {
   return 'مش داخل التصدير: auth.users (مش متاح من الـ API) وملفات التخزين (الباكِتس مش صفوف).';
@@ -6544,19 +6553,32 @@ async function drawBackup(holder) {
       let shape = null;
       try { data = JSON.parse(text); shape = 'json'; } catch (e) { shape = 'bad-json'; }
       const problems = [];   /* شكل غلط = فشل */
-      const notes = [];      /* جداول ناقصة = ملاحظة، مش فشل */
+      const notes = [];      /* جداول ناقصة أو زيادة = ملاحظة، مش فشل */
       const perTable = [];
       if (shape !== 'json' || !data || typeof data !== 'object' || Array.isArray(data)) {
         problems.push(shape === 'bad-json' ? 'الملف مش JSON صالح' : 'الملف مش كائن جداول');
       } else {
+        /* الشكل الجديد: {format, checksum, counts, tables:{...}} — والشكل القديم: {table: rows} */
+        const inner = (data.tables && typeof data.tables === 'object' && !Array.isArray(data.tables)) ? data.tables : data;
+        const counts = (data.counts && typeof data.counts === 'object' && !Array.isArray(data.counts)) ? data.counts : null;
         const known = new Set(BACKUP_TABLES);
-        Object.keys(data).forEach((k) => {
-          const v = data[k];
+        Object.keys(inner).forEach((k) => {
+          const v = inner[k];
           if (!Array.isArray(v)) { problems.push(`«${k}» مش قايمة صفوف`); return; }
-          perTable.push({ table: k, rows: v.length, known: known.has(k) });
-          if (!known.has(k)) problems.push(`«${k}» جدول مش معروف في الشكل الحالي`);
+          perTable.push({ table: k, rows: v.length, known: known.has(k), state: (counts && counts[k] && counts[k].state) || 'done' });
+          if (!known.has(k)) notes.push(`«${k}» جدول مش في الشكل الحالي (ملاحظة، مش فشل)`);
         });
-        BACKUP_TABLES.forEach((t) => { if (!(t in data)) notes.push(`«${t}» مش موجود في الملف`); });
+        if (counts) {
+          Object.keys(counts).forEach((k) => {
+            const st = (counts[k] || {}).state;
+            if (st && st !== 'done' && !perTable.find((r) => r.table === k)) {
+              perTable.push({ table: k, rows: Number((counts[k] || {}).count || 0), known: known.has(k), state: st });
+              if (st === 'incomplete' || st === 'error' || st === 'unreadable') problems.push(`«${k}» اترجع ${st}`);
+              else if (st === 'absent') notes.push(`«${k}» مش موجود في قاعدة البيانات وقت النسخة`);
+            }
+          });
+        }
+        BACKUP_TABLES.forEach((t) => { if (!(t in inner) && !(counts && t in counts)) notes.push(`«${t}» مش موجود في الملف`); });
       }
       const total = perTable.reduce((a, b) => a + b.rows, 0);
       if (rep) {

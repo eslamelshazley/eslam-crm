@@ -192,18 +192,33 @@
     payload.total_rows = total;
     payload.problems = problems;
 
-    var payloadJson = JSON.stringify(payload);        /* the one serialization */
-    var sum = await checksum(payloadJson);            /* over exactly those bytes */
-    var text = '{"format":"eslam-crm-export/1","checksum":"' + sum +
-      '","checksum_scope":"sha256 over the payload value below, serialized exactly as written",' +
-      '"payload":' + payloadJson + '}';
+    /* The file is the tables object itself, flat: {table: [rows...]}, which is
+       the shape the restore test reads. Serialized once; the checksum is over
+       exactly these bytes and the browser gets exactly these bytes. */
+    var payloadJson = JSON.stringify(payload.tables);
+    var sum = await checksum(payloadJson);
+
+    /* 0651: الملف بقى بيوصف نفسه: الجداول + عدد صفوف كل جدول وحالته، عشان
+       اختبار الاسترجاع يعرف يفرّق بين جدول موجود فاضي وجدول مش في النسخة.
+       البصمة لسه على نفس البايتس — JSON.stringify(payload.tables) — مش على الغلاف. */
+    var fileObj = {
+      format: 'eslam-crm-export/2',
+      checksum: sum,
+      checksum_scope: 'sha256 over the tables value, serialized exactly as written',
+      exported_at: payload.exported_at,
+      exported_by: payload.exported_by,
+      total_rows: total,
+      counts: payload.counts,
+      tables: payload.tables
+    };
+    var fileText = JSON.stringify(fileObj);
 
     var stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
     var fileName = 'crm-export-' + stamp + '.json';
-    var bytes = new Blob([text], { type: 'application/json' }).size;
+    var bytes = new Blob([fileText], { type: 'application/json' }).size;
 
     try {
-      var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      var url = URL.createObjectURL(new Blob([fileText], { type: 'application/json' }));
       var a = document.createElement('a');
       a.href = url;
       a.download = fileName;
@@ -218,7 +233,7 @@
       bytes: bytes,
       checksum: sum,
       tables: Object.keys(payload.counts).map(function (k) {
-        return { table: k, rows: payload.counts[k].count };
+        return { table: k, rows: payload.counts[k].count, state: payload.counts[k].state };
       })
     };
     return S.meta;

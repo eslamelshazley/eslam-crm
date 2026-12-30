@@ -273,9 +273,14 @@ if (dynamic.length) {
 }
 
 if (CHECK) {
-  const same = fs.existsSync(mapFile) && fs.readFileSync(mapFile, 'utf8').trim() === (JSON.stringify(map, null, 2) + '\n').trim();
+  /* generated_at moves on every run by design: compare everything else */
+  const strip = (o) => { const c = JSON.parse(JSON.stringify(o)); delete c.generated_at; return JSON.stringify(c); };
+  let same = false;
+  if (fs.existsSync(mapFile)) {
+    try { same = strip(JSON.parse(fs.readFileSync(mapFile, 'utf8'))) === strip(map); } catch { same = false; }
+  }
   if (!same) { console.error('coverage: test_map.json does not match the case files — run node scripts/coverage.mjs'); process.exit(2); }
-  console.log('coverage: test_map.json matches the case files');
+  console.log('coverage: test_map.json matches the case files (ignoring generated_at)');
 } else {
   fs.mkdirSync(path.dirname(jsonFile), { recursive: true });
   fs.writeFileSync(mapFile, JSON.stringify(map, null, 2) + '\n');

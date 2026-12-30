@@ -1567,11 +1567,14 @@ function drawList() {
         <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>
       </div>
 
-      <label for="f-status-${i}">النتيجة</label>
-      <select id="f-status-${i}" data-f="result">
-        ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
-        ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
-      </select>
+      <fieldset class="pbox" id="pbox-result-${i}" data-box="result">
+        <legend class="pbox-t" data-box-title>${esc(tr('النتيجة'))}</legend>
+        <select id="f-status-${i}" data-f="result">
+          ${statuses.filter((x) => SHOW.includes(x.code)).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
+          ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr('البيعة'))}</option>` : ''}
+        </select>
+        <label class="dnc-toggle"><input type="checkbox" id="dnc-${i}" data-f="dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
+      </fieldset>
 
       <div class="fld" id="fnwrap-${i}" ${(code === 'future_potential' || l.future_note) ? '' : 'hidden'}>
         <label for="f-fnote-${i}">نوت الاهتمام المستقبلي</label>
@@ -1585,43 +1588,8 @@ function drawList() {
         <button class="primary small" type="button" data-rl-add="${i}">حط وحدة جديدة</button>
       </div>
 
-      <div class="fld" id="cbwrap-${i}" ${(code === 'interested' || code === 'future_potential') ? '' : 'hidden'}>
-        <label for="f-callback-${i}"><span id="cblbl-${i}">${code === 'future_potential' ? 'مهتم امتى تقريبًا' : 'معاد المكالمة الجاية'}</span></label>
-        <input id="f-callback-${i}" type="datetime-local" value="${toLocalInput(s.callback_at)}">
-      </div>
-
-      <div class="fld" id="mtgwrap-${i}" ${isMeet ? '' : 'hidden'}>
-        <label for="f-mtg-${i}"><span id="mtglbl-${i}">معاد الاجتماع</span></label>
-        <input id="f-mtg-${i}" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
-      </div>
-
-      ${(() => {
-        const x = meetExtras(l.meeting || null);
-        const locked = !(l.meeting && l.meeting.held);
-        return `<div class="fld meetbox${locked ? ' locked' : ''}" id="meetbox-${i}" data-held="${(l.meeting && l.meeting.held) ? '1' : '0'}">
-          <h3 class="dhead">تفاصيل الميتنج</h3>
-          <label class="dnc-toggle"><input type="checkbox" id="m-done-${i}" ${(l.meeting && l.meeting.held) ? 'checked' : ''}> الميتنج تم</label>
-          <p class="muted mlock" id="mlock-${i}" ${locked ? '' : 'hidden'}>تفاصيل الميتنج مقفولة لحد ما تأكد إن الميتنج تم. علّم على «الميتنج تم» الأول.</p>
-          <div id="mfields-${i}" ${locked ? 'hidden' : ''}>
-          <label for="m-app-${i}">الطريقة</label>
-          <select id="m-app-${i}">${MEET_APPROACH.map(([v, t]) => `<option value="${v}" ${v === x.a ? 'selected' : ''}>${t}</option>`).join('')}</select>
-          <label for="m-dev-${i}">اسم المطور</label>
-          <input id="m-dev-${i}" type="text" value="${esc(x.dev)}" placeholder="مثال: بالم هيلز">
-          <label for="m-proj-${i}">اسم المشروع</label>
-          <input id="m-proj-${i}" type="text" value="${esc(x.proj || l.project || '')}" placeholder="مثال: بالم هيلز 2">
-          <label for="m-place-${i}">مكان الميتنج</label>
-          <select id="m-place-${i}">${MEET_PLACE.map(([v, t]) => `<option value="${v}" ${v === x.pl ? 'selected' : ''}>${t}</option>`).join('')}</select>
-          <label for="m-ds-${i}">اسم الدايركت سيلز اللي عمل الميتنج</label>
-          <input id="m-ds-${i}" type="text" value="${esc(x.ds)}" placeholder="اسم الشخص من المطور">
-          <label for="m-fb-${i}">فيدباك الميتنج</label>
-          <div class="notebox">
-            <textarea id="m-fb-${i}" rows="3" placeholder="العميل قال إيه في الميتنج">${esc(x.fb)}</textarea>
-            <button class="ghost small" type="button" data-msave="${i}">حفظ تفاصيل الميتنج</button>
-          </div>
-          </div>
-        </div>`;
-      })()}
-
+      <fieldset class="pbox" id="pbox-interest-${i}" data-box="interest">
+      <legend class="pbox-t" data-box-title>${esc(tr('الاهتمام'))}</legend>
       <div class="row" id="bpr-${i}">
         <div>
           <label for="f-budget-${i}">البادجت</label>
@@ -1653,13 +1621,62 @@ function drawList() {
 
       <label id="arealbl-${i}" for="f-area-${i}">المنطقة أو الكومباوند</label>
       <input id="f-area-${i}" type="text" value="${esc(s.interest_area || '')}" placeholder="مثال: الشيخ زايد">
-
-      ${cilBoxHtml(i)}
-
-      <div class="fld" id="notewrap-${i}">
-      <label for="f-note-${i}">ملاحظة</label>
-      <textarea id="f-note-${i}" placeholder="أي حاجة تتقال">${esc(s.note || '')}</textarea>
+      </fieldset>
+      <fieldset class="pbox" id="pbox-cil-${i}" data-box="cil" hidden>
+        <legend class="pbox-t" data-box-title>CIL</legend>
+        ${cilBoxHtml(i)}
+      </fieldset>
+      <fieldset class="pbox" id="pbox-when-${i}" data-box="when">
+      <legend class="pbox-t" data-box-title id="whenlbl-${i}">${esc(tr('المتابعة'))}</legend>
+      <div class="fld" id="cbwrap-${i}" ${(code === 'interested' || code === 'future_potential') ? '' : 'hidden'}>
+        <label for="f-callback-${i}"><span id="cblbl-${i}">${code === 'future_potential' ? 'مهتم امتى تقريبًا' : 'معاد المكالمة الجاية'}</span></label>
+        <input id="f-callback-${i}" type="datetime-local" value="${toLocalInput(s.callback_at)}">
       </div>
+
+      <div class="fld" id="mtgwrap-${i}" ${isMeet ? '' : 'hidden'}>
+        <label for="f-mtg-${i}"><span id="mtglbl-${i}">معاد الاجتماع</span></label>
+        <input id="f-mtg-${i}" type="datetime-local" value="${toLocalInput(l.meeting_at)}">
+      </div>
+      </fieldset>
+      <div class="savebar"><button class="primary" id="save-${i}" data-act="save-result" data-save="${i}">${esc(tr('سجّل'))}</button></div>
+
+      ${(() => {
+        const x = meetExtras(l.meeting || null);
+        const locked = !(l.meeting && l.meeting.held);
+        return `<fieldset class="pbox meetbox${locked ? ' locked' : ''}" id="pbox-meeting-${i}" data-box="meeting" ${(isMeet || (l.meeting && l.meeting.held)) ? '' : 'hidden'}>
+          <legend class="pbox-t" data-box-title>${esc(tr('تفاصيل الميتنج'))}</legend>
+          <div class="fld meetbox-in${locked ? ' locked' : ''}" id="meetbox-${i}" data-held="${(l.meeting && l.meeting.held) ? '1' : '0'}">
+          <label class="dnc-toggle"><input type="checkbox" id="m-done-${i}" ${(l.meeting && l.meeting.held) ? 'checked' : ''}> الميتنج تم</label>
+          <p class="muted mlock" id="mlock-${i}" ${locked ? '' : 'hidden'}>تفاصيل الميتنج مقفولة لحد ما تأكد إن الميتنج تم. علّم على «الميتنج تم» الأول.</p>
+          <div id="mfields-${i}" ${locked ? 'hidden' : ''}>
+          <label for="m-app-${i}">الطريقة</label>
+          <select id="m-app-${i}">${MEET_APPROACH.map(([v, t]) => `<option value="${v}" ${v === x.a ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <label for="m-dev-${i}">اسم المطور</label>
+          <input id="m-dev-${i}" type="text" value="${esc(x.dev)}" placeholder="مثال: بالم هيلز">
+          <label for="m-proj-${i}">اسم المشروع</label>
+          <input id="m-proj-${i}" type="text" value="${esc(x.proj || l.project || '')}" placeholder="مثال: بالم هيلز 2">
+          <label for="m-place-${i}">مكان الميتنج</label>
+          <select id="m-place-${i}">${MEET_PLACE.map(([v, t]) => `<option value="${v}" ${v === x.pl ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <label for="m-ds-${i}">اسم الدايركت سيلز اللي عمل الميتنج</label>
+          <input id="m-ds-${i}" type="text" value="${esc(x.ds)}" placeholder="اسم الشخص من المطور">
+          <label for="m-fb-${i}">فيدباك الميتنج</label>
+          <div class="notebox">
+            <textarea id="m-fb-${i}" rows="3" placeholder="العميل قال إيه في الميتنج">${esc(x.fb)}</textarea>
+            <button class="ghost small" type="button" data-msave="${i}">حفظ تفاصيل الميتنج</button>
+          </div>
+          </div>
+          </div>
+        </fieldset>`;
+      })()}
+
+
+
+      <fieldset class="pbox" id="pbox-note-${i}" data-box="note">
+        <legend class="pbox-t" data-box-title>${esc(tr('الملاحظة'))}</legend>
+        <div class="fld" id="notewrap-${i}">
+          <textarea id="f-note-${i}" data-f="note" placeholder="${esc(tr('أي حاجة تتقال'))}">${esc(s.note || '')}</textarea>
+        </div>
+      </fieldset>
 
       ${tab === 'follow' ? `<div class="fld rpbox">
         <h3 class="dhead">النتيجة والرول بلاي</h3>
@@ -1687,16 +1704,14 @@ function drawList() {
         <div id="salebody-${i}"><button class="ghost small" type="button" data-saleload="${i}">${esc(tr('اعرض أو سجّل البيعة'))}</button></div>
       </div>
 
-      <button class="primary" id="save-${i}" data-save="${i}">سجّل</button>
 
-      <button class="hist-toggle" type="button" data-hist="${i}">
-        <span>تاريخ المكالمات</span><b class="cnt">${(l.attempts || []).length}</b>
-      </button>
-      <div class="hist" id="hist-${i}" hidden>
-        ${histRows ? `<ul class="plain">${histRows}</ul>` : '<p class="muted">مفيش مكالمات مسجلة</p>'}
-      </div>
-
-      <label class="dnc-toggle"><input type="checkbox" id="dnc-${i}" ${l.is_dnc ? 'checked' : ''}> DND — مش يتكلم تانى</label>
+      <fieldset class="pbox" id="pbox-history-${i}" data-box="history">
+        <legend class="pbox-t" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>
+        <button class="hist-toggle" type="button" data-hist="${i}">${esc(tr('اعرض المكالمات'))}</button>
+        <div class="hist" id="hist-${i}" hidden>
+          ${histRows ? `<ul class="plain">${histRows}</ul>` : '<p class="muted">مفيش مكالمات مسجلة</p>'}
+        </div>
+      </fieldset>
 
     </div>`;
   }).join('');
@@ -2296,6 +2311,19 @@ function applyResultVis(i) {
   }
   const lbl = $('mtglbl-' + i);
   if (lbl) lbl.textContent = 'معاد الاجتماع';
+
+  /* 0623: the panel is a stack of titled boxes. Each box shows only when the chosen result
+     asks for it, and the box decides, not the individual field: a field inside a shown box
+     keeps its own rule (the budget detail only for «أخرى», and so on). */
+  const heldMtg = !!(mb && mb.dataset.held === '1');
+  show('pbox-interest-' + i, rich);
+  show('pbox-cil-' + i, code === 'interested' || isMeet);
+  show('pbox-when-' + i, code === 'interested' || code === 'future_potential' || isMeet);
+  show('pbox-meeting-' + i, isMeet || heldMtg);
+  show('pbox-note-' + i, true);
+  show('pbox-history-' + i, true);
+  const wl = $('whenlbl-' + i);
+  if (wl) wl.textContent = tr(isMeet ? 'الميتنج' : 'المتابعة');
 }
 
 async function saveLead(i, btn) {

@@ -2847,3 +2847,14 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
 .ldata-row b{opacity:.7; font-weight:500; margin-inline-end:6px}
 .ldata-list li.item{border:0; background:transparent; padding:1px 0; margin:0}
 [data-theme="light"] .pbox{border-color:rgba(0,0,0,.10)}
+
+/* 0623: the panel's boxes sit in the declared order; the save bar stays in view on a phone
+   so the required field and «سجّل» are both reachable without scrolling past eight boxes. */
+.pbox .fld:last-child{margin-bottom:0}
+.pbox .row{margin:0}
+.pbox .dnc-toggle{margin-top:10px}
+.savebar{position:sticky; bottom:0; z-index:3; padding:10px 0; margin:12px 0 6px;
+  background:linear-gradient(to top, rgba(0,0,0,.06), transparent); backdrop-filter:blur(2px)}
+.savebar .primary{width:100%}
+[data-theme="light"] .savebar{background:linear-gradient(to top, rgba(255,255,255,.9), transparent)}
+.pbox legend .cnt{margin-inline-start:8px; opacity:.7; font-weight:500}

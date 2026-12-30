@@ -7372,6 +7372,11 @@ function roiMoney(n) {
   return v.toLocaleString('en-US');
 }
 
+/* LLD-728: the head of sales reaches the calculator as a sub-tab of kpi, and the kpi module
+   is another file, so the renderer is exposed by the name that module mounts. */
+window.CRM_TOOLS = window.CRM_TOOLS || {};
+window.CRM_TOOLS.roi = function (host) { return drawRoi(host); };
+
 function drawRoi(body) {
   if (!roiState.loaded) { roiLoad(); roiState.loaded = true; }
   if (!roiState.rows.length) roiFillRows();

@@ -1036,7 +1036,7 @@
     if (k.attemptCapped) notes.push(T('قراءة المحاولات اتقصّت عند') + ' ' + n(ROW_CAP) + ' ' + T('صف') + '.');
     if (k.fupCapped) notes.push(T('قراءة مواعيد المتابعة اتقصّت عند') + ' ' + n(8000) + ' ' + T('صف') + '.');
 
-    return '<div class="card">' +
+    return '<div class="card" data-screen="team">' +
       '<div class="repbar"><h2 style="margin:0">' + T('أرقام التيم') + '</h2>' +
         '<select data-rep-range="team">' + ranges.map(function (x) {
           return '<option value="' + x[0] + '"' + (S.teamRange === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>';

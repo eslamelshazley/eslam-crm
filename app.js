@@ -8009,6 +8009,8 @@ async function drawRequests(which, body) {
    </div>`);
 
   const decide = async (id, status) => {
+    const row = (rows || []).find((r) => String(r.id) === String(id));
+    if (row && row.status !== 'pending') return toast(tr('الطلب ده اترد عليه خلاص'), true, 'err.second_decision');
     const { error: e } = await sb.from('contact_requests').update({
       status,
       decided_by: me.id,
@@ -8019,6 +8021,8 @@ async function drawRequests(which, body) {
     toast(status === 'approved' ? 'اتوافق على الطلب' : 'اترفض الطلب');
     drawRequests(which, body);
   };
+  /* S-REQ-02.R2: the row the button sits on may have been decided by someone else first,
+     so the second decision is refused with its own code instead of overwriting the first. */
   el.querySelectorAll('[data-rq-ok]').forEach((b) => b.addEventListener('click', () => decide(b.dataset.rqOk, 'approved')));
   el.querySelectorAll('[data-rq-no]').forEach((b) => b.addEventListener('click', () => decide(b.dataset.rqNo, 'declined')));
 

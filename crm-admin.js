@@ -353,9 +353,55 @@
       return { p_action: a.kind || null, p_cursor: null, p_limit: 100, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null };
     } },
     trail: { fn: 'crm_lead_trail', args: function (a) { return { p_lead: a.lead, p_actor: a.actor || null, p_from: a.from || null, p_to: a.to || null }; } },
-    /* no single design function yet: crm_kpi_seller + crm_kpi_company +
-       crm_kpi_funnel + crm_kpi_mix answer this key when they land */
-    kpi: { fn: null },
+    /* O-KPI-05.R1 / LLD-574, LLD-1302: the design's four functions answer this
+       key. Nothing here computes a figure; it only puts their answers in the
+       shape the screen already reads, and a failure falls back to LOCAL.kpi. */
+    kpi: {
+      compose: async function (a) {
+        var scope = isCompany() ? 'company' : 'team';
+        var sid = isCompany() ? null : (S.me && S.me.id);
+        var seller = await rpc('crm_kpi_seller', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
+        var fnl = await rpc('crm_kpi_funnel', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
+        var mx = await rpc('crm_kpi_mix', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
+        if (!seller || !seller.rows) throw new Error('crm_kpi_seller answered no rows');
+        var perSellerMix = {};
+        (mx && mx.rows || []).forEach(function (r) {
+          var k = r.name_ar || r.status_code || '';
+          if (!k) return;
+          perSellerMix[r.seller_id] = perSellerMix[r.seller_id] || {};
+          perSellerMix[r.seller_id][k] = (perSellerMix[r.seller_id][k] || 0) + (Number(r.count) || 0);
+        });
+        var rows = (seller.rows || []).map(function (r) {
+          return {
+            id: r.seller_id, name: r.full_name || sellerName(r.seller_id),
+            calls: r.calls || 0, batches: r.batches || 0, leads: r.leads || 0,
+            answered: r.answered || 0, qualified: r.qualified || 0, fu: r.followups || 0,
+            meetings: r.meetings || 0, held: r.held || 0, sales: r.sales || 0,
+            stopped: r.state === 'stopped' || r.state === 'inactive' || r.state === false,
+            openBatches: r.open_batch_leads || 0,
+            mix: perSellerMix[r.seller_id] || {}
+          };
+        });
+        var t = seller.totals || {};
+        var total = {
+          calls: t.calls || 0, batches: t.batches || 0, leads: t.leads || 0, answered: t.answered || 0,
+          qualified: t.qualified || 0, fu: t.followups || 0, meetings: t.meetings || 0,
+          held: t.held || 0, sales: t.sales || 0
+        };
+        var FKEY = { pulled: 'سحب', answered: 'اتجاوب عليهم', followup: 'متابعات', meeting: 'ميتنج', held: 'ميتنجز حصلت', sale: 'بيعة' };
+        var funnel = ((fnl && fnl.steps) || []).map(function (st) {
+          var rate = st.rate_from_pulled === null || st.rate_from_pulled === undefined ? '—' : (Math.round(st.rate_from_pulled * 1000) / 10) + '%';
+          return [FKEY[st.key] || st.key, st.count, rate];
+        });
+        var mixMap = {};
+        Object.keys(perSellerMix).forEach(function (k) {
+          Object.keys(perSellerMix[k]).forEach(function (n) { mixMap[n] = (mixMap[n] || 0) + perSellerMix[k][n]; });
+        });
+        var mix = Object.keys(mixMap).sort(function (x, y) { return mixMap[y] - mixMap[x]; }).map(function (k) { return [k, mixMap[k]]; });
+        S.kpiLocal = false;
+        return { rows: rows, total: total, funnel: funnel, mix: mix, pool: (seller.pool && seller.pool.size) || 0 };
+      }
+    },
     targets: { fn: null },
     faults: { fn: null }
   };

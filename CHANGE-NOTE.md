@@ -1,0 +1,74 @@
+# Change note: the consolidation pass, 30 December 2026
+
+**What this pass did.** It turned the 275-requirement set into one document where every rule has one home. Nothing was added: every requirement, result, screen and number here was already in the old `requirements.json`, in `FEATURES.md`, or in your review list. Four questions are yours and are left open.
+
+**Numbers.** 275 requirements became **257**; 18 codes were absorbed and kept as aliases. 147 sub-features and 25 areas are unchanged, with one title per area now. Coverage, both measures: **147 sub-features** (15 covered, 13 partial, 119 uncovered) and **257 requirements** (28 covered, 18 partial, 211 uncovered). The summary says which is which and never adds them.
+
+**Files.** `requirements.json` (one object per requirement, plus the definitions, the matrix, the open questions and the alias map), `FEATURES.md` (the same content as the document you read), and this note.
+
+## 1. What merged into what
+
+| Absorbed | Now in | Why |
+| --- | --- | --- |
+| `A-AUTH-08.R3` | `A-AUTH-08.R2` | Both said "state the matrix and enforce it". One requirement now states it, the matrix lives in Definitions. |
+| `S-PIPE-03.R2` | `S-PIPE-15.R1` | Where a result sends a lead is one rule; the close now applies it instead of repeating it. |
+| `S-PIPE-20.R2` | `S-PIPE-20.R1` | The retry and the pool return are the cooling rule (D1). |
+| `S-PIPE-20.R3` | `S-PIPE-20.R1` | When the cooling starts is the same rule (D1). |
+| `S-LEAD-15.R2` | `S-LEAD-15.R3` | Recording the channel on press contradicted "write nothing on press". The save-time rule won. |
+| `S-LEAD-16.R2` | `S-LEAD-15.R3` | Same rule, second copy for WhatsApp. |
+| `S-DEAL-02.R3` | `S-DEAL-01.R2` | The commission formula was written twice. |
+| `S-RESALE-03.R2` | `S-REQ-02.R1` | Who decides a request was stated in three places; the request rule is the home. |
+| `S-LABEL-03.R3` | `S-LABEL-03.R1` | "Leave the lead in the pool when nobody is eligible" was inside R1 already. |
+| `S-NOTIF-03.R4` | `S-NOTIF-03.R1` | The owner's event set is the manager set plus the owner events, stated once. |
+| `O-PIPE-05.R5` | `O-PIPE-05.R2` | Campaign routing and who changes it, one place. |
+| `O-KPI-01.R2` | `O-KPI-01.R3` | "Company total is distinct, seller rows are not" is one rule. |
+| `O-KPI-02.R3` | `O-KPI-02.R1` | Answered versus qualified is now M2 and M4, cited. |
+| `O-DIST-03.R3` | `O-DIST-03.R1` | Reassignment scope by role was written twice in the same sub-feature. |
+| `O-IMPORT-03.R3` | `O-IMPORT-03.R5` | Two report sentences plus the category list; one report rule now. |
+| `O-IMPORT-03.R4` | `O-IMPORT-03.R5` | Same report, the in-file duplicate category. |
+| `O-IMPORT-05.R3` | `O-IMPORT-05.R1` | The attribution sentence appeared twice, word for word. |
+| `O-USERS-03.R3` | `O-USERS-03.R1` | The soft-delete rule was stated twice. |
+
+## 2. Contradictions resolved, and how
+
+Your item numbers are kept.
+
+- **2, what restarts the inactivity counter.** It restarts on a recorded attempt only. A note, a label, a status or DND edit, or a change of owner does not restart it. Stated once in D2, cited by `S-PIPE-22.R1`.
+- **3, per-batch history against the global cap.** They are two different things and both stay: each batch keeps its own attempts and result (`S-PIPE-17.R2`, `S-LEAD-13.R3`), while the cap counts every attempt across every seller. The cap is a rolling 3-day window: cooling does not reset it and a return to the pool does not restart it, only time clears it. D2 says all of this once.
+- **4, the company distinct total.** `O-KPI-01.R3` now says the company figure is distinct and the seller rows are their own column, and that the two are never added or used to check each other. M6 defines it. The old acceptance line "the total row equals the sum of the rows" is gone: `O-KPI-02.R1` now says every column adds up except distinct leads.
+- **5, the permission matrix.** It is now 13 kinds of data against 8 operations, with one role set per cell, in Definitions. `A-AUTH-08.R2` states it and `A-AUTH-08.R1` enforces it.
+- **6, the team lead and future interest.** `O-PIPE-06.R1` now lets the head of sales and the owner edit the date, status and note. A team lead reads the list and moves a lead by reassignment, which is what `O-PIPE-07.R3` and the matrix already said. The contradiction is gone rather than hidden.
+- **7, the team lead changing an owner.** Said explicitly in `S-PIPE-21.R1` (distribution) and `O-DIST-03.R1` (reassignment), in `O-PIPE-07.R3`, and in a matrix note: there is no direct owner field for a team lead.
+- **8, two paths creating a sale.** `S-DEAL-01.R1` is the only thing that creates a sale, from a held meeting. `S-DEAL-02` is now a view and edit surface over that one record, and says so. One sale per lead, a second is refused.
+- **9 and 10, dates and the attempts metric.** Every metric has one date in the metrics table: calls, answered and no-answer on the attempt's date; qualified on the save that first took the lead there; meetings on the scheduled time; distinct leads on the pull or handover that gave it to that seller; sale on the sale date; batches on the open date; conversion has no date of its own. Calls (attempts) is M1, a count of attempt rows, voided ones excluded.
+- **11 and 16, attribution.** D3: the source is fixed at first capture (list, vendor, campaign label, first seller) and never rewritten by a later pull, handover, reassignment, result change or pool return. With more than one campaign label the first one captured is the source and a later one is a tag. A sale keeps both the closing seller and the source seller.
+- **13, label routing against campaign routing.** Two named settings: label routing shares (`S-LABEL-03.R1`, changed by a team lead and above) and campaign routing mode, priority and caps (`O-PIPE-05.R2`, head of sales and owner). Each says it is not the other.
+- **15, the import report.** `O-IMPORT-03.R5`: rows read = added + duplicate in file + duplicate in database + bad number + blocked by DND. One category per row, the five add to the rows read, and a row that is both a duplicate and a bad number counts as the duplicate.
+- **17, the two counts.** `S-PIPE-04.R2`, `O-OVER-01.R1` and `O-DIST-05.R1` now separate the open batch count from the owned-lead count (and the load figures) as separate figures that page and are named on screen.
+- **18, deleting a user against deleting a customer's data.** `O-USERS-03.R1` is the soft delete with its effects written out: sign-in stops, the profile row stays, leads return to the pool unowned, attempts and meetings stay under the name, audit rows stay, the reports keep the person's periods marked, the username is held. `O-OPS-04.R3` is the customer's data: name and phone masked, record anonymised, attempts and meetings kept under it, KPI figures unchanged, number suppressed against a later import.
+- **19, the owner's event list.** One list per role, no repeats: `S-NOTIF-03.R1`.
+- **20, who customises notifications.** The defaults are administrative and live in the company settings (`O-OPS-03.R1`); each user switches their own events on their own account (`S-NOTIF-03.R5`), and a new account starts on its role's default.
+- **21, the resale unit link.** D6 and `S-RESALE-03.R1`: the link survives a change of owner, a result reset to جديد and a return to the pool, the unit card keeps the lead as an interested client and names whoever holds it now, and a sale keeps the link.
+- **22, one assignment rule.** D5 and `S-PIPE-21.R1`: pull, manual distribution, campaign routing, reassignment and a flagged lead taken from the pool all use one operation that sets the owner, writes the source once, adds a pull, clears the flag and claims the lead in one transaction. `O-PERF-02.R1` is the atomicity promise, `O-DIST-03.R1` and `S-LABEL-03.R1` point at the same operation.
+- **23, retention per data type.** D7 gives a period per data type, each taken from a rule already in the document: 36 months for the lead, its attempts, meetings and audit rows purged with it; accounts and their logs kept with the account; drafts 30 days; device keys until sign-out; backups 7 or 14 days plus a month of dumps; a suppressed number while it stands and permanently after a deletion request. The notification log is the one row the document states no period for, and D7 says so instead of inventing one.
+- **25, one cooling period.** D1, cited by `S-PIPE-18.R1`, `S-PIPE-20.R1`, `S-PIPE-20.R4`, `S-PIPE-20.R5` and the pull.
+- **26 to 29.** Campaign routing: merge 11 above. Reassignment permissions: merge 14. Soft delete: merge 18. Attribution: merge 17.
+- **30, the coverage summary.** It now says it counts sub-features, gives both numbers, and states that they are never added.
+
+## 3. Definitions added (the single home for each rule)
+
+Metrics, each with what it counts and its date: **M1** calls, **M2** answered, **M3** no-answer, **M4** qualified, **M5** meetings and held meetings, **M6** distinct leads, **M7** conversion, **M8** sale, **M9** batches. Rules: **D1** the cooling period, **D2** attempts, the cap and the inactivity counter, **D3** source attribution, **D4** the final-states table, **D5** assignment, **D6** the lead and its resale unit, **D7** retention per data type. Plus the permission matrix.
+
+D4 is new as a table and settles one more thing I found while merging: `S-LEAD-21` said only «جديد» and «رقم غلط» return a lead to the pool, while `S-PIPE-15` released every result except follow-up, meeting and future interest. D4 now states which results return the lead and which block the number, and both requirements cite it.
+
+## 4. The four open questions
+
+- **Q1. Ownership of a stale lead.** `S-PIPE-22` keeps it owned with an «متاح في البول» flag while a no-answer lead returns unowned at once. Options: A, keep the flag as a signal only; B, make it unowned like a no-answer; C, keep it owned but refuse another seller's pull until a manager releases it. What changes: who is answerable for the lead, the pool count, and whether a release step and a screen action are needed.
+- **Q2. The commission split.** Options: A, all to the closing seller; B, a company-wide ratio set by the owner; C, per deal by a team lead or above, editable for a stated number of days and audited; D, per deal by the owner only, locked on save. What changes: the fields on the deal, who may edit, the audit rows, the per-seller report.
+- **Q3. What the load cap counts.** Options: owned leads only; open follow-ups only; both as one figure; owned leads plus open batches. What changes: whether a seller behind on callbacks keeps receiving leads, and whether the load cap and a campaign's routing caps can disagree.
+- **Q4. The performance profile.** Options: A, 30 sellers, 10,000 leads, a mid-range Android on 4G, 10 concurrent; B, 50 sellers, 25,000 leads, a low-end Android on 3G, 25 concurrent; C, a desktop baseline plus a phone profile. What changes: the numbers in `O-PERF-01.R1` and whether a test asserts them.
+
+## 5. Two things worth your eye
+
+1. **The matrix changed for campaign routing.** The old matrix gave campaign routing to the owner alone, while `O-PIPE-05.R2` gave it to the head of sales and the owner. The matrix now follows the requirement: head of sales and owner. Say if the matrix was right and the requirement was wrong, and I will flip both.
+2. **`O-OPS-01` still carries the pending cost decision** on the backup plan ($25 a month for Pro). It was pending before this pass and I left it as it stands; it is not one of the four questions you asked me to hold open.

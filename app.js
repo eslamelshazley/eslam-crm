@@ -4700,6 +4700,74 @@ function buildCsv(rows) {
   return out.join('\r\n') + '\r\n';
 }
 
+/* O-AUDIT-03.R1: one audit row per export and per print, naming the scope, the filters and
+   the row count. Both paths go through it, so the two cannot disagree about the scope. */
+async function logExport(rows, via) {
+  const au = await sb.rpc('crm_audit_write', {
+    p_kind: 'export',
+    p_target_table: 'leads',
+    p_target_id: null,
+    p_field: via || 'export',
+    p_old: null,
+    p_new: null,
+    p_meta: {
+      rows: rows.length,
+      scope: (me && me.role_code) || '',
+      via: via || 'export',
+      filters: { seller: dataState.seller, status: dataState.status, project: dataState.project, budget: dataState.budget, pay: dataState.pay, dnd: dataState.dnd, touched: dataState.touched, q: dataState.q, from: dataState.from, to: dataState.to, lbls: dataState.lbls || [], team: dataState.teamIds || null },
+    },
+  });
+  if (au && au.error && !/does not exist|schema cache|PGRST202|42883/i.test(au.error.message || '')) throw au.error;
+}
+
+/* O-OPS-04.R2: the print is scoped exactly as the export is — it reads the same query and
+   writes the same audit row — so a team lead prints their team and nothing else. */
+async function printLeads(btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const rows = await fetchAllDataRows();
+    await logExport(rows, 'print');
+    const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
+    const head = ['العميل', 'التليفون', 'المشروع', 'السيلز', 'الحالة', 'محاولات', 'مرات السحب', 'آخر مكالمة', 'داخل من', 'DND'];
+    const body = rows.map((l) => {
+      const s = l.lead_state || {};
+      const code = s.status_code || 'new';
+      const st = statuses.find((x) => x.code === code) || { name_ar: 'جديد' };
+      const cells = [
+        l.full_name || 'بدون اسم',
+        l.phone_e164 || '',
+        l.project || '',
+        names.get(l.owner_id) || '',
+        st.name_ar,
+        l.attempt_count || 0,
+        l.pull_count || 0,
+        l.last_attempt_at ? fmtDate(l.last_attempt_at) : '',
+        fmtDate(l.entered_at),
+        l.is_dnc ? '✓' : '',
+      ];
+      return '<tr>' + cells.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>';
+    }).join('');
+    const w = window.open('', '_blank');
+    if (!w) { toast('المتصفح منع نافذة الطباعة', true); return; }
+    w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
+      + '<title>ليدز · ' + esc(String(rows.length)) + '</title>'
+      + '<style>body{font-family:system-ui,sans-serif;padding:16px}h1{font-size:16px;margin:0 0 4px}'
+      + 'p{color:#555;font-size:12px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:11px}'
+      + 'th,td{border:1px solid #ccc;padding:4px 6px;text-align:right}thead th{background:#eee}'
+      + '@media print{thead{display:table-header-group}}</style></head><body>'
+      + '<h1>ليدز</h1><p>' + esc(String(rows.length)) + ' صف · ' + esc(fmtDate(new Date().toISOString())) + '</p>'
+      + '<table><thead><tr>' + head.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>'
+      + '</body></html>');
+    w.document.close();
+    w.focus();
+    w.print();
+  } catch (e) {
+    toast((e && e.message) || 'مش عارف أطبع', true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function exportCsv(btn) {
   if (btn) { btn.disabled = true; btn.dataset.lbl = btn.textContent; btn.textContent = 'بيتصدر…'; }
   try {
@@ -4719,20 +4787,7 @@ async function exportCsv(btn) {
     /* O-AUDIT-03.R1: one audit row per export, written before the file, naming the scope,
        the filters and the row count. */
     try {
-      const au = await sb.rpc('crm_audit_write', {
-        p_kind: 'export',
-        p_target_table: 'leads',
-        p_target_id: null,
-        p_field: 'export',
-        p_old: null,
-        p_new: null,
-        p_meta: {
-          rows: rows.length,
-          scope: (me && me.role_code) || '',
-          filters: { seller: dataState.seller, status: dataState.status, project: dataState.project, budget: dataState.budget, pay: dataState.pay, dnd: dataState.dnd, touched: dataState.touched, q: dataState.q, from: dataState.from, to: dataState.to, lbls: dataState.lbls || [], team: dataState.teamIds || null },
-        },
-      });
-      if (au && au.error && !/does not exist|schema cache|PGRST202|42883/i.test(au.error.message || '')) throw au.error;
+      await logExport(rows, 'export');
     } catch (e) {
       toast((e && e.message) || 'مش عارف أسجل التصدير', true);
       return;
@@ -4982,6 +5037,7 @@ async function loadDataRows() {
         <div class="tag" data-testid="data-count" data-t="result-count"><b>${total}</b> نتيجة</div>
         <button class="ghost" id="d-cols" data-act="columns" data-testid="col-pick">الأعمدة</button>
         <button class="ghost" id="d-csv" data-act="export" data-testid="export">تصدير CSV</button>
+        <button class="ghost" id="d-print" data-act="print" data-testid="print">طباعة</button>
         <select id="d-sort" data-testid="sort" class="dsort">
           <option value="entered_at" ${dataState.sort === 'entered_at' ? 'selected' : ''}>الأحدث دخول</option>
           <option value="last_attempt_at" ${dataState.sort === 'last_attempt_at' ? 'selected' : ''}>آخر مكالمة</option>
@@ -5024,6 +5080,8 @@ async function loadDataRows() {
 
   const colsBtn = $('d-cols');
   if (colsBtn) colsBtn.addEventListener('click', () => openColPick(() => loadDataRows()));
+  const printBtn = $('d-print');
+  if (printBtn) printBtn.addEventListener('click', () => printLeads(printBtn));
 
   paintRowLblsMany(rows.map((l) => l.id));
 

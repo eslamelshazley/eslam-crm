@@ -5434,6 +5434,50 @@ function fieldMarks(root) {
   });
 }
 
+/* LLD-1329: the bubble, shown on the marker's enter and hidden on its leave, and by nothing
+   else on a pointer device. It sits beside the marker and is kept inside the viewport, so a
+   field at the right edge or the bottom still reads. */
+function fieldHelpBubble(mark) {
+  let b = mark.querySelector('.fhelp-bubble');
+  if (!b) {
+    b = document.createElement('span');
+    b.className = 'fhelp-bubble';
+    b.textContent = fieldHelpOf(mark.dataset.mark);
+    b.style.cssText = 'position:fixed;z-index:9999;max-width:260px;padding:6px 8px;border-radius:6px;'
+      + 'background:#222;color:#fff;font-size:12px;line-height:1.6;text-align:start;white-space:normal;'
+      + 'box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none';
+    mark.appendChild(b);
+  }
+  return b;
+}
+
+function fieldHelpPlace(mark) {
+  const b = fieldHelpBubble(mark);
+  const r = mark.getBoundingClientRect();
+  const w = b.offsetWidth || 220;
+  const h = b.offsetHeight || 40;
+  let left = r.left;
+  let top = r.bottom + 6;
+  if (left + w > window.innerWidth - 8) left = Math.max(8, r.right - w);
+  if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+  b.style.left = Math.round(left) + 'px';
+  b.style.top = Math.round(top) + 'px';
+}
+
+function fieldHelpHide(mark) {
+  const b = mark.querySelector('.fhelp-bubble');
+  if (b) b.remove();
+}
+
+document.addEventListener('mouseover', (e) => {
+  const m = e.target && e.target.closest ? e.target.closest('[data-mark]') : null;
+  if (m) fieldHelpPlace(m);
+});
+document.addEventListener('mouseout', (e) => {
+  const m = e.target && e.target.closest ? e.target.closest('[data-mark]') : null;
+  if (m) fieldHelpHide(m);
+});
+
 /* LLD-873 / O-USERS-05.R2: a manager sees whose account is not active, beside the seller's
    name, so a list of leads belonging to a stopped account is not read as live work. It is a
    mark, not a filter and not a block: the rows stay exactly where they are. */

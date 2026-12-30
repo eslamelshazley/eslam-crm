@@ -1031,7 +1031,7 @@ function doPunch() {
     if (!r.ok) {
       if (r.reason === 'far') return fail('انت بعيد عن ' + (r.office || 'المكتب') + ' بحوالي ' + r.distance + ' متر. لازم تكون في حدود ' + r.radius + ' متر عشان تسجل.', 'err.outside_radius');
       if (r.reason === 'no_office') return fail('موقع المكتب مش متحدد. كلم صاحب الشركة يظبطه من تاب الحضور.');
-      if (r.reason === 'no_location') return fail('مقدرتش أجيب موقعك، جرّب تاني.', 'err.location_unreadable');
+      if (r.reason === 'no_location') return fail('معرفناش نقرا الموقع', 'err.location_unreadable');
       if (r.reason === 'already_in') return fail('انت مسجل حضور النهاردة قبل كده.');
       if (r.reason === 'no_in') return fail('مسجلتش حضور النهاردة لسه، سجل حضور الأول.');
       if (r.reason === 'already_out') return fail('انت مسجل انصراف النهاردة قبل كده.');
@@ -1045,7 +1045,7 @@ function doPunch() {
     await loadPunchState();
   }, (err) => {
     if (err && err.code === 1) return fail('لازم تسمح بالوصول للموقع عشان تسجل الحضور.', 'err.location_unreadable');
-    fail('مقدرتش أجيب موقعك، جرّب تاني.', 'err.location_unreadable');
+    fail('معرفناش نقرا الموقع', 'err.location_unreadable');
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
 

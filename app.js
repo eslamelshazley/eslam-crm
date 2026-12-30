@@ -4491,7 +4491,7 @@ async function drawData(body) {
       <div class="fbar">
         <button class="primary" id="d-addf" type="button">+ ${T('أضف فلتر')}</button>
         <button class="ghost" id="d-saved" data-testid="filter-save" type="button">${T('فلاتر محفوظة')}</button>
-        <button class="ghost" id="d-clear" data-testid="filter-clear" type="button">${T('مسح الفلاتر')}</button>
+        <button class="ghost" id="d-clear" data-act="clear-filters" data-testid="filter-clear" type="button">${T('مسح الفلاتر')}</button>
       </div>
       <div id="d-frows" class="frows" data-testid="data-filter"></div>
     </div>

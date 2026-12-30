@@ -1366,15 +1366,17 @@ async function renderLeadData(i) {
     if (f) fl = f.name + (f.term_kind === 'pct' ? ' · ' + f.term_value + '%' : ' · ' + money(f.term_value));
   }
   const who = (id) => (id ? (sellerState.names.get(id) || '—') : '—');
-  const row = (k, v) => `<li class="item"><b style="margin-inline-end:10px">${k}</b><span>${esc(v || '—')}</span></li>`;
-  box.innerHTML = `<h3 class="dhead">بيانات الليد</h3><ul class="plain ldata-list">
-    ${row('الاسم', data.full_name)}
-    ${row('التليفون', data.phone_e164)}
-    ${row('المصدر', data.source_text)}
-    ${row('مصدر الليد (سيلز)', who(data.source_seller_id))}
-    ${row('الكامبين', camp)}
-    ${row('اللي دخّل الليد', who(data.logged_by))}
-    ${row('الفريلانسر', fl)}
+  const row = (k, v, key) => `<li class="ldata-row"><b>${esc(tr(k))}</b>`
+    + `<span data-t="${key}"${key === 'phone' ? ' dir="ltr"' : ''}>${esc(v || '—')}</span></li>`;
+  box.innerHTML = `<ul class="plain ldata-list">
+    ${row('الاسم', data.full_name, 'name')}
+    ${row('التليفون', data.phone_e164, 'phone')}
+    ${row('المصدر', data.source_text, 'source_text')}
+    ${row('مصدر الليد (سيلز)', who(data.source_seller_id), 'source_seller')}
+    ${row('الكامبين', camp, 'source_campaign')}
+    ${row('اللي دخّل الليد', who(data.logged_by), 'logged_by')}
+    ${row('الفريلانسر', fl, 'freelancer')}
+    ${row('صاحب الليد', who(lead.owner_id), 'owner')}
   </ul>`;
   box.dataset.done = '1';
 }
@@ -1543,13 +1545,14 @@ function drawList() {
       <div class="lcell lbox no"><span class="lbox-lbl">مردش</span><input type="checkbox" class="cb-no" data-i="${i}" data-lead="${esc(l.id)}" ${((l.inBatch || []).slice(-1)[0] || {}).outcome === 'no_answer' ? 'checked' : ''}></div>
     </div>
     <div class="ldetail" id="det-${i}" hidden>
-      <h3 class="dhead">بيانات المكالمة<span class="dwho"> · ${esc(l.full_name || 'بدون اسم')}</span></h3>
-      <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
-        <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
-        ${canLabelLeads() ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}">+ ليبل</button>` : ''}
-      </div>
-      <p class="muted ownerline"><span class="olbl">صاحب الليد:</span> ${esc((sellerState.names.get(l.owner_id) || '—'))} · <span class="olbl">صاحب الكيس:</span> ${esc((sellerState.names.get(l.case_owner_id) || '—'))}</p>
-      <div class="ldata" id="ldata-${i}"></div>
+      <fieldset class="pbox" id="pbox-lead_info-${i}" data-box="lead_info">
+        <legend class="pbox-t" data-box-title>${esc(tr('بيانات الليد'))}</legend>
+        <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
+          <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
+          ${canLabelLeads() ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}">+ ليبل</button>` : ''}
+        </div>
+        <div class="ldata" id="ldata-${i}"></div>
+      </fieldset>
       <div class="actions">
         <a class="btn" href="tel:${esc(l.phone_e164 || '')}" id="call-${i}"><button class="primary small" style="margin:0" type="button">اتصال</button></a>
         <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>

@@ -11643,9 +11643,17 @@ function notifDefaults(role) {
 async function loadNotifDefaults() {
   if (!me || me.role_code !== 'owner') return;
   try {
-    const { data, error } = await sb.from('settings').select('notif_defaults').eq('id', 1).maybeSingle();
-    if (error) return;                       /* العمود لسه مش موجود — الجدول اللي في الكود */
-    notifState.defaults = (data && data.notif_defaults) || {};
+    /* LLD-1292 / S-NOTIF-03.R6: the per-role defaults live in settings.notification_defaults.
+       A server that only has the older notif_defaults is read through it, so the screen keeps
+       working either way. */
+    let { data, error } = await sb.from('settings').select('notification_defaults').eq('id', 1).maybeSingle();
+    if (error && /notification_defaults|column|PGRST204/i.test(error.message || '')) {
+      const old = await sb.from('settings').select('notif_defaults').eq('id', 1).maybeSingle();
+      data = old.data ? { notification_defaults: old.data.notif_defaults } : null;
+      error = old.error;
+    }
+    if (error) return;
+    notifState.defaults = (data && data.notification_defaults) || {};
   } catch (_) { /* نفس الحكاية */ }
 }
 
@@ -11656,10 +11664,15 @@ async function saveNotifDefault(ev, role, on) {
   row[role] = !!on;
   next[ev] = row;
   notifState.defaults = next;
-  const { error } = await sb.from('settings').update({ notif_defaults: next }).eq('id', 1);
+  let { error } = await sb.from('settings').update({ notification_defaults: next }).eq('id', 1);
+  if (error && /notification_defaults|column|PGRST204/i.test(error.message || '')) {
+    /* the same value under the name an older server knows */
+    const legacy = await sb.from('settings').update({ notif_defaults: next }).eq('id', 1);
+    error = legacy.error;
+  }
   if (error) {
     notifState.defaults = prev;
-    toast(/notif_defaults|column|PGRST204/i.test(error.message || '') ? 'لازم عمود notif_defaults يتضاف الأول' : error.message, true);
+    toast(/notification_defaults|column|PGRST204/i.test(error.message || '') ? 'لازم عمود notification_defaults يتضاف الأول' : error.message, true);
     return false;
   }
   return true;

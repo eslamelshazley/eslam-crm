@@ -3854,9 +3854,11 @@ async function calLoad() {
   let ids = null;
   if (calState.which === 'seller') {
     ids = [me.id];
-  } else if (me.role_code === 'team_lead' || me.role_code === 'head_of_sales') {
+  } else if (me.role_code === 'team_lead') {
     const { data: team } = await sb.from('profiles').select('id').eq('team_lead_id', me.id);
     ids = [me.id].concat((team || []).map((t) => t.id));
+    /* S-CAL-05.R1: a team lead's picker only narrows within the team and themselves */
+    if (calState.seller && calState.seller !== 'all' && ids.includes(calState.seller)) ids = [calState.seller];
   } else if (calState.seller && calState.seller !== 'all') {
     ids = [calState.seller];
   }

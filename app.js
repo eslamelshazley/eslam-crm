@@ -7639,9 +7639,28 @@ function leadAddFields(prefix) {
       };
       let made = null;
       let error = null;
-      ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, case_owner_id: me.id }).select('id').single());
-      if (error && /case_owner_id|PGRST204|column/i.test(error.message || '')) {
-        ({ data: made, error } = await sb.from('leads').insert(leadBody).select('id').single());
+      /* 0616: الليد بيتعمل من مكان واحد — crm_add_lead — اللي بيكتب logged_by من
+         الجلسة ويرفض رقم غلط. لو الدالة لسه مش موجودة على السيرفر بنرجع للطريق القديم. */
+      const ownerId = isSeller ? me.id : (sellerEl ? (sellerEl.value || null) : null);
+      const viaRpc = await sb.rpc('crm_add_lead', {
+        p_full_name: name || phone,
+        p_phone_e164: phone,
+        p_project: leadBody.project,
+        p_source_text: leadBody.source_text,
+        p_source_seller: null,
+        p_source_campaign: null,
+        p_list_id: null,
+        p_owner: ownerId,
+      });
+      if (!viaRpc.error && viaRpc.data && viaRpc.data.lead_id) {
+        made = { id: viaRpc.data.lead_id };
+      } else if (viaRpc.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(viaRpc.error.message || '')) {
+        ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId, case_owner_id: me.id }).select('id').single());
+        if (error && /case_owner_id|PGRST204|column/i.test(error.message || '')) {
+          ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId }).select('id').single());
+        }
+      } else if (viaRpc.error) {
+        error = viaRpc.error;
       }
       if (error) {
         out.hidden = false; out.className = 'msg err';

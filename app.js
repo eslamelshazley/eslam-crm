@@ -1182,7 +1182,7 @@ async function loadSellerTabInner(tab, opts) {
       ids.forEach((id) => inBatch.add(id));
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id').in('id', ids);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids);
         const order = new Map(ids.map((id, i) => [id, i]));
         rows = (ls || []).slice().sort((x, y) => order.get(x.id) - order.get(y.id));
       }
@@ -1190,7 +1190,7 @@ async function loadSellerTabInner(tab, opts) {
     /* 0601: كل ليد ملك البياع لازم يكون له طريق — اللي مش في سحبة مفتوحة
        (ليد اتضاف من «إضافة عميل» أو سحبة اتقفلت) بيظهر هنا بدل ما يفضل مستخبي. */
     const { data: mine } = await sb.from('leads')
-      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id')
+      .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by')
       .eq('owner_id', me.id).order('entered_at', { ascending: false }).limit(300);
     const shown = new Set(rows.map((r) => r.id));
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
@@ -1224,7 +1224,7 @@ async function loadSellerTabInner(tab, opts) {
     const ids = (states || []).map((x) => x.lead_id);
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id').in('id', ids).eq('owner_id', me.id);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids).eq('owner_id', me.id);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1235,7 +1235,7 @@ async function loadSellerTabInner(tab, opts) {
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
     if (ids.length) {
       const { data: ls } = await sb.from('leads')
-        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id').in('id', ids);
+        .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids);
       const byId = new Map((ls || []).map((l) => [l.id, l]));
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
@@ -1250,7 +1250,7 @@ async function loadSellerTabInner(tab, opts) {
       const ids = Array.from(campOf.keys());
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
-          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id').in('id', ids).eq('owner_id', me.id);
+          .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by').in('id', ids).eq('owner_id', me.id);
         rows = (ls || []).map((l) => ({ ...l, camp: campOf.get(l.id) || '' }));
       }
     }
@@ -1546,6 +1546,7 @@ function drawList() {
           return mark + rest;
         })()}</span>
         ${(l.pull_count || 0) > 1 ? `<span class="chip mini pulls" title="${esc(tr('مرات السحب'))}">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
+        ${l.closed_at ? `<span class="chip mini closed" data-chip="closed">${esc(tr('مقفول'))}</span>` : ''}
         ${l.is_dnc ? `<span class="chip mini dnc">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}
       </div>
       <div class="lcell lphone">${esc(l.phone_e164 || '')}</div>
@@ -1788,13 +1789,17 @@ function drawList() {
     if (error && !/does not exist|schema cache|PGRST205|42P01/i.test(error.message || '')) { body.textContent = error.message; return; }
     if (sale) {
       const net = Number(sale.amount) - Number(sale.commission_closing) - Number(sale.commission_source) - Number(sale.freelancer_commission || 0);
+      const voidable = isCompanyWide() && !sale.voided_at;
       body.innerHTML = `<ul class="plain sale-figs">
         <li class="item"><b>قيمة البيع</b><span>${esc(money(sale.amount))}</span></li>
         <li class="item"><b>عمولة البائع اللي قفل</b><span>${esc(money(sale.commission_closing))} · ${esc(String(sale.split_pct_closing))}%</span></li>
         <li class="item"><b>عمولة مصدر الليد</b><span>${esc(money(sale.commission_source))} · ${esc(String(sale.split_pct_source))}%</span></li>
         <li class="item"><b>عمولة الفريلانسر</b><span>${esc(money(sale.freelancer_commission || 0))}</span></li>
         <li class="item"><b>الباقي للشركة</b><span>${esc(money(net))}</span></li>
-      </ul>`;
+      </ul>
+      ${lead.closed_at ? `<p class="muted" data-t="closed">${esc(tr('الليد مقفول بالبيعة دي'))} · ${esc((sellerState.names.get(lead.closed_by) || '—'))} · ${esc(crmDT(lead.closed_at))}</p>` : ''}
+      ${voidable ? `<div class="actions"><button class="ghost small" type="button" data-salevoid="${i}" data-sale-id="${sale.id}" data-testid="deal-void">${esc(tr('الغي البيعة وافتح الليد'))}</button></div>
+        <p class="muted" id="salevoid-out-${i}" hidden></p>` : ''}`;
       return;
     }
     const { data: fls } = await sb.from('freelancers').select('id, name, term_kind, term_value').eq('active', true).order('name');
@@ -1841,6 +1846,24 @@ function drawList() {
     const det = $('det-' + i);
     if (det) det.hidden = true;
     setTimeout(() => { try { loadSellerTab(sellerState.tab || 'batch'); } catch (e) { /* ignore */ } }, 600);
+  }));
+
+  el.querySelectorAll('[data-salevoid]').forEach((b) => b.addEventListener('click', async () => {
+    const i = b.dataset.salevoid;
+    const lead = sellerState.leads[Number(i)];
+    if (!lead) return;
+    const out = $('salevoid-out-' + i);
+    const reason = window.prompt(tr('سبب إلغاء البيعة؟'));
+    if (reason === null) return;
+    b.disabled = true;
+    const { error } = await sb.rpc('crm_void_sale', { p_sale_id: b.dataset.saleId, p_reason: reason || null });
+    b.disabled = false;
+    if (error) {
+      if (out) { out.hidden = false; out.className = 'msg err'; out.textContent = error.message || 'مش عارف ألغي البيعة'; }
+      return;
+    }
+    toast(tr('البيعة اتلغت والليد اتفتح'));
+    setTimeout(() => { try { loadSellerTab(sellerState.tab || 'batch'); } catch (e) { /* ignore */ } }, 500);
   }));
 
   el.querySelectorAll('.cb-yes').forEach((cb) => cb.addEventListener('change', () => {

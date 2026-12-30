@@ -1,6 +1,11 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "مقفول": "Closed",
+    "الليد مقفول بالبيعة دي": "This lead is closed by this sale",
+    "الغي البيعة وافتح الليد": "Void the sale and reopen the lead",
+    "سبب إلغاء البيعة؟": "Why is the sale being voided?",
+    "البيعة اتلغت والليد اتفتح": "Sale voided and the lead reopened",
     "روح لصفحة الليدز": "Go to the leads page",
     "محمد عبد الله": "Mohamed Abdallah",
     "حملة ديسمبر — بالم هيلز": "December campaign — Palm Hills",

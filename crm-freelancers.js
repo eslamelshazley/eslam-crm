@@ -233,6 +233,14 @@
     return EN[s] || s;
   };
 
+  /* LLD-473: a refusal carries its code beside the words, so a case reads
+     data-code instead of the sentence. The code is the one the server sent as
+     refused:<code>; a message with none sets no code. */
+  var codeOf = function (msg) {
+    var m = String((msg && msg.message) || msg || '').match(/refused:([a-z_]+)/i);
+    return m ? 'err.' + m[1].toLowerCase() : '';
+  };
+
   var errText = function (msg) {
     var m = String((msg && msg.message) || msg || '');
     if (lang() !== 'en') return m;

@@ -1031,7 +1031,7 @@ function doPunch() {
     if (!r.ok) {
       if (r.reason === 'far') return fail('انت بعيد عن ' + (r.office || 'المكتب') + ' بحوالي ' + r.distance + ' متر. لازم تكون في حدود ' + r.radius + ' متر عشان تسجل.', 'err.outside_radius');
       if (r.reason === 'no_office') return fail('موقع المكتب مش متحدد. كلم صاحب الشركة يظبطه من تاب الحضور.');
-      if (r.reason === 'no_location') return fail('مقدرتش أجيب موقعك، جرّب تاني.', 'err.location_unreadable');
+      if (r.reason === 'no_location') return fail('معرفناش نقرا الموقع', 'err.location_unreadable');
       if (r.reason === 'already_in') return fail('انت مسجل حضور النهاردة قبل كده.');
       if (r.reason === 'no_in') return fail('مسجلتش حضور النهاردة لسه، سجل حضور الأول.');
       if (r.reason === 'already_out') return fail('انت مسجل انصراف النهاردة قبل كده.');
@@ -1045,7 +1045,7 @@ function doPunch() {
     await loadPunchState();
   }, (err) => {
     if (err && err.code === 1) return fail('لازم تسمح بالوصول للموقع عشان تسجل الحضور.', 'err.location_unreadable');
-    fail('مقدرتش أجيب موقعك، جرّب تاني.', 'err.location_unreadable');
+    fail('معرفناش نقرا الموقع', 'err.location_unreadable');
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
 
@@ -1726,9 +1726,35 @@ async function pullBatch() {
   if (btn) { btn.disabled = true; btn.textContent = 'بيسحب…'; }
   const { error } = await sb.rpc('pull_batch');
   if (error) {
-    toast(error.message || 'مش عارف أسحب', true);
+    const raw = error.message || '';
+    /* S-PIPE-01.R4: an open batch is the refusal the seller can act on, so it gets its own
+       sentence and code; anything else keeps the database's text. */
+    if (/batch_open/.test(raw)) {
+      toast(tr('اقفل السحبة الأول'), true, 'err.pull_open_batch');
+      /* S-PIPE-01.R4: the way out of the refusal is the close, so the button offers it. */
+      if (btn) {
+        try {
+          const { data: ob } = await sb.from('batches').select('id, size, opened_at')
+            .eq('seller_id', me.id).eq('status', 'open').maybeSingle();
+          if (ob) sellerState.batch = ob;
+        } catch (_) { /* the close button still shows; closeBatch reads the batch itself */ }
+        if (btn.parentNode) {
+          const nb = document.createElement('button');
+          nb.type = 'button';
+          nb.className = 'ghost';
+          nb.id = 'close';
+          nb.setAttribute('data-act', 'close-batch');
+          nb.textContent = 'اقفل السحبة';
+          nb.addEventListener('click', () => closeBatch());
+          btn.parentNode.replaceChild(nb, btn);
+        }
+      }
+    } else {
+      toast(raw || 'مش عارف أسحب', true);
+    }
     if (btn) { btn.disabled = false; btn.textContent = 'اسحب سحبة'; }
-    if (window.CRM_OPS) window.CRM_OPS.fault('pull', error.message, { screen: 'pipeline', code: (error.code || '') }, 'fault');
+    /* O-OPS-02.R2: a refused pull is only logged; the failed close is the one that notifies */
+    if (window.CRM_OPS) window.CRM_OPS.fault('pull', error.message, { screen: 'pipeline', code: (error.code || '') }, 'info');
     return;
   }
   /* LLD-1082 / S-LEAD-14.R2: the pool must never hand a blocked lead to a seller. The
@@ -1749,8 +1775,14 @@ async function pullBatch() {
           const { data: lds } = await sb.from('leads').select('id, is_dnc').in('id', lids).eq('is_dnc', true);
           const bad = (lds || []).map((x) => x.id);
           if (bad.length) {
-            const { data: back } = await sb.rpc('crm_return_to_pool', { p_leads: bad });
-            blockedOut = (back && back.returned) || bad.length;
+            /* LLD-710: a single lead's release is crm_release_lead, the function the rule
+               names; the bulk array path is the distribution screen's, not this one. */
+            let released = 0;
+            for (const leadId of bad) {
+              const { error: relErr } = await sb.rpc('crm_release_lead', { p_lead_id: leadId, p_kind: 'pool_blocked', p_reason: 'is_dnc' });
+              if (!relErr) released++;
+            }
+            blockedOut = released;
             if (window.CRM_OPS) window.CRM_OPS.fault('pull', 'blocked lead in pull', { screen: 'pipeline', count: blockedOut, code: 'pool_blocked' }, 'fault');
           }
         }
@@ -2189,8 +2221,8 @@ function drawList(hostEl, opts) {
 
   paint(`${sharedCard}<div class="card">
       <div class="lcounts" data-testid="list-counts">
-        <span class="tag" data-testid="batch-count-box">${esc(tr('السحبة'))} <b id="batch-count" data-testid="batch-count" data-t="batch-count">—</b></span>
-        <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count" data-t="owned-count">—</b></span>
+        <span class="tag" data-testid="batch-count-box">${esc(tr('السحبة'))} <b id="batch-count" data-testid="batch-count" data-t="batch-count">${esc(tr('مفيش ليدز'))}</b></span>
+        <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count" data-t="owned-count">${esc(tr('مفيش ليدز'))}</b></span>
         <span class="tag" data-testid="pool-count-box" title="${esc(tr('جاهز للسحب'))}">${esc(tr('في البول'))} <b id="pool-count" data-t="pool-count">—</b></span>
         <span class="tag">${tab === 'batch' ? 'سحبة ' + leads.length + ' ليد' : (tab === 'follow' ? 'متابعة · ' + leads.length : (tab === 'done' ? 'ميتنج تم · ' + leads.length : (tab === 'campaign' ? 'كامبين · ' + leads.length : 'ميتنج · ' + leads.length)))}</span>
         ${leads.length >= (sellerState.limit || 300)
@@ -2245,21 +2277,21 @@ function drawList(hostEl, opts) {
           const { data: ob } = await sb.from('batches').select('id').eq('seller_id', me.id).eq('status', 'open').limit(1);
           bid = (ob && ob[0] && ob[0].id) || null;
         }
-        if (!bid) bEl.textContent = '0';
+        if (!bid) bEl.textContent = tr('مفيش ليدز');
         else if (tab === 'batch' && sellerState.batch && sellerState.batch.id === bid) {
           bEl.textContent = String(Number(sellerState.batchLinks != null ? sellerState.batchLinks : leads.length));
         }
         else {
           const { count } = await sb.from('batch_leads').select('lead_id', { count: 'exact', head: true })
             .eq('batch_id', bid).is('closed_at', null);
-          bEl.textContent = count == null ? '—' : String(count);
+          bEl.textContent = count == null ? tr('مفيش ليدز') : (Number(count) === 0 ? tr('مفيش ليدز') : String(count));
         }
       }
       if (oEl && me && me.id) {
         const { count: owned } = await sb.from('leads').select('id', { count: 'exact', head: true }).eq('owner_id', me.id);
-        oEl.textContent = owned == null ? '—' : String(owned);
+        oEl.textContent = owned == null ? tr('مفيش ليدز') : (Number(owned) === 0 ? tr('مفيش ليدز') : String(owned));
       }
-    } catch (_) { /* رقم مش مقروء يفضل شرطة */ }
+    } catch (_) { /* رقم مش مقروء يقول مفيش ليدز بدل ما يسيب شرطة */ }
   })();
 
   function hideAll(except) {
@@ -2517,7 +2549,7 @@ function drawList(hostEl, opts) {
     if (!cb.checked) {
       const lead = sellerState.leads[i];
       const rec = !!(lead && (lead.inBatch || []).some((x) => x.outcome === 'no_answer'));
-      if (rec) { cb.checked = true; toast('مردش متسجل على العميل ده خلاص'); }
+      if (rec) { cb.checked = true; toast('مردش متسجل على العميل ده خلاص في السحبة دي', true, 'err.second_no_answer'); }
       return;
     }
     const yes = el.querySelector('.cb-yes[data-i="' + i + '"]');
@@ -2908,7 +2940,7 @@ async function ensureMeeting(i, lead) {
   if (lead.meeting) return lead.meeting;
   const el = $('f-mtg-' + i);
   const v = el ? el.value : '';
-  if (!v) { toast('حدد معاد الاجتماع الأول', true); return null; }
+  if (!v) { toast('حدد معاد الميتنج الأول', true, 'err.meeting_required'); return null; }
   const iso = new Date(v).toISOString();
   const { data, error } = await sb.from('meetings').insert({
     lead_id: lead.id, seller_id: me.id, scheduled_at: iso, kind: 'visit',
@@ -3080,7 +3112,7 @@ async function saveLead(i, btn) {
   const isMeetNow = statusVal === 'meeting_set';
   /* 0593: فولو وميتنج ليهم حقل إجباري واحد على الأقل */
   if (statusVal === 'interested' && !cbVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد المكالمة الجاية الأول', true, 'err.callback_required'); }
-  if (isMeetNow && !mtgVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد الاجتماع الأول', true); }
+  if (isMeetNow && !mtgVal) { if (btn) btn.dataset.busy = ''; return toast('حدد معاد الميتنج الأول', true, 'err.meeting_required'); }
   /* 0639: مفيش تغيير = مفيش حفظة */
   if (saveIsNoop(i)) {
     if (btn) btn.dataset.busy = '';
@@ -3583,7 +3615,7 @@ function redrawLeadLabels(i) {
 }
 
 async function saveLeadLabels(i, wantedIds) {
-  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return false; }
+  if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return false; }
   const l = (sellerState.leads || [])[i];
   if (!l) return false;
   const cur = (sellerState.lblsByLead.get(l.id) || []).slice();
@@ -3702,7 +3734,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   const add = e.target.closest ? e.target.closest('[data-lbladd]') : null;
-  if (add) { e.preventDefault(); if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true); return; } openLblPicker(Number(add.dataset.lbladd)); return; }
+  if (add) { e.preventDefault(); if (!canLabelLeads()) { toast('تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس', true, 'err.label_edit'); return; } openLblPicker(Number(add.dataset.lbladd)); return; }
   const del = e.target.closest ? e.target.closest('[data-lbldel]') : null;
   if (del) {
     e.preventDefault();
@@ -4085,7 +4117,7 @@ async function paintCal() {
               e.x.fb ? 'فيدباك: ' + esc(e.x.fb) : '',
             ].filter(Boolean).join(' · ')}</div>` : ''}
           </li>`; }).join('')}</ul>`
-          : '<p class="muted">مفيش أحداث اليوم ده</p>') : '<p class="muted">دوس على يوم تشوف اللي فيه</p>'}
+          : '<p class="muted">مفيش مواعيد</p>') : '<p class="muted">دوس على يوم تشوف اللي فيه</p>'}
 </div>`;
   };
 
@@ -4251,6 +4283,17 @@ async function paintCal() {
 }
 
 /* ---------- جدول البيانات (الأدمن) ---------- */
+
+/* LLD-794: how many filters the empty state is talking about. */
+function dataActiveFilters() {
+  const keys = ['seller', 'status', 'project', 'budget', 'pay', 'dnd', 'touched'];
+  let n = keys.filter((k) => dataState[k] && dataState[k] !== 'all').length;
+  if (dataState.q) n++;
+  if (dataState.from) n++;
+  if (dataState.to) n++;
+  if ((dataState.lbls || []).length) n++;
+  return n;
+}
 
 const dataState = {
   seller: 'all', status: 'all', project: 'all', budget: 'all', pay: 'all',
@@ -4490,7 +4533,7 @@ async function drawData(body) {
       <div class="fbar">
         <button class="primary" id="d-addf" type="button">+ ${T('أضف فلتر')}</button>
         <button class="ghost" id="d-saved" data-testid="filter-save" type="button">${T('فلاتر محفوظة')}</button>
-        <button class="ghost" id="d-clear" data-testid="filter-clear" type="button">${T('مسح الفلاتر')}</button>
+        <button class="ghost" id="d-clear" data-act="clear-filters" data-testid="filter-clear" type="button">${T('مسح الفلاتر')}</button>
       </div>
       <div id="d-frows" class="frows" data-testid="data-filter"></div>
     </div>
@@ -5066,7 +5109,7 @@ async function loadDataRows() {
             </tr>
           </thead>
           <tbody>
-            ${rows.length ? rows.map((l) => `<tr>${dataState.cols.map((k) => dataCell(k, l, names)).join('')}</tr>`).join('') : `<tr><td colspan="${dataState.cols.length}" class="muted">مفيش نتائج بالفلاتر دي</td></tr>`}
+            ${rows.length ? rows.map((l) => `<tr>${dataState.cols.map((k) => dataCell(k, l, names)).join('')}</tr>`).join('') : `<tr><td colspan="${dataState.cols.length}" class="muted">${esc(tr('مفيش نتائج بالفلاتر دي'))} (${dataActiveFilters()})</td></tr>`}
           </tbody>
         </table>
       </div>
@@ -5445,7 +5488,7 @@ async function drawLeadsAdminFollow(body) {
       <div class="dwrap"><table class="dtable">
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
-      : '<p class="muted">مفيش ليدز عليها متابعة دلوقتي.</p>'}
+      : '<p class="muted">مفيش متابعات</p>'}
     ${moreRowsHtml('follow', rows.length)}
   </div>`;
   bindSearch('follow-search', '.dtable tbody tr', 'follow-search-count', body);
@@ -5873,7 +5916,6 @@ async function drawLeadsAdminCampaign(body) {
       phone_raw: r.phone,
       project: r.project || null,
       source_text: labelName,
-      case_owner_id: me.id,
     }));
     let inserted = null, error = null;
     ({ data: inserted, error } = await sb.from('leads').insert(rows).select('id, phone_e164'));
@@ -7314,35 +7356,6 @@ function drawTools(which, body) {
     });
   }
 
-  /* 0609: عدد ليدز السحبة — الهيد أوف سيلز أو المالك بس، ومكانه هنا لأن تاب الأدوات
-     هو اللي الاتنين بيشوفوه */
-  if (['head_of_sales', 'owner'].indexOf(me && me.role_code) !== -1 && body) {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.id = 'batch-size-card';
-    card.innerHTML = `<h2>عدد ليدز السحبة</h2>
-      <p class="muted">السيلز بيسحب الرقم ده بالظبط، ومفيش زرار يغيّره معاه. الهيد أوف سيلز أو المالك بس اللي يعدّلوه.</p>
-      <div class="att-grid"><div><label for="bs-size">عدد الليدز في السحبة</label>
-      <input id="bs-size" data-testid="set-batch-size" type="number" min="1" max="50" step="1" value="10"></div></div>
-      <div class="actions"><button class="primary small" type="button" id="bs-save">حفظ العدد</button></div>`;
-    body.appendChild(card);
-    const inp = card.querySelector('#bs-size');
-    sb.from('settings').select('batch_size').eq('id', 1).maybeSingle().then(({ data }) => {
-      if (data && inp) inp.value = String(Number(data.batch_size || 10));
-    }).catch(() => {});
-    const btn = card.querySelector('#bs-save');
-    btn.addEventListener('click', async () => {
-      const v = Number((card.querySelector('#bs-size') || {}).value || 10);
-      btn.disabled = true;
-      /* 4.27: the settings screen writes through crm_settings_update, which refuses a column
-         the caller's role may not change. crm_set_batch_size was never defined in any
-         migration, so this write could only fail. */
-      const { error } = await sb.rpc('crm_settings_update', { p_patch: { batch_size: v } });
-      btn.disabled = false;
-      if (error) return toast(/not_yours|refused|policy|permission|head_of_sales|الهيد/i.test(error.message || '') ? 'تغيير العدد للهيد أوف سيلز أو المالك بس' : (error.message || 'مش عارف أحفظ'), true);
-      toast('عدد الليدز في السحبة بقى ' + v);
-    });
-  }
 }
 
 const roiState = { years: 3, rate: 10, amount: 10000000, rows: [], loaded: false };
@@ -7955,27 +7968,31 @@ async function drawRequests(which, body) {
   };
 
   paint(`
+   <div id="screen-requests">
     <div class="card">
       <h1>الريكوستات</h1>
       <p class="muted">مين طلب بيانات صاحب وحدة، امتى، ومين وافق أو رفض.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-list="mine">
       <h2>طلباتي (${mine.length})</h2>
       ${mine.length ? `<ul class="plain">${mine.map((r) => item(r, false)).join('')}</ul>` : '<p class="muted">مفيش طلبات عملتها.</p>'}
     </div>
 
-    <div class="card">
+    <div class="card" data-list="waiting">
       <h2>مستنية ردك (${waiting.length})</h2>
       ${waiting.length ? `<ul class="plain">${waiting.map((r) => item(r, true)).join('')}</ul>` : '<p class="muted">مفيش طلبات مستنية ردك.</p>'}
     </div>
 
-    <div class="card">
+    <div class="card" data-list="answered">
       <h2>اللي اترد عليها (${answered.length})</h2>
       ${answered.length ? `<ul class="plain">${answered.map((r) => item(r, false)).join('')}</ul>` : '<p class="muted">مفيش طلبات اترد عليها.</p>'}
-    </div>`);
+    </div>
+   </div>`);
 
   const decide = async (id, status) => {
+    const row = (rows || []).find((r) => String(r.id) === String(id));
+    if (row && row.status !== 'pending') return toast(tr('الطلب ده اترد عليه خلاص'), true, 'err.second_decision');
     const { error: e } = await sb.from('contact_requests').update({
       status,
       decided_by: me.id,
@@ -9497,7 +9514,7 @@ function leadAddFields(prefix) {
       if (!viaRpc.error && viaRpc.data && viaRpc.data.lead_id) {
         made = { id: viaRpc.data.lead_id };
       } else if (viaRpc.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(viaRpc.error.message || '')) {
-        ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId, case_owner_id: me.id }).select('id').single());
+        ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId }).select('id').single());
         if (error && /case_owner_id|PGRST204|column/i.test(error.message || '')) {
           ({ data: made, error } = await sb.from('leads').insert({ ...leadBody, owner_id: ownerId }).select('id').single());
         }
@@ -10037,7 +10054,6 @@ ${leadAddFields('nl')}
         project: r.project || null,
         list_id: list.id,
         source_text: listName,
-        case_owner_id: me.id,
       }));
       let inserted = null;
       let error = null;

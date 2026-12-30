@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '../fixtures';
-import { hasSeed, loginAsSeed, openRail, openSubTab, pickResult, saveResult, expectToast, field } from '../helpers';
-import { seed, reset, row, rows, raw } from '../hooks';
+import { hasSeed, loginAsSeed, openRail, openSubTab, pickResult, saveResult, expectToast, field, clickSave } from '../helpers';
+import { seed, reset, row, rows, raw, scalar } from '../hooks';
 
-/* The pool and the tabs a lead lands in (S-PIPE-04, 14, 18).
+/* The pool and the tabs a lead lands in (S-PIPE-04, 14, 15, 18).
    Seeded on the QA account, read back from the tables: the tab a lead shows on, the owner it
    keeps, and the state a no-answer leaves it in. */
 
@@ -142,5 +142,43 @@ test.describe('S-PIPE · Where a lead sits and where it goes back to', () => {
       const attempts = (await rows(page, 'attempts', { lead_id: leadId })).filter((a: any) => !a.voided_at);
       expect(attempts.length, 'the no-answer stayed on the lead as a worked attempt').toBeGreaterThan(0);
     }
+  });
+
+  test('S-PIPE-15.R4 · حفظة من غير أي تغيير ما بتكتبش محاولة ولا بتغيّر نتيجة ولا بترجّع الليد', async ({ page }) => {
+    test.skip(!hasSeed(), NO_SEED);
+    await loginAsSeed(page);
+    const { leadIds } = await batchWithRows(page);
+    const leadId = leadIds[0];
+    expect(leadId, 'the batch has a row to work').toBeTruthy();
+
+    const rowEl = page.locator('.lrow[data-lead="' + leadId + '"]').first();
+    const index = ((await rowEl.getAttribute('data-det')) || '').replace('det-', '');
+    await rowEl.locator('.lname[data-open]').first().click();
+    await expect(page.locator('#det-' + index)).toBeVisible();
+
+    const before = await row(page, 'leads', leadId);
+    expect(Number(await scalar(page, 'attempts_count', { lead_id: leadId })), 'the lead starts with no attempt').toBe(0);
+
+    /* «سجّل» من غير ما يتلمس أي حقل: النتيجة اللي محفوظة هي نفسها اللي في البانل */
+    await clickSave(page, index);
+    await expectToast(page, 'اتسجل');
+    await expect(page.locator('#det-' + index), 'the panel closes like any save').toBeHidden();
+
+    expect(Number(await scalar(page, 'attempts_count', { lead_id: leadId })), 'no attempt was written').toBe(0);
+    expect(String(await scalar(page, 'lead_status', { lead_id: leadId })), 'the result did not move').toBe('new');
+    expect(await scalar(page, 'lead_owner', { lead_id: leadId }), 'the lead stayed with its seller').toBe(before.owner_id);
+    expect(Number(await scalar(page, 'batch_count')), 'nothing was released from the batch').toBe(leadIds.length);
+
+    /* وتغيير حقيقي بيمشي الطريق العادي وبيكتب محاولته */
+    await openRail(page, 'leads');
+    await openSubTab(page, 'batch');
+    const again = page.locator('.lrow[data-lead="' + leadId + '"]').first();
+    const index2 = ((await again.getAttribute('data-det')) || '').replace('det-', '');
+    await again.locator('.lname[data-open]').first().click();
+    await expect(page.locator('#det-' + index2)).toBeVisible();
+    await field(page, index2, 'f-note').fill('اختبار آلي — تغيير حقيقي');
+    await clickSave(page, index2);
+    await expectToast(page, 'اتسجل');
+    expect(Number(await scalar(page, 'attempts_count', { lead_id: leadId })), 'a real change writes one attempt').toBe(1);
   });
 });

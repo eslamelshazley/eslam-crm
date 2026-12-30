@@ -1,6 +1,11 @@
 /* Behaviour cases for the freelancer module and the closed-deals tab.
    One case per requirement clause: O-FREE-01 to O-FREE-06, S-DEAL-01, S-DEAL-02.
 
+   The six compound rules these cases used to name were split on 30 December, so each case now
+   carries the atomic part it asserts, never the retired parent id. Where a case asserts two
+   parts of one split, it carries the part its title leads with and the other part is named in
+   a comment above it: the second part is its own requirement and is credited to its own case.
+
    Every case asserts the acceptance condition the requirement names, including
    the refusal, and reads the database back rather than trusting the screen.
    Nothing here clicks a control and calls it done.
@@ -121,7 +126,10 @@ test.describe('O-FREE: الفريلانسرز', () => {
     await wideCtx.close();
   });
 
-  test('O-FREE-01.R1 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف', async () => {
+  /* also asserts O-FREE-01.R2 (the register holds a freelancer on a percentage and another on a
+     fixed amount); the case is credited to R3, the permission and the audit row, because that is
+     what the title leads with and what the register alone cannot prove. */
+  test('O-FREE-01.R3 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف', async () => {
     test.skip(!(await moduleHere(widePage)), 'the freelancer module is not in this build yet');
     await openFreelancers(widePage);
 
@@ -171,7 +179,9 @@ test.describe('O-FREE: الفريلانسرز', () => {
     expect(await sellerPage.locator('[data-sub="freelancers"]').count(), 'a seller has no register tab').toBe(0);
   });
 
-  test('O-FREE-02.R1 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة', async () => {
+  /* also asserts O-FREE-02.R4 (the freelancer is locked once a sale is recorded); credited to R2,
+     the recording and the read-only field, which is what the case opens with. */
+  test('O-FREE-02.R2 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة', async () => {
     test.skip(!(await moduleHere(sellerPage)), 'the freelancer module is not in this build yet');
     const f = await seed(sellerPage, { p_with_sale: false });
     const fl = (await rows(widePage, 'freelancers', 'select=*')).find((x) => x.id === f.freelancer_id);
@@ -209,7 +219,9 @@ test.describe('O-FREE: الفريلانسرز', () => {
     expect(String(locked.body?.message || '')).toContain('بيعة مسجلة');
   });
 
-  test('O-FREE-03.R1 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره', async () => {
+  /* also asserts O-FREE-03.R4 (the company's net is lower by exactly the freelancer's amount);
+     credited to R3, the amount being its own and reducing neither share. */
+  test('O-FREE-03.R3 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره', async () => {
     test.skip(!(await moduleHere(widePage)), 'the freelancer module is not in this build yet');
     const f = await seed(sellerPage, { p_amount: 1000000, p_term_kind: 'pct', p_term_value: 2 });
 
@@ -256,7 +268,9 @@ test.describe('O-FREE: الفريلانسرز', () => {
     expect(forced.status, 'crm_update_sale does not accept a freelancer').toBe(404);
   });
 
-  test('O-FREE-05.R1 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع', async () => {
+  /* also asserts O-FREE-05.R3 (the owner marks a payout paid, with who and when); credited to R2,
+     the statement itself, which is the first half of the case. */
+  test('O-FREE-05.R2 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع', async () => {
     test.skip(!(await moduleHere(widePage)), 'the freelancer module is not in this build yet');
     const f = await seed(sellerPage, { p_amount: 1000000, p_term_kind: 'pct', p_term_value: 2 });
 
@@ -354,7 +368,7 @@ test.describe('O-FREE: الفريلانسرز', () => {
     await expect(widePage.locator(`tr[data-sale="${saleId}"]`)).toHaveCount(1);
   });
 
-  test('S-DEAL-01.R2 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل', async () => {
+  test('S-DEAL-01.R4 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل', async () => {
     test.skip(!(await moduleHere(widePage)), 'the freelancer module is not in this build yet');
     const f = await seed(sellerPage, { p_amount: 1000000, p_term_kind: 'pct', p_term_value: 2 });
 
@@ -383,7 +397,9 @@ test.describe('O-FREE: الفريلانسرز', () => {
     expect(Number(audits.body), 'the sale and its split change are both recorded').toBeGreaterThanOrEqual(2);
   });
 
-  test('S-DEAL-02.R1 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش', async () => {
+  /* also asserts S-DEAL-02.R5 (the source seller is shown and never edited); credited to R4, the
+     correction of the same record, which is what the case opens with. */
+  test('S-DEAL-02.R4 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش', async () => {
     test.skip(!(await moduleHere(widePage)), 'the freelancer module is not in this build yet');
     const f = await seed(sellerPage, { p_amount: 1000000, p_term_kind: 'pct', p_term_value: 2 });
     const before = (await rows(widePage, 'sales', 'select=*&id=eq.' + f.sale_id))[0];

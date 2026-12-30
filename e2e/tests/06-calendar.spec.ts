@@ -6,7 +6,7 @@ test.describe('الكالندر', () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('صف ميعاد في الكالندر بيفتح الليد', async ({ page }) => {
+  test('S-CAL-03.R1 · صف ميعاد في الكالندر بيفتح الليد', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
 

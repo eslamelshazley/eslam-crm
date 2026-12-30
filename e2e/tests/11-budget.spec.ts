@@ -3,7 +3,11 @@ import { hasSeller, NO_SELLER, NO_LEADS, hasReachableLeads, login, openLead, fie
 
 /* The bands have to be readable on their own and they must not overlap: 8 million
    belongs to one band only. Both languages, because he works in English and the
-   sellers work in Arabic. */
+   sellers work in Arabic.
+
+   Neither case names a requirement, on purpose: no requirement in the atomic set states the
+   band list or its boundaries. The reason is written in e2e/harness-cases.json, which is what
+   the coverage reader counts these two as. */
 const EXPECTED = [
   'أقل من 5 مليون',
   'من 5 لأقل من 8 مليون',

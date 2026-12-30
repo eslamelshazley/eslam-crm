@@ -1,13 +1,17 @@
 import { test, expect } from '../fixtures';
 import { hasHos, NO_HOS, login, openRail, setLang, expectLanguage, type Lang } from '../helpers';
 
-/* The head of sales: company-wide data, none of the owner-only screens, no batch. */
+/* The head of sales: company-wide data, none of the owner-only screens, no batch.
+
+   Two cases here name no requirement on purpose: the data and KPI render check, and the
+   no-batch check. Neither asserts a condition any requirement states, and the reason for each
+   is written in e2e/harness-cases.json. */
 test.describe('هيد أوف سيلز', { tag: '@regression' }, () => {
   test.beforeEach(() => {
     test.skip(!hasHos(), NO_HOS);
   });
 
-  test('شاشته: كل البيانات، ومن غير شاشات المالك', async ({ page }) => {
+  test('A-AUTH-06.R1 · شاشته: كل البيانات، ومن غير شاشات المالك', async ({ page }) => {
     await login(page, 'hos');
     const rail = await page.locator('.rail button[data-stab]').evaluateAll((els) =>
       els.map((e) => (e as HTMLElement).dataset.stab || ''),
@@ -43,7 +47,7 @@ test.describe('هيد أوف سيلز', { tag: '@regression' }, () => {
   });
 
   for (const lang of ['ar', 'en'] as Lang[]) {
-    test('اللغة على شاشته — ' + lang, async ({ page }) => {
+    test('A-SHELL-05.R1 · اللغة على شاشته — ' + lang, async ({ page }) => {
       await setLang(page, lang);
       await login(page, 'hos');
       await expectLanguage(page, lang);

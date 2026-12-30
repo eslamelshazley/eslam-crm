@@ -3,7 +3,12 @@ import { hasSeller, NO_SELLER, NO_LEADS, hasReachableLeads, login, openLead, pic
 import { APPROVED_RESULTS, RESULT_FIELDS } from '../expectations';
 
 /* The approved result states. Each case is three lines on top of the helpers; the
-   field sets themselves live in expectations.ts, not here. */
+   field sets themselves live in expectations.ts, not here.
+
+   A-UI-03.R2 is the rule the two loops below assert: which boxes a panel shows is decided by
+   the stored result alone, and the rest are hidden without moving the fields of the boxes
+   that stay. Both loops walk every result, so the case that carries one result's field set is
+   the same requirement for all of them. */
 test.describe('النتايج المعتمدة', { tag: '@regression' }, () => {
   test.beforeEach(() => {
     test.skip(!hasSeller(), NO_SELLER);
@@ -11,7 +16,7 @@ test.describe('النتايج المعتمدة', { tag: '@regression' }, () => {
 
   for (const code of APPROVED_RESULTS) {
     const c = RESULT_FIELDS[code];
-    test('نتيجة ' + c.label + ' (' + code + ') بتفتح بوكساتها هي بس', async ({ page }) => {
+    test('A-UI-03.R2 · نتيجة ' + c.label + ' (' + code + ') بتفتح بوكساتها هي بس', async ({ page }) => {
       await login(page, 'seller');
       if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
       const { index } = await openLead(page);
@@ -24,7 +29,7 @@ test.describe('النتايج المعتمدة', { tag: '@regression' }, () => {
   /* the rest of the status list, so a new status cannot quietly show the wrong boxes */
   for (const code of Object.keys(RESULT_FIELDS).filter((k) => APPROVED_RESULTS.indexOf(k) === -1)) {
     const c = RESULT_FIELDS[code];
-    test('نتيجة ' + c.label + ' (' + code + ') مطابقة كمان', async ({ page }) => {
+    test('A-UI-03.R2 · نتيجة ' + c.label + ' (' + code + ') مطابقة كمان', async ({ page }) => {
       await login(page, 'seller');
       if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
       const { index } = await openLead(page);
@@ -33,7 +38,7 @@ test.describe('النتايج المعتمدة', { tag: '@regression' }, () => {
     });
   }
 
-  test('فولو من غير معاد مكالمة مايتحفظش', async ({ page }) => {
+  test('S-LEAD-04.R2 · فولو من غير معاد مكالمة مايتحفظش', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
     const { panel, index } = await openLead(page);
@@ -44,7 +49,7 @@ test.describe('النتايج المعتمدة', { tag: '@regression' }, () => {
     await expect(panel, 'the panel stays open, nothing was saved').toBeVisible();
   });
 
-  test('ميتنج من غير معاد اجتماع مايتحفظش', async ({ page }) => {
+  test('S-LEAD-05.R4 · ميتنج من غير معاد اجتماع مايتحفظش', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
     const { panel, index } = await openLead(page);
@@ -55,7 +60,7 @@ test.describe('النتايج المعتمدة', { tag: '@regression' }, () => {
     await expect(panel, 'the panel stays open, nothing was saved').toBeVisible();
   });
 
-  test('حفظ نتيجة عادية بيتم وبيرجّع توست اتسجل', async ({ page }) => {
+  test('S-LEAD-10.R2 · حفظ نتيجة عادية بيتم وبيرجّع توست اتسجل', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
     const { index } = await openLead(page);

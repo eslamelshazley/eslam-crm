@@ -60,6 +60,16 @@ across at the same time makes two writers and a map that describes somebody's lo
 instead of the live build. Reading and measuring is still every agent's job — the audit, the
 runnable row count and the covered/blocked split are reported as numbers, not as files.
 
+### The harness register
+
+`harness-cases.json` is the one file here that is hand-written rather than generated: it lists
+the cases that name no requirement on purpose (a reachability check, a role's screens rendering,
+a piece of UI no requirement states). Each entry carries the file, the exact case title and the
+reason. `scripts/coverage.mjs` reads it, counts those rows as harness instead of as rows that
+forgot their code, and refuses to write a map when a registered case is no longer in the tree.
+Registering a case is not a way to silence a missing link: the reason has to say what the case
+asserts and why no requirement carries it.
+
 ### Regeneration is part of the push
 
 `req/gen/*.spec.ts`, `test_map.json` and `coverage.md` are generated:

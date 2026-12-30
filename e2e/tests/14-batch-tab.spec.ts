@@ -1,15 +1,17 @@
 import { test, expect } from '../fixtures';
 import { hasSeller, NO_SELLER, login, ensureOwnedLeads, openLead, saveResult, expectToast, openLeadByPhone } from '../helpers';
 
-/* S-PIPE-04.R1 — what the batch tab holds.
-   The open batch's leads plus the seller's own leads, minus anything that already
-   moved on: follow-up, meeting and future interest have their own tabs. */
+/* S-PIPE-04.R3 — what the batch tab holds: the open batch's leads unioned with the seller's own
+   leads that have no result yet, and the case walks both halves of that union. The other half
+   of the compound rule this case used to name — a lead that reached follow-up, meeting or
+   future interest is kept out of this tab and lives in its own — is S-PIPE-04.R4 and has its
+   own case in req/p6-pool-tabs.spec.ts. */
 test.describe('S-PIPE-04 · تاب الباتش', { tag: '@regression' }, () => {
   test.beforeEach(() => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('S-PIPE-04.R1 · الباتش بيعرض ليدز البياع اللي لسه من غير نتيجة، ومش اللي مشيت لحالها', async ({ page }) => {
+  test('S-PIPE-04.R3 · الباتش بيعرض ليدز البياع اللي لسه من غير نتيجة، ومش اللي مشيت لحالها', async ({ page }) => {
     await login(page, 'seller');
     await ensureOwnedLeads(page, 3);
     await page.waitForTimeout(2000);   /* القايمة بتترسم تاني بعد الإضافة */

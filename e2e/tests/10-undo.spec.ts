@@ -9,7 +9,7 @@ test.describe('تراجع مردش', { tag: '@regression' }, () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('لمسة مردش بتعرض تراجع، والتراجع بيرجّع الصف ومابيسيبش مكالمة', async ({ page }) => {
+  test('S-PIPE-06.R1 · لمسة مردش بتعرض تراجع، والتراجع بيرجّع الصف ومابيسيبش مكالمة', async ({ page }) => {
     await login(page, 'seller');
 
     const stamp = String(Date.now()).slice(-7);

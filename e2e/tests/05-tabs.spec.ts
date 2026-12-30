@@ -6,7 +6,7 @@ test.describe('تابات الفولو والميتنج', () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('تاب الفولو بيفتح من غير أخطاء', async ({ page }) => {
+  test('S-PIPE-11.R2 · تاب الفولو بيفتح من غير أخطاء', async ({ page }) => {
     await login(page, 'seller');
     await openRail(page, 'leads');
     await openSubTab(page, 'follow');
@@ -15,7 +15,7 @@ test.describe('تابات الفولو والميتنج', () => {
     await expect(page.locator('[data-leadtab="follow"]')).toHaveClass(/on/);
   });
 
-  test('تاب الميتنج بيفتح من غير أخطاء', async ({ page }) => {
+  test('S-PIPE-12.R1 · تاب الميتنج بيفتح من غير أخطاء', async ({ page }) => {
     await login(page, 'seller');
     await openRail(page, 'leads');
     await openSubTab(page, 'meet');
@@ -24,7 +24,7 @@ test.describe('تابات الفولو والميتنج', () => {
     await expect(page.locator('[data-leadtab="meet"]')).toHaveClass(/on/);
   });
 
-  test('تاب الاهتمام المستقبلي بيفتح من غير أخطاء', async ({ page }) => {
+  test('S-PIPE-10.R1 · تاب الاهتمام المستقبلي بيفتح من غير أخطاء', async ({ page }) => {
     await login(page, 'seller');
     await openRail(page, 'leads');
     await openSubTab(page, 'longterm');

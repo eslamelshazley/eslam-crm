@@ -9,7 +9,7 @@ test.describe('السحبة', { tag: '@regression' }, () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('سحب سحبة بينزّل ليدز على الشاشة', async ({ page }) => {
+  test('S-PIPE-01.R5 · سحب سحبة بينزّل ليدز على الشاشة', async ({ page }) => {
     test.skip(process.env.E2E_ALLOW_PULL !== '1', 'set E2E_ALLOW_PULL=1 to draw a batch (moves real pool leads into this account)');
     await login(page, 'seller');
     await openRail(page, 'leads');
@@ -27,7 +27,7 @@ test.describe('السحبة', { tag: '@regression' }, () => {
      the list straight away, open, and take a result — no reload, no tricks.
      The phone is fixed so the case is re-runnable: the first run creates the lead, later
      runs hit «الرقم موجود بالفعل» and reuse it. Either way the assertion is the same. */
-  test('السيلز يضيف عميل ويلاقيه في اللستة على طول ويسجّل عليه', async ({ page }) => {
+  test('S-PIPE-14.R4 · السيلز يضيف عميل ويلاقيه في اللستة على طول ويسجّل عليه', async ({ page }) => {
     await login(page, 'seller');
     await openRail(page, 'leads');
     await openSubTab(page, 'batch');
@@ -67,7 +67,7 @@ test.describe('السحبة', { tag: '@regression' }, () => {
     await expectToast(page, 'اتسجل');
   });
 
-  test('الباتش المفتوح بيوريّ عدد الليدز وزر القفل', async ({ page }) => {
+  test('S-PIPE-02.R1 · الباتش المفتوح بيوريّ عدد الليدز وزر القفل', async ({ page }) => {
     await login(page, 'seller');
     await openRail(page, 'leads');
     await openSubTab(page, 'batch');

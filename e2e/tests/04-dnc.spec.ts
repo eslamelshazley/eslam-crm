@@ -12,7 +12,7 @@ test.describe('Do Not Call', { tag: '@regression' }, () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('حط Do Not Call على ليد وشيله تاني', async ({ page }) => {
+  test('S-LEAD-14.R1 · حط Do Not Call على ليد وشيله تاني', async ({ page }) => {
     await login(page, 'seller');
 
     const stamp = String(Date.now()).slice(-7);

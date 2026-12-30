@@ -1,10 +1,10 @@
 import { test, expect } from '../fixtures';
 import { hasSeller, hasHos, logout, NO_SELLER, NO_HOS, NO_LEADS, hasReachableLeads, login, openLead, openLeadByPhone, field, saveResult, expectToast, expectOwnLead, leadIdOf, ensureOwnedLeads } from '../helpers';
 
-/* The private-pool rules (sql/62). Each case is tied to its requirement code.
-   S-PIPE-16.R2 (the head of sales changing the size) and S-PIPE-17.R1 (closing a
-   batch with one lead still open) need a controlled batch to run against and are
-   not written yet. */
+/* The private-pool rules (sql/62). Each case is tied to its requirement code, and the code is
+   the atomic part the case asserts: where a rule was split, a case names the part, never the
+   retired parent id. S-PIPE-17.R1 (closing a batch with one lead still open) needs a
+   controlled batch to run against and is not written yet. */
 
 type LeadFacts = { owner: string | null; status: string | null };
 
@@ -24,7 +24,7 @@ test.describe('S-PIPE-15 · where a lead goes after a result', { tag: '@regressi
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('S-PIPE-15.R1 · فولو أو ميتنج أو اهتمام مستقبلي بيسيبوا الليد مع البياع', async ({ page }) => {
+  test('S-PIPE-15.R5 · فولو أو ميتنج أو اهتمام مستقبلي بيسيبوا الليد مع البياع', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
     const { index, row } = await openLead(page);
@@ -68,7 +68,7 @@ test.describe('S-PIPE-18 · مردش بيرجّع الليد البول', { tag:
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('S-PIPE-18.R1 · بعد مردش الليد من غير صاحب ونتيجته جديد', async ({ page }) => {
+  test('S-PIPE-18.R3 · بعد مردش الليد من غير صاحب ونتيجته جديد', async ({ page }) => {
     await login(page, 'seller');
     await ensureOwnedLeads(page, 2);
 
@@ -125,7 +125,7 @@ test.describe('S-PIPE-16 · حجم السحبة', () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('S-PIPE-16.R1 · البياع مالوش أي كنترول على عدد الليدز', async ({ page }) => {
+  test('S-PIPE-16.R4 · البياع مالوش أي كنترول على عدد الليدز', async ({ page }) => {
     await login(page, 'seller');
     const tools = page.locator('.rail button').filter({ hasText: /أدوات|Tools/ }).first();
     if (await tools.count()) {
@@ -146,8 +146,8 @@ test.describe('S-PIPE-16 · حجم السحبة', () => {
   });
 });
 
-test.describe('S-PIPE-16.R2 / S-PIPE-17.R1 · السحبة', () => {
-  test('S-PIPE-16.R2 · الهيد أوف سيلز بيغيّر عدد السحبة، والرقم ده هو اللي pull_batch بيقراه', async ({ page }) => {
+test.describe('S-PIPE-16.R5 / S-PIPE-17.R1 · السحبة', () => {
+  test('S-PIPE-16.R5 · الهيد أوف سيلز بيغيّر عدد السحبة، والرقم ده هو اللي pull_batch بيقراه', async ({ page }) => {
     test.skip(!hasHos(), NO_HOS);
     await login(page, 'hos');
 

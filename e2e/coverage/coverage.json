@@ -1,57 +1,34 @@
 {
   "reqs_total": 351,
   "reqs_in_json": 351,
-  "covered": 87,
-  "partial": 261,
-  "none": 3,
-  "not_testable": 7,
-  "blocked": 254,
-  "no_hook": 3,
-  "reqs_only_in_suite": 11,
-  "suite_only_ids": [
-    "O-FREE-01.R1",
-    "O-FREE-02.R1",
-    "O-FREE-03.R1",
-    "O-FREE-05.R1",
-    "S-DEAL-01.R2",
-    "S-DEAL-02.R1",
-    "S-PIPE-04.R1",
-    "S-PIPE-15.R1",
-    "S-PIPE-16.R1",
-    "S-PIPE-16.R2",
-    "S-PIPE-18.R1"
-  ],
-  "retired_ids_still_named": [
-    "O-FREE-01.R1",
-    "O-FREE-02.R1",
-    "O-FREE-03.R1",
-    "O-FREE-05.R1",
-    "S-DEAL-01.R2",
-    "S-DEAL-02.R1",
-    "S-PIPE-04.R1",
-    "S-PIPE-15.R1",
-    "S-PIPE-16.R1",
-    "S-PIPE-16.R2",
-    "S-PIPE-18.R1"
-  ],
-  "reqs_only_in_json": 3,
-  "cases_total": 2241,
-  "cases_mapped": 2198,
-  "cases_runnable": 198,
-  "cases_skipped_at_collection": 2000,
-  "orphan_cases": 32,
-  "cases_for_unknown_requirement": 11,
-  "cases_naming_a_retired_id": 11,
-  "cases_naming_no_requirement": 32,
+  "covered": 106,
+  "partial": 245,
+  "none": 0,
+  "not_testable": 6,
+  "blocked": 239,
+  "no_hook": 0,
+  "reqs_only_in_suite": 0,
+  "suite_only_ids": [],
+  "retired_ids_still_named": [],
+  "reqs_only_in_json": 0,
+  "cases_total": 2244,
+  "cases_mapped": 2239,
+  "cases_runnable": 238,
+  "cases_skipped_at_collection": 2001,
+  "orphan_cases": 0,
+  "harness_cases": 5,
+  "cases_for_unknown_requirement": 0,
+  "cases_naming_a_retired_id": 0,
+  "cases_naming_no_requirement": 0,
   "dynamic_titles": 0,
   "blocked_by_reason": [
     {
       "reason": "hook not in the build",
-      "requirements": 158
+      "requirements": 153
     },
     {
       "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 84
+      "requirements": 74
     },
     {
       "reason": "named query not in the hook layer",
@@ -62,9 +39,5 @@
       "requirements": 2
     }
   ],
-  "requirements_with_no_test": [
-    "O-DATA-07.R1",
-    "S-PIPE-02.R2",
-    "S-PIPE-15.R4"
-  ]
+  "requirements_with_no_test": []
 }

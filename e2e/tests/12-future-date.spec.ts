@@ -1,7 +1,11 @@
 import { test, expect } from '../fixtures';
 import { hasSeller, NO_SELLER, NO_LEADS, hasReachableLeads, login, openLead, pickResult, field, clickSave, expectToast } from '../helpers';
 
-/* Future potential asks when, in the panel, and the future tab shows the answer. */
+/* Future potential asks when, in the panel, and the future tab shows the answer.
+
+   The case names no requirement, on purpose: the requirement set says this result's field set
+   is note-only (S-LEAD-06.R1 and the sub-feature's own done text), while the panel keeps the
+   when box. The reason and the gap are written in e2e/harness-cases.json. */
 test.describe('الاهتمام المستقبلي بيسأل عن الميعاد', { tag: '@regression' }, () => {
   test.beforeEach(() => {
     test.skip(!hasSeller(), NO_SELLER);

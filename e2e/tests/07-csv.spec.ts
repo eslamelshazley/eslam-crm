@@ -13,7 +13,7 @@ test.describe('تصدير CSV', () => {
     test.skip(!hasOwner(), 'E2E_OWNER_USERNAME and E2E_OWNER_PASSWORD are not set (owner-only screen)');
   });
 
-  test('التصدير بينزل ملف سليم: BOM وهيدر عربي ومفيش خلية تتنفذ كمعادلة', async ({ page }) => {
+  test('O-DATA-04.R1 · التصدير بينزل ملف سليم: BOM وهيدر عربي ومفيش خلية تتنفذ كمعادلة', async ({ page }) => {
     await login(page, 'owner');
     await openRail(page, 'data');
     await expect(page.locator('#d-csv')).toBeVisible({ timeout: 25_000 });

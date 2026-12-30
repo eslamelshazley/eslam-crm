@@ -1,61 +1,38 @@
 {
-  "generated_at": "2026-12-30T21:02:03.624Z",
-  "note": "covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
+  "generated_at": "2026-12-30T22:29:12.649Z",
+  "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 87,
-    "partial": 261,
-    "none": 3,
-    "not_testable": 7,
-    "blocked": 254,
-    "no_hook": 3,
-    "reqs_only_in_suite": 11,
-    "suite_only_ids": [
-      "O-FREE-01.R1",
-      "O-FREE-02.R1",
-      "O-FREE-03.R1",
-      "O-FREE-05.R1",
-      "S-DEAL-01.R2",
-      "S-DEAL-02.R1",
-      "S-PIPE-04.R1",
-      "S-PIPE-15.R1",
-      "S-PIPE-16.R1",
-      "S-PIPE-16.R2",
-      "S-PIPE-18.R1"
-    ],
-    "retired_ids_still_named": [
-      "O-FREE-01.R1",
-      "O-FREE-02.R1",
-      "O-FREE-03.R1",
-      "O-FREE-05.R1",
-      "S-DEAL-01.R2",
-      "S-DEAL-02.R1",
-      "S-PIPE-04.R1",
-      "S-PIPE-15.R1",
-      "S-PIPE-16.R1",
-      "S-PIPE-16.R2",
-      "S-PIPE-18.R1"
-    ],
-    "reqs_only_in_json": 3,
-    "cases_total": 2241,
-    "cases_mapped": 2198,
-    "cases_runnable": 198,
-    "cases_skipped_at_collection": 2000,
-    "orphan_cases": 32,
-    "cases_for_unknown_requirement": 11,
-    "cases_naming_a_retired_id": 11,
-    "cases_naming_no_requirement": 32,
+    "covered": 106,
+    "partial": 245,
+    "none": 0,
+    "not_testable": 6,
+    "blocked": 239,
+    "no_hook": 0,
+    "reqs_only_in_suite": 0,
+    "suite_only_ids": [],
+    "retired_ids_still_named": [],
+    "reqs_only_in_json": 0,
+    "cases_total": 2244,
+    "cases_mapped": 2239,
+    "cases_runnable": 238,
+    "cases_skipped_at_collection": 2001,
+    "orphan_cases": 0,
+    "harness_cases": 5,
+    "cases_for_unknown_requirement": 0,
+    "cases_naming_a_retired_id": 0,
+    "cases_naming_no_requirement": 0,
     "dynamic_titles": 0,
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 158
+        "requirements": 153
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 84
+        "requirements": 74
       },
       {
         "reason": "named query not in the hook layer",
@@ -66,11 +43,7 @@
         "requirements": 2
       }
     ],
-    "requirements_with_no_test": [
-      "O-DATA-07.R1",
-      "S-PIPE-02.R2",
-      "S-PIPE-15.R4"
-    ]
+    "requirements_with_no_test": []
   },
   "requirements": [
     {
@@ -157,6 +130,20 @@
         {
           "file": "req/h1-access-and-shell.spec.ts",
           "name": "A-AUTH-01.R1-e · the session survives a reload",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/00-smoke.spec.ts",
+          "name": "A-AUTH-01.R1 · صفحة الدخول بتفتح وباين فيها اسم المستخدم والباسورد",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/01-auth.spec.ts",
+          "name": "A-AUTH-01.R1 · السيلز بيدخل ويشوف شغله وبعدين يخرج",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -344,6 +331,13 @@
         {
           "file": "req/h1-access-and-shell.spec.ts",
           "name": "A-AUTH-02.R1-e · a failed sign-in then a good one works",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/00-smoke.spec.ts",
+          "name": "A-AUTH-02.R1 · باسورد غلط بيترفض والرسالة بتظهر",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -624,6 +618,13 @@
           "kind": null,
           "skip": null,
           "source": "written"
+        },
+        {
+          "file": "tests/01-auth.spec.ts",
+          "name": "A-AUTH-04.R1 · الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -821,6 +822,13 @@
         {
           "file": "req/h1-access-and-shell.spec.ts",
           "name": "A-AUTH-06.R1-e · the head of sales has no users screen",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/09-hos.spec.ts",
+          "name": "A-AUTH-06.R1 · شاشته: كل البيانات، ومن غير شاشات المالك",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -1585,9 +1593,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1630,6 +1638,41 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-04.R1",
           "source": "generated"
+        },
+        {
+          "file": "tests/08-language.spec.ts",
+          "name": "A-SHELL-04.R1 · شاشة الدخول — ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/08-language.spec.ts",
+          "name": "A-SHELL-04.R1 · تابات البايبلاين — ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/08-language.spec.ts",
+          "name": "A-SHELL-04.R1 · بانل الليد — ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/08-language.spec.ts",
+          "name": "A-SHELL-04.R1 · الكالندر والإشعارات والأدوات — ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/08-language.spec.ts",
+          "name": "A-SHELL-04.R1 · إضافة عميل — ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1737,9 +1780,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1782,6 +1825,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-05.R1",
           "source": "generated"
+        },
+        {
+          "file": "tests/09-hos.spec.ts",
+          "name": "A-SHELL-05.R1 · اللغة على شاشته — ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2498,6 +2548,20 @@
           "kind": null,
           "skip": null,
           "source": "written"
+        },
+        {
+          "file": "tests/02-results.spec.ts",
+          "name": "A-UI-03.R2 · نتيجة ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/02-results.spec.ts",
+          "name": "A-UI-03.R2 · نتيجة ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2941,9 +3005,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "not-testable",
-      "reason": "Same as S-PIPE-01.R2: the rule is what a completed pull does, a pull takes real leads out of the live pool, and the suite will not move his business to prove it. Checked by hand.",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -2986,6 +3050,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R5",
           "source": "generated"
+        },
+        {
+          "file": "tests/03-batch.spec.ts",
+          "name": "S-PIPE-01.R5 · سحب سحبة بينزّل ليدز على الشاشة",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3393,6 +3464,13 @@
           "kind": null,
           "skip": null,
           "source": "written"
+        },
+        {
+          "file": "tests/03-batch.spec.ts",
+          "name": "S-PIPE-02.R1 · الباتش المفتوح بيوريّ عدد الليدز وزر القفل",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3593,6 +3671,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-04.R3",
           "source": "generated"
+        },
+        {
+          "file": "tests/14-batch-tab.spec.ts",
+          "name": "S-PIPE-04.R3 · الباتش بيعرض ليدز البياع اللي لسه من غير نتيجة، ومش اللي مشيت لحالها",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4006,6 +4091,13 @@
           "kind": null,
           "skip": null,
           "source": "written"
+        },
+        {
+          "file": "tests/10-undo.spec.ts",
+          "name": "S-PIPE-06.R1 · لمسة مردش بتعرض تراجع، والتراجع بيرجّع الصف ومابيسيبش مكالمة",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4398,6 +4490,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-10.R1",
           "source": "generated"
+        },
+        {
+          "file": "tests/05-tabs.spec.ts",
+          "name": "S-PIPE-10.R1 · تاب الاهتمام المستقبلي بيفتح من غير أخطاء",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4563,6 +4662,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-11.R2",
           "source": "generated"
+        },
+        {
+          "file": "tests/05-tabs.spec.ts",
+          "name": "S-PIPE-11.R2 · تاب الفولو بيفتح من غير أخطاء",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4673,6 +4779,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-12.R1",
           "source": "generated"
+        },
+        {
+          "file": "tests/05-tabs.spec.ts",
+          "name": "S-PIPE-12.R1 · تاب الميتنج بيفتح من غير أخطاء",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4738,9 +4851,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4783,6 +4896,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
           "source": "generated"
+        },
+        {
+          "file": "tests/03-batch.spec.ts",
+          "name": "S-PIPE-14.R4 · السيلز يضيف عميل ويلاقيه في اللستة على طول ويسجّل عليه",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5089,9 +5209,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5134,6 +5254,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "tests/13-pipe-rules.spec.ts",
+          "name": "S-PIPE-15.R5 · فولو أو ميتنج أو اهتمام مستقبلي بيسيبوا الليد مع البياع",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5371,9 +5498,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5416,6 +5543,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R4",
           "source": "generated"
+        },
+        {
+          "file": "tests/13-pipe-rules.spec.ts",
+          "name": "S-PIPE-16.R4 · البياع مالوش أي كنترول على عدد الليدز",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5426,9 +5560,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5471,6 +5605,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R5",
           "source": "generated"
+        },
+        {
+          "file": "tests/13-pipe-rules.spec.ts",
+          "name": "S-PIPE-16.R5 · الهيد أوف سيلز بيغيّر عدد السحبة، والرقم ده هو اللي pull_batch بيقراه",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5812,6 +5953,13 @@
         {
           "file": "req/p6-pool-tabs.spec.ts",
           "name": "S-PIPE-18.R3-a · a no-answer puts the lead back in the general pool at جديد, unowned, on its clock",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/13-pipe-rules.spec.ts",
+          "name": "S-PIPE-18.R3 · بعد مردش الليد من غير صاحب ونتيجته جديد",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -7324,9 +7472,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7369,6 +7517,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #save-",
           "source": "generated"
+        },
+        {
+          "file": "tests/02-results.spec.ts",
+          "name": "S-LEAD-04.R2 · فولو من غير معاد مكالمة مايتحفظش",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7379,9 +7534,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7424,6 +7579,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "tests/02-results.spec.ts",
+          "name": "S-LEAD-05.R4 · ميتنج من غير معاد اجتماع مايتحفظش",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7929,9 +8091,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7974,6 +8136,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #save-",
           "source": "generated"
+        },
+        {
+          "file": "tests/02-results.spec.ts",
+          "name": "S-LEAD-10.R2 · حفظ نتيجة عادية بيتم وبيرجّع توست اتسجل",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8469,6 +8638,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=dnc-]",
           "source": "generated"
+        },
+        {
+          "file": "tests/04-dnc.spec.ts",
+          "name": "S-LEAD-14.R1 · حط Do Not Call على ليد وشيله تاني",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         },
         {
           "file": "tests/22-dnd-save.spec.ts",
@@ -9401,9 +9577,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -9446,6 +9622,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R4",
           "source": "generated"
+        },
+        {
+          "file": "tests/43-free.spec.ts",
+          "name": "S-DEAL-01.R4 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9505,6 +9688,13 @@
         {
           "file": "req/p3-sales.spec.ts",
           "name": "S-DEAL-02.R4-a · a recorded sale appears once on the closed-deals tab",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/43-free.spec.ts",
+          "name": "S-DEAL-02.R4 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -9911,6 +10101,13 @@
         {
           "file": "req/p8-calendar-notifs.spec.ts",
           "name": "S-CAL-03.R1-a · a calendar event opens the lead behind it and marks its own tab",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/06-calendar.spec.ts",
+          "name": "S-CAL-03.R1 · صف ميعاد في الكالندر بيفتح الليد",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -15786,6 +15983,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=perf-mark]",
           "source": "generated"
+        },
+        {
+          "file": "req/stress.spec.ts",
+          "name": "O-PERF-01.R1 · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G",
+          "kind": null,
+          "skip": "marked fixme: not written",
+          "source": "written"
         }
       ]
     },
@@ -16346,9 +16550,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -16391,6 +16595,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R1",
           "source": "generated"
+        },
+        {
+          "file": "tests/07-csv.spec.ts",
+          "name": "O-DATA-04.R1 · التصدير بينزل ملف سليم: BOM وهيدر عربي ومفيش خلية تتنفذ كمعادلة",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -18216,9 +18427,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18261,6 +18472,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R3",
           "source": "generated"
+        },
+        {
+          "file": "tests/43-free.spec.ts",
+          "name": "O-FREE-01.R3 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -18271,9 +18489,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18316,6 +18534,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R2",
           "source": "generated"
+        },
+        {
+          "file": "tests/43-free.spec.ts",
+          "name": "O-FREE-02.R2 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -18491,9 +18716,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18536,6 +18761,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R3",
           "source": "generated"
+        },
+        {
+          "file": "tests/43-free.spec.ts",
+          "name": "O-FREE-03.R3 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -18663,9 +18895,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18708,6 +18940,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R2",
           "source": "generated"
+        },
+        {
+          "file": "tests/43-free.spec.ts",
+          "name": "O-FREE-05.R2 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -19989,11 +20228,19 @@
       "module": "H6",
       "area": "O-DATA",
       "inJson": true,
-      "inSuite": false,
-      "status": "none",
-      "state": "no-hook",
+      "inSuite": true,
+      "status": "covered",
+      "state": "covered",
       "reason": null,
-      "cases": []
+      "cases": [
+        {
+          "file": "req/p12-data-table.spec.ts",
+          "name": "O-DATA-07.R1 · صف البحث ظاهر على طول، والرقم بينضيق بالبحث، والمصطلح الجاي من البحث العام بيبان في الخانة",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        }
+      ]
     },
     {
       "id": "S-PIPE-02.R2",
@@ -20001,11 +20248,19 @@
       "module": "H1",
       "area": "S-PIPE",
       "inJson": true,
-      "inSuite": false,
-      "status": "none",
-      "state": "no-hook",
+      "inSuite": true,
+      "status": "covered",
+      "state": "covered",
       "reason": null,
-      "cases": []
+      "cases": [
+        {
+          "file": "req/p2-pool-batch.spec.ts",
+          "name": "S-PIPE-02.R2 · السحبة اللي ليدزها اتحركوا مش «فاضية»، والرقم بيعد ليدز السحبة مش اللي مستني",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        }
+      ]
     },
     {
       "id": "S-PIPE-15.R4",
@@ -20013,11 +20268,19 @@
       "module": "H1",
       "area": "S-PIPE",
       "inJson": true,
-      "inSuite": false,
-      "status": "none",
-      "state": "no-hook",
+      "inSuite": true,
+      "status": "covered",
+      "state": "covered",
       "reason": null,
-      "cases": []
+      "cases": [
+        {
+          "file": "req/p6-pool-tabs.spec.ts",
+          "name": "S-PIPE-15.R4 · حفظة من غير أي تغيير ما بتكتبش محاولة ولا بتغيّر نتيجة ولا بترجّع الليد",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        }
+      ]
     }
   ],
   "cases": [
@@ -32934,6 +33197,12 @@
       "skip": null
     },
     {
+      "file": "req/p12-data-table.spec.ts",
+      "name": "O-DATA-07.R1 · صف البحث ظاهر على طول، والرقم بينضيق بالبحث، والمصطلح الجاي من البحث العام بيبان في الخانة",
+      "requirement": "O-DATA-07.R1",
+      "skip": null
+    },
+    {
       "file": "req/p2-pool-batch.spec.ts",
       "name": "S-PIPE-05.R1-a · a blocked lead carries the DND chip with its reason in the row",
       "requirement": "S-PIPE-05.R1",
@@ -32955,6 +33224,12 @@
       "file": "req/p2-pool-batch.spec.ts",
       "name": "S-PIPE-07.R1-a · search narrows the list to the rows carrying the fragment, and the count agrees",
       "requirement": "S-PIPE-07.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p2-pool-batch.spec.ts",
+      "name": "S-PIPE-02.R2 · السحبة اللي ليدزها اتحركوا مش «فاضية»، والرقم بيعد ليدز السحبة مش اللي مستني",
+      "requirement": "S-PIPE-02.R2",
       "skip": null
     },
     {
@@ -33072,6 +33347,12 @@
       "skip": null
     },
     {
+      "file": "req/p6-pool-tabs.spec.ts",
+      "name": "S-PIPE-15.R4 · حفظة من غير أي تغيير ما بتكتبش محاولة ولا بتغيّر نتيجة ولا بترجّع الليد",
+      "requirement": "S-PIPE-15.R4",
+      "skip": null
+    },
+    {
       "file": "req/p7-manager-screens.spec.ts",
       "name": "O-PIPE-01.R1-a · a manager\\'s batch screen lists the sellers\\' batches with size, leads, left and state",
       "requirement": "O-PIPE-01.R1",
@@ -33139,152 +33420,152 @@
     },
     {
       "file": "req/stress.spec.ts",
-      "name": "O-PERF-01-a · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G",
-      "requirement": null,
+      "name": "O-PERF-01.R1 · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G",
+      "requirement": "O-PERF-01.R1",
+      "skip": "marked fixme: not written"
+    },
+    {
+      "file": "tests/00-smoke.spec.ts",
+      "name": "A-AUTH-01.R1 · صفحة الدخول بتفتح وباين فيها اسم المستخدم والباسورد",
+      "requirement": "A-AUTH-01.R1",
       "skip": null
     },
     {
       "file": "tests/00-smoke.spec.ts",
-      "name": "صفحة الدخول بتفتح وباين فيها اسم المستخدم والباسورد",
-      "requirement": null,
-      "skip": null
-    },
-    {
-      "file": "tests/00-smoke.spec.ts",
-      "name": "باسورد غلط بيترفض والرسالة بتظهر",
-      "requirement": null,
+      "name": "A-AUTH-02.R1 · باسورد غلط بيترفض والرسالة بتظهر",
+      "requirement": "A-AUTH-02.R1",
       "skip": null
     },
     {
       "file": "tests/01-auth.spec.ts",
-      "name": "السيلز بيدخل ويشوف شغله وبعدين يخرج",
-      "requirement": null,
+      "name": "A-AUTH-01.R1 · السيلز بيدخل ويشوف شغله وبعدين يخرج",
+      "requirement": "A-AUTH-01.R1",
       "skip": null
     },
     {
       "file": "tests/01-auth.spec.ts",
-      "name": "الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل",
-      "requirement": null,
+      "name": "A-AUTH-04.R1 · الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل",
+      "requirement": "A-AUTH-04.R1",
       "skip": null
     },
     {
       "file": "tests/02-results.spec.ts",
-      "name": "نتيجة ",
-      "requirement": null,
+      "name": "A-UI-03.R2 · نتيجة ",
+      "requirement": "A-UI-03.R2",
       "skip": null
     },
     {
       "file": "tests/02-results.spec.ts",
-      "name": "نتيجة ",
-      "requirement": null,
+      "name": "A-UI-03.R2 · نتيجة ",
+      "requirement": "A-UI-03.R2",
       "skip": null
     },
     {
       "file": "tests/02-results.spec.ts",
-      "name": "فولو من غير معاد مكالمة مايتحفظش",
-      "requirement": null,
+      "name": "S-LEAD-04.R2 · فولو من غير معاد مكالمة مايتحفظش",
+      "requirement": "S-LEAD-04.R2",
       "skip": null
     },
     {
       "file": "tests/02-results.spec.ts",
-      "name": "ميتنج من غير معاد اجتماع مايتحفظش",
-      "requirement": null,
+      "name": "S-LEAD-05.R4 · ميتنج من غير معاد اجتماع مايتحفظش",
+      "requirement": "S-LEAD-05.R4",
       "skip": null
     },
     {
       "file": "tests/02-results.spec.ts",
-      "name": "حفظ نتيجة عادية بيتم وبيرجّع توست اتسجل",
-      "requirement": null,
+      "name": "S-LEAD-10.R2 · حفظ نتيجة عادية بيتم وبيرجّع توست اتسجل",
+      "requirement": "S-LEAD-10.R2",
       "skip": null
     },
     {
       "file": "tests/03-batch.spec.ts",
-      "name": "سحب سحبة بينزّل ليدز على الشاشة",
-      "requirement": null,
+      "name": "S-PIPE-01.R5 · سحب سحبة بينزّل ليدز على الشاشة",
+      "requirement": "S-PIPE-01.R5",
       "skip": null
     },
     {
       "file": "tests/03-batch.spec.ts",
-      "name": "السيلز يضيف عميل ويلاقيه في اللستة على طول ويسجّل عليه",
-      "requirement": null,
+      "name": "S-PIPE-14.R4 · السيلز يضيف عميل ويلاقيه في اللستة على طول ويسجّل عليه",
+      "requirement": "S-PIPE-14.R4",
       "skip": null
     },
     {
       "file": "tests/03-batch.spec.ts",
-      "name": "الباتش المفتوح بيوريّ عدد الليدز وزر القفل",
-      "requirement": null,
+      "name": "S-PIPE-02.R1 · الباتش المفتوح بيوريّ عدد الليدز وزر القفل",
+      "requirement": "S-PIPE-02.R1",
       "skip": null
     },
     {
       "file": "tests/04-dnc.spec.ts",
-      "name": "حط Do Not Call على ليد وشيله تاني",
-      "requirement": null,
+      "name": "S-LEAD-14.R1 · حط Do Not Call على ليد وشيله تاني",
+      "requirement": "S-LEAD-14.R1",
       "skip": null
     },
     {
       "file": "tests/05-tabs.spec.ts",
-      "name": "تاب الفولو بيفتح من غير أخطاء",
-      "requirement": null,
+      "name": "S-PIPE-11.R2 · تاب الفولو بيفتح من غير أخطاء",
+      "requirement": "S-PIPE-11.R2",
       "skip": null
     },
     {
       "file": "tests/05-tabs.spec.ts",
-      "name": "تاب الميتنج بيفتح من غير أخطاء",
-      "requirement": null,
+      "name": "S-PIPE-12.R1 · تاب الميتنج بيفتح من غير أخطاء",
+      "requirement": "S-PIPE-12.R1",
       "skip": null
     },
     {
       "file": "tests/05-tabs.spec.ts",
-      "name": "تاب الاهتمام المستقبلي بيفتح من غير أخطاء",
-      "requirement": null,
+      "name": "S-PIPE-10.R1 · تاب الاهتمام المستقبلي بيفتح من غير أخطاء",
+      "requirement": "S-PIPE-10.R1",
       "skip": null
     },
     {
       "file": "tests/06-calendar.spec.ts",
-      "name": "صف ميعاد في الكالندر بيفتح الليد",
-      "requirement": null,
+      "name": "S-CAL-03.R1 · صف ميعاد في الكالندر بيفتح الليد",
+      "requirement": "S-CAL-03.R1",
       "skip": null
     },
     {
       "file": "tests/07-csv.spec.ts",
-      "name": "التصدير بينزل ملف سليم: BOM وهيدر عربي ومفيش خلية تتنفذ كمعادلة",
-      "requirement": null,
+      "name": "O-DATA-04.R1 · التصدير بينزل ملف سليم: BOM وهيدر عربي ومفيش خلية تتنفذ كمعادلة",
+      "requirement": "O-DATA-04.R1",
       "skip": null
     },
     {
       "file": "tests/08-language.spec.ts",
-      "name": "شاشة الدخول — ",
-      "requirement": null,
+      "name": "A-SHELL-04.R1 · شاشة الدخول — ",
+      "requirement": "A-SHELL-04.R1",
       "skip": null
     },
     {
       "file": "tests/08-language.spec.ts",
-      "name": "تابات البايبلاين — ",
-      "requirement": null,
+      "name": "A-SHELL-04.R1 · تابات البايبلاين — ",
+      "requirement": "A-SHELL-04.R1",
       "skip": null
     },
     {
       "file": "tests/08-language.spec.ts",
-      "name": "بانل الليد — ",
-      "requirement": null,
+      "name": "A-SHELL-04.R1 · بانل الليد — ",
+      "requirement": "A-SHELL-04.R1",
       "skip": null
     },
     {
       "file": "tests/08-language.spec.ts",
-      "name": "الكالندر والإشعارات والأدوات — ",
-      "requirement": null,
+      "name": "A-SHELL-04.R1 · الكالندر والإشعارات والأدوات — ",
+      "requirement": "A-SHELL-04.R1",
       "skip": null
     },
     {
       "file": "tests/08-language.spec.ts",
-      "name": "إضافة عميل — ",
-      "requirement": null,
+      "name": "A-SHELL-04.R1 · إضافة عميل — ",
+      "requirement": "A-SHELL-04.R1",
       "skip": null
     },
     {
       "file": "tests/09-hos.spec.ts",
-      "name": "شاشته: كل البيانات، ومن غير شاشات المالك",
-      "requirement": null,
+      "name": "A-AUTH-06.R1 · شاشته: كل البيانات، ومن غير شاشات المالك",
+      "requirement": "A-AUTH-06.R1",
       "skip": null
     },
     {
@@ -33301,14 +33582,14 @@
     },
     {
       "file": "tests/09-hos.spec.ts",
-      "name": "اللغة على شاشته — ",
-      "requirement": null,
+      "name": "A-SHELL-05.R1 · اللغة على شاشته — ",
+      "requirement": "A-SHELL-05.R1",
       "skip": null
     },
     {
       "file": "tests/10-undo.spec.ts",
-      "name": "لمسة مردش بتعرض تراجع، والتراجع بيرجّع الصف ومابيسيبش مكالمة",
-      "requirement": null,
+      "name": "S-PIPE-06.R1 · لمسة مردش بتعرض تراجع، والتراجع بيرجّع الصف ومابيسيبش مكالمة",
+      "requirement": "S-PIPE-06.R1",
       "skip": null
     },
     {
@@ -33331,8 +33612,8 @@
     },
     {
       "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-15.R1 · فولو أو ميتنج أو اهتمام مستقبلي بيسيبوا الليد مع البياع",
-      "requirement": "S-PIPE-15.R1",
+      "name": "S-PIPE-15.R5 · فولو أو ميتنج أو اهتمام مستقبلي بيسيبوا الليد مع البياع",
+      "requirement": "S-PIPE-15.R5",
       "skip": null
     },
     {
@@ -33343,8 +33624,8 @@
     },
     {
       "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-18.R1 · بعد مردش الليد من غير صاحب ونتيجته جديد",
-      "requirement": "S-PIPE-18.R1",
+      "name": "S-PIPE-18.R3 · بعد مردش الليد من غير صاحب ونتيجته جديد",
+      "requirement": "S-PIPE-18.R3",
       "skip": null
     },
     {
@@ -33355,14 +33636,14 @@
     },
     {
       "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-16.R1 · البياع مالوش أي كنترول على عدد الليدز",
-      "requirement": "S-PIPE-16.R1",
+      "name": "S-PIPE-16.R4 · البياع مالوش أي كنترول على عدد الليدز",
+      "requirement": "S-PIPE-16.R4",
       "skip": null
     },
     {
       "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-16.R2 · الهيد أوف سيلز بيغيّر عدد السحبة، والرقم ده هو اللي pull_batch بيقراه",
-      "requirement": "S-PIPE-16.R2",
+      "name": "S-PIPE-16.R5 · الهيد أوف سيلز بيغيّر عدد السحبة، والرقم ده هو اللي pull_batch بيقراه",
+      "requirement": "S-PIPE-16.R5",
       "skip": null
     },
     {
@@ -33373,8 +33654,8 @@
     },
     {
       "file": "tests/14-batch-tab.spec.ts",
-      "name": "S-PIPE-04.R1 · الباتش بيعرض ليدز البياع اللي لسه من غير نتيجة، ومش اللي مشيت لحالها",
-      "requirement": "S-PIPE-04.R1",
+      "name": "S-PIPE-04.R3 · الباتش بيعرض ليدز البياع اللي لسه من غير نتيجة، ومش اللي مشيت لحالها",
+      "requirement": "S-PIPE-04.R3",
       "skip": null
     },
     {
@@ -33409,20 +33690,20 @@
     },
     {
       "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-01.R1 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف",
-      "requirement": "O-FREE-01.R1",
+      "name": "O-FREE-01.R3 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف",
+      "requirement": "O-FREE-01.R3",
       "skip": null
     },
     {
       "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-02.R1 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة",
-      "requirement": "O-FREE-02.R1",
+      "name": "O-FREE-02.R2 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة",
+      "requirement": "O-FREE-02.R2",
       "skip": null
     },
     {
       "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-03.R1 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره",
-      "requirement": "O-FREE-03.R1",
+      "name": "O-FREE-03.R3 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره",
+      "requirement": "O-FREE-03.R3",
       "skip": null
     },
     {
@@ -33433,8 +33714,8 @@
     },
     {
       "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-05.R1 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع",
-      "requirement": "O-FREE-05.R1",
+      "name": "O-FREE-05.R2 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع",
+      "requirement": "O-FREE-05.R2",
       "skip": null
     },
     {
@@ -33451,14 +33732,14 @@
     },
     {
       "file": "tests/43-free.spec.ts",
-      "name": "S-DEAL-01.R2 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل",
-      "requirement": "S-DEAL-01.R2",
+      "name": "S-DEAL-01.R4 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل",
+      "requirement": "S-DEAL-01.R4",
       "skip": null
     },
     {
       "file": "tests/43-free.spec.ts",
-      "name": "S-DEAL-02.R1 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش",
-      "requirement": "S-DEAL-02.R1",
+      "name": "S-DEAL-02.R4 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش",
+      "requirement": "S-DEAL-02.R4",
       "skip": null
     },
     {
@@ -33468,203 +33749,34 @@
       "skip": null
     }
   ],
-  "orphans": [
+  "orphans": [],
+  "harness": [
     {
-      "file": "req/stress.spec.ts",
-      "name": "O-PERF-01-a · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G"
-    },
-    {
-      "file": "tests/00-smoke.spec.ts",
-      "name": "صفحة الدخول بتفتح وباين فيها اسم المستخدم والباسورد"
-    },
-    {
-      "file": "tests/00-smoke.spec.ts",
-      "name": "باسورد غلط بيترفض والرسالة بتظهر"
-    },
-    {
-      "file": "tests/01-auth.spec.ts",
-      "name": "السيلز بيدخل ويشوف شغله وبعدين يخرج"
-    },
-    {
-      "file": "tests/01-auth.spec.ts",
-      "name": "الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل"
-    },
-    {
-      "file": "tests/02-results.spec.ts",
-      "name": "نتيجة "
-    },
-    {
-      "file": "tests/02-results.spec.ts",
-      "name": "نتيجة "
-    },
-    {
-      "file": "tests/02-results.spec.ts",
-      "name": "فولو من غير معاد مكالمة مايتحفظش"
-    },
-    {
-      "file": "tests/02-results.spec.ts",
-      "name": "ميتنج من غير معاد اجتماع مايتحفظش"
-    },
-    {
-      "file": "tests/02-results.spec.ts",
-      "name": "حفظ نتيجة عادية بيتم وبيرجّع توست اتسجل"
-    },
-    {
-      "file": "tests/03-batch.spec.ts",
-      "name": "سحب سحبة بينزّل ليدز على الشاشة"
-    },
-    {
-      "file": "tests/03-batch.spec.ts",
-      "name": "السيلز يضيف عميل ويلاقيه في اللستة على طول ويسجّل عليه"
-    },
-    {
-      "file": "tests/03-batch.spec.ts",
-      "name": "الباتش المفتوح بيوريّ عدد الليدز وزر القفل"
-    },
-    {
-      "file": "tests/04-dnc.spec.ts",
-      "name": "حط Do Not Call على ليد وشيله تاني"
-    },
-    {
-      "file": "tests/05-tabs.spec.ts",
-      "name": "تاب الفولو بيفتح من غير أخطاء"
-    },
-    {
-      "file": "tests/05-tabs.spec.ts",
-      "name": "تاب الميتنج بيفتح من غير أخطاء"
-    },
-    {
-      "file": "tests/05-tabs.spec.ts",
-      "name": "تاب الاهتمام المستقبلي بيفتح من غير أخطاء"
-    },
-    {
-      "file": "tests/06-calendar.spec.ts",
-      "name": "صف ميعاد في الكالندر بيفتح الليد"
-    },
-    {
-      "file": "tests/07-csv.spec.ts",
-      "name": "التصدير بينزل ملف سليم: BOM وهيدر عربي ومفيش خلية تتنفذ كمعادلة"
-    },
-    {
-      "file": "tests/08-language.spec.ts",
-      "name": "شاشة الدخول — "
-    },
-    {
-      "file": "tests/08-language.spec.ts",
-      "name": "تابات البايبلاين — "
-    },
-    {
-      "file": "tests/08-language.spec.ts",
-      "name": "بانل الليد — "
-    },
-    {
-      "file": "tests/08-language.spec.ts",
-      "name": "الكالندر والإشعارات والأدوات — "
-    },
-    {
-      "file": "tests/08-language.spec.ts",
-      "name": "إضافة عميل — "
+      "file": "tests/09-hos.spec.ts",
+      "name": "البيانات و KPI بيشوفوا كل السيلز",
+      "why": "Asserts that the data table and the KPI screen render for a head of sales: rows above zero on the data table and a KPI body carrying text. The row count is whatever the account happens to hold, so the case does not check the company-wide read the permission matrix gives that role (A-AUTH-08.R2), and no requirement states the screen-level condition the case actually asserts."
     },
     {
       "file": "tests/09-hos.spec.ts",
-      "name": "شاشته: كل البيانات، ومن غير شاشات المالك"
-    },
-    {
-      "file": "tests/09-hos.spec.ts",
-      "name": "البيانات و KPI بيشوفوا كل السيلز"
-    },
-    {
-      "file": "tests/09-hos.spec.ts",
-      "name": "من غير سحبة خاصة"
-    },
-    {
-      "file": "tests/09-hos.spec.ts",
-      "name": "اللغة على شاشته — "
-    },
-    {
-      "file": "tests/10-undo.spec.ts",
-      "name": "لمسة مردش بتعرض تراجع، والتراجع بيرجّع الصف ومابيسيبش مكالمة"
+      "name": "من غير سحبة خاصة",
+      "why": "Asserts that a head of sales has no open batch: no close control and at most one pull control. No requirement says which roles may hold a batch. The permission matrix has no batch row, and S-PIPE-01.R5 and S-PIPE-02.R1 are written for the seller, so there is nothing to point this at without inventing a rule."
     },
     {
       "file": "tests/11-budget.spec.ts",
-      "name": "كل باند فيه وحدته ومفيش باندين بيتشاركوا نفس الحد"
+      "name": "كل باند فيه وحدته ومفيش باندين بيتشاركوا نفس الحد",
+      "why": "Asserts the five budget bands and that no boundary is shared by two of them. No requirement states the band list or its boundaries: S-LEAD-11.R2 covers storing and repainting the chosen band, and the field inventory in A-UI-01.R1 names the budget band as a field of the الاهتمام box without listing its values."
     },
     {
       "file": "tests/11-budget.spec.ts",
-      "name": "نفس الباندات بالإنجليزي"
+      "name": "نفس الباندات بالإنجليزي",
+      "why": "The English half of the pair above: the same five band labels, through the dictionary. The band list itself is stated by no requirement, and the dictionary half is A-SHELL-04.R1's subject, which has its own cases in 08-language, so this case is not that requirement's either."
     },
     {
       "file": "tests/12-future-date.spec.ts",
-      "name": "اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ"
+      "name": "اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ",
+      "why": "Asserts that choosing future interest opens the when box and that its date saves. The requirement set says the opposite for this result: S-LEAD-06.R1 and the sub-feature's own done text are note-only for اهتمام مستقبلي. The app keeps the when box (app.js 2074 and 2965), so the case asserts a behaviour no requirement carries and the requirement needs the owner's ruling rather than a link from here."
     }
   ],
-  "unknown_requirement_cases": [
-    {
-      "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-15.R1 · فولو أو ميتنج أو اهتمام مستقبلي بيسيبوا الليد مع البياع",
-      "requirement": "S-PIPE-15.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-18.R1 · بعد مردش الليد من غير صاحب ونتيجته جديد",
-      "requirement": "S-PIPE-18.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-16.R1 · البياع مالوش أي كنترول على عدد الليدز",
-      "requirement": "S-PIPE-16.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/13-pipe-rules.spec.ts",
-      "name": "S-PIPE-16.R2 · الهيد أوف سيلز بيغيّر عدد السحبة، والرقم ده هو اللي pull_batch بيقراه",
-      "requirement": "S-PIPE-16.R2",
-      "retired": true
-    },
-    {
-      "file": "tests/14-batch-tab.spec.ts",
-      "name": "S-PIPE-04.R1 · الباتش بيعرض ليدز البياع اللي لسه من غير نتيجة، ومش اللي مشيت لحالها",
-      "requirement": "S-PIPE-04.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-01.R1 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف",
-      "requirement": "O-FREE-01.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-02.R1 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة",
-      "requirement": "O-FREE-02.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-03.R1 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره",
-      "requirement": "O-FREE-03.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/43-free.spec.ts",
-      "name": "O-FREE-05.R1 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع",
-      "requirement": "O-FREE-05.R1",
-      "retired": true
-    },
-    {
-      "file": "tests/43-free.spec.ts",
-      "name": "S-DEAL-01.R2 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل",
-      "requirement": "S-DEAL-01.R2",
-      "retired": true
-    },
-    {
-      "file": "tests/43-free.spec.ts",
-      "name": "S-DEAL-02.R1 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش",
-      "requirement": "S-DEAL-02.R1",
-      "retired": true
-    }
-  ],
+  "unknown_requirement_cases": [],
   "dynamic_titles": []
 }

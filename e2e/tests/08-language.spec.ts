@@ -11,14 +11,14 @@ test.describe('اللغة في كل الشاشات', () => {
   });
 
   for (const lang of LANGS) {
-    test('شاشة الدخول — ' + lang, async ({ page }) => {
+    test('A-SHELL-04.R1 · شاشة الدخول — ' + lang, async ({ page }) => {
       await setLang(page, lang);
       await page.goto('/');
       await expect(page.locator('#login-form')).toBeVisible();
       await expectLanguage(page, lang);
     });
 
-    test('تابات البايبلاين — ' + lang, async ({ page }) => {
+    test('A-SHELL-04.R1 · تابات البايبلاين — ' + lang, async ({ page }) => {
       await setLang(page, lang);
       await login(page, 'seller');
       await openRail(page, 'leads');
@@ -29,7 +29,7 @@ test.describe('اللغة في كل الشاشات', () => {
       }
     });
 
-    test('بانل الليد — ' + lang, async ({ page }) => {
+    test('A-SHELL-04.R1 · بانل الليد — ' + lang, async ({ page }) => {
       await setLang(page, lang);
       await login(page, 'seller');
       const { index } = await openLead(page);
@@ -41,7 +41,7 @@ test.describe('اللغة في كل الشاشات', () => {
       }
     });
 
-    test('الكالندر والإشعارات والأدوات — ' + lang, async ({ page }) => {
+    test('A-SHELL-04.R1 · الكالندر والإشعارات والأدوات — ' + lang, async ({ page }) => {
       await setLang(page, lang);
       await login(page, 'seller');
       await openRail(page, 'cal');
@@ -55,7 +55,7 @@ test.describe('اللغة في كل الشاشات', () => {
       await expectLanguage(page, lang);
     });
 
-    test('إضافة عميل — ' + lang, async ({ page }) => {
+    test('A-SHELL-04.R1 · إضافة عميل — ' + lang, async ({ page }) => {
       await setLang(page, lang);
       await login(page, 'seller');
       await openRail(page, 'leads');

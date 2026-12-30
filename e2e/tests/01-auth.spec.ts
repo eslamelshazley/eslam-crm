@@ -6,7 +6,7 @@ test.describe('دخول وخروج', { tag: '@regression' }, () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('السيلز بيدخل ويشوف شغله وبعدين يخرج', async ({ page }) => {
+  test('A-AUTH-01.R1 · السيلز بيدخل ويشوف شغله وبعدين يخرج', async ({ page }) => {
     await login(page, 'seller');
     await expect(page.locator('.rail')).toBeVisible();
     await expect(page.locator('#screen-login')).toBeHidden();
@@ -15,7 +15,7 @@ test.describe('دخول وخروج', { tag: '@regression' }, () => {
     await expect(page.locator('#login-form')).toBeVisible();
   });
 
-  test('الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل', async ({ page }) => {
+  test('A-AUTH-04.R1 · الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل', async ({ page }) => {
     await login(page, 'seller');
 
     /* a screen + a tab stash: switching tabs stores crmtab:<user id> */

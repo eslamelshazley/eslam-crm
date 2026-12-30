@@ -15,6 +15,9 @@
    Plus two states the page does not have and a reader needs:
      not-testable — deliberately outside this suite, with a reason written in not-testable.json;
      no-hook      — the hook table has no row for it, so nothing can be generated either.
+   And one class of case row that is not a missing link:
+     harness      — a case registered in harness-cases.json: it names no requirement because no
+                    requirement states what it asserts, and the reason is written down there.
 
    It fails loudly, with a non-zero exit, when the requirement set, the hook table or the
    case files are missing or empty. A coverage file that quietly reads zero rows is worse
@@ -183,10 +186,38 @@ for (const r of REQS) {
   });
 }
 
+/* ---------- the harness register ---------- */
+
+/* Some cases in the suite name no requirement on purpose: they prove the site is reachable, a
+   role's screens render, or a piece of UI that no requirement in the atomic set states. Those
+   are registered here by file and exact title with the reason written down, so a reader can
+   tell "this asserts nothing a requirement covers, and here is why" from "this row forgot its
+   code". A registered title that is no longer in the tree is a failure, not a silent no-op. */
+const harnessFile = path.join(E2E, 'harness-cases.json');
+const REGISTERED = [];
+if (fs.existsSync(harnessFile)) {
+  const raw = readJson(harnessFile, 'harness-cases.json');
+  const list = Array.isArray(raw) ? raw : (raw.cases || []);
+  if (!Array.isArray(list)) die('harness-cases.json: cases is not an array');
+  for (const e of list) {
+    if (!e || !e.file || !e.title) die('harness-cases.json: an entry has no file or no title');
+    if (typeof e.why !== 'string' || e.why.trim().length < 25) {
+      die('harness-cases.json: ' + e.file + ' / ' + e.title + ' has no usable reason. Say what the case asserts and why no requirement carries it.');
+    }
+    if (!cases.some((c) => c.file === e.file && c.name === e.title)) {
+      die('harness-cases.json: ' + e.file + ' has no case titled "' + e.title + '" — a registered case that is gone has to come out of the register');
+    }
+    REGISTERED.push({ file: e.file, name: e.title, why: e.why });
+  }
+}
+const harness = cases.filter((c) => REGISTERED.some((h) => h.file === c.file && h.name === c.name));
+
 /* a case naming an id that is not in the requirement set: retired (obsolete, to delete) or a
    typo. It is never coverage of a surviving requirement. */
 const unknown = cases.filter((c) => c.requirement && !REQ_IDS.has(c.requirement));
-const orphans = cases.filter((c) => !c.requirement);
+/* a case that names neither a requirement nor the harness register is the row that has to be
+   dealt with: it is either a missing link or a missing entry with its reason. */
+const orphans = cases.filter((c) => !c.requirement && !harness.includes(c));
 
 const counts = {
   reqs_total: REQS.length,
@@ -208,6 +239,7 @@ const counts = {
   cases_runnable: cases.filter((c) => c.requirement && REQ_IDS.has(c.requirement) && !c.skip).length,
   cases_skipped_at_collection: cases.filter((c) => c.requirement && REQ_IDS.has(c.requirement) && c.skip).length,
   orphan_cases: orphans.length,
+  harness_cases: harness.length,
   cases_for_unknown_requirement: unknown.length,
   cases_naming_a_retired_id: unknown.filter((c) => RETIRED.has(c.requirement)).length,
   cases_naming_no_requirement: orphans.length,
@@ -218,12 +250,13 @@ const counts = {
 
 const map = {
   generated_at: new Date().toISOString(),
-  note: 'covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.',
+  note: 'harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.',
   generator: 'scripts/coverage.mjs',
   counts,
   requirements: out,
   cases: cases.map((c) => ({ file: c.file, name: c.name, requirement: c.requirement, skip: c.skip })),
   orphans: orphans.map((c) => ({ file: c.file, name: c.name })),
+  harness: harness.map((c) => ({ file: c.file, name: c.name, why: (REGISTERED.find((h) => h.file === c.file && h.name === c.name) || {}).why })),
   unknown_requirement_cases: unknown.map((c) => ({ file: c.file, name: c.name, requirement: c.requirement, retired: RETIRED.has(c.requirement) })),
   dynamic_titles: dynamic,
 };
@@ -245,7 +278,8 @@ md.push('| not-testable, with a written reason | ' + counts.not_testable + ' |')
 md.push('\nA requirement with no hook row has nothing to generate from and no case names it, so it is counted once, under none.');
 md.push('\nCase rows: ' + counts.cases_total + ' · naming a surviving requirement ' + counts.cases_mapped +
   ' (' + counts.cases_runnable + ' runnable, ' + counts.cases_skipped_at_collection + ' skipped at collection) · naming a retired id ' +
-  counts.cases_naming_a_retired_id + ' · naming none ' + counts.cases_naming_no_requirement + '.\n');
+  counts.cases_naming_a_retired_id + ' · naming no requirement ' + counts.cases_naming_no_requirement +
+  ' (' + counts.harness_cases + ' harness, registered with a reason, ' + counts.orphan_cases + ' unregistered).\n');
 md.push('## Blocked, by the reason the case records\n');
 md.push('| reason | requirements |\n| --- | --- |');
 for (const b of counts.blocked_by_reason) md.push('| ' + b.reason + ' | ' + b.requirements + ' |');
@@ -266,6 +300,14 @@ for (const r of out) {
 if (counts.suite_only_ids.length) {
   md.push('\n## Case files naming an id that is not a surviving requirement\n');
   for (const id of counts.suite_only_ids) md.push('- ' + id + (RETIRED.has(id) ? ' (retired: the case is obsolete and should be deleted)' : ' (unknown id)'));
+}
+if (harness.length) {
+  md.push('\n## Harness and setup cases, with the reason each is not a requirement case\n');
+  md.push('| file | case | why it names no requirement |\n| --- | --- | --- |');
+  for (const h of harness) {
+    const why = (REGISTERED.find((r) => r.file === h.file && r.name === h.name) || {}).why || '';
+    md.push('| ' + h.file + ' | ' + String(h.name).replace(/\|/g, '/') + ' | ' + String(why).replace(/\|/g, '/') + ' |');
+  }
 }
 if (dynamic.length) {
   md.push('\n## Titles this reader cannot resolve\n');
@@ -292,7 +334,7 @@ if (CHECK) {
     (counts.covered + counts.blocked + counts.not_testable + counts.none) + ')');
   console.log('coverage: ' + counts.cases_total + ' case rows · ' + counts.cases_mapped + ' name a surviving requirement (' +
     counts.cases_runnable + ' runnable) · ' + counts.cases_naming_a_retired_id + ' name a retired id · ' +
-    counts.cases_naming_no_requirement + ' name none');
+    counts.cases_naming_no_requirement + ' name no requirement (' + counts.harness_cases + ' harness, ' + counts.orphan_cases + ' unregistered)');
   for (const b of counts.blocked_by_reason) console.log('  ' + String(b.requirements).padStart(4) + '  ' + b.reason);
   console.log('coverage: wrote test_map.json, coverage.md, coverage/coverage.json');
 }

@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '../fixtures';
-import { hasSeed, loginAsSeed, openRail, openSubTab, pickResult, field, clickSave } from '../helpers';
-import { seed, reset, rows, row } from '../hooks';
+import { hasSeed, loginAsSeed, openRail, openSubTab, pickResult, saveResult, expectToast, field, clickSave } from '../helpers';
+import { seed, reset, rows, row, scalar } from '../hooks';
 
-/* The pool, the batch and the rows inside them (S-PIPE-05, 06, 07).
+/* The pool, the batch and the rows inside them (S-PIPE-02, 05, 06, 07).
    Everything is seeded on the QA account and read back from the tables through the test
    hooks, so a case never depends on what the live pool happens to hold and never draws real
    leads out of it. */
@@ -24,6 +24,20 @@ async function batchWithRows(page: Page): Promise<{ batchId: string; leadIds: st
   const leadIds = await page.evaluate(() => Array.from(document.querySelectorAll('.lrow[data-row]'))
     .map((r) => (r as HTMLElement).dataset.lead || ''));
   return { batchId: s.batch_id, leadIds };
+}
+
+/** Opens one row of the batch tab and saves a result on it, then comes back to the tab. */
+async function saveOnBatchRow(page: Page, leadId: string, status: string): Promise<void> {
+  await openRail(page, 'leads');
+  await openSubTab(page, 'batch');
+  const rowEl = page.locator('.lrow[data-lead="' + leadId + '"]').first();
+  await expect(rowEl, 'the lead is on the batch tab').toBeVisible({ timeout: 20_000 });
+  const index = ((await rowEl.getAttribute('data-det')) || '').replace('det-', '');
+  await rowEl.locator('.lname[data-open]').first().click();
+  await expect(page.locator('#det-' + index)).toBeVisible();
+  if (status === 'interested') await saveResult(page, index, { status, callback: new Date(Date.now() + 3600_000) });
+  else await saveResult(page, index, { status });
+  await expectToast(page, 'اتسجل');
 }
 
 test.describe('S-PIPE · The pool, the batch and the rows', () => {
@@ -148,5 +162,41 @@ test.describe('S-PIPE · The pool, the batch and the rows', () => {
     }
     await expect(page.locator('#lead-search-count'), 'the count matches what is on screen')
       .toHaveText(new RegExp('^' + shown.length + ' من ' + total + '$'));
+  });
+
+  test('S-PIPE-02.R2 · السحبة اللي ليدزها اتحركوا مش «فاضية»، والرقم بيعد ليدز السحبة مش اللي مستني', async ({ page }) => {
+    test.skip(!hasSeed(), NO_SEED);
+    await loginAsSeed(page);
+    const { batchId, leadIds } = await batchWithRows(page);
+    const links = leadIds.length;
+    expect(links, 'the batch has at least two leads to work').toBeGreaterThanOrEqual(2);
+    const figure = page.locator('[data-t="batch-count"]');
+    await expect(figure, 'the header figure counts the batch own leads').toHaveText(String(links), { timeout: 20_000 });
+
+    /* one lead moves on: it leaves the list, and the figure still counts it */
+    await saveOnBatchRow(page, leadIds[0], 'interested');
+    await openRail(page, 'leads');
+    await openSubTab(page, 'batch');
+    await expect(figure, 'the figure counts the batch, not only the leads still waiting')
+      .toHaveText(String(links), { timeout: 20_000 });
+    expect(await page.locator('.lrow[data-lead]').count(), 'the lead that moved on is no longer listed')
+      .toBe(links - 1);
+
+    /* the rest move on too: the tab says so and names how many, instead of «فاضية» */
+    for (const id of leadIds.slice(1)) await saveOnBatchRow(page, id, 'interested');
+    await openRail(page, 'leads');
+    await openSubTab(page, 'batch');
+
+    const card = page.locator('[data-testid="batch-moved-on"]');
+    await expect(card, 'the tab says the batch moved on rather than empty').toBeVisible({ timeout: 20_000 });
+    await expect(card, 'and says no lead is waiting').toContainText('مفيش ليد مستني');
+    await expect(card, 'and names how many moved').toContainText(String(links));
+    await expect(page.locator('#seller'), 'the empty-batch card is not painted').not.toContainText('السحبة فاضية');
+    await expect(page.locator('#close'), 'the batch can still be closed from here').toBeVisible();
+
+    /* read back: the batch is still open and still holds its own leads */
+    expect(Number(await scalar(page, 'batch_count')), 'the batch still holds its own leads').toBe(links);
+    const batch = await row(page, 'batches', batchId);
+    expect(batch.status, 'and it is still open').toBe('open');
   });
 });

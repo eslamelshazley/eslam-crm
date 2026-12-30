@@ -2226,10 +2226,17 @@ revoke execute on function public.crm_kpi_mix(date, date, text, uuid) from publi
 -- crm_overview(p_scope text default 'company', p_id uuid default null)
 -- LLD-068's table row; O-OVER-01.R1, O-OVER-01.R2, O-OVER-01.R4
 --
--- The four figures O-OVER-01.R1 names, each on its own definition and all for the
--- same week: the pool count, this week's calls (M1), the qualified count (M4) and this
--- week's meetings (M5). The week is the 168 hours before now, the window O-KPI-01.R1
--- fixes for a 7-day range. Then the pool block and the five newest leads.
+-- The payload is the shape the owner overview screen reads, field for field, because
+-- that screen is the only reader: crm-admin.js drawOverview reads F.pool, F.calls,
+-- F.qualified, F.meetings, F.openBatches, F.owned, F.newest, F.rollup, F.teams,
+-- F.poolWait and F.exceptions, and its own local fallback (LOCAL.overview) builds
+-- exactly that. The first version of this function returned figures/pool/newest only,
+-- so F.poolWait was undefined and the screen threw on the first tile it drew.
+--
+-- The four figures keep the definitions O-OVER-01.R1 gives them: the pool count, this
+-- week's calls, the qualified count and this week's meetings, the week being the 168
+-- hours before now. rollup and teams are the same figures cut by seller and by team,
+-- and exceptions carries the four cards the screen draws.
 -- ============================================================================
 
 create or replace function public.crm_overview(
@@ -2245,7 +2252,13 @@ declare
   v_from timestamptz := now() - interval '168 hours';
   v_to timestamptz := now();
   v_people uuid[];
+  v_company boolean := false;
   v_newest jsonb;
+  v_rollup jsonb;
+  v_teams jsonb;
+  v_late jsonb;
+  v_silent jsonb;
+  v_lock integer;
 begin
   if v_me is null then
     raise exception 'refused:%', 'not_yours' using errcode = 'P0001';
@@ -2255,6 +2268,7 @@ begin
     if not public.is_company_wide() then
       raise exception 'refused:%', 'not_yours' using errcode = 'P0001';
     end if;
+    v_company := true;
     select array_agg(p.id) into v_people from public.profiles p
      where p.role_code = 'seller' and (p_id is null or p.id = p_id);
   elsif p_scope = 'team' then
@@ -2271,10 +2285,14 @@ begin
     raise exception 'refused:%', 'not_yours' using errcode = 'P0001';
   end if;
 
-  select coalesce(jsonb_agg(row_to_json(t) order by t.entered_at desc), '[]'::jsonb)
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'lead_id', t.id, 'full_name', t.full_name, 'phone_e164', t.phone_e164,
+           'project', t.project, 'owner_id', t.owner_id,
+           'pool_flag', t.pool_flag, 'entered_at', t.entered_at,
+           'status_code', t.status_code) order by t.entered_at desc), '[]'::jsonb)
     into v_newest
     from (
-      select l.id as lead_id, l.full_name, l.phone_e164, l.project, l.owner_id,
+      select l.id, l.full_name, l.phone_e164, l.project, l.owner_id, l.pool_flag,
              l.entered_at, coalesce(s.status_code, 'new') as status_code
         from public.leads l
         left join public.lead_state s on s.lead_id = l.id
@@ -2283,33 +2301,124 @@ begin
        limit 5
     ) t;
 
+  -- rollup: one row per seller who called this week, [name, calls, distinct leads,
+  -- answered], ordered by calls, which is how the screen sorts and draws it.
+  select coalesce(jsonb_agg(jsonb_build_array(t.full_name, t.calls, t.leads, t.answered)
+                            order by t.calls desc), '[]'::jsonb)
+    into v_rollup
+    from (
+      select p.full_name,
+             count(*) as calls,
+             count(distinct a.lead_id) as leads,
+             count(distinct case when a.outcome is not null and a.outcome <> 'no_answer'
+                                 then a.lead_id end) as answered
+        from public.attempts a
+        join public.profiles p on p.id = a.seller_id
+       where a.attempted_at >= v_from and a.attempted_at < v_to
+         and a.voided_at is null
+         and (v_people is null or a.seller_id = any (v_people))
+       group by p.full_name
+    ) t;
+
+  -- teams: the company view only, [team lead name, leads, calls], with the leads that
+  -- belong to nobody shown as the pool.
+  if v_company then
+    select coalesce(jsonb_agg(jsonb_build_array(t.name, t.leads, t.calls) order by t.leads desc), '[]'::jsonb)
+      into v_teams
+      from (
+        select coalesce(tl.full_name, 'البول العام') as name,
+               count(distinct l.id) as leads,
+               (select count(*) from public.attempts a2
+                  join public.profiles p2 on p2.id = a2.seller_id
+                 where a2.attempted_at >= v_from and a2.attempted_at < v_to
+                   and a2.voided_at is null
+                   and coalesce(p2.team_lead_id, p2.id) is not distinct from tl.id) as calls
+          from public.leads l
+          left join public.profiles sp on sp.id = l.owner_id
+          left join public.profiles tl on tl.id = coalesce(sp.team_lead_id, sp.id)
+         where l.owner_id is not null
+         group by tl.id, tl.full_name
+      ) t;
+  else
+    v_teams := '[]'::jsonb;
+  end if;
+
+  -- exceptions.late: the follow-ups whose callback time has passed, [lead, seller, at].
+  select coalesce(jsonb_agg(jsonb_build_array(t.full_name, t.seller_name, t.callback_at)
+                            order by t.callback_at), '[]'::jsonb)
+    into v_late
+    from (
+      select l.full_name, coalesce(p.full_name, '—') as seller_name, s.callback_at
+        from public.lead_state s
+        join public.leads l on l.id = s.lead_id
+        left join public.profiles p on p.id = l.owner_id
+       where s.callback_at is not null and s.callback_at < now()
+         and (v_people is null or l.owner_id = any (v_people))
+       order by s.callback_at
+       limit 200
+    ) t;
+
+  -- exceptions.silent: active sellers in scope with no call today, by name.
+  select coalesce(jsonb_agg(p.full_name order by p.full_name), '[]'::jsonb)
+    into v_silent
+    from public.profiles p
+   where p.role_code = 'seller'
+     and p.active
+     and p.deleted_at is null
+     and (v_people is null or p.id = any (v_people))
+     and not exists (select 1 from public.attempts a
+                      where a.seller_id = p.id
+                        and a.attempted_at >= date_trunc('day', now())
+                        and a.voided_at is null);
+
+  select coalesce(s.lock_hours, 48) into v_lock from public.settings s where s.id = 1;
+
   return jsonb_build_object(
-    'figures', jsonb_build_object(
-      'pool', (select count(*) from public.leads l
-                where l.owner_id is null and coalesce(l.is_dnc, false) = false),
-      'calls', (select count(*) from public.attempts a
-                 where a.attempted_at >= v_from and a.attempted_at < v_to
-                   and a.voided_at is null
-                   and (v_people is null or a.seller_id = any (v_people))),
-      'qualified', (select count(distinct a.lead_id) from public.attempts a
-                     where a.attempted_at >= v_from and a.attempted_at < v_to
-                       and a.voided_at is null
-                       and a.outcome in ('interested', 'meeting_set', 'future_potential')
-                       and (v_people is null or a.seller_id = any (v_people))),
-      'meetings', (select count(*) from public.meetings m
-                    where m.scheduled_at >= v_from and m.scheduled_at < v_to
-                      and (v_people is null or m.seller_id = any (v_people)))),
-    'pool', jsonb_build_object(
-      'size', (select count(*) from public.leads l
-                where l.owner_id is null and coalesce(l.is_dnc, false) = false),
-      'cooling', (select count(*) from public.leads l
-                   where l.owner_id is null and l.pool_clock_at > now()),
-      'never_pulled', (select count(*) from public.leads l
-                        where l.owner_id is null and coalesce(l.pull_count, 0) = 0),
-      'never_called', (select count(*) from public.leads l
-                        where l.owner_id is null
-                          and not exists (select 1 from public.attempts a where a.lead_id = l.id))),
-    'newest', v_newest);
+    'pool', (select count(*) from public.leads l
+              where l.owner_id is null and coalesce(l.is_dnc, false) = false),
+    'calls', (select count(*) from public.attempts a
+               where a.attempted_at >= v_from and a.attempted_at < v_to
+                 and a.voided_at is null
+                 and (v_people is null or a.seller_id = any (v_people))),
+    'qualified', (select count(distinct a.lead_id) from public.attempts a
+                   where a.attempted_at >= v_from and a.attempted_at < v_to
+                     and a.voided_at is null
+                     and a.outcome in ('interested', 'meeting_set', 'future_potential')
+                     and (v_people is null or a.seller_id = any (v_people))),
+    'meetings', (select count(*) from public.meetings m
+                  where m.scheduled_at >= v_from and m.scheduled_at < v_to
+                    and (v_people is null or m.seller_id = any (v_people))),
+    'openBatches', (select count(*) from public.batches b
+                     where b.closed_at is null
+                       and (v_people is null or b.seller_id = any (v_people))),
+    'owned', (select count(*) from public.leads l
+               where l.owner_id is not null
+                 and (v_people is null or l.owner_id = any (v_people))),
+    'newest', v_newest,
+    'rollup', v_rollup,
+    'teams', v_teams,
+    'poolWait', jsonb_build_object(
+      'count', (select count(*) from public.leads l
+                 where l.owner_id is null and coalesce(l.is_dnc, false) = false),
+      'oldest', (select coalesce(round(max(extract(epoch from (now() - coalesce(l.pool_entered_at, l.entered_at))) / 86400)::numeric, 1), 0)
+                   from public.leads l
+                  where l.owner_id is null and coalesce(l.is_dnc, false) = false),
+      'neverPulled', (select count(*) from public.leads l
+                       where l.owner_id is null and coalesce(l.pull_count, 0) = 0),
+      'neverCalled', (select count(*) from public.leads l
+                       where l.owner_id is null
+                         and not exists (select 1 from public.attempts a where a.lead_id = l.id))),
+    'exceptions', jsonb_build_object(
+      'late', v_late,
+      'silent', v_silent,
+      'pastMeetings', (select count(*) from public.meetings m
+                        where m.scheduled_at < now() and coalesce(m.held, false) = false
+                          and (v_people is null or m.seller_id = any (v_people))),
+      'longOpen', (select count(*) from public.batches b
+                    where b.closed_at is null
+                      and b.opened_at < now() - make_interval(hours => v_lock)
+                      and (v_people is null or b.seller_id = any (v_people))),
+      'lockHours', v_lock));
 end $fn$;
 
 grant execute on function public.crm_overview(text, uuid) to authenticated;
@@ -2759,6 +2868,7 @@ declare
                            else ((p_to + 1)::timestamp at time zone 'Africa/Cairo') end;
   v_limit integer := greatest(1, least(coalesce(p_limit, 200), 1000));
   v_rows jsonb;
+  v_audit jsonb;
 begin
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', t.id, 'at', t.at, 'event_type', t.event_type,
@@ -2777,7 +2887,28 @@ begin
            order by e.at desc, e.id desc
            limit v_limit) t;
 
-  return jsonb_build_object('rows', v_rows);
+  -- the audit_log side of the same lead: the account, settings and distribution rows
+  -- whose entity is this lead. The lead card draws two tables, one from each log
+  -- (crm-admin.js: rowsA from TR.audit, rowsE from TR.events), so the payload carries
+  -- both. `rows` stays as the events list because that is the shape LLD-077 names.
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', a.id, 'at', a.at, 'action', a.action, 'entity', a.entity,
+           'entity_id', a.entity_id, 'actor_id', a.actor_id, 'actor_name', a.actor_name,
+           'detail', a.detail) order by a.at desc, a.id desc), '[]'::jsonb)
+    into v_audit
+    from (select au.id, au.at, au.action, au.entity, au.entity_id, au.actor_id,
+                 au.detail, p.full_name as actor_name
+            from public.audit_log au
+            left join public.profiles p on p.id = au.actor_id
+           where au.entity = 'leads'
+             and au.entity_id = p_lead::text
+             and (p_actor is null or au.actor_id = p_actor)
+             and (v_from is null or au.at >= v_from)
+             and (v_to is null or au.at < v_to)
+           order by au.at desc, au.id desc
+           limit v_limit) a;
+
+  return jsonb_build_object('rows', v_rows, 'events', v_rows, 'audit', v_audit);
 end $fn$;
 
 grant execute on function public.crm_lead_trail(uuid, uuid, date, date, integer) to authenticated;

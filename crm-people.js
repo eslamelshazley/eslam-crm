@@ -494,7 +494,7 @@
       '</div>' +
       '<div class="row">' +
         '<div><label for="ppl-n-role">' + T('الدور') + '</label>' +
-          '<select id="ppl-n-role" data-f="role">' +
+          '<select id="ppl-n-role" data-f="role" data-testid="user-role">' +
             '<option value="seller">' + T('سيلز') + '</option>' +
             '<option value="team_lead">' + T('تيم ليدر') + '</option>' +
             '<option value="head_of_sales">' + T('هيد أوف سيلز') + '</option>' +
@@ -540,7 +540,7 @@
           ? '<button class="ghost" type="button" data-act="toggle" data-id="' + esc(u.id) + '" data-active="' + (u.active === false ? 'false' : 'true') + '">' +
             (u.active === false ? T('رجّعه') : T('وقفه')) + '</button>' : '') +
         (canEdit && u.role_code !== 'owner' && !mine && !isDeleted(u)
-          ? '<button class="ghost danger" type="button" data-act="delete" data-id="' + esc(u.id) + '">' + T('حذف الحساب') + '</button>' : '') +
+          ? '<button class="ghost danger" type="button" data-act="delete" data-id="' + esc(u.id) + '" data-testid="user-del">' + T('حذف الحساب') + '</button>' : '') +
       '</div>' +
       (canEdit ? editPanelHtml(u) : '') +
       (canEdit ? phonePanelHtml(u) : '') +
@@ -572,7 +572,7 @@
         '<div><label class="chk" style="margin-top:26px"><input type="checkbox" id="ppl-e-active-' + esc(u.id) + '"' + (u.active !== false ? ' checked' : '') + (mine ? ' disabled' : '') + '> ' + T('مفعّل') + '</label></div>' +
       '</div>' +
       '<div class="actions" style="margin-top:10px">' +
-        '<button class="primary" type="button" data-act="save" data-id="' + esc(u.id) + '">' + T('حفظ') + '</button>' +
+        '<button class="primary" type="button" data-act="save" data-id="' + esc(u.id) + '" data-testid="user-save">' + T('حفظ') + '</button>' +
         '<button class="ghost" type="button" data-act="cancel" data-id="' + esc(u.id) + '">' + T('إلغاء') + '</button>' +
       '</div>' +
     '</div>';
@@ -596,9 +596,9 @@
        phone field is optional so the password-only case still works. */
     return '<div class="uedit" id="ppl-pass-' + esc(u.id) + '" hidden>' +
       '<label for="ppl-w-' + esc(u.id) + '">' + T('باسورد جديد') + '</label>' +
-      '<input id="ppl-w-' + esc(u.id) + '" data-f="password" type="text" placeholder="6 حروف على الأقل" autocomplete="new-password">' +
+      '<input id="ppl-w-' + esc(u.id) + '" data-f="password" data-testid="user-pass" type="text" placeholder="6 حروف على الأقل" autocomplete="new-password">' +
       '<label for="ppl-rp-' + esc(u.id) + '">' + T('موبايل جديد (اختياري)') + '</label>' +
-      '<input id="ppl-rp-' + esc(u.id) + '" data-f="phone" type="tel" inputmode="tel" value="" autocapitalize="none" placeholder="' + esc(T('سيبه فاضي لو مش عايز تغيّره')) + '">' +
+      '<input id="ppl-rp-' + esc(u.id) + '" data-f="phone" data-testid="user-phone" type="tel" inputmode="tel" value="" autocapitalize="none" placeholder="' + esc(T('سيبه فاضي لو مش عايز تغيّره')) + '">' +
       '<div class="actions">' +
         '<button class="primary" type="button" data-act="save-pass" data-id="' + esc(u.id) + '">' + T('حفظ') + '</button>' +
         '<button class="ghost" type="button" data-act="cancel" data-id="' + esc(u.id) + '">' + T('إلغاء') + '</button>' +
@@ -904,7 +904,7 @@
       var warn = u.team_lead_id && (!m || m.active === false);
       var drag = isOwner() && u.role_code !== 'owner';
       return '<li>' +
-        '<div class="org-node" data-org="' + esc(u.id) + '"' + (drag ? ' draggable="true"' : '') + '>' +
+        '<div class="org-node" data-org="' + esc(u.id) + '" data-testid="org-node"' + (drag ? ' draggable="true"' : '') + '>' +
           '<b>' + esc(userLabel(u)) + '</b>' +
           '<span class="tag">' + esc(roleLabel(u.role_code)) + '</span>' +
           (u.active === false ? '<span class="tag warn">' + T('موقوف') + '</span>' : '') +

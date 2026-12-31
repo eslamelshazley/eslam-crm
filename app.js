@@ -8214,7 +8214,7 @@ async function drawRequests(which, body) {
       </div>
       ${r.status === 'pending' && r.remind_count ? `<div class="lt-meta"><span class="tag">فكّرك ${esc(r.remind_count)} مرة · ${esc(fmtDate(r.reminded_at))}</span></div>` : ''}
       ${r.status === 'pending' ? '' : `<div class="lt-meta"><span class="tag">${esc(st)}: ${esc(r.decided_by_name || '—')} · ${esc(fmtDate(r.decided_at))}</span></div>`}
-      ${canDecide && r.status === 'pending' ? `<div class="actions"><button class="primary" type="button" data-rq-ok="${r.id}">وافق</button><button class="ghost" type="button" data-rq-no="${r.id}">ارفض</button></div>` : ''}
+      ${canDecide && r.status === 'pending' ? `<div class="actions"><button class="primary" type="button" data-rq-ok="${r.id}" data-testid="req-approve">وافق</button><button class="ghost" type="button" data-rq-no="${r.id}">ارفض</button></div>` : ''}
     </li>`;
   };
 

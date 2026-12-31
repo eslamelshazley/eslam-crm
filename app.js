@@ -4001,7 +4001,11 @@ function showBlockingLeads(names, fallbackMsg) {
 
 async function closeBatch() {
   if (!sellerState.batch) return;
-  if (!confirm('تقفل السحبة؟ الليدز اللي مش متأهلة هترجع للبول.')) return;
+  /* D-CLOSE-01: the old dialog promised that unqualified leads go back to the pool, and
+     the server refuses to close over a lead that has no result at all, so the promise was
+     never the thing that happened. The dialog now says the actual rule, and the refusal
+     names how many leads are still open. */
+  if (!confirm('تقفل السحبة؟ السحبة بتتقفل لما كل ليد فيها ياخد نتيجة. لو فيه ليد لسه من غير نتيجة، هيتقالك أنهي ليدز.')) return;
   const { error } = await sb.rpc('close_batch', { p_batch: sellerState.batch.id });
   if (error) {
     /* 0174: the refusal is a code now - the Arabic sentence it used to carry is gone - and
@@ -4009,7 +4013,9 @@ async function closeBatch() {
        reading that survives, and the sentence the person sees comes from the dictionary. */
     const ref = refusalOf(error);
     const open = ref.code === 'close_open_leads';
-    const text = open ? tr('فيه ليدز لسه ماتعملتش:') : (ref.message || 'مش عارف أقفل السحبة');
+    const text = open
+      ? tr('فيه ليدز لسه ماتعملتش:') + ' (' + ((ref.names || []).length) + ')'
+      : (ref.message || 'مش عارف أقفل السحبة');
     toast(text, true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
     if (open) showBlockingLeads(ref.names, text);
     if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');

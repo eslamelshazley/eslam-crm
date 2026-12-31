@@ -76,6 +76,14 @@ update public.traceability_figures
        updated_at = now()
  where key = 'cases_linked';
 
+
+-- the live set grew by the three requirements this patch adds, so the denominator follows the set
+update public.traceability_figures
+   set value = 355,
+       note  = 'live requirements; superseded not counted - three added 2026-12-31 (A-AUTH-08.R6, S-LEAD-11.R3, A-SHELL-05.R2), each one a case that already asserted it',
+       updated_at = now()
+ where key = 'requirements_live';
+
 commit;
 
 -- ============================================================================

@@ -166,6 +166,10 @@ function presentPart(sel) {
   if ((m = sel.match(/^\[data-testid=["']?([A-Za-z0-9_-]+)["']?\]$/))) return TESTIDS.has(m[1]);
   if ((m = sel.match(/^\[id\^=["']([^"']+)["']\]$/))) {
     for (const id of IDS) if (id.startsWith(m[1])) return true;
+    /* an id the build writes from a template: id="save-${i}". The literal never appears in
+       IDS because the extraction stops at the interpolation, so a prefix selector was being
+       read as "the build has no such element" when the build writes it on every row. */
+    for (const q of ['"', "'"]) if (build.includes('id=' + q + m[1] + '${')) return true;
     return false;
   }
   if ((m = sel.match(/^\[([a-z-]+)=["']?([^"'\]]+)["']?\]$/))) {

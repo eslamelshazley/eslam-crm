@@ -376,7 +376,7 @@
           '<button type="button" class="sub-tab ' + (S.bc.mode === 'pick' ? 'on' : '') + '" data-bcmode="pick">' + T('ناس معينة') + '</button>' +
         '</div>' +
         (S.bc.mode === 'pick'
-          ? '<div class="bc-people" style="margin-top:8px">' +
+          ? '<div class="bc-people" style="margin-top:8px" data-testid="bcast-people">' +
               (recips.length
                 ? recips.map(function (p) {
                     return '<label class="chk" style="display:block;margin:4px 0"><input type="checkbox" data-bcpick="' + esc(p.id) + '"' +
@@ -428,7 +428,7 @@
           '<p class="bc-body">' + esc(b.body || '') + '</p>' +
           '<div class="row"><span class="tag">' + T('فتحها') + ' ' + seen + ' ' + T('من') + ' ' + total + '</span>' +
             '<button class="ghost small" type="button" data-bcast-readers="' + esc(b.id) + '">' + T('القراءة') + '</button></div>' +
-          '<div class="muted" id="bcr-' + esc(b.id) + '" style="font-size:13px" hidden>' +
+          '<div class="muted" id="bcr-' + esc(b.id) + '" data-testid="bcast-read" style="font-size:13px" hidden>' +
             (readers.length
               ? '<div>' + T('فتحوها') + ': ' + readers.map(function (x) { return esc(personName(x.user_id)); }).join(' · ') + '</div>'
               : '') +

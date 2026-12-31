@@ -6708,7 +6708,7 @@ function resaleUnitCard(u, ints, i, ctx) {
     u.rent_estimate ? `<span class="tag">إيجار متوقع: ${esc(fmtMoney(u.rent_estimate))}</span>` : '',
     u.delivery_date ? `<span class="tag">تسليم: ${esc(fmtDayOnly(u.delivery_date))}</span>` : '',
   ].join('');
-  return `<li class="item rl-item">
+  return `<li class="item rl-item" data-testid="unit-row">
     <div class="rl-head" data-rl-open="${u.id}">
       <b>${esc(u.title)}</b>
       ${u.code ? `<span class="tag rl-code">${esc(u.code)}</span>` : ''}
@@ -6730,7 +6730,7 @@ function resaleUnitCard(u, ints, i, ctx) {
         ${canEdit ? `<div class="ltctl">
           <div>
             <label for="rl-st-${i}">حالة الوحدة</label>
-            <select id="rl-st-${i}" data-rl-status="${u.id}">
+            <select id="rl-st-${i}" data-rl-status="${u.id}" data-testid="unit-status">
               ${RESALE_STATUS.map(([v, t]) => `<option value="${v}"${v === u.status ? ' selected' : ''}>${t}</option>`).join('')}
             </select>
           </div>
@@ -6813,7 +6813,7 @@ async function drawResale(which, body) {
       <div class="row">
         <div>
           <label for="rl-filter">اعرض</label>
-          <select id="rl-filter">
+          <select id="rl-filter" data-testid="unit-filter">
             <option value="all"${resaleState.status === 'all' ? ' selected' : ''}>كل الوحدات</option>
             ${RESALE_STATUS.map(([v, t]) => `<option value="${v}"${resaleState.status === v ? ' selected' : ''}>${t}</option>`).join('')}
           </select>
@@ -6866,7 +6866,7 @@ async function drawResale(which, body) {
       </div>
       <div class="row" id="rl-dpamt" hidden>
         <div><label for="rl-dpmin">أقل مقدم (بالجنيه)</label><input id="rl-dpmin" type="number" min="0" step="1000" placeholder="500000"></div>
-        <div><label for="rl-remain">الباقي (بالجنيه)</label><input id="rl-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده" readonly></div>
+        <div><label for="rl-remain">الباقي (بالجنيه)</label><input id="rl-remain" type="number" min="0" step="1000" placeholder="بيتحسب لوحده" readonly data-testid="unit-remaining"></div>
       </div>
       <div class="row">
         <div><label for="rl-finish">التشطيب</label>
@@ -6884,11 +6884,11 @@ async function drawResale(which, body) {
         <div><label for="rl-ophone">موبايل صاحب الوحدة</label><input id="rl-ophone" type="tel" inputmode="tel" placeholder="01..." autocapitalize="none"></div>
       </div>
       <label for="rl-photos">صور الوحدة</label>
-      <input id="rl-photos" type="file" accept="image/*" multiple>
+      <input id="rl-photos" type="file" accept="image/*" multiple data-testid="unit-photo">
       <div class="rl-photos" id="rl-thumbs">${photoStrip(resaleState.photos, true)}</div>
       <label for="rl-notes">ملاحظات</label>
       <input id="rl-notes" placeholder="اختياري">
-      <button class="primary" id="rl-save">حط الوحدة</button>
+      <button class="primary" id="rl-save" data-testid="unit-save">حط الوحدة</button>
       <p id="rl-out" class="msg" hidden></p>
     </div>` : ''}
 
@@ -7464,7 +7464,7 @@ async function drawBackup(holder) {
       <p class="muted">ملف JSON فيه كل جدول بعدد صفوفه وبصمة (checksum). التصدير بيتسجل هنا بمن عمله ووقته.</p>
       <div class="actions"><button class="primary small" type="button" id="ops-backup" data-testid="ops-backup">اعمل نسخة دلوقتي</button></div>
       <p class="muted" id="ops-backup-out" data-testid="ops-dump" hidden></p>
-      <p class="note-line">${esc(backupCoverNote())}</p>
+      <p class="note-line" data-testid="ops-buckets">${esc(backupCoverNote())}</p>
     </div>
     <div class="card">
       <h2>اختبار استرجاع</h2>
@@ -8152,6 +8152,7 @@ async function markBcastBadge() {
     if (n > 0) {
       const sp = document.createElement('span');
       sp.className = 'rail-badge badge';
+      sp.setAttribute('data-testid', 'bcast-badge');
       sp.textContent = String(n);
       btn.appendChild(sp);
     }

@@ -1278,7 +1278,7 @@
         '<td><b>' + num(o) + '</b></td>' +
         '<td>' + num(d.openBatches[s.id] || 0) + '</td>' +
         '<td' + ((d.late[s.id] || 0) > 0 ? ' class="bad"' : '') + '>' + num(d.late[s.id] || 0) + '</td>' +
-        '<td><input type="number" min="0" inputmode="numeric" style="max-width:90px" data-cicap="' + esc(s.id) + '" value="' + cap + '"></td>' +
+        '<td><input type="number" min="0" inputmode="numeric" style="max-width:90px" data-testid="dist-cap" data-cicap="' + esc(s.id) + '" value="' + cap + '"></td>' +
         '<td><button class="ghost small" type="button" data-cicapsave="' + esc(s.id) + '">' + T('حفظ') + '</button></td>' +
         '</tr>';
     }).join('');

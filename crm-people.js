@@ -1156,7 +1156,7 @@
     var editing = a.edit && pts.some(function (p) { return p.id === a.edit; }) ? a.edit : '';
     var pt = pts.filter(function (p) { return p.id === editing; })[0] || null;
     var canWrite = isOwner();
-    return '<div class="card">' +
+    return '<div class="card" data-testid="set-office">' +
       '<div class="ppl-bar"><h2>' + T('مواقع الحضور') + '</h2></div>' +
       '<p class="ppl-sub">' + esc(T('الحضور بيتقبل جوه أي نقطة شغالة. اللي موقوف مبيتقبلش.')) + '</p>' +
       (a.perr ? msgErr(errText(a.perr)) : '') +
@@ -1212,7 +1212,7 @@
       '<p class="ppl-sub">' + esc(T('عدد الليدز في السحبة الواحدة. نفس الإعداد اللي في تاب الأدوات، والقيمة واحدة.')) + '</p>' +
       '<div class="att-grid">' +
         '<div><label for="ppl-batch">' + T('عدد الليدز في السحبة') + '</label>' +
-          '<input id="ppl-batch" data-f="batch_size" type="number" min="1" max="100" step="1" value="' + esc(bs) + '"></div>' +
+          '<input id="ppl-batch" data-f="batch_size" data-testid="set-batch-size" type="number" min="1" max="100" step="1" value="' + esc(bs) + '"></div>' +
       '</div>' +
       '<div class="actions"><button class="primary small" type="button" data-act="save-batch">' + T('حفظ') + '</button></div>' +
     '</div>';

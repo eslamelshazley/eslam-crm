@@ -65,7 +65,7 @@ update public.traceability_figures
  where key = 'cases_runnable';
 
 update public.traceability_figures
-   set value = 2449,
+   set value = 2451,
        note  = '2,451 links across 2,454 case rows; the three that link to nothing are harness cases whose assertions no requirement states',
        updated_at = now()
  where key = 'cases_linked';

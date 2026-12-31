@@ -26,7 +26,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `profiles` row with a unique username, role and `active=true`; auth user created",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R1",
@@ -42,7 +44,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R1",
@@ -58,7 +62,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R1",
@@ -74,7 +80,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `profiles` row with a unique username, role and `active=true`; auth user created",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R1",
@@ -90,7 +98,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R1",
@@ -106,7 +116,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R2",
@@ -121,7 +133,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused; the message names the username; `profiles` count unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R2",
@@ -136,7 +150,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R2",
@@ -151,7 +167,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R2",
@@ -166,7 +184,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused; the message names the username; `profiles` count unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R2",
@@ -181,7 +201,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-01.R2",
@@ -196,7 +218,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R2",
@@ -212,7 +236,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: sign-in with the new password; a phone already in use refused",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R2",
@@ -228,7 +254,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R2",
@@ -244,7 +272,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R2",
@@ -260,7 +290,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: sign-in with the new password; a phone already in use refused",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R2",
@@ -276,7 +308,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R2",
@@ -292,7 +326,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R2",
@@ -307,7 +343,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R2",
@@ -322,7 +360,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R2",
@@ -337,7 +377,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R2",
@@ -352,7 +394,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R2",
@@ -367,7 +411,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R2",
@@ -382,7 +428,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R3",
@@ -397,7 +445,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A changed name, role and manager read back on the profile.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R3",
@@ -412,7 +462,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R3",
@@ -427,7 +479,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R3",
@@ -442,7 +496,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A changed name, role and manager read back on the profile.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R3",
@@ -457,7 +513,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R3",
@@ -472,7 +530,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R4",
@@ -487,7 +547,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R4",
@@ -502,7 +564,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-02.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R4",
@@ -517,7 +581,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R4",
@@ -532,7 +598,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R4",
@@ -547,7 +615,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-02.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-02.R4",
@@ -562,7 +632,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R4",
@@ -577,7 +649,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A deleted account cannot sign in, and a new user cannot take its username.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R4",
@@ -592,7 +666,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-03.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R4",
@@ -607,7 +683,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R4",
@@ -622,7 +700,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A deleted account cannot sign in, and a new user cannot take its username.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R4",
@@ -637,7 +717,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-03.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R4",
@@ -652,7 +734,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R5",
@@ -667,7 +751,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Its attempts and meetings still read with its name, and its numbers still show in the reports for the periods it worked.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R5",
@@ -682,7 +768,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R5",
@@ -697,7 +785,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R5",
@@ -712,7 +802,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Its attempts and meetings still read with its name, and its numbers still show in the reports for the periods it worked.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R5",
@@ -727,7 +819,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-03.R5",
@@ -742,7 +836,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R2",
@@ -761,7 +857,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R2",
@@ -776,7 +874,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-04.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R2",
@@ -791,7 +891,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-04.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R2",
@@ -810,7 +912,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R2",
@@ -825,7 +929,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-04.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R2",
@@ -840,7 +946,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R3",
@@ -859,7 +967,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R3",
@@ -874,7 +984,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-04.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R3",
@@ -889,7 +1001,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-04.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R3",
@@ -908,7 +1022,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R3",
@@ -923,7 +1039,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-04.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-04.R3",
@@ -938,7 +1056,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R2",
@@ -954,7 +1074,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: An inactive seller pulls nothing.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R2",
@@ -970,7 +1092,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R2",
@@ -986,7 +1110,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R2",
@@ -1002,7 +1128,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: An inactive seller pulls nothing.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R2",
@@ -1018,7 +1146,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R2",
@@ -1034,7 +1164,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R3",
@@ -1050,7 +1182,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Their leads stay with them, and their late follow-ups appear in the exception list.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R3",
@@ -1066,7 +1200,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-05.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R3",
@@ -1082,7 +1218,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-05.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R3",
@@ -1098,7 +1236,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Their leads stay with them, and their late follow-ups appear in the exception list.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R3",
@@ -1114,7 +1254,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-05.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R3",
@@ -1130,7 +1272,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R4",
@@ -1146,7 +1290,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R4",
@@ -1162,7 +1308,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-USERS-05.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R4",
@@ -1178,7 +1326,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-05.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R4",
@@ -1194,7 +1344,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R4",
@@ -1210,7 +1362,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-USERS-05.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-USERS-05.R4",
@@ -1226,7 +1380,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  }
 ] as any[];
 const SLOW = new Set<string>([]);

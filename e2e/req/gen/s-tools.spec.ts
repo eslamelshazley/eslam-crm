@@ -29,7 +29,9 @@ const ROWS = [
   ],
   "skip": "named query not in the hook layer: roi",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -48,7 +50,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-TOOLS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -67,7 +71,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-TOOLS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -86,7 +92,9 @@ const ROWS = [
   ],
   "skip": "named query not in the hook layer: roi",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -105,7 +113,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-TOOLS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -124,7 +134,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -142,7 +154,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -160,7 +174,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-TOOLS-01.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -178,7 +194,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-TOOLS-01.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -196,7 +214,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -214,7 +234,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-TOOLS-01.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -232,7 +254,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -250,7 +274,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -268,7 +294,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-TOOLS-01.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -286,7 +314,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-TOOLS-01.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -304,7 +334,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -322,7 +354,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-TOOLS-01.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -340,7 +374,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R4",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  }
 ] as any[];
 const SLOW = new Set<string>([]);

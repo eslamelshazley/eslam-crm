@@ -31,7 +31,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R1",
@@ -52,7 +54,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R1",
@@ -73,7 +77,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R1",
@@ -94,7 +100,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R1",
@@ -115,7 +123,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R1",
@@ -136,7 +146,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -151,7 +163,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -166,7 +180,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -181,7 +197,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -196,7 +214,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -211,7 +231,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -226,7 +248,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -242,7 +266,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -258,7 +284,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -274,7 +302,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -290,7 +320,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -306,7 +338,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -322,7 +356,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -337,7 +373,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -352,7 +390,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -367,7 +407,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -382,7 +424,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -397,7 +441,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -412,7 +458,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -431,7 +479,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -446,7 +496,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -461,7 +513,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -480,7 +534,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -495,7 +551,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -510,7 +568,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -525,7 +585,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -540,7 +602,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -555,7 +619,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -570,7 +636,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -585,7 +653,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -600,7 +670,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -615,7 +687,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -630,7 +704,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -645,7 +721,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -660,7 +738,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -675,7 +755,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -690,7 +772,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -705,7 +789,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -720,7 +806,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -735,7 +823,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -750,7 +840,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -765,7 +857,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -780,7 +874,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -801,7 +897,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -818,7 +916,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -835,7 +935,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -856,7 +958,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -873,7 +977,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -890,7 +996,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -907,7 +1015,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -924,7 +1034,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -941,7 +1053,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -958,7 +1072,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -975,7 +1091,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -992,7 +1110,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1015,7 +1135,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1032,7 +1154,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-IMPORT-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1049,7 +1173,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1072,7 +1198,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1089,7 +1217,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-IMPORT-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1106,7 +1236,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  }
 ] as any[];
 const SLOW = new Set<string>([]);

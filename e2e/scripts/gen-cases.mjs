@@ -273,6 +273,10 @@ for (const row of hooks) {
       /* the last mile to a control: a short click-and-type sequence the case replays before
          it probes, for anything behind a menu, a search box or an open panel */
       steps: Array.isArray(row.steps) && row.steps.length ? row.steps : null,
+      /* the role the second-role case signs in as, and whether the harness already opened the
+         panel for this row */
+      secondRole: row.secondRole || null,
+      panelOpened: row.panelOpened === true,
     };
     if (!byArea.has(row.area)) byArea.set(row.area, { title: row.areaTitle, rows: [] });
     byArea.get(row.area).rows.push(entry);

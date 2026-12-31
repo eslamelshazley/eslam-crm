@@ -3013,6 +3013,24 @@ async function ensureMeeting(i, lead) {
   if (lead.meeting) return lead.meeting;
   const el = $('f-mtg-' + i);
   const v = el ? el.value : '';
+  /* S-LEAD-05.R3: one meeting per lead. The row can exist on the server without being in
+     this panel, so it is read first and updated; only a lead with no meeting gets an insert,
+     which is what the unique on lead_id is there to enforce. */
+  const { data: found } = await sb.from('meetings')
+    .select('id, lead_id, scheduled_at, held, result').eq('lead_id', lead.id).maybeSingle();
+  if (found) {
+    if (v) {
+      const isoNew = new Date(v).toISOString();
+      if (new Date(found.scheduled_at).getTime() !== new Date(isoNew).getTime()) {
+        const { data: upd, error: ue } = await sb.from('meetings')
+          .update({ scheduled_at: isoNew }).eq('id', found.id)
+          .select('id, lead_id, scheduled_at, held, result').single();
+        if (!ue && upd) { lead.meeting = upd; return upd; }
+      }
+    }
+    lead.meeting = found;
+    return found;
+  }
   if (!v) { toast('حدد معاد الميتنج الأول', true, 'err.meeting_required'); return null; }
   const iso = new Date(v).toISOString();
   const { data, error } = await sb.from('meetings').insert({

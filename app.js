@@ -1235,7 +1235,7 @@ async function enrich(rows) {
   if (!ids.length) return [];
   const [{ data: states }, { data: meets }, { data: atts }] = await Promise.all([
     sb.from('lead_state').select('lead_id, status_code, callback_at, budget_band, budget_other, down_payment_code, down_payment_other, interest_type, interest_area, payment_type, note, updated_at').in('lead_id', ids),
-    sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback').in('lead_id', ids).order('scheduled_at'),
+    sb.from('meetings').select('id, lead_id, scheduled_at, held, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback').in('lead_id', ids).order('scheduled_at'),
     sb.from('attempts').select('lead_id, seller_id, outcome, attempted_at, note, channel, batch_id, voided_at').in('lead_id', ids).is('voided_at', null).order('attempted_at', { ascending: false }),
   ]);
   /* 0610: عدد مرات السحب — قراءة لوحدها، فلو العمود لسه مش موجود القوايم بتشتغل عادي */
@@ -1474,7 +1474,7 @@ async function loadSellerTabInner(tab, opts) {
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
   } else if (sellerState.tab === 'done') {
-    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback')
+    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback')
       .eq('seller_id', me.id).eq('held', true).order('scheduled_at', { ascending: false }).order('lead_id').limit(300);
     doneMt = mt || [];
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
@@ -3025,14 +3025,14 @@ async function ensureMeeting(i, lead) {
      this panel, so it is read first and updated; only a lead with no meeting gets an insert,
      which is what the unique on lead_id is there to enforce. */
   const { data: found } = await sb.from('meetings')
-    .select('id, lead_id, scheduled_at, held, result').eq('lead_id', lead.id).maybeSingle();
+    .select('id, lead_id, scheduled_at, held').eq('lead_id', lead.id).maybeSingle();
   if (found) {
     if (v) {
       const isoNew = new Date(v).toISOString();
       if (new Date(found.scheduled_at).getTime() !== new Date(isoNew).getTime()) {
         const { data: upd, error: ue } = await sb.from('meetings')
           .update({ scheduled_at: isoNew }).eq('id', found.id)
-          .select('id, lead_id, scheduled_at, held, result').single();
+          .select('id, lead_id, scheduled_at, held').single();
         if (!ue && upd) { lead.meeting = upd; return upd; }
       }
     }
@@ -3043,7 +3043,7 @@ async function ensureMeeting(i, lead) {
   const iso = new Date(v).toISOString();
   const { data, error } = await sb.from('meetings').insert({
     lead_id: lead.id, seller_id: me.id, scheduled_at: iso, kind: 'visit',
-  }).select('id, lead_id, scheduled_at, held, result').single();
+  }).select('id, lead_id, scheduled_at, held').single();
   if (error) { toast(error.message, true); return null; }
   lead.meeting = data;
   return data;
@@ -4037,7 +4037,7 @@ async function calLoad() {
     ids = [calState.seller];
   }
 
-  let mq = sb.from('meetings').select('id, lead_id, seller_id, scheduled_at, kind, note, held, result')
+  let mq = sb.from('meetings').select('id, lead_id, seller_id, scheduled_at, kind, note, held')
     .gte('scheduled_at', start.toISOString()).lte('scheduled_at', end.toISOString())
     .order('scheduled_at');
   if (ids) mq = mq.in('seller_id', ids);
@@ -5693,7 +5693,9 @@ async function drawLeadsAdminMeet(body) {
   let mt = [];
   if (ids.length) {
     const { data } = await sb.from('meetings')
-      .select('id, lead_id, seller_id, scheduled_at, held, result')
+      /* LLD-095: the outcome column is meetings.feedback. The blob is retired and about to
+         be dropped, so nothing here reads it. */
+      .select('id, lead_id, seller_id, scheduled_at, held, feedback')
       .in('seller_id', ids).gte('scheduled_at', daysAgo(14))
       .order('scheduled_at', { ascending: true }).limit(adminCap.meet);
     mt = data || [];
@@ -5716,7 +5718,7 @@ async function drawLeadsAdminMeet(body) {
       <td>${esc(l.project || '—')}</td>
       <td><span class="chip mini${m.held ? ' ok' : (late ? ' dnc' : '')}">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
       <td>${m.held ? 'اتعمل' : (late ? 'متأخر' : 'جاي')}</td>
-      <td>${esc(m.result || '—')}</td>
+      <td>${esc(m.feedback || '—')}</td>
     </tr>`;
   }).join('');
 
@@ -5741,7 +5743,9 @@ async function drawLeadsAdminDone(body) {
   let mt = [];
   if (ids.length) {
     const { data } = await sb.from('meetings')
-      .select('id, lead_id, seller_id, scheduled_at, held, result')
+      /* LLD-095: the outcome column is meetings.feedback. The blob is retired and about to
+         be dropped, so nothing here reads it. */
+      .select('id, lead_id, seller_id, scheduled_at, held, feedback')
       .in('seller_id', ids).eq('held', true)
       .gte('scheduled_at', daysAgo(60))
       .order('scheduled_at', { ascending: false }).limit(adminCap.done);
@@ -9517,28 +9521,28 @@ const MEET_PLACE = [['', 'مش محدد'], ['site', 'الموقع'], ['dev_offic
 const meetPlaceName = (v) => ((MEET_PLACE.find((x) => x[0] === v) || ['', ''])[1] || '');
 const meetApproachName = (v) => ((MEET_APPROACH.find((x) => x[0] === v) || ['', ''])[1] || '');
 
-// The meeting details live as JSON in meetings.result until the columns exist,
-// and are written to the real columns too once they are there.
+/* LLD-010 / LLD-095: the six columns on meetings are the record, and meetings.result is
+   retired: decision 10 has the app stop writing it, keep it read-only for one release,
+   then drop it (0150). This is the read half of that: the blob is no longer read at all,
+   so a row whose details were written before the columns existed shows empty boxes here
+   instead of a value out of a column that is about to disappear. Empty and recoverable is
+   the honest state while the column still holds them; a detail read out of a doomed column
+   is a detail the next deploy silently deletes. */
 const meetExtras = (m) => {
   const out = { a: '', dev: '', proj: '', pl: '', ds: '', fb: '' };
   if (!m) return out;
-  /* LLD-010: the six columns are the record. The blob is only what a row written before the
-     columns existed still carries, so it is read when the columns are empty. */
   const col = { a: m.approach_code, dev: m.developer_name, proj: m.project_name, pl: m.place_code, ds: m.direct_sales_name, fb: m.feedback };
   Object.keys(out).forEach((k) => { if (col[k] != null && col[k] !== '') out[k] = String(col[k]); });
-  if (Object.keys(out).some((k) => !out[k])) {
-    try {
-      const j = JSON.parse(m.result || '{}');
-      if (j && typeof j === 'object') Object.keys(out).forEach((k) => { if (!out[k] && j[k] != null && j[k] !== '') out[k] = String(j[k]); });
-    } catch (_) {}
-  }
   return out;
 };
 
 const saveMeetingExtras = async (mtg, patch) => {
   const next = { ...meetExtras(mtg), ...patch };
-  /* LLD-010: the six columns are written from the form. The blob is written only when the
-     server does not have the columns yet, so a new meeting never leaves them empty. */
+  /* LLD-010 / LLD-095: the six columns are written from the form and the blob is never
+     written. There used to be a fallback here that wrote JSON into meetings.result when the
+     server answered PGRST204, i.e. when the columns did not exist yet; the columns exist,
+     the column is being dropped, and a fallback that writes a doomed column is a second
+     store nobody would find again. If the write fails, the failure reaches the screen. */
   const cols = {
     approach_code: next.a || null,
     developer_name: next.dev || null,
@@ -9547,13 +9551,7 @@ const saveMeetingExtras = async (mtg, patch) => {
     direct_sales_name: next.ds || null,
     feedback: next.fb || null,
   };
-  let r = await sb.from('meetings').update(cols).eq('id', mtg.id);
-  if (r.error && /PGRST204|column/i.test(r.error.message || '')) {
-    const body = { result: JSON.stringify(next) };
-    r = await sb.from('meetings').update(body).eq('id', mtg.id);
-    if (!r.error) mtg.result = body.result;
-    return r;
-  }
+  const r = await sb.from('meetings').update(cols).eq('id', mtg.id);
   if (!r.error) Object.assign(mtg, cols);
   return r;
 };
@@ -10532,7 +10530,9 @@ async function drawDist(body) {
   const stName = (c) => (statuses.find((x) => x.code === c) || {}).name_ar || c || 'جديد';
 
   const { data: ls } = await sb.from('leads')
-    .select('id, full_name, phone_e164, project, owner_id, locked_until, attempt_count, is_dnc, pull_count')
+    /* LLD-095: the lock column is retired; a lead's rest is the pool clock (D1, S-PIPE-20.R4),
+       so that is what this list reads to show a lead that is not pullable yet. */
+    .select('id, full_name, phone_e164, project, owner_id, pool_clock_at, attempt_count, is_dnc, pull_count')
     .eq('owner_id', chosen).order('full_name');
   /* 0612: ليدز الاختبار (اسمها بيبدأ بـ QA) مش بتظهر في شاشة التوزيع */
   const leads = (ls || []).filter((l) => !/^QA\s/i.test(l.full_name || ''));
@@ -10591,7 +10591,7 @@ async function drawDist(body) {
 
   const rowsHtml = shown.map(({ l, bs, primary }) => {
     const code = (stateOf.get(l.id) || {}).status_code || 'new';
-    const locked = l.locked_until && new Date(l.locked_until).getTime() > now;
+    const cooling = l.pool_clock_at && new Date(l.pool_clock_at).getTime() > now;
     const chips = (bs.length ? bs : ['none']).map(chipOf).join('');
     return `<label class="dist-row">
       <input type="checkbox" data-lead="${l.id}" ${distState.sel.has(l.id) ? 'checked' : ''}>
@@ -10603,7 +10603,7 @@ async function drawDist(body) {
         ${chips}
         <span class="chip mini${code === 'new' || code === 'no_answer' ? '' : ' ok'}">${esc(stName(code))}</span>
         ${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}
-        ${locked ? '<span class="chip mini">مقفول</span>' : ''}
+        ${cooling ? '<span class="chip mini">مستني التبريد</span>' : ''}
         ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" data-t="pull-count">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
       </span>
     </label>`;

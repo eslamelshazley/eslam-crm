@@ -10392,33 +10392,9 @@ ${leadAddFields('nl')}
         autoCapped += dr.capped;
       } catch (x) {}
 
-      const groups = new Map();
-      (inserted || []).forEach((row) => {
-        const r = fresh.find((x) => x.phone_e164 === row.phone_e164);
-        if (!r) return;
-        const b = budgetCode(r.budget);
-        const p = payCode(r.pay);
-        if (!r.area && !r.type && !b[0] && !b[1] && !p && !r.note) return;
-        const key = [r.area, r.type, b[0], b[1], p, r.note].join('|');
-        if (!groups.has(key)) {
-          groups.set(key, {
-            ids: [],
-            patch: {
-              interest_area: r.area || null,
-              interest_type: r.type || null,
-              budget_band: b[0],
-              budget_other: b[1],
-              payment_type: p,
-              note: r.note || null,
-              updated_by: me.id,
-            },
-          });
-        }
-        groups.get(key).ids.push(row.id);
-      });
-      for (const g of groups.values()) {
-        await sb.from('lead_state').update(g.patch).in('lead_id', g.ids);
-      }
+      /* the design gives the interest, budget, payment and note block to crm_save_result
+         alone, so the import does not write it: the rows land as leads and the block is
+         filled in from the lead itself, one lead at a time. */
     }
 
     btn.disabled = false; btn.textContent = 'استورد';

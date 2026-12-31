@@ -1807,7 +1807,7 @@
   "area": "O-AUDIT",
   "areaTitle": "Audit and logs",
   "code": "O-AUDIT-02.R1",
-  "hook": "`#admin-audit`",
+  "hook": "`[data-testid=admin-audit]`",
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "readback": "one log row each with who, when, old and new"
  },
@@ -1815,7 +1815,7 @@
   "area": "O-AUDIT",
   "areaTitle": "Audit and logs",
   "code": "O-AUDIT-03.R1",
-  "hook": "`#admin-audit`",
+  "hook": "`[data-testid=admin-audit]`",
   "call": "`exportCsv()`",
   "readback": "one log row with who, when and the filter set or range used"
  },

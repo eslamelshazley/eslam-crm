@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:48:30.965Z",
+  "generated_at": "2026-12-31T11:48:43.759Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -28,11 +28,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 65
+        "requirements": 64
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 27
+        "requirements": 28
       },
       {
         "reason": "named query not in the hook layer",
@@ -15832,48 +15832,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook names no boundary value for O-AUDIT-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook names no refusal path for O-AUDIT-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook names no second role for O-AUDIT-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-02.R1",
           "source": "generated"
         }
       ]
@@ -15893,42 +15893,42 @@
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook names no boundary value for O-AUDIT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook names no refusal path for O-AUDIT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook names no second role for O-AUDIT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: #admin-audit",
+          "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-03.R1",
           "source": "generated"
         },
         {
@@ -23296,73 +23296,73 @@
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · happy · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · boundary · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook names no boundary value for O-AUDIT-02.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · refusal · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook names no refusal path for O-AUDIT-02.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · read-back · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · second-role · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook names no second role for O-AUDIT-02.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · idempotence · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-02.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · happy · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · boundary · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook names no boundary value for O-AUDIT-03.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · refusal · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook names no refusal path for O-AUDIT-03.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · read-back · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · second-role · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook names no second role for O-AUDIT-03.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · idempotence · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: #admin-audit"
+      "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-03.R1"
     },
     {
       "file": "req/gen/o-audit.spec.ts",

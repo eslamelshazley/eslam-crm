@@ -450,7 +450,7 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-07.R1",
-  "hook": "`#list-search`",
+  "hook": "`#d-q`",
   "call": "`filterList()`",
   "readback": "rendered ids equal `test_scalar('list_filter',{q})` for a name, a phone and a project"
  },
@@ -674,7 +674,7 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-19.R2",
-  "hook": "`[data-testid=col-pull]`",
+  "hook": "`[data-testid=pull-count]`",
   "call": "`drawList()` and `exportCsv()`",
   "readback": "the column is in the six lists, the data table and the CSV header"
  },
@@ -1144,7 +1144,7 @@
   "area": "S-CAL",
   "areaTitle": "Calendar",
   "code": "S-CAL-02.R1",
-  "hook": "`[data-testid=cal-view-week]`",
+  "hook": "`[data-act=view-week]`",
   "call": "`calWeekStart()`",
   "readback": "the selected day is the same before and after; `data-view` is week"
  },
@@ -1152,7 +1152,7 @@
   "area": "S-CAL",
   "areaTitle": "Calendar",
   "code": "S-CAL-03.R1",
-  "hook": "`[data-testid=cal-event]`",
+  "hook": "`[data-testid=cal-day-meet]`",
   "call": "`openCalLead(id)`",
   "readback": "`data-screen` is the tab that owns the lead; `data-lead-id` matches"
  },
@@ -1582,7 +1582,7 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-05.R1",
-  "hook": "`[data-testid=camp-upload]`, `[data-testid=camp-label]`",
+  "hook": "`#camp-up-go`, `[data-testid=camp-label]`",
   "call": "`campParseLines()` then import",
   "readback": "`lists` row and its leads; duplicates and blocked numbers dropped and counted"
  },
@@ -1911,7 +1911,7 @@
   "area": "O-OPS",
   "areaTitle": "Operations, retention and privacy",
   "code": "O-OPS-04.R2",
-  "hook": "`[data-testid=data-export]` as a seller",
+  "hook": "`[data-testid=export]` as a seller",
   "call": "`exportCsv()`",
   "readback": "the file holds only the rows the role may see; the export log records the scope"
  },
@@ -2175,7 +2175,7 @@
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-02.R2",
-  "hook": "`[data-testid=dist-return]`",
+  "hook": "`[data-testid=pool-return]`",
   "call": "`crm_return_to_pool`",
   "readback": "owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept"
  },

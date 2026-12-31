@@ -8,7 +8,7 @@ import { seed, reset, row, rows, raw } from '../hooks';
 
 const NO_SEED = 'E2E_SEED_USERNAME and E2E_SEED_PASSWORD are not set';
 const NO_OWNER = 'E2E_OWNER_USERNAME and E2E_OWNER_PASSWORD are not set';
-import { afterBoot, openPanelFor, openTab, restAs, settings, freshPhone, later } from './wa-lib';
+import { afterBoot, openPanelFor, openTab, restAs, settings, freshPhone, later, firstLabel, labelLeadAsBoss } from './wa-lib';
 
 /* S-PIPE — the seller's pipeline: the batch, the rows, the private pool and what a save
    does to the lead it saved (writer A).
@@ -544,6 +544,79 @@ test.describe('S-PIPE · The pipeline the seller works', () => {
     expect(second, 'the lead was created').toBeTruthy();
     expect(String(second.source_text || ''), 'and nothing was invented for it').toBe('');
   });
+  test('S-PIPE-08.R2 · the label picker shows only when the list carries a label', async ({ page }) => {
+    test.skip(!hasSeed(), NO_SEED);
+    test.skip(!hasOwner(), NO_OWNER);
+    await loginAsSeed(page);
+    const { leadIds } = await batchWithRows(page);
+    const leadId = leadIds[0];
+
+    /* first half, on a list that carries no label: no picker. Read as an invariant of the
+       list rather than as a bare absence, so a leftover labeled lead on the account does not
+       turn the case red for a reason that has nothing to do with the rule. */
+    const counts = async (): Promise<{ labeled: number; picker: number }> => ({
+      labeled: await page.evaluate(() => Array.from(document.querySelectorAll('.lrow[data-row]'))
+        .filter((r) => String((r as HTMLElement).dataset.lbls || '').trim()).length),
+      picker: await page.locator('#lead-search-lbl').count(),
+    });
+    const before = await counts();
+    expect(before.picker > 0, 'the picker is on screen only when the list has a label')
+      .toBe(before.labeled > 0);
+
+    /* second half needs a label that already exists: the case names it and does not create one */
+    await logout(page);
+    await login(page, 'owner');
+    await afterBoot(page);
+    const label = await firstLabel(page);
+    test.skip(!label, 'needs one label in the labels table: this case does not create a company label, and the table holds none');
+    await labelLeadAsBoss(page, leadId, label!.id);
+
+    await logout(page);
+    await loginAsSeed(page);
+    await afterBoot(page);
+    await openTab(page, 'batch');
+    await expect(page.locator('#lead-search-lbl'), 'the list carries the label now, so the picker is there')
+      .toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('#lead-search-lbl option[value="' + label!.id + '"]'),
+      'and it offers the label by its own name').toHaveText(label!.name);
+  });
+
+  test('S-PIPE-08.R3 · the picker narrows the list to one label, and «كل الليبلز» brings every row back', async ({ page }) => {
+    test.skip(!hasSeed(), NO_SEED);
+    test.skip(!hasOwner(), NO_OWNER);
+    await loginAsSeed(page);
+    const { leadIds } = await batchWithRows(page);
+    expect(leadIds.length, 'the batch has rows to filter').toBeGreaterThanOrEqual(2);
+    const labeled = leadIds[0];
+
+    await logout(page);
+    await login(page, 'owner');
+    await afterBoot(page);
+    const label = await firstLabel(page);
+    test.skip(!label, 'needs one label in the labels table: this case does not create a company label, and the table holds none');
+    await labelLeadAsBoss(page, labeled, label!.id);
+
+    await logout(page);
+    await loginAsSeed(page);
+    await afterBoot(page);
+    await openTab(page, 'batch');
+
+    const visible = (): Promise<string[]> => page.evaluate(() => Array.from(document.querySelectorAll('.lrow[data-row]'))
+      .filter((r) => (r as HTMLElement).style.display !== 'none')
+      .map((r) => (r as HTMLElement).dataset.lead || ''));
+    const all = await visible();
+    expect(all.length, 'every row is on screen before a label is chosen').toBeGreaterThanOrEqual(2);
+
+    await page.locator('#lead-search-lbl').selectOption(label!.id);
+    await page.waitForTimeout(600);
+    const narrowed = await visible();
+    expect(narrowed, 'only the lead carrying the label is left').toEqual([labeled]);
+
+    await page.locator('#lead-search-lbl').selectOption('');
+    await page.waitForTimeout(600);
+    expect((await visible()).sort(), '«كل الليبلز» restores every row').toEqual(all.sort());
+  });
+
 });
 
 /** The value a datetime-local input accepts. */

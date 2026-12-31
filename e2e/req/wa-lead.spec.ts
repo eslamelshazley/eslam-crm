@@ -8,7 +8,7 @@ import { seed, reset, row, rows, raw, scalar } from '../hooks';
 
 const NO_SEED = 'E2E_SEED_USERNAME and E2E_SEED_PASSWORD are not set';
 const NO_OWNER = 'E2E_OWNER_USERNAME and E2E_OWNER_PASSWORD are not set';
-import { afterBoot, openPanelFor, openTab, restAs, freshPhone, later } from './wa-lib';
+import { afterBoot, openPanelFor, openTab, restAs, freshPhone, later, firstLabel, labelLeadAsBoss } from './wa-lib';
 
 /* S-LEAD — the lead panel: the result states, what a save writes, the buttons on the panel
    and the states a lead ends in (writer A).
@@ -695,4 +695,39 @@ test.describe('S-LEAD · The lead panel and the states a lead ends in', () => {
       await reset(page, POOL);
     }
   });
+  test('S-LEAD-19.R1 · a boss labels a lead from the data table and the chips repaint without a reload', async ({ page }) => {
+    test.skip(!hasSeed(), NO_SEED);
+    test.skip(!hasOwner(), NO_OWNER);
+    await loginAsSeed(page);
+    const { leadId } = await onePoolLead(page);
+
+    await logout(page);
+    await login(page, 'owner');
+    await afterBoot(page);
+    const label = await firstLabel(page);
+    test.skip(!label, 'needs one label in the labels table: this case does not create a company label, and the table holds none');
+
+    const links = async (): Promise<any[]> => {
+      const got = await restAs(page, 'lead_labels?select=label_id&lead_id=eq.' + leadId);
+      return Array.isArray(got) ? got : [];
+    };
+    expect((await links()).length, 'the lead carries no label to begin with').toBe(0);
+
+    /* add: the control is dataCell's [data-lbladmin] in the label column of the data table */
+    await labelLeadAsBoss(page, leadId, label!.id);
+    await expect(page.locator('[data-rowlbls="' + leadId + '"]'), 'the row repaints its chips in place')
+      .toContainText(label!.name, { timeout: 20_000 });
+    expect((await links()).length, 'and the link is in the table').toBe(1);
+
+    /* remove: the same control, the same overlay, one box unticked */
+    await page.locator('[data-lbladmin="' + leadId + '"]').first().click();
+    await expect(page.locator('#lblovl')).toBeVisible({ timeout: 20_000 });
+    await page.locator('#lblovl .lbl-list input[value="' + label!.id + '"]').uncheck();
+    await page.locator('#lbl-save').click();
+    await expect(page.locator('#toast')).toContainText('اتحفظت الليبلز', { timeout: 20_000 });
+
+    await expect(page.locator('[data-rowlbls="' + leadId + '"]'), 'the chip is gone from the row').toHaveText('', { timeout: 20_000 });
+    expect((await links()).length, 'and the link is gone from the table').toBe(0);
+  });
+
 });

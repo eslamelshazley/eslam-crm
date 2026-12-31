@@ -102,3 +102,28 @@ export function freshPhone(): string {
 export function later(hours: number): Date {
   return new Date(Date.now() + hours * 3600_000);
 }
+
+/** One label from the table for the cases that need a label to exist, or null when the
+    labels table holds none. The suite never creates a company label to make a case pass,
+    so a case that needs one asks here and skips with the reason when it is absent. */
+export async function firstLabel(page: Page): Promise<{ id: string; name: string; kind: string } | null> {
+  const list = await restAs(page, 'labels?select=id,name,kind&order=name');
+  if (!Array.isArray(list) || !list.length) return null;
+  const plain = list.filter((x: any) => String(x.kind || '') !== 'campaign');
+  const hit = plain[0] || list[0];
+  return { id: String(hit.id), name: String(hit.name || ''), kind: String(hit.kind || '') };
+}
+
+/** The boss puts one label on one lead from the data table (the [data-lbladmin] control
+    dataCell paints in the label column). The overlay is the same picker the panel uses. */
+export async function labelLeadAsBoss(page: Page, leadId: string, labelId: string): Promise<void> {
+  await openRail(page, 'data');
+  const btn = page.locator('[data-lbladmin="' + leadId + '"]').first();
+  await expect(btn, 'the data table carries the label control on this lead\'s row').toBeVisible({ timeout: 40_000 });
+  await btn.click();
+  await expect(page.locator('#lblovl'), 'the label picker opens').toBeVisible({ timeout: 20_000 });
+  await page.locator('#lblovl .lbl-list input[value="' + labelId + '"]').check();
+  await page.locator('#lbl-save').click();
+  await expect(page.locator('#toast'), 'the labels are saved').toContainText('اتحفظت الليبلز', { timeout: 20_000 });
+  await expect(page.locator('#lblovl')).toHaveCount(0);
+}

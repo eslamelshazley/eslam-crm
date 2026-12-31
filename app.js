@@ -982,7 +982,13 @@ async function markReqBadge() {
        screen filters on, because the rule does not name the column value. */
     const [nq, rq] = await Promise.all([
       sb.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null),
-      sb.from('contact_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+      /* S-REQ-01: the badge is the requests waiting for THIS viewer: a seller is asked to
+         decide the requests on their own listings, not the company's */
+      (() => {
+        let rq = sb.from('contact_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending');
+        if (!isBossRole()) rq = rq.eq('lister_id', me.id);
+        return rq;
+      })(),
     ]);
     const n = nq.error ? 0 : (nq.count || 0);
     const pendingReqs = rq.error ? 0 : (rq.count || 0);
@@ -2316,7 +2322,7 @@ function drawList(hostEl, opts) {
         </select>
         <div class="notebox">
           <textarea id="rp-ag-${i}" rows="3" placeholder="النتيجة"></textarea>
-          <button class="ghost small" type="button" data-rpagent="${i}" data-act="roleplay-add" data-testid="rl-add">حفظ ومشاركة مع الأجنت</button>
+          <button class="ghost small" type="button" data-rpagent="${i}" data-act="roleplay-add" data-testid="rp-agent">حفظ ومشاركة مع الأجنت</button>
         </div>
         ${(l.roleplays || []).length ? `<ul class="plain rplist">${(l.roleplays || []).map((r) => `<li class="item"><b>${r.kind === 'developer' ? 'رول بلاي مع المطور' : 'رول بلاي مع أجنت'}</b>${r.with_id ? ' · ' + esc(sellerState.names.get(r.with_id) || '') : ''}<br><span class="tag">${esc(sellerState.names.get(r.author_id) || '')} · ${esc(crmDT(r.created_at))}</span><br>${esc(r.result || '')}
   ${(r.author_id === me.id || isBossRole()) ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}" data-act="roleplay-del" data-testid="rp-del">حذف الرول بلاي</button></div>` : ''}
@@ -4050,8 +4056,9 @@ async function closeBatch() {
 const calState = { ym: null, day: null, seller: 'all', which: 'seller', view: 'month', weekStart: null };
 
 function calMonth() {
-  const now = new Date();
-  return calState.ym || new Date(now.getFullYear(), now.getMonth(), 1);
+  /* S-CAL-01: the grid opens on the Cairo month, the same clock its «today» marker uses */
+  const k = calKey(new Date());
+  return calState.ym || new Date(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 1);
 }
 
 function weekStartOf(d) {
@@ -6889,7 +6896,7 @@ function resaleUnitCard(u, ints, i, ctx) {
           </div>
           <label for="rl-note-${i}">ملاحظة</label>
           <input id="rl-note-${i}" placeholder="اختياري">
-          <button class="primary" data-rl-attach="${u.id}" data-i="${i}">ضيف العميل</button>
+          <button class="primary" data-rl-attach="${u.id}" data-i="${i}" data-testid="rl-add">ضيف العميل</button>
         </div>
       </div>` : ''}
   </li>`;
@@ -7277,11 +7284,14 @@ async function drawResale(which, body) {
 }
 
 /* ---------- بوب الريكوستات أول ما يفتح ---------- */
-let reqPopupShown = false;
+/* S-REQ-02: once per session, not once per page load - the flag survives a reload in the same
+   tab and is gone when the tab is */
+let reqPopupShown = (() => { try { return sessionStorage.getItem('crm_reqpop') === '1'; } catch (_) { return false; } })();
 
 async function maybeShowReqPopup() {
   if (reqPopupShown || !me || !me.id) return;
   reqPopupShown = true;
+  try { sessionStorage.setItem('crm_reqpop', '1'); } catch (_) { /* private mode still shows it once */ }
   try {
     const boss = isBossRole();
     let q = sb.from('contact_requests').select('id, unit_id, requester_name, created_at, reminded_at, remind_count').eq('status', 'pending');
@@ -8365,7 +8375,8 @@ async function bcastRecipients() {
   const { data } = await sb.from('profiles')
     .select('id, full_name, role_code, team_lead_id, active').eq('active', true);
   const all = (data || []).filter((p) => p.id !== me.id);
-  if (me.role_code === 'owner') return all;
+  /* S-BCAST-01: the owner and the head of sales send to the company; a team lead to their team */
+  if (me.role_code === 'owner' || me.role_code === 'head_of_sales') return all;
   return all.filter((p) => p.team_lead_id === me.id);
 }
 
@@ -8476,20 +8487,26 @@ async function drawBroadcasts(which, body) {
     if (bcastState.busy) return;
     bcastState.busy = true;
     sendBtn.disabled = true;
-    const { data: ins, error: e1 } = await sb.from('broadcasts').insert({
-      sender_id: me.id,
-      sender_name: me.full_name || me.username || '',
-      body: txt,
-      audience: bcastState.mode === 'pick' ? 'pick' : (me.role_code === 'owner' ? 'all' : 'team'),
-      recipient_count: targets.length,
-    }).select('id').single();
-    if (e1) { bcastState.busy = false; sendBtn.disabled = false; return toast(e1.message, true); }
-    const { error: e2 } = await sb.from('broadcast_recipients').insert(
-      targets.map((p) => ({ broadcast_id: ins.id, user_id: p.id }))
-    );
+    /* S-BCAST-01.R1: the send is crm_send_broadcast's, so the audience and the team guard are
+       the server's and its refusals (bcast_empty, bcast_no_pick, not_my_team) are reachable */
+    const audience = bcastState.mode === 'pick'
+      ? 'pick'
+      : ((me.role_code === 'owner' || me.role_code === 'head_of_sales') ? 'all' : 'team');
+    const { error: e1 } = await sb.rpc('crm_send_broadcast', {
+      p_audience: audience,
+      p_body: txt,
+      p_user_ids: audience === 'pick' ? targets.map((p) => p.id) : null,
+    });
     bcastState.busy = false;
     sendBtn.disabled = false;
-    if (e2) return toast(e2.message, true);
+    if (e1) {
+      const code = /refused:([a-z_]+)/.exec(e1.message || '');
+      const words = {
+        bcast_empty: 'الرسالة فاضية', bcast_no_pick: 'اختار حد على الأقل',
+        not_my_team: 'مش من فريقك', not_yours: 'مش من حقك',
+      };
+      return toast(code && words[code[1]] ? words[code[1]] : e1.message, true, code ? 'err.' + code[1] : undefined);
+    }
     draftClearField('bc-body');
     toast('البرودكاست اتبعت');
     drawBroadcasts(which, body);
@@ -8827,7 +8844,8 @@ async function kpiCompute(since, until) {
    a team is the sellers whose team_lead_id is that team lead, the same membership the data
    screen uses for a team lead, because the rule names teams and app.js holds no team table. */
 const cmpState = { aFrom: '', aTo: '', bFrom: '', bTo: '', scopeA: 'all', scopeB: 'all' };
-function cmpDay(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+/* O-KPI-06.R2: the compare windows are Cairo days, like every other day the screen groups by */
+function cmpDay(d) { return cairoDay(d); }
 function cmpDefaults() {
   if (cmpState.aFrom) return;
   const today = new Date();

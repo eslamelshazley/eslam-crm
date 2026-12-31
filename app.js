@@ -3299,11 +3299,13 @@ async function saveLead(i, btn) {
   }
   const wantDnc = $('dnc-' + i).checked || statusBlocks(patch.status_code);
   if (wantDnc && !lead.is_dnc) {
-    const { error: ed } = await sb.from('leads').update({ is_dnc: true, dnc_reason: stName }).eq('id', lead.id);
+    /* the DND flag and its reason belong to crm_set_dnc (0107:26); a direct update is
+       refused by the leads policy, so it would change nothing and still look saved */
+    const { error: ed } = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: true, p_reason: stName });
     if (ed) warn.push('حظر الليد (DND)');
     else { lead.is_dnc = true; lead.dnc_reason = stName; }
   } else if (!wantDnc && lead.is_dnc) {
-    const { error: ed } = await sb.from('leads').update({ is_dnc: false, dnc_reason: null }).eq('id', lead.id);
+    const { error: ed } = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: false, p_reason: null });
     if (ed) warn.push('شيل الحظر (DND)');
     else { lead.is_dnc = false; lead.dnc_reason = null; }
     /* 0600: مسح الرقم من قائمة الحظر بقى من حق صاحب الشركة بس. الطريق الصح هو

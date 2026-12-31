@@ -25,7 +25,7 @@ async function openSeededLead(page: Page, scenario: 'lead_private_pool'): Promis
       const det = (await rowEl.getAttribute('data-det')) || '';
       await rowEl.locator('.lname[data-open]').first().click();
       const index = det.replace('det-', '');
-      await expect(page.locator('#det-' + index)).toBeVisible();
+      await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first()).toBeVisible();
       return { index, leadId: s.lead_id };
     }
   }
@@ -77,7 +77,7 @@ test.describe('S-PIPE-14 · Logged by, and S-LEAD-18 · deleting a roleplay', ()
     /* the whole block is read-only: a span per value and no control anywhere inside it */
     const controls = await box.evaluate((el) => el.querySelectorAll('input, select, textarea, [contenteditable="true"]').length);
     expect(controls, 'there is no control inside بيانات الليد, so nobody edits logged by from the panel').toBe(0);
-    const editors = await page.evaluate((i) => document.querySelectorAll('#det-' + i + ' [data-f=logged_by], #det-' + i + ' [data-t=logged_by] input').length, index);
+    const editors = await page.evaluate((i) => document.querySelectorAll('#lead-panel[data-det="det-' + i + '"] [data-f=logged_by], #det-' + i + ' [data-f=logged_by], #lead-panel[data-det="det-' + i + '"] [data-t=logged_by] input, #det-' + i + ' [data-t=logged_by] input').length, index);
     expect(editors, 'the panel has no field bound to logged by').toBe(0);
   });
 
@@ -96,7 +96,7 @@ test.describe('S-PIPE-14 · Logged by, and S-LEAD-18 · deleting a roleplay', ()
     await expect.poll(async () => (await rows(page, 'roleplays', { lead_id: leadId })).length, { timeout: 20_000 }).toBe(1);
 
     /* the delete control is offered to the author, and the delete removes only that row */
-    const del = page.locator('#det-' + index + ' [data-testid=rp-del]').first();
+    const del = page.locator('#lead-panel[data-det="det-' + index + '"] [data-testid=rp-del], #det-' + index + ' [data-testid=rp-del]').first();
     await expect(del, 'the author is offered the delete').toBeVisible({ timeout: 20_000 });
     await del.click();
     await expect.poll(async () => (await rows(page, 'roleplays', { lead_id: leadId })).length, { timeout: 20_000 }).toBe(0);

@@ -34,7 +34,7 @@ async function saveOnBatchRow(page: Page, leadId: string, status: string): Promi
   await expect(rowEl, 'the lead is on the batch tab').toBeVisible({ timeout: 20_000 });
   const index = ((await rowEl.getAttribute('data-det')) || '').replace('det-', '');
   await rowEl.locator('.lname[data-open]').first().click();
-  await expect(page.locator('#det-' + index)).toBeVisible();
+  await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first()).toBeVisible();
   if (status === 'interested') await saveResult(page, index, { status, callback: new Date(Date.now() + 3600_000) });
   else await saveResult(page, index, { status });
   await expectToast(page, 'اتسجل');

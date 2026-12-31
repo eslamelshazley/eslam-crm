@@ -272,7 +272,8 @@ export async function openLead(page: Page): Promise<{ panel: Locator; index: str
   const host = nameCell.locator('xpath=ancestor::*[starts-with(@data-det,"det-")][1]');
   const det = (await host.count()) ? await host.getAttribute('data-det') : null;
   const index = det ? det.replace('det-', '') : ((await page.locator('.ldetail:not([hidden])').first().getAttribute('id')) || '').replace('det-', '');
-  const panel = page.locator('#det-' + index);
+  /* the open panel is #lead-panel with its det-<i> parked in data-det (app.js LLD-1057) */
+  const panel = page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first();
   await expect(panel).toBeVisible();
   if (!index) throw new Error('the lead panel has no index');
   return { panel, index, row: rowFor(page, index) };
@@ -288,7 +289,8 @@ export async function openLeadByPhone(page: Page, phone: string): Promise<{ pane
     if (await row.count()) {
       const det = await row.getAttribute('data-det');
       const index = det ? det.replace('det-', '') : '0';
-      const panel = page.locator('#det-' + index);
+      /* the open panel is #lead-panel with its det-<i> parked in data-det (app.js LLD-1057) */
+  const panel = page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first();
       /* الصف ساعات بيترسم تاني بعد الدوسة، فبنحاول تاني مرة قبل ما نرمي */
       /* البانل بيفتح ويقفل مع كل دوسة، فبنستنى الخانة اللي الاختبارات بتستخدمها
          نفسها، مش بس الصندوق */

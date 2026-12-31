@@ -42,7 +42,7 @@ test.describe('S-PIPE · Where a lead sits and where it goes back to', () => {
     const rowEl = page.locator('.lrow[data-lead="' + leadId + '"]').first();
     const index = ((await rowEl.getAttribute('data-det')) || '').replace('det-', '');
     await rowEl.locator('.lname[data-open]').first().click();
-    await expect(page.locator('#det-' + index)).toBeVisible();
+    await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first()).toBeVisible();
 
     await saveResult(page, index, { status: 'interested', callback: new Date(Date.now() + 3600_000) });
     await expectToast(page, 'اتسجل');
@@ -154,7 +154,7 @@ test.describe('S-PIPE · Where a lead sits and where it goes back to', () => {
     const rowEl = page.locator('.lrow[data-lead="' + leadId + '"]').first();
     const index = ((await rowEl.getAttribute('data-det')) || '').replace('det-', '');
     await rowEl.locator('.lname[data-open]').first().click();
-    await expect(page.locator('#det-' + index)).toBeVisible();
+    await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first()).toBeVisible();
 
     const before = await row(page, 'leads', leadId);
     expect(Number(await scalar(page, 'attempts_count', { lead_id: leadId })), 'the lead starts with no attempt').toBe(0);
@@ -162,7 +162,7 @@ test.describe('S-PIPE · Where a lead sits and where it goes back to', () => {
     /* «سجّل» من غير ما يتلمس أي حقل: النتيجة اللي محفوظة هي نفسها اللي في البانل */
     await clickSave(page, index);
     await expectToast(page, 'اتسجل');
-    await expect(page.locator('#det-' + index), 'the panel closes like any save').toBeHidden();
+    await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first(), 'the panel closes like any save').toBeHidden();
 
     expect(Number(await scalar(page, 'attempts_count', { lead_id: leadId })), 'no attempt was written').toBe(0);
     expect(String(await scalar(page, 'lead_status', { lead_id: leadId })), 'the result did not move').toBe('new');
@@ -175,7 +175,7 @@ test.describe('S-PIPE · Where a lead sits and where it goes back to', () => {
     const again = page.locator('.lrow[data-lead="' + leadId + '"]').first();
     const index2 = ((await again.getAttribute('data-det')) || '').replace('det-', '');
     await again.locator('.lname[data-open]').first().click();
-    await expect(page.locator('#det-' + index2)).toBeVisible();
+    await expect(page.locator('#lead-panel[data-det="det-' + index2 + '"], #det-' + index2).first()).toBeVisible();
     await field(page, index2, 'f-note').fill('اختبار آلي — تغيير حقيقي');
     await clickSave(page, index2);
     await expectToast(page, 'اتسجل');

@@ -11,9 +11,9 @@
   "suite_only_ids": [],
   "retired_ids_still_named": [],
   "reqs_only_in_json": 0,
-  "cases_total": 2396,
-  "cases_mapped": 2391,
-  "cases_runnable": 418,
+  "cases_total": 2398,
+  "cases_mapped": 2393,
+  "cases_runnable": 420,
   "cases_skipped_at_collection": 1973,
   "orphan_cases": 0,
   "harness_cases": 5,
@@ -40,7 +40,7 @@
     }
   ],
   "requirements_with_no_test": [],
-  "requirements_verified": 11,
-  "cases_verified": 12,
+  "requirements_verified": 12,
+  "cases_verified": 13,
   "cases_verified_failed": 2
 }

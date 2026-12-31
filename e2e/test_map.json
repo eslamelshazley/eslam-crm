@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:38:09.748Z",
+  "generated_at": "2026-12-31T11:39:29.293Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -15,9 +15,9 @@
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2396,
-    "cases_mapped": 2391,
-    "cases_runnable": 418,
+    "cases_total": 2398,
+    "cases_mapped": 2393,
+    "cases_runnable": 420,
     "cases_skipped_at_collection": 1973,
     "orphan_cases": 0,
     "harness_cases": 5,
@@ -44,8 +44,8 @@
       }
     ],
     "requirements_with_no_test": [],
-    "requirements_verified": 11,
-    "cases_verified": 12,
+    "requirements_verified": 12,
+    "cases_verified": 13,
     "cases_verified_failed": 2
   },
   "requirements": [
@@ -7422,6 +7422,20 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R10",
           "source": "generated"
+        },
+        {
+          "file": "req/p20-source-field.spec.ts",
+          "name": "S-PIPE-22.R10 · the source is whatever he typed, and it does not move once written",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p20-source-field.spec.ts",
+          "name": "S-PIPE-22.R10 · a lead added with no source carries none",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         },
         {
           "file": "req/wa-pipeline.spec.ts",
@@ -34585,6 +34599,18 @@
       "file": "req/p20-data-and-dnd.spec.ts",
       "name": "O-DND-01.R2 · السيلز مالوش طريقة يشيل حظر، والمحاولة القسرية بترجع والبلوك واقف",
       "requirement": "O-DND-01.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p20-source-field.spec.ts",
+      "name": "S-PIPE-22.R10 · the source is whatever he typed, and it does not move once written",
+      "requirement": "S-PIPE-22.R10",
+      "skip": null
+    },
+    {
+      "file": "req/p20-source-field.spec.ts",
+      "name": "S-PIPE-22.R10 · a lead added with no source carries none",
+      "requirement": "S-PIPE-22.R10",
       "skip": null
     },
     {

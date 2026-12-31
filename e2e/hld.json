@@ -1,5 +1,5 @@
 {
- "what": "The HLD as one rule per HLD id. Every rule cites the requirement ids it serves. This is the file the page, the code map and the test map key on.",
+ "what": "The HLD as one rule per HLD id, kept for its rule text only. It was written at build 20261230-0703 and holds 524 rules; it is NOT the file the page, the code map or the test map key on - that claim was true when it was written and is not any more. The register is e2e/traceability.json (606 HLD rows) and the prose is docs/HLD.md. Nothing in the tree reads this file.",
  "id_scheme": "HLD-001 to HLD-520, one id per rule, in document order. A rule that points at another rule points at its HLD id.",
  "note": "The retired ids were containers from an earlier generation of the document and share numbers with rules 001 to 082. The retired table is the bridge, and it is the only place that refers to the old generation.",
  "assumptions_note": "Six rules carry an assumed value the requirement set leaves open. Each is flagged `assumed`, keeps the wording it replaced in `was`, and names in `assumed_from` what the assumption was taken from. Overruling one means changing that rule alone.",

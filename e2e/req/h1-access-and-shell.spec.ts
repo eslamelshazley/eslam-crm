@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures';
-import { hasSeller, hasHos, hasOwner, NO_SELLER, NO_HOS, login, logout, gotoLogin } from '../helpers';
+import { hasSeller, hasHos, hasOwner, NO_SELLER, NO_HOS, login, logout, gotoLogin, openRail } from '../helpers';
+import { rows } from '../hooks';
 import { REQUIREMENTS } from '../requirements';
 import { notRunnableReason } from '../not-runnable';
 
@@ -553,4 +554,326 @@ test.describe('H1 · Access and the shell', () => {
   });
 });
 
-/* ---- the rest of H1, still to be written ---- */
+/* ---- A-SHELL, written 31 December 2026 ----
+   Each case asserts the behaviour its requirement states, not that a control exists.
+   None of them has been run: they are written and wired, not verified. */
+
+test.describe('H1 · the shell, row by row', () => {
+  test('A-SHELL-01.R1-a · the header search waits for a second character', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const q = page.locator('#q');
+    await q.fill('ا');
+    await page.waitForTimeout(400);
+    await expect(page.locator('#q-res'), 'حرف واحد ما بيدورش').toBeHidden();
+    await q.fill('01');
+    await expect(page.locator('#q-res'), 'حرفين بيدوروا').toBeVisible({ timeout: 10_000 });
+  });
+
+  test('A-SHELL-01.R1-b · a result names the lead and its number', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const all = await rows(page, 'leads', {});
+    const lead = (all || []).find((l: any) => l.phone_e164 && String(l.phone_e164).length >= 4);
+    test.skip(!lead, 'مفيش ليد في القاعدة عليه رقم يدور عليه');
+    const frag = String(lead.phone_e164).slice(-4);
+    await page.fill('#q', frag);
+    const item = page.locator('#q-res .q-item').first();
+    await expect(item).toBeVisible({ timeout: 10_000 });
+    await expect(item.locator('.q-name')).not.toHaveText('');
+    await expect(item.locator('.q-meta')).toContainText(frag);
+  });
+
+  test('A-SHELL-01.R2-a · picking a result opens that lead and marks its tab', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const all = await rows(page, 'leads', {});
+    const lead = (all || []).find((l: any) => l.phone_e164 && String(l.phone_e164).length >= 4);
+    test.skip(!lead, 'مفيش ليد في القاعدة يدور عليه');
+    await page.fill('#q', String(lead.phone_e164).slice(-4));
+    const item = page.locator('#q-res .q-item[data-lead="' + lead.id + '"]');
+    test.skip((await item.count()) === 0, 'الليد مش في أول نتايج البحث');
+    await item.click();
+    const panel = page.locator('#lead-panel');
+    await expect(panel, 'البانل فتح على الليد الصح').toBeVisible({ timeout: 15_000 });
+    await expect(panel).toHaveAttribute('data-lead', lead.id);
+    await expect(page.locator('.rail button.on'), 'التاب اللي مالك الليد متعلم').toHaveCount(1);
+  });
+
+  test('A-SHELL-06.R1-a · the install row is offered only when the browser can prompt', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'notifs');
+    await expect(page.locator('#notif-body'), 'شاشة إعدادات الإشعارات').toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('[data-testid=install-row]'), 'المتصفح ما بيعرضش تنصيب، فمافيش صف').toHaveCount(0);
+    await page.evaluate(() => { window.dispatchEvent(new Event('beforeinstallprompt')); });
+    await openRail(page, 'leads');
+    await openRail(page, 'notifs');
+    await expect(page.locator('[data-testid=install-row]'), 'المتصفح عرض التنصيب، فالصف ظهر').toBeVisible({ timeout: 15_000 });
+  });
+
+  test('A-SHELL-07.R2-a · a stored build that differs reloads the page once', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const want = await page.evaluate(() => (window as any).CRM_BUILD || '');
+    expect(want, 'الصفحة بتحمل رقم البناء').toBeTruthy();
+    await page.evaluate(() => {
+      localStorage.setItem('crm_build', '19990101-0000');
+      sessionStorage.removeItem('crm_build_reloaded');
+    });
+    let navs = 0;
+    page.on('framenavigated', (f) => { if (f === page.mainFrame()) navs++; });
+    await page.reload();
+    await page.waitForTimeout(6000);
+    expect(await page.evaluate(() => localStorage.getItem('crm_build')), 'البناء المتخزن بقى الحالي').toBe(want);
+    expect(await page.evaluate(() => sessionStorage.getItem('crm_build_reloaded')), 'الريلود اتعمل مرة واحدة').toBe('1');
+    expect(navs, 'الصفحة اتحملت مرتين بالكتير: الريلود الأصلي وواحد من التطبيق').toBeLessThanOrEqual(2);
+  });
+
+  test('A-SHELL-09.R2-a · a typed draft is kept per user and per screen', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'leads');
+    await page.locator('[data-leadadd]').first().click();
+    await page.fill('#la-name', 'مسودة اختبار');
+    await page.waitForTimeout(300);
+    const d = await page.evaluate(() => JSON.parse(localStorage.getItem('crm_drafts') || '{}'));
+    const key = Object.keys(d).find((k) => /\|f:leads:la-name$/.test(k));
+    expect(key, 'المسودة اتخزنت على الشاشة والليلة').toBeTruthy();
+    expect(String(key), 'المفتاح فيه المستخدم والشاشة والحقل').toMatch(/^u:[0-9a-f-]{36}\|f:leads:la-name$/);
+    expect((d as any)[key as string].v).toBe('مسودة اختبار');
+  });
+
+  test('A-SHELL-09.R2-b · the draft comes back when the form is drawn again', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'leads');
+    await page.locator('[data-leadadd]').first().click();
+    await page.fill('#la-name', 'مسودة ترجع');
+    await page.waitForTimeout(300);
+    await page.locator('#la-x').click();
+    await expect(page.locator('#lead-add-pop')).toHaveCount(0);
+    await page.locator('[data-leadadd]').first().click();
+    await expect(page.locator('#la-name'), 'الحقل رجع فيه النص').toHaveValue('مسودة ترجع', { timeout: 10_000 });
+  });
+
+  test('A-SHELL-09.R3-a · signing out drops the drafts', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'leads');
+    await page.locator('[data-leadadd]').first().click();
+    await page.fill('#la-name', 'مسودة تروح مع الخروج');
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => localStorage.getItem('crm_drafts')), 'المسودة اتخزنت قبل الخروج').not.toBeNull();
+    await logout(page);
+    expect(await page.evaluate(() => localStorage.getItem('crm_drafts')), 'المسودات اتشالت مع الخروج').toBeNull();
+  });
+
+  test('A-SHELL-09.R4-a · a draft whose lead is not visible goes at the next load', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'leads');
+    await page.locator('[data-leadadd]').first().click();
+    await page.fill('#la-name', 'مسودة');
+    await page.waitForTimeout(300);
+    const uid = await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('crm_drafts') || '{}');
+      const k = Object.keys(d).find((x) => x.indexOf('|f:') > 0);
+      return k ? k.slice(2, k.indexOf('|')) : '';
+    });
+    expect(uid, 'عرفنا المستخدم من مفتاح المسودة').toBeTruthy();
+    const ghost = '00000000-0000-4000-8000-000000000000';
+    await page.evaluate(({ u, g }) => {
+      const d = JSON.parse(localStorage.getItem('crm_drafts') || '{}');
+      d['u:' + u + '|note:' + g] = { v: 'مسودة على ليد مش موجود', t: Date.now() };
+      localStorage.setItem('crm_drafts', JSON.stringify(d));
+    }, { u: uid, g: ghost });
+    await page.reload();
+    await page.waitForTimeout(6000);
+    const left = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('crm_drafts') || '{}')));
+    expect(left.some((k) => k.indexOf('|note:' + ghost) > 0), 'مسودة ليد مش باين اتشالت').toBe(false);
+  });
+
+  test('A-SHELL-09.R5-a · a draft older than thirty days is dropped', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'leads');
+    await page.locator('[data-leadadd]').first().click();
+    await page.fill('#la-name', 'قديمة');
+    await page.waitForTimeout(300);
+    const uid = await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('crm_drafts') || '{}');
+      const k = Object.keys(d).find((x) => x.indexOf('|f:') > 0);
+      return k ? k.slice(2, k.indexOf('|')) : '';
+    });
+    expect(uid, 'عرفنا المستخدم من مفتاح المسودة').toBeTruthy();
+    await page.evaluate((u) => {
+      const d = JSON.parse(localStorage.getItem('crm_drafts') || '{}');
+      d['u:' + u + '|f:leads:la-name'] = { v: 'مسودة عمرها واحد وتلاتين يوم', t: Date.now() - 31 * 86400000 };
+      localStorage.setItem('crm_drafts', JSON.stringify(d));
+    }, uid);
+    await page.reload();
+    await page.waitForTimeout(6000);
+    const left = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('crm_drafts') || '{}')));
+    expect(left.some((k) => k === 'u:' + uid + '|f:leads:la-name'), 'المسودة القديمة اتشالت').toBe(false);
+    await openRail(page, 'leads');
+    await page.locator('[data-leadadd]').first().click();
+    await expect(page.locator('#la-name'), 'الحقل مش رجع فيه نص قديم').toHaveValue('');
+  });
+});
+
+/* A-SHELL-10.R1: the app reads every time in Cairo time. The browser in this block is UTC,
+   so a time rendered from the browser's own zone would be wrong by two or three hours. */
+test.describe('H1 · Cairo time', () => {
+  test.use({ timezoneId: 'UTC' });
+
+  test('A-SHELL-10.R1-a · a row shows the Cairo time, not the browser time', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'leads');
+    const all = await rows(page, 'leads', {});
+    const byId = new Map((all || []).map((l: any) => [String(l.id), l]));
+    const rowsOnScreen = page.locator('.lrow[data-lead]');
+    const n = await rowsOnScreen.count();
+    let picked: { id: string; iso: string } | null = null;
+    for (let i = 0; i < n; i++) {
+      const id = await rowsOnScreen.nth(i).getAttribute('data-lead');
+      const l = id ? (byId.get(id) as any) : null;
+      if (l && l.last_attempt_at) { picked = { id: String(id), iso: String(l.last_attempt_at) }; break; }
+    }
+    test.skip(!picked, 'مفيش ليد على الشاشة عليه مكالمة مسجلة');
+    const when = (tz: string) => {
+      const d = new Date((picked as any).iso);
+      const day = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: tz }).format(d);
+      const hm = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).format(d);
+      return day + ' · ' + hm;
+    };
+    const cairo = when('Africa/Cairo');
+    const utc = when('UTC');
+    expect(cairo, 'توقيت القاهرة مش زي UTC، فالحالتين مش هيتلخبطوا').not.toBe(utc);
+    const cell = page.locator('.lrow[data-lead="' + (picked as any).id + '"] [data-t="last-call"]');
+    await expect(cell).toHaveText(cairo);
+    await expect(cell).not.toHaveText(utc);
+  });
+});
+
+
+/* ---- A-SHELL-02 and A-SHELL-07, written 31 December 2026 ----
+   The account popup and the service-worker reload. None of these has been run: they are
+   written against the build and wired to their requirement, not verified. */
+
+test.describe('H1 · the account popup and the worker', () => {
+  const meIdOf = (page: any) => page.evaluate(() => {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || '';
+      if (k.indexOf('sb-') !== 0 || k.indexOf('auth-token') < 0) continue;
+      try {
+        const j = JSON.parse(localStorage.getItem(k) || '{}');
+        const u = j.user || (j.currentSession && j.currentSession.user);
+        if (u && u.id) return u.id as string;
+      } catch (e) { /* not the session key */ }
+    }
+    return '';
+  });
+
+  const openAccount = async (page: any) => {
+    await page.locator('#me-btn').click();
+    await page.locator('#myacct').click();
+    await expect(page.locator('#ma-pop')).toBeVisible();
+  };
+
+  test('A-SHELL-02.R3-a · a valid phone and email save and read back on the profile', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const meId = await meIdOf(page);
+    expect(meId, 'عرفنا المستخدم من التوكن').toBeTruthy();
+    const before = (await rows(page, 'profiles', {} as any)).find((p: any) => p.id === meId) || {};
+    await openAccount(page);
+    const wasPhone = await page.inputValue('[data-testid=acct-phone]');
+    const wasEmail = await page.inputValue('[data-testid=acct-email]');
+    /* a number nobody else holds: the last nine digits of the clock, which is the shape
+       normalizePhone turns into +201xxxxxxxxx */
+    const digits = String(Date.now()).slice(-9);
+    const typedPhone = '010' + digits.slice(0, 8);
+    const typedEmail = 'qa.' + digits + '@example.com';
+    await page.fill('[data-testid=acct-phone]', typedPhone);
+    await page.fill('[data-testid=acct-email]', typedEmail);
+    await page.click('[data-testid=acct-save]');
+    await expect(page.locator('#toast')).toContainText('اتحفظ');
+    await expect(page.locator('#ma-pop'), 'البوب أب بيتقفل بعد الحفظ').toBeHidden();
+    const saved = (await rows(page, 'profiles', {} as any)).find((p: any) => p.id === meId) || {};
+    expect(saved.phone_e164, 'الرقم اتحفظ بالصيغة الدولية').toBe('+20' + typedPhone.slice(1));
+    expect(saved.email, 'الإيميل اتحفظ زي ما اتكتب').toBe(typedEmail);
+    /* put the account back the way the other cases expect to find it */
+    await openAccount(page);
+    await page.fill('[data-testid=acct-phone]', wasPhone);
+    await page.fill('[data-testid=acct-email]', wasEmail);
+    await page.click('[data-testid=acct-save]');
+    await expect(page.locator('#toast')).toContainText('اتحفظ');
+    const back = (await rows(page, 'profiles', {} as any)).find((p: any) => p.id === meId) || {};
+    expect(back.phone_e164 || '', 'الرقم رجع زي ما كان').toBe(before.phone_e164 || '');
+    expect(back.email || '', 'الإيميل رجع زي ما كان').toBe(before.email || '');
+  });
+
+  test('A-SHELL-02.R3-b · the popup opens on what the server holds, and the name is read-only', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const meId = await meIdOf(page);
+    const row = (await rows(page, 'profiles', {} as any)).find((p: any) => p.id === meId) || {};
+    await openAccount(page);
+    await expect(page.locator('[data-testid=acct-phone]')).toHaveValue(row.phone_e164 || '');
+    await expect(page.locator('[data-testid=acct-email]')).toHaveValue(row.email || '');
+    await expect(page.locator('#ma-name'), 'الاسم بيتقرا من الحساب ومش بيتعدل هنا').toHaveAttribute('readonly', '');
+  });
+
+  test('A-SHELL-02.R4-a · a phone already on another account is refused and nothing changes', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const meId = await meIdOf(page);
+    const all = await rows(page, 'profiles', {} as any);
+    const mine = all.find((p: any) => p.id === meId) || {};
+    const other = all.find((p: any) => p.id !== meId && p.phone_e164 && p.phone_e164 !== mine.phone_e164);
+    test.skip(!other, 'مفيش حساب تاني عليه رقم في القاعدة');
+    await openAccount(page);
+    await page.fill('[data-testid=acct-phone]', String(other.phone_e164));
+    await page.click('[data-testid=acct-save]');
+    await expect(page.locator('#toast')).toContainText('مستخدم على حساب تاني');
+    await expect(page.locator('#ma-pop'), 'البوب أب بيفضل مفتوح على الرفض').toBeVisible();
+    const after = (await rows(page, 'profiles', {} as any)).find((p: any) => p.id === meId) || {};
+    expect(after.phone_e164 || '', 'الرقم ما اتغيرش').toBe(mine.phone_e164 || '');
+    const otherAfter = (await rows(page, 'profiles', {} as any)).find((p: any) => p.id === other.id) || {};
+    expect(otherAfter.phone_e164, 'رقم صاحبه ما اتاخدش').toBe(other.phone_e164);
+  });
+
+  test('A-SHELL-07.R3-a · a new worker taking over an open tab reloads it once', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    /* a tab that has a controller is the one the worker path can reload: the first load
+       after sign-in registers the worker, the second one is controlled by it */
+    await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30_000 });
+    const build = await page.evaluate(() => String((window as any).CRM_BUILD || ''));
+    test.skip(!build, 'مفيش ختم بيلد في الصفحة');
+    /* a worker whose cache is a newer build, which is what a deploy leaves behind */
+    const newer = /-\d+$/.test(build) ? build.replace(/-(\d+)$/, (_m: string, d: string) => '-' + String(Number(d) + 1).padStart(d.length, '0')) : build + '-9';
+    await page.route('**/sw.js', (route) => route.fulfill({
+      contentType: 'application/javascript',
+      body: "const CACHE='crm-" + newer + "';\n" +
+        "self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then(() => self.skipWaiting())); });\n" +
+        "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });\n" +
+        "self.addEventListener('fetch', () => {});\n",
+    }));
+    let navs = 0;
+    page.on('framenavigated', (f) => { if (f === page.mainFrame()) navs++; });
+    await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update();
+    });
+    /* the tab stores the newer build and reloads itself, once */
+    await page.waitForFunction((want) => localStorage.getItem('crm_build') === want, newer, { timeout: 30_000 });
+    await page.waitForTimeout(3000);
+    expect(navs, 'ريلود واحد بس، مش اتنين').toBe(1);
+    expect(await page.evaluate(() => localStorage.getItem('crm_build')), 'البيلد الجديد اتخزن').toBe(newer);
+    await expect(page.locator('#login-form'), 'التاب بيرجع على الشل مش على اللوجين').toBeHidden();
+  });
+});

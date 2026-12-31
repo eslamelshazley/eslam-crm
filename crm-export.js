@@ -45,12 +45,12 @@
 
   /* what the file will never contain, named on the screen */
   var NOT_COVERED = [
-    'ملفات التخزين: صور CIL وصور الوحدات في Supabase Storage',
+    'ملفات التخزين: صور CIL وصور الوحدات — بتتصدّر بأمر tools/export-buckets.mjs في نفس وقت النسخة، مش جوه الملف ده (O-OPS-01.R4)',
     'حسابات الدخول في auth.users: الإيميل والباسورد والجلسات',
     'أي صف مش مسموح لصاحب الشركة يقراه بصلاحيات قاعدة البيانات'
   ];
   var NOT_COVERED_EN = [
-    'Storage objects: CIL photos and unit photos in Supabase Storage',
+    'Storage objects: CIL photos and unit photos — exported by tools/export-buckets.mjs in the same run as this dump, not inside this file (O-OPS-01.R4)',
     'Sign-in accounts in auth.users: emails, passwords and sessions',
     'Any row the database does not let the owner read'
   ];

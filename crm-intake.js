@@ -34,7 +34,8 @@
    What this file is not: a second writer of any figure. Every number it shows
    is read from the database at the moment it is shown, and every action goes
    through the function or the table that already owns it (crm_add_lead,
-   crm_route_leads, crm_return_to_pool, crm_set_dnc). Where the database has no
+   crm_distribute, crm_reassign, crm_route_by_label, crm_return_to_pool,
+   crm_set_dnc). Where the database has no
    way to record something - the reason on a reassignment, for one - the screen
    says so instead of pretending.
 
@@ -1258,10 +1259,10 @@
     return (v === null || v === undefined || v === '' || isNaN(Number(v))) ? capDefault : Number(v);
   }
 
-  /* A guard the screen can hold on its own, for as long as crm_distribute and
-     crm_reassign are not on the database. It is a check, not the designed
-     enforcement, and the screen says so: two reads (who holds each lead now,
-     and how loaded the target is) before one call. */
+  /* A pre-check the screen holds on its own, beside the function that enforces it.
+     crm_distribute and crm_reassign are on the database now (0119:935, 0119:969,
+     replaced by 0203 and 0216), so this is a read before the call and not a substitute
+     for it: who holds each lead now, and how loaded the target is. */
   async function renderDist(body) {
     body.innerHTML = '<div class="card"><p class="muted">' + T('لحظة…') + '</p></div>';
     var d = await distData();
@@ -1422,7 +1423,12 @@
           '<button class="ghost small" type="button" id="ci-route" data-act="' + (chosen ? 'reassign' : 'assign') + '">' + T('حوّل') + '</button>' +
           '<button class="ghost small" type="button" id="ci-pool" data-act="return">' + T('رجّع للبول') + '</button>' +
         '</div>' +
-        '<p class="muted">' + T('الحماية اللي هنا فحص في الشاشة: السيلز اللي على السقف مش بياخد ليدز، والليد اللي بقى مع حد تاني مش بيتحرك. المنع النهائي في الداتابيز لسه مش منزل.') + '</p>' +
+        /* 0227: the move is crm_distribute (or crm_reassign when the leads come off a
+           seller), and the cap and the team are enforced there. What this screen does is
+           a preview: it counts and warns before the call. The old sentence told the
+           manager the enforcement was not on the database, which stopped being true the
+           moment 0119 was applied. */
+        '<p class="muted">' + T('الحماية في الداتابيز: التحويل بيمشي على crm_distribute (أو crm_reassign لو الليدز مع سيلز)، والسقف والنطاق بيتفرضوا هناك. اللي هنا فحص وعرض للعدد قبل ما تتنفذ.') + '</p>' +
         (unR.count !== null && unR.count > un.length
           ? '<p class="muted">' + T('معروض') + ' ' + un.length + ' ' + T('من') + ' ' + unR.count + '</p>' : '') +
         (shown.length ? '<div class="dist-rows">' + rowsHtml + '</div>'
@@ -1590,16 +1596,26 @@
       } else {
         res = await callFn('crm_distribute', { p_lead_ids: ids, p_to_seller: to, p_reason: why });
       }
-      /* LLD-938 / LLD-037: only a database without the function falls back. A
-         refusal is the answer, and routing around it would move leads the
-         function just refused to move. */
-      if (res.missing) {
-        var rr = await sb.rpc('crm_route_leads', { p_leads: ids, p_to: to });
-        res = rr.error ? { error: rr.error } : { data: rr.data };
-      }
+      /* 0227: crm_distribute and crm_reassign are on the database (0119:935 and 0119:969,
+         the second replaced by 0203 and 0216), so the crm_route_leads fallback is gone.
+         A database that answers "function not found" is one the app cannot move a lead
+         on, and saying so is better than routing around it with a call that opens a
+         batch the design says a handover must not open (LLD-761). */
       route.disabled = false;
+      if (res.missing) return toast(T('محتاج تشغيل 0119 (crm_distribute / crm_reassign) على الداتابيز'), true);
       if (res.error) return toast(refMsg(res.error), true);
-      var moved = (res.data && (res.data.assigned || res.data.routed || res.data.moved || res.data.claimed)) || ids.length;
+      /* the count the function answered with, and only then a guess: `assigned` is 0 when
+         every selected lead was at its cap, and reading that as "none answered" would
+         claim the whole selection moved. crm_claim_leads takes what is left instead of
+         refusing, so a zero here is a real answer, not a missing one. */
+      var moved = null;
+      if (res.data) {
+        if (res.data.assigned != null) moved = res.data.assigned;
+        else if (res.data.routed != null) moved = res.data.routed;
+        else if (res.data.moved != null) moved = res.data.moved;
+        else if (res.data.claimed != null) moved = res.data.claimed;
+      }
+      if (moved == null) moved = ids.length;
       var note = await noteMove(ids, why, 'route', to);
       st.sel = {};
       st.loadOk = false;

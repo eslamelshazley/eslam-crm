@@ -1799,7 +1799,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-05.R1",
-  "hook": "`[data-testid=tl-kpi-row]` as a team lead",
+  "hook": "`[data-testid=admin-kpi-row]` as a team lead",
   "call": "`drawKpi()`",
   "readback": "per-seller batches, distinct leads, answered, follow-ups, late follow-ups and meetings for the team"
  },
@@ -1807,7 +1807,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-05.R2",
-  "hook": "`[data-testid=tl-pool]`, `[data-testid=tl-open-batch]`",
+  "hook": "`[data-testid=admin-kpi-pool]`, `[data-testid=admin-kpi-row] [data-col=open-batch-leads]` as a team lead",
   "call": "`drawKpi()`",
   "readback": "pool size and each seller's open-batch count equal `test_scalar('tl_state',{team})`"
  },
@@ -1815,7 +1815,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-05.R3",
-  "hook": "`[data-testid=tl-kpi-row]` for an inactive seller",
+  "hook": "`[data-testid=admin-kpi-row]` for an inactive seller",
   "call": "`drawKpi()`",
   "readback": "the seller keeps the period's figures with their state marked; a seller with no activity shows zeros"
  },
@@ -3868,7 +3868,7 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-01.R4",
-  "hook": "`.att-table tbody tr`",
+  "hook": "`[data-testid=att-row]`",
   "call": "`drawAttendance({from,to})`",
   "readback": "Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "from": "atomic-split",

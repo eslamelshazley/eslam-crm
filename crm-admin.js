@@ -628,6 +628,28 @@
       ' data-testid="admin-exceptions"');
 
     host.innerHTML = html;
+    /* O-OVER-01 and O-OVER-03: the handles the hooks already name, put on the elements that
+       already render those things. Attributes only - nothing here moves, restyles or removes
+       anything, and every element below is one this screen painted a line earlier.
+         ov-figure    the six figures across the top, one handle each, in screen order
+         ov-recent    the newest-five card
+         ov-rollup    the per-seller rollup card
+         ov-pool-age  the pool-wait card (waiting time, never pulled, never called)
+         exc-row      every exception row, inside the exceptions card */
+    ['pool', 'week-calls', 'qualified', 'week-meetings', 'open-batches', 'owned'].forEach(function (k) {
+      var el = host.querySelector('.card[data-t="' + k + '"]');
+      if (el) el.setAttribute('data-testid', 'ov-figure');
+    });
+    var recentEl = host.querySelector('[data-t="newest-leads"]');
+    if (recentEl) recentEl.setAttribute('data-testid', 'ov-recent');
+    var rollupEl = host.querySelector('[data-testid="admin-over-rollup"]');
+    if (rollupEl && rollupEl.closest('.card')) rollupEl.closest('.card').setAttribute('data-testid', 'ov-rollup');
+    var poolCountEl = host.querySelector('[data-testid="admin-over-pool-count"]');
+    if (poolCountEl && poolCountEl.closest('.card')) poolCountEl.closest('.card').setAttribute('data-testid', 'ov-pool-age');
+    var excEl = host.querySelector('[data-testid="admin-exceptions"]');
+    if (excEl) Array.prototype.forEach.call(excEl.querySelectorAll('tbody tr'), function (tr) {
+      tr.setAttribute('data-testid', 'exc-row');
+    });
     var toData = host.querySelector('[data-act="to-data"]');
     if (toData) toData.addEventListener('click', function () { openTab('data'); });
   }
@@ -934,6 +956,13 @@
           }).join('') + '</tbody></table></div>'
         : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش تارجت') + '</p>');
     host.innerHTML = html;
+    /* O-KPI-06.R1: the two cells the hook names, on the cells that already carry them -
+       the target is the third column of the row, the actual is the fourth. Attributes only. */
+    Array.prototype.forEach.call(host.querySelectorAll('[data-testid="admin-targets-row"] tbody tr'), function (tr) {
+      var td = tr.querySelectorAll('td');
+      if (td[2]) td[2].setAttribute('data-testid', 'kpi-target');
+      if (td[3]) td[3].setAttribute('data-testid', 'kpi-actual');
+    });
 
     var mEl = host.querySelector('[data-t="month"]');
     if (mEl) mEl.addEventListener('change', function () {
@@ -1059,6 +1088,15 @@
     html += '<div class="card" data-testid="admin-compare"><div data-slot="compare"><p class="muted">' + T('بيقرأ') + '…</p></div></div>';
     html += '</div>';
     host.innerHTML = html;
+    /* O-KPI-03: the funnel steps and the result-mix rows, named on the rows that already exist.
+       Attributes only; the tables are painted above by the same tableHtml that painted them
+       before this line was added. */
+    Array.prototype.forEach.call(host.querySelectorAll('[data-testid="admin-funnel"] tbody tr'), function (tr) {
+      tr.setAttribute('data-testid', 'funnel-step');
+    });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-testid="admin-mix"] tbody tr'), function (tr) {
+      tr.setAttribute('data-testid', 'mix-row');
+    });
     wireKpiSubTabs(host);
     wireRange(host, function () { drawKpi(host); });
     var tslot = host.querySelector('[data-slot="targets"]');

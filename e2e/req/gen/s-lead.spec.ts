@@ -5928,6 +5928,12 @@ test.describe('S-LEAD · The panel and its results (generated)', () => {
     (row.skip ? test.skip : test)(row.code + ' · ' + row.kind + (row.skip ? ' · recorded gap' : ''), async ({ page }) => {
       /* cases whose work is genuinely slow get room; a slow machine must never read as a red */
       if (SLOW.has(row.code)) test.slow();
+      /* a read with no screen side proves the read path answered, not that the product is
+         right. The report has to be able to tell those greens from compared ones. */
+      const cmp = row.rb && row.rb.cmp;
+      test.info().annotations.push(cmp
+        ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
+        : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
       await runHookCase(page, row);
     });
   }

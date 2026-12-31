@@ -195,6 +195,61 @@ const SCREEN: Record<string, { rail: string; openRow?: boolean }> = {
   'S-DEAL': { rail: 'leads', openRow: true },
 };
 
+
+/* The screen side of a read back. A row that names rb.cmp says what the screen must show and
+   which part of the oracle's answer it must equal; without it the read only proves the read path
+   answered, which is why the report marks those cases smoke rather than compared. */
+const AR_DIGITS = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+
+function normaliseDigits(text: string): string {
+  return text.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660));
+}
+
+function firstNumber(text: string): number | null {
+  const t = normaliseDigits(text).replace(/[\u066c,\s\u00a0]/g, '');
+  const m = t.match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+
+function pathGet(body: any, field: string): any {
+  return field.split('.').reduce((acc, k) => (acc == null ? acc : acc[k]), body);
+}
+
+async function screenValue(page: Page, cmp: any): Promise<any> {
+  const els = page.locator(cmp.sel);
+  if (cmp.take === 'count') return await els.count();
+  const n = await els.count();
+  if (!n) return null;
+  if (cmp.take === 'ids') {
+    const vals = await els.evaluateAll((nodes, attr) => nodes.map((el) => el.getAttribute(attr as string)), cmp.attr || 'data-id');
+    return vals;
+  }
+  const text = (await els.first().innerText()) || '';
+  if (cmp.take === 'text') return normaliseDigits(text).trim();
+  return firstNumber(text);
+}
+
+function oracleValue(body: any, cmp: any): any {
+  let v = cmp.field === 'count' && Array.isArray(body) ? body.length : pathGet(body, String(cmp.field));
+  if (Array.isArray(body) && cmp.field !== 'count' && Array.isArray(v) === false && body.length === 1) {
+    v = pathGet(body[0], String(cmp.field));
+  }
+  if (cmp.scale === 'percent' && typeof v === 'number') v = Number((v * 100).toFixed(1));
+  return v;
+}
+
+async function assertAgainstScreen(page: Page, row: HookRow, rb: any, body: any): Promise<void> {
+  const cmp = rb.cmp;
+  if (!cmp || !cmp.sel) return;
+  const screen = await screenValue(page, cmp);
+  const oracle = oracleValue(body, cmp);
+  expect(
+    screen,
+    row.code + ': ' + cmp.sel + ' (take ' + cmp.take + ') against the oracle field ' + cmp.field +
+      (cmp.scale ? ' scaled ' + cmp.scale : '') + ' - oracle value ' + JSON.stringify(oracle),
+  ).toEqual(oracle);
+}
+
 export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   if (row.skip) {
     test.skip(true, row.skip);
@@ -472,6 +527,7 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
       const res = await raw(page, 'test_scalar', { p_key: a[0], p_args: {} });
       expect(res.status, 'test_scalar(' + a[0] + ') answers for ' + row.code).toBeLessThan(300);
       expect(res.body, 'test_scalar(' + a[0] + ') returns something for ' + row.code).not.toBeNull();
+      await assertAgainstScreen(page, row, rb, res.body);
       return;
     }
     if (rb.fn === 'test_rows' && a[0]) {
@@ -484,11 +540,21 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
     return;
   }
   if (rb.table && rb.column) {
-    const res = await raw(page, 'test_rows', { p_tbl: rb.table, p_where: {}, p_order: null, p_limit: 5 });
+    /* a compared table read must name its own where, order and limit: the default of an empty
+       where and five rows would put five rows against a full screen list and call a correct
+       screen a defect */
+    const cmp: any = rb.cmp || {};
+    const res = await raw(page, 'test_rows', {
+      p_tbl: rb.table,
+      p_where: cmp.where || {},
+      p_order: cmp.order || null,
+      p_limit: cmp.limit || 5,
+    });
     expect(res.status, 'reading ' + rb.table + ' for ' + row.code).toBeLessThan(300);
     const list = Array.isArray(res.body) ? res.body : [];
     expect(list.length, 'the read back table ' + rb.table + ' has rows for ' + row.code).toBeGreaterThan(0);
     expect(Object.keys(list[0]), rb.table + ' carries ' + rb.column + ' for ' + row.code).toContain(rb.column);
+    await assertAgainstScreen(page, row, rb, list);
     return;
   }
   test.skip(true, 'the read back names no table for ' + row.code + ': ' + JSON.stringify(rb));

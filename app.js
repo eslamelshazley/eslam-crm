@@ -11826,7 +11826,11 @@ function notifWhen(iso) {
 }
 
 async function notifOpen(n) {
-  try { await sb.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id); } catch (_) {}
+  /* a swallowed write here means the notice is still unread on the server while the screen
+     has moved on, so it returns on the next load and the badge never drops; the failure is
+     reported instead of hidden */
+  const { error: readErr } = await sb.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id);
+  if (readErr) toast(readErr.message || 'مش عارف أعلّم الإشعار مقروء', true);
   closeNotifPop();
   refreshNotifBadge();
   const go = n.target_type;

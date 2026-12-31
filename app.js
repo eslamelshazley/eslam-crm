@@ -9462,7 +9462,7 @@ async function drawLabels(body, refresh) {
   const deleteLabel = async (id) => {
     const l = (ownerState.labels || []).find((x) => x.id === id);
     if (!l) return;
-    const { count } = await sb.from('lead_labels').select('id', { count: 'exact', head: true }).eq('label_id', id);
+    const { count } = await sb.from('lead_labels').select('lead_id', { count: 'exact', head: true }).eq('label_id', id);
     const n = count || 0;
     const msg = n
       ? T('الليبل «') + l.name + T('» مستخدم على ') + n + T(' ليد. لو مسحته هيتشال من عليهم كلهم. أكمل؟')
@@ -9559,7 +9559,7 @@ async function drawLabels(body, refresh) {
      delete confirmation. One exact count per label, filled in after the list paints. */
   (async () => {
     for (const l of (ownerState.labels || [])) {
-      const { count } = await sb.from('lead_labels').select('id', { count: 'exact', head: true }).eq('label_id', l.id);
+      const { count } = await sb.from('lead_labels').select('lead_id', { count: 'exact', head: true }).eq('label_id', l.id);
       const cell = body.querySelector('[data-t="label-count"][data-label="' + l.id + '"]');
       if (cell) cell.textContent = String(count || 0);
     }

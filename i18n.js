@@ -1,6 +1,16 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "إشعارات الموبايل": "Phone notifications",
+    "اتعلم الكل مقروء": "Mark all as read",
+    "المتصفح مش بيدعم": "The browser does not support it",
+    "بيجيب الإشعارات": "Loading notifications",
+    "مرفوض من المتصفح": "Refused by the browser",
+    "مش عارف أعلّم الكل": "Could not mark all as read",
+    "مش مفعّل": "Not enabled",
+    "من إعدادات الإشعارات": "From the notification settings",
+    "اخفي الباسورد": "Hide the password",
+    "خطأ:": "Error:",
     "النسخ الاحتياطي": "Backup",
     "إدارة": "Management",
     "البيعات والريسيل": "Sales and resale",

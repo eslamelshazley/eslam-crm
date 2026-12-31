@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-31T12:22:37.412Z",
+  "generated_at": "2026-12-31T12:23:25.907Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 354,
     "reqs_in_json": 354,
-    "covered": 297,
-    "partial": 57,
+    "covered": 302,
+    "partial": 52,
     "none": 0,
     "not_testable": 8,
-    "blocked": 49,
+    "blocked": 44,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2466,
-    "cases_mapped": 2466,
-    "cases_runnable": 530,
+    "cases_total": 2471,
+    "cases_mapped": 2471,
+    "cases_runnable": 535,
     "cases_skipped_at_collection": 1936,
     "orphan_cases": 0,
     "harness_cases": 0,
@@ -32,15 +32,11 @@
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 14
+        "requirements": 11
       },
       {
         "reason": "named query not in the hook layer",
         "requirements": 4
-      },
-      {
-        "reason": "unrendered",
-        "requirements": 2
       }
     ],
     "requirements_with_no_test": [],
@@ -6126,9 +6122,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6171,6 +6167,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/p30-fixture-rows.spec.ts",
+          "name": "S-PIPE-17.R3 · the second batch starts at جديد with its own attempt count",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -6181,9 +6184,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6226,6 +6229,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R4",
           "source": "generated"
+        },
+        {
+          "file": "req/p30-fixture-rows.spec.ts",
+          "name": "S-PIPE-17.R4 · the first batch\\'s history stays readable as its own group",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7200,9 +7210,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -7245,6 +7255,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R5",
           "source": "generated"
+        },
+        {
+          "file": "req/p30-fixture-rows.spec.ts",
+          "name": "S-PIPE-22.R5 · an aged lead is released to the general pool, unowned, by the sweep",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -21690,9 +21707,9 @@
       "area": "O-ATT",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "unrendered",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
@@ -21735,6 +21752,13 @@
           "kind": "idempotence",
           "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
+        },
+        {
+          "file": "req/p30-fixture-rows.spec.ts",
+          "name": "S-ATT-01.R1 · a check-in then a check-out are recorded once each, with their distance",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -21745,9 +21769,9 @@
       "area": "O-ATT",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "unrendered",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
@@ -21790,6 +21814,13 @@
           "kind": "idempotence",
           "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
           "source": "generated"
+        },
+        {
+          "file": "req/p30-fixture-rows.spec.ts",
+          "name": "S-ATT-01.R2 · a second check-in, and a check-out with no check-in, are refused",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -35677,6 +35708,36 @@
       "file": "req/p3-sales.spec.ts",
       "name": "S-DEAL-02.R4-a · a recorded sale appears once on the closed-deals tab",
       "requirement": "S-DEAL-02.R4",
+      "skip": null
+    },
+    {
+      "file": "req/p30-fixture-rows.spec.ts",
+      "name": "S-PIPE-22.R5 · an aged lead is released to the general pool, unowned, by the sweep",
+      "requirement": "S-PIPE-22.R5",
+      "skip": null
+    },
+    {
+      "file": "req/p30-fixture-rows.spec.ts",
+      "name": "S-PIPE-17.R3 · the second batch starts at جديد with its own attempt count",
+      "requirement": "S-PIPE-17.R3",
+      "skip": null
+    },
+    {
+      "file": "req/p30-fixture-rows.spec.ts",
+      "name": "S-PIPE-17.R4 · the first batch\\'s history stays readable as its own group",
+      "requirement": "S-PIPE-17.R4",
+      "skip": null
+    },
+    {
+      "file": "req/p30-fixture-rows.spec.ts",
+      "name": "S-ATT-01.R1 · a check-in then a check-out are recorded once each, with their distance",
+      "requirement": "S-ATT-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p30-fixture-rows.spec.ts",
+      "name": "S-ATT-01.R2 · a second check-in, and a check-out with no check-in, are refused",
+      "requirement": "S-ATT-01.R2",
       "skip": null
     },
     {

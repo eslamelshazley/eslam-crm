@@ -5683,9 +5683,13 @@ async function drawLeadsAdminFollow(body) {
   const stName = (c) => (statuses.find((x) => x.code === c) || {}).name_ar || c || 'جديد';
   let rows = [];
   if (ids.length) {
+    /* D-FOLLOW-01: the screen's own subtitle says these leads have a follow-up date,
+       so a row without one is not this list's business. Nine such rows sat at the bottom
+       with a dash in the date column. */
     const { data: sts } = await sb.from('lead_state')
       .select('lead_id, status_code, callback_at, note')
       .eq('status_code', 'interested')
+      .not('callback_at', 'is', null)
       .order('callback_at', { ascending: true, nullsFirst: false })
       .limit(adminCap.follow);
     const lids = (sts || []).map((x) => x.lead_id);
@@ -5704,10 +5708,11 @@ async function drawLeadsAdminFollow(body) {
     }
   }
   const now = Date.now();
-  const lateCount = new Map();
-  rows.forEach(({ l, st }) => {
-    if (!(st.callback_at && new Date(st.callback_at).getTime() < now)) return;
-    lateCount.set(l.owner_id, (lateCount.get(l.owner_id) || 0) + 1);
+  /* D-FOLLOW-01: the chips count the rows the table shows, one per seller, so the bar
+     and the list cannot disagree. A late date is still marked red on its own row. */
+  const perSeller = new Map();
+  rows.forEach(({ l }) => {
+    perSeller.set(l.owner_id, (perSeller.get(l.owner_id) || 0) + 1);
   });
   const rowsHtml = rows.map(({ l, st }) => {
     const late = st.callback_at && new Date(st.callback_at).getTime() < now;
@@ -5728,7 +5733,7 @@ async function drawLeadsAdminFollow(body) {
   body.innerHTML = `<div class="card" data-sub="follow">
     <h2>الفولو اب</h2>
     <p class="muted">الليدز المهتمة اللي عليها ميعاد متابعة، مرتبة بالأقرب. الأحمر يعني الميعاد عدّى.</p>
-    ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div>${people.map((p) => `<div class="tag" data-t="late-count" data-seller="${esc(p.id)}">${esc(p.full_name || p.username || '')}: <b>${lateCount.get(p.id) || 0}</b></div>`).join('')}</div>
+    ${rows.length ? `<div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div>${people.map((p) => `<div class="tag" data-t="late-count" data-seller="${esc(p.id)}">${esc(p.full_name || p.username || '')}: <b>${perSeller.get(p.id) || 0}</b></div>`).join('')}</div>
       ${searchRowHtml('follow-search', 'follow-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
         <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>متابعة في</th><th>محاولات</th><th>آخر مكالمة</th><th>ملاحظة</th><th>الحالة</th><th></th></tr></thead>

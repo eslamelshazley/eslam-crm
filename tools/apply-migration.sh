@@ -12,6 +12,8 @@
 #
 # Usage:  LIVE_DSN='host=... dbname=...' PGPASSWORD=... tools/apply-migration.sh migrations/0251_x.sql
 #
+# Why a count is not evidence until you can say what it counted: docs/verification-notes.md.
+#
 # This file belongs to main. A branch that needs a change here sends it to main first; at
 # convergence the branch's copy is replaced by this one wholesale rather than merged, because two
 # copies of the applier disagree the same way two copies of a migration do, and the one that runs

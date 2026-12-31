@@ -501,10 +501,7 @@
    "value": 7
   },
   "secondRole": "T",
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct.",
-  "boundary": {
-   "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
-  },
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write.",
   "refusal": {
    "finding": "same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side."
   },
@@ -8520,7 +8517,7 @@
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-02.R2",
-  "hook": "`[data-testid=pool-return]`",
+  "hook": "`#ci-pool`",
   "call": "`crm_return_to_pool`",
   "readback": "owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "boundary": {
@@ -8547,11 +8544,12 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "repointed_selector_from": "`[data-testid=pool-return]`",
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
  },
  {
   "area": "O-DIST",
@@ -8581,7 +8579,7 @@
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-04.R1",
-  "hook": "`[data-testid=dist-assign]` as a team lead",
+  "hook": "`#ci-route`",
   "call": "`crm_route_leads`",
   "readback": "only sellers in the team appear as targets; `test_force` on another team refused",
   "boundary": {
@@ -8615,7 +8613,8 @@
    }
   },
   "secondRole": "O",
-  "readback_why": "the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route"
+  "repointed_selector_from": "`[data-testid=dist-assign]` as a team lead",
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
  },
  {
   "area": "O-DIST",
@@ -13134,7 +13133,7 @@
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-03.R6",
-  "hook": "`#ci-dist-reason`, `[data-testid=dist-count]`",
+  "hook": "`[data-t=bucket-count]`",
   "call": "`assign_lead`",
   "readback": "The move shows its count first and records the reason.",
   "from": "atomic-split",
@@ -13163,17 +13162,18 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
   "rb": {
    "table": "audit_log",
    "column": "detail"
-  }
+  },
+  "repointed_selector_from": "`#ci-dist-reason`, `[data-testid=dist-count]`",
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
  },
  {
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-03.R7",
-  "hook": "`#ci-dist-reason`, `[data-testid=dist-count]`",
+  "hook": "`[data-t=bucket-count]`",
   "call": "`assign_lead`",
   "readback": "No lead ends with two owners.",
   "from": "atomic-split",
@@ -13209,11 +13209,12 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the same hook problem, and the fact is an invariant across leads rather than one element",
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "repointed_selector_from": "`#ci-dist-reason`, `[data-testid=dist-count]`",
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
  },
  {
   "area": "O-DIST",

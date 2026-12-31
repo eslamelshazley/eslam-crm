@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0210_the_sweep_resolves_the_period.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: crm_pool_sweep now resolves each lead's pool period from the owner's
 -- profile, which is the second read the design gives it (4.20: `leads` where owner_id is
 -- not null and private_pool_until < now(), `profiles` for the period resolution).

@@ -24,8 +24,21 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const BASE = process.env.E2E_BASE_URL || 'https://eslam-crm.vercel.app';
-const SELLER = { u: process.env.E2E_SELLER_USERNAME || 'qa', p: process.env.E2E_SELLER_PASSWORD || '' };
-const WIDE = { u: process.env.E2E_OWNER_USERNAME || 'hos', p: process.env.E2E_OWNER_PASSWORD || '' };
+
+/* Accounts come from .env and have no usable default: helpers.ts skips with a named reason
+   when an account is missing, and this file does the same, so a machine with no .env reads as
+   skips rather than ten red cases. The wide account is the owner, or the head of sales when
+   there is no owner: both are company-wide for every rule this module has. */
+const SELLER = { u: process.env.E2E_SELLER_USERNAME || '', p: process.env.E2E_SELLER_PASSWORD || '' };
+const OWNER_PAIR = { u: process.env.E2E_OWNER_USERNAME || '', p: process.env.E2E_OWNER_PASSWORD || '' };
+const HOS_PAIR = { u: process.env.E2E_HOS_USERNAME || '', p: process.env.E2E_HOS_PASSWORD || '' };
+const WIDE = OWNER_PAIR.u && OWNER_PAIR.p ? OWNER_PAIR : HOS_PAIR;
+const MISSING = [
+  !(SELLER.u && SELLER.p) ? 'E2E_SELLER_USERNAME / E2E_SELLER_PASSWORD' : '',
+  !(WIDE.u && WIDE.p) ? 'E2E_OWNER_USERNAME / E2E_OWNER_PASSWORD (or E2E_HOS_*)' : '',
+].filter(Boolean);
+const HAS_ACCOUNTS = MISSING.length === 0;
+const NO_ACCOUNTS = 'the two accounts this file signs in as are not set: ' + MISSING.join(', ');
 
 type Row = Record<string, any>;
 
@@ -111,7 +124,11 @@ test.describe('O-FREE: الفريلانسرز', () => {
   let sellerCtx: any;
   let wideCtx: any;
 
+  /* one guard for the whole file: no account, no browser, and every case below says why */
+  test.skip(!HAS_ACCOUNTS, NO_ACCOUNTS);
+
   test.beforeAll(async ({ browser }) => {
+    if (!HAS_ACCOUNTS) return;
     sellerCtx = await browser.newContext();
     wideCtx = await browser.newContext();
     sellerPage = await sellerCtx.newPage();
@@ -121,6 +138,7 @@ test.describe('O-FREE: الفريلانسرز', () => {
   });
 
   test.afterAll(async () => {
+    if (!HAS_ACCOUNTS) return;
     try { await cleanup(sellerPage); } catch { /* nothing to clean */ }
     await sellerCtx.close();
     await wideCtx.close();

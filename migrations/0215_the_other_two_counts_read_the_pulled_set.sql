@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0215_the_other_two_counts_read_the_pulled_set.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the two shapes next to LLD-640 that were still counting the whole table.
 --   1. crm_kpi_seller: no_answer and qualified get the same join to the pulled set that
 --      answered got in 0202. A lead the seller called but was never handed cannot be a

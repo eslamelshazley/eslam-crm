@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0213_the_notification_defaults_are_the_design_column.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: moves the notification defaults onto the column the design names and
 -- retires the one it does not.
 --   settings.notif_defaults      live's own column, what the app writes today

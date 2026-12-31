@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0212_a_staff_write_cannot_change_the_contact_data.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: guard_lead_update refuses a change to leads.phone_e164 or leads.full_name
 -- unless the write carries the internal flag, the same way it already refuses an owner
 -- change. The rule: a staff save does not change the contact data of a lead (design 6.x,

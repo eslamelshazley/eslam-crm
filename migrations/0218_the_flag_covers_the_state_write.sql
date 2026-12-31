@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0218_the_flag_covers_the_state_write.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: puts crm.internal around the lead_state writes that were outside it.
 -- The design says a team lead's save through crm_save_result is allowed because the
 -- function sets the flag around its state write. It did not:

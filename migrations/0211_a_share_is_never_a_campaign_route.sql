@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0211_a_share_is_never_a_campaign_route.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: makes routing.is_campaign a fact about the label instead of something the
 -- client sends. The design's labels screen says shares save to `routing` with
 -- `is_campaign = false` (design 6.4, labels row), and a campaign label's routing rows are

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0216_a_reassign_with_no_target_releases.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: crm_reassign with p_to_seller null releases the leads instead of passing a
 -- null target to crm_claim_leads, which refused it with refused:not_yours because no profile
 -- matches a null id. crm_distribute has always read a null target as "release" (one

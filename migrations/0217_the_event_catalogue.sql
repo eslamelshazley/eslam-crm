@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0217_the_event_catalogue.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: seeds notification_events, the table each role's switch list is a filter
 -- over (LLD-950) and the one every notice is written against. It was empty: no migration
 -- inserted a row, so a rebuilt database had no event list, settings.notification_defaults

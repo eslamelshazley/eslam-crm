@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0209_crm_set_future_note.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: adds crm_set_future_note(p_lead_id uuid, p_note text), the function that
 -- owns leads.future_note. Until now the only thing that accepted the column was
 -- crm_save_result's p_future_note, which also writes an attempt and a status the person

@@ -31,7 +31,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -57,7 +61,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -84,7 +92,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-01.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -110,7 +122,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -138,7 +154,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -165,7 +185,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -378,7 +402,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -402,7 +430,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -427,7 +459,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-IMPORT-02.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -451,7 +487,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -477,7 +517,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -502,7 +546,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -523,7 +571,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -546,7 +598,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -573,7 +629,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -594,7 +654,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -619,7 +683,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -640,7 +708,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -665,7 +737,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -688,7 +764,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -712,7 +792,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -737,7 +821,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -762,7 +850,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -786,7 +878,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "import"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,

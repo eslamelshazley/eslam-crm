@@ -183,7 +183,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -205,7 +209,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-RESALE-01.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -227,7 +235,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-RESALE-01.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -255,7 +267,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -277,7 +293,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-RESALE-01.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -305,7 +325,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -331,7 +355,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -353,7 +381,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-RESALE-02.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -375,7 +407,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-RESALE-02.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -401,7 +437,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -423,7 +463,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-RESALE-02.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -449,7 +493,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -472,7 +520,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -495,7 +547,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-RESALE-02.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -518,7 +574,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-RESALE-02.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -541,7 +601,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -564,7 +628,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-RESALE-02.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -587,7 +655,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1067,7 +1139,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1089,7 +1165,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-RESALE-06.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1111,7 +1191,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-RESALE-06.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1137,7 +1221,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1159,7 +1247,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-RESALE-06.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1185,7 +1277,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1208,7 +1304,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1231,7 +1331,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-RESALE-02.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1254,7 +1358,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-RESALE-02.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1277,7 +1385,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1300,7 +1412,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-RESALE-02.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1323,7 +1439,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1346,7 +1466,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1369,7 +1493,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-RESALE-02.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1392,7 +1520,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-RESALE-02.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1415,7 +1547,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1438,7 +1574,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-RESALE-02.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1461,7 +1601,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,

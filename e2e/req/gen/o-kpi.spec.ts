@@ -32,7 +32,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -56,7 +60,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -78,7 +86,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-KPI-01.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -105,7 +117,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -131,7 +147,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -156,7 +176,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1111,7 +1135,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1135,7 +1163,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1157,7 +1189,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-KPI-05.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1184,7 +1220,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1210,7 +1250,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1235,7 +1279,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1578,7 +1626,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1603,7 +1655,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1626,7 +1682,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-KPI-06.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1654,7 +1714,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1681,7 +1745,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1707,7 +1775,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,

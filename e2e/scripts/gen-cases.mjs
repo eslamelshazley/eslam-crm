@@ -338,7 +338,41 @@ for (const row of hooks) {
         ? 'the read back is not written yet: ' + row.unwritten_why
         : (rbWhy || ('the read back is prose, not a machine-checkable read: ' + row.readback)));
 
-    const entry = {
+    /* Which screen paints a row's control, and the rail step that reaches it.
+   A row that names a control on a management screen and no way to get there reads that screen's
+   absence as a missing control - which is how eighteen rows were filed as failures against a
+   build that paints every one of them. The mapping is from the function that paints the selector
+   to the rail key the shell uses for that screen; a row that already names its own steps keeps
+   them, and a row whose control is on the default screen gets nothing. */
+const SCREEN_RAIL = {
+  drawKpi: 'kpi', drawData: 'data', drawImport: 'import', drawCalendar: 'cal',
+  drawDist: 'dist', drawOverview: 'overview', drawUsers: 'users', drawAttendance: 'attendance',
+  drawRequests: 'requests', drawBcast: 'bcast', drawTools: 'tools', drawBackup: 'tools',
+  drawImportScreen: 'import', drawFreelancers: 'data', drawResale: 'resale',
+};
+
+function screenStep(row) {
+  if (Array.isArray(row.steps) && row.steps.length) return null;
+  const m0 = /`([#\[][^`]+)`/.exec(row.hook || '');
+  if (!m0) return null;
+  const s = m0[1].trim();
+  const m = /^\[data-testid=["']?([^\]"']+)/.exec(s);
+  const needle = m ? 'data-testid="' + m[1] + '"' : (s.charAt(0) === '#' ? 'id="' + s.slice(1) + '"' : null);
+  if (!needle) return null;
+  for (const f of BUILD_FILES) {
+    let t = '';
+    try { t = fs.readFileSync(path.join(APP, f), 'utf8'); } catch { continue; }
+    const i = t.indexOf(needle);
+    if (i < 0) continue;
+    const head = t.lastIndexOf('function ', i);
+    const name = head >= 0 ? t.slice(head + 9).split('(')[0].trim() : '';
+    const rail = SCREEN_RAIL[name];
+    if (rail) return [{ rail }];
+  }
+  return null;
+}
+
+const entry = {
       code: row.code,
       kind,
       hook: sels,
@@ -353,7 +387,7 @@ for (const row of hooks) {
       setup: row.setup || null,
       /* the last mile to a control: a short click-and-type sequence the case replays before
          it probes, for anything behind a menu, a search box or an open panel */
-      steps: Array.isArray(row.steps) && row.steps.length ? row.steps : null,
+      steps: (Array.isArray(row.steps) && row.steps.length ? row.steps : screenStep(row)) || null,
       /* the role the second-role case signs in as, and whether the harness already opened the
          panel for this row */
       secondRole: row.secondRole || null,

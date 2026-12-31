@@ -395,7 +395,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: both buckets exported on the same schedule as the dump",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -415,7 +419,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-OPS-01.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -435,7 +443,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-OPS-01.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -455,7 +467,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: both buckets exported on the same schedule as the dump",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -475,7 +491,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-OPS-01.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -495,7 +515,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: both buckets exported on the same schedule as the dump",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -898,7 +922,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -920,7 +948,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-OPS-03.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -942,7 +974,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-OPS-03.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -964,7 +1000,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -986,7 +1026,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-OPS-03.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1008,7 +1052,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,

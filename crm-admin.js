@@ -37,9 +37,6 @@
     range: { key: '7', from: null, to: null },
     /* O-KPI-06.R2: the comparison's two sides. assumption: each side defaults to a Cairo calendar month because the rule names no default. */
     cmp: { a: '', b: '', sellerA: '', sellerB: '' },
-    data: { page: 0, size: 50, sort: 'entered_at', dir: 'desc', count: null, rows: [],
-            f: { from: '', to: '', status: '', seller: '', label: '', dnc: '', q: '' },
-            cols: null },
     last: {}
   };
 
@@ -662,7 +659,13 @@
       tr.setAttribute('data-testid', 'exc-row');
     });
     var toData = host.querySelector('[data-act="to-data"]');
-    if (toData) toData.addEventListener('click', function () { openTab('data'); });
+    /* M-TABLE-01: the table lives on البيانات now, so this button goes there instead of
+       opening a second copy of it inside the admin screen. */
+    if (toData) toData.addEventListener('click', function () {
+      close();
+      var railBtn = document.querySelector('.rail button[data-stab="data"]');
+      if (railBtn) railBtn.click();
+    });
   }
 
   /* ---- O-KPI: numbers --------------------------------------------------- */
@@ -1263,199 +1266,6 @@
     });
   }
 
-  /* ---- O-DATA: the table ------------------------------------------------ */
-  function dataFilters() { return S.data.f; }
-  function leadsQuery(cols, opts) {
-    var f = dataFilters();
-    var q = sb.from('leads').select(cols, opts || {});
-    if (f.from) q = q.gte('entered_at', ymdStart(f.from));
-    if (f.to) q = q.lt('entered_at', ymdStart(ymdAdd(f.to, 1)));
-    if (f.seller) q = q.eq('owner_id', f.seller);
-    if (f.dnc === 'yes') q = q.eq('is_dnc', true);
-    if (f.dnc === 'no') q = q.eq('is_dnc', false);
-    if (f.q) {
-      var s = f.q.replace(/[%,()]/g, ' ').trim();
-      if (s) q = q.or('full_name.ilike.%' + s + '%,phone_e164.ilike.%' + s + '%,phone_raw.ilike.%' + s + '%');
-    }
-    if (!isCompany()) q = q.in('owner_id', S.teamIds || []);
-    return q;
-  }
-  async function drawData(host) {
-    var d = S.data;
-    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
-    await sellers();
-    var sl = (S.sellers || []).filter(function (s) { return s.role_code === 'seller' || s.role_code === 'team_lead'; });
-    var statuses = ((await sb.from('lead_status').select('code, name_ar').order('sort')).data) || [];
-    var labels = ((await sb.from('labels').select('id, name')).data) || [];
-
-    var html = '<div data-testid="admin-data">';
-    html += '<div class="card"><div class="dbar"><h2>' + T('الجدول') + '</h2></div>' +
-      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">' +
-      '<div><label>' + T('من') + '</label><input type="date" data-f="from" data-testid="admin-data-from" value="' + esc(d.f.from) + '"></div>' +
-      '<div><label>' + T('إلى') + '</label><input type="date" data-f="to" data-testid="admin-data-to" value="' + esc(d.f.to) + '"></div>' +
-      '<div><label>' + T('الحالة') + '</label><select data-f="status" data-testid="admin-data-status"><option value="">' + T('الكل') + '</option>' +
-        statuses.map(function (s) { return '<option value="' + esc(s.code) + '"' + (d.f.status === s.code ? ' selected' : '') + '>' + esc(s.name_ar) + '</option>'; }).join('') + '</select></div>' +
-      '<div><label>' + T('البائع') + '</label><select data-f="seller" data-testid="admin-data-seller"><option value="">' + T('الكل') + '</option>' +
-        sl.map(function (s) { return '<option value="' + esc(s.id) + '"' + (d.f.seller === s.id ? ' selected' : '') + '>' + esc(s.full_name || s.username) + '</option>'; }).join('') + '</select></div>' +
-      '<div><label>' + T('الليبل') + '</label><select data-f="label" data-testid="admin-data-label"><option value="">' + T('الكل') + '</option>' +
-        labels.map(function (l) { return '<option value="' + esc(l.id) + '"' + (d.f.label === l.id ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('') + '</select></div>' +
-      '<div><label>' + T('ممنوع') + '</label><select data-f="dnc" data-testid="admin-data-dnc"><option value="">' + T('الكل') + '</option>' +
-        '<option value="yes"' + (d.f.dnc === 'yes' ? ' selected' : '') + '>' + T('أيوه') + '</option>' +
-        '<option value="no"' + (d.f.dnc === 'no' ? ' selected' : '') + '>' + T('لأ') + '</option></select></div>' +
-      '<div><label>' + T('بحث') + '</label><input type="search" data-f="q" data-testid="admin-data-q" value="' + esc(d.f.q) + '" placeholder="' + T('الاسم') + ' / ' + T('التليفون') + '"></div>' +
-      '<button type="button" class="primary small" data-act="apply" data-testid="admin-data-apply">' + T('تطبيق') + '</button>' +
-      '<button type="button" class="ghost small" data-act="clear" data-testid="admin-data-clear">' + T('مسح الفلاتر') + '</button>' +
-      '<button type="button" class="ghost small" data-act="save" data-testid="admin-data-save">' + T('حفظ الفلتر') + '</button>' +
-      '<button type="button" class="ghost small" data-act="csv" data-testid="admin-data-csv">' + T('تصدير CSV') + '</button>' +
-      '</div><p class="muted" data-testid="admin-data-count">…</p></div>';
-
-    html += '<div class="card"><div data-slot="rows"><p class="muted">' + T('بيقرأ') + '…</p></div>' +
-      '<div class="actions" style="display:flex;gap:8px;align-items:center;margin-top:8px">' +
-      '<button type="button" class="ghost small" data-act="prev" data-testid="admin-data-prev">' + T('السابق') + '</button>' +
-      '<span class="muted" data-slot="page" data-testid="admin-data-page">1</span>' +
-      '<button type="button" class="ghost small" data-act="next" data-testid="admin-data-next">' + T('التالي') + '</button>' +
-      '<span class="muted" data-slot="sort"></span></div></div></div>';
-
-    host.innerHTML = html;
-
-    async function loadRows() {
-      var slot = host.querySelector('[data-slot="rows"]');
-      var cnt = host.querySelector('[data-testid="admin-data-count"]');
-      var sortCol = d.sort, asc = d.dir === 'asc';
-      var q = leadsQuery('id, full_name, phone_e164, owner_id, entered_at, attempt_count, last_attempt_at, is_dnc, project, pool_flag', { count: 'exact' })
-        .order(sortCol, { ascending: asc }).range(d.page * d.size, d.page * d.size + d.size - 1);
-      var r = await q;
-      if (r.error) { slot.innerHTML = '<p class="msg err">' + esc(r.error.message) + '</p>'; return; }
-      var rows = r.data || [];
-      d.count = r.count;
-      var ids = rows.map(function (x) { return x.id; });
-      var stMap = {}, lbMap = {};
-      if (ids.length) {
-        var st = await sb.from('lead_state').select('lead_id, status_code').in('lead_id', ids);
-        (st.data || []).forEach(function (x) { stMap[x.lead_id] = x.status_code; });
-        var lb = await sb.from('lead_labels').select('lead_id, label_id').in('lead_id', ids);
-        (lb.data || []).forEach(function (x) { (lbMap[x.lead_id] = lbMap[x.lead_id] || []).push(x.label_id); });
-      }
-      var statusNames = {};
-      statuses.forEach(function (s) { statusNames[s.code] = s.name_ar; });
-      var labelNames = {};
-      labels.forEach(function (l) { labelNames[l.id] = l.name; });
-      if (cnt) cnt.textContent = T('الصفوف') + ': ' + num(d.count) + ' · ' + T('صفحة') + ' ' + (d.page + 1);
-      host.querySelector('[data-slot="page"]').textContent = (d.page + 1);
-      host.querySelector('[data-slot="sort"]').textContent = d.sort + ' ' + d.dir;
-      if (!rows.length) { slot.innerHTML = '<p class="muted" data-testid="admin-data-empty">' + T('مفيش بيانات') + '</p>'; return; }
-      slot.innerHTML = '<div class="dtable-wrap"><table class="dtable" data-testid="admin-data-table"><thead><tr>' +
-        ['الاسم', 'التليفون', 'البائع', 'الحالة', 'الليبل', 'مكالمات', 'آخر مكالمة', 'دخل امتى', 'ممنوع', ''].map(function (h) {
-          return '<th>' + esc(T(h)) + '</th>';
-        }).join('') + '</tr></thead><tbody>' +
-        rows.map(function (x) {
-          return '<tr data-testid="admin-data-row" data-lead="' + esc(x.id) + '">' +
-            '<td>' + esc(x.full_name) + '</td>' +
-            '<td dir="ltr" style="text-align:start">' + esc(x.phone_e164) + '</td>' +
-            '<td>' + esc(sellerName(x.owner_id)) + '</td>' +
-            '<td>' + esc(statusNames[stMap[x.id]] || '—') + '</td>' +
-            '<td>' + esc((lbMap[x.id] || []).map(function (i) { return labelNames[i] || ''; }).filter(Boolean).join(', ') || '—') + '</td>' +
-            '<td dir="ltr" style="text-align:start">' + num(x.attempt_count) + '</td>' +
-            '<td dir="ltr" style="text-align:start">' + esc(dt(x.last_attempt_at)) + '</td>' +
-            '<td dir="ltr" style="text-align:start">' + esc(day(x.entered_at)) + '</td>' +
-            '<td>' + (x.is_dnc ? T('أيوه') : '—') + '</td>' +
-            '<td><button type="button" class="ghost small" data-act="label" data-lead="' + esc(x.id) + '" data-testid="admin-data-label-btn">' + T('الليبل') + '</button></td>' +
-            '</tr>';
-        }).join('') + '</tbody></table></div>';
-      slot.querySelectorAll('[data-act="label"]').forEach(function (b) {
-        b.addEventListener('click', async function () {
-          var lid = d.f.label;
-          if (!lid) { toast(T('اختار ليبل من الفلتر الأول'), true); return; }
-          var res = await sb.from('lead_labels').insert({ lead_id: b.getAttribute('data-lead'), label_id: lid, added_by: S.me.id });
-          if (res.error) { toast(res.error.message, true); return; }
-          toast(T('الليبل اتضاف'));
-          loadRows();
-        });
-      });
-    }
-
-    host.querySelector('[data-act="apply"]').addEventListener('click', function () {
-      host.querySelectorAll('[data-f]').forEach(function (el) { d.f[el.getAttribute('data-f')] = el.value; });
-      d.page = 0; loadRows();
-    });
-    host.querySelector('[data-act="clear"]').addEventListener('click', function () {
-      d.f = { from: '', to: '', status: '', seller: '', label: '', dnc: '', q: '' };
-      d.page = 0; drawData(host);
-    });
-    host.querySelector('[data-act="prev"]').addEventListener('click', function () { if (d.page > 0) { d.page--; loadRows(); } });
-    host.querySelector('[data-act="next"]').addEventListener('click', function () {
-      if (d.count !== null && (d.page + 1) * d.size < d.count) { d.page++; loadRows(); }
-    });
-    host.querySelector('[data-act="save"]').addEventListener('click', function () {
-      var name = window.prompt(T('اسم الفلتر'), '');
-      if (!name) return;
-      var key = 'crmAdminFilters:' + (S.me ? S.me.id : 'anon');
-      var all = {};
-      try { all = JSON.parse(window.localStorage.getItem(key) || '{}'); } catch (e) { all = {}; }
-      all[name] = d.f;
-      window.localStorage.setItem(key, JSON.stringify(all));
-      toast(T('الفلتر اتحفظ'));
-    });
-    host.querySelector('[data-act="csv"]').addEventListener('click', function () { exportCsv(); });
-
-    await loadRows();
-  }
-
-  /* CSV: BOM, Arabic header, neutralised cells, every row the filter shows */
-  function csvCell(v) {
-    var s = (v === null || v === undefined) ? '' : String(v);
-    if (/^[=+\-@\t]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
-    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
-    return s;
-  }
-  async function exportCsv() {
-    try {
-      toast(T('بيقرأ'));
-      var all = [], page = 0, size = 500;
-      for (;;) {
-        var r = await leadsQuery('id, full_name, phone_e164, owner_id, entered_at, attempt_count, last_attempt_at, is_dnc, project',
-          { count: page === 0 ? 'exact' : undefined }).order(S.data.sort, { ascending: S.data.dir === 'asc' })
-          .range(page * size, page * size + size - 1);
-        if (r.error) throw r.error;
-        all = all.concat(r.data || []);
-        if ((r.data || []).length < size || all.length > 50000) break;
-        page++;
-      }
-      var ids = all.map(function (x) { return x.id; });
-      var stMap = {};
-      for (var i = 0; i < ids.length; i += 200) {
-        var chunk = ids.slice(i, i + 200);
-        var st = await sb.from('lead_state').select('lead_id, status_code').in('lead_id', chunk);
-        (st.data || []).forEach(function (x) { stMap[x.lead_id] = x.status_code; });
-      }
-      var head = ['الاسم', 'التليفون', 'البائع', 'الحالة', 'المصدر', 'المكالمات', 'آخر مكالمة', 'تاريخ الدخول', 'ممنوع'];
-      var lines = [head.map(csvCell).join(',')];
-      all.forEach(function (x) {
-        lines.push([x.full_name, x.phone_e164, sellerName(x.owner_id), stMap[x.id] || '',
-          x.project || (x.pool_flag ? 'البول' : ''), x.attempt_count || 0,
-          dt(x.last_attempt_at), day(x.entered_at), x.is_dnc ? 'أيوه' : 'لا'].map(csvCell).join(','));
-      });
-      var csv = '\ufeff' + lines.join('\r\n');
-      var stamp = cairoYmd(new Date());
-      var name = 'crm-leads-' + stamp + '.csv';
-      /* O-AUDIT-03.R1 / LLD-960: the export is logged with its scope before the
-         file leaves the browser, not after it has already gone. */
-      try {
-        await rpc('crm_audit_write', {
-          p_kind: 'export', p_target_table: 'leads', p_target_id: null,
-          p_field: 'csv', p_old: null, p_new: String(all.length),
-          p_meta: { filters: S.data.f, rows: all.length, file: name }
-        });
-      } catch (e) {}
-      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      var a = document.createElement('a');
-      a.href = url; a.download = name; document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
-      toast(T('تم التصدير') + ': ' + all.length);
-    } catch (e) {
-      toast(String(e && e.message || e), true);
-    }
-  }
 
   /* ---- O-AUDIT: the trail ---------------------------------------------- */
   async function drawAudit(host) {
@@ -1738,7 +1548,9 @@
       '#crmadmin-screen .dtable td,#crmadmin-screen .dtable th{padding-top:6px;padding-bottom:6px}';
     document.head.appendChild(st);
   }
-  var TABS = [['over', 'نظرة عامة'], ['kpi', 'أرقام'], ['data', 'الجدول'], ['audit', 'التدقيق'], ['ops', 'التشغيل']];
+  /* M-TABLE-01: الجدول merged into the البيانات screen, so the admin strip carries no
+     second copy of the lead table. */
+  var TABS = [['over', 'نظرة عامة'], ['kpi', 'أرقام'], ['audit', 'التدقيق'], ['ops', 'التشغيل']];
 
   function addBtn() {
     if (!allowed()) return;
@@ -1790,7 +1602,6 @@
     try {
       if (key === 'over') await drawOverview(body);
       else if (key === 'kpi') await drawKpi(body);
-      else if (key === 'data') await drawData(body);
       else if (key === 'audit') await drawAudit(body);
       else await drawOps(body);
     } catch (e) {

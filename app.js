@@ -3394,18 +3394,18 @@ async function markNoAnswer(i, cb) {
     });
     if (error) {
       if (box) { box.checked = false; box.disabled = false; }
-      toast(error.message || 'مش عارف أسجل مردش', true);
+      toast(error.message || tr('مش عارف أسجل مردش'), true);
       return;
     }
     made = data || null;
   } catch (e) {
     if (box) { box.checked = false; box.disabled = false; }
-    toast((e && e.message) || 'مش عارف أسجل مردش', true);
+    toast((e && e.message) || tr('مش عارف أسجل مردش'), true);
     return;
   }
   if (!made || made.ok !== true) {
     if (box) { box.checked = false; box.disabled = false; }
-    toast('مش عارف أسجل مردش', true);
+    toast(tr('مش عارف أسجل مردش'), true);
     return;
   }
 
@@ -8096,7 +8096,7 @@ function drawRoi(body) {
    which is S-KNOW-01.R2: a press on a name centres the map on that pin and opens it. */
 function pinList(map, pins, legend) {
   const checkpoints = pins.filter((p) => p.kind === 'checkpoint').length;
-  legend.innerHTML = `<p class="muted">${MAP_AREAS.length} منطقة و${MAP_PROJECTS.length + checkpoints} مشروع ونقطة. دوس على أي دبوس أو أي اسم تحت.</p>`
+  legend.innerHTML = `<p class="muted">${MAP_AREAS.length} ${tr('منطقة')} و${MAP_PROJECTS.length + checkpoints} ${tr('مشروع')} ${tr('ونقطة. دوس على أي دبوس أو أي اسم تحت.')}</p>`
     + `<div class="kmap-list">${pins.map((p, i) => `<button type="button" class="chip mini${p.kind === 'area' ? '' : ' ok'}" data-kgo="${i}">${esc(p.ar)}</button>`).join('')}</div>`;
   legend.querySelectorAll('[data-kgo]').forEach((b) => b.addEventListener('click', () => {
     const p = pins[Number(b.dataset.kgo)];
@@ -8654,10 +8654,16 @@ async function renderOwnerBody(opts) {
   if (!restored) body.innerHTML = '<div class="card"><p class="muted">لحظة…</p></div>';
 
   const [{ data: sellers }, { data: labels }] = await Promise.all([
-    sb.from('profiles').select('id, full_name, username, role_code, active, email, phone_e164, phone_raw, team_lead_id').order('full_name'),
+    sb.from('profiles').select('id, full_name, username, role_code, active, email, phone_e164, phone_raw, team_lead_id, is_qa').order('full_name'),
     sb.from('labels').select('id, name, kind').order('name'),
   ]);
-  ownerState.sellers = sellers || [];
+  /* a database without is_qa still lists the users: the column is the only thing lost */
+  let sellersFallback = sellers;
+  if (!sellersFallback) {
+    const fb = await sb.from('profiles').select('id, full_name, username, role_code, active, email, phone_e164, phone_raw, team_lead_id').order('full_name');
+    sellersFallback = fb.data;
+  }
+  ownerState.sellers = sellersFallback || [];
   ownerState.labels = labels || [];
 
   if (ownerState.shownKey !== oKey) return;   /* المستخدم بدّل تاب تاني - منرسمش نتيجة قديمة */
@@ -11255,9 +11261,22 @@ async function drawDist(body) {
   await sellerLabelsCard(body, chosen, names);
 }
 
+/* O-USERS: the QA accounts are the suite's people, not his. They are hidden by default and the
+   toggle beside the list shows them, quiet enough that he never has to look at it. */
+const userState = { showQA: false };
+document.addEventListener('change', (e) => {
+  const b = e.target && e.target.id === 'u-showqa' ? e.target : null;
+  if (!b) return;
+  userState.showQA = !!b.checked;
+  const host = document.getElementById('owner-body');
+  if (host) { try { renderOwnerBody({ force: true }); } catch (_) { /* the next open shows it */ } }
+});
+
 async function drawUsers(body) {
   const iAmOwner = me.role_code === 'owner';
-  const rows = ownerState.sellers;
+  const allRows = ownerState.sellers || [];
+  const qaRows = allRows.filter((r) => r.is_qa === true);
+  const rows = userState.showQA ? allRows : allRows.filter((r) => r.is_qa !== true);
   const byId = new Map(rows.map((r) => [r.id, r]));
   const managers = rows.filter((r) => r.role_code === 'owner' || r.role_code === 'team_lead');
   const { data: hist } = await sb.from('profile_phone_history')
@@ -11271,6 +11290,7 @@ async function drawUsers(body) {
   body.innerHTML = `
     <div class="card">
       <h2>المستخدمين</h2>
+      <label class="chk" style="font-size:12px;opacity:.75"><input type="checkbox" id="u-showqa" data-testid="users-show-qa" ${userState.showQA ? 'checked' : ''}> ${esc(tr('إظهار حسابات الاختبار'))} (${qaRows.length})</label>
     <div class="card" ${iAmOwner ? '' : 'hidden'}>
       <h2>مستخدم جديد</h2>
       <label for="u-name">الاسم</label>
@@ -12088,6 +12108,10 @@ function notifEventCodes() {
 function notifSees(audiences, role) {
   const a = Array.isArray(audiences) ? audiences : [];
   if (role === 'owner') return a.indexOf('owner') >= 0 || a.indexOf('head_of_sales') >= 0;
+  /* the audience value names the person's part in that event, not a role code: a seller who
+     raises a request is the requester, so the notice is theirs to switch. Teaching the screen
+     to read the value is what stays right when another audience value appears. */
+  if (role === 'seller') return a.indexOf('seller') >= 0 || a.indexOf('requester') >= 0;
   return a.indexOf(role) >= 0;
 }
 

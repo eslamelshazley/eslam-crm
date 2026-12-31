@@ -119,17 +119,21 @@
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-01.R1",
-  "hook": "`#lead-search`",
+  "hook": "`#q` and `#q-res`",
   "call": "`runSearch()` at 2 characters",
-  "readback": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count"
+  "readback": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count",
+  "repointed_selector_from": "`#lead-search`",
+  "repointed_why": "the header search box and its result list; runSearch() starts at two characters"
  },
  {
   "area": "A-SHELL",
   "areaTitle": "App shell and device layer",
   "code": "A-SHELL-01.R2",
-  "hook": "`#lead-search-count li[data-lead-id]`",
+  "hook": "`#q-res .q-item[data-lead]`",
   "call": "`openFromSearch(id)`",
-  "readback": "`data-screen` equals the owning tab; `#det-<i>` not hidden"
+  "readback": "`data-screen` equals the owning tab; `#det-<i>` not hidden",
+  "repointed_selector_from": "`#lead-search-count li[data-lead-id]`",
+  "repointed_why": "a result button carrying the lead id, which openFromSearch() opens on its own tab"
  },
  {
   "area": "A-SHELL",
@@ -1200,25 +1204,31 @@
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-02.R1",
-  "hook": "`[data-testid=notif-mark-all]`",
+  "hook": "`[data-act=mark-all-read]`",
   "call": "`markAllNotifsRead()`",
-  "readback": "every `notifications.read_at` set; badge gone"
+  "readback": "every `notifications.read_at` set; badge gone",
+  "repointed_selector_from": "`[data-testid=notif-mark-all]`",
+  "repointed_why": "the screen's mark-all button in crm-notifs.js; the pop's own [data-nread] does the same from the bell"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-03.R1",
-  "hook": "`[data-testid=notif-switch]`",
+  "hook": "`[data-testid=notif-row]` per event, filtered by the signed-in role",
   "call": "`drawNotifSettings()` per role",
-  "readback": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive"
+  "readback": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive",
+  "repointed_selector_from": "`[data-testid=notif-switch]`",
+  "repointed_why": "one settings row per event, filtered by notifCat() for the role"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-03.R2",
-  "hook": "`[data-testid=notif-switch]`",
+  "hook": "`[data-nev]`",
   "call": "`saveNotifSetting(event,on)`",
-  "readback": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write"
+  "readback": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write",
+  "repointed_selector_from": "`[data-testid=notif-switch]`",
+  "repointed_why": "the per-event switch; saveNotifSetting() writes it and the change handler puts the box back when the save fails"
  },
  {
   "area": "S-NOTIF",
@@ -1244,37 +1254,45 @@
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-04.R1",
-  "hook": "`[data-testid=push-enable]`",
+  "hook": "`#push-on`",
   "call": "`enablePush()`",
-  "readback": "`push_subscriptions` row with endpoint, p256dh and auth for the user"
+  "readback": "`push_subscriptions` row with endpoint, p256dh and auth for the user",
+  "repointed_selector_from": "`[data-testid=push-enable]`",
+  "repointed_why": "the \"فعّل إشعارات الموبايل\" button that calls enablePush()"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-04.R2",
-  "hook": "`[data-testid=push-msg]`",
+  "hook": "`[data-t=push-state]`",
   "call": "`enablePush()` under three conditions",
-  "readback": "unsupported, denied and not-configured each show their own message and no silent failure"
+  "readback": "unsupported, denied and not-configured each show their own message and no silent failure",
+  "repointed_selector_from": "`[data-testid=push-msg]`",
+  "repointed_why": "the state tag paintPushState() writes: data-state and the sentence for unsupported, denied and not configured"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-05.R1",
-  "hook": "`[data-testid=reminder-pop]`",
+  "hook": "`#reminder`",
   "call": "`startReminders()` at the event time",
-  "readback": "one pop per event; `localStorage` reminded mark set"
+  "readback": "one pop per event; `localStorage` reminded mark set",
+  "repointed_selector_from": "`[data-testid=reminder-pop]`",
+  "repointed_why": "the popup showReminderPopup() builds, with snooze and dismiss"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-05.R2",
-  "hook": "`[data-testid=reminder-pop]`",
+  "hook": "`#reminder`",
   "call": "`startReminders()` before and after the window",
   "readback": "no pop 16 minutes early or 61 minutes late; snooze state on the device",
   "retired": [
    "S-NOTIF-05.R3",
    "S-NOTIF-05.R4"
-  ]
+  ],
+  "repointed_selector_from": "`[data-testid=reminder-pop]`",
+  "repointed_why": "the same popup"
  },
  {
   "area": "S-RESALE",
@@ -1356,9 +1374,11 @@
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-01.R1",
-  "hook": "`[data-testid=req-list]`",
+  "hook": "`#screen-requests` with its three lists",
   "call": "`drawRequests()`",
-  "readback": "three lists with counts equal `test_scalar('requests_by_bucket',{user})`; an honest empty state for each"
+  "readback": "three lists with counts equal `test_scalar('requests_by_bucket',{user})`; an honest empty state for each",
+  "repointed_selector_from": "`[data-testid=req-list]`",
+  "repointed_why": "the three cards data-list=mine, waiting and answered, each with its count"
  },
  {
   "area": "S-REQ",
@@ -1377,9 +1397,11 @@
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-02.R2",
-  "hook": "`[data-testid=req-approve]` a second time",
+  "hook": "`[data-rq-ok]` a second time",
   "call": "`decideRequest(id,...)`",
-  "readback": "status unchanged; `decided_by` still the first decider"
+  "readback": "status unchanged; `decided_by` still the first decider",
+  "repointed_selector_from": "`[data-testid=req-approve]` a second time",
+  "repointed_why": "the decision is crm_decide_request, which refuses the second one"
  },
  {
   "area": "S-REQ",
@@ -1437,9 +1459,11 @@
   "area": "S-TOOLS",
   "areaTitle": "ROI calculator",
   "code": "S-TOOLS-01.R1",
-  "hook": "`[data-testid=roi-calc]`",
+  "hook": "`#roi-amount` and `.roi-tiles`",
   "call": "`roiCalc()`",
-  "readback": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
+  "readback": "the four figures equal `test_scalar('roi',{paid,rate,years})`",
+  "repointed_selector_from": "`[data-testid=roi-calc]`",
+  "repointed_why": "the amount input and the tiles the four figures are painted into"
  },
  {
   "area": "S-TOOLS",
@@ -1457,9 +1481,11 @@
   "area": "S-KNOW",
   "areaTitle": "Knowledge",
   "code": "S-KNOW-01.R1",
-  "hook": "`[data-testid=kmap-pin]`, `[data-testid=kmap-item]`",
+  "hook": "`#kmap` and `[data-testid=kmap-item]`",
   "call": "`drawKmap()`",
-  "readback": "pins equal `test_rows('map_points')`; the list shows the same nodes"
+  "readback": "pins equal `test_rows('map_points')`; the list shows the same nodes",
+  "repointed_selector_from": "`[data-testid=kmap-pin]`, `[data-testid=kmap-item]`",
+  "repointed_why": "the map and the list under it; the pins are Leaflet markers, which carry no testid"
  },
  {
   "area": "S-KNOW",
@@ -1473,9 +1499,11 @@
   "area": "S-KNOW",
   "areaTitle": "Knowledge",
   "code": "S-KNOW-02.R1",
-  "hook": "`[data-testid=kn-node]`",
+  "hook": "`[data-svkey]`",
   "call": "`drawKnowledgeNode(key)`",
-  "readback": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card"
+  "readback": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card",
+  "repointed_selector_from": "`[data-testid=kn-node]`",
+  "repointed_why": "the tree nodes, each a button with data-svkey and data-svdepth"
  },
  {
   "area": "S-KNOW",
@@ -1493,33 +1521,41 @@
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-01.R1",
-  "hook": "`[data-testid=lbl-save]`, `[data-testid=lbl-del]`",
+  "hook": "`[data-lbdel]` with `#lb-add`",
   "call": "`saveLabel()`, `deleteLabel()`",
-  "readback": "`labels` row created, renamed, then gone"
+  "readback": "`labels` row created, renamed, then gone",
+  "repointed_selector_from": "`[data-testid=lbl-save]`, `[data-testid=lbl-del]`",
+  "repointed_why": "create is #lb-add, rename is data-lbedit, delete is data-lbdel on the owner labels screen"
  },
  {
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-01.R2",
-  "hook": "`[data-testid=lbl-count]`",
+  "hook": "`[data-t=label-count]`",
   "call": "`drawLabels()`",
-  "readback": "the count equals `test_scalar('label_lead_count',{label})`"
+  "readback": "the count equals `test_scalar('label_lead_count',{label})`",
+  "repointed_selector_from": "`[data-testid=lbl-count]`",
+  "repointed_why": "the count tag on each label row"
  },
  {
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-01.R3",
-  "hook": "`[data-testid=lbl-del]`",
+  "hook": "`[data-lbdel]`",
   "call": "`deleteLabel()` with `test_fail_next`",
-  "readback": "on failure the label, its `lead_labels` links and its `routing` rows all survive"
+  "readback": "on failure the label, its `lead_labels` links and its `routing` rows all survive",
+  "repointed_selector_from": "`[data-testid=lbl-del]`",
+  "repointed_why": "the delete button; the delete itself is three statements in app.js, not one transaction"
  },
  {
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-02.R1",
-  "hook": "`[data-testid=lbl-assign]`",
+  "hook": "`[data-lbladd]`",
   "call": "`assignByLabel(label,leads)`",
-  "readback": "`lead_labels` rows added; chips repainted"
+  "readback": "`lead_labels` rows added; chips repainted",
+  "repointed_selector_from": "`[data-testid=lbl-assign]`",
+  "repointed_why": "the \"+ ليبل\" button on a lead row, which opens the label picker"
  },
  {
   "area": "S-LABEL",
@@ -3125,41 +3161,49 @@
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-03.R6",
-  "hook": "`[data-testid=notif-switch]` as a new account",
+  "hook": "`[data-nev]` on the user's own screen",
   "call": "`boot()`",
   "readback": "A head of sales who turns meeting_soon off still has it off after signing in on another device.",
   "from": "atomic-split",
-  "parent": "S-NOTIF-03.R5"
+  "parent": "S-NOTIF-03.R5",
+  "repointed_selector_from": "`[data-testid=notif-switch]` as a new account",
+  "repointed_why": "the user's own switch, saved per user in notification_settings.push"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-03.R7",
-  "hook": "`[data-testid=notif-switch]` as a new account",
+  "hook": "`[data-testid=set-notif-default]` as the owner",
   "call": "`boot()`",
   "readback": "A new seller starts with the role default rather than another user's choice.",
   "from": "atomic-split",
-  "parent": "S-NOTIF-03.R5"
+  "parent": "S-NOTIF-03.R5",
+  "repointed_selector_from": "`[data-testid=notif-switch]` as a new account",
+  "repointed_why": "the owner's per-role default, data-ev and data-role, saved in settings"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-05.R3",
-  "hook": "`[data-testid=reminder-pop]`",
+  "hook": "`#reminder`",
   "call": "`startReminders()` before and after the window",
   "readback": "A callback whose window passed while the app was closed produces no reminder when it is reopened.",
   "from": "atomic-split",
-  "parent": "S-NOTIF-05.R2"
+  "parent": "S-NOTIF-05.R2",
+  "repointed_selector_from": "`[data-testid=reminder-pop]`",
+  "repointed_why": "the same popup, whose window is the reminder timer's"
  },
  {
   "area": "S-NOTIF",
   "areaTitle": "Notifications and reminders",
   "code": "S-NOTIF-05.R4",
-  "hook": "`[data-testid=reminder-pop]`",
+  "hook": "`#reminder`",
   "call": "`startReminders()` before and after the window",
   "readback": "A snoozed reminder returns after its snooze, and the reminded mark survives a reload on that device.",
   "from": "atomic-split",
-  "parent": "S-NOTIF-05.R2"
+  "parent": "S-NOTIF-05.R2",
+  "repointed_selector_from": "`[data-testid=reminder-pop]`",
+  "repointed_why": "the same popup; the snooze and reminded marks live in localStorage"
  },
  {
   "area": "S-RESALE",
@@ -3185,21 +3229,25 @@
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-02.R3",
-  "hook": "`[data-testid=req-approve]`",
+  "hook": "`[data-rq-ok]`",
   "call": "`decideRequest(id,'approved')`",
   "readback": "A decided request carries who decided it and when, and its buttons are gone.",
   "from": "atomic-split",
-  "parent": "S-REQ-02.R1"
+  "parent": "S-REQ-02.R1",
+  "repointed_selector_from": "`[data-testid=req-approve]`",
+  "repointed_why": "approve and refuse call crm_decide_request"
  },
  {
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-02.R4",
-  "hook": "`[data-testid=req-approve]`",
+  "hook": "`[data-rq-ok]`",
   "call": "`decideRequest(id,'approved')`",
   "readback": "The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
   "from": "atomic-split",
-  "parent": "S-REQ-02.R1"
+  "parent": "S-REQ-02.R1",
+  "repointed_selector_from": "`[data-testid=req-approve]`",
+  "repointed_why": "the same buttons, shown to whoever may decide"
  },
  {
   "area": "S-REQ",
@@ -3215,21 +3263,25 @@
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-03.R2",
-  "hook": "`[data-testid=req-badge]`, `[data-testid=req-popup]`",
+  "hook": "`.rail button[data-stab=\"requests\"] .rail-badge`",
   "call": "`maybeShowReqPopup()`",
   "readback": "The badge equals the pending requests.",
   "from": "atomic-split",
-  "parent": "S-REQ-03.R1"
+  "parent": "S-REQ-03.R1",
+  "repointed_selector_from": "`.rail button[data-stab=requests] .rail-badge`",
+  "repointed_why": "markReqBadge() writes the pending contact_requests count on the requests tab"
  },
  {
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-03.R3",
-  "hook": "`[data-testid=req-badge]`, `[data-testid=req-popup]`",
+  "hook": "`#rq-pop`",
   "call": "`maybeShowReqPopup()`",
   "readback": "The popup does not repeat after dismissal.",
   "from": "atomic-split",
-  "parent": "S-REQ-03.R1"
+  "parent": "S-REQ-03.R1",
+  "repointed_selector_from": "`[data-testid=req-badge]`, `[data-testid=req-popup]`",
+  "repointed_why": "the popup maybeShowReqPopup() builds"
  },
  {
   "area": "S-BCAST",
@@ -3255,21 +3307,25 @@
   "area": "S-TOOLS",
   "areaTitle": "ROI calculator",
   "code": "S-TOOLS-01.R3",
-  "hook": "`[data-testid=roi-year-rate]`",
+  "hook": "`[data-roirate]`",
   "call": "`roiSave()`",
   "readback": "Changing year 2's rate changes only that year and the total.",
   "from": "atomic-split",
-  "parent": "S-TOOLS-01.R2"
+  "parent": "S-TOOLS-01.R2",
+  "repointed_selector_from": "`[data-testid=roi-year-rate]`",
+  "repointed_why": "the per-year rate input, one per year"
  },
  {
   "area": "S-TOOLS",
   "areaTitle": "ROI calculator",
   "code": "S-TOOLS-01.R4",
-  "hook": "`[data-testid=roi-year-rate]`",
+  "hook": "`[data-roirate]`",
   "call": "`roiSave()`",
   "readback": "A reload restores the sheet as it was left.",
   "from": "atomic-split",
-  "parent": "S-TOOLS-01.R2"
+  "parent": "S-TOOLS-01.R2",
+  "repointed_selector_from": "`[data-testid=roi-year-rate]`",
+  "repointed_why": "the same sheet; the whole state is kept in localStorage under crm_roi:<user id>"
  },
  {
   "area": "S-KNOW",
@@ -3295,51 +3351,61 @@
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-03.R4",
-  "hook": "`[data-testid=lbl-share]`, then an import",
+  "hook": "`[data-shp]` then an import",
   "call": "`applyLabelDist()`",
   "readback": "60/40 splits ten as six and four.",
   "from": "atomic-split",
-  "parent": "S-LABEL-03.R1"
+  "parent": "S-LABEL-03.R1",
+  "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
+  "repointed_why": "the per-seller share input in the label distribution popup"
  },
  {
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-03.R5",
-  "hook": "`[data-testid=lbl-share]`, then an import",
+  "hook": "`#dist-mode`",
   "call": "`applyLabelDist()`",
   "readback": "With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
   "from": "atomic-split",
-  "parent": "S-LABEL-03.R1"
+  "parent": "S-LABEL-03.R1",
+  "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
+  "repointed_why": "the mode picker; \"مفيش\" keeps the lead in the pool"
  },
  {
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-03.R6",
-  "hook": "`[data-testid=lbl-share]`, then an import",
+  "hook": "`#dist-mode` and `[data-shp]`",
   "call": "`applyLabelDist()`",
   "readback": "A team lead changes a label's shares and is refused a campaign's routing settings.",
   "from": "atomic-split",
-  "parent": "S-LABEL-03.R1"
+  "parent": "S-LABEL-03.R1",
+  "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
+  "repointed_why": "the label's own mode and shares, apart from a campaign's"
  },
  {
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-03.R7",
-  "hook": "`[data-testid=lbl-share]`",
+  "hook": "`#share-total` and `#dist-save`",
   "call": "`saveLabelShares()`",
   "readback": "Shares summing to 90% are refused and nothing is saved.",
   "from": "atomic-split",
-  "parent": "S-LABEL-03.R2"
+  "parent": "S-LABEL-03.R2",
+  "repointed_selector_from": "`[data-testid=lbl-share]`",
+  "repointed_why": "the total the popup prints and the save it refuses on"
  },
  {
   "area": "S-LABEL",
   "areaTitle": "Labels and routing",
   "code": "S-LABEL-03.R8",
-  "hook": "`[data-testid=lbl-share]`",
+  "hook": "`[data-shs]`",
   "call": "`saveLabelShares()`",
   "readback": "An inactive seller receives no lead from the split.",
   "from": "atomic-split",
-  "parent": "S-LABEL-03.R2"
+  "parent": "S-LABEL-03.R2",
+  "repointed_selector_from": "`[data-testid=lbl-share]`",
+  "repointed_why": "the per-seller on/off in the share list"
  },
  {
   "area": "O-PIPE",

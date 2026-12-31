@@ -11,6 +11,11 @@
 #   - number present, md5 different      -> REFUSE, print both md5s and the filename
 #
 # Usage:  LIVE_DSN='host=... dbname=...' PGPASSWORD=... tools/apply-migration.sh migrations/0251_x.sql
+#
+# This file belongs to main. A branch that needs a change here sends it to main first; at
+# convergence the branch's copy is replaced by this one wholesale rather than merged, because two
+# copies of the applier disagree the same way two copies of a migration do, and the one that runs
+# is whichever tree happens to be checked out.
 set -uo pipefail
 
 file="${1:?usage: apply-migration.sh <migration file>}"

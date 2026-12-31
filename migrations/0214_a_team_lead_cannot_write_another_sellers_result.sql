@@ -15,6 +15,10 @@
 -- no control - is the app agent's.
 -- Design references: O-PIPE-07.R4, O-PIPE-07.R5, O-PIPE-07.R6
 -- Dependencies: 0196 (the lead_state policies), 0196/0197 (internal())
+-- The trigger also lets a write with no auth.uid() through, sanctioned by the owner: that is
+-- the service key, which RLS lets past every policy anyway (service_role has bypassrls), and
+-- guard_lead_update already allows it the same way. Refusing it would refuse the import, the
+-- sweep and log_attempt's own state write, none of which a policy applies to.
 -- Behaviour changes to check before deploy: the lead_state update policy is restated (same
 -- effect, wider row filter) so the trigger can speak, and the trigger now evaluates the
 -- design's predicate whole rather than only the team-lead case. 0218 must be applied with or

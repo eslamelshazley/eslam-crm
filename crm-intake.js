@@ -34,7 +34,8 @@
    What this file is not: a second writer of any figure. Every number it shows
    is read from the database at the moment it is shown, and every action goes
    through the function or the table that already owns it (crm_add_lead,
-   crm_distribute, crm_reassign, crm_route_by_label, crm_return_to_pool, crm_set_dnc). Where the database has no
+   crm_distribute, crm_reassign, crm_route_by_label, crm_return_to_pool,
+   crm_set_dnc). Where the database has no
    way to record something - the reason on a reassignment, for one - the screen
    says so instead of pretending.
 
@@ -1258,10 +1259,10 @@
     return (v === null || v === undefined || v === '' || isNaN(Number(v))) ? capDefault : Number(v);
   }
 
-  /* A guard the screen can hold on its own, for as long as crm_distribute and
-     crm_reassign are not on the database. It is a check, not the designed
-     enforcement, and the screen says so: two reads (who holds each lead now,
-     and how loaded the target is) before one call. */
+  /* A pre-check the screen holds on its own, beside the function that enforces it.
+     crm_distribute and crm_reassign are on the database now (0119:935, 0119:969,
+     replaced by 0203 and 0216), so this is a read before the call and not a substitute
+     for it: who holds each lead now, and how loaded the target is. */
   async function renderDist(body) {
     body.innerHTML = '<div class="card"><p class="muted">' + T('لحظة…') + '</p></div>';
     var d = await distData();
@@ -1598,7 +1599,18 @@
       route.disabled = false;
       if (res.missing) return toast(T('محتاج تشغيل 0119 (crm_distribute / crm_reassign) على الداتابيز'), true);
       if (res.error) return toast(refMsg(res.error), true);
-      var moved = (res.data && (res.data.assigned || res.data.routed || res.data.moved || res.data.claimed)) || ids.length;
+      /* the count the function answered with, and only then a guess: `assigned` is 0 when
+         every selected lead was at its cap, and reading that as "none answered" would
+         claim the whole selection moved. crm_claim_leads takes what is left instead of
+         refusing, so a zero here is a real answer, not a missing one. */
+      var moved = null;
+      if (res.data) {
+        if (res.data.assigned != null) moved = res.data.assigned;
+        else if (res.data.routed != null) moved = res.data.routed;
+        else if (res.data.moved != null) moved = res.data.moved;
+        else if (res.data.claimed != null) moved = res.data.claimed;
+      }
+      if (moved == null) moved = ids.length;
       var note = await noteMove(ids, why, 'route', to);
       st.sel = {};
       st.loadOk = false;

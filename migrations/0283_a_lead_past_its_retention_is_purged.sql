@@ -1,5 +1,5 @@
 -- ============================================================================
--- 0281_a_lead_past_its_retention_is_purged.sql
+-- 0283_a_lead_past_its_retention_is_purged.sql
 -- Status: new, not applied
 -- What it does: adds crm_purge_lead(p_lead_id), the writer the retention rule has
 --   never had. O-OPS-04.R1 keeps each data type for the period D7 gives it and purges

@@ -1554,7 +1554,14 @@
       try {
         var ex = await auditRows('export');
         host.querySelector('[data-slot="exports"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'الصفوف', 'ملف'],
-          ex.map(function (r2) { var dd = rowDetail(r2); return [dt(r2.at), who(r2), dd.field || '', dd.new_value || '', dd.meta.file || '']; }), 'admin-audit-export');
+          /* D-LOG-03: the export row carries its row count in new_value or in meta.rows and
+             its file in meta.file; the card read only two of the three, so rows and file
+             printed blank. */
+          ex.map(function (r2) {
+            var dd = rowDetail(r2), mt = dd.meta || {};
+            var rowsCell = (dd.new_value === null || dd.new_value === undefined || dd.new_value === '') ? (mt.rows === undefined || mt.rows === null ? '' : mt.rows) : dd.new_value;
+            return [dt(r2.at), who(r2), dd.field || '', rowsCell, mt.file || dd.file || ''];
+          }), 'admin-audit-export');
       } catch (e) { host.querySelector('[data-slot="exports"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
       try {
         /* the design puts the handover log in audit_log kind='distribution';
@@ -1565,8 +1572,9 @@
           host.querySelector('[data-slot="dist"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'نوع', 'التفاصيل'],
             dist.map(function (r2) {
               var dd = rowDetail(r2), m = dd.meta || {};
+              /* D-LOG-02: from and to are user ids; the log printed them raw. */
               return [dt(r2.at), who(r2), dd.field || '',
-                (m.from || '') + ' → ' + (m.to || '') + (m.count ? ' · ' + m.count : '') + (m.reason ? ' · ' + m.reason : '')];
+                (m.from ? sellerName(m.from) : '') + ' → ' + (m.to ? sellerName(m.to) : '') + (m.count ? ' · ' + m.count : '') + (m.reason ? ' · ' + m.reason : '')];
             }), 'admin-audit-dist');
         } else {
           var ev = await fetchAll('lead_events', 'id, lead_id, at, event_type, actor_id, from_value, to_value, note', function (q2) {
@@ -1579,8 +1587,12 @@
       } catch (e) { host.querySelector('[data-slot="dist"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>'; }
       try {
         var log = await rpc('crm_settings_log', { p_from: null, p_to: null, p_limit: 50 });
+        /* D-LOG-01: crm_settings_log answers a jsonb object with the rows inside it, not an
+           array, so (log || []).map threw "(log || []).map is not a function" and took the
+           whole settings-log card down. Read the array out of the object. */
+        var logRows = Array.isArray(log) ? log : ((log && (log.rows || log.log || log.data)) || []);
         host.querySelector('[data-slot="settings-log"]').innerHTML = tableHtml(['الوقت', 'الشخص', 'إعداد', 'من قيمة', 'لقيمة'],
-          (log || []).map(function (r2) { return [dt(r2.at || r2.created_at), sellerName(r2.actor_id || r2.changed_by), r2.field || r2.setting, r2.old_value, r2.new_value]; }), 'admin-audit-settings');
+          logRows.map(function (r2) { return [dt(r2.at || r2.created_at), sellerName(r2.actor_id || r2.changed_by), r2.field || r2.setting, r2.old_value, r2.new_value]; }), 'admin-audit-settings');
       } catch (e) {
         host.querySelector('[data-slot="settings-log"]').innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
       }

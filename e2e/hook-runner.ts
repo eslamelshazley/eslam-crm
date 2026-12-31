@@ -42,6 +42,18 @@ export type HookRow = {
   steps?: Array<{ rail?: string; sub?: string; click?: string; type?: { sel: string; text: string }; press?: string; wait?: number }>;
 };
 
+/* Opening a lead is a click on the name cell, not on the row: the app binds the handler to
+   `.lname[data-open]`, and the row handler toggles, so a click at the row's centre opens the
+   panel when it misses the cell and closes it when it lands on it. The row is only the
+   fallback for a build that binds nothing else. */
+async function openFirstLead(page: Page): Promise<boolean> {
+  const name = page.locator('.lname[data-open]').first();
+  if (await name.count()) { await name.click().catch(() => {}); await page.waitForTimeout(1200); return true; }
+  const row = page.locator('#data-body tr, .dtable tbody tr, [data-open-lead], [data-testid=lead-row]').first();
+  if (await row.count()) { await row.click().catch(() => {}); await page.waitForTimeout(1200); return true; }
+  return false;
+}
+
 async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Promise<void> {
   for (const st of steps.slice(0, 6)) {
     try {
@@ -108,6 +120,17 @@ const SCREEN: Record<string, { rail: string; openRow?: boolean }> = {
      in the owner's data table */
   'O-PIPE': { rail: 'leads' },
   'S-CAL': { rail: 'cal' },
+  /* 0285 pass: the seller's own areas. Without these the row probed whatever screen the
+     previous case left open, found nothing, and read as a missing control - the same quiet
+     wrong answer the alias table and the freelancer probe gave. */
+  'S-KNOW': { rail: 'sv' },
+  'S-TOOLS': { rail: 'tools' },
+  'S-NOTIF': { rail: 'notifs' },
+  'S-LABEL': { rail: 'labels' },
+  'S-REQ': { rail: 'requests' },
+  'S-BCAST': { rail: 'bcast' },
+  /* the deal controls live in the lead panel, so the case opens a row first */
+  'S-DEAL': { rail: 'leads', openRow: true },
 };
 
 export async function runHookCase(page: Page, row: HookRow): Promise<void> {
@@ -167,7 +190,9 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   /* the pool figures live on the overview screen, not the pipeline */
   /* ids that only exist inside an opened lead panel: the case must reach that state,
      not assume it. Opening the first row is the cheapest honest way there. */
-  const PANEL_IDS = ['hist-times', 'rp-dev', 'rp-del', 'rl-add', 'lbl-add', 'confirm-yes', 'det-', 'f-status', 'box'];
+  /* the panel's own handle counts too: a row whose hook is the panel is a panel row, and
+     clicking its row again after the panel is open closes it */
+  const PANEL_IDS = ['lead-panel', 'hist-times', 'rp-dev', 'rp-del', 'rl-add', 'lbl-add', 'confirm-yes', 'det-', 'f-status', 'box'];
   const needsPanel = row.hook.some((s) => PANEL_IDS.some((p) => String(s).includes(p)));
   const screen = /^S-PIPE-20\.R[45]$/.test(row.code) ? { rail: 'overview' } : SCREEN[area];
   if (screen) {
@@ -180,8 +205,7 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
         if (await cell.count()) { await cell.click().catch(() => {}); await page.waitForTimeout(900); }
       }
       if (screen.openRow || needsPanel) {
-        const row2 = page.locator('#data-body tr, .dtable tbody tr, [data-open-lead]').first();
-        if (await row2.count()) { await row2.click().catch(() => {}); await page.waitForTimeout(1200); }
+        await openFirstLead(page);
       }
     } catch { /* the assertion below says what is missing */ }
   }
@@ -208,8 +232,7 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
      so a panel id there is reached by opening the first row where we already stand */
   if (!screen && needsPanel) {
     try {
-      const row2 = page.locator('#data-body tr, .dtable tbody tr, [data-open-lead], [data-testid=lead-row]').first();
-      if (await row2.count()) { await row2.click().catch(() => {}); await page.waitForTimeout(1200); }
+      await openFirstLead(page);
     } catch { /* the assertion below says what is missing */ }
   }
 

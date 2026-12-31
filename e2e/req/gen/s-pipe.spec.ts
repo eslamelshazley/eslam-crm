@@ -3101,8 +3101,8 @@ const ROWS = [
   "call": "`test_advance_clock('49h')`",
   "rb": {
    "table": "leads",
-   "column": "cooling_until",
-   "raw": "`leads.cooling_until` null; the lead is in the pool count and ready"
+   "column": "pool_clock_at",
+   "raw": "`leads.pool_clock_at` null; the lead is in the pool count and ready"
   },
   "roles": [
    "S",
@@ -3159,8 +3159,8 @@ const ROWS = [
   "call": "`test_advance_clock('49h')`",
   "rb": {
    "table": "leads",
-   "column": "cooling_until",
-   "raw": "`leads.cooling_until` null; the lead is in the pool count and ready"
+   "column": "pool_clock_at",
+   "raw": "`leads.pool_clock_at` null; the lead is in the pool count and ready"
   },
   "roles": [
    "S",

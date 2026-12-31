@@ -172,7 +172,13 @@ function selectors(hook) {
    of a static check. */
 function presentPart(sel) {
   let m;
-  if ((m = sel.match(/^#([A-Za-z0-9_-]+)$/))) return IDS.has(m[1]);
+  if ((m = sel.match(/^#([A-Za-z0-9_-]+)$/))) {
+    if (IDS.has(m[1])) return true;
+    /* an id the build writes through a helper: searchRowHtml('lead-search', ...) writes the
+       input, so the literal never sits beside id= and a static scan calls a live control absent
+       - the same false negative the testid branch below carries a note about */
+    return new RegExp('[\'"]' + m[1] + '[\'"]').test(build);
+  }
   if ((m = sel.match(/^\[data-testid=["']?([A-Za-z0-9_-]+)["']?\]$/))) {
     if (TESTIDS.has(m[1])) return true;
     /* A handle the build writes through a helper: tableHtml(headers, rows, 'admin-kpi-total')
@@ -180,7 +186,11 @@ function presentPart(sel) {
        write and a static scan reads a control that is on screen as absent. Checked here so a
        built handle is not reported missing - the same false negative that once said the
        freelancer module did not exist. */
-    return new RegExp('(?:tableHtml|card|tile)\\([^;]{0,400}?[\'"]' + m[1] + '[\'"]').test(build);
+    if (new RegExp('(?:tableHtml|card|tile)\\([^;]{0,400}?[\'"]' + m[1] + '[\'"]').test(build)) return true;
+    /* or a testid the build holds as a literal string and puts on the control through a
+       template: the checker reads strings, and a string the build carries is a handle a case
+       can type. Without this a popup whose fields are built from a prefix reads as absent. */
+    return new RegExp('[\'"]' + m[1] + '[\'"]').test(build);
   }
   if ((m = sel.match(/^\[data-t=["']?([A-Za-z0-9_-]+)["']?\]$/))) return DATAT.has(m[1]);
   if ((m = sel.match(/^\[id\^=["']([^"']+)["']\]$/))) {
@@ -216,6 +226,9 @@ function present(raw) {
 function deriveRb(row) {
   if (row.rb && row.rb.table && row.rb.column) return { rb: row.rb, why: null };
   if (row.dom && row.dom.selector) return { rb: { dom: row.dom }, why: null };
+  /* a device value is a read-back in its own right: it needs no selector, and a row made to
+     carry a dummy one reads later as asserting an element it never looks at */
+  if (row.dom && row.dom.ls) return { rb: { dom: row.dom }, why: null };
   const text = String(row.readback || '');
 
   const sc = text.match(/test_scalar\(\s*'([a-z0-9_]+)'/);
@@ -258,7 +271,9 @@ for (const row of hooks) {
     if (row.unrendered) skip = 'unrendered: ' + row.unrendered;
     else if (!sels.length) skip = 'the hook names no selector for ' + row.code;
     else if (missing.length) skip = 'hook not in the build: ' + missing.join(', ');
-    else if (!RUNNABLE_KINDS.has(kind)) skip = KIND_GAP[kind] + row.code;
+    /* a kind that always skips is a kind that lies about being covered: a second-role row that
+       names its second role has everything the case needs, so it runs */
+    else if (!RUNNABLE_KINDS.has(kind) && !(kind === 'second-role' && row.secondRole)) skip = KIND_GAP[kind] + row.code;
     else if (!rb) skip = rbWhy || ('the read back is prose, not a machine-checkable read: ' + row.readback);
 
     const entry = {
@@ -275,6 +290,10 @@ for (const row of hooks) {
       steps: Array.isArray(row.steps) && row.steps.length ? row.steps : null,
       /* the role the second-role case signs in as, and whether the harness already opened the
          panel for this row */
+      /* the fixture this row needs, run before the case signs in: a state nobody seeds is a
+         state the case cannot assert */
+      seed: row.seed || null,
+      primaryRole: row.primaryRole || null,
       secondRole: row.secondRole || null,
       panelOpened: row.panelOpened === true,
     };
@@ -317,7 +336,7 @@ for (const [area, { title, rows }] of [...byArea.entries()].sort((a, b) => a[0].
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, HOOKS } from '../../hook-runner';
+import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = ${JSON.stringify(rows, null, 1)} as any[];
@@ -330,6 +349,8 @@ test.describe('${area} · ${title.replace(/'/g, "\\'")} (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+    /* and the fixtures the row named, whether the case passed or died on an assertion */
+    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

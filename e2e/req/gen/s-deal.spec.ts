@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, HOOKS } from '../../hook-runner';
+import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -29,6 +29,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `sales` row for the lead; a second call refused; `sales` count still 1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -49,6 +51,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-DEAL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -69,6 +73,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-DEAL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -89,6 +95,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `sales` row for the lead; a second call refused; `sales` count still 1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -109,6 +117,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-DEAL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -129,6 +139,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -148,6 +160,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -167,6 +181,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-DEAL-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -186,6 +202,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-DEAL-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -205,6 +223,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -224,6 +244,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-DEAL-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -243,6 +265,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -263,6 +287,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A deal's commission equals its amount times its share, shown per seller for the period.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -283,6 +309,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-DEAL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -303,6 +331,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-DEAL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -323,6 +353,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A deal's commission equals its amount times its share, shown per seller for the period.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -343,6 +375,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-DEAL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -363,6 +397,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -383,6 +419,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -403,6 +441,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-DEAL-01.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -423,6 +463,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-DEAL-01.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -443,6 +485,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -463,6 +507,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-DEAL-01.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -483,6 +529,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -498,9 +546,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -516,9 +566,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -534,9 +586,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -552,9 +606,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -570,9 +626,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -588,9 +646,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -606,9 +666,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -624,9 +686,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -642,9 +706,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -660,9 +726,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -678,9 +746,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -696,9 +766,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -714,9 +786,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -732,9 +806,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -750,9 +826,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -768,9 +846,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -786,9 +866,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -804,9 +886,11 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "hook not in the build: [data-testid=deals-row]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -820,6 +904,8 @@ test.describe('S-DEAL · Sales, split and closed deals (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+    /* and the fixtures the row named, whether the case passed or died on an assertion */
+    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

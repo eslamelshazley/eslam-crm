@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, HOOKS } from '../../hook-runner';
+import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -29,6 +29,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -49,6 +51,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -69,6 +73,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -89,6 +95,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -109,6 +117,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -129,6 +139,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -148,6 +160,8 @@ const ROWS = [
   "skip": "named query not in the hook layer: label_lead_count",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -167,6 +181,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -186,6 +202,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -205,6 +223,8 @@ const ROWS = [
   "skip": "named query not in the hook layer: label_lead_count",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -224,6 +244,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -243,6 +265,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -262,6 +286,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -281,6 +307,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -300,6 +328,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -319,6 +349,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -338,6 +370,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -357,6 +391,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -379,6 +415,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -401,6 +439,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -423,6 +463,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -445,6 +487,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -467,6 +511,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -489,6 +535,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -508,6 +556,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -527,6 +577,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-03.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -546,6 +598,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-03.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -565,6 +619,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -584,6 +640,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-03.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -603,6 +661,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R4",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -622,6 +682,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -641,6 +703,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -660,6 +724,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -679,6 +745,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -698,6 +766,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -717,6 +787,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -737,6 +809,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -757,6 +831,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-03.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -777,6 +853,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-03.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -797,6 +875,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -817,6 +897,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-03.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -837,6 +919,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -857,6 +941,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -877,6 +963,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-03.R7",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -897,6 +985,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-03.R7",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -917,6 +1007,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -937,6 +1029,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-03.R7",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -957,6 +1051,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R7",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -976,6 +1072,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -995,6 +1093,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LABEL-03.R8",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1014,6 +1114,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LABEL-03.R8",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1033,6 +1135,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1052,6 +1156,8 @@ const ROWS = [
   "skip": "the hook names no second role for S-LABEL-03.R8",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1071,6 +1177,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R8",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1084,6 +1192,8 @@ test.describe('S-LABEL · Labels and routing (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+    /* and the fixtures the row named, whether the case passed or died on an assertion */
+    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

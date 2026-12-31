@@ -16,6 +16,10 @@ for (const envName of ['.env', '.env.hos']) {
 const BASE_URL = process.env.E2E_BASE_URL || 'https://eslam-crm.vercel.app';
 
 export default defineConfig({
+  /* the rows the oracle's table read-backs stand on, seeded once before the run and removed
+     after it. Without this a read-back on an empty table goes red for the harness's reason. */
+  globalSetup: require.resolve('./global-seed.ts'),
+  globalTeardown: require.resolve('./global-reset.ts'),
   /* Any spec anywhere under e2e/ runs, in whatever folder it was dropped. */
   testDir: './',
   testMatch: '**/*.spec.ts',
@@ -44,5 +48,22 @@ export default defineConfig({
     actionTimeout: 20_000,
     navigationTimeout: 45_000,
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  /* The login card's own cases run as a step of their own, after everything else. The file is
+     named for the twenty failed sign-ins it drives: a locked account in the middle of the suite
+     leaves every case after it red on sign-in, which reads as a product failure and is the
+     harness's own doing. As its own project with the suite as a dependency, the lockout happens
+     once, at the end, and no case is scheduled behind it. */
+  projects: [
+    {
+      name: 'suite',
+      testIgnore: /20-login-hardening\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'login-hardening',
+      testMatch: /20-login-hardening\.spec\.ts/,
+      dependencies: ['suite'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
 });

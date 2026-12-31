@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, HOOKS } from '../../hook-runner';
+import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -32,6 +32,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -55,6 +57,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -78,6 +82,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -101,6 +107,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -124,6 +132,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -147,6 +157,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -164,6 +176,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -181,6 +195,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -198,6 +214,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -215,6 +233,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -232,6 +252,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -249,6 +271,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -267,6 +291,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -285,6 +311,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -303,6 +331,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -321,6 +351,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -339,6 +371,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -357,6 +391,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -374,6 +410,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -391,6 +429,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -408,6 +448,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -425,6 +467,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -442,6 +486,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -459,6 +505,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -480,6 +528,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -497,6 +547,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-02.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -514,6 +566,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-02.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -535,6 +589,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -552,6 +608,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-02.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -569,6 +627,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -586,6 +646,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -603,6 +665,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-03.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -620,6 +684,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-03.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -637,6 +703,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -654,6 +722,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-03.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -671,6 +741,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -688,6 +760,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -705,6 +779,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-03.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -722,6 +798,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-03.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -739,6 +817,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -756,6 +836,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-03.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -773,6 +855,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -790,6 +874,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -807,6 +893,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -824,6 +912,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -841,6 +931,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -858,6 +950,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -875,6 +969,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -898,6 +994,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -917,6 +1015,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -936,6 +1036,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -959,6 +1061,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -978,6 +1082,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -997,6 +1103,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1016,6 +1124,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1035,6 +1145,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-05.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1054,6 +1166,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-05.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1073,6 +1187,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1092,6 +1208,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-05.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1111,6 +1229,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1136,6 +1256,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1155,6 +1277,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-IMPORT-05.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1174,6 +1298,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-05.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1199,6 +1325,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1218,6 +1346,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-IMPORT-05.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1237,6 +1367,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1250,6 +1382,8 @@ test.describe('O-IMPORT · Import and what a list produced (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+    /* and the fixtures the row named, whether the case passed or died on an assertion */
+    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

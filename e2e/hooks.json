@@ -1411,7 +1411,11 @@
   "code": "S-BCAST-01.R2",
   "hook": "`[data-testid=bcast-send]`",
   "call": "`sendBroadcast()`",
-  "readback": "one `broadcast_recipients` row per person"
+  "readback": "one `broadcast_recipients` row per person",
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  }
  },
  {
   "area": "S-BCAST",
@@ -1829,7 +1833,11 @@
   "code": "O-AUDIT-05.R1",
   "hook": "`[data-testid=settings-log]`",
   "call": "`saveSettings()`",
-  "readback": "one log row per changed setting with who, when, old and new"
+  "readback": "one log row per changed setting with who, when, old and new",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  }
  },
  {
   "area": "O-OPS",
@@ -2061,7 +2069,11 @@
   "code": "O-IMPORT-01.R1",
   "hook": "`[data-testid=imp-name]`, `[data-testid=imp-vendor]`, `[data-testid=imp-price]`, `[data-testid=imp-kind]`",
   "call": "`drawImport()` upload",
-  "readback": "`lists` row with name, vendor, price, kind; the chosen labels on its leads"
+  "readback": "`lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "rb": {
+   "table": "lists",
+   "column": "name_ar"
+  }
  },
  {
   "area": "O-IMPORT",
@@ -2413,7 +2425,11 @@
   "code": "O-ATT-02.R1",
   "hook": "`[data-testid=office-save]`, `[data-testid=office-pause]`, `[data-testid=office-del]`",
   "call": "`saveOffice()`",
-  "readback": "`office_points` row created, edited, paused, deleted with its radius"
+  "readback": "`office_points` row created, edited, paused, deleted with its radius",
+  "rb": {
+   "table": "office_points",
+   "column": "radius_m"
+  }
  },
  {
   "area": "O-ATT",
@@ -3403,7 +3419,11 @@
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "readback": "Each of those fields leaves a row naming the person, the time and both values.",
   "from": "atomic-split",
-  "parent": "O-AUDIT-01.R1"
+  "parent": "O-AUDIT-01.R1",
+  "rb": {
+   "table": "audit_log",
+   "column": "from_value"
+  }
  },
  {
   "area": "O-AUDIT",
@@ -3553,7 +3573,11 @@
   "call": "`saveFreelancer()`",
   "readback": "The register holds a freelancer on a percentage and another on a fixed amount.",
   "from": "atomic-split",
-  "parent": "O-FREE-01.R1"
+  "parent": "O-FREE-01.R1",
+  "rb": {
+   "table": "freelancers",
+   "column": "term"
+  }
  },
  {
   "area": "O-FREE",

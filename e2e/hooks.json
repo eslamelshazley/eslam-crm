@@ -502,15 +502,20 @@
   },
   "secondRole": "T",
   "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write.",
-  "refusal": {
-   "finding": "same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side."
-  },
-  "second_role": {
-   "finding": "same: the second role's tab list (head of sales, 12) is not the 10 the requirement names."
-  },
-  "idempotence": {
-   "finding": "same: there is no value here to repeat, only a sentence to correct."
-  }
+  "findings": [
+   {
+    "kind": "refusal",
+    "finding": "same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side."
+   },
+   {
+    "kind": "second_role",
+    "finding": "same: the second role's tab list (head of sales, 12) is not the 10 the requirement names."
+   },
+   {
+    "kind": "idempotence",
+    "finding": "same: there is no value here to repeat, only a sentence to correct."
+   }
+  ]
  },
  {
   "area": "A-AUTH",

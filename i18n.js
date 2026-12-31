@@ -1,6 +1,11 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "ثبّت الـ CRM على الشاشة": "Install the CRM on your screen",
+    "تثبيت": "Install",
+    "يفتح أسرع، وبيفضل شغال من غير ما تدور على المتصفح": "Opens faster, and keeps working without hunting for the browser",
+    "من سفاري: زرار المشاركة تحت ← «إضافة إلى الشاشة الرئيسية»": "In Safari: the Share button below, then Add to Home Screen",
+    "ثبّت البرنامج على الشاشة الرئيسية": "Install the app on your home screen",
     "المتصفح منع نافذة الطباعة": "The browser blocked the print window",
     "مش عارف أسجل التصدير": "Could not log the export",
     "مش عارف أطبع": "Could not print",

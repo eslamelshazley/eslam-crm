@@ -132,3 +132,40 @@ restored, so the bucket half of `O-OPS-01.R4` is still unmeasured.
 `suite_status`, `traceability_*`, two `audit_log` rows, nine `notification_events`). For the
 tables the dump carries, those seed rows were cleared before the load so the live rows are the
 only rows; the tables the dump does not carry keep their seeds.
+
+## 5. Before anyone applies a migration again: the ledger and the figures chain
+
+Read this before running any applier, on any branch. It is the one hazard of the day that was
+found, understood, and **deliberately not fixed** — deferred on 31 December 2026 by the owner's
+instruction, not forgotten.
+
+**The ledger records a different chain from the files in this repository.** The live
+`migration_ledger` table holds the database branch's own migrations — its own files, its own
+numbers, its own checksums — such as `0225_the_gate_is_a_flag_not_a_name.sql`,
+`0226_the_read_back_allowlist.sql`, `0227_the_named_queries.sql`,
+`0237_the_qa_head_of_sales_holds_the_flag.sql`,
+`0243_the_ledger_the_database_can_read.sql`, `0258_qa_reports_to_the_qa_team_lead.sql` and
+`0259_the_roster_is_six_accounts.sql`. The figures chain in `migrations/` (`0225` through `0253`)
+is a different set of files entirely.
+
+**Applying through the dashboard SQL editor never writes the ledger.** Every figures file from
+`0225` onward went in that way, so `migration_ledger` does not list them at all. It understates
+what has actually run, and it cannot be used on its own to answer "has this file been applied?".
+The headers in `migrations/*.sql` are the record of what ran; the ledger is not.
+
+**The two chains overlap on four numbers: 0225, 0226, 0227 and 0243.** That is why two applies
+were blocked mid-run on 31 December — once on `0226`, then again on `0243` — each time because a
+number the figures chain wanted was already the database chain's.
+
+**The fix, and why it is not done yet.** One pass, in this order: read the ledger fresh; rename
+only the colliding files whose number is free, and free a number only on an exact md5 match;
+write one ledger row per renamed file with its real md5; **and update every LLD row in the live
+database that cites one of those files by name**, because the status page counts a row only when
+its pointer resolves to a file that exists. Renaming the files without re-pointing the rows would
+move the three figures on the page, and the figures had just been brought to a stop after three
+hours of them moving. The pass is therefore renames, ledger rows and pointer updates together,
+verified by reading the page back afterwards.
+
+It is deferred for two reasons: that dependency on live pointers, and a disagreement over the set
+— twelve files by the owner's count, seventeen by this run's own record. It is not to be done on
+a guess, and it is not to be done on a day when the page is being watched.

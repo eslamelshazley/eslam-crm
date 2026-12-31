@@ -703,11 +703,15 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id",
+   "raw": "every user sits under their manager: `profiles.team_lead_id` against the chart's own `data-org` nesting"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Every user appears under their N+1 on the chart.",
+  "skip": null,
   "setup": null
  },
  {
@@ -745,11 +749,15 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id",
+   "raw": "every user sits under their manager: `profiles.team_lead_id` against the chart's own `data-org` nesting"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Every user appears under their N+1 on the chart.",
+  "skip": null,
   "setup": null
  },
  {
@@ -787,11 +795,15 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id",
+   "raw": "after the drag and a reload, `profiles.team_lead_id` is the new manager"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A dragged user appears under the new manager after a reload.",
+  "skip": null,
   "setup": null
  },
  {
@@ -829,11 +841,15 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id",
+   "raw": "after the drag and a reload, `profiles.team_lead_id` is the new manager"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A dragged user appears under the new manager after a reload.",
+  "skip": null,
   "setup": null
  },
  {

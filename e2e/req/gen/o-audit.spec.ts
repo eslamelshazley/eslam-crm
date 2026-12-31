@@ -650,7 +650,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it.",
+  "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it. No purge control exists in this build, so the survival half is the only half a case can reach.",
   "setup": null
  },
  {
@@ -701,7 +701,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it.",
+  "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it. No purge control exists in this build, so the survival half is the only half a case can reach.",
   "setup": null
  },
  {

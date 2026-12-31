@@ -1065,13 +1065,19 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "the team lead's list equals `test_scalar('team_leads',{team})`, limited to their scope"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead reads the same list as the head of sales, limited to their scope.",
+  "skip": null,
   "setup": null
  },
  {
@@ -1113,13 +1119,19 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "the team lead's list equals `test_scalar('team_leads',{team})`, limited to their scope"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead reads the same list as the head of sales, limited to their scope.",
+  "skip": null,
   "setup": null
  },
  {
@@ -1167,7 +1179,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note.",
+  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note. The refusal has no element of its own to read yet.",
   "setup": null
  },
  {
@@ -1215,7 +1227,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note.",
+  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note. The refusal has no element of its own to read yet.",
   "setup": null
  },
  {

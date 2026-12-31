@@ -122,12 +122,18 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "distinct_leads"
+   ],
+   "raw": "the company figure is distinct leads, not a sum: `test_scalar('distinct_leads',{company})`; the team and seller rows are their own column"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=admin-kpi-total]",
+  "skip": null,
   "setup": null
  },
  {
@@ -143,7 +149,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=admin-kpi-total]",
+  "skip": "the hook names no boundary value for O-KPI-01.R3",
   "setup": null
  },
  {
@@ -159,7 +165,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=admin-kpi-total]",
+  "skip": "the hook names no refusal path for O-KPI-01.R3",
   "setup": null
  },
  {
@@ -170,12 +176,18 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "distinct_leads"
+   ],
+   "raw": "the company figure is distinct leads, not a sum: `test_scalar('distinct_leads',{company})`; the team and seller rows are their own column"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=admin-kpi-total]",
+  "skip": null,
   "setup": null
  },
  {
@@ -191,7 +203,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=admin-kpi-total]",
+  "skip": "the hook names no second role for O-KPI-01.R3",
   "setup": null
  },
  {
@@ -207,7 +219,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=admin-kpi-total]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-01.R3",
   "setup": null
  },
  {
@@ -601,11 +613,17 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "per-seller batches, distinct leads, answered, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})` for the team"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: per-seller batches, distinct leads, answered, follow-ups, late follow-ups and meetings for the team",
+  "skip": null,
   "setup": null
  },
  {
@@ -643,11 +661,17 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "per-seller batches, distinct leads, answered, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})` for the team"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: per-seller batches, distinct leads, answered, follow-ups, late follow-ups and meetings for the team",
+  "skip": null,
   "setup": null
  },
  {
@@ -787,11 +811,17 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "the period's figures stay with the seller's state: `test_scalar('kpi_seller')` returns the row with its figures and `profiles.active` says the state"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the seller keeps the period's figures with their state marked; a seller with no activity shows zeros",
+  "skip": null,
   "setup": null
  },
  {
@@ -829,11 +859,17 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "the period's figures stay with the seller's state: `test_scalar('kpi_seller')` returns the row with its figures and `profiles.active` says the state"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the seller keeps the period's figures with their state marked; a seller with no activity shows zeros",
+  "skip": null,
   "setup": null
  },
  {
@@ -973,13 +1009,19 @@ const ROWS = [
    "[data-testid=admin-compare]"
   ],
   "call": "`drawKpi({compare})`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "both sides equal the same definitions and range: `test_scalar('kpi_seller')` called once for each side"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: both sides equal the same definitions and range, read from `test_scalar` twice",
+  "skip": null,
   "setup": null
  },
  {
@@ -1021,13 +1063,19 @@ const ROWS = [
    "[data-testid=admin-compare]"
   ],
   "call": "`drawKpi({compare})`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "both sides equal the same definitions and range: `test_scalar('kpi_seller')` called once for each side"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: both sides equal the same definitions and range, read from `test_scalar` twice",
+  "skip": null,
   "setup": null
  },
  {

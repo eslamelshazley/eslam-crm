@@ -681,12 +681,16 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "work_day",
+   "raw": "the day's row does not change: `attendance.work_day` and `attendance.check_in_at`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
+  "skip": null,
   "setup": null
  },
  {
@@ -726,12 +730,16 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "work_day",
+   "raw": "the day's row does not change: `attendance.work_day` and `attendance.check_in_at`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
+  "skip": null,
   "setup": null
  },
  {

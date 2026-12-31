@@ -3137,11 +3137,15 @@ const ROWS = [
    "[data-testid=dist-warn]"
   ],
   "call": "`crm_route_leads` above the team's load",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "the warning is on screen and the assignment is written: `leads.owner_id` is the seller the lead was handed to"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: warning shown; the assignment is still written",
+  "skip": null,
   "setup": null
  },
  {
@@ -3179,11 +3183,15 @@ const ROWS = [
    "[data-testid=dist-warn]"
   ],
   "call": "`crm_route_leads` above the team's load",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "the warning is on screen and the assignment is written: `leads.owner_id` is the seller the lead was handed to"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: warning shown; the assignment is still written",
+  "skip": null,
   "setup": null
  },
  {
@@ -5933,11 +5941,17 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`loadSellerTab('batch')`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "batch_count"
+   ],
+   "raw": "the seller's open batch count is unchanged - `test_scalar('batch_count')` before and after the handover"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A handover leaves the seller's open batch count unchanged.",
+  "skip": null,
   "setup": null
  },
  {
@@ -5975,11 +5989,17 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`loadSellerTab('batch')`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "batch_count"
+   ],
+   "raw": "the seller's open batch count is unchanged - `test_scalar('batch_count')` before and after the handover"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A handover leaves the seller's open batch count unchanged.",
+  "skip": null,
   "setup": null
  },
  {

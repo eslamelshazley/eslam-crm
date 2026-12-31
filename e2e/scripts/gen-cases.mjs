@@ -173,7 +173,15 @@ function selectors(hook) {
 function presentPart(sel) {
   let m;
   if ((m = sel.match(/^#([A-Za-z0-9_-]+)$/))) return IDS.has(m[1]);
-  if ((m = sel.match(/^\[data-testid=["']?([A-Za-z0-9_-]+)["']?\]$/))) return TESTIDS.has(m[1]);
+  if ((m = sel.match(/^\[data-testid=["']?([A-Za-z0-9_-]+)["']?\]$/))) {
+    if (TESTIDS.has(m[1])) return true;
+    /* A handle the build writes through a helper: tableHtml(headers, rows, 'admin-kpi-total')
+       sets data-testid from its third argument, so the literal never appears as an attribute
+       write and a static scan reads a control that is on screen as absent. Checked here so a
+       built handle is not reported missing - the same false negative that once said the
+       freelancer module did not exist. */
+    return new RegExp('(?:tableHtml|card|tile)\\([^;]{0,400}?[\'"]' + m[1] + '[\'"]').test(build);
+  }
   if ((m = sel.match(/^\[data-t=["']?([A-Za-z0-9_-]+)["']?\]$/))) return DATAT.has(m[1]);
   if ((m = sel.match(/^\[id\^=["']([^"']+)["']\]$/))) {
     for (const id of IDS) if (id.startsWith(m[1])) return true;

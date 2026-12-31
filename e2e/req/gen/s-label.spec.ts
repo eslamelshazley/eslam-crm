@@ -223,8 +223,11 @@ const ROWS = [
    "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lead_labels` rows added; chips repainted",
+  "rb": {
+   "table": "lead_labels",
+   "column": "lead_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -234,7 +237,10 @@ const ROWS = [
    "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
-  "rb": null,
+  "rb": {
+   "table": "lead_labels",
+   "column": "lead_id"
+  },
   "skip": "the hook names no boundary value for S-LABEL-02.R1",
   "setup": null
  },
@@ -245,7 +251,10 @@ const ROWS = [
    "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
-  "rb": null,
+  "rb": {
+   "table": "lead_labels",
+   "column": "lead_id"
+  },
   "skip": "the hook names no refusal path for S-LABEL-02.R1",
   "setup": null
  },
@@ -256,8 +265,11 @@ const ROWS = [
    "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lead_labels` rows added; chips repainted",
+  "rb": {
+   "table": "lead_labels",
+   "column": "lead_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -267,7 +279,10 @@ const ROWS = [
    "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
-  "rb": null,
+  "rb": {
+   "table": "lead_labels",
+   "column": "lead_id"
+  },
   "skip": "the hook names no second role for S-LABEL-02.R1",
   "setup": null
  },
@@ -278,7 +293,10 @@ const ROWS = [
    "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
-  "rb": null,
+  "rb": {
+   "table": "lead_labels",
+   "column": "lead_id"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-02.R1",
   "setup": null
  },

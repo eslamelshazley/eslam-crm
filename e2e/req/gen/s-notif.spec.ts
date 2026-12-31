@@ -457,8 +457,11 @@ const ROWS = [
    "#push-on"
   ],
   "call": "`enablePush()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `push_subscriptions` row with endpoint, p256dh and auth for the user",
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -468,7 +471,10 @@ const ROWS = [
    "#push-on"
   ],
   "call": "`enablePush()`",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "skip": "the hook names no boundary value for S-NOTIF-04.R1",
   "setup": null
  },
@@ -479,7 +485,10 @@ const ROWS = [
    "#push-on"
   ],
   "call": "`enablePush()`",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "skip": "the hook names no refusal path for S-NOTIF-04.R1",
   "setup": null
  },
@@ -490,8 +499,11 @@ const ROWS = [
    "#push-on"
   ],
   "call": "`enablePush()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `push_subscriptions` row with endpoint, p256dh and auth for the user",
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -501,7 +513,10 @@ const ROWS = [
    "#push-on"
   ],
   "call": "`enablePush()`",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "skip": "the hook names no second role for S-NOTIF-04.R1",
   "setup": null
  },
@@ -512,7 +527,10 @@ const ROWS = [
    "#push-on"
   ],
   "call": "`enablePush()`",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R1",
   "setup": null
  },

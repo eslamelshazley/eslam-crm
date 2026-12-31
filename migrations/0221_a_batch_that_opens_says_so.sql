@@ -10,8 +10,8 @@
 --      it routes to (0125:335, restated 0159:54, 0187:801, 0189:570), so a call inside pull_batch
 --      would leave the routed batch silent. That insert currently trips batches_size_check (0156:
 --      size between 1 and 50) because it writes size 0, so the routed path raises before it
---      reaches any trigger - a separate fault, reported and not fixed here. The trigger covers
---      that path the day the insert is corrected, without touching either function.
+--      reaches any trigger - a separate fault, fixed by 0222 in the same window. The trigger
+--      covers that path, and neither function had to change for it to.
 --   2. pull_batch's body is restated by nine migrations already (0104b through 0189). A trigger
 --      does not stand in the way of the next restatement; a call inside the function does.
 -- A batches row is only ever created to open a batch: every insert site in the tree writes

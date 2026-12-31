@@ -5660,7 +5660,7 @@ async function drawLeadsAdminFollow(body) {
   });
   const rowsHtml = rows.map(({ l, st }) => {
     const late = st.callback_at && new Date(st.callback_at).getTime() < now;
-    return `<tr data-lead="${esc(l.id)}">
+    return `<tr data-lead="${esc(l.id)}" data-testid="mp-lead-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
@@ -5713,12 +5713,12 @@ async function drawLeadsAdminMeet(body) {
     const l = leadById.get(m.lead_id) || {};
     const when = m.scheduled_at ? new Date(m.scheduled_at).getTime() : 0;
     const late = !m.held && when && when < now;
-    return `<tr>
+    return `<tr data-lead="${esc(m.lead_id)}" data-testid="mp-lead-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(m.seller_id) || '—')}</td>
       <td>${esc(l.project || '—')}</td>
-      <td><span class="chip mini${m.held ? ' ok' : (late ? ' dnc' : '')}">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
+      <td><span class="chip mini${m.held ? ' ok' : (late ? ' dnc' : '')}"${m.held ? ' data-chip="held"' : (late ? ' data-chip="late"' : '')}>${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
       <td>${m.held ? 'اتعمل' : (late ? 'متأخر' : 'جاي')}</td>
       <td>${esc(m.feedback || '—')}</td>
     </tr>`;
@@ -5762,12 +5762,12 @@ async function drawLeadsAdminDone(body) {
   const rowsHtml = mt.map((m) => {
     const l = leadById.get(m.lead_id) || {};
     const x = meetExtras(m);
-    return `<tr>
+    return `<tr data-lead="${esc(m.lead_id)}" data-testid="mp-lead-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(m.seller_id) || '—')}</td>
       <td>${esc(l.project || '—')}</td>
-      <td><span class="chip mini ok">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
+      <td><span class="chip mini ok" data-chip="held">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
       <td class="mtdetails">${[
         `<div data-mrow="who"><b>${esc(tr('مين'))}</b> · ${esc(tr('الطريقة'))}: ${esc(meetApproachName(x.a) || '—')} · ${esc(tr('المطور'))}: ${esc(x.dev || '—')}</div>`,
         `<div data-mrow="what"><b>${esc(tr('إيه'))}</b> · ${esc(tr('المشروع'))}: ${esc(x.proj || '—')} · ${esc(tr('المكان'))}: ${esc(meetPlaceName(x.pl) || '—')}</div>`,
@@ -5874,7 +5874,7 @@ async function drawLeadsAdminCampaign(body) {
   const sellerOpts = people.map((p) => `<option value="${p.id}">${esc(p.full_name || p.username || '')}</option>`).join('');
   const labelOpts = lbls.map((l) => `<option value="${l.id}"${chosenLabel === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
 
-  const rowsHtml = shown.map((l) => `<tr>
+  const rowsHtml = shown.map((l) => `<tr data-lead="${esc(l.id)}" data-testid="mp-lead-row">
       <td class="dbox"><input type="checkbox" data-camp-lead="${l.id}" ${campState.sel.has(l.id) ? 'checked' : ''}></td>
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
@@ -6191,7 +6191,7 @@ async function drawLongTermAdmin(body) {
             <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>المنطقة</th><th>البادجت</th><th>آخر مكالمة</th><th>محاولات</th><th>متابعة في</th><th>الحالة</th><th>نوت</th></tr></thead>
             <tbody>
               ${rows.map((l, i) => `
-                <tr>
+                <tr data-lead="${esc(l.id)}" data-testid="mp-lead-row">
                   <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
                   <td class="dphone">${esc(l.phone_e164 || '')}</td>
                   <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
@@ -6200,11 +6200,12 @@ async function drawLongTermAdmin(body) {
                   <td>${esc(BUD_TXT(l.state) || '—')}</td>
                   <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
                   <td class="num">${l.attempt_count || 0}</td>
-                  <td>${canEdit ? `<input type="date" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}</td>
-                  <td>${canEdit ? `<select data-lt-status="${i}">
+                  <td>${canEdit ? `<input type="date" data-f="when" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}${l.state.callback_at && new Date(l.state.callback_at).getTime() < Date.now() ? `<span class="chip mini dnc" data-chip="passed">${esc(tr('فات'))}</span>` : ''}</td>
+                  <td>${canEdit ? `<select data-f="status" data-lt-status="${i}">
                     ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(statusName(s))}</option>`).join('')}
                   </select>` : esc((statuses.find((s) => s.code === (l.state.status_code || '')) || {}).name_ar || '—')}</td>
-                  <td class="dnote">${canEdit ? `<textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>` : esc(l.future_note || '—')}</td>
+                  <td class="dnote">${canEdit ? `<textarea rows="2" data-f="note" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>
+                    <div class="actions" style="margin-top:6px"><button class="ghost small" type="button" data-lt-notesave="${i}" data-testid="mp-future-edit">${esc(tr('حفظ النوت'))}</button></div>` : esc(l.future_note || '—')}</td>
                 </tr>`).join('')}
             </tbody>
           </table>

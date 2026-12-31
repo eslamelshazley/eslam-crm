@@ -28,11 +28,7 @@ const ROWS = [
   ],
   "skip": "named query not in the hook layer: panel_field_dupes",
   "setup": null,
-  "steps": [
-   {
-    "click": "[data-testid=lead-row]"
-   }
-  ]
+  "steps": null
  },
  {
   "code": "A-UI-01.R1",
@@ -50,11 +46,7 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for A-UI-01.R1",
   "setup": null,
-  "steps": [
-   {
-    "click": "[data-testid=lead-row]"
-   }
-  ]
+  "steps": null
  },
  {
   "code": "A-UI-01.R1",
@@ -72,11 +64,7 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for A-UI-01.R1",
   "setup": null,
-  "steps": [
-   {
-    "click": "[data-testid=lead-row]"
-   }
-  ]
+  "steps": null
  },
  {
   "code": "A-UI-01.R1",
@@ -94,11 +82,7 @@ const ROWS = [
   ],
   "skip": "named query not in the hook layer: panel_field_dupes",
   "setup": null,
-  "steps": [
-   {
-    "click": "[data-testid=lead-row]"
-   }
-  ]
+  "steps": null
  },
  {
   "code": "A-UI-01.R1",
@@ -116,11 +100,7 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for A-UI-01.R1",
   "setup": null,
-  "steps": [
-   {
-    "click": "[data-testid=lead-row]"
-   }
-  ]
+  "steps": null
  },
  {
   "code": "A-UI-01.R1",
@@ -138,11 +118,7 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-01.R1",
   "setup": null,
-  "steps": [
-   {
-    "click": "[data-testid=lead-row]"
-   }
-  ]
+  "steps": null
  },
  {
   "code": "A-UI-02.R1",

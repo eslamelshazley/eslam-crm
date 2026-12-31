@@ -254,12 +254,7 @@
   "code": "A-UI-01.R1",
   "hook": "`[data-testid=lead-panel]`",
   "call": "`drawPanel(i)`",
-  "readback": "`test_scalar('panel_field_dupes')` returns an empty array",
-  "steps": [
-   {
-    "click": "[data-testid=lead-row]"
-   }
-  ]
+  "readback": "`test_scalar('panel_field_dupes')` returns an empty array"
  },
  {
   "area": "A-UI",
@@ -667,7 +662,7 @@
   "code": "S-PIPE-18.R1",
   "hook": "`.cb-no`",
   "call": "`markNoAnswer(i)`",
-  "readback": "`leads.owner_id` null; `lead_state.status_code` new; `leads.cooling_until` set",
+  "readback": "`leads.owner_id` null; `lead_state.status_code` new; `leads.pool_clock_at` set",
   "retired": [
    "S-PIPE-18.R3",
    "S-PIPE-18.R4",
@@ -716,7 +711,7 @@
   "code": "S-PIPE-20.R4",
   "hook": "`[data-testid=pool-count]`",
   "call": "`test_advance_clock('49h')`",
-  "readback": "`leads.cooling_until` null; the lead is in the pool count and ready"
+  "readback": "`leads.pool_clock_at` null; the lead is in the pool count and ready"
  },
  {
   "area": "S-PIPE",
@@ -2147,7 +2142,7 @@
   "code": "O-IMPORT-01.R1",
   "hook": "`[data-testid=imp-name]`, `[data-testid=imp-vendor]`, `[data-testid=imp-price]`, `[data-testid=imp-kind]`",
   "call": "`drawImport()` upload",
-  "readback": "`lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "readback": "`lists.name`, `lists.vendor` and `lists.price` on the imported list's row, and the chosen labels on its leads",
   "rb": {
    "table": "lists",
    "column": "name_ar"
@@ -3543,7 +3538,7 @@
   "code": "O-AUDIT-01.R3",
   "hook": "`[data-testid=lead-audit]`",
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "readback": "Each of those fields leaves a row naming the person, the time and both values.",
+  "readback": "each changed field leaves an `audit_log.detail` row naming the person, the time and both values",
   "from": "atomic-split",
   "parent": "O-AUDIT-01.R1",
   "rb": {
@@ -3697,7 +3692,7 @@
   "code": "O-FREE-01.R2",
   "hook": "`[data-act=save-freelancer]`, `[data-testid=free-term]`",
   "call": "`saveFreelancer()`",
-  "readback": "The register holds a freelancer on a percentage and another on a fixed amount.",
+  "readback": "`freelancers.term_kind` and `freelancers.term_value` hold a percentage on one row and a fixed amount on another",
   "from": "atomic-split",
   "parent": "O-FREE-01.R1",
   "rb": {

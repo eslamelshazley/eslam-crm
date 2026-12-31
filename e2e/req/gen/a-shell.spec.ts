@@ -243,14 +243,19 @@ const ROWS = [
    "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".ldetail:not([hidden])",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -261,6 +266,9 @@ const ROWS = [
    },
    {
     "wait": 800
+   },
+   {
+    "click": "#q-res .q-item[data-lead]"
    }
   ],
   "secondRole": "T",
@@ -299,6 +307,9 @@ const ROWS = [
    },
    {
     "wait": 800
+   },
+   {
+    "click": "#q-res .q-item[data-lead]"
    }
   ],
   "secondRole": "T",
@@ -339,6 +350,9 @@ const ROWS = [
    },
    {
     "wait": 800
+   },
+   {
+    "click": "#q-res .q-item[data-lead]"
    }
   ],
   "secondRole": "T",
@@ -355,14 +369,19 @@ const ROWS = [
    "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".ldetail:not([hidden])",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -373,6 +392,9 @@ const ROWS = [
    },
    {
     "wait": 800
+   },
+   {
+    "click": "#q-res .q-item[data-lead]"
    }
   ],
   "secondRole": "T",
@@ -412,6 +434,9 @@ const ROWS = [
    },
    {
     "wait": 800
+   },
+   {
+    "click": "#q-res .q-item[data-lead]"
    }
   ],
   "secondRole": "T",
@@ -428,14 +453,20 @@ const ROWS = [
    "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#q-res",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -446,6 +477,9 @@ const ROWS = [
    },
    {
     "wait": 800
+   },
+   {
+    "click": "#q-res .q-item[data-lead]"
    }
   ],
   "secondRole": "T",
@@ -905,14 +939,21 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "lang",
+    "value": "en"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1002,14 +1043,21 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "lang",
+    "value": "en"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1062,14 +1110,20 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+  "skip": null,
   "setup": null,
   "steps": [
    {

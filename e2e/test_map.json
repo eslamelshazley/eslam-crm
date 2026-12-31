@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:21:52.029Z",
+  "generated_at": "2026-12-31T14:24:37.947Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -26,8 +26,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2505,
     "cases_mapped": 2505,
-    "cases_runnable": 1980,
-    "cases_skipped_at_collection": 525,
+    "cases_runnable": 2013,
+    "cases_skipped_at_collection": 492,
     "orphan_cases": 0,
     "harness_cases": 0,
     "cases_for_unknown_requirement": 0,
@@ -255,9 +255,9 @@
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-02.R1 · happy · recorded gap",
+          "name": "A-AUTH-02.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -276,9 +276,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-02.R1 · read-back · recorded gap",
+          "name": "A-AUTH-02.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -290,9 +290,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-02.R1 · idempotence · recorded gap",
+          "name": "A-AUTH-02.R1 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -352,9 +352,9 @@
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-02.R2 · happy · recorded gap",
+          "name": "A-AUTH-02.R2 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -373,9 +373,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-02.R2 · read-back · recorded gap",
+          "name": "A-AUTH-02.R2 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -387,9 +387,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-02.R2 · idempotence · recorded gap",
+          "name": "A-AUTH-02.R2 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -449,9 +449,9 @@
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-03.R1 · happy · recorded gap",
+          "name": "A-AUTH-03.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -470,9 +470,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-03.R1 · read-back · recorded gap",
+          "name": "A-AUTH-03.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -484,9 +484,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-03.R1 · idempotence · recorded gap",
+          "name": "A-AUTH-03.R1 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -636,9 +636,9 @@
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-04.R2 · happy · recorded gap",
+          "name": "A-AUTH-04.R2 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -657,9 +657,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-04.R2 · read-back · recorded gap",
+          "name": "A-AUTH-04.R2 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -671,9 +671,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-04.R2 · idempotence · recorded gap",
+          "name": "A-AUTH-04.R2 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -1333,9 +1333,9 @@
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
-          "name": "A-SHELL-01.R2 · happy · recorded gap",
+          "name": "A-SHELL-01.R2 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -1354,9 +1354,9 @@
         },
         {
           "file": "req/gen/a-shell.spec.ts",
-          "name": "A-SHELL-01.R2 · read-back · recorded gap",
+          "name": "A-SHELL-01.R2 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -1368,9 +1368,9 @@
         },
         {
           "file": "req/gen/a-shell.spec.ts",
-          "name": "A-SHELL-01.R2 · idempotence · recorded gap",
+          "name": "A-SHELL-01.R2 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -1671,9 +1671,9 @@
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
-          "name": "A-SHELL-04.R1 · happy · recorded gap",
+          "name": "A-SHELL-04.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -1692,9 +1692,9 @@
         },
         {
           "file": "req/gen/a-shell.spec.ts",
-          "name": "A-SHELL-04.R1 · read-back · recorded gap",
+          "name": "A-SHELL-04.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -1706,9 +1706,9 @@
         },
         {
           "file": "req/gen/a-shell.spec.ts",
-          "name": "A-SHELL-04.R1 · idempotence · recorded gap",
+          "name": "A-SHELL-04.R1 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -2582,9 +2582,9 @@
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-02.R1 · happy · recorded gap",
+          "name": "A-UI-02.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -2603,9 +2603,9 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-02.R1 · read-back · recorded gap",
+          "name": "A-UI-02.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -2617,9 +2617,9 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-02.R1 · idempotence · recorded gap",
+          "name": "A-UI-02.R1 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -2886,9 +2886,9 @@
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-05.R1 · happy · recorded gap",
+          "name": "A-UI-05.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -2907,9 +2907,9 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-05.R1 · read-back · recorded gap",
+          "name": "A-UI-05.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -2921,9 +2921,9 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-05.R1 · idempotence · recorded gap",
+          "name": "A-UI-05.R1 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -4609,9 +4609,9 @@
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-08.R3 · happy · recorded gap",
+          "name": "S-PIPE-08.R3 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -4630,9 +4630,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-08.R3 · read-back · recorded gap",
+          "name": "S-PIPE-08.R3 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -4644,9 +4644,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-08.R3 · idempotence · recorded gap",
+          "name": "S-PIPE-08.R3 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10740,9 +10740,9 @@
       "cases": [
         {
           "file": "req/gen/s-cal.spec.ts",
-          "name": "S-CAL-02.R1 · happy · recorded gap",
+          "name": "S-CAL-02.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10761,9 +10761,9 @@
         },
         {
           "file": "req/gen/s-cal.spec.ts",
-          "name": "S-CAL-02.R1 · read-back · recorded gap",
+          "name": "S-CAL-02.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10775,9 +10775,9 @@
         },
         {
           "file": "req/gen/s-cal.spec.ts",
-          "name": "S-CAL-02.R1 · idempotence · recorded gap",
+          "name": "S-CAL-02.R1 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10878,9 +10878,9 @@
       "cases": [
         {
           "file": "req/gen/s-cal.spec.ts",
-          "name": "S-CAL-04.R1 · happy · recorded gap",
+          "name": "S-CAL-04.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10899,9 +10899,9 @@
         },
         {
           "file": "req/gen/s-cal.spec.ts",
-          "name": "S-CAL-04.R1 · read-back · recorded gap",
+          "name": "S-CAL-04.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10913,9 +10913,9 @@
         },
         {
           "file": "req/gen/s-cal.spec.ts",
-          "name": "S-CAL-04.R1 · idempotence · recorded gap",
+          "name": "S-CAL-04.R1 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -22254,9 +22254,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-02.R1 · happy · recorded gap",
+      "name": "A-AUTH-02.R1 · happy",
       "requirement": "A-AUTH-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22272,9 +22272,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-02.R1 · read-back · recorded gap",
+      "name": "A-AUTH-02.R1 · read-back",
       "requirement": "A-AUTH-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22284,15 +22284,15 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-02.R1 · idempotence · recorded gap",
+      "name": "A-AUTH-02.R1 · idempotence",
       "requirement": "A-AUTH-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-02.R2 · happy · recorded gap",
+      "name": "A-AUTH-02.R2 · happy",
       "requirement": "A-AUTH-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22308,9 +22308,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-02.R2 · read-back · recorded gap",
+      "name": "A-AUTH-02.R2 · read-back",
       "requirement": "A-AUTH-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22320,15 +22320,15 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-02.R2 · idempotence · recorded gap",
+      "name": "A-AUTH-02.R2 · idempotence",
       "requirement": "A-AUTH-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-03.R1 · happy · recorded gap",
+      "name": "A-AUTH-03.R1 · happy",
       "requirement": "A-AUTH-03.R1",
-      "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22344,9 +22344,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-03.R1 · read-back · recorded gap",
+      "name": "A-AUTH-03.R1 · read-back",
       "requirement": "A-AUTH-03.R1",
-      "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22356,9 +22356,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-03.R1 · idempotence · recorded gap",
+      "name": "A-AUTH-03.R1 · idempotence",
       "requirement": "A-AUTH-03.R1",
-      "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22398,9 +22398,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-04.R2 · happy · recorded gap",
+      "name": "A-AUTH-04.R2 · happy",
       "requirement": "A-AUTH-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22416,9 +22416,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-04.R2 · read-back · recorded gap",
+      "name": "A-AUTH-04.R2 · read-back",
       "requirement": "A-AUTH-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22428,9 +22428,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-04.R2 · idempotence · recorded gap",
+      "name": "A-AUTH-04.R2 · idempotence",
       "requirement": "A-AUTH-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22758,9 +22758,9 @@
     },
     {
       "file": "req/gen/a-shell.spec.ts",
-      "name": "A-SHELL-01.R2 · happy · recorded gap",
+      "name": "A-SHELL-01.R2 · happy",
       "requirement": "A-SHELL-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden"
+      "skip": null
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -22776,9 +22776,9 @@
     },
     {
       "file": "req/gen/a-shell.spec.ts",
-      "name": "A-SHELL-01.R2 · read-back · recorded gap",
+      "name": "A-SHELL-01.R2 · read-back",
       "requirement": "A-SHELL-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden"
+      "skip": null
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -22788,9 +22788,9 @@
     },
     {
       "file": "req/gen/a-shell.spec.ts",
-      "name": "A-SHELL-01.R2 · idempotence · recorded gap",
+      "name": "A-SHELL-01.R2 · idempotence",
       "requirement": "A-SHELL-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden"
+      "skip": null
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -22866,9 +22866,9 @@
     },
     {
       "file": "req/gen/a-shell.spec.ts",
-      "name": "A-SHELL-04.R1 · happy · recorded gap",
+      "name": "A-SHELL-04.R1 · happy",
       "requirement": "A-SHELL-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text"
+      "skip": null
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -22884,9 +22884,9 @@
     },
     {
       "file": "req/gen/a-shell.spec.ts",
-      "name": "A-SHELL-04.R1 · read-back · recorded gap",
+      "name": "A-SHELL-04.R1 · read-back",
       "requirement": "A-SHELL-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text"
+      "skip": null
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -22896,9 +22896,9 @@
     },
     {
       "file": "req/gen/a-shell.spec.ts",
-      "name": "A-SHELL-04.R1 · idempotence · recorded gap",
+      "name": "A-SHELL-04.R1 · idempotence",
       "requirement": "A-SHELL-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text"
+      "skip": null
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23406,9 +23406,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-02.R1 · happy · recorded gap",
+      "name": "A-UI-02.R1 · happy",
       "requirement": "A-UI-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23424,9 +23424,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-02.R1 · read-back · recorded gap",
+      "name": "A-UI-02.R1 · read-back",
       "requirement": "A-UI-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23436,9 +23436,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-02.R1 · idempotence · recorded gap",
+      "name": "A-UI-02.R1 · idempotence",
       "requirement": "A-UI-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23478,9 +23478,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-05.R1 · happy · recorded gap",
+      "name": "A-UI-05.R1 · happy",
       "requirement": "A-UI-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23496,9 +23496,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-05.R1 · read-back · recorded gap",
+      "name": "A-UI-05.R1 · read-back",
       "requirement": "A-UI-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23508,9 +23508,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-05.R1 · idempotence · recorded gap",
+      "name": "A-UI-05.R1 · idempotence",
       "requirement": "A-UI-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -28518,9 +28518,9 @@
     },
     {
       "file": "req/gen/s-cal.spec.ts",
-      "name": "S-CAL-02.R1 · happy · recorded gap",
+      "name": "S-CAL-02.R1 · happy",
       "requirement": "S-CAL-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week"
+      "skip": null
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -28536,9 +28536,9 @@
     },
     {
       "file": "req/gen/s-cal.spec.ts",
-      "name": "S-CAL-02.R1 · read-back · recorded gap",
+      "name": "S-CAL-02.R1 · read-back",
       "requirement": "S-CAL-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week"
+      "skip": null
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -28548,9 +28548,9 @@
     },
     {
       "file": "req/gen/s-cal.spec.ts",
-      "name": "S-CAL-02.R1 · idempotence · recorded gap",
+      "name": "S-CAL-02.R1 · idempotence",
       "requirement": "S-CAL-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week"
+      "skip": null
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -28590,9 +28590,9 @@
     },
     {
       "file": "req/gen/s-cal.spec.ts",
-      "name": "S-CAL-04.R1 · happy · recorded gap",
+      "name": "S-CAL-04.R1 · happy",
       "requirement": "S-CAL-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged"
+      "skip": null
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -28608,9 +28608,9 @@
     },
     {
       "file": "req/gen/s-cal.spec.ts",
-      "name": "S-CAL-04.R1 · read-back · recorded gap",
+      "name": "S-CAL-04.R1 · read-back",
       "requirement": "S-CAL-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged"
+      "skip": null
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -28620,9 +28620,9 @@
     },
     {
       "file": "req/gen/s-cal.spec.ts",
-      "name": "S-CAL-04.R1 · idempotence · recorded gap",
+      "name": "S-CAL-04.R1 · idempotence",
       "requirement": "S-CAL-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged"
+      "skip": null
     },
     {
       "file": "req/gen/s-cal.spec.ts",
@@ -32838,9 +32838,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-08.R3 · happy · recorded gap",
+      "name": "S-PIPE-08.R3 · happy",
       "requirement": "S-PIPE-08.R3",
-      "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows."
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32856,9 +32856,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-08.R3 · read-back · recorded gap",
+      "name": "S-PIPE-08.R3 · read-back",
       "requirement": "S-PIPE-08.R3",
-      "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows."
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32868,9 +32868,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-08.R3 · idempotence · recorded gap",
+      "name": "S-PIPE-08.R3 · idempotence",
       "requirement": "S-PIPE-08.R3",
-      "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows."
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",

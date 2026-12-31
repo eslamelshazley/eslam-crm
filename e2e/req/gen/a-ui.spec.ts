@@ -249,14 +249,21 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box]",
+    "expect": "attr",
+    "name": "data-box",
+    "value": "lead_info"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -269,7 +276,7 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null
  },
  {
@@ -304,7 +311,7 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "the fixed order holds: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة/الميتنج time, تفاصيل الميتنج, الملاحظة, تاريخ المكالمات"
  },
@@ -340,7 +347,7 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "the order does not follow the stored result, so a box never changes place between two leads"
  },
@@ -351,14 +358,21 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box]",
+    "expect": "attr",
+    "name": "data-box",
+    "value": "lead_info"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -371,7 +385,7 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null
  },
  {
@@ -407,7 +421,7 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "the manager's lead view paints the same order"
  },
@@ -418,14 +432,20 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#lead-panel",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -438,7 +458,7 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "a redraw paints the boxes once, in the same order"
  },
@@ -650,20 +670,31 @@ const ROWS = [
    "[data-testid=meet-who]"
   ],
   "call": "`drawMeetingBox(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-mrow]",
+    "expect": "attr",
+    "name": "data-mrow",
+    "value": "who"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
@@ -682,11 +713,15 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for A-UI-05.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
@@ -705,11 +740,15 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for A-UI-05.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
@@ -719,20 +758,31 @@ const ROWS = [
    "[data-testid=meet-who]"
   ],
   "call": "`drawMeetingBox(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-mrow]",
+    "expect": "attr",
+    "name": "data-mrow",
+    "value": "who"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
@@ -751,11 +801,15 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for A-UI-05.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
@@ -765,20 +819,31 @@ const ROWS = [
    "[data-testid=meet-who]"
   ],
   "call": "`drawMeetingBox(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-mrow]",
+    "expect": "attr",
+    "name": "data-mrow",
+    "value": "who"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {

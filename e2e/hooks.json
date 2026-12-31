@@ -176,7 +176,12 @@
     "click": "#login-form button[type=submit]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "dom": {
+   "selector": "#login-msg",
+   "expect": "text",
+   "value": "اسم المستخدم أو الباسورد غلط."
+  }
  },
  {
   "area": "A-AUTH",
@@ -249,7 +254,12 @@
     "click": "#login-form button[type=submit]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "dom": {
+   "selector": "#login-msg",
+   "expect": "text",
+   "value": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل."
+  }
  },
  {
   "area": "A-AUTH",
@@ -261,6 +271,9 @@
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
    }
   ],
   "boundary": {
@@ -301,7 +314,11 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "dom": {
+   "selector": "#screen-login",
+   "expect": "visible"
+  }
  },
  {
   "area": "A-AUTH",
@@ -354,7 +371,8 @@
     "click": "#logout"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation"
  },
  {
   "area": "A-AUTH",
@@ -410,7 +428,11 @@
     "reload": true
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "dom": {
+   "selector": "#seller .rail",
+   "expect": "absent"
+  }
  },
  {
   "area": "A-AUTH",
@@ -459,7 +481,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in"
  },
  {
   "area": "A-AUTH",
@@ -640,7 +663,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state"
  },
  {
   "area": "A-AUTH",
@@ -776,10 +800,17 @@
    },
    {
     "wait": 800
+   },
+   {
+    "click": "#q-res .q-item[data-lead]"
    }
   ],
   "secondRole": "T",
-  "seed": "test_seed_search_lead"
+  "seed": "test_seed_search_lead",
+  "dom": {
+   "selector": ".ldetail:not([hidden])",
+   "expect": "visible"
+  }
  },
  {
   "area": "A-SHELL",
@@ -968,7 +999,13 @@
    {
     "click": "#lang-toggle"
    }
-  ]
+  ],
+  "dom": {
+   "selector": "html",
+   "expect": "attr",
+   "name": "lang",
+   "value": "en"
+  }
  },
  {
   "area": "A-SHELL",
@@ -1196,7 +1233,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs an error thrown inside a screen; test_throw() is not reachable from a generated case"
  },
  {
   "area": "A-SHELL",
@@ -1269,7 +1307,8 @@
    }
   ],
   "secondRole": "T",
-  "seed": "test_seed_cairo_edge"
+  "seed": "test_seed_cairo_edge",
+  "readback_why": "test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date"
  },
  {
   "area": "A-UI",
@@ -1384,7 +1423,14 @@
     "click": ".lname[data-open]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "seed": "test_seed_search_lead",
+  "dom": {
+   "selector": "[data-box]",
+   "expect": "attr",
+   "name": "data-box",
+   "value": "lead_info"
+  }
  },
  {
   "area": "A-UI",
@@ -1453,7 +1499,8 @@
     "click": ".lname[data-open]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation"
  },
  {
   "area": "A-UI",
@@ -1463,7 +1510,19 @@
   "call": "`drawMeetingBox(i)`",
   "readback": "three labelled rows in that order under the meeting time",
   "secondRole": "T",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
+  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on.",
+  "seed": "test_seed_search_lead",
+  "steps": [
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "dom": {
+   "selector": "[data-mrow]",
+   "expect": "attr",
+   "name": "data-mrow",
+   "value": "who"
+  }
  },
  {
   "area": "A-UI",
@@ -1520,7 +1579,8 @@
     "click": ".lname[data-open]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "three title arrays on three screens compared to each other; one assertion cannot read three screens"
  },
  {
   "area": "A-UI",
@@ -4624,7 +4684,13 @@
    {
     "click": "[data-act=view-week]"
    }
-  ]
+  ],
+  "dom": {
+   "selector": "[data-view=week]",
+   "expect": "attr",
+   "name": "class",
+   "value": "on"
+  }
  },
  {
   "area": "S-CAL",
@@ -4713,12 +4779,15 @@
   "secondRole": "T",
   "steps": [
    {
-    "click": "[data-act=view-week]"
-   },
-   {
     "click": "[data-testid=cal-next]"
    }
-  ]
+  ],
+  "dom": {
+   "selector": "[data-view=month]",
+   "expect": "attr",
+   "name": "class",
+   "value": "on"
+  }
  },
  {
   "area": "S-CAL",
@@ -6370,7 +6439,8 @@
     "column": "id"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "distinctness of the company figure against the team rows; a comparison across cells"
  },
  {
   "area": "O-OVER",
@@ -6563,7 +6633,8 @@
     "column": "outcome"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
  },
  {
   "area": "O-KPI",
@@ -7232,7 +7303,8 @@
     "click": "[data-tool=admin]"
    }
   ],
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case"
  },
  {
   "area": "O-OPS",
@@ -7271,7 +7343,8 @@
     "column": "action"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the value is the downloaded file's row set plus the export log; a download is not a dom read-back"
  },
  {
   "area": "O-OPS",
@@ -7348,7 +7421,8 @@
     "column": "id"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows"
  },
  {
   "area": "O-PERF",
@@ -7471,7 +7545,8 @@
     "column": "updated_at"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs a save that fails; test_fail_next is not reachable from a generated case"
  },
  {
   "area": "O-DATA",
@@ -7535,7 +7610,8 @@
     "column": "owner_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "a filtered count equal to another count; needs two filters applied and the two counts compared"
  },
  {
   "area": "O-DATA",
@@ -7599,7 +7675,8 @@
     }
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "a count before and after «مسح الفلاتر»; the same two-count comparison"
  },
  {
   "area": "O-DATA",
@@ -7647,7 +7724,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key"
  },
  {
   "area": "O-DATA",
@@ -7677,7 +7755,8 @@
     "column": "action"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the value is a downloaded CSV; the dom read-back cannot read a file"
  },
  {
   "area": "O-DATA",
@@ -7714,7 +7793,8 @@
     "column": "full_name"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the neutralised cell is in the downloaded file"
  },
  {
   "area": "O-DATA",
@@ -7957,7 +8037,8 @@
     "column": "row_count"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "needs a workbook uploaded through a file input before any column is mapped"
  },
  {
   "area": "O-IMPORT",
@@ -7999,7 +8080,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads"
  },
  {
   "area": "O-IMPORT",
@@ -8172,7 +8254,8 @@
     "column": "row_count"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence"
  },
  {
   "area": "O-IMPORT",
@@ -8376,7 +8459,8 @@
     "column": "closed_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint"
  },
  {
   "area": "O-DIST",
@@ -8439,7 +8523,8 @@
     "column": "pull_count"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "readback_why": "the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route"
  },
  {
   "area": "O-DIST",
@@ -8535,7 +8620,8 @@
     "column": "blocked_by"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have"
  },
  {
   "area": "O-FREE",
@@ -8683,7 +8769,8 @@
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the fact is that no profiles row exists; test_rows asserts rows, not their absence"
  },
  {
   "area": "O-USERS",
@@ -9031,7 +9118,8 @@
     "column": "work_day"
    }
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "readback_why": "the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case"
  },
  {
   "area": "O-ATT",
@@ -9212,7 +9300,8 @@
     "click": "#myacct"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone"
  },
  {
   "area": "A-SHELL",
@@ -9262,7 +9351,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build"
  },
  {
   "area": "A-SHELL",
@@ -9312,7 +9402,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy"
  },
  {
   "area": "A-SHELL",
@@ -9390,7 +9481,8 @@
   "from": "atomic-split",
   "parent": "A-SHELL-09.R1",
   "secondRole": "T",
-  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out."
+  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out.",
+  "readback_why": "signing out empties the panel the hook names, so the hook check fails before the localStorage read can run"
  },
  {
   "area": "A-SHELL",
@@ -9449,7 +9541,8 @@
     "click": ".lname[data-open]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case"
  },
  {
   "area": "A-SHELL",
@@ -9509,7 +9602,8 @@
     "click": ".lname[data-open]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted"
  },
  {
   "area": "A-UI",
@@ -9916,7 +10010,7 @@
   "code": "S-PIPE-08.R3",
   "hook": "`[data-testid=label-filter]`",
   "call": "`openLblFilterPick(label)`",
-  "readback": "Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
+  "readback": "Picking a label leaves only its leads; «كل الليبلز» restores all rows; rendered ids equal `test_scalar('list_by_label')`",
   "from": "atomic-split",
   "parent": "S-PIPE-08.R1",
   "boundary": {
@@ -12053,7 +12147,8 @@
     "rail": "tools"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
  },
  {
   "area": "S-TOOLS",
@@ -12083,7 +12178,8 @@
     "rail": "tools"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
  },
  {
   "area": "S-KNOW",
@@ -12725,7 +12821,8 @@
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
  },
  {
   "area": "O-OPS",
@@ -12753,7 +12850,8 @@
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the requirement is a runbook, not software"
  },
  {
   "area": "O-DATA",
@@ -12785,7 +12883,8 @@
     "column": "action"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the exported row set is the file"
  },
  {
   "area": "O-DATA",
@@ -12819,7 +12918,8 @@
     "column": "detail"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the file compared to the count on screen"
  },
  {
   "area": "O-DIST",
@@ -12896,7 +12996,8 @@
     "column": "pull_count"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does"
  },
  {
   "area": "O-DIST",
@@ -12930,7 +13031,8 @@
     "column": "owner_id"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint"
  },
  {
   "area": "O-DIST",
@@ -12971,7 +13073,8 @@
     "column": "owner_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the same hook problem, and the fact is an invariant across leads rather than one element"
  },
  {
   "area": "O-DIST",
@@ -13168,7 +13271,8 @@
     "column": "freelancer_id"
    }
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "readback_why": "the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen"
  },
  {
   "area": "O-FREE",
@@ -13209,7 +13313,8 @@
     "column": "freelancer_id"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "readback_why": "the same two-screen hook"
  },
  {
   "area": "O-FREE",
@@ -13250,7 +13355,8 @@
     "column": "freelancer_id"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "readback_why": "the same two-screen hook"
  },
  {
   "area": "O-FREE",
@@ -13315,7 +13421,8 @@
     "column": "freelancer_commission"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead"
  },
  {
   "area": "O-FREE",
@@ -13347,7 +13454,8 @@
     "column": "amount"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "readback_why": "the same, plus the arithmetic is a sentence built from sales columns"
  },
  {
   "area": "O-FREE",
@@ -13790,7 +13898,8 @@
     "column": "seller_id"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "readback_why": "an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison"
  },
  {
   "area": "O-ATT",

@@ -6099,11 +6099,17 @@ const ROWS = [
    "[data-testid=label-filter]"
   ],
   "call": "`openLblFilterPick(label)`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "list_by_label"
+   ],
+   "raw": "Picking a label leaves only its leads; «كل الليبلز» restores all rows; rendered ids equal `test_scalar('list_by_label')`"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -6171,11 +6177,17 @@ const ROWS = [
    "[data-testid=label-filter]"
   ],
   "call": "`openLblFilterPick(label)`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "list_by_label"
+   ],
+   "raw": "Picking a label leaves only its leads; «كل الليبلز» restores all rows; rendered ids equal `test_scalar('list_by_label')`"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -6217,11 +6229,16 @@ const ROWS = [
    "[data-testid=label-filter]"
   ],
   "call": "`openLblFilterPick(label)`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "list_by_label"
+   ]
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,

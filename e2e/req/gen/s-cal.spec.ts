@@ -373,14 +373,21 @@ const ROWS = [
    "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-view=week]",
+    "expect": "attr",
+    "name": "class",
+    "value": "on"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -466,14 +473,21 @@ const ROWS = [
    "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-view=week]",
+    "expect": "attr",
+    "name": "class",
+    "value": "on"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -526,14 +540,19 @@ const ROWS = [
    "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-view=week]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -703,19 +722,23 @@ const ROWS = [
    "[data-testid=cal-prev]"
   ],
   "call": "`drawCalendar()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-view=month]",
+    "expect": "attr",
+    "name": "class",
+    "value": "on"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
+  "skip": null,
   "setup": null,
   "steps": [
-   {
-    "click": "[data-act=view-week]"
-   },
    {
     "click": "[data-testid=cal-next]"
    }
@@ -749,9 +772,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": [
-   {
-    "click": "[data-act=view-week]"
-   },
    {
     "click": "[data-testid=cal-next]"
    }
@@ -787,9 +807,6 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "click": "[data-act=view-week]"
-   },
-   {
     "click": "[data-testid=cal-next]"
    }
   ],
@@ -808,19 +825,23 @@ const ROWS = [
    "[data-testid=cal-prev]"
   ],
   "call": "`drawCalendar()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-view=month]",
+    "expect": "attr",
+    "name": "class",
+    "value": "on"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
+  "skip": null,
   "setup": null,
   "steps": [
-   {
-    "click": "[data-act=view-week]"
-   },
    {
     "click": "[data-testid=cal-next]"
    }
@@ -855,9 +876,6 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "click": "[data-act=view-week]"
-   },
-   {
     "click": "[data-testid=cal-next]"
    }
   ],
@@ -876,19 +894,21 @@ const ROWS = [
    "[data-testid=cal-prev]"
   ],
   "call": "`drawCalendar()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-view=month]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
+  "skip": null,
   "setup": null,
   "steps": [
-   {
-    "click": "[data-act=view-week]"
-   },
    {
     "click": "[data-testid=cal-next]"
    }

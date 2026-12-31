@@ -393,14 +393,20 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "text",
+    "value": "اسم المستخدم أو الباسورد غلط."
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -543,14 +549,20 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "text",
+    "value": "اسم المستخدم أو الباسورد غلط."
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -640,14 +652,20 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -686,14 +704,20 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` client guard",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "text",
+    "value": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل."
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -836,14 +860,20 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` client guard",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "text",
+    "value": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل."
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -933,14 +963,20 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` client guard",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -980,18 +1016,26 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
    }
   ],
   "secondRole": "T",
@@ -1025,6 +1069,9 @@ const ROWS = [
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
    }
   ],
   "secondRole": "T",
@@ -1059,6 +1106,9 @@ const ROWS = [
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
    }
   ],
   "secondRole": "T",
@@ -1076,18 +1126,26 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
    }
   ],
   "secondRole": "T",
@@ -1122,6 +1180,9 @@ const ROWS = [
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
    }
   ],
   "secondRole": "T",
@@ -1139,18 +1200,27 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
    }
   ],
   "secondRole": "T",
@@ -1366,14 +1436,19 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#seller .rail",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1477,14 +1552,19 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#seller .rail",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1549,14 +1629,19 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#owner .rail",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
+  "skip": null,
   "setup": null,
   "steps": [
    {

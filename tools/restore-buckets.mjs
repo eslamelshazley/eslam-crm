@@ -25,6 +25,10 @@
 
      --manifest FILE      the manifest the export wrote (required)
      --bucket NAME        restore one bucket only
+
+   A folder the export skipped has no files beside this manifest: they are in the
+   earlier export the manifest names (files_from / previous_manifest), and this script
+   follows that pointer, so one manifest still restores every photo.
      --verify-only        hash the files and the manifest, upload nothing
      --upsert             replace an object that is already in the target
 
@@ -100,14 +104,17 @@ async function main() {
 
   for (const bucket of buckets) {
     const entry = manifest.buckets[bucket];
+    /* a skipped folder's bytes live in the export this manifest points at */
+    const dirs = [dir];
+    if (entry.files_from) dirs.push(path.resolve(dir, entry.files_from));
     for (const o of entry.objects) {
-      const file = path.join(dir, bucket, ...o.path.split('/'));
-      let buf;
-      try {
-        buf = await fs.readFile(file);
-      } catch (e) {
+      let buf = null;
+      for (const d of dirs) {
+        try { buf = await fs.readFile(path.join(d, bucket, ...o.path.split('/'))); break; } catch (e) { /* next place */ }
+      }
+      if (!buf) {
         missing++;
-        problems.push(bucket + '/' + o.path + ': the file is not beside the manifest');
+        problems.push(bucket + '/' + o.path + ': the file is in neither ' + dirs.join(' nor '));
         continue;
       }
       const localHash = sha256(buf);
@@ -127,7 +134,8 @@ async function main() {
         problems.push(bucket + '/' + o.path + ': ' + String(e.message || e));
       }
     }
-    console.log('  ' + bucket.padEnd(8) + entry.objects.length + ' objects in the manifest, ' + entry.bytes + ' bytes');
+    console.log('  ' + bucket.padEnd(8) + entry.objects.length + ' objects in the manifest, ' + entry.bytes + ' bytes' +
+      (entry.files_from ? ' (files in ' + entry.files_from + '/' + entry.previous_manifest + ', skipped by the export as unchanged)' : ''));
   }
 
   console.log('restore-buckets: ' + (VERIFY_ONLY ? 'verified against the manifest only' : 'target ' + targetRef));

@@ -28,7 +28,8 @@ async function openSeededLead(page: Page, scenario: 'lead_private_pool' | 'meeti
       const det = (await row.getAttribute('data-det')) || '';
       await row.locator('.lname[data-open]').first().click();
       const index = det.replace('det-', '');
-      await expect(page.locator('#det-' + index)).toBeVisible();
+      /* the open panel is #lead-panel with its det-<i> parked in data-det (app.js LLD-1057) */
+      await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first()).toBeVisible();
       return { index, leadId: s.lead_id };
     }
   }
@@ -37,13 +38,13 @@ async function openSeededLead(page: Page, scenario: 'lead_private_pool' | 'meeti
 
 /** The data-box of every box in the panel, in the order the panel paints them. */
 async function boxOrder(page: Page, index: string): Promise<string[]> {
-  return page.evaluate((i) => Array.from(document.querySelectorAll('#det-' + i + ' fieldset.pbox'))
+  return page.evaluate((i) => Array.from(document.querySelectorAll('#lead-panel[data-det="det-' + i + '"] fieldset.pbox, #det-' + i + ' fieldset.pbox'))
     .map((b) => (b as HTMLElement).dataset.box || ''), index);
 }
 
 /** The data-box of the boxes that are actually on screen right now. */
 async function shownBoxes(page: Page, index: string): Promise<string[]> {
-  return page.evaluate((i) => Array.from(document.querySelectorAll('#det-' + i + ' fieldset.pbox'))
+  return page.evaluate((i) => Array.from(document.querySelectorAll('#lead-panel[data-det="det-' + i + '"] fieldset.pbox, #det-' + i + ' fieldset.pbox'))
     .filter((b) => !(b as HTMLElement).hidden && (b as HTMLElement).offsetParent !== null)
     .map((b) => (b as HTMLElement).dataset.box || ''), index);
 }
@@ -63,7 +64,8 @@ test.describe('A-UI · The lead panel is a stack of titled boxes', () => {
     await pickResult(page, index, 'interested');
 
     const r = await page.evaluate((i) => {
-      const det = document.getElementById('det-' + i) as HTMLElement;
+      /* the id, not the bare attribute: the list row carries data-det="det-<i>" as well */
+      const det = (document.querySelector('#lead-panel[data-det="det-' + i + '"], #det-' + i)) as HTMLElement;
       const loose: string[] = [];
       det.querySelectorAll('input, select, textarea').forEach((f) => {
         const el = f as HTMLElement;

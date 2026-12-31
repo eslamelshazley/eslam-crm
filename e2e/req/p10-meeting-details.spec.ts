@@ -49,7 +49,7 @@ test.describe('S-LEAD-17 · Meeting details', () => {
       }
     }
     expect(index, 'the seeded lead opens on one of its tabs').not.toBe('');
-    await expect(page.locator('#det-' + index)).toBeVisible();
+    await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first()).toBeVisible();
 
     /* a held meeting is unlocked, so its details can be written */
     await expect(page.locator('#m-fb-' + index), 'the feedback field is open on a held meeting').toBeVisible({ timeout: 20_000 });

@@ -272,7 +272,8 @@ export async function openLead(page: Page): Promise<{ panel: Locator; index: str
   const host = nameCell.locator('xpath=ancestor::*[starts-with(@data-det,"det-")][1]');
   const det = (await host.count()) ? await host.getAttribute('data-det') : null;
   const index = det ? det.replace('det-', '') : ((await page.locator('.ldetail:not([hidden])').first().getAttribute('id')) || '').replace('det-', '');
-  const panel = page.locator('#det-' + index);
+  /* the open panel is #lead-panel with its det-<i> parked in data-det (app.js LLD-1057) */
+  const panel = page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first();
   await expect(panel).toBeVisible();
   if (!index) throw new Error('the lead panel has no index');
   return { panel, index, row: rowFor(page, index) };
@@ -288,7 +289,8 @@ export async function openLeadByPhone(page: Page, phone: string): Promise<{ pane
     if (await row.count()) {
       const det = await row.getAttribute('data-det');
       const index = det ? det.replace('det-', '') : '0';
-      const panel = page.locator('#det-' + index);
+      /* the open panel is #lead-panel with its det-<i> parked in data-det (app.js LLD-1057) */
+  const panel = page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first();
       /* الصف ساعات بيترسم تاني بعد الدوسة، فبنحاول تاني مرة قبل ما نرمي */
       /* البانل بيفتح ويقفل مع كل دوسة، فبنستنى الخانة اللي الاختبارات بتستخدمها
          نفسها، مش بس الصندوق */
@@ -540,7 +542,9 @@ export async function leadOwnership(page: Page, leadId: string): Promise<OwnLead
     const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
     const tok = raw ? JSON.parse(raw).access_token : '';
     const uid = raw ? (JSON.parse(raw).user || {}).id || '' : '';
-    const res = await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/leads?select=id,owner_id&id=eq.' + id, {
+    /* the app's own configured backend, never a host written into the test: a run against a
+       preview or a local stack must not read production for its ownership check */
+    const res = await fetch(((window as any).CRM_CONFIG || {}).url + '/rest/v1/leads?select=id,owner_id&id=eq.' + id, {
       headers: { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok },
     });
     const rows = await res.json();
@@ -562,7 +566,7 @@ export async function leadDnc(page: Page, leadId: string): Promise<boolean> {
   return page.evaluate(async (id) => {
     const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
     const tok = raw ? JSON.parse(raw).access_token : '';
-    const res = await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/leads?select=is_dnc&id=eq.' + id, {
+    const res = await fetch(((window as any).CRM_CONFIG || {}).url + '/rest/v1/leads?select=is_dnc&id=eq.' + id, {
       headers: { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok },
     });
     const rows = await res.json();
@@ -595,8 +599,9 @@ export async function ensureOwnedLeads(page: Page, want = 3): Promise<number> {
     const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
     const tok = raw ? JSON.parse(raw).access_token : '';
     const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok };
-    const me = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/auth/v1/user', { headers: H })).json();
-    const rows = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/leads?select=id&owner_id=eq.' + me.id, { headers: H })).json();
+    const base = ((window as any).CRM_CONFIG || {}).url;
+    const me = await (await fetch(base + '/auth/v1/user', { headers: H })).json();
+    const rows = await (await fetch(base + '/rest/v1/leads?select=id&owner_id=eq.' + me.id, { headers: H })).json();
     return Array.isArray(rows) ? rows.length : 0;
   });
 

@@ -41,7 +41,7 @@ async function openHeldMeetingLead(page: Page): Promise<{ index: string; leadId:
       const det = (await row.getAttribute('data-det')) || '';
       await row.locator('.lname[data-open]').first().click();
       const index = det.replace('det-', '');
-      await expect(page.locator('#det-' + index)).toBeVisible();
+      await expect(page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first()).toBeVisible();
       return { index, leadId: s.lead_id };
     }
   }

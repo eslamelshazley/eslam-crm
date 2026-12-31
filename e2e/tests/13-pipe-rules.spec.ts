@@ -13,7 +13,8 @@ const facts = (page: any, id: string): Promise<LeadFacts> =>
     const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
     const tok = raw ? JSON.parse(raw).access_token : '';
     const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok };
-    const base = 'https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/';
+    /* the app's configured backend, not a host written into the test */
+    const base = (((window as any).CRM_CONFIG) || {}).url + '/rest/v1/';
     const l = await (await fetch(base + 'leads?select=id,owner_id&id=eq.' + leadId, { headers: H })).json();
     const s = await (await fetch(base + 'lead_state?select=status_code&lead_id=eq.' + leadId, { headers: H })).json();
     return { owner: (l[0] && l[0].owner_id) || null, status: (s[0] && s[0].status_code) || null };
@@ -77,8 +78,8 @@ test.describe('S-PIPE-18 · مردش بيرجّع الليد البول', { tag:
       const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
       const tok = raw ? JSON.parse(raw).access_token : '';
       const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok };
-      const me = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/auth/v1/user', { headers: H })).json();
-      const rows = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/leads?select=id,phone_e164&owner_id=eq.' + me.id + '&limit=1', { headers: H })).json();
+      const me = await (await fetch('((window as any).CRM_CONFIG || {}).url/auth/v1/user', { headers: H })).json();
+      const rows = await (await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/leads?select=id,phone_e164&owner_id=eq.' + me.id + '&limit=1', { headers: H })).json();
       return Array.isArray(rows) && rows[0] ? { id: rows[0].id, phone: rows[0].phone_e164 } : null;
     });
     if (!own) test.skip(true, 'الحساب مش مالك ولا ليد');
@@ -113,7 +114,7 @@ test.describe('S-PIPE-18 · مردش بيرجّع الليد البول', { tag:
       const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
       const tok = raw ? JSON.parse(raw).access_token : '';
       const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok };
-      const r = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/lead_pool?select=id&limit=200', { headers: H })).json();
+      const r = await (await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/lead_pool?select=id&limit=200', { headers: H })).json();
       return Array.isArray(r) ? r.length : -1;
     });
     expect(pool, 'the general pool is readable and a seller can pull from it').toBeGreaterThan(0);
@@ -137,7 +138,7 @@ test.describe('S-PIPE-16 · حجم السحبة', () => {
       const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
       const tok = raw ? JSON.parse(raw).access_token : '';
       const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
-      const r = await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/rpc/crm_set_batch_size', {
+      const r = await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/rpc/crm_set_batch_size', {
         method: 'POST', headers: H, body: JSON.stringify({ p_size: 8 }),
       });
       return { status: r.status, body: (await r.text()).slice(0, 120) };
@@ -155,11 +156,11 @@ test.describe('S-PIPE-16.R5 / S-PIPE-17.R1 · السحبة', () => {
       const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
       const tok = raw ? JSON.parse(raw).access_token : '';
       const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
-      const r = await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/rpc/crm_set_batch_size', {
+      const r = await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/rpc/crm_set_batch_size', {
         method: 'POST', headers: H, body: JSON.stringify({ p_size: n }),
       });
       const body = await r.text();
-      const s = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/settings?select=batch_size&id=eq.1', { headers: H })).json();
+      const s = await (await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/settings?select=batch_size&id=eq.1', { headers: H })).json();
       return { status: r.status, body: body.slice(0, 80), size: s && s[0] ? s[0].batch_size : null };
     }, size);
 
@@ -178,10 +179,10 @@ test.describe('S-PIPE-16.R5 / S-PIPE-17.R1 · السحبة', () => {
       const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
       const tok = raw ? JSON.parse(raw).access_token : '';
       const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
-      const me = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/auth/v1/user', { headers: H })).json();
-      const b = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/batches?select=id&seller_id=eq.' + me.id + '&status=eq.open', { headers: H })).json();
+      const me = await (await fetch('((window as any).CRM_CONFIG || {}).url/auth/v1/user', { headers: H })).json();
+      const b = await (await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/batches?select=id&seller_id=eq.' + me.id + '&status=eq.open', { headers: H })).json();
       if (!Array.isArray(b) || !b[0]) return { batch: null };
-      const links = await (await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/batch_leads?select=lead_id&batch_id=eq.' + b[0].id, { headers: H })).json();
+      const links = await (await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/batch_leads?select=lead_id&batch_id=eq.' + b[0].id, { headers: H })).json();
       return { batch: b[0].id, leads: Array.isArray(links) ? links.length : 0 };
     });
 
@@ -191,7 +192,7 @@ test.describe('S-PIPE-16.R5 / S-PIPE-17.R1 · السحبة', () => {
       const raw = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
       const tok = raw ? JSON.parse(raw).access_token : '';
       const H = { apikey: (window as any).CRM_CONFIG.anonKey, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
-      const r = await fetch('https://bhwslmccrrywpxkggnlf.supabase.co/rest/v1/rpc/close_batch', {
+      const r = await fetch('((window as any).CRM_CONFIG || {}).url/rest/v1/rpc/close_batch', {
         method: 'POST', headers: H, body: JSON.stringify({ p_batch: batchId }),
       });
       return { status: r.status, body: (await r.text()).slice(0, 200) };

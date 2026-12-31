@@ -1,5 +1,5 @@
 -- ============================================================================
--- 0286_the_two_fixtures_the_notification_and_search_rows_need.sql
+-- 0287_the_two_fixtures_the_notification_and_search_rows_need.sql
 -- Status: not applied.
 -- What it does: two test-only fixtures for rows that went red for want of data rather than
 --   for want of a control.

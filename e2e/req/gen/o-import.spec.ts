@@ -26,6 +26,9 @@ const ROWS = [
    "table": "lists",
    "column": "name_ar"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -43,6 +46,9 @@ const ROWS = [
    "table": "lists",
    "column": "name_ar"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-01.R1",
   "setup": null
  },
@@ -60,6 +66,9 @@ const ROWS = [
    "table": "lists",
    "column": "name_ar"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-01.R1",
   "setup": null
  },
@@ -77,6 +86,9 @@ const ROWS = [
    "table": "lists",
    "column": "name_ar"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -94,6 +106,9 @@ const ROWS = [
    "table": "lists",
    "column": "name_ar"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-01.R1",
   "setup": null
  },
@@ -111,6 +126,9 @@ const ROWS = [
    "table": "lists",
    "column": "name_ar"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R1",
   "setup": null
  },
@@ -122,6 +140,9 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null
  },
@@ -133,6 +154,9 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-01.R2",
   "setup": null
  },
@@ -144,6 +168,9 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-01.R2",
   "setup": null
  },
@@ -155,6 +182,9 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null
  },
@@ -166,6 +196,9 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-01.R2",
   "setup": null
  },
@@ -177,6 +210,9 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2",
   "setup": null
  },
@@ -189,6 +225,9 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null
  },
@@ -201,6 +240,9 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-02.R1",
   "setup": null
  },
@@ -213,6 +255,9 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-02.R1",
   "setup": null
  },
@@ -225,6 +270,9 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null
  },
@@ -237,6 +285,9 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-02.R1",
   "setup": null
  },
@@ -249,6 +300,9 @@ const ROWS = [
   ],
   "call": "`readWorkbook()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R1",
   "setup": null
  },
@@ -260,6 +314,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null
  },
@@ -271,6 +328,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-02.R2",
   "setup": null
  },
@@ -282,6 +342,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-02.R2",
   "setup": null
  },
@@ -293,6 +356,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null
  },
@@ -304,6 +370,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-02.R2",
   "setup": null
  },
@@ -315,6 +384,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R2",
   "setup": null
  },
@@ -330,6 +402,9 @@ const ROWS = [
    "column": "phone_e164",
    "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -341,6 +416,9 @@ const ROWS = [
   ],
   "call": "`normalizePhone()` per row",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-02.R3",
   "setup": null
  },
@@ -352,6 +430,9 @@ const ROWS = [
   ],
   "call": "`normalizePhone()` per row",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-02.R3",
   "setup": null
  },
@@ -367,6 +448,9 @@ const ROWS = [
    "column": "phone_e164",
    "raw": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -378,6 +462,9 @@ const ROWS = [
   ],
   "call": "`normalizePhone()` per row",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-02.R3",
   "setup": null
  },
@@ -389,6 +476,9 @@ const ROWS = [
   ],
   "call": "`normalizePhone()` per row",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R3",
   "setup": null
  },
@@ -400,6 +490,9 @@ const ROWS = [
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null
  },
@@ -411,6 +504,9 @@ const ROWS = [
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-03.R1",
   "setup": null
  },
@@ -422,6 +518,9 @@ const ROWS = [
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-03.R1",
   "setup": null
  },
@@ -433,6 +532,9 @@ const ROWS = [
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null
  },
@@ -444,6 +546,9 @@ const ROWS = [
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-03.R1",
   "setup": null
  },
@@ -455,6 +560,9 @@ const ROWS = [
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1",
   "setup": null
  },
@@ -466,6 +574,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null
  },
@@ -477,6 +588,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-03.R2",
   "setup": null
  },
@@ -488,6 +602,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-03.R2",
   "setup": null
  },
@@ -499,6 +616,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null
  },
@@ -510,6 +630,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-03.R2",
   "setup": null
  },
@@ -521,6 +644,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2",
   "setup": null
  },
@@ -532,6 +658,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null
  },
@@ -543,6 +672,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-03.R5",
   "setup": null
  },
@@ -554,6 +686,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-03.R5",
   "setup": null
  },
@@ -565,6 +700,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null
  },
@@ -576,6 +714,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-03.R5",
   "setup": null
  },
@@ -587,6 +728,9 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5",
   "setup": null
  },
@@ -604,6 +748,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -617,6 +764,9 @@ const ROWS = [
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-04.R1",
   "setup": null
  },
@@ -630,6 +780,9 @@ const ROWS = [
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-04.R1",
   "setup": null
  },
@@ -647,6 +800,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -660,6 +816,9 @@ const ROWS = [
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-04.R1",
   "setup": null
  },
@@ -673,6 +832,9 @@ const ROWS = [
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1",
   "setup": null
  },
@@ -685,6 +847,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null
  },
@@ -697,6 +863,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-05.R1",
   "setup": null
  },
@@ -709,6 +879,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-05.R1",
   "setup": null
  },
@@ -721,6 +895,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null
  },
@@ -733,6 +911,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-05.R1",
   "setup": null
  },
@@ -745,6 +927,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1",
   "setup": null
  },
@@ -757,6 +943,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
   "setup": null
  },
@@ -769,6 +959,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-IMPORT-05.R2",
   "setup": null
  },
@@ -781,6 +975,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-IMPORT-05.R2",
   "setup": null
  },
@@ -793,6 +991,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
   "setup": null
  },
@@ -805,6 +1007,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-IMPORT-05.R2",
   "setup": null
  },
@@ -817,6 +1023,10 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2",
   "setup": null
  }

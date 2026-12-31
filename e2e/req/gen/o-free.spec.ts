@@ -20,6 +20,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the recorded sale keeps its term and amount; a later sale uses the new term",
   "setup": null
  },
@@ -31,6 +35,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-04.R1",
   "setup": null
  },
@@ -42,6 +50,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-04.R1",
   "setup": null
  },
@@ -53,6 +65,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the recorded sale keeps its term and amount; a later sale uses the new term",
   "setup": null
  },
@@ -64,6 +80,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-04.R1",
   "setup": null
  },
@@ -75,6 +95,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-04.R1",
   "setup": null
  },
@@ -87,6 +111,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null
  },
@@ -99,6 +127,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-06.R1",
   "setup": null
  },
@@ -111,6 +143,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-06.R1",
   "setup": null
  },
@@ -123,6 +159,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null
  },
@@ -135,6 +175,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-06.R1",
   "setup": null
  },
@@ -147,6 +191,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-06.R1",
   "setup": null
  },
@@ -162,6 +210,10 @@ const ROWS = [
    "table": "freelancers",
    "column": "term"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": null,
   "setup": null
  },
@@ -177,6 +229,10 @@ const ROWS = [
    "table": "freelancers",
    "column": "term"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-01.R2",
   "setup": null
  },
@@ -192,6 +248,10 @@ const ROWS = [
    "table": "freelancers",
    "column": "term"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-01.R2",
   "setup": null
  },
@@ -207,6 +267,10 @@ const ROWS = [
    "table": "freelancers",
    "column": "term"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": null,
   "setup": null
  },
@@ -222,6 +286,10 @@ const ROWS = [
    "table": "freelancers",
    "column": "term"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-01.R2",
   "setup": null
  },
@@ -237,6 +305,10 @@ const ROWS = [
    "table": "freelancers",
    "column": "term"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2",
   "setup": null
  },
@@ -249,6 +321,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
   "setup": null
  },
@@ -261,6 +337,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-01.R3",
   "setup": null
  },
@@ -273,6 +353,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-01.R3",
   "setup": null
  },
@@ -285,6 +369,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
   "setup": null
  },
@@ -297,6 +385,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-01.R3",
   "setup": null
  },
@@ -309,6 +401,10 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R3",
   "setup": null
  },
@@ -321,6 +417,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "setup": null
  },
@@ -333,6 +435,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-FREE-02.R2",
   "setup": null
  },
@@ -345,6 +453,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-FREE-02.R2",
   "setup": null
  },
@@ -357,6 +471,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "setup": null
  },
@@ -369,6 +489,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-FREE-02.R2",
   "setup": null
  },
@@ -381,6 +507,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R2",
   "setup": null
  },
@@ -393,6 +525,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
   "setup": null
  },
@@ -405,6 +543,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-FREE-02.R3",
   "setup": null
  },
@@ -417,6 +561,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-FREE-02.R3",
   "setup": null
  },
@@ -429,6 +579,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
   "setup": null
  },
@@ -441,6 +597,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-FREE-02.R3",
   "setup": null
  },
@@ -453,6 +615,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R3",
   "setup": null
  },
@@ -465,6 +633,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
   "setup": null
  },
@@ -477,6 +651,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-FREE-02.R4",
   "setup": null
  },
@@ -489,6 +669,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-FREE-02.R4",
   "setup": null
  },
@@ -501,6 +687,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
   "setup": null
  },
@@ -513,6 +705,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-FREE-02.R4",
   "setup": null
  },
@@ -525,6 +723,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R4",
   "setup": null
  },
@@ -540,6 +744,10 @@ const ROWS = [
    "column": "freelancer_commission",
    "raw": "`sales.freelancer_commission` computed from the recorded term in the same transaction; `seller_commission` and the split unchanged"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": null,
   "setup": null
  },
@@ -551,6 +759,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-03.R2",
   "setup": null
  },
@@ -562,6 +774,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-03.R2",
   "setup": null
  },
@@ -577,6 +793,10 @@ const ROWS = [
    "column": "freelancer_commission",
    "raw": "`sales.freelancer_commission` computed from the recorded term in the same transaction; `seller_commission` and the split unchanged"
   },
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": null,
   "setup": null
  },
@@ -588,6 +808,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-03.R2",
   "setup": null
  },
@@ -599,6 +823,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R2",
   "setup": null
  },
@@ -610,6 +838,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
   "setup": null
  },
@@ -621,6 +853,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-03.R3",
   "setup": null
  },
@@ -632,6 +868,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-03.R3",
   "setup": null
  },
@@ -643,6 +883,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
   "setup": null
  },
@@ -654,6 +898,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-03.R3",
   "setup": null
  },
@@ -665,6 +913,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R3",
   "setup": null
  },
@@ -676,6 +928,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
   "setup": null
  },
@@ -687,6 +943,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-03.R4",
   "setup": null
  },
@@ -698,6 +958,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-03.R4",
   "setup": null
  },
@@ -709,6 +973,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
   "setup": null
  },
@@ -720,6 +988,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-03.R4",
   "setup": null
  },
@@ -731,6 +1003,10 @@ const ROWS = [
   ],
   "call": "`createSale()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R4",
   "setup": null
  },
@@ -743,6 +1019,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A freelancer with two closed sales and one payout marked shows the remaining balance.",
   "setup": null
  },
@@ -755,6 +1035,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-05.R2",
   "setup": null
  },
@@ -767,6 +1051,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-05.R2",
   "setup": null
  },
@@ -779,6 +1067,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A freelancer with two closed sales and one payout marked shows the remaining balance.",
   "setup": null
  },
@@ -791,6 +1083,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-05.R2",
   "setup": null
  },
@@ -803,6 +1099,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R2",
   "setup": null
  },
@@ -815,6 +1115,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A payout marked paid records the owner and the time, and a team lead or a seller cannot open the screen.",
   "setup": null
  },
@@ -827,6 +1131,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no boundary value for O-FREE-05.R3",
   "setup": null
  },
@@ -839,6 +1147,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no refusal path for O-FREE-05.R3",
   "setup": null
  },
@@ -851,6 +1163,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A payout marked paid records the owner and the time, and a team lead or a seller cannot open the screen.",
   "setup": null
  },
@@ -863,6 +1179,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook names no second role for O-FREE-05.R3",
   "setup": null
  },
@@ -875,6 +1195,10 @@ const ROWS = [
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
   "rb": null,
+  "roles": [
+   "O",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R3",
   "setup": null
  }

@@ -9,8 +9,38 @@ const PROJECT_REF = 'bhwslmccrrywpxkggnlf';
 
 export type HookResult = { status: number; body: any };
 
+/* The hook layer answers one account by name (test._guard: the username 'qa'). A case read by
+   the owner's or a team lead's screen is still read back by that account, because the oracle
+   is the suite's, not the screen's: the alternative is either a case that proves the seller's
+   numbers while the owner is looking, or a guard widened so real accounts can call the seeds.
+   The token comes from a password grant with the seed account's own credentials, cached on the
+   page so a case asks for it once. */
+async function hookToken(page: Page): Promise<string | null> {
+  const cached = (page as any).__hookTok as string | null | undefined;
+  if (cached !== undefined) return cached;
+  const user = process.env.E2E_SEED_USERNAME || process.env.E2E_SELLER_USERNAME || '';
+  const pass = process.env.E2E_SEED_PASSWORD || process.env.E2E_SELLER_PASSWORD || '';
+  const email = process.env.E2E_SEED_EMAIL || (user ? user + '@crm.local' : '');
+  if (!user || !pass || !email) { (page as any).__hookTok = null; return null; }
+  const tok = await page.evaluate(async ({ email, pass }) => {
+    const cfg = (window as any).CRM_CONFIG || {};
+    try {
+      const r = await fetch(cfg.url + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { apikey: cfg.anonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: pass }),
+      });
+      const t = await r.text();
+      try { const j = JSON.parse(t); return j.access_token || null; } catch { return null; }
+    } catch { return null; }
+  }, { email, pass });
+  (page as any).__hookTok = tok || null;
+  return tok || null;
+}
+
 export async function rpc(page: Page, fn: string, body: Record<string, unknown> = {}): Promise<HookResult> {
-  return page.evaluate(async ({ fn, body, ref }) => {
+  const qaTok = await hookToken(page);
+  return page.evaluate(async ({ fn, body, ref, qaTok }) => {
     const cfg = (window as any).CRM_CONFIG || {};
     const raw = localStorage.getItem('sb-' + ref + '-auth-token');
     let tok: string | null = null;
@@ -24,7 +54,7 @@ export async function rpc(page: Page, fn: string, body: Record<string, unknown> 
       method: 'POST',
       headers: {
         apikey: cfg.anonKey,
-        Authorization: 'Bearer ' + (tok || cfg.anonKey),
+        Authorization: 'Bearer ' + (qaTok || tok || cfg.anonKey),
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(body),
@@ -33,7 +63,7 @@ export async function rpc(page: Page, fn: string, body: Record<string, unknown> 
     let parsed: any = null;
     try { parsed = text ? JSON.parse(text) : null; } catch { parsed = text; }
     return { status: r.status, body: parsed };
-  }, { fn, body, ref: PROJECT_REF });
+  }, { fn, body, ref: PROJECT_REF, qaTok });
 }
 
 function must(res: HookResult, what: string): any {

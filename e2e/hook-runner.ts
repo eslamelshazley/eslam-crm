@@ -10,7 +10,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
-import { login, loginAsSeed, loginAsOwner, hasSeller, hasSeed, hasOwner2, NO_SELLER, openLead, openRail, openSubTab } from './helpers';
+import { login, loginAsSeed, loginAsOwner, hasSeller, hasSeed, hasOwner2, NO_SELLER, openLead, openRail, openSubTab, gotoLogin, logout } from './helpers';
 import { raw, seed, reset } from './hooks';
 
 /* read from the suite root: Playwright runs with the config directory as cwd */
@@ -32,7 +32,30 @@ export type HookRow = {
   rb: any;
   skip: string | null;
   setup?: any;
+  /* who reads this row: S seller, T team lead, H head of sales, O owner. A row read by a team
+     lead has to be proved on a team lead's screen, and a clean account has no manager rows, so
+     the case signs in as one the fixture makes. */
+  roles?: string[];
 };
+
+/* A team lead with at least one seller in their scope. The fixture makes the account, because
+   a manager screen with no sellers under it is empty and a row selector would match nothing -
+   which reads as a missing control and is not one. */
+async function loginAsSeededTeamLead(page: Page): Promise<void> {
+  await page.goto('/');
+  const seeded = await raw(page, 'test_seed_team_scope', {});
+  if (seeded.status >= 300) {
+    throw new Error('the team-scope fixture is not in this database yet (0279): HTTP ' + seeded.status + ' ' + JSON.stringify(seeded.body).slice(0, 200));
+  }
+  const { username, password } = seeded.body || {};
+  await logout(page);
+  await gotoLogin(page);
+  await page.fill('#login-user', String(username));
+  await page.fill('#login-pass', String(password));
+  await page.click('#login-form button[type=submit]');
+  await page.waitForSelector('.rail', { timeout: 40_000 });
+  await page.waitForTimeout(800);
+}
 
 /* Every wait names the state it was waiting for, so a red case reads as "no open batch on screen
    after 20s" rather than a bare timeout that tells nobody anything. */
@@ -55,7 +78,10 @@ const SCREEN: Record<string, { rail: string; openRow?: boolean }> = {
   'O-KPI': { rail: 'kpi' },
   'O-OVER': { rail: 'overview' },
   'O-DATA': { rail: 'data' },
-  'O-PIPE': { rail: 'data' },
+  /* the pipeline is where a manager's rows live too: the team lead's batch, follow-up,
+     meeting, held, campaign and future-interest tabs all paint inside the leads screen, not
+     in the owner's data table */
+  'O-PIPE': { rail: 'leads' },
   'S-CAL': { rail: 'cal' },
 };
 
@@ -71,8 +97,13 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
 
   /* every generated case runs on the seeding seller: it seeds, so it must not be an account
      anyone else is reading, and the hook layer accepts it by name */
-  /* owner-only areas are unreadable as a seller: sign the owner account in for them */
-  if (/^O-/.test(row.code) && hasOwner2()) await loginAsOwner(page);
+  /* the account the row is read by. A team-lead row cannot be proved on the owner's screen
+     (the manager lists are the team lead's) and the owner's rows cannot be proved on a team
+     lead's, so the row's own roles decide, and the fallback is the account the hooks accept. */
+  const roles = row.roles || [];
+  const teamLeadRow = roles.includes('T') && !roles.includes('O') && !roles.includes('H');
+  if (teamLeadRow) await loginAsSeededTeamLead(page);
+  else if (/^O-/.test(row.code) && hasOwner2()) await loginAsOwner(page);
   else if (hasSeed()) await loginAsSeed(page);
   else await login(page, 'seller');
 
@@ -129,6 +160,24 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
       }
     } catch { /* the assertion below says what is missing */ }
   }
+
+  /* The pipeline's seven sub-tabs each paint different rows, and a hook does not say which
+     tab it lives on. Rather than a table of guesses that goes stale with the next build, the
+     case asks the screen: if a selector the hook names is not on the page yet, walk the tabs
+     until it is, and let the assertion below say so if none of them carries it. */
+  try {
+    const missingHere = await page.evaluate((ss) => ss.filter((x) => document.querySelectorAll(x).length === 0), row.hook.map(real));
+    if (missingHere.length) {
+      for (const k of ['batch', 'follow', 'meet', 'done', 'campaign', 'longterm', 'closed']) {
+        const tab = page.locator('[data-leadtab="' + k + '"]');
+        if (!(await tab.count())) continue;
+        await tab.click().catch(() => {});
+        await page.waitForTimeout(900);
+        const still = await page.evaluate((ss) => ss.filter((x) => document.querySelectorAll(x).length === 0), row.hook.map(real));
+        if (!still.length) break;
+      }
+    }
+  } catch { /* the assertion below says what is missing */ }
 
   /* S-LEAD and S-PIPE have no rail of their own: the leads list is the default screen,
      so a panel id there is reached by opening the first row where we already stand */

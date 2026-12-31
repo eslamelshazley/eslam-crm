@@ -21,6 +21,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: cal_month",
   "setup": null
  },
@@ -33,6 +39,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-CAL-01.R1",
   "setup": null
  },
@@ -45,6 +57,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-CAL-01.R1",
   "setup": null
  },
@@ -57,6 +75,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: cal_month",
   "setup": null
  },
@@ -69,6 +93,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-CAL-01.R1",
   "setup": null
  },
@@ -81,6 +111,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R1",
   "setup": null
  },
@@ -91,8 +127,20 @@ const ROWS = [
    "[data-view=month]"
   ],
   "call": "`calLoad()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: cal_range",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "cal_range"
+   ],
+   "raw": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -103,6 +151,12 @@ const ROWS = [
   ],
   "call": "`calLoad()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-CAL-01.R2",
   "setup": null
  },
@@ -114,6 +168,12 @@ const ROWS = [
   ],
   "call": "`calLoad()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-CAL-01.R2",
   "setup": null
  },
@@ -124,8 +184,20 @@ const ROWS = [
    "[data-view=month]"
   ],
   "call": "`calLoad()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: cal_range",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "cal_range"
+   ],
+   "raw": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -136,6 +208,12 @@ const ROWS = [
   ],
   "call": "`calLoad()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-CAL-01.R2",
   "setup": null
  },
@@ -147,6 +225,12 @@ const ROWS = [
   ],
   "call": "`calLoad()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R2",
   "setup": null
  },
@@ -158,6 +242,12 @@ const ROWS = [
   ],
   "call": "`calWeekStart()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null
  },
@@ -169,6 +259,12 @@ const ROWS = [
   ],
   "call": "`calWeekStart()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-CAL-02.R1",
   "setup": null
  },
@@ -180,6 +276,12 @@ const ROWS = [
   ],
   "call": "`calWeekStart()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-CAL-02.R1",
   "setup": null
  },
@@ -191,6 +293,12 @@ const ROWS = [
   ],
   "call": "`calWeekStart()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null
  },
@@ -202,6 +310,12 @@ const ROWS = [
   ],
   "call": "`calWeekStart()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-CAL-02.R1",
   "setup": null
  },
@@ -213,6 +327,12 @@ const ROWS = [
   ],
   "call": "`calWeekStart()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-02.R1",
   "setup": null
  },
@@ -224,6 +344,10 @@ const ROWS = [
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` is the tab that owns the lead; `data-lead-id` matches",
   "setup": null
  },
@@ -235,6 +359,10 @@ const ROWS = [
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook names no boundary value for S-CAL-03.R1",
   "setup": null
  },
@@ -246,6 +374,10 @@ const ROWS = [
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook names no refusal path for S-CAL-03.R1",
   "setup": null
  },
@@ -257,6 +389,10 @@ const ROWS = [
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` is the tab that owns the lead; `data-lead-id` matches",
   "setup": null
  },
@@ -268,6 +404,10 @@ const ROWS = [
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook names no second role for S-CAL-03.R1",
   "setup": null
  },
@@ -279,6 +419,10 @@ const ROWS = [
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-03.R1",
   "setup": null
  },
@@ -291,6 +435,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
   "setup": null
  },
@@ -303,6 +453,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-CAL-04.R1",
   "setup": null
  },
@@ -315,6 +471,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-CAL-04.R1",
   "setup": null
  },
@@ -327,6 +489,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
   "setup": null
  },
@@ -339,6 +507,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-CAL-04.R1",
   "setup": null
  },
@@ -351,6 +525,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-04.R1",
   "setup": null
  },
@@ -368,6 +548,11 @@ const ROWS = [
    ],
    "raw": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -379,6 +564,11 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-CAL-05.R1",
   "setup": null
  },
@@ -390,6 +580,11 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-CAL-05.R1",
   "setup": null
  },
@@ -407,6 +602,11 @@ const ROWS = [
    ],
    "raw": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -418,6 +618,11 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-CAL-05.R1",
   "setup": null
  },
@@ -429,6 +634,11 @@ const ROWS = [
   ],
   "call": "`drawCalendar('seller')`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-05.R1",
   "setup": null
  },
@@ -444,6 +654,12 @@ const ROWS = [
    "column": "held",
    "raw": "the meeting detail values equal `meetings`; the held chip follows `meetings.held`"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -455,6 +671,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-CAL-06.R1",
   "setup": null
  },
@@ -466,6 +688,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-CAL-06.R1",
   "setup": null
  },
@@ -481,6 +709,12 @@ const ROWS = [
    "column": "held",
    "raw": "the meeting detail values equal `meetings`; the held chip follows `meetings.held`"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -492,6 +726,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-CAL-06.R1",
   "setup": null
  },
@@ -503,6 +743,12 @@ const ROWS = [
   ],
   "call": "`drawCalendar()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-06.R1",
   "setup": null
  }

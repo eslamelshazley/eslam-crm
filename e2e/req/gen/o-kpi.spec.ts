@@ -26,6 +26,10 @@ const ROWS = [
    ],
    "raw": "the range bounds equal `test_scalar('kpi_bounds',{preset})` in Cairo; today starts at Cairo midnight"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -37,6 +41,10 @@ const ROWS = [
   ],
   "call": "`drawKpi({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-KPI-01.R1",
   "setup": null
  },
@@ -48,6 +56,10 @@ const ROWS = [
   ],
   "call": "`drawKpi({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-KPI-01.R1",
   "setup": null
  },
@@ -65,6 +77,10 @@ const ROWS = [
    ],
    "raw": "the range bounds equal `test_scalar('kpi_bounds',{preset})` in Cairo; today starts at Cairo midnight"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -76,6 +92,10 @@ const ROWS = [
   ],
   "call": "`drawKpi({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-KPI-01.R1",
   "setup": null
  },
@@ -87,6 +107,10 @@ const ROWS = [
   ],
   "call": "`drawKpi({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-01.R1",
   "setup": null
  },
@@ -99,6 +123,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=admin-kpi-total]",
   "setup": null
  },
@@ -111,6 +139,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=admin-kpi-total]",
   "setup": null
  },
@@ -123,6 +155,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=admin-kpi-total]",
   "setup": null
  },
@@ -135,6 +171,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=admin-kpi-total]",
   "setup": null
  },
@@ -147,6 +187,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=admin-kpi-total]",
   "setup": null
  },
@@ -159,6 +203,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=admin-kpi-total]",
   "setup": null
  },
@@ -169,8 +217,18 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: kpi_seller",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "batches, distinct leads, answered, qualified, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})`"
+  },
+  "roles": [
+   "H",
+   "O"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -181,6 +239,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-KPI-02.R1",
   "setup": null
  },
@@ -192,6 +254,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-KPI-02.R1",
   "setup": null
  },
@@ -202,8 +268,18 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: kpi_seller",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "batches, distinct leads, answered, qualified, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})`"
+  },
+  "roles": [
+   "H",
+   "O"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -214,6 +290,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-KPI-02.R1",
   "setup": null
  },
@@ -225,6 +305,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R1",
   "setup": null
  },
@@ -236,6 +320,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
   "setup": null
  },
@@ -247,6 +335,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-KPI-02.R2",
   "setup": null
  },
@@ -258,6 +350,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-KPI-02.R2",
   "setup": null
  },
@@ -269,6 +365,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
   "setup": null
  },
@@ -280,6 +380,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-KPI-02.R2",
   "setup": null
  },
@@ -291,6 +395,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R2",
   "setup": null
  },
@@ -302,6 +410,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: funnel",
   "setup": null
  },
@@ -313,6 +426,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-KPI-03.R1",
   "setup": null
  },
@@ -324,6 +442,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-KPI-03.R1",
   "setup": null
  },
@@ -335,6 +458,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: funnel",
   "setup": null
  },
@@ -346,6 +474,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-KPI-03.R1",
   "setup": null
  },
@@ -357,6 +490,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-03.R1",
   "setup": null
  },
@@ -368,6 +506,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: result_mix",
   "setup": null
  },
@@ -379,6 +522,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-KPI-03.R2",
   "setup": null
  },
@@ -390,6 +538,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-KPI-03.R2",
   "setup": null
  },
@@ -401,6 +554,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: result_mix",
   "setup": null
  },
@@ -412,6 +570,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-KPI-03.R2",
   "setup": null
  },
@@ -423,6 +586,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-03.R2",
   "setup": null
  },
@@ -434,6 +602,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: per-seller batches, distinct leads, answered, follow-ups, late follow-ups and meetings for the team",
   "setup": null
  },
@@ -445,6 +616,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-KPI-05.R1",
   "setup": null
  },
@@ -456,6 +630,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-KPI-05.R1",
   "setup": null
  },
@@ -467,6 +644,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: per-seller batches, distinct leads, answered, follow-ups, late follow-ups and meetings for the team",
   "setup": null
  },
@@ -478,6 +658,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for O-KPI-05.R1",
   "setup": null
  },
@@ -489,6 +672,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R1",
   "setup": null
  },
@@ -500,8 +686,17 @@ const ROWS = [
    "[data-testid=admin-kpi-row] [data-col=open-batch-leads]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: tl_state",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "tl_state"
+   ],
+   "raw": "pool size and each seller's open-batch count equal `test_scalar('tl_state',{team})`"
+  },
+  "roles": [
+   "T"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -513,6 +708,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-KPI-05.R2",
   "setup": null
  },
@@ -525,6 +723,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-KPI-05.R2",
   "setup": null
  },
@@ -536,8 +737,17 @@ const ROWS = [
    "[data-testid=admin-kpi-row] [data-col=open-batch-leads]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: tl_state",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "tl_state"
+   ],
+   "raw": "pool size and each seller's open-batch count equal `test_scalar('tl_state',{team})`"
+  },
+  "roles": [
+   "T"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -549,6 +759,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for O-KPI-05.R2",
   "setup": null
  },
@@ -561,6 +774,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R2",
   "setup": null
  },
@@ -572,6 +788,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the seller keeps the period's figures with their state marked; a seller with no activity shows zeros",
   "setup": null
  },
@@ -583,6 +802,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-KPI-05.R3",
   "setup": null
  },
@@ -594,6 +816,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-KPI-05.R3",
   "setup": null
  },
@@ -605,6 +830,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the seller keeps the period's figures with their state marked; a seller with no activity shows zeros",
   "setup": null
  },
@@ -616,6 +844,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for O-KPI-05.R3",
   "setup": null
  },
@@ -627,6 +858,9 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R3",
   "setup": null
  },
@@ -639,6 +873,11 @@ const ROWS = [
   ],
   "call": "`saveTarget()`, `drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: target_actual",
   "setup": null
  },
@@ -651,6 +890,11 @@ const ROWS = [
   ],
   "call": "`saveTarget()`, `drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-KPI-06.R1",
   "setup": null
  },
@@ -663,6 +907,11 @@ const ROWS = [
   ],
   "call": "`saveTarget()`, `drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-KPI-06.R1",
   "setup": null
  },
@@ -675,6 +924,11 @@ const ROWS = [
   ],
   "call": "`saveTarget()`, `drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: target_actual",
   "setup": null
  },
@@ -687,6 +941,11 @@ const ROWS = [
   ],
   "call": "`saveTarget()`, `drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-KPI-06.R1",
   "setup": null
  },
@@ -699,6 +958,11 @@ const ROWS = [
   ],
   "call": "`saveTarget()`, `drawKpi()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-06.R1",
   "setup": null
  },
@@ -710,6 +974,11 @@ const ROWS = [
   ],
   "call": "`drawKpi({compare})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: both sides equal the same definitions and range, read from `test_scalar` twice",
   "setup": null
  },
@@ -721,6 +990,11 @@ const ROWS = [
   ],
   "call": "`drawKpi({compare})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-KPI-06.R2",
   "setup": null
  },
@@ -732,6 +1006,11 @@ const ROWS = [
   ],
   "call": "`drawKpi({compare})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-KPI-06.R2",
   "setup": null
  },
@@ -743,6 +1022,11 @@ const ROWS = [
   ],
   "call": "`drawKpi({compare})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: both sides equal the same definitions and range, read from `test_scalar` twice",
   "setup": null
  },
@@ -754,6 +1038,11 @@ const ROWS = [
   ],
   "call": "`drawKpi({compare})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-KPI-06.R2",
   "setup": null
  },
@@ -765,6 +1054,11 @@ const ROWS = [
   ],
   "call": "`drawKpi({compare})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-06.R2",
   "setup": null
  }

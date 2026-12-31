@@ -20,6 +20,12 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: requests_by_bucket",
   "setup": null
  },
@@ -31,6 +37,12 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-REQ-01.R1",
   "setup": null
  },
@@ -42,6 +54,12 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-REQ-01.R1",
   "setup": null
  },
@@ -53,6 +71,12 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: requests_by_bucket",
   "setup": null
  },
@@ -64,6 +88,12 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-REQ-01.R1",
   "setup": null
  },
@@ -75,6 +105,12 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-01.R1",
   "setup": null
  },
@@ -86,6 +122,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
   "setup": null
  },
@@ -97,6 +139,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-REQ-02.R2",
   "setup": null
  },
@@ -108,6 +156,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-REQ-02.R2",
   "setup": null
  },
@@ -119,6 +173,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
   "setup": null
  },
@@ -130,6 +190,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-REQ-02.R2",
   "setup": null
  },
@@ -141,6 +207,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R2",
   "setup": null
  },
@@ -152,6 +224,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
   "setup": null
  },
@@ -163,6 +241,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-REQ-02.R3",
   "setup": null
  },
@@ -174,6 +258,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-REQ-02.R3",
   "setup": null
  },
@@ -185,6 +275,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
   "setup": null
  },
@@ -196,6 +292,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-REQ-02.R3",
   "setup": null
  },
@@ -207,6 +309,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R3",
   "setup": null
  },
@@ -218,6 +326,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
   "setup": null
  },
@@ -229,6 +343,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-REQ-02.R4",
   "setup": null
  },
@@ -240,6 +360,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-REQ-02.R4",
   "setup": null
  },
@@ -251,6 +377,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
   "setup": null
  },
@@ -262,6 +394,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-REQ-02.R4",
   "setup": null
  },
@@ -273,6 +411,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R4",
   "setup": null
  },
@@ -284,6 +428,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The number appears only after a yes.",
   "setup": null
  },
@@ -295,6 +445,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-REQ-02.R5",
   "setup": null
  },
@@ -306,6 +462,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-REQ-02.R5",
   "setup": null
  },
@@ -317,6 +479,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The number appears only after a yes.",
   "setup": null
  },
@@ -328,6 +496,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-REQ-02.R5",
   "setup": null
  },
@@ -339,6 +513,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R5",
   "setup": null
  },
@@ -350,6 +530,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The badge equals the pending requests.",
   "setup": null
  },
@@ -361,6 +547,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-REQ-03.R2",
   "setup": null
  },
@@ -372,6 +564,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-REQ-03.R2",
   "setup": null
  },
@@ -383,6 +581,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The badge equals the pending requests.",
   "setup": null
  },
@@ -394,6 +598,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-REQ-03.R2",
   "setup": null
  },
@@ -405,6 +615,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R2",
   "setup": null
  },
@@ -416,6 +632,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The popup does not repeat after dismissal.",
   "setup": null
  },
@@ -427,6 +649,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-REQ-03.R3",
   "setup": null
  },
@@ -438,6 +666,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-REQ-03.R3",
   "setup": null
  },
@@ -449,6 +683,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The popup does not repeat after dismissal.",
   "setup": null
  },
@@ -460,6 +700,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-REQ-03.R3",
   "setup": null
  },
@@ -471,6 +717,12 @@ const ROWS = [
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R3",
   "setup": null
  }

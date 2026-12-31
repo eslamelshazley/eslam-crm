@@ -26,6 +26,11 @@ const ROWS = [
    ],
    "raw": "rows newest first; the filter by person and date returns `test_rows('lead_events',{...})`"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -37,6 +42,11 @@ const ROWS = [
   ],
   "call": "`drawLeadAudit(lead,{person,from,to})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-AUDIT-01.R2",
   "setup": null
  },
@@ -48,6 +58,11 @@ const ROWS = [
   ],
   "call": "`drawLeadAudit(lead,{person,from,to})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-AUDIT-01.R2",
   "setup": null
  },
@@ -65,6 +80,11 @@ const ROWS = [
    ],
    "raw": "rows newest first; the filter by person and date returns `test_rows('lead_events',{...})`"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -76,6 +96,11 @@ const ROWS = [
   ],
   "call": "`drawLeadAudit(lead,{person,from,to})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-AUDIT-01.R2",
   "setup": null
  },
@@ -87,6 +112,11 @@ const ROWS = [
   ],
   "call": "`drawLeadAudit(lead,{person,from,to})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R2",
   "setup": null
  },
@@ -101,6 +131,9 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -115,6 +148,9 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-AUDIT-02.R1",
   "setup": null
  },
@@ -129,6 +165,9 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-AUDIT-02.R1",
   "setup": null
  },
@@ -143,6 +182,9 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -157,6 +199,9 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-AUDIT-02.R1",
   "setup": null
  },
@@ -171,6 +216,9 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-02.R1",
   "setup": null
  },
@@ -182,6 +230,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
   "setup": null
  },
@@ -193,6 +245,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-AUDIT-03.R1",
   "setup": null
  },
@@ -204,6 +260,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-AUDIT-03.R1",
   "setup": null
  },
@@ -215,6 +275,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
   "setup": null
  },
@@ -226,6 +290,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-AUDIT-03.R1",
   "setup": null
  },
@@ -237,6 +305,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-03.R1",
   "setup": null
  },
@@ -248,6 +320,11 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-log]",
   "setup": null
  },
@@ -259,6 +336,11 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-log]",
   "setup": null
  },
@@ -270,6 +352,11 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-log]",
   "setup": null
  },
@@ -281,6 +368,11 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-log]",
   "setup": null
  },
@@ -292,6 +384,11 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-log]",
   "setup": null
  },
@@ -303,6 +400,11 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-log]",
   "setup": null
  },
@@ -317,6 +419,10 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -331,6 +437,10 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-AUDIT-05.R1",
   "setup": null
  },
@@ -345,6 +455,10 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-AUDIT-05.R1",
   "setup": null
  },
@@ -359,6 +473,10 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -373,6 +491,10 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-AUDIT-05.R1",
   "setup": null
  },
@@ -387,6 +509,10 @@ const ROWS = [
    "table": "audit_log",
    "column": "actor_id"
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-05.R1",
   "setup": null
  },
@@ -401,6 +527,12 @@ const ROWS = [
    "table": "audit_log",
    "column": "from_value"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -415,6 +547,12 @@ const ROWS = [
    "table": "audit_log",
    "column": "from_value"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-AUDIT-01.R3",
   "setup": null
  },
@@ -429,6 +567,12 @@ const ROWS = [
    "table": "audit_log",
    "column": "from_value"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-AUDIT-01.R3",
   "setup": null
  },
@@ -443,6 +587,12 @@ const ROWS = [
    "table": "audit_log",
    "column": "from_value"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -457,6 +607,12 @@ const ROWS = [
    "table": "audit_log",
    "column": "from_value"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-AUDIT-01.R3",
   "setup": null
  },
@@ -471,6 +627,12 @@ const ROWS = [
    "table": "audit_log",
    "column": "from_value"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R3",
   "setup": null
  },
@@ -482,6 +644,12 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it.",
   "setup": null
  },
@@ -493,6 +661,12 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-AUDIT-01.R4",
   "setup": null
  },
@@ -504,6 +678,12 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-AUDIT-01.R4",
   "setup": null
  },
@@ -515,6 +695,12 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it.",
   "setup": null
  },
@@ -526,6 +712,12 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-AUDIT-01.R4",
   "setup": null
  },
@@ -537,6 +729,12 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R4",
   "setup": null
  }

@@ -20,6 +20,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
   "setup": null
  },
@@ -31,6 +36,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
   "setup": null
  },
@@ -42,6 +52,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
   "setup": null
  },
@@ -53,6 +68,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
   "setup": null
  },
@@ -64,6 +84,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
   "setup": null
  },
@@ -75,6 +100,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
   "setup": null
  },
@@ -86,6 +116,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
   "setup": null
  },
@@ -97,6 +132,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
   "setup": null
  },
@@ -108,6 +148,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
   "setup": null
  },
@@ -119,6 +164,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
   "setup": null
  },
@@ -130,6 +180,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
   "setup": null
  },
@@ -141,6 +196,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
   "setup": null
  },
@@ -152,6 +212,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminMeet()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
   "setup": null
  },
@@ -163,6 +228,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminMeet()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
   "setup": null
  },
@@ -174,6 +244,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminMeet()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
   "setup": null
  },
@@ -185,6 +260,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminMeet()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
   "setup": null
  },
@@ -196,6 +276,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminMeet()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
   "setup": null
  },
@@ -207,6 +292,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminMeet()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
   "setup": null
  },
@@ -218,6 +308,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminDone()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
   "setup": null
  },
@@ -229,6 +324,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminDone()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
   "setup": null
  },
@@ -240,6 +340,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminDone()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
   "setup": null
  },
@@ -251,6 +356,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminDone()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
   "setup": null
  },
@@ -262,6 +372,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminDone()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
   "setup": null
  },
@@ -273,6 +388,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminDone()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
   "setup": null
  },
@@ -285,6 +405,11 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `lists` row and its leads; duplicates and blocked numbers dropped and counted",
   "setup": null
  },
@@ -297,6 +422,11 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-PIPE-05.R1",
   "setup": null
  },
@@ -309,6 +439,11 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-PIPE-05.R1",
   "setup": null
  },
@@ -321,6 +456,11 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `lists` row and its leads; duplicates and blocked numbers dropped and counted",
   "setup": null
  },
@@ -333,6 +473,11 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-PIPE-05.R1",
   "setup": null
  },
@@ -345,6 +490,11 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R1",
   "setup": null
  },
@@ -360,6 +510,9 @@ const ROWS = [
    "column": "auto",
    "raw": "owner set inside the team; the campaign's `labels.auto`, `dist_mode` and `routing` unchanged"
   },
+  "roles": [
+   "T"
+  ],
   "skip": null,
   "setup": null
  },
@@ -371,6 +524,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-PIPE-05.R3",
   "setup": null
  },
@@ -382,6 +538,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-PIPE-05.R3",
   "setup": null
  },
@@ -397,6 +556,9 @@ const ROWS = [
    "column": "auto",
    "raw": "owner set inside the team; the campaign's `labels.auto`, `dist_mode` and `routing` unchanged"
   },
+  "roles": [
+   "T"
+  ],
   "skip": null,
   "setup": null
  },
@@ -408,6 +570,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for O-PIPE-05.R3",
   "setup": null
  },
@@ -419,6 +584,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R3",
   "setup": null
  },
@@ -429,8 +597,19 @@ const ROWS = [
    "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: campaign_report",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "campaign_report"
+   ],
+   "raw": "leads, handed out, left, attempts, answers, interested and meetings equal `test_scalar('campaign_report',{list})`"
+  },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -441,6 +620,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-PIPE-05.R4",
   "setup": null
  },
@@ -452,6 +636,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-PIPE-05.R4",
   "setup": null
  },
@@ -462,8 +651,19 @@ const ROWS = [
    "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: campaign_report",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "campaign_report"
+   ],
+   "raw": "leads, handed out, left, attempts, answers, interested and meetings equal `test_scalar('campaign_report',{list})`"
+  },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -474,6 +674,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-PIPE-05.R4",
   "setup": null
  },
@@ -485,6 +690,11 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R4",
   "setup": null
  },
@@ -495,8 +705,17 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: team_leads",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "visible ids equal `test_scalar('team_leads',{team})` with contact, result, note, attempts, follow-ups and meetings"
+  },
+  "roles": [
+   "T"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -507,6 +726,9 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-PIPE-07.R1",
   "setup": null
  },
@@ -518,6 +740,9 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-PIPE-07.R1",
   "setup": null
  },
@@ -528,8 +753,17 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
-  "skip": "named query not in the hook layer: team_leads",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "visible ids equal `test_scalar('team_leads',{team})` with contact, result, note, attempts, follow-ups and meetings"
+  },
+  "roles": [
+   "T"
+  ],
+  "skip": null,
   "setup": null
  },
  {
@@ -540,6 +774,9 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for O-PIPE-07.R1",
   "setup": null
  },
@@ -551,6 +788,9 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R1",
   "setup": null
  },
@@ -560,6 +800,9 @@ const ROWS = [
   "hook": [],
   "call": "policy on `leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R2",
   "setup": null
  },
@@ -569,6 +812,9 @@ const ROWS = [
   "hook": [],
   "call": "policy on `leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R2",
   "setup": null
  },
@@ -578,6 +824,9 @@ const ROWS = [
   "hook": [],
   "call": "policy on `leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R2",
   "setup": null
  },
@@ -587,6 +836,9 @@ const ROWS = [
   "hook": [],
   "call": "policy on `leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R2",
   "setup": null
  },
@@ -596,6 +848,9 @@ const ROWS = [
   "hook": [],
   "call": "policy on `leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R2",
   "setup": null
  },
@@ -605,6 +860,9 @@ const ROWS = [
   "hook": [],
   "call": "policy on `leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R2",
   "setup": null
  },
@@ -616,6 +874,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -627,6 +890,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -638,6 +906,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -649,6 +922,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -660,6 +938,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -671,6 +954,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -682,6 +970,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -693,6 +986,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -704,6 +1002,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -715,6 +1018,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -726,6 +1034,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -737,6 +1050,11 @@ const ROWS = [
   ],
   "call": "`campAutoRoute()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=camp-mode]",
   "setup": null
  },
@@ -748,6 +1066,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead reads the same list as the head of sales, limited to their scope.",
   "setup": null
  },
@@ -759,6 +1082,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-PIPE-06.R2",
   "setup": null
  },
@@ -770,6 +1098,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-PIPE-06.R2",
   "setup": null
  },
@@ -781,6 +1114,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead reads the same list as the head of sales, limited to their scope.",
   "setup": null
  },
@@ -792,6 +1130,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-PIPE-06.R2",
   "setup": null
  },
@@ -803,6 +1146,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R2",
   "setup": null
  },
@@ -814,6 +1162,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note.",
   "setup": null
  },
@@ -825,6 +1178,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-PIPE-06.R3",
   "setup": null
  },
@@ -836,6 +1194,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-PIPE-06.R3",
   "setup": null
  },
@@ -847,6 +1210,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note.",
   "setup": null
  },
@@ -858,6 +1226,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-PIPE-06.R3",
   "setup": null
  },
@@ -869,6 +1242,11 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R3",
   "setup": null
  },
@@ -878,6 +1256,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R4",
   "setup": null
  },
@@ -887,6 +1268,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R4",
   "setup": null
  },
@@ -896,6 +1280,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R4",
   "setup": null
  },
@@ -905,6 +1292,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R4",
   "setup": null
  },
@@ -914,6 +1304,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R4",
   "setup": null
  },
@@ -923,6 +1316,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R4",
   "setup": null
  },
@@ -932,6 +1328,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R5",
   "setup": null
  },
@@ -941,6 +1340,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R5",
   "setup": null
  },
@@ -950,6 +1352,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R5",
   "setup": null
  },
@@ -959,6 +1364,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R5",
   "setup": null
  },
@@ -968,6 +1376,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R5",
   "setup": null
  },
@@ -977,6 +1388,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R5",
   "setup": null
  },
@@ -986,6 +1400,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R6",
   "setup": null
  },
@@ -995,6 +1412,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R6",
   "setup": null
  },
@@ -1004,6 +1424,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R6",
   "setup": null
  },
@@ -1013,6 +1436,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R6",
   "setup": null
  },
@@ -1022,6 +1448,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R6",
   "setup": null
  },
@@ -1031,6 +1460,9 @@ const ROWS = [
   "hook": [],
   "call": "policy and function guards",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no selector for O-PIPE-07.R6",
   "setup": null
  }

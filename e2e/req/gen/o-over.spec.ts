@@ -20,6 +20,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "named query not in the hook layer: overview",
   "setup": null
  },
@@ -31,6 +34,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OVER-01.R1",
   "setup": null
  },
@@ -42,6 +48,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OVER-01.R1",
   "setup": null
  },
@@ -53,6 +62,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "named query not in the hook layer: overview",
   "setup": null
  },
@@ -64,6 +76,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-OVER-01.R1",
   "setup": null
  },
@@ -75,6 +90,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R1",
   "setup": null
  },
@@ -90,6 +108,9 @@ const ROWS = [
    "column": "entered_at",
    "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -101,6 +122,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OVER-01.R2",
   "setup": null
  },
@@ -112,6 +136,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OVER-01.R2",
   "setup": null
  },
@@ -127,6 +154,9 @@ const ROWS = [
    "column": "entered_at",
    "raw": "five newest leads by `leads.entered_at`; each row opens the data screen"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -138,6 +168,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-OVER-01.R2",
   "setup": null
  },
@@ -149,6 +182,9 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R2",
   "setup": null
  },
@@ -160,6 +196,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
   "setup": null
  },
@@ -171,6 +212,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OVER-01.R3",
   "setup": null
  },
@@ -182,6 +228,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OVER-01.R3",
   "setup": null
  },
@@ -193,6 +244,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
   "setup": null
  },
@@ -204,6 +260,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-OVER-01.R3",
   "setup": null
  },
@@ -215,6 +276,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R3",
   "setup": null
  },
@@ -226,6 +292,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: pool_age",
   "setup": null
  },
@@ -237,6 +307,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OVER-01.R4",
   "setup": null
  },
@@ -248,6 +322,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OVER-01.R4",
   "setup": null
  },
@@ -259,6 +337,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: pool_age",
   "setup": null
  },
@@ -270,6 +352,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-OVER-01.R4",
   "setup": null
  },
@@ -281,6 +367,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R4",
   "setup": null
  },
@@ -292,6 +382,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: exceptions",
   "setup": null
  },
@@ -303,6 +398,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OVER-03.R1",
   "setup": null
  },
@@ -314,6 +414,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OVER-03.R1",
   "setup": null
  },
@@ -325,6 +430,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: exceptions",
   "setup": null
  },
@@ -336,6 +446,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-OVER-03.R1",
   "setup": null
  },
@@ -347,6 +462,11 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OVER-03.R1",
   "setup": null
  }

@@ -21,6 +21,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: data_query",
   "setup": null
  },
@@ -33,6 +37,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-01.R1",
   "setup": null
  },
@@ -45,6 +53,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-01.R1",
   "setup": null
  },
@@ -57,6 +69,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: data_query",
   "setup": null
  },
@@ -69,6 +85,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-01.R1",
   "setup": null
  },
@@ -81,6 +101,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R1",
   "setup": null
  },
@@ -92,6 +116,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
   "setup": null
  },
@@ -103,6 +131,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-01.R2",
   "setup": null
  },
@@ -114,6 +146,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-01.R2",
   "setup": null
  },
@@ -125,6 +161,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
   "setup": null
  },
@@ -136,6 +176,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-01.R2",
   "setup": null
  },
@@ -147,6 +191,10 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R2",
   "setup": null
  },
@@ -162,6 +210,10 @@ const ROWS = [
    "column": "payload",
    "raw": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected."
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -173,6 +225,10 @@ const ROWS = [
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-02.R1",
   "setup": null
  },
@@ -184,6 +240,10 @@ const ROWS = [
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-02.R1",
   "setup": null
  },
@@ -199,6 +259,10 @@ const ROWS = [
    "column": "payload",
    "raw": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected."
   },
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -210,6 +274,10 @@ const ROWS = [
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-02.R1",
   "setup": null
  },
@@ -221,6 +289,10 @@ const ROWS = [
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R1",
   "setup": null
  },
@@ -232,6 +304,10 @@ const ROWS = [
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
   "setup": null
  },
@@ -243,6 +319,10 @@ const ROWS = [
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-02.R2",
   "setup": null
  },
@@ -254,6 +334,10 @@ const ROWS = [
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-02.R2",
   "setup": null
  },
@@ -265,6 +349,10 @@ const ROWS = [
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
   "setup": null
  },
@@ -276,6 +364,10 @@ const ROWS = [
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-02.R2",
   "setup": null
  },
@@ -287,6 +379,10 @@ const ROWS = [
   ],
   "call": "`resetFilterValue()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R2",
   "setup": null
  },
@@ -299,6 +395,10 @@ const ROWS = [
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: data_page",
   "setup": null
  },
@@ -311,6 +411,10 @@ const ROWS = [
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-03.R1",
   "setup": null
  },
@@ -323,6 +427,10 @@ const ROWS = [
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-03.R1",
   "setup": null
  },
@@ -335,6 +443,10 @@ const ROWS = [
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: data_page",
   "setup": null
  },
@@ -347,6 +459,10 @@ const ROWS = [
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-03.R1",
   "setup": null
  },
@@ -359,6 +475,10 @@ const ROWS = [
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R1",
   "setup": null
  },
@@ -370,6 +490,10 @@ const ROWS = [
   ],
   "call": "`saveCols()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
   "setup": null
  },
@@ -381,6 +505,10 @@ const ROWS = [
   ],
   "call": "`saveCols()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-03.R2",
   "setup": null
  },
@@ -392,6 +520,10 @@ const ROWS = [
   ],
   "call": "`saveCols()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-03.R2",
   "setup": null
  },
@@ -403,6 +535,10 @@ const ROWS = [
   ],
   "call": "`saveCols()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
   "setup": null
  },
@@ -414,6 +550,10 @@ const ROWS = [
   ],
   "call": "`saveCols()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-03.R2",
   "setup": null
  },
@@ -425,6 +565,10 @@ const ROWS = [
   ],
   "call": "`saveCols()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R2",
   "setup": null
  },
@@ -436,6 +580,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
   "setup": null
  },
@@ -447,6 +595,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-04.R1",
   "setup": null
  },
@@ -458,6 +610,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-04.R1",
   "setup": null
  },
@@ -469,6 +625,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
   "setup": null
  },
@@ -480,6 +640,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-04.R1",
   "setup": null
  },
@@ -491,6 +655,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R1",
   "setup": null
  },
@@ -502,6 +670,10 @@ const ROWS = [
   ],
   "call": "`csvCell()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
   "setup": null
  },
@@ -513,6 +685,10 @@ const ROWS = [
   ],
   "call": "`csvCell()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-04.R2",
   "setup": null
  },
@@ -524,6 +700,10 @@ const ROWS = [
   ],
   "call": "`csvCell()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-04.R2",
   "setup": null
  },
@@ -535,6 +715,10 @@ const ROWS = [
   ],
   "call": "`csvCell()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
   "setup": null
  },
@@ -546,6 +730,10 @@ const ROWS = [
   ],
   "call": "`csvCell()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-04.R2",
   "setup": null
  },
@@ -557,6 +745,10 @@ const ROWS = [
   ],
   "call": "`csvCell()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R2",
   "setup": null
  },
@@ -568,6 +760,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: attempt counts in the file equal the screen, voided attempts absent",
   "setup": null
  },
@@ -579,6 +775,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-04.R3",
   "setup": null
  },
@@ -590,6 +790,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-04.R3",
   "setup": null
  },
@@ -601,6 +805,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: attempt counts in the file equal the screen, voided attempts absent",
   "setup": null
  },
@@ -612,6 +820,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-04.R3",
   "setup": null
  },
@@ -623,6 +835,10 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R3",
   "setup": null
  },
@@ -634,6 +850,10 @@ const ROWS = [
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; the row repaints",
   "setup": null
  },
@@ -645,6 +865,10 @@ const ROWS = [
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-05.R1",
   "setup": null
  },
@@ -656,6 +880,10 @@ const ROWS = [
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-05.R1",
   "setup": null
  },
@@ -667,6 +895,10 @@ const ROWS = [
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; the row repaints",
   "setup": null
  },
@@ -678,6 +910,10 @@ const ROWS = [
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-05.R1",
   "setup": null
  },
@@ -689,6 +925,10 @@ const ROWS = [
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-05.R1",
   "setup": null
  },
@@ -700,6 +940,9 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "named query not in the hook layer: team_leads_data",
   "setup": null
  },
@@ -711,6 +954,9 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-DATA-06.R1",
   "setup": null
  },
@@ -722,6 +968,9 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-DATA-06.R1",
   "setup": null
  },
@@ -733,6 +982,9 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "named query not in the hook layer: team_leads_data",
   "setup": null
  },
@@ -744,6 +996,9 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for O-DATA-06.R1",
   "setup": null
  },
@@ -755,6 +1010,9 @@ const ROWS = [
   ],
   "call": "`dataQuery()`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-06.R1",
   "setup": null
  },
@@ -766,6 +1024,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
   "setup": null
  },
@@ -777,6 +1040,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-04.R5",
   "setup": null
  },
@@ -788,6 +1056,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-04.R5",
   "setup": null
  },
@@ -799,6 +1072,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
   "setup": null
  },
@@ -810,6 +1088,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-04.R5",
   "setup": null
  },
@@ -821,6 +1104,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R5",
   "setup": null
  },
@@ -832,6 +1120,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
   "setup": null
  },
@@ -843,6 +1136,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DATA-04.R6",
   "setup": null
  },
@@ -854,6 +1152,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DATA-04.R6",
   "setup": null
  },
@@ -865,6 +1168,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
   "setup": null
  },
@@ -876,6 +1184,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DATA-04.R6",
   "setup": null
  },
@@ -887,6 +1200,11 @@ const ROWS = [
   ],
   "call": "`fetchAllDataRows()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R6",
   "setup": null
  }

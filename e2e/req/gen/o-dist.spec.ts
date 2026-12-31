@@ -20,6 +20,9 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "named query not in the hook layer: dist_buckets",
   "setup": null
  },
@@ -31,6 +34,9 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-01.R1",
   "setup": null
  },
@@ -42,6 +48,9 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-01.R1",
   "setup": null
  },
@@ -53,6 +62,9 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "named query not in the hook layer: dist_buckets",
   "setup": null
  },
@@ -64,6 +76,9 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-01.R1",
   "setup": null
  },
@@ -75,6 +90,9 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-01.R1",
   "setup": null
  },
@@ -91,6 +109,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` for every selected lead; `pull_count` +1 each"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -103,6 +124,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-02.R1",
   "setup": null
  },
@@ -115,6 +139,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-02.R1",
   "setup": null
  },
@@ -131,6 +158,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` for every selected lead; `pull_count` +1 each"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -143,6 +173,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-02.R1",
   "setup": null
  },
@@ -155,6 +188,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R1",
   "setup": null
  },
@@ -166,6 +202,9 @@ const ROWS = [
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "setup": null
  },
@@ -177,6 +216,9 @@ const ROWS = [
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-02.R2",
   "setup": null
  },
@@ -188,6 +230,9 @@ const ROWS = [
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-02.R2",
   "setup": null
  },
@@ -199,6 +244,9 @@ const ROWS = [
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "setup": null
  },
@@ -210,6 +258,9 @@ const ROWS = [
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-02.R2",
   "setup": null
  },
@@ -221,6 +272,9 @@ const ROWS = [
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R2",
   "setup": null
  },
@@ -232,6 +286,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null
  },
@@ -243,6 +300,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-DIST-04.R1",
   "setup": null
  },
@@ -254,6 +314,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-DIST-04.R1",
   "setup": null
  },
@@ -265,6 +328,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null
  },
@@ -276,6 +342,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for O-DIST-04.R1",
   "setup": null
  },
@@ -287,6 +356,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-04.R1",
   "setup": null
  },
@@ -298,6 +370,11 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: seller_load",
   "setup": null
  },
@@ -309,6 +386,11 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-05.R1",
   "setup": null
  },
@@ -320,6 +402,11 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-05.R1",
   "setup": null
  },
@@ -331,6 +418,11 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: seller_load",
   "setup": null
  },
@@ -342,6 +434,11 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-05.R1",
   "setup": null
  },
@@ -353,6 +450,11 @@ const ROWS = [
   ],
   "call": "`drawDist()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1",
   "setup": null
  },
@@ -364,6 +466,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
   "setup": null
  },
@@ -375,6 +480,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-03.R4",
   "setup": null
  },
@@ -386,6 +494,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-03.R4",
   "setup": null
  },
@@ -397,6 +508,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
   "setup": null
  },
@@ -408,6 +522,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-03.R4",
   "setup": null
  },
@@ -419,6 +536,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4",
   "setup": null
  },
@@ -430,6 +550,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
   "setup": null
  },
@@ -441,6 +564,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-03.R5",
   "setup": null
  },
@@ -452,6 +578,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-03.R5",
   "setup": null
  },
@@ -463,6 +592,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
   "setup": null
  },
@@ -474,6 +606,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-03.R5",
   "setup": null
  },
@@ -485,6 +620,9 @@ const ROWS = [
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5",
   "setup": null
  },
@@ -497,6 +635,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
   "setup": null
  },
@@ -509,6 +652,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-03.R6",
   "setup": null
  },
@@ -521,6 +669,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-03.R6",
   "setup": null
  },
@@ -533,6 +686,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
   "setup": null
  },
@@ -545,6 +703,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-03.R6",
   "setup": null
  },
@@ -557,6 +720,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6",
   "setup": null
  },
@@ -569,6 +737,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
   "setup": null
  },
@@ -581,6 +754,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-DIST-03.R7",
   "setup": null
  },
@@ -593,6 +771,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-DIST-03.R7",
   "setup": null
  },
@@ -605,6 +788,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
   "setup": null
  },
@@ -617,6 +805,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-DIST-03.R7",
   "setup": null
  },
@@ -629,6 +822,11 @@ const ROWS = [
   ],
   "call": "`assign_lead`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7",
   "setup": null
  },
@@ -640,6 +838,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -651,6 +854,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -662,6 +870,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -673,6 +886,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -684,6 +902,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -695,6 +918,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -706,6 +934,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -717,6 +950,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -728,6 +966,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -739,6 +982,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -750,6 +998,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -761,6 +1014,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -772,6 +1030,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -783,6 +1046,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -794,6 +1062,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -805,6 +1078,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -816,6 +1094,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  },
@@ -827,6 +1110,11 @@ const ROWS = [
   ],
   "call": "`saveLoadCap()` then each of the four paths",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
   "setup": null
  }

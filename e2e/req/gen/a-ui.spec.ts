@@ -20,6 +20,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: panel_field_dupes",
   "setup": null
  },
@@ -31,6 +37,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-01.R1",
   "setup": null
  },
@@ -42,6 +54,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-01.R1",
   "setup": null
  },
@@ -53,6 +71,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: panel_field_dupes",
   "setup": null
  },
@@ -64,6 +88,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-01.R1",
   "setup": null
  },
@@ -75,6 +105,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-01.R1",
   "setup": null
  },
@@ -86,6 +122,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null
  },
@@ -97,6 +139,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-02.R1",
   "setup": null
  },
@@ -108,6 +156,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-02.R1",
   "setup": null
  },
@@ -119,6 +173,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null
  },
@@ -130,6 +190,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-02.R1",
   "setup": null
  },
@@ -141,6 +207,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-02.R1",
   "setup": null
  },
@@ -152,6 +224,12 @@ const ROWS = [
   ],
   "call": "`openPanel(i)` at 390x844",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
   "setup": null
  },
@@ -163,6 +241,12 @@ const ROWS = [
   ],
   "call": "`openPanel(i)` at 390x844",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-04.R1",
   "setup": null
  },
@@ -174,6 +258,12 @@ const ROWS = [
   ],
   "call": "`openPanel(i)` at 390x844",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-04.R1",
   "setup": null
  },
@@ -185,6 +275,12 @@ const ROWS = [
   ],
   "call": "`openPanel(i)` at 390x844",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
   "setup": null
  },
@@ -196,6 +292,12 @@ const ROWS = [
   ],
   "call": "`openPanel(i)` at 390x844",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-04.R1",
   "setup": null
  },
@@ -207,6 +309,12 @@ const ROWS = [
   ],
   "call": "`openPanel(i)` at 390x844",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-04.R1",
   "setup": null
  },
@@ -218,6 +326,12 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null
  },
@@ -229,6 +343,12 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-05.R1",
   "setup": null
  },
@@ -240,6 +360,12 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-05.R1",
   "setup": null
  },
@@ -251,6 +377,12 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null
  },
@@ -262,6 +394,12 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-05.R1",
   "setup": null
  },
@@ -273,6 +411,12 @@ const ROWS = [
   ],
   "call": "`drawMeetingBox(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-05.R1",
   "setup": null
  },
@@ -284,6 +428,12 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null
  },
@@ -295,6 +445,12 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-06.R1",
   "setup": null
  },
@@ -306,6 +462,12 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-06.R1",
   "setup": null
  },
@@ -317,6 +479,12 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null
  },
@@ -328,6 +496,12 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-06.R1",
   "setup": null
  },
@@ -339,6 +513,12 @@ const ROWS = [
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-06.R1",
   "setup": null
  },
@@ -350,6 +530,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with an empty state",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null
  },
@@ -361,6 +547,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with an empty state",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null
  },
@@ -372,6 +564,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with an empty state",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null
  },
@@ -383,6 +581,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with an empty state",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null
  },
@@ -394,6 +598,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with an empty state",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null
  },
@@ -405,6 +615,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with an empty state",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null
  },
@@ -421,6 +637,12 @@ const ROWS = [
     "expect": "visible"
    }
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": {
    "row": "with-chips"
@@ -434,6 +656,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-08.R1",
   "setup": {
    "row": "with-chips"
@@ -447,6 +675,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-08.R1",
   "setup": {
    "row": "with-chips"
@@ -465,6 +699,12 @@ const ROWS = [
     "expect": "visible"
    }
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": {
    "row": "with-chips"
@@ -478,6 +718,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-08.R1",
   "setup": {
    "row": "with-chips"
@@ -491,6 +737,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-08.R1",
   "setup": {
    "row": "with-chips"
@@ -504,6 +756,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: «جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
   "setup": null
  },
@@ -515,6 +773,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-03.R2",
   "setup": null
  },
@@ -526,6 +790,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-03.R2",
   "setup": null
  },
@@ -537,6 +807,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: «جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
   "setup": null
  },
@@ -548,6 +824,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-03.R2",
   "setup": null
  },
@@ -559,6 +841,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R2",
   "setup": null
  },
@@ -570,6 +858,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A self-added lead outside a batch still offers the picker.",
   "setup": null
  },
@@ -581,6 +875,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for A-UI-03.R3",
   "setup": null
  },
@@ -592,6 +892,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for A-UI-03.R3",
   "setup": null
  },
@@ -603,6 +909,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A self-added lead outside a batch still offers the picker.",
   "setup": null
  },
@@ -614,6 +926,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for A-UI-03.R3",
   "setup": null
  },
@@ -625,6 +943,12 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R3",
   "setup": null
  }

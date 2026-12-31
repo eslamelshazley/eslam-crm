@@ -23,6 +23,11 @@ const ROWS = [
    "table": "broadcast_recipients",
    "column": "user_id"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -37,6 +42,11 @@ const ROWS = [
    "table": "broadcast_recipients",
    "column": "user_id"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-BCAST-01.R2",
   "setup": null
  },
@@ -51,6 +61,11 @@ const ROWS = [
    "table": "broadcast_recipients",
    "column": "user_id"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-BCAST-01.R2",
   "setup": null
  },
@@ -65,6 +80,11 @@ const ROWS = [
    "table": "broadcast_recipients",
    "column": "user_id"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -79,6 +99,11 @@ const ROWS = [
    "table": "broadcast_recipients",
    "column": "user_id"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-BCAST-01.R2",
   "setup": null
  },
@@ -93,6 +118,11 @@ const ROWS = [
    "table": "broadcast_recipients",
    "column": "user_id"
   },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R2",
   "setup": null
  },
@@ -104,6 +134,11 @@ const ROWS = [
   ],
   "call": "`drawBroadcasts()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
   "setup": null
  },
@@ -115,6 +150,11 @@ const ROWS = [
   ],
   "call": "`drawBroadcasts()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
   "setup": null
  },
@@ -126,6 +166,11 @@ const ROWS = [
   ],
   "call": "`drawBroadcasts()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
   "setup": null
  },
@@ -137,6 +182,11 @@ const ROWS = [
   ],
   "call": "`drawBroadcasts()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
   "setup": null
  },
@@ -148,6 +198,11 @@ const ROWS = [
   ],
   "call": "`drawBroadcasts()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
   "setup": null
  },
@@ -159,6 +214,11 @@ const ROWS = [
   ],
   "call": "`drawBroadcasts()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
   "setup": null
  },
@@ -170,6 +230,12 @@ const ROWS = [
   ],
   "call": "`markBcastBadge()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
   "setup": null
  },
@@ -181,6 +247,12 @@ const ROWS = [
   ],
   "call": "`markBcastBadge()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
   "setup": null
  },
@@ -192,6 +264,12 @@ const ROWS = [
   ],
   "call": "`markBcastBadge()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
   "setup": null
  },
@@ -203,6 +281,12 @@ const ROWS = [
   ],
   "call": "`markBcastBadge()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
   "setup": null
  },
@@ -214,6 +298,12 @@ const ROWS = [
   ],
   "call": "`markBcastBadge()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
   "setup": null
  },
@@ -225,6 +315,12 @@ const ROWS = [
   ],
   "call": "`markBcastBadge()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
   "setup": null
  },
@@ -237,6 +333,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -249,6 +350,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -261,6 +367,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -273,6 +384,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -285,6 +401,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -297,6 +418,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -309,6 +435,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -321,6 +452,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -333,6 +469,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -345,6 +486,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -357,6 +503,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  },
@@ -369,6 +520,11 @@ const ROWS = [
   ],
   "call": "`sendBroadcast()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
   "setup": null
  }

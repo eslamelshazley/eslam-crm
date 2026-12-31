@@ -21,6 +21,12 @@ const ROWS = [
   ],
   "call": "`roiCalc()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: roi",
   "setup": null
  },
@@ -33,6 +39,12 @@ const ROWS = [
   ],
   "call": "`roiCalc()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-TOOLS-01.R1",
   "setup": null
  },
@@ -45,6 +57,12 @@ const ROWS = [
   ],
   "call": "`roiCalc()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-TOOLS-01.R1",
   "setup": null
  },
@@ -57,6 +75,12 @@ const ROWS = [
   ],
   "call": "`roiCalc()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: roi",
   "setup": null
  },
@@ -69,6 +93,12 @@ const ROWS = [
   ],
   "call": "`roiCalc()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-TOOLS-01.R1",
   "setup": null
  },
@@ -81,6 +111,12 @@ const ROWS = [
   ],
   "call": "`roiCalc()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R1",
   "setup": null
  },
@@ -92,6 +128,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null
  },
@@ -103,6 +145,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-TOOLS-01.R3",
   "setup": null
  },
@@ -114,6 +162,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-TOOLS-01.R3",
   "setup": null
  },
@@ -125,6 +179,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null
  },
@@ -136,6 +196,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-TOOLS-01.R3",
   "setup": null
  },
@@ -147,6 +213,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R3",
   "setup": null
  },
@@ -158,6 +230,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null
  },
@@ -169,6 +247,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-TOOLS-01.R4",
   "setup": null
  },
@@ -180,6 +264,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-TOOLS-01.R4",
   "setup": null
  },
@@ -191,6 +281,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null
  },
@@ -202,6 +298,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-TOOLS-01.R4",
   "setup": null
  },
@@ -213,6 +315,12 @@ const ROWS = [
   ],
   "call": "`roiSave()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R4",
   "setup": null
  }

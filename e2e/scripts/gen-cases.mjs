@@ -84,6 +84,9 @@ for (const [i, r] of hooks.entries()) {
 const reqSet = readJson(reqFile, 'requirements-atomic.json');
 if (!Array.isArray(reqSet.requirements) || !reqSet.requirements.length) die('requirements-atomic.json holds no requirements');
 const surviving = new Set(reqSet.requirements.map((r) => r.id));
+/* who a row is read by. The runner signs the case in as that kind of account, because a row
+   read by a team lead cannot be proved on the owner's screen and the other way round. */
+const ROLES = new Map(reqSet.requirements.map((r) => [r.id, Array.isArray(r.roles) ? r.roles : []]));
 const retired = new Set((reqSet.retired || []).map((r) => (typeof r === 'string' ? r : r.id)));
 
 const alias = fs.existsSync(aliasFile) ? JSON.parse(fs.readFileSync(aliasFile, 'utf8')) : {};
@@ -256,6 +259,7 @@ for (const row of hooks) {
       hook: sels,
       call: row.call,
       rb: skip ? (row.rb && row.rb.table ? row.rb : null) : rb,
+      roles: ROLES.get(row.code) || [],
       skip,
       setup: row.setup || null,
     };

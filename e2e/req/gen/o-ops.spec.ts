@@ -20,6 +20,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('restore_test')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: a quarterly restore record exists for the database, both buckets, the rules and the roles",
   "setup": null
  },
@@ -31,6 +34,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('restore_test')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-01.R2",
   "setup": null
  },
@@ -42,6 +48,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('restore_test')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-01.R2",
   "setup": null
  },
@@ -53,6 +62,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('restore_test')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: a quarterly restore record exists for the database, both buckets, the rules and the roles",
   "setup": null
  },
@@ -64,6 +76,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('restore_test')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-01.R2",
   "setup": null
  },
@@ -75,6 +90,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('restore_test')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R2",
   "setup": null
  },
@@ -86,6 +104,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('dump_age')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: a dump exists that is older than the plan's window, within a month",
   "setup": null
  },
@@ -97,6 +118,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('dump_age')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-01.R3",
   "setup": null
  },
@@ -108,6 +132,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('dump_age')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-01.R3",
   "setup": null
  },
@@ -119,6 +146,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('dump_age')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: a dump exists that is older than the plan's window, within a month",
   "setup": null
  },
@@ -130,6 +160,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('dump_age')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-01.R3",
   "setup": null
  },
@@ -141,6 +174,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('dump_age')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R3",
   "setup": null
  },
@@ -152,6 +188,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('bucket_export')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null
  },
@@ -163,6 +202,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('bucket_export')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null
  },
@@ -174,6 +216,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('bucket_export')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null
  },
@@ -185,6 +230,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('bucket_export')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null
  },
@@ -196,6 +244,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('bucket_export')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null
  },
@@ -207,6 +258,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('bucket_export')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null
  },
@@ -218,6 +272,10 @@ const ROWS = [
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
   "setup": null
  },
@@ -229,6 +287,10 @@ const ROWS = [
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-02.R1",
   "setup": null
  },
@@ -240,6 +302,10 @@ const ROWS = [
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-02.R1",
   "setup": null
  },
@@ -251,6 +317,10 @@ const ROWS = [
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
   "setup": null
  },
@@ -262,6 +332,10 @@ const ROWS = [
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-02.R1",
   "setup": null
  },
@@ -273,6 +347,10 @@ const ROWS = [
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1",
   "setup": null
  },
@@ -284,6 +362,10 @@ const ROWS = [
   ],
   "call": "the same faults at three severities",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
   "setup": null
  },
@@ -295,6 +377,10 @@ const ROWS = [
   ],
   "call": "the same faults at three severities",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-02.R2",
   "setup": null
  },
@@ -306,6 +392,10 @@ const ROWS = [
   ],
   "call": "the same faults at three severities",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-02.R2",
   "setup": null
  },
@@ -317,6 +407,10 @@ const ROWS = [
   ],
   "call": "the same faults at three severities",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
   "setup": null
  },
@@ -328,6 +422,10 @@ const ROWS = [
   ],
   "call": "the same faults at three severities",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-02.R2",
   "setup": null
  },
@@ -339,6 +437,10 @@ const ROWS = [
   ],
   "call": "the same faults at three severities",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2",
   "setup": null
  },
@@ -352,6 +454,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
@@ -365,6 +470,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
@@ -378,6 +486,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
@@ -391,6 +502,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
@@ -404,6 +518,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
@@ -417,6 +534,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null
  },
@@ -428,6 +548,10 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null
  },
@@ -439,6 +563,10 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-04.R1",
   "setup": null
  },
@@ -450,6 +578,10 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-04.R1",
   "setup": null
  },
@@ -461,6 +593,10 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null
  },
@@ -472,6 +608,10 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-04.R1",
   "setup": null
  },
@@ -483,6 +623,10 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1",
   "setup": null
  },
@@ -494,6 +638,12 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null
  },
@@ -505,6 +655,12 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-04.R2",
   "setup": null
  },
@@ -516,6 +672,12 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-04.R2",
   "setup": null
  },
@@ -527,6 +689,12 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null
  },
@@ -538,6 +706,12 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-04.R2",
   "setup": null
  },
@@ -549,6 +723,12 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R2",
   "setup": null
  },
@@ -560,6 +740,10 @@ const ROWS = [
   ],
   "call": "`deleteCustomer(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=data-delete]",
   "setup": null
  },
@@ -571,6 +755,10 @@ const ROWS = [
   ],
   "call": "`deleteCustomer(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=data-delete]",
   "setup": null
  },
@@ -582,6 +770,10 @@ const ROWS = [
   ],
   "call": "`deleteCustomer(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=data-delete]",
   "setup": null
  },
@@ -593,6 +785,10 @@ const ROWS = [
   ],
   "call": "`deleteCustomer(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=data-delete]",
   "setup": null
  },
@@ -604,6 +800,10 @@ const ROWS = [
   ],
   "call": "`deleteCustomer(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=data-delete]",
   "setup": null
  },
@@ -615,6 +815,10 @@ const ROWS = [
   ],
   "call": "`deleteCustomer(lead)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=data-delete]",
   "setup": null
  },
@@ -626,6 +830,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "setup": null
  },
@@ -637,6 +844,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-01.R5",
   "setup": null
  },
@@ -648,6 +858,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-01.R5",
   "setup": null
  },
@@ -659,6 +872,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "setup": null
  },
@@ -670,6 +886,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-01.R5",
   "setup": null
  },
@@ -681,6 +900,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R5",
   "setup": null
  },
@@ -692,6 +914,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
   "setup": null
  },
@@ -703,6 +928,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-OPS-01.R6",
   "setup": null
  },
@@ -714,6 +942,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-OPS-01.R6",
   "setup": null
  },
@@ -725,6 +956,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
   "setup": null
  },
@@ -736,6 +970,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-OPS-01.R6",
   "setup": null
  },
@@ -747,6 +984,9 @@ const ROWS = [
   ],
   "call": "`test_scalar('backup_policy')`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R6",
   "setup": null
  }

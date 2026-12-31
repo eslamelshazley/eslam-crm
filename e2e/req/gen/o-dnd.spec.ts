@@ -20,6 +20,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null
  },
@@ -31,6 +35,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook names no boundary value for O-DND-01.R2",
   "setup": null
  },
@@ -42,6 +50,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook names no refusal path for O-DND-01.R2",
   "setup": null
  },
@@ -53,6 +65,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null
  },
@@ -64,6 +80,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook names no second role for O-DND-01.R2",
   "setup": null
  },
@@ -75,6 +95,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DND-01.R2",
   "setup": null
  },
@@ -87,6 +111,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -99,6 +127,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -111,6 +143,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -123,6 +159,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -135,6 +175,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -147,6 +191,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -159,6 +207,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -171,6 +223,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -183,6 +239,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -195,6 +255,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -207,6 +271,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
@@ -219,6 +287,10 @@ const ROWS = [
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  }

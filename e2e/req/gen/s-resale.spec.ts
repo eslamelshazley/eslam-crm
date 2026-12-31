@@ -20,6 +20,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-row]",
   "setup": null
  },
@@ -31,6 +36,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-row]",
   "setup": null
  },
@@ -42,6 +52,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-row]",
   "setup": null
  },
@@ -53,6 +68,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-row]",
   "setup": null
  },
@@ -64,6 +84,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-row]",
   "setup": null
  },
@@ -75,6 +100,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-row]",
   "setup": null
  },
@@ -86,6 +116,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad({status})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
   "setup": null
  },
@@ -97,6 +132,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad({status})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
   "setup": null
  },
@@ -108,6 +148,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad({status})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
   "setup": null
  },
@@ -119,6 +164,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad({status})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
   "setup": null
  },
@@ -130,6 +180,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad({status})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
   "setup": null
  },
@@ -141,6 +196,11 @@ const ROWS = [
   ],
   "call": "`resaleLoad({status})`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
   "setup": null
  },
@@ -152,6 +212,11 @@ const ROWS = [
   ],
   "call": "`uploadResalePhotos()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
   "setup": null
  },
@@ -163,6 +228,11 @@ const ROWS = [
   ],
   "call": "`uploadResalePhotos()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
   "setup": null
  },
@@ -174,6 +244,11 @@ const ROWS = [
   ],
   "call": "`uploadResalePhotos()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
   "setup": null
  },
@@ -185,6 +260,11 @@ const ROWS = [
   ],
   "call": "`uploadResalePhotos()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
   "setup": null
  },
@@ -196,6 +276,11 @@ const ROWS = [
   ],
   "call": "`uploadResalePhotos()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
   "setup": null
  },
@@ -207,6 +292,11 @@ const ROWS = [
   ],
   "call": "`uploadResalePhotos()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
   "setup": null
  },
@@ -218,6 +308,12 @@ const ROWS = [
   ],
   "call": "`test_seed('two_units_concurrent')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -229,6 +325,12 @@ const ROWS = [
   ],
   "call": "`test_seed('two_units_concurrent')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -240,6 +342,12 @@ const ROWS = [
   ],
   "call": "`test_seed('two_units_concurrent')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -251,6 +359,12 @@ const ROWS = [
   ],
   "call": "`test_seed('two_units_concurrent')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -262,6 +376,12 @@ const ROWS = [
   ],
   "call": "`test_seed('two_units_concurrent')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -273,6 +393,12 @@ const ROWS = [
   ],
   "call": "`test_seed('two_units_concurrent')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -284,6 +410,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead(lead)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
   "setup": null
  },
@@ -295,6 +427,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead(lead)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-RESALE-03.R1",
   "setup": null
  },
@@ -306,6 +444,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead(lead)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-RESALE-03.R1",
   "setup": null
  },
@@ -317,6 +461,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead(lead)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
   "setup": null
  },
@@ -328,6 +478,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead(lead)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-RESALE-03.R1",
   "setup": null
  },
@@ -339,6 +495,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead(lead)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-03.R1",
   "setup": null
  },
@@ -350,6 +512,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null
  },
@@ -361,6 +529,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null
  },
@@ -372,6 +546,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null
  },
@@ -383,6 +563,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null
  },
@@ -394,6 +580,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null
  },
@@ -405,6 +597,12 @@ const ROWS = [
   ],
   "call": "`decideRequest(id)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null
  },
@@ -416,6 +614,11 @@ const ROWS = [
   ],
   "call": "`setUnitStatus(id,status)`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-status]",
   "setup": null
  },
@@ -427,6 +630,11 @@ const ROWS = [
   ],
   "call": "`setUnitStatus(id,status)`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-status]",
   "setup": null
  },
@@ -438,6 +646,11 @@ const ROWS = [
   ],
   "call": "`setUnitStatus(id,status)`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-status]",
   "setup": null
  },
@@ -449,6 +662,11 @@ const ROWS = [
   ],
   "call": "`setUnitStatus(id,status)`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-status]",
   "setup": null
  },
@@ -460,6 +678,11 @@ const ROWS = [
   ],
   "call": "`setUnitStatus(id,status)`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-status]",
   "setup": null
  },
@@ -471,6 +694,11 @@ const ROWS = [
   ],
   "call": "`setUnitStatus(id,status)`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-status]",
   "setup": null
  },
@@ -482,6 +710,11 @@ const ROWS = [
   ],
   "call": "`saveUnit()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
   "setup": null
  },
@@ -493,6 +726,11 @@ const ROWS = [
   ],
   "call": "`saveUnit()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
   "setup": null
  },
@@ -504,6 +742,11 @@ const ROWS = [
   ],
   "call": "`saveUnit()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
   "setup": null
  },
@@ -515,6 +758,11 @@ const ROWS = [
   ],
   "call": "`saveUnit()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
   "setup": null
  },
@@ -526,6 +774,11 @@ const ROWS = [
   ],
   "call": "`saveUnit()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
   "setup": null
  },
@@ -537,6 +790,11 @@ const ROWS = [
   ],
   "call": "`saveUnit()`",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
   "setup": null
  },
@@ -548,6 +806,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -559,6 +823,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -570,6 +840,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -581,6 +857,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -592,6 +874,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -603,6 +891,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -614,6 +908,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -625,6 +925,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -636,6 +942,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -647,6 +959,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -658,6 +976,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  },
@@ -669,6 +993,12 @@ const ROWS = [
   ],
   "call": "`openResaleForLead()` and the manager form",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=unit-save]",
   "setup": null
  }

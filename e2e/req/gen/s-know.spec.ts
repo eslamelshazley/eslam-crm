@@ -27,6 +27,12 @@ const ROWS = [
    ],
    "raw": "pins equal `test_rows('map_points')`; the list shows the same nodes"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -39,6 +45,12 @@ const ROWS = [
   ],
   "call": "`drawKmap()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-KNOW-01.R1",
   "setup": null
  },
@@ -51,6 +63,12 @@ const ROWS = [
   ],
   "call": "`drawKmap()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-KNOW-01.R1",
   "setup": null
  },
@@ -69,6 +87,12 @@ const ROWS = [
    ],
    "raw": "pins equal `test_rows('map_points')`; the list shows the same nodes"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -81,6 +105,12 @@ const ROWS = [
   ],
   "call": "`drawKmap()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-KNOW-01.R1",
   "setup": null
  },
@@ -93,6 +123,12 @@ const ROWS = [
   ],
   "call": "`drawKmap()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-01.R1",
   "setup": null
  },
@@ -104,6 +140,12 @@ const ROWS = [
   ],
   "call": "`drawKmap(node)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the map centre equals that point's lat and lng",
   "setup": null
  },
@@ -115,6 +157,12 @@ const ROWS = [
   ],
   "call": "`drawKmap(node)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-KNOW-01.R2",
   "setup": null
  },
@@ -126,6 +174,12 @@ const ROWS = [
   ],
   "call": "`drawKmap(node)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-KNOW-01.R2",
   "setup": null
  },
@@ -137,6 +191,12 @@ const ROWS = [
   ],
   "call": "`drawKmap(node)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the map centre equals that point's lat and lng",
   "setup": null
  },
@@ -148,6 +208,12 @@ const ROWS = [
   ],
   "call": "`drawKmap(node)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-KNOW-01.R2",
   "setup": null
  },
@@ -159,6 +225,12 @@ const ROWS = [
   ],
   "call": "`drawKmap(node)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-01.R2",
   "setup": null
  },
@@ -174,6 +246,12 @@ const ROWS = [
    "column": "node_key",
    "raw": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -185,6 +263,12 @@ const ROWS = [
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-KNOW-02.R1",
   "setup": null
  },
@@ -196,6 +280,12 @@ const ROWS = [
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-KNOW-02.R1",
   "setup": null
  },
@@ -211,6 +301,12 @@ const ROWS = [
    "column": "node_key",
    "raw": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -222,6 +318,12 @@ const ROWS = [
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-KNOW-02.R1",
   "setup": null
  },
@@ -233,6 +335,12 @@ const ROWS = [
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-02.R1",
   "setup": null
  },
@@ -244,6 +352,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The point appears after saving.",
   "setup": null
  },
@@ -255,6 +368,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-KNOW-03.R2",
   "setup": null
  },
@@ -266,6 +384,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-KNOW-03.R2",
   "setup": null
  },
@@ -277,6 +400,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The point appears after saving.",
   "setup": null
  },
@@ -288,6 +416,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-KNOW-03.R2",
   "setup": null
  },
@@ -299,6 +432,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-03.R2",
   "setup": null
  },
@@ -310,6 +448,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused.",
   "setup": null
  },
@@ -321,6 +464,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-KNOW-03.R3",
   "setup": null
  },
@@ -332,6 +480,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-KNOW-03.R3",
   "setup": null
  },
@@ -343,6 +496,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused.",
   "setup": null
  },
@@ -354,6 +512,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-KNOW-03.R3",
   "setup": null
  },
@@ -365,6 +528,11 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": null,
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-03.R3",
   "setup": null
  }

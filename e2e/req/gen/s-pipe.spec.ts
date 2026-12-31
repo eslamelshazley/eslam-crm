@@ -20,6 +20,9 @@ const ROWS = [
   ],
   "call": "`pull_batch` forced to fail by `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `batches` count unchanged; list unchanged; `#toast` text",
   "setup": null
  },
@@ -31,6 +34,9 @@ const ROWS = [
   ],
   "call": "`pull_batch` forced to fail by `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-01.R2",
   "setup": null
  },
@@ -42,6 +48,9 @@ const ROWS = [
   ],
   "call": "`pull_batch` forced to fail by `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-01.R2",
   "setup": null
  },
@@ -53,6 +62,9 @@ const ROWS = [
   ],
   "call": "`pull_batch` forced to fail by `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `batches` count unchanged; list unchanged; `#toast` text",
   "setup": null
  },
@@ -64,6 +76,9 @@ const ROWS = [
   ],
   "call": "`pull_batch` forced to fail by `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-01.R2",
   "setup": null
  },
@@ -75,6 +90,9 @@ const ROWS = [
   ],
   "call": "`pull_batch` forced to fail by `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R2",
   "setup": null
  },
@@ -86,6 +104,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `batch_leads` count 4, not a refusal",
   "setup": null
  },
@@ -97,6 +118,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-01.R3",
   "setup": null
  },
@@ -108,6 +132,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-01.R3",
   "setup": null
  },
@@ -119,6 +146,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `batch_leads` count 4, not a refusal",
   "setup": null
  },
@@ -130,6 +160,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-01.R3",
   "setup": null
  },
@@ -141,6 +174,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R3",
   "setup": null
  },
@@ -152,6 +188,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `batches` count still 1; toast names closing first",
   "setup": null
  },
@@ -163,6 +202,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-01.R4",
   "setup": null
  },
@@ -174,6 +216,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-01.R4",
   "setup": null
  },
@@ -185,6 +230,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `batches` count still 1; toast names closing first",
   "setup": null
  },
@@ -196,6 +244,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-01.R4",
   "setup": null
  },
@@ -207,6 +258,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R4",
   "setup": null
  },
@@ -220,6 +274,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `#batch-count` equals `batch_leads` open count; `#close` visible",
   "setup": null
  },
@@ -233,6 +290,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-02.R1",
   "setup": null
  },
@@ -246,6 +306,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-02.R1",
   "setup": null
  },
@@ -259,6 +322,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `#batch-count` equals `batch_leads` open count; `#close` visible",
   "setup": null
  },
@@ -272,6 +338,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-02.R1",
   "setup": null
  },
@@ -285,6 +354,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-02.R1",
   "setup": null
  },
@@ -301,6 +373,9 @@ const ROWS = [
    "column": "status",
    "raw": "`batches.status` closed; `localStorage['batch:<uid>']` absent"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -313,6 +388,9 @@ const ROWS = [
   ],
   "call": "`closeBatch()` → `close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-03.R1",
   "setup": null
  },
@@ -325,6 +403,9 @@ const ROWS = [
   ],
   "call": "`closeBatch()` → `close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-03.R1",
   "setup": null
  },
@@ -341,6 +422,9 @@ const ROWS = [
    "column": "status",
    "raw": "`batches.status` closed; `localStorage['batch:<uid>']` absent"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -353,6 +437,9 @@ const ROWS = [
   ],
   "call": "`closeBatch()` → `close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-03.R1",
   "setup": null
  },
@@ -365,6 +452,9 @@ const ROWS = [
   ],
   "call": "`closeBatch()` → `close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-03.R1",
   "setup": null
  },
@@ -380,6 +470,9 @@ const ROWS = [
    "column": "status",
    "raw": "`batches.status` still open; `batch_leads.closed_at` unchanged"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -391,6 +484,9 @@ const ROWS = [
   ],
   "call": "`close_batch` with `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-03.R3",
   "setup": null
  },
@@ -402,6 +498,9 @@ const ROWS = [
   ],
   "call": "`close_batch` with `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-03.R3",
   "setup": null
  },
@@ -417,6 +516,9 @@ const ROWS = [
    "column": "status",
    "raw": "`batches.status` still open; `batch_leads.closed_at` unchanged"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -428,6 +530,9 @@ const ROWS = [
   ],
   "call": "`close_batch` with `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-03.R3",
   "setup": null
  },
@@ -439,6 +544,9 @@ const ROWS = [
   ],
   "call": "`close_batch` with `test_fail_next`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-03.R3",
   "setup": null
  },
@@ -457,6 +565,9 @@ const ROWS = [
    ],
    "raw": "the two labels equal `test_scalar('batch_count')` and `test_scalar('owned_count')`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -469,6 +580,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-04.R2",
   "setup": null
  },
@@ -481,6 +595,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-04.R2",
   "setup": null
  },
@@ -499,6 +616,9 @@ const ROWS = [
    ],
    "raw": "the two labels equal `test_scalar('batch_count')` and `test_scalar('owned_count')`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -511,6 +631,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-04.R2",
   "setup": null
  },
@@ -523,6 +646,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-04.R2",
   "setup": null
  },
@@ -538,6 +664,9 @@ const ROWS = [
    "column": "is_dnc",
    "raw": "`leads.is_dnc` and `leads.dnc_reason` match the chip"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -549,6 +678,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-05.R1",
   "setup": null
  },
@@ -560,6 +692,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-05.R1",
   "setup": null
  },
@@ -575,6 +710,9 @@ const ROWS = [
    "column": "is_dnc",
    "raw": "`leads.is_dnc` and `leads.dnc_reason` match the chip"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -586,6 +724,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-05.R1",
   "setup": null
  },
@@ -597,6 +738,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-05.R1",
   "setup": null
  },
@@ -612,6 +756,9 @@ const ROWS = [
    "column": "sent_at",
    "raw": "chip state follows `lead_cil.sent_at` null or set"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -623,6 +770,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-05.R2",
   "setup": null
  },
@@ -634,6 +784,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-05.R2",
   "setup": null
  },
@@ -649,6 +802,9 @@ const ROWS = [
    "column": "sent_at",
    "raw": "chip state follows `lead_cil.sent_at` null or set"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -660,6 +816,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-05.R2",
   "setup": null
  },
@@ -671,6 +830,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-05.R2",
   "setup": null
  },
@@ -686,6 +848,9 @@ const ROWS = [
    "column": "attempt_count",
    "raw": "`leads.attempt_count`, `last_attempt_at`, `pull_count` in the row text"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -697,6 +862,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-05.R3",
   "setup": null
  },
@@ -708,6 +876,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-05.R3",
   "setup": null
  },
@@ -723,6 +894,9 @@ const ROWS = [
    "column": "attempt_count",
    "raw": "`leads.attempt_count`, `last_attempt_at`, `pull_count` in the row text"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -734,6 +908,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-05.R3",
   "setup": null
  },
@@ -745,6 +922,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-05.R3",
   "setup": null
  },
@@ -760,6 +940,9 @@ const ROWS = [
    "column": "attempt_count",
    "raw": "`leads.attempt_count` equals the new value after the load, and the row does not stream"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -771,6 +954,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')` after another seller's save",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-05.R4",
   "setup": null
  },
@@ -782,6 +968,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')` after another seller's save",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-05.R4",
   "setup": null
  },
@@ -797,6 +986,9 @@ const ROWS = [
    "column": "attempt_count",
    "raw": "`leads.attempt_count` equals the new value after the load, and the row does not stream"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -808,6 +1000,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')` after another seller's save",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-05.R4",
   "setup": null
  },
@@ -819,6 +1014,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')` after another seller's save",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-05.R4",
   "setup": null
  },
@@ -830,6 +1028,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `attempts` row outcome `no_answer`; `[data-testid=toast-undo]` within 8s voids it",
   "setup": null
  },
@@ -841,6 +1042,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-06.R1",
   "setup": null
  },
@@ -852,6 +1056,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-06.R1",
   "setup": null
  },
@@ -863,6 +1070,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `attempts` row outcome `no_answer`; `[data-testid=toast-undo]` within 8s voids it",
   "setup": null
  },
@@ -874,6 +1084,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-06.R1",
   "setup": null
  },
@@ -885,6 +1098,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-06.R1",
   "setup": null
  },
@@ -896,6 +1112,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `attempts` count 1 for that batch; second tick refused with a message",
   "setup": null
  },
@@ -907,6 +1126,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-06.R2",
   "setup": null
  },
@@ -918,6 +1140,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-06.R2",
   "setup": null
  },
@@ -929,6 +1154,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: `attempts` count 1 for that batch; second tick refused with a message",
   "setup": null
  },
@@ -940,6 +1168,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-06.R2",
   "setup": null
  },
@@ -951,6 +1182,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-06.R2",
   "setup": null
  },
@@ -962,6 +1196,9 @@ const ROWS = [
   ],
   "call": "`void_attempt`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "hook not in the build: [data-testid=toast-undo]",
   "setup": null
  },
@@ -973,6 +1210,9 @@ const ROWS = [
   ],
   "call": "`void_attempt`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "hook not in the build: [data-testid=toast-undo]",
   "setup": null
  },
@@ -984,6 +1224,9 @@ const ROWS = [
   ],
   "call": "`void_attempt`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "hook not in the build: [data-testid=toast-undo]",
   "setup": null
  },
@@ -995,6 +1238,9 @@ const ROWS = [
   ],
   "call": "`void_attempt`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "hook not in the build: [data-testid=toast-undo]",
   "setup": null
  },
@@ -1006,6 +1252,9 @@ const ROWS = [
   ],
   "call": "`void_attempt`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "hook not in the build: [data-testid=toast-undo]",
   "setup": null
  },
@@ -1017,6 +1266,9 @@ const ROWS = [
   ],
   "call": "`void_attempt`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "hook not in the build: [data-testid=toast-undo]",
   "setup": null
  },
@@ -1028,6 +1280,9 @@ const ROWS = [
   ],
   "call": "`filterList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "named query not in the hook layer: list_filter",
   "setup": null
  },
@@ -1039,6 +1294,9 @@ const ROWS = [
   ],
   "call": "`filterList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-07.R1",
   "setup": null
  },
@@ -1050,6 +1308,9 @@ const ROWS = [
   ],
   "call": "`filterList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-07.R1",
   "setup": null
  },
@@ -1061,6 +1322,9 @@ const ROWS = [
   ],
   "call": "`filterList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "named query not in the hook layer: list_filter",
   "setup": null
  },
@@ -1072,6 +1336,9 @@ const ROWS = [
   ],
   "call": "`filterList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-07.R1",
   "setup": null
  },
@@ -1083,6 +1350,9 @@ const ROWS = [
   ],
   "call": "`filterList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-07.R1",
   "setup": null
  },
@@ -1100,6 +1370,9 @@ const ROWS = [
    ],
    "raw": "rendered ids equal `test_scalar('leads_by_campaign_label')`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1111,6 +1384,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('campaign')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-09.R1",
   "setup": null
  },
@@ -1122,6 +1398,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('campaign')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-09.R1",
   "setup": null
  },
@@ -1139,6 +1418,9 @@ const ROWS = [
    ],
    "raw": "rendered ids equal `test_scalar('leads_by_campaign_label')`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1150,6 +1432,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('campaign')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-09.R1",
   "setup": null
  },
@@ -1161,6 +1446,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('campaign')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-09.R1",
   "setup": null
  },
@@ -1178,6 +1466,9 @@ const ROWS = [
    ],
    "raw": "rendered ids equal `test_scalar('leads_future_owned')`; no error card"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1189,6 +1480,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('future')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-10.R1",
   "setup": null
  },
@@ -1200,6 +1494,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('future')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-10.R1",
   "setup": null
  },
@@ -1217,6 +1514,9 @@ const ROWS = [
    ],
    "raw": "rendered ids equal `test_scalar('leads_future_owned')`; no error card"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1228,6 +1528,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('future')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-10.R1",
   "setup": null
  },
@@ -1239,6 +1542,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('future')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-10.R1",
   "setup": null
  },
@@ -1255,6 +1561,9 @@ const ROWS = [
    "column": "future_note",
    "raw": "`leads.future_note` after reload"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1267,6 +1576,9 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-10.R2",
   "setup": null
  },
@@ -1279,6 +1591,9 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-10.R2",
   "setup": null
  },
@@ -1295,6 +1610,9 @@ const ROWS = [
    "column": "future_note",
    "raw": "`leads.future_note` after reload"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1307,6 +1625,9 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-10.R2",
   "setup": null
  },
@@ -1319,6 +1640,9 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-10.R2",
   "setup": null
  },
@@ -1336,6 +1660,9 @@ const ROWS = [
    ],
    "raw": "order equals `test_scalar('follow_order')`: most overdue first, then callback"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1347,6 +1674,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-11.R1",
   "setup": null
  },
@@ -1358,6 +1688,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-11.R1",
   "setup": null
  },
@@ -1375,6 +1708,9 @@ const ROWS = [
    ],
    "raw": "order equals `test_scalar('follow_order')`: most overdue first, then callback"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1386,6 +1722,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-11.R1",
   "setup": null
  },
@@ -1397,6 +1736,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-11.R1",
   "setup": null
  },
@@ -1413,6 +1755,9 @@ const ROWS = [
     "expect": "visible"
    }
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1424,6 +1769,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')` with none",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-11.R2",
   "setup": null
  },
@@ -1435,6 +1783,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')` with none",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-11.R2",
   "setup": null
  },
@@ -1451,6 +1802,9 @@ const ROWS = [
     "expect": "visible"
    }
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1462,6 +1816,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')` with none",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-11.R2",
   "setup": null
  },
@@ -1473,6 +1830,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('follow')` with none",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-11.R2",
   "setup": null
  },
@@ -1490,6 +1850,9 @@ const ROWS = [
    ],
    "raw": "three figures equal `test_scalar('follow_counts')`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1501,6 +1864,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-11.R3",
   "setup": null
  },
@@ -1512,6 +1878,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-11.R3",
   "setup": null
  },
@@ -1529,6 +1898,9 @@ const ROWS = [
    ],
    "raw": "three figures equal `test_scalar('follow_counts')`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1540,6 +1912,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-11.R3",
   "setup": null
  },
@@ -1551,6 +1926,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-11.R3",
   "setup": null
  },
@@ -1568,6 +1946,9 @@ const ROWS = [
    ],
    "raw": "ids equal `test_scalar('meeting_leads')`, ordered by `meetings.scheduled_at`, nulls last"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1579,6 +1960,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('meet')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-12.R1",
   "setup": null
  },
@@ -1590,6 +1974,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('meet')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-12.R1",
   "setup": null
  },
@@ -1607,6 +1994,9 @@ const ROWS = [
    ],
    "raw": "ids equal `test_scalar('meeting_leads')`, ordered by `meetings.scheduled_at`, nulls last"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1618,6 +2008,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('meet')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-12.R1",
   "setup": null
  },
@@ -1629,6 +2022,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('meet')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-12.R1",
   "setup": null
  },
@@ -1646,6 +2042,9 @@ const ROWS = [
    ],
    "raw": "ids equal `test_rows('meetings',{held:true})`, newest first, one row per lead"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1657,6 +2056,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('done')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-13.R1",
   "setup": null
  },
@@ -1668,6 +2070,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('done')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-13.R1",
   "setup": null
  },
@@ -1685,6 +2090,9 @@ const ROWS = [
    ],
    "raw": "ids equal `test_rows('meetings',{held:true})`, newest first, one row per lead"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1696,6 +2104,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('done')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-13.R1",
   "setup": null
  },
@@ -1707,6 +2118,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('done')`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-13.R1",
   "setup": null
  },
@@ -1719,6 +2133,12 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
@@ -1731,6 +2151,12 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
@@ -1743,6 +2169,12 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
@@ -1755,6 +2187,12 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
@@ -1767,6 +2205,12 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
@@ -1779,6 +2223,12 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
@@ -1794,6 +2244,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` null; `suppression` row for the phone"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1805,6 +2258,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-15.R2",
   "setup": null
  },
@@ -1816,6 +2272,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-15.R2",
   "setup": null
  },
@@ -1831,6 +2290,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` null; `suppression` row for the phone"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1842,6 +2304,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-15.R2",
   "setup": null
  },
@@ -1853,6 +2318,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R2",
   "setup": null
  },
@@ -1868,6 +2336,9 @@ const ROWS = [
    "column": "status_code",
    "raw": "`lead_state.status_code` new; `resale_interests` row for the lead still there"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1879,6 +2350,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-15.R3",
   "setup": null
  },
@@ -1890,6 +2364,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-15.R3",
   "setup": null
  },
@@ -1905,6 +2382,9 @@ const ROWS = [
    "column": "status_code",
    "raw": "`lead_state.status_code` new; `resale_interests` row for the lead still there"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1916,6 +2396,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-15.R3",
   "setup": null
  },
@@ -1927,6 +2410,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R3",
   "setup": null
  },
@@ -1942,6 +2428,9 @@ const ROWS = [
    "column": "status",
    "raw": "`batches.status` open; `#close-err` lists the blocking lead ids"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1953,6 +2442,9 @@ const ROWS = [
   ],
   "call": "`close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-17.R1",
   "setup": null
  },
@@ -1964,6 +2456,9 @@ const ROWS = [
   ],
   "call": "`close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-17.R1",
   "setup": null
  },
@@ -1979,6 +2474,9 @@ const ROWS = [
    "column": "status",
    "raw": "`batches.status` open; `#close-err` lists the blocking lead ids"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -1990,6 +2488,9 @@ const ROWS = [
   ],
   "call": "`close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-17.R1",
   "setup": null
  },
@@ -2001,6 +2502,9 @@ const ROWS = [
   ],
   "call": "`close_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R1",
   "setup": null
  },
@@ -2012,6 +2516,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the same lead appears in the new batch",
   "setup": null
  },
@@ -2023,6 +2530,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-18.R2",
   "setup": null
  },
@@ -2034,6 +2544,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-18.R2",
   "setup": null
  },
@@ -2045,6 +2558,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the same lead appears in the new batch",
   "setup": null
  },
@@ -2056,6 +2572,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-18.R2",
   "setup": null
  },
@@ -2067,6 +2586,9 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-18.R2",
   "setup": null
  },
@@ -2082,6 +2604,12 @@ const ROWS = [
    "column": "pull_count",
    "raw": "`leads.pull_count` one higher than before"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2093,6 +2621,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-19.R1",
   "setup": null
  },
@@ -2104,6 +2638,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-19.R1",
   "setup": null
  },
@@ -2119,6 +2659,12 @@ const ROWS = [
    "column": "pull_count",
    "raw": "`leads.pull_count` one higher than before"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2130,6 +2676,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-19.R1",
   "setup": null
  },
@@ -2141,6 +2693,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-19.R1",
   "setup": null
  },
@@ -2152,6 +2710,12 @@ const ROWS = [
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the column is in the six lists, the data table and the CSV header",
   "setup": null
  },
@@ -2163,6 +2727,12 @@ const ROWS = [
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-19.R2",
   "setup": null
  },
@@ -2174,6 +2744,12 @@ const ROWS = [
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-19.R2",
   "setup": null
  },
@@ -2185,6 +2761,12 @@ const ROWS = [
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: the column is in the six lists, the data table and the CSV header",
   "setup": null
  },
@@ -2196,6 +2778,12 @@ const ROWS = [
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-19.R2",
   "setup": null
  },
@@ -2207,6 +2795,12 @@ const ROWS = [
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-19.R2",
   "setup": null
  },
@@ -2221,6 +2815,9 @@ const ROWS = [
    "table": "leads",
    "column": "pool_clock_at"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2235,6 +2832,9 @@ const ROWS = [
    "table": "leads",
    "column": "pool_clock_at"
   },
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-20.R1",
   "setup": null
  },
@@ -2249,6 +2849,9 @@ const ROWS = [
    "table": "leads",
    "column": "pool_clock_at"
   },
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-20.R1",
   "setup": null
  },
@@ -2263,6 +2866,9 @@ const ROWS = [
    "table": "leads",
    "column": "pool_clock_at"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2277,6 +2883,9 @@ const ROWS = [
    "table": "leads",
    "column": "pool_clock_at"
   },
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-20.R1",
   "setup": null
  },
@@ -2291,6 +2900,9 @@ const ROWS = [
    "table": "leads",
    "column": "pool_clock_at"
   },
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-20.R1",
   "setup": null
  },
@@ -2306,6 +2918,12 @@ const ROWS = [
    "column": "cooling_until",
    "raw": "`leads.cooling_until` null; the lead is in the pool count and ready"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2317,6 +2935,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('49h')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-20.R4",
   "setup": null
  },
@@ -2328,6 +2952,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('49h')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-20.R4",
   "setup": null
  },
@@ -2343,6 +2973,12 @@ const ROWS = [
    "column": "cooling_until",
    "raw": "`leads.cooling_until` null; the lead is in the pool count and ready"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2354,6 +2990,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('49h')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-20.R4",
   "setup": null
  },
@@ -2365,6 +3007,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('49h')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-20.R4",
   "setup": null
  },
@@ -2382,6 +3030,12 @@ const ROWS = [
    ],
    "raw": "`test_scalar('pool_count')` excludes a cooling lead; a batch of 10 is not short"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2393,6 +3047,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-20.R5",
   "setup": null
  },
@@ -2404,6 +3064,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-20.R5",
   "setup": null
  },
@@ -2421,6 +3087,12 @@ const ROWS = [
    ],
    "raw": "`test_scalar('pool_count')` excludes a cooling lead; a batch of 10 is not short"
   },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2432,6 +3104,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-20.R5",
   "setup": null
  },
@@ -2443,6 +3121,12 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-20.R5",
   "setup": null
  },
@@ -2454,6 +3138,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` above the team's load",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: warning shown; the assignment is still written",
   "setup": null
  },
@@ -2465,6 +3152,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` above the team's load",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-21.R3",
   "setup": null
  },
@@ -2476,6 +3166,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` above the team's load",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-21.R3",
   "setup": null
  },
@@ -2487,6 +3180,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` above the team's load",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: warning shown; the assignment is still written",
   "setup": null
  },
@@ -2498,6 +3194,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` above the team's load",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for S-PIPE-21.R3",
   "setup": null
  },
@@ -2509,6 +3208,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` above the team's load",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-21.R3",
   "setup": null
  },
@@ -2520,6 +3222,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: flag cleared; `pull_count` +1; previous seller in history; `source_seller_id` unchanged",
   "setup": null
  },
@@ -2531,6 +3239,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R3",
   "setup": null
  },
@@ -2542,6 +3256,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R3",
   "setup": null
  },
@@ -2553,6 +3273,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: flag cleared; `pull_count` +1; previous seller in history; `source_seller_id` unchanged",
   "setup": null
  },
@@ -2564,6 +3290,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R3",
   "setup": null
  },
@@ -2575,6 +3307,12 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R3",
   "setup": null
  },
@@ -2586,6 +3324,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: After a pull the seller sees rows in the batch tab and attempt counts start at zero.",
   "setup": null
  },
@@ -2597,6 +3338,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-01.R5",
   "setup": null
  },
@@ -2608,6 +3352,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-01.R5",
   "setup": null
  },
@@ -2619,6 +3366,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: After a pull the seller sees rows in the batch tab and attempt counts start at zero.",
   "setup": null
  },
@@ -2630,6 +3380,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-01.R5",
   "setup": null
  },
@@ -2641,6 +3394,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R5",
   "setup": null
  },
@@ -2656,6 +3412,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`batches` row open with `size`; `leads.owner_id`; `leads.pull_count` +1; no blocked or cooling lead in the batch"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2667,6 +3426,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-01.R6",
   "setup": null
  },
@@ -2678,6 +3440,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-01.R6",
   "setup": null
  },
@@ -2693,6 +3458,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`batches` row open with `size`; `leads.owner_id`; `leads.pull_count` +1; no blocked or cooling lead in the batch"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2704,6 +3472,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-01.R6",
   "setup": null
  },
@@ -2715,6 +3486,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R6",
   "setup": null
  },
@@ -2726,6 +3500,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A seller at their cap gets no batch and the refusal names the cap.",
   "setup": null
  },
@@ -2737,6 +3514,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-01.R7",
   "setup": null
  },
@@ -2748,6 +3528,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-01.R7",
   "setup": null
  },
@@ -2759,6 +3542,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A seller at their cap gets no batch and the refusal names the cap.",
   "setup": null
  },
@@ -2770,6 +3556,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-01.R7",
   "setup": null
  },
@@ -2781,6 +3570,9 @@ const ROWS = [
   ],
   "call": "`pullBatch()` → `pull_batch`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R7",
   "setup": null
  },
@@ -2798,6 +3590,9 @@ const ROWS = [
    ],
    "raw": "rendered lead ids equal `test_scalar('batch_union')`; 300 per page with `[data-testid=load-more]`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2809,6 +3604,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-04.R3",
   "setup": null
  },
@@ -2820,6 +3618,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-04.R3",
   "setup": null
  },
@@ -2837,6 +3638,9 @@ const ROWS = [
    ],
    "raw": "rendered lead ids equal `test_scalar('batch_union')`; 300 per page with `[data-testid=load-more]`"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -2848,6 +3652,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-04.R3",
   "setup": null
  },
@@ -2859,6 +3666,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-04.R3",
   "setup": null
  },
@@ -2870,6 +3680,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead saved as follow-up, meeting or future interest is absent from the batch tab and present in its own tab.",
   "setup": null
  },
@@ -2881,6 +3694,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-04.R4",
   "setup": null
  },
@@ -2892,6 +3708,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-04.R4",
   "setup": null
  },
@@ -2903,6 +3722,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead saved as follow-up, meeting or future interest is absent from the batch tab and present in its own tab.",
   "setup": null
  },
@@ -2914,6 +3736,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-04.R4",
   "setup": null
  },
@@ -2925,6 +3750,9 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-04.R4",
   "setup": null
  },
@@ -2936,6 +3764,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "named query not in the hook layer: list_by_label",
   "setup": null
  },
@@ -2947,6 +3778,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-08.R2",
   "setup": null
  },
@@ -2958,6 +3792,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-08.R2",
   "setup": null
  },
@@ -2969,6 +3806,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "named query not in the hook layer: list_by_label",
   "setup": null
  },
@@ -2980,6 +3820,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-08.R2",
   "setup": null
  },
@@ -2991,6 +3834,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-08.R2",
   "setup": null
  },
@@ -3002,6 +3848,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
   "setup": null
  },
@@ -3013,6 +3862,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-08.R3",
   "setup": null
  },
@@ -3024,6 +3876,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-08.R3",
   "setup": null
  },
@@ -3035,6 +3890,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Picking a label leaves only its leads; «كل الليبلز» restores all rows.",
   "setup": null
  },
@@ -3046,6 +3904,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-08.R3",
   "setup": null
  },
@@ -3057,6 +3918,9 @@ const ROWS = [
   ],
   "call": "`openLblFilterPick(label)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-08.R3",
   "setup": null
  },
@@ -3071,6 +3935,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3085,6 +3955,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3099,6 +3975,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3113,6 +3995,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3127,6 +4015,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3141,6 +4035,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3155,6 +4055,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3169,6 +4075,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3183,6 +4095,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3197,6 +4115,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3211,6 +4135,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3225,6 +4155,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3239,6 +4175,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3253,6 +4195,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3267,6 +4215,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3281,6 +4235,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3295,6 +4255,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3309,6 +4275,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
@@ -3320,6 +4292,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead qa adds by hand shows qa as logged by, and a lead created by an import shows the importing account.",
   "setup": null
  },
@@ -3331,6 +4309,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-14.R7",
   "setup": null
  },
@@ -3342,6 +4326,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-14.R7",
   "setup": null
  },
@@ -3353,6 +4343,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead qa adds by hand shows qa as logged by, and a lead created by an import shows the importing account.",
   "setup": null
  },
@@ -3364,6 +4360,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-14.R7",
   "setup": null
  },
@@ -3375,6 +4377,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R7",
   "setup": null
  },
@@ -3386,6 +4394,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The value cannot be changed from the panel, and changing the source leaves logged by as it was.",
   "setup": null
  },
@@ -3397,6 +4411,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-14.R8",
   "setup": null
  },
@@ -3408,6 +4428,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-14.R8",
   "setup": null
  },
@@ -3419,6 +4445,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The value cannot be changed from the panel, and changing the source leaves logged by as it was.",
   "setup": null
  },
@@ -3430,6 +4462,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-14.R8",
   "setup": null
  },
@@ -3441,6 +4479,12 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R8",
   "setup": null
  },
@@ -3452,6 +4496,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A follow-up, meeting or future-interest lead stays in its own tab while it is active.",
   "setup": null
  },
@@ -3463,6 +4510,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-15.R5",
   "setup": null
  },
@@ -3474,6 +4524,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-15.R5",
   "setup": null
  },
@@ -3485,6 +4538,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A follow-up, meeting or future-interest lead stays in its own tab while it is active.",
   "setup": null
  },
@@ -3496,6 +4552,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-15.R5",
   "setup": null
  },
@@ -3507,6 +4566,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R5",
   "setup": null
  },
@@ -3522,6 +4584,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` and `lead_state.status_code` per the final-states table, tab by tab"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -3533,6 +4598,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-15.R6",
   "setup": null
  },
@@ -3544,6 +4612,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-15.R6",
   "setup": null
  },
@@ -3559,6 +4630,9 @@ const ROWS = [
    "column": "owner_id",
    "raw": "`leads.owner_id` and `lead_state.status_code` per the final-states table, tab by tab"
   },
+  "roles": [
+   "S"
+  ],
   "skip": null,
   "setup": null
  },
@@ -3570,6 +4644,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-15.R6",
   "setup": null
  },
@@ -3581,6 +4658,9 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R6",
   "setup": null
  },
@@ -3596,6 +4676,11 @@ const ROWS = [
    "column": "size",
    "raw": "`batches.size` equals `settings.batch_size`; no size control on the seller rail"
   },
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": null,
   "setup": null
  },
@@ -3607,6 +4692,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-16.R3",
   "setup": null
  },
@@ -3618,6 +4708,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-16.R3",
   "setup": null
  },
@@ -3633,6 +4728,11 @@ const ROWS = [
    "column": "size",
    "raw": "`batches.size` equals `settings.batch_size`; no size control on the seller rail"
   },
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": null,
   "setup": null
  },
@@ -3644,6 +4744,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook names no second role for S-PIPE-16.R3",
   "setup": null
  },
@@ -3655,6 +4760,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R3",
   "setup": null
  },
@@ -3666,6 +4776,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A size change from a seller or a team lead is refused.",
   "setup": null
  },
@@ -3677,6 +4792,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-16.R4",
   "setup": null
  },
@@ -3688,6 +4808,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-16.R4",
   "setup": null
  },
@@ -3699,6 +4824,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A size change from a seller or a team lead is refused.",
   "setup": null
  },
@@ -3710,6 +4840,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook names no second role for S-PIPE-16.R4",
   "setup": null
  },
@@ -3721,6 +4856,11 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-16.R4",
   "setup": null
  },
@@ -3732,6 +4872,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3743,6 +4889,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3754,6 +4906,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3765,6 +4923,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3776,6 +4940,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3787,6 +4957,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3798,6 +4974,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3809,6 +4991,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3820,6 +5008,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3831,6 +5025,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3842,6 +5042,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3853,6 +5059,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3864,6 +5076,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3875,6 +5093,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3886,6 +5110,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3897,6 +5127,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3908,6 +5144,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3919,6 +5161,12 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: [data-testid=set-batch-size]",
   "setup": null
  },
@@ -3930,6 +5178,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
   "setup": null
  },
@@ -3941,6 +5192,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-17.R3",
   "setup": null
  },
@@ -3952,6 +5206,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-17.R3",
   "setup": null
  },
@@ -3963,6 +5220,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
   "setup": null
  },
@@ -3974,6 +5234,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-17.R3",
   "setup": null
  },
@@ -3985,6 +5248,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R3",
   "setup": null
  },
@@ -3996,6 +5262,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
   "setup": null
  },
@@ -4007,6 +5276,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-17.R4",
   "setup": null
  },
@@ -4018,6 +5290,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-17.R4",
   "setup": null
  },
@@ -4029,6 +5304,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
   "setup": null
  },
@@ -4040,6 +5318,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-17.R4",
   "setup": null
  },
@@ -4051,6 +5332,9 @@ const ROWS = [
   ],
   "call": "`drawLead()` on a re-pulled lead",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-17.R4",
   "setup": null
  },
@@ -4062,6 +5346,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: After «مردش» the lead is unowned and shows «جديد».",
   "setup": null
  },
@@ -4073,6 +5360,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-18.R3",
   "setup": null
  },
@@ -4084,6 +5374,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-18.R3",
   "setup": null
  },
@@ -4095,6 +5388,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: After «مردش» the lead is unowned and shows «جديد».",
   "setup": null
  },
@@ -4106,6 +5402,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-18.R3",
   "setup": null
  },
@@ -4117,6 +5416,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-18.R3",
   "setup": null
  },
@@ -4128,6 +5430,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The batch the lead came from shows the no-answer as a worked attempt and does not block its close.",
   "setup": null
  },
@@ -4139,6 +5444,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-18.R4",
   "setup": null
  },
@@ -4150,6 +5458,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-18.R4",
   "setup": null
  },
@@ -4161,6 +5472,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The batch the lead came from shows the no-answer as a worked attempt and does not block its close.",
   "setup": null
  },
@@ -4172,6 +5486,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-18.R4",
   "setup": null
  },
@@ -4183,6 +5500,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-18.R4",
   "setup": null
  },
@@ -4194,6 +5514,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: It cannot be pulled again before the cooling period ends, and then any seller can take it.",
   "setup": null
  },
@@ -4205,6 +5528,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-18.R5",
   "setup": null
  },
@@ -4216,6 +5542,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-18.R5",
   "setup": null
  },
@@ -4227,6 +5556,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: It cannot be pulled again before the cooling period ends, and then any seller can take it.",
   "setup": null
  },
@@ -4238,6 +5570,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook names no second role for S-PIPE-18.R5",
   "setup": null
  },
@@ -4249,6 +5584,9 @@ const ROWS = [
   ],
   "call": "`markNoAnswer(i)`",
   "rb": null,
+  "roles": [
+   "S"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-18.R5",
   "setup": null
  },
@@ -4260,6 +5598,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Every path that gives a lead a seller produces the same row state: one owner, one more pull, the pool flag cleared where it was set, the source field untouched, and no lead with two owners.",
   "setup": null
  },
@@ -4271,6 +5612,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-21.R4",
   "setup": null
  },
@@ -4282,6 +5626,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-21.R4",
   "setup": null
  },
@@ -4293,6 +5640,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Every path that gives a lead a seller produces the same row state: one owner, one more pull, the pool flag cleared where it was set, the source field untouched, and no lead with two owners.",
   "setup": null
  },
@@ -4304,6 +5654,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for S-PIPE-21.R4",
   "setup": null
  },
@@ -4315,6 +5668,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-21.R4",
   "setup": null
  },
@@ -4326,6 +5682,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's handover lands with the seller's batch open or without one.",
   "setup": null
  },
@@ -4337,6 +5696,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-21.R5",
   "setup": null
  },
@@ -4348,6 +5710,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-21.R5",
   "setup": null
  },
@@ -4359,6 +5724,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's handover lands with the seller's batch open or without one.",
   "setup": null
  },
@@ -4370,6 +5738,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for S-PIPE-21.R5",
   "setup": null
  },
@@ -4381,6 +5752,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-21.R5",
   "setup": null
  },
@@ -4392,6 +5766,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A handover to a seller at their cap is refused and nothing moves.",
   "setup": null
  },
@@ -4403,6 +5780,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-21.R6",
   "setup": null
  },
@@ -4414,6 +5794,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-21.R6",
   "setup": null
  },
@@ -4425,6 +5808,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A handover to a seller at their cap is refused and nothing moves.",
   "setup": null
  },
@@ -4436,6 +5822,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for S-PIPE-21.R6",
   "setup": null
  },
@@ -4447,6 +5836,9 @@ const ROWS = [
   ],
   "call": "`crm_route_leads` → the assignment operation",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-21.R6",
   "setup": null
  },
@@ -4458,6 +5850,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A handed lead appears in the seller's own list and takes a result without a batch.",
   "setup": null
  },
@@ -4469,6 +5864,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-21.R7",
   "setup": null
  },
@@ -4480,6 +5878,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-21.R7",
   "setup": null
  },
@@ -4491,6 +5892,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A handed lead appears in the seller's own list and takes a result without a batch.",
   "setup": null
  },
@@ -4502,6 +5906,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for S-PIPE-21.R7",
   "setup": null
  },
@@ -4513,6 +5920,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-21.R7",
   "setup": null
  },
@@ -4524,6 +5934,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A handover leaves the seller's open batch count unchanged.",
   "setup": null
  },
@@ -4535,6 +5948,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-21.R8",
   "setup": null
  },
@@ -4546,6 +5962,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-21.R8",
   "setup": null
  },
@@ -4557,6 +5976,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A handover leaves the seller's open batch count unchanged.",
   "setup": null
  },
@@ -4568,6 +5990,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook names no second role for S-PIPE-21.R8",
   "setup": null
  },
@@ -4579,6 +6004,9 @@ const ROWS = [
   ],
   "call": "`loadSellerTab('batch')`",
   "rb": null,
+  "roles": [
+   "T"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-21.R8",
   "setup": null
  },
@@ -4590,6 +6018,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead that enters the pool starts its clock, and a recorded attempt restarts it.",
   "setup": null
  },
@@ -4601,6 +6035,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R4",
   "setup": null
  },
@@ -4612,6 +6052,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R4",
   "setup": null
  },
@@ -4623,6 +6069,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead that enters the pool starts its clock, and a recorded attempt restarts it.",
   "setup": null
  },
@@ -4634,6 +6086,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R4",
   "setup": null
  },
@@ -4645,6 +6103,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R4",
   "setup": null
  },
@@ -4656,6 +6120,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A follow-up lead with no activity and no scheduled date returns to the pool unowned and flagged, and the next seller who pulls it holds it.",
   "setup": null
  },
@@ -4667,6 +6137,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R5",
   "setup": null
  },
@@ -4678,6 +6154,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R5",
   "setup": null
  },
@@ -4689,6 +6171,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A follow-up lead with no activity and no scheduled date returns to the pool unowned and flagged, and the next seller who pulls it holds it.",
   "setup": null
  },
@@ -4700,6 +6188,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R5",
   "setup": null
  },
@@ -4711,6 +6205,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R5",
   "setup": null
  },
@@ -4722,6 +6222,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead sets 21 days for one seller and that seller's leads return at 21 days while the rest keep 14.",
   "setup": null
  },
@@ -4733,6 +6239,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R6",
   "setup": null
  },
@@ -4744,6 +6256,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R6",
   "setup": null
  },
@@ -4755,6 +6273,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead sets 21 days for one seller and that seller's leads return at 21 days while the rest keep 14.",
   "setup": null
  },
@@ -4766,6 +6290,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R6",
   "setup": null
  },
@@ -4777,6 +6307,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R6",
   "setup": null
  },
@@ -4788,6 +6324,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The returned lead is one row, the previous seller reads in its history, and the source field is unchanged.",
   "setup": null
  },
@@ -4799,6 +6341,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R7",
   "setup": null
  },
@@ -4810,6 +6358,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R7",
   "setup": null
  },
@@ -4821,6 +6375,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: The returned lead is one row, the previous seller reads in its history, and the source field is unchanged.",
   "setup": null
  },
@@ -4832,6 +6392,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R7",
   "setup": null
  },
@@ -4843,6 +6409,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R7",
   "setup": null
  },
@@ -4854,6 +6426,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead with a callback booked three weeks out stays with its seller until that callback passes.",
   "setup": null
  },
@@ -4865,6 +6443,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R8",
   "setup": null
  },
@@ -4876,6 +6460,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R8",
   "setup": null
  },
@@ -4887,6 +6477,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead with a callback booked three weeks out stays with its seller until that callback passes.",
   "setup": null
  },
@@ -4898,6 +6494,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R8",
   "setup": null
  },
@@ -4909,6 +6511,12 @@ const ROWS = [
   ],
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R8",
   "setup": null
  },
@@ -4920,6 +6528,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead added by a seller with a follow-up result appears in his follow-up tab at once with the clock running.",
   "setup": null
  },
@@ -4931,6 +6545,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R9",
   "setup": null
  },
@@ -4942,6 +6562,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R9",
   "setup": null
  },
@@ -4953,6 +6579,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: A lead added by a seller with a follow-up result appears in his follow-up tab at once with the clock running.",
   "setup": null
  },
@@ -4964,6 +6596,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R9",
   "setup": null
  },
@@ -4975,6 +6613,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R9",
   "setup": null
  },
@@ -4986,6 +6630,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Its source field is whatever he typed, including empty.",
   "setup": null
  },
@@ -4997,6 +6647,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for S-PIPE-22.R10",
   "setup": null
  },
@@ -5008,6 +6664,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for S-PIPE-22.R10",
   "setup": null
  },
@@ -5019,6 +6681,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Its source field is whatever he typed, including empty.",
   "setup": null
  },
@@ -5030,6 +6698,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for S-PIPE-22.R10",
   "setup": null
  },
@@ -5041,6 +6715,12 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R10",
   "setup": null
  }

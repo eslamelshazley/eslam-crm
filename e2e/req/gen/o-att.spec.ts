@@ -20,6 +20,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: last_punch",
   "setup": null
  },
@@ -31,6 +35,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-ATT-01.R2",
   "setup": null
  },
@@ -42,6 +50,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-ATT-01.R2",
   "setup": null
  },
@@ -53,6 +65,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "named query not in the hook layer: last_punch",
   "setup": null
  },
@@ -64,6 +80,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-ATT-01.R2",
   "setup": null
  },
@@ -75,6 +95,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance()`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-01.R2",
   "setup": null
  },
@@ -91,6 +115,9 @@ const ROWS = [
    "table": "office_points",
    "column": "radius_m"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -107,6 +134,9 @@ const ROWS = [
    "table": "office_points",
    "column": "radius_m"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-ATT-02.R1",
   "setup": null
  },
@@ -123,6 +153,9 @@ const ROWS = [
    "table": "office_points",
    "column": "radius_m"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-ATT-02.R1",
   "setup": null
  },
@@ -139,6 +172,9 @@ const ROWS = [
    "table": "office_points",
    "column": "radius_m"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -155,6 +191,9 @@ const ROWS = [
    "table": "office_points",
    "column": "radius_m"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-ATT-02.R1",
   "setup": null
  },
@@ -171,6 +210,9 @@ const ROWS = [
    "table": "office_points",
    "column": "radius_m"
   },
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R1",
   "setup": null
  },
@@ -182,6 +224,9 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
   "setup": null
  },
@@ -193,6 +238,9 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-ATT-02.R2",
   "setup": null
  },
@@ -204,6 +252,9 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-ATT-02.R2",
   "setup": null
  },
@@ -215,6 +266,9 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
   "setup": null
  },
@@ -226,6 +280,9 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-ATT-02.R2",
   "setup": null
  },
@@ -237,6 +294,9 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R2",
   "setup": null
  },
@@ -252,6 +312,9 @@ const ROWS = [
    "column": "work_start",
    "raw": "`settings.work_start` and `work_end`; a past punch keeps the lateness it was written with"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -263,6 +326,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-ATT-03.R1",
   "setup": null
  },
@@ -274,6 +340,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-ATT-03.R1",
   "setup": null
  },
@@ -289,6 +358,9 @@ const ROWS = [
    "column": "work_start",
    "raw": "`settings.work_start` and `work_end`; a past punch keeps the lateness it was written with"
   },
+  "roles": [
+   "O"
+  ],
   "skip": null,
   "setup": null
  },
@@ -300,6 +372,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook names no second role for O-ATT-03.R1",
   "setup": null
  },
@@ -311,6 +386,9 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": null,
+  "roles": [
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-03.R1",
   "setup": null
  },
@@ -322,6 +400,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -333,6 +416,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -344,6 +432,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -355,6 +448,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -366,6 +464,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -377,6 +480,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -388,6 +496,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -399,6 +512,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -410,6 +528,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -421,6 +544,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -432,6 +560,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -443,6 +576,11 @@ const ROWS = [
   ],
   "call": "`crm_attendance_punch`",
   "rb": null,
+  "roles": [
+   "S",
+   "T",
+   "H"
+  ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
   "setup": null
  },
@@ -454,6 +592,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
@@ -465,6 +607,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
@@ -476,6 +622,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
@@ -487,6 +637,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
@@ -498,6 +652,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
@@ -509,6 +667,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "hook not in the build: .att-table tbody tr",
   "setup": null
  },
@@ -520,6 +682,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "setup": null
  },
@@ -531,6 +697,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no boundary value for O-ATT-01.R4",
   "setup": null
  },
@@ -542,6 +712,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no refusal path for O-ATT-01.R4",
   "setup": null
  },
@@ -553,6 +727,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the read back is prose, not a machine-checkable read: Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "setup": null
  },
@@ -564,6 +742,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook names no second role for O-ATT-01.R4",
   "setup": null
  },
@@ -575,6 +757,10 @@ const ROWS = [
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
+  "roles": [
+   "H",
+   "O"
+  ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-01.R4",
   "setup": null
  }

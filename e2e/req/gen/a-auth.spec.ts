@@ -1244,7 +1244,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+  "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
   "setup": null,
   "steps": [
    {
@@ -1346,7 +1346,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+  "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
   "setup": null,
   "steps": [
    {
@@ -1412,7 +1412,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+  "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
   "setup": null,
   "steps": [
    {
@@ -1675,7 +1675,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
+  "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1758,7 +1758,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
+  "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1811,7 +1811,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
+  "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2394,7 +2394,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
+  "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2475,7 +2475,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
+  "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2528,7 +2528,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
+  "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
   "setup": null,
   "steps": null,
   "secondRole": "T",

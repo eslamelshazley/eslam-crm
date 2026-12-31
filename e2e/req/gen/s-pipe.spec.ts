@@ -2013,8 +2013,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "list_filter"
-   ],
-   "raw": "rendered ids equal `test_scalar('list_filter',{q})` for a name, a phone and a project"
+   ]
   },
   "roles": [
    "S"
@@ -2112,8 +2111,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "list_filter"
-   ],
-   "raw": "rendered ids equal `test_scalar('list_filter',{q})` for a name, a phone and a project"
+   ]
   },
   "roles": [
    "S"
@@ -2211,8 +2209,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "leads_by_campaign_label"
-   ],
-   "raw": "rendered ids equal `test_scalar('leads_by_campaign_label')`"
+   ]
   },
   "roles": [
    "S"
@@ -2289,8 +2286,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "leads_by_campaign_label"
-   ],
-   "raw": "rendered ids equal `test_scalar('leads_by_campaign_label')`"
+   ]
   },
   "roles": [
    "S"
@@ -2367,8 +2363,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "leads_future_owned"
-   ],
-   "raw": "rendered ids equal `test_scalar('leads_future_owned')`; no error card"
+   ]
   },
   "roles": [
    "S"
@@ -2445,8 +2440,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "leads_future_owned"
-   ],
-   "raw": "rendered ids equal `test_scalar('leads_future_owned')`; no error card"
+   ]
   },
   "roles": [
    "S"
@@ -2671,8 +2665,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "follow_order"
-   ],
-   "raw": "order equals `test_scalar('follow_order')`: most overdue first, then callback"
+   ]
   },
   "roles": [
    "S"
@@ -2749,8 +2742,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "follow_order"
-   ],
-   "raw": "order equals `test_scalar('follow_order')`: most overdue first, then callback"
+   ]
   },
   "roles": [
    "S"
@@ -2973,8 +2965,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "follow_counts"
-   ],
-   "raw": "three figures equal `test_scalar('follow_counts')`"
+   ]
   },
   "roles": [
    "S"
@@ -3051,8 +3042,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "follow_counts"
-   ],
-   "raw": "three figures equal `test_scalar('follow_counts')`"
+   ]
   },
   "roles": [
    "S"
@@ -3129,8 +3119,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "meeting_leads"
-   ],
-   "raw": "ids equal `test_scalar('meeting_leads')`, ordered by `meetings.scheduled_at`, nulls last"
+   ]
   },
   "roles": [
    "S"
@@ -3207,8 +3196,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "meeting_leads"
-   ],
-   "raw": "ids equal `test_scalar('meeting_leads')`, ordered by `meetings.scheduled_at`, nulls last"
+   ]
   },
   "roles": [
    "S"
@@ -5649,8 +5637,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "batch_union"
-   ],
-   "raw": "rendered lead ids equal `test_scalar('batch_union')`; 300 per page with `[data-testid=load-more]`"
+   ]
   },
   "roles": [
    "S"
@@ -5727,8 +5714,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "batch_union"
-   ],
-   "raw": "rendered lead ids equal `test_scalar('batch_union')`; 300 per page with `[data-testid=load-more]`"
+   ]
   },
   "roles": [
    "S"
@@ -5947,8 +5933,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "list_by_label"
-   ],
-   "raw": "rendered ids equal `test_scalar('list_by_label')`; picker hidden when the list has no labels"
+   ]
   },
   "roles": [
    "S"
@@ -6025,8 +6010,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "list_by_label"
-   ],
-   "raw": "rendered ids equal `test_scalar('list_by_label')`; picker hidden when the list has no labels"
+   ]
   },
   "roles": [
    "S"
@@ -6103,8 +6087,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "list_by_label"
-   ],
-   "raw": "Picking a label leaves only its leads; «كل الليبلز» restores all rows; rendered ids equal `test_scalar('list_by_label')`"
+   ]
   },
   "roles": [
    "S"
@@ -6181,8 +6164,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "list_by_label"
-   ],
-   "raw": "Picking a label leaves only its leads; «كل الليبلز» restores all rows; rendered ids equal `test_scalar('list_by_label')`"
+   ]
   },
   "roles": [
    "S"

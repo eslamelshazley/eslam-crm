@@ -1373,7 +1373,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+  "skip": "the read back is not written yet: unwritten: not read.",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1453,7 +1453,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+  "skip": "the read back is not written yet: unwritten: not read.",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1504,7 +1504,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+  "skip": "the read back is not written yet: unwritten: not read.",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1702,7 +1702,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
+  "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1784,7 +1784,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
+  "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1837,7 +1837,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
+  "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1861,7 +1861,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
+  "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
   "setup": null,
   "steps": [
    {
@@ -1965,7 +1965,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
+  "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
   "setup": null,
   "steps": [
    {
@@ -2032,7 +2032,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
+  "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
   "setup": null,
   "steps": [
    {
@@ -2287,7 +2287,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
+  "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
   "setup": null,
   "steps": [
    {
@@ -2393,7 +2393,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
+  "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
   "setup": null,
   "steps": [
    {
@@ -2464,7 +2464,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
+  "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
   "setup": null,
   "steps": [
    {
@@ -2495,7 +2495,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+  "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2577,7 +2577,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+  "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2630,7 +2630,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+  "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2654,7 +2654,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+  "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2736,7 +2736,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+  "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2789,7 +2789,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+  "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -3035,7 +3035,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
+  "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -3104,7 +3104,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
+  "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -3150,7 +3150,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
+  "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -3173,7 +3173,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
+  "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case",
   "setup": null,
   "steps": [
    {
@@ -3276,7 +3276,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
+  "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case",
   "setup": null,
   "steps": [
    {
@@ -3343,7 +3343,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
+  "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case",
   "setup": null,
   "steps": [
    {
@@ -3374,7 +3374,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
+  "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted",
   "setup": null,
   "steps": [
    {
@@ -3477,7 +3477,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
+  "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted",
   "setup": null,
   "steps": [
    {
@@ -3544,7 +3544,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
+  "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted",
   "setup": null,
   "steps": [
    {

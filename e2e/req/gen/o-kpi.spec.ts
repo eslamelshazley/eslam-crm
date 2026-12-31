@@ -486,7 +486,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
+  "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -553,7 +553,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
+  "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -601,7 +601,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
+  "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
   "setup": null,
   "steps": null,
   "secondRole": "H",

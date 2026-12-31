@@ -317,7 +317,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
+  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -381,7 +381,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
+  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -427,7 +427,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
+  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -448,7 +448,7 @@ const ROWS = [
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -518,7 +518,7 @@ const ROWS = [
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -562,7 +562,7 @@ const ROWS = [
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -882,7 +882,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
+  "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -952,7 +952,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
+  "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -996,7 +996,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
+  "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1020,7 +1020,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
+  "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1093,7 +1093,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
+  "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1145,7 +1145,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
+  "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1169,7 +1169,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
+  "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1248,7 +1248,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
+  "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1298,7 +1298,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
+  "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
   "setup": null,
   "steps": null,
   "secondRole": "H",

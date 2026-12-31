@@ -333,7 +333,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
+  "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -403,7 +403,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
+  "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -447,7 +447,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
+  "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
   "setup": null,
   "steps": null,
   "secondRole": "S",

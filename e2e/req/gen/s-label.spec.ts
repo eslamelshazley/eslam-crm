@@ -207,8 +207,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "label_lead_count"
-   ],
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
+   ]
   },
   "roles": [
    "T",
@@ -303,8 +302,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "label_lead_count"
-   ],
-   "raw": "the count equals `test_scalar('label_lead_count',{label})`"
+   ]
   },
   "roles": [
    "T",

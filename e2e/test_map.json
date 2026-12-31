@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:24:37.947Z",
+  "generated_at": "2026-12-31T14:25:24.616Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -541,7 +541,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+          "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
           "source": "generated"
         },
         {
@@ -562,7 +562,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+          "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
           "source": "generated"
         },
         {
@@ -576,7 +576,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+          "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
           "source": "generated"
         },
         {
@@ -700,7 +700,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-05.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
+          "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in",
           "source": "generated"
         },
         {
@@ -721,7 +721,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-05.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
+          "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in",
           "source": "generated"
         },
         {
@@ -735,7 +735,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-05.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
+          "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in",
           "source": "generated"
         },
         {
@@ -1018,7 +1018,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
+          "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
           "source": "generated"
         },
         {
@@ -1039,7 +1039,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
+          "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
           "source": "generated"
         },
         {
@@ -1053,7 +1053,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-07.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
+          "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
           "source": "generated"
         },
         {
@@ -1466,7 +1466,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-02.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
+          "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
           "source": "generated"
         },
         {
@@ -1487,7 +1487,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-02.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
+          "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
           "source": "generated"
         },
         {
@@ -1501,7 +1501,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-02.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
+          "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
           "source": "generated"
         },
         {
@@ -1860,7 +1860,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-05.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+          "skip": "the read back is not written yet: unwritten: not read.",
           "source": "generated"
         },
         {
@@ -1881,7 +1881,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-05.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+          "skip": "the read back is not written yet: unwritten: not read.",
           "source": "generated"
         },
         {
@@ -1895,7 +1895,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-05.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
+          "skip": "the read back is not written yet: unwritten: not read.",
           "source": "generated"
         },
         {
@@ -1984,7 +1984,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-07.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+          "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
           "source": "generated"
         },
         {
@@ -2005,7 +2005,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-07.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+          "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
           "source": "generated"
         },
         {
@@ -2019,7 +2019,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-07.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
+          "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
           "source": "generated"
         },
         {
@@ -2046,7 +2046,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-07.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+          "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy",
           "source": "generated"
         },
         {
@@ -2067,7 +2067,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-07.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+          "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy",
           "source": "generated"
         },
         {
@@ -2081,7 +2081,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-07.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
+          "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy",
           "source": "generated"
         },
         {
@@ -2108,7 +2108,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
+          "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -2129,7 +2129,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
+          "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -2143,7 +2143,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-08.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
+          "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -2267,7 +2267,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
+          "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run",
           "source": "generated"
         },
         {
@@ -2288,7 +2288,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
+          "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run",
           "source": "generated"
         },
         {
@@ -2302,7 +2302,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
+          "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run",
           "source": "generated"
         },
         {
@@ -2329,7 +2329,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
+          "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case",
           "source": "generated"
         },
         {
@@ -2350,7 +2350,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
+          "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case",
           "source": "generated"
         },
         {
@@ -2364,7 +2364,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
+          "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case",
           "source": "generated"
         },
         {
@@ -2391,7 +2391,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
+          "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted",
           "source": "generated"
         },
         {
@@ -2412,7 +2412,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
+          "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted",
           "source": "generated"
         },
         {
@@ -2426,7 +2426,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-09.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
+          "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted",
           "source": "generated"
         },
         {
@@ -2453,7 +2453,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
+          "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
           "source": "generated"
         },
         {
@@ -2474,7 +2474,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
+          "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
           "source": "generated"
         },
         {
@@ -2488,7 +2488,7 @@
           "file": "req/gen/a-shell.spec.ts",
           "name": "A-SHELL-10.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
+          "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
           "source": "generated"
         },
         {
@@ -2812,7 +2812,7 @@
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+          "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
           "source": "generated"
         },
         {
@@ -2833,7 +2833,7 @@
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+          "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
           "source": "generated"
         },
         {
@@ -2847,7 +2847,7 @@
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+          "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
           "source": "generated"
         },
         {
@@ -2950,7 +2950,7 @@
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
+          "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens",
           "source": "generated"
         },
         {
@@ -2971,7 +2971,7 @@
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
+          "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens",
           "source": "generated"
         },
         {
@@ -2985,7 +2985,7 @@
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-06.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
+          "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens",
           "source": "generated"
         },
         {
@@ -13319,7 +13319,7 @@
           "file": "req/gen/s-tools.spec.ts",
           "name": "S-TOOLS-01.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
+          "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
           "source": "generated"
         },
         {
@@ -13340,7 +13340,7 @@
           "file": "req/gen/s-tools.spec.ts",
           "name": "S-TOOLS-01.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
+          "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
           "source": "generated"
         },
         {
@@ -13354,7 +13354,7 @@
           "file": "req/gen/s-tools.spec.ts",
           "name": "S-TOOLS-01.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
+          "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
           "source": "generated"
         },
         {
@@ -13381,7 +13381,7 @@
           "file": "req/gen/s-tools.spec.ts",
           "name": "S-TOOLS-01.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
+          "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
           "source": "generated"
         },
         {
@@ -13402,7 +13402,7 @@
           "file": "req/gen/s-tools.spec.ts",
           "name": "S-TOOLS-01.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
+          "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
           "source": "generated"
         },
         {
@@ -13416,7 +13416,7 @@
           "file": "req/gen/s-tools.spec.ts",
           "name": "S-TOOLS-01.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
+          "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
           "source": "generated"
         },
         {
@@ -15399,7 +15399,7 @@
           "file": "req/gen/o-over.spec.ts",
           "name": "O-OVER-01.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+          "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
           "source": "generated"
         },
         {
@@ -15420,7 +15420,7 @@
           "file": "req/gen/o-over.spec.ts",
           "name": "O-OVER-01.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+          "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
           "source": "generated"
         },
         {
@@ -15434,7 +15434,7 @@
           "file": "req/gen/o-over.spec.ts",
           "name": "O-OVER-01.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+          "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
           "source": "generated"
         },
         {
@@ -15750,7 +15750,7 @@
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
+          "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
           "source": "generated"
         },
         {
@@ -15771,7 +15771,7 @@
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
+          "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
           "source": "generated"
         },
         {
@@ -15785,7 +15785,7 @@
           "file": "req/gen/o-kpi.spec.ts",
           "name": "O-KPI-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
+          "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
           "source": "generated"
         },
         {
@@ -16652,7 +16652,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
           "source": "generated"
         },
         {
@@ -16673,7 +16673,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
           "source": "generated"
         },
         {
@@ -16687,7 +16687,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
           "source": "generated"
         }
       ]
@@ -16707,7 +16707,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
           "source": "generated"
         },
         {
@@ -16728,7 +16728,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
           "source": "generated"
         },
         {
@@ -16742,7 +16742,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
           "source": "generated"
         }
       ]
@@ -17134,7 +17134,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
+          "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -17155,7 +17155,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
+          "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -17169,7 +17169,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
+          "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -17196,7 +17196,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
+          "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
           "source": "generated"
         },
         {
@@ -17217,7 +17217,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
+          "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
           "source": "generated"
         },
         {
@@ -17231,7 +17231,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
+          "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
           "source": "generated"
         },
         {
@@ -17382,7 +17382,7 @@
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+          "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
           "source": "generated"
         },
         {
@@ -17403,7 +17403,7 @@
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+          "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
           "source": "generated"
         },
         {
@@ -17417,7 +17417,7 @@
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+          "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
           "source": "generated"
         },
         {
@@ -17568,7 +17568,7 @@
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+          "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -17589,7 +17589,7 @@
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+          "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -17603,7 +17603,7 @@
           "file": "req/gen/o-perf.spec.ts",
           "name": "O-PERF-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+          "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
           "source": "generated"
         },
         {
@@ -17692,7 +17692,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
+          "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
           "source": "generated"
         },
         {
@@ -17713,7 +17713,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
+          "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
           "source": "generated"
         },
         {
@@ -17727,7 +17727,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
+          "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
           "source": "generated"
         },
         {
@@ -17809,7 +17809,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
+          "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
           "source": "generated"
         },
         {
@@ -17830,7 +17830,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
+          "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
           "source": "generated"
         },
         {
@@ -17844,7 +17844,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
+          "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
           "source": "generated"
         },
         {
@@ -17933,7 +17933,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
+          "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
           "source": "generated"
         },
         {
@@ -17954,7 +17954,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
+          "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
           "source": "generated"
         },
         {
@@ -17968,7 +17968,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-03.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
+          "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
           "source": "generated"
         },
         {
@@ -17995,7 +17995,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
           "source": "generated"
         },
         {
@@ -18016,7 +18016,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
           "source": "generated"
         },
         {
@@ -18030,7 +18030,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
           "source": "generated"
         },
         {
@@ -18057,7 +18057,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
           "source": "generated"
         },
         {
@@ -18078,7 +18078,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
           "source": "generated"
         },
         {
@@ -18092,7 +18092,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
           "source": "generated"
         },
         {
@@ -18174,7 +18174,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+          "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
           "source": "generated"
         },
         {
@@ -18195,7 +18195,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+          "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
           "source": "generated"
         },
         {
@@ -18209,7 +18209,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+          "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
           "source": "generated"
         },
         {
@@ -18236,7 +18236,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+          "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
           "source": "generated"
         },
         {
@@ -18257,7 +18257,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+          "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
           "source": "generated"
         },
         {
@@ -18271,7 +18271,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+          "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
           "source": "generated"
         },
         {
@@ -18546,7 +18546,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+          "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
           "source": "generated"
         },
         {
@@ -18567,7 +18567,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+          "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
           "source": "generated"
         },
         {
@@ -18581,7 +18581,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+          "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
           "source": "generated"
         },
         {
@@ -18608,7 +18608,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+          "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
           "source": "generated"
         },
         {
@@ -18629,7 +18629,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+          "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
           "source": "generated"
         },
         {
@@ -18643,7 +18643,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+          "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
           "source": "generated"
         },
         {
@@ -18856,7 +18856,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
+          "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
           "source": "generated"
         },
         {
@@ -18877,7 +18877,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
+          "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
           "source": "generated"
         },
         {
@@ -18891,7 +18891,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
+          "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
           "source": "generated"
         },
         {
@@ -19221,7 +19221,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
+          "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
           "source": "generated"
         },
         {
@@ -19242,7 +19242,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
+          "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
           "source": "generated"
         },
         {
@@ -19256,7 +19256,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
+          "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
           "source": "generated"
         },
         {
@@ -19345,7 +19345,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
+          "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does",
           "source": "generated"
         },
         {
@@ -19366,7 +19366,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
+          "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does",
           "source": "generated"
         },
         {
@@ -19380,7 +19380,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
+          "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does",
           "source": "generated"
         },
         {
@@ -19407,7 +19407,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
+          "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
           "source": "generated"
         },
         {
@@ -19428,7 +19428,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
+          "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
           "source": "generated"
         },
         {
@@ -19442,7 +19442,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
+          "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
           "source": "generated"
         },
         {
@@ -19469,7 +19469,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
+          "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
           "source": "generated"
         },
         {
@@ -19490,7 +19490,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
+          "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
           "source": "generated"
         },
         {
@@ -19504,7 +19504,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
+          "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
           "source": "generated"
         },
         {
@@ -19531,7 +19531,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+          "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
           "source": "generated"
         },
         {
@@ -19552,7 +19552,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+          "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
           "source": "generated"
         },
         {
@@ -19566,7 +19566,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+          "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
           "source": "generated"
         },
         {
@@ -19965,7 +19965,7 @@
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
           "source": "generated"
         },
         {
@@ -19986,7 +19986,7 @@
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
           "source": "generated"
         },
         {
@@ -20000,7 +20000,7 @@
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
           "source": "generated"
         },
         {
@@ -20158,7 +20158,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
+          "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
           "source": "generated"
         },
         {
@@ -20179,7 +20179,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
+          "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
           "source": "generated"
         },
         {
@@ -20193,7 +20193,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
+          "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
           "source": "generated"
         },
         {
@@ -20220,7 +20220,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
+          "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
           "source": "generated"
         },
         {
@@ -20241,7 +20241,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
+          "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
           "source": "generated"
         },
         {
@@ -20255,7 +20255,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
+          "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
           "source": "generated"
         },
         {
@@ -20282,7 +20282,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
+          "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
           "source": "generated"
         },
         {
@@ -20303,7 +20303,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
+          "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
           "source": "generated"
         },
         {
@@ -20317,7 +20317,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-02.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
+          "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
           "source": "generated"
         },
         {
@@ -20399,7 +20399,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
+          "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
           "source": "generated"
         },
         {
@@ -20420,7 +20420,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
+          "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
           "source": "generated"
         },
         {
@@ -20434,7 +20434,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
+          "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
           "source": "generated"
         },
         {
@@ -20461,7 +20461,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
+          "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
           "source": "generated"
         },
         {
@@ -20482,7 +20482,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
+          "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
           "source": "generated"
         },
         {
@@ -20496,7 +20496,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
+          "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
           "source": "generated"
         },
         {
@@ -20709,7 +20709,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
+          "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
           "source": "generated"
         },
         {
@@ -20730,7 +20730,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
+          "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
           "source": "generated"
         },
         {
@@ -20744,7 +20744,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-06.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
+          "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
           "source": "generated"
         },
         {
@@ -21515,7 +21515,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-05.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
+          "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
           "source": "generated"
         },
         {
@@ -21536,7 +21536,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-05.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
+          "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
           "source": "generated"
         },
         {
@@ -21550,7 +21550,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-05.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
+          "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
           "source": "generated"
         },
         {
@@ -21825,7 +21825,7 @@
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
+          "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
           "source": "generated"
         },
         {
@@ -21846,7 +21846,7 @@
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
+          "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
           "source": "generated"
         },
         {
@@ -21860,7 +21860,7 @@
           "file": "req/gen/o-att.spec.ts",
           "name": "O-ATT-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
+          "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
           "source": "generated"
         },
         {
@@ -22364,7 +22364,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-04.R1 · happy · recorded gap",
       "requirement": "A-AUTH-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`"
+      "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22382,7 +22382,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-04.R1 · read-back · recorded gap",
       "requirement": "A-AUTH-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`"
+      "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22394,7 +22394,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-04.R1 · idempotence · recorded gap",
       "requirement": "A-AUTH-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`"
+      "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22436,7 +22436,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-05.R1 · happy · recorded gap",
       "requirement": "A-AUTH-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null"
+      "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22454,7 +22454,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-05.R1 · read-back · recorded gap",
       "requirement": "A-AUTH-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null"
+      "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22466,7 +22466,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-05.R1 · idempotence · recorded gap",
       "requirement": "A-AUTH-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null"
+      "skip": "recorded as a finding, not a gap to fill: needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22580,7 +22580,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · happy · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries"
+      "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22598,7 +22598,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · read-back · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries"
+      "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22610,7 +22610,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-07.R2 · idempotence · recorded gap",
       "requirement": "A-AUTH-07.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries"
+      "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22940,7 +22940,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-05.R1 · happy · recorded gap",
       "requirement": "A-SHELL-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen"
+      "skip": "the read back is not written yet: unwritten: not read."
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -22958,7 +22958,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-05.R1 · read-back · recorded gap",
       "requirement": "A-SHELL-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen"
+      "skip": "the read back is not written yet: unwritten: not read."
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -22970,7 +22970,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-05.R1 · idempotence · recorded gap",
       "requirement": "A-SHELL-05.R1",
-      "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen"
+      "skip": "the read back is not written yet: unwritten: not read."
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23012,7 +23012,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · happy · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown"
+      "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23030,7 +23030,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · read-back · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown"
+      "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23042,13 +23042,13 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-08.R1 · idempotence · recorded gap",
       "requirement": "A-SHELL-08.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown"
+      "skip": "recorded as a finding, not a gap to fill: needs an error thrown inside a screen; test_throw() is not reachable from a generated case"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · happy · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture"
+      "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23066,7 +23066,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · read-back · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture"
+      "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23078,7 +23078,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-10.R1 · idempotence · recorded gap",
       "requirement": "A-SHELL-10.R1",
-      "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture"
+      "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23120,7 +23120,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-02.R4 · happy · recorded gap",
       "requirement": "A-SHELL-02.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes."
+      "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23138,7 +23138,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-02.R4 · read-back · recorded gap",
       "requirement": "A-SHELL-02.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes."
+      "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23150,13 +23150,13 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-02.R4 · idempotence · recorded gap",
       "requirement": "A-SHELL-02.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes."
+      "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-07.R2 · happy · recorded gap",
       "requirement": "A-SHELL-07.R2",
-      "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh."
+      "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23174,7 +23174,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-07.R2 · read-back · recorded gap",
       "requirement": "A-SHELL-07.R2",
-      "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh."
+      "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23186,13 +23186,13 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-07.R2 · idempotence · recorded gap",
       "requirement": "A-SHELL-07.R2",
-      "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh."
+      "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-07.R3 · happy · recorded gap",
       "requirement": "A-SHELL-07.R3",
-      "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build."
+      "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23210,7 +23210,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-07.R3 · read-back · recorded gap",
       "requirement": "A-SHELL-07.R3",
-      "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build."
+      "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23222,7 +23222,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-07.R3 · idempotence · recorded gap",
       "requirement": "A-SHELL-07.R3",
-      "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build."
+      "skip": "recorded as a finding, not a gap to fill: a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23264,7 +23264,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R3 · happy · recorded gap",
       "requirement": "A-SHELL-09.R3",
-      "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device."
+      "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23282,7 +23282,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R3 · read-back · recorded gap",
       "requirement": "A-SHELL-09.R3",
-      "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device."
+      "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23294,13 +23294,13 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R3 · idempotence · recorded gap",
       "requirement": "A-SHELL-09.R3",
-      "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device."
+      "skip": "recorded as a finding, not a gap to fill: signing out empties the panel the hook names, so the hook check fails before the localStorage read can run"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R4 · happy · recorded gap",
       "requirement": "A-SHELL-09.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load."
+      "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23318,7 +23318,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R4 · read-back · recorded gap",
       "requirement": "A-SHELL-09.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load."
+      "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23330,13 +23330,13 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R4 · idempotence · recorded gap",
       "requirement": "A-SHELL-09.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load."
+      "skip": "recorded as a finding, not a gap to fill: needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R5 · happy · recorded gap",
       "requirement": "A-SHELL-09.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is."
+      "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23354,7 +23354,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R5 · read-back · recorded gap",
       "requirement": "A-SHELL-09.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is."
+      "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted"
     },
     {
       "file": "req/gen/a-shell.spec.ts",
@@ -23366,7 +23366,7 @@
       "file": "req/gen/a-shell.spec.ts",
       "name": "A-SHELL-09.R5 · idempotence · recorded gap",
       "requirement": "A-SHELL-09.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is."
+      "skip": "recorded as a finding, not a gap to fill: needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23444,7 +23444,7 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-04.R1 · happy · recorded gap",
       "requirement": "A-UI-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport"
+      "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23462,7 +23462,7 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-04.R1 · read-back · recorded gap",
       "requirement": "A-UI-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport"
+      "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23474,7 +23474,7 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-04.R1 · idempotence · recorded gap",
       "requirement": "A-UI-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport"
+      "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23516,7 +23516,7 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · happy · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical"
+      "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23534,7 +23534,7 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · read-back · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical"
+      "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23546,7 +23546,7 @@
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-06.R1 · idempotence · recorded gap",
       "requirement": "A-UI-06.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical"
+      "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23768,7 +23768,7 @@
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · happy · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row"
+      "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case"
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -23786,7 +23786,7 @@
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · read-back · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row"
+      "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case"
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -23798,7 +23798,7 @@
       "file": "req/gen/o-att.spec.ts",
       "name": "O-ATT-02.R2 · idempotence · recorded gap",
       "requirement": "O-ATT-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row"
+      "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case"
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -24272,7 +24272,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · happy · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one"
+      "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24290,7 +24290,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · read-back · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one"
+      "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24302,7 +24302,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-01.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one"
+      "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24344,7 +24344,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · happy · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total"
+      "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24362,7 +24362,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · read-back · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total"
+      "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24374,7 +24374,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-02.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total"
+      "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24416,7 +24416,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · happy · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload"
+      "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24434,7 +24434,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · read-back · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload"
+      "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24446,13 +24446,13 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-03.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-03.R2",
-      "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload"
+      "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R1 · happy · recorded gap",
       "requirement": "O-DATA-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row"
+      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24470,7 +24470,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R1 · read-back · recorded gap",
       "requirement": "O-DATA-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row"
+      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24482,13 +24482,13 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R1 · idempotence · recorded gap",
       "requirement": "O-DATA-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row"
+      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R2 · happy · recorded gap",
       "requirement": "O-DATA-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched"
+      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24506,7 +24506,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R2 · read-back · recorded gap",
       "requirement": "O-DATA-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched"
+      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24518,7 +24518,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched"
+      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24632,7 +24632,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R5 · happy · recorded gap",
       "requirement": "O-DATA-04.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only."
+      "skip": "recorded as a finding, not a gap to fill: the exported row set is the file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24650,7 +24650,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R5 · read-back · recorded gap",
       "requirement": "O-DATA-04.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only."
+      "skip": "recorded as a finding, not a gap to fill: the exported row set is the file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24662,13 +24662,13 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R5 · idempotence · recorded gap",
       "requirement": "O-DATA-04.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only."
+      "skip": "recorded as a finding, not a gap to fill: the exported row set is the file"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R6 · happy · recorded gap",
       "requirement": "O-DATA-04.R6",
-      "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen."
+      "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24686,7 +24686,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R6 · read-back · recorded gap",
       "requirement": "O-DATA-04.R6",
-      "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen."
+      "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24698,7 +24698,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R6 · idempotence · recorded gap",
       "requirement": "O-DATA-04.R6",
-      "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen."
+      "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24776,7 +24776,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-02.R2 · happy · recorded gap",
       "requirement": "O-DIST-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept"
+      "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24794,7 +24794,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-02.R2 · read-back · recorded gap",
       "requirement": "O-DIST-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept"
+      "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24806,13 +24806,13 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-02.R2 · idempotence · recorded gap",
       "requirement": "O-DIST-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept"
+      "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-04.R1 · happy · recorded gap",
       "requirement": "O-DIST-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused"
+      "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24830,7 +24830,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-04.R1 · read-back · recorded gap",
       "requirement": "O-DIST-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused"
+      "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24842,7 +24842,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-04.R1 · idempotence · recorded gap",
       "requirement": "O-DIST-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused"
+      "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24920,7 +24920,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · happy · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused."
+      "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24938,7 +24938,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · read-back · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused."
+      "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24950,13 +24950,13 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused."
+      "skip": "recorded as a finding, not a gap to fill: a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · happy · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason."
+      "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24974,7 +24974,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · read-back · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason."
+      "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24986,13 +24986,13 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason."
+      "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · happy · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners."
+      "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25010,7 +25010,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · read-back · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners."
+      "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25022,7 +25022,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners."
+      "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25136,7 +25136,7 @@
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R2 · happy · recorded gap",
       "requirement": "O-DND-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
@@ -25154,7 +25154,7 @@
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R2 · read-back · recorded gap",
       "requirement": "O-DND-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
@@ -25166,7 +25166,7 @@
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R2 · idempotence · recorded gap",
       "requirement": "O-DND-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
@@ -25280,7 +25280,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · happy · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused"
+      "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25298,7 +25298,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · read-back · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused"
+      "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25310,7 +25310,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-06.R1 · idempotence · recorded gap",
       "requirement": "O-FREE-06.R1",
-      "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused"
+      "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25388,7 +25388,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R2 · happy · recorded gap",
       "requirement": "O-FREE-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in."
+      "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25406,7 +25406,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R2 · read-back · recorded gap",
       "requirement": "O-FREE-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in."
+      "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25418,13 +25418,13 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R2 · idempotence · recorded gap",
       "requirement": "O-FREE-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in."
+      "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R3 · happy · recorded gap",
       "requirement": "O-FREE-02.R3",
-      "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one."
+      "skip": "recorded as a finding, not a gap to fill: the same two-screen hook"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25442,7 +25442,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R3 · read-back · recorded gap",
       "requirement": "O-FREE-02.R3",
-      "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one."
+      "skip": "recorded as a finding, not a gap to fill: the same two-screen hook"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25454,13 +25454,13 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R3 · idempotence · recorded gap",
       "requirement": "O-FREE-02.R3",
-      "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one."
+      "skip": "recorded as a finding, not a gap to fill: the same two-screen hook"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R4 · happy · recorded gap",
       "requirement": "O-FREE-02.R4",
-      "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded."
+      "skip": "recorded as a finding, not a gap to fill: the same two-screen hook"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25478,7 +25478,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R4 · read-back · recorded gap",
       "requirement": "O-FREE-02.R4",
-      "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded."
+      "skip": "recorded as a finding, not a gap to fill: the same two-screen hook"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25490,7 +25490,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-02.R4 · idempotence · recorded gap",
       "requirement": "O-FREE-02.R4",
-      "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded."
+      "skip": "recorded as a finding, not a gap to fill: the same two-screen hook"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25532,7 +25532,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R3 · happy · recorded gap",
       "requirement": "O-FREE-03.R3",
-      "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer."
+      "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25550,7 +25550,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R3 · read-back · recorded gap",
       "requirement": "O-FREE-03.R3",
-      "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer."
+      "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25562,13 +25562,13 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R3 · idempotence · recorded gap",
       "requirement": "O-FREE-03.R3",
-      "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer."
+      "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead"
     },
     {
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R4 · happy · recorded gap",
       "requirement": "O-FREE-03.R4",
-      "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount."
+      "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25586,7 +25586,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R4 · read-back · recorded gap",
       "requirement": "O-FREE-03.R4",
-      "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount."
+      "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25598,7 +25598,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R4 · idempotence · recorded gap",
       "requirement": "O-FREE-03.R4",
-      "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount."
+      "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25748,7 +25748,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-02.R1 · happy · recorded gap",
       "requirement": "O-IMPORT-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count"
+      "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25766,7 +25766,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-02.R1 · read-back · recorded gap",
       "requirement": "O-IMPORT-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count"
+      "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25778,13 +25778,13 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-02.R1 · idempotence · recorded gap",
       "requirement": "O-IMPORT-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count"
+      "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-02.R2 · happy · recorded gap",
       "requirement": "O-IMPORT-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged"
+      "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25802,7 +25802,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-02.R2 · read-back · recorded gap",
       "requirement": "O-IMPORT-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged"
+      "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25814,7 +25814,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-02.R2 · idempotence · recorded gap",
       "requirement": "O-IMPORT-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged"
+      "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25928,7 +25928,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · happy · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
+      "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25946,7 +25946,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · read-back · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
+      "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25958,7 +25958,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · idempotence · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
+      "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -26180,7 +26180,7 @@
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · happy · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered"
+      "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26198,7 +26198,7 @@
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · read-back · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered"
+      "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26210,7 +26210,7 @@
       "file": "req/gen/o-kpi.spec.ts",
       "name": "O-KPI-02.R2 · idempotence · recorded gap",
       "requirement": "O-KPI-02.R2",
-      "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered"
+      "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26684,7 +26684,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · happy · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass"
+      "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26702,7 +26702,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · read-back · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass"
+      "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26714,13 +26714,13 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · idempotence · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass"
+      "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R2 · happy · recorded gap",
       "requirement": "O-OPS-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope"
+      "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26738,7 +26738,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R2 · read-back · recorded gap",
       "requirement": "O-OPS-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope"
+      "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26750,7 +26750,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R2 · idempotence · recorded gap",
       "requirement": "O-OPS-04.R2",
-      "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope"
+      "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26792,7 +26792,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R5 · happy · recorded gap",
       "requirement": "O-OPS-01.R5",
-      "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week."
+      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26810,7 +26810,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R5 · read-back · recorded gap",
       "requirement": "O-OPS-01.R5",
-      "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week."
+      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26822,13 +26822,13 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R5 · idempotence · recorded gap",
       "requirement": "O-OPS-01.R5",
-      "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week."
+      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R6 · happy · recorded gap",
       "requirement": "O-OPS-01.R6",
-      "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes."
+      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26846,7 +26846,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R6 · read-back · recorded gap",
       "requirement": "O-OPS-01.R6",
-      "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes."
+      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26858,7 +26858,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R6 · idempotence · recorded gap",
       "requirement": "O-OPS-01.R6",
-      "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes."
+      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software"
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26936,7 +26936,7 @@
       "file": "req/gen/o-over.spec.ts",
       "name": "O-OVER-01.R3 · happy · recorded gap",
       "requirement": "O-OVER-01.R3",
-      "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum"
+      "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells"
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26954,7 +26954,7 @@
       "file": "req/gen/o-over.spec.ts",
       "name": "O-OVER-01.R3 · read-back · recorded gap",
       "requirement": "O-OVER-01.R3",
-      "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum"
+      "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells"
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26966,7 +26966,7 @@
       "file": "req/gen/o-over.spec.ts",
       "name": "O-OVER-01.R3 · idempotence · recorded gap",
       "requirement": "O-OVER-01.R3",
-      "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum"
+      "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells"
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -27080,7 +27080,7 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · happy · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
+      "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
@@ -27098,7 +27098,7 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · read-back · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
+      "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
@@ -27110,7 +27110,7 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-01.R2 · idempotence · recorded gap",
       "requirement": "O-PERF-01.R2",
-      "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable"
+      "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
@@ -27188,7 +27188,7 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-04.R1 · happy · recorded gap",
       "requirement": "O-PERF-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open"
+      "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
@@ -27206,7 +27206,7 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-04.R1 · read-back · recorded gap",
       "requirement": "O-PERF-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open"
+      "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case"
     },
     {
       "file": "req/gen/o-perf.spec.ts",
@@ -27218,7 +27218,7 @@
       "file": "req/gen/o-perf.spec.ts",
       "name": "O-PERF-04.R1 · idempotence · recorded gap",
       "requirement": "O-PERF-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open"
+      "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case"
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -28232,7 +28232,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-05.R4 · happy · recorded gap",
       "requirement": "O-USERS-05.R4",
-      "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show."
+      "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -28250,7 +28250,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-05.R4 · read-back · recorded gap",
       "requirement": "O-USERS-05.R4",
-      "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show."
+      "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -28262,7 +28262,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-05.R4 · idempotence · recorded gap",
       "requirement": "O-USERS-05.R4",
-      "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show."
+      "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison"
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -34568,7 +34568,7 @@
       "file": "req/gen/s-tools.spec.ts",
       "name": "S-TOOLS-01.R3 · happy · recorded gap",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total."
+      "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34586,7 +34586,7 @@
       "file": "req/gen/s-tools.spec.ts",
       "name": "S-TOOLS-01.R3 · read-back · recorded gap",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total."
+      "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34598,13 +34598,13 @@
       "file": "req/gen/s-tools.spec.ts",
       "name": "S-TOOLS-01.R3 · idempotence · recorded gap",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total."
+      "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
     },
     {
       "file": "req/gen/s-tools.spec.ts",
       "name": "S-TOOLS-01.R4 · happy · recorded gap",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left."
+      "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34622,7 +34622,7 @@
       "file": "req/gen/s-tools.spec.ts",
       "name": "S-TOOLS-01.R4 · read-back · recorded gap",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left."
+      "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34634,7 +34634,7 @@
       "file": "req/gen/s-tools.spec.ts",
       "name": "S-TOOLS-01.R4 · idempotence · recorded gap",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left."
+      "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
     },
     {
       "file": "req/h1-access-and-shell.spec.ts",

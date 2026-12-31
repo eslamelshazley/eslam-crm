@@ -165,7 +165,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+  "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -241,7 +241,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+  "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -295,7 +295,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
+  "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -643,7 +643,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -720,7 +720,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -770,7 +770,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
   "setup": null,
   "steps": null,
   "secondRole": "T",

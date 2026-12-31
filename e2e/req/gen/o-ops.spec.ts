@@ -1027,7 +1027,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
+  "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
   "setup": null,
   "steps": [
    {
@@ -1115,7 +1115,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
+  "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
   "setup": null,
   "steps": [
    {
@@ -1175,7 +1175,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
+  "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
   "setup": null,
   "steps": [
    {
@@ -1206,7 +1206,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
+  "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1285,7 +1285,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
+  "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1335,7 +1335,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
+  "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1506,7 +1506,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
   "setup": null,
   "steps": [
    {
@@ -1591,7 +1591,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
   "setup": null,
   "steps": [
    {
@@ -1651,7 +1651,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
   "setup": null,
   "steps": [
    {
@@ -1679,7 +1679,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
   "setup": null,
   "steps": [
    {
@@ -1760,7 +1760,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
   "setup": null,
   "steps": [
    {
@@ -1820,7 +1820,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
   "setup": null,
   "steps": [
    {

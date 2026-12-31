@@ -241,7 +241,18 @@ function present(raw) {
    and prose is a recorded gap, not a pass. */
 function deriveRb(row) {
   if (row.rb && row.rb.table && row.rb.column) return { rb: row.rb, why: null };
-  if (row.dom && row.dom.selector) return { rb: { dom: row.dom }, why: null };
+  /* a row that names its query itself: the same two forms the prose scan looks for, written out
+     instead of spelled in a sentence */
+  if (row.rb && row.rb.fn === 'test_scalar' && Array.isArray(row.rb.args)) {
+    if (!SCALARS.has(row.rb.args[0])) return { rb: null, why: 'named query not in the hook layer: ' + row.rb.args[0] };
+    return { rb: row.rb, why: null };
+  }
+  if (row.rb && row.rb.fn === 'test_rows' && Array.isArray(row.rb.args)) {
+    if (!TABLES.has(row.rb.args[0])) return { rb: null, why: 'named query not in the hook layer: test_rows(' + row.rb.args[0] + ')' };
+    return { rb: row.rb, why: null };
+  }
+  /* a device value has no selector: what survives in localStorage is the read back */
+  if (row.dom && (row.dom.selector || row.dom.ls)) return { rb: { dom: row.dom }, why: null };
   const text = String(row.readback || '');
 
   const sc = text.match(/test_scalar\(\s*'([a-z0-9_]+)'/);
@@ -319,7 +330,13 @@ for (const row of hooks) {
        read back stays required: without one you cannot tell a pass from a failure. */
     if (!RUNNABLE_KINDS.has(kind) && !spec) skip = KIND_GAP[kind] + row.code;
     else if (!RUNNABLE_KINDS.has(kind)) skip = kindRead.why;
-    else if (!rb) skip = rbWhy || ('the read back is prose, not a machine-checkable read: ' + row.readback);
+    /* a row that says why its read back cannot be machine-checked keeps its skip in its own
+       words, so the map records a decision instead of a row nobody reached */
+    else if (!rb) skip = row.readback_why
+      ? 'recorded as a finding, not a gap to fill: ' + row.readback_why
+      : (row.unwritten_why
+        ? 'the read back is not written yet: ' + row.unwritten_why
+        : (rbWhy || ('the read back is prose, not a machine-checkable read: ' + row.readback)));
 
     const entry = {
       code: row.code,

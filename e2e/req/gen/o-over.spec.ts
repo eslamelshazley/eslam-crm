@@ -313,7 +313,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+  "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -383,7 +383,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+  "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -433,7 +433,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+  "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
   "setup": null,
   "steps": null,
   "secondRole": "T",

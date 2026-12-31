@@ -373,7 +373,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -440,7 +440,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -488,7 +488,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -509,7 +509,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+  "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -580,7 +580,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+  "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -626,7 +626,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
+  "skip": "recorded as a finding, not a gap to fill: needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1164,7 +1164,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
+  "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1232,7 +1232,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
+  "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1278,7 +1278,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
+  "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
   "setup": null,
   "steps": null,
   "secondRole": "H",

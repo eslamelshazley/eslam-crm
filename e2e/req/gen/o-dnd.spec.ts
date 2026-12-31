@@ -24,7 +24,7 @@ const ROWS = [
    "S",
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -97,7 +97,7 @@ const ROWS = [
    "S",
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -143,7 +143,7 @@ const ROWS = [
    "S",
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
   "setup": null,
   "steps": null,
   "secondRole": "T",

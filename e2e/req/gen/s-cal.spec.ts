@@ -24,8 +24,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "cal_month"
-   ],
-   "raw": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time"
+   ]
   },
   "roles": [
    "S",
@@ -114,8 +113,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "cal_month"
-   ],
-   "raw": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time"
+   ]
   },
   "roles": [
    "S",
@@ -203,8 +201,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "cal_range"
-   ],
-   "raw": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched"
+   ]
   },
   "roles": [
    "S",
@@ -290,8 +287,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "cal_range"
-   ],
-   "raw": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched"
+   ]
   },
   "roles": [
    "S",
@@ -931,8 +927,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "cal_people"
-   ],
-   "raw": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner"
+   ]
   },
   "roles": [
    "T",
@@ -1015,8 +1010,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "cal_people"
-   ],
-   "raw": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner"
+   ]
   },
   "roles": [
    "T",

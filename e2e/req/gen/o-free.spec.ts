@@ -217,7 +217,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
+  "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
   "setup": null,
   "steps": [
    {
@@ -314,7 +314,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
+  "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
   "setup": null,
   "steps": [
    {
@@ -376,7 +376,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
+  "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
   "setup": null,
   "steps": [
    {
@@ -804,7 +804,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
+  "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -886,7 +886,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
+  "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -938,7 +938,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
+  "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -963,7 +963,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
+  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1045,7 +1045,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
+  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1097,7 +1097,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
+  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1122,7 +1122,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
+  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1204,7 +1204,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
+  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1256,7 +1256,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
+  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1424,7 +1424,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
+  "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1491,7 +1491,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
+  "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1537,7 +1537,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
+  "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1559,7 +1559,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
+  "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1626,7 +1626,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
+  "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1672,7 +1672,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
+  "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
   "setup": null,
   "steps": null,
   "secondRole": "H",

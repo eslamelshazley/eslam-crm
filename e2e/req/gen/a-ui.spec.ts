@@ -476,7 +476,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+  "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
   "setup": null,
   "steps": [
    {
@@ -579,7 +579,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+  "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
   "setup": null,
   "steps": [
    {
@@ -646,7 +646,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+  "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
   "setup": null,
   "steps": [
    {
@@ -860,7 +860,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
+  "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens",
   "setup": null,
   "steps": [
    {
@@ -963,7 +963,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
+  "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens",
   "setup": null,
   "steps": [
    {
@@ -1030,7 +1030,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
+  "skip": "recorded as a finding, not a gap to fill: three title arrays on three screens compared to each other; one assertion cannot read three screens",
   "setup": null,
   "steps": [
    {

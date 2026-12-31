@@ -24,8 +24,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "roi"
-   ],
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
+   ]
   },
   "roles": [
    "S",
@@ -126,8 +125,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "roi"
-   ],
-   "raw": "the four figures equal `test_scalar('roi',{paid,rate,years})`"
+   ]
   },
   "roles": [
    "S",
@@ -230,7 +228,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
+  "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "setup": null,
   "steps": [
    {
@@ -313,7 +311,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
+  "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "setup": null,
   "steps": [
    {
@@ -368,7 +366,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
+  "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "setup": null,
   "steps": [
    {
@@ -396,7 +394,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
+  "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "setup": null,
   "steps": [
    {
@@ -479,7 +477,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
+  "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "setup": null,
   "steps": [
    {
@@ -534,7 +532,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
+  "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "setup": null,
   "steps": [
    {

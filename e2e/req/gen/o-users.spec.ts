@@ -1773,7 +1773,7 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
+  "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1840,7 +1840,7 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
+  "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1886,7 +1886,7 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
+  "skip": "recorded as a finding, not a gap to fill: an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
   "setup": null,
   "steps": null,
   "secondRole": "O",

@@ -581,8 +581,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "notif_events"
-   ],
-   "raw": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive"
+   ]
   },
   "roles": [
    "S",
@@ -690,8 +689,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "notif_events"
-   ],
-   "raw": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive"
+   ]
   },
   "roles": [
    "S",
@@ -982,8 +980,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "notif_meta"
-   ],
-   "raw": "name, priority and needs-action equal `test_scalar('notif_meta',{event})`"
+   ]
   },
   "roles": [
    "S",
@@ -1090,8 +1087,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "notif_meta"
-   ],
-   "raw": "name, priority and needs-action equal `test_scalar('notif_meta',{event})`"
+   ]
   },
   "roles": [
    "S",

@@ -23,8 +23,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "panel_boxes"
-   ],
-   "raw": "exactly one `#det-<i>` visible; its boxes equal `test_scalar('panel_boxes',{result})`"
+   ]
   },
   "roles": [
    "S"
@@ -101,8 +100,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "panel_boxes"
-   ],
-   "raw": "exactly one `#det-<i>` visible; its boxes equal `test_scalar('panel_boxes',{result})`"
+   ]
   },
   "roles": [
    "S"
@@ -2355,8 +2353,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "attempts_by_batch"
-   ],
-   "raw": "groups equal `test_scalar('attempts_by_batch')`, newest batch first"
+   ]
   },
   "roles": [
    "S"
@@ -2433,8 +2430,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "attempts_by_batch"
-   ],
-   "raw": "groups equal `test_scalar('attempts_by_batch')`, newest batch first"
+   ]
   },
   "roles": [
    "S"
@@ -3961,8 +3957,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "final_state"
-   ],
-   "raw": "`test_scalar('final_state',{result})` matches the final-states table: keep, return, block"
+   ]
   },
   "roles": [
    "S",
@@ -4048,8 +4043,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "final_state"
-   ],
-   "raw": "`test_scalar('final_state',{result})` matches the final-states table: keep, return, block"
+   ]
   },
   "roles": [
    "S",

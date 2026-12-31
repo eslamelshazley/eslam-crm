@@ -182,7 +182,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
+  "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -249,7 +249,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
+  "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -297,7 +297,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
+  "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -465,7 +465,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
+  "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -534,7 +534,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
+  "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -580,7 +580,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
+  "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -760,7 +760,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
+  "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -823,7 +823,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
+  "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -869,7 +869,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
+  "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -890,7 +890,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -957,7 +957,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1003,7 +1003,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1025,7 +1025,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1096,7 +1096,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1142,7 +1142,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1634,7 +1634,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+  "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1704,7 +1704,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+  "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1752,7 +1752,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
+  "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1775,7 +1775,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+  "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1845,7 +1845,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+  "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1895,7 +1895,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
+  "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
   "setup": null,
   "steps": null,
   "secondRole": "H",

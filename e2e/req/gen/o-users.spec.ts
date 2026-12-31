@@ -327,7 +327,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -351,7 +355,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -378,7 +386,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -403,7 +415,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -429,7 +445,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -454,7 +474,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -478,7 +502,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -501,7 +529,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -525,7 +557,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -548,7 +584,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -573,7 +613,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -597,7 +641,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -621,7 +669,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -644,7 +696,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -668,7 +724,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -691,7 +751,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -716,7 +780,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -740,7 +808,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -764,7 +836,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -787,7 +863,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -811,7 +891,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -834,7 +918,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -859,7 +947,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -883,7 +975,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -907,7 +1003,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -930,7 +1030,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -956,7 +1060,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -980,7 +1088,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1005,7 +1117,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1029,7 +1145,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1053,7 +1173,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1076,7 +1200,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1100,7 +1228,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1123,7 +1255,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1146,7 +1282,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1170,7 +1310,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1195,7 +1339,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1218,7 +1366,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1239,7 +1391,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-04.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1263,7 +1419,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1288,7 +1448,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1312,7 +1476,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1337,7 +1505,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1360,7 +1532,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1381,7 +1557,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-USERS-04.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1405,7 +1585,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1430,7 +1614,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1454,7 +1642,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "users"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,

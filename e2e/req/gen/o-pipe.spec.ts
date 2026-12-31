@@ -673,7 +673,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -699,7 +706,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -726,7 +740,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -753,7 +774,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -779,7 +807,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -806,7 +841,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -831,7 +873,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -854,7 +903,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -880,7 +936,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -905,7 +968,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -928,7 +998,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -952,7 +1029,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -981,7 +1065,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1006,7 +1097,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1029,7 +1127,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PIPE-05.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1057,7 +1162,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1084,7 +1196,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1110,7 +1229,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1289,7 +1415,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1309,7 +1442,14 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1329,7 +1469,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1355,7 +1502,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1375,7 +1529,14 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PIPE-07.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1401,7 +1562,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1427,7 +1595,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1452,7 +1627,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1478,7 +1660,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1505,7 +1694,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1530,7 +1726,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1556,7 +1759,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1583,7 +1793,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1608,7 +1825,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1636,7 +1860,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1663,7 +1894,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1688,7 +1926,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1714,7 +1959,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1743,7 +1995,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1768,7 +2027,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1791,7 +2057,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PIPE-06.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1819,7 +2092,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1846,7 +2126,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1872,7 +2159,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1902,7 +2196,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1927,7 +2228,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1955,7 +2263,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1985,7 +2300,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -2010,7 +2332,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -2036,7 +2365,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -2063,7 +2399,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2083,7 +2426,14 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2103,7 +2453,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2129,7 +2486,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2149,7 +2513,14 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PIPE-07.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2175,7 +2546,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2199,7 +2577,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2219,7 +2604,14 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2239,7 +2631,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2263,7 +2662,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2283,7 +2689,14 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PIPE-07.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2307,7 +2720,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2331,7 +2751,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2351,7 +2778,14 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R6",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2371,7 +2805,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R6",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2395,7 +2836,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2415,7 +2863,14 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PIPE-07.R6",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -2439,7 +2894,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,

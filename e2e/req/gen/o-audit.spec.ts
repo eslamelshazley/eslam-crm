@@ -186,7 +186,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -209,7 +216,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -235,7 +249,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -259,7 +280,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -284,7 +312,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -308,7 +343,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-testid=admin-tab-table]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,

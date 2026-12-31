@@ -380,9 +380,16 @@ function screenStep(row) {
     try { t = fs.readFileSync(path.join(APP, f), 'utf8'); } catch { continue; }
     const i = t.indexOf(needle);
     if (i < 0) continue;
-    const head = t.lastIndexOf('function ', i);
-    const name = head >= 0 ? t.slice(head + 9).split('(')[0].trim() : '';
-    const rail = SCREEN_RAIL[name];
+    /* the nearest function is often a helper inside the screen, so walk outwards until one of
+       the screen painters is found: stopping at the first function name missed every row whose
+       selector sits inside a nested builder */
+    let head = t.lastIndexOf('function ', i);
+    let rail = null;
+    while (head >= 0) {
+      const name = t.slice(head + 9).split('(')[0].trim();
+      if (SCREEN_RAIL[name]) { rail = SCREEN_RAIL[name]; break; }
+      head = t.lastIndexOf('function ', head - 1);
+    }
     if (rail) {
       /* the management rail opens a hub, and the screen the row wants is a sub-tab inside it:
          clicking the rail alone lands on the hub, which is why a row that checked immediately

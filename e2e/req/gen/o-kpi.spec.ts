@@ -384,7 +384,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -408,7 +415,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -430,7 +444,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-KPI-02.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -457,7 +478,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -483,7 +511,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -508,7 +543,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -536,7 +578,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -560,7 +609,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -582,7 +638,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-KPI-02.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -609,7 +672,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -635,7 +705,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -660,7 +737,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1006,7 +1090,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1029,7 +1120,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1050,7 +1148,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-KPI-05.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1076,7 +1181,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1101,7 +1213,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1125,7 +1244,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1346,7 +1472,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1369,7 +1502,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1390,7 +1530,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-KPI-05.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1416,7 +1563,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1439,7 +1593,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1463,7 +1624,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "kpi"
+   },
+   {
+    "click": "[data-testid=admin-tab-numbers]"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,

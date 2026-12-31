@@ -944,7 +944,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -965,7 +969,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-ATT-01.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -986,7 +994,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-ATT-01.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1007,7 +1019,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1028,7 +1044,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-ATT-01.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1049,7 +1069,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1074,7 +1098,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1098,7 +1126,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1120,7 +1152,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-ATT-01.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1145,7 +1181,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1171,7 +1211,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1196,7 +1240,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,

@@ -7465,6 +7465,7 @@ async function drawBackup(holder) {
     const rep = $('ops-report');
     const file = f && f.files && f.files[0];
     if (!file) { toast('اختار ملف الأول', true); return; }
+    const startedAt = Date.now();
     rb.disabled = true;
     try {
       const text = await file.text();
@@ -7511,6 +7512,12 @@ async function drawBackup(holder) {
         created_by: me.id, kind: 'restore_test',
         tables: perTable.map((r) => ({ table: r.table, rows: r.rows })),
         total_rows: total, file_name: file.name, file_bytes: file.size,
+        /* the three columns 0235 adds: how long the read took, the photos the dump lists when
+           it lists them, and the passwords this screen reset - none, it only reads */
+        duration_ms: Date.now() - startedAt,
+        photos_count: (data && Array.isArray(data.photos)) ? data.photos.length
+          : ((data && data.storage && Array.isArray(data.storage.photos)) ? data.storage.photos.length : null),
+        passwords_reset: null,
         status: problems.length ? 'failed' : 'tested',
         note: (problems.length ? problems.slice(0, 6).join(' | ') + ' · ' : '') + (notes.length ? notes.length + ' جدول ناقص · ' : '') + backupCoverNote(),
       });

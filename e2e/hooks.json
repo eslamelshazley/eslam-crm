@@ -46,7 +46,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -103,7 +104,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -181,7 +183,8 @@
    "selector": "#login-msg",
    "expect": "text",
    "value": "اسم المستخدم أو الباسورد غلط."
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -259,7 +262,8 @@
    "selector": "#login-msg",
    "expect": "text",
    "value": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل."
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -318,7 +322,8 @@
   "dom": {
    "selector": "#screen-login",
    "expect": "visible"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -376,7 +381,8 @@
   "dom": {
    "ls": "crm_theme",
    "expect": "present"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "A-AUTH",
@@ -436,7 +442,8 @@
   "dom": {
    "selector": "#seller .rail",
    "expect": "absent"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -486,7 +493,8 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in"
+  "readback_why": "needs an inactive profile; no fixture deactivates an account, and the message only exists after a failed sign-in",
+  "read_strength": "none"
  },
  {
   "area": "A-AUTH",
@@ -515,7 +523,8 @@
     "kind": "idempotence",
     "finding": "same: there is no value here to repeat, only a sentence to correct."
    }
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "A-AUTH",
@@ -577,7 +586,8 @@
     "reload": true
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -634,7 +644,8 @@
     "reload": true
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-AUTH",
@@ -697,7 +708,8 @@
   "dom": {
    "selector": "#screen-login",
    "expect": "visible"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "A-AUTH",
@@ -709,7 +721,8 @@
   "retired": [
    "A-AUTH-08.R4",
    "A-AUTH-08.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "A-AUTH",
@@ -717,7 +730,8 @@
   "code": "A-AUTH-08.R2",
   "hook": "`test_force('<data>','<op>','<role>',<id>)`",
   "call": "one matrix cell",
-  "readback": "`test_force` returns allowed or refused for that cell"
+  "readback": "`test_force` returns allowed or refused for that cell",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -774,7 +788,8 @@
     }
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-SHELL",
@@ -843,7 +858,8 @@
   "dom": {
    "selector": ".ldetail:not([hidden])",
    "expect": "visible"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "A-SHELL",
@@ -856,7 +872,8 @@
    "A-SHELL-02.R3",
    "A-SHELL-02.R4"
   ],
-  "unwritten_why": "unwritten: the read-only half is covered by A-SHELL-02.R3-b and the theme half by A-SHELL-03.R1."
+  "unwritten_why": "unwritten: the read-only half is covered by A-SHELL-02.R3-b and the theme half by A-SHELL-03.R1.",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -911,7 +928,8 @@
     "click": "#myacct"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -976,7 +994,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-SHELL",
@@ -1038,7 +1057,8 @@
    "expect": "attr",
    "name": "lang",
    "value": "en"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -1102,7 +1122,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-SHELL",
@@ -1155,7 +1176,8 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "the claim is that no Arabic character is left on a management screen, and the runner reads elements, not text nodes; it needs a read that returns the untranslated strings on a screen."
+  "readback_why": "the claim is that no Arabic character is left on a management screen, and the runner reads elements, not text nodes; it needs a read that returns the untranslated strings on a screen.",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -1206,7 +1228,8 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-SHELL",
@@ -1219,7 +1242,8 @@
    "A-SHELL-07.R2",
    "A-SHELL-07.R3"
   ],
-  "unwritten_why": "partly covered by A-SHELL-07.R2-a and A-SHELL-07.R3-a; the one-deploy-one-reload rule needs both halves in one run."
+  "unwritten_why": "partly covered by A-SHELL-07.R2-a and A-SHELL-07.R3-a; the one-deploy-one-reload rule needs both halves in one run.",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -1268,7 +1292,8 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "needs an error thrown inside a screen; test_throw() is not reachable from a generated case"
+  "readback_why": "needs an error thrown inside a screen; test_throw() is not reachable from a generated case",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -1283,7 +1308,8 @@
    "A-SHELL-09.R4",
    "A-SHELL-09.R5"
   ],
-  "unwritten_why": "unwritten: not read."
+  "unwritten_why": "unwritten: not read.",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -1346,7 +1372,8 @@
   "dom": {
    "selector": "[data-testid=cal-day-meet]",
    "expect": "visible"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -1406,7 +1433,8 @@
     "p_scenario": "lead_private_pool"
    }
   },
-  "panelOpened": true
+  "panelOpened": true,
+  "read_strength": "dom"
  },
  {
   "area": "A-UI",
@@ -1471,7 +1499,8 @@
    "value": "lead_info"
   },
   "panelOpened": true,
-  "readback_why": "the claim is the order of the boxes, and a dom assertion cannot read order; it needs a read that returns the data-box values in document order."
+  "readback_why": "the claim is the order of the boxes, and a dom assertion cannot read order; it needs a read that returns the data-box values in document order.",
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -1483,7 +1512,8 @@
   "retired": [
    "A-UI-03.R2",
    "A-UI-03.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -1546,7 +1576,8 @@
   "dom": {
    "selector": "[id^=\"save-\"]",
    "expect": "visible"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -1587,7 +1618,8 @@
     "kind": "idempotence",
     "finding": "same: there is no row to repeat the draw on."
    }
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -1646,7 +1678,8 @@
   ],
   "secondRole": "T",
   "readback_why": "three title arrays on three screens compared to each other; one assertion cannot read three screens",
-  "panelOpened": true
+  "panelOpened": true,
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -1654,7 +1687,8 @@
   "code": "A-UI-07.R1",
   "hook": "`[data-testid=box][data-empty=1]`",
   "call": "`drawPanel(i)` with an empty state",
-  "readback": "the title is present; dash count equals the box's field count"
+  "readback": "the title is present; dash count equals the box's field count",
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -1714,7 +1748,8 @@
     "rail": "leads"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "S-PIPE",
@@ -1727,7 +1762,8 @@
    "S-PIPE-01.R5",
    "S-PIPE-01.R6",
    "S-PIPE-01.R7"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -1767,7 +1803,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -1807,7 +1844,8 @@
   "rb": {
    "table": "batch_leads",
    "column": "closed_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -1847,7 +1885,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -1887,7 +1926,8 @@
   "rb": {
    "table": "batches",
    "column": "size"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -1927,7 +1967,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -1967,7 +2008,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -1979,7 +2021,8 @@
   "retired": [
    "S-PIPE-04.R3",
    "S-PIPE-04.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2019,7 +2062,8 @@
   "rb": {
    "table": "batches",
    "column": "size"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2059,7 +2103,8 @@
   "rb": {
    "table": "leads",
    "column": "dnc_reason"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2099,7 +2144,8 @@
   "rb": {
    "table": "lead_cil",
    "column": "sent_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2139,7 +2185,8 @@
   "rb": {
    "table": "leads",
    "column": "attempt_count"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2179,7 +2226,8 @@
   "rb": {
    "table": "leads",
    "column": "attempt_count"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2219,7 +2267,8 @@
   "rb": {
    "table": "attempts",
    "column": "outcome"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2259,7 +2308,8 @@
   "rb": {
    "table": "attempts",
    "column": "outcome"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2267,7 +2317,8 @@
   "code": "S-PIPE-06.R3",
   "hook": "`[data-testid=toast-undo]`",
   "call": "`void_attempt`",
-  "readback": "attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes"
+  "readback": "attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2326,7 +2377,8 @@
      "text": "01"
     }
    }
-  ]
+  ],
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -2338,7 +2390,8 @@
   "retired": [
    "S-PIPE-08.R2",
    "S-PIPE-08.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2388,7 +2441,8 @@
    "args": [
     "leads_by_campaign_label"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -2438,7 +2492,8 @@
    "args": [
     "leads_future_owned"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -2478,7 +2533,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2528,7 +2584,8 @@
    "args": [
     "follow_order"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -2569,7 +2626,8 @@
     "table": "leads",
     "column": "owner_id"
    }
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2619,7 +2677,8 @@
    "args": [
     "follow_counts"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -2669,7 +2728,8 @@
    "args": [
     "meeting_leads"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -2709,7 +2769,8 @@
   "rb": {
    "table": "meetings",
    "column": "held"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2722,7 +2783,8 @@
    "S-PIPE-14.R4",
    "S-PIPE-14.R5",
    "S-PIPE-14.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2730,7 +2792,8 @@
   "code": "S-PIPE-14.R2",
   "hook": "`#ac-phone`, `[data-testid=ac-save]`",
   "call": "`addClient()` on an existing phone",
-  "readback": "`leads` count unchanged; `#ac-err` text «موجود بالفعل»"
+  "readback": "`leads` count unchanged; `#ac-err` text «موجود بالفعل»",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2742,7 +2805,8 @@
   "retired": [
    "S-PIPE-14.R7",
    "S-PIPE-14.R8"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2754,7 +2818,8 @@
   "retired": [
    "S-PIPE-15.R5",
    "S-PIPE-15.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2794,7 +2859,8 @@
   "rb": {
    "table": "suppression",
    "column": "reason"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2834,7 +2900,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2846,7 +2913,8 @@
   "retired": [
    "S-PIPE-16.R3",
    "S-PIPE-16.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2859,7 +2927,8 @@
    "S-PIPE-16.R5",
    "S-PIPE-16.R6",
    "S-PIPE-16.R7"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2899,7 +2968,8 @@
   "rb": {
    "table": "batches",
    "column": "status"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -2911,7 +2981,8 @@
   "retired": [
    "S-PIPE-17.R3",
    "S-PIPE-17.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2924,7 +2995,8 @@
    "S-PIPE-18.R3",
    "S-PIPE-18.R4",
    "S-PIPE-18.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -2964,7 +3036,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -3004,7 +3077,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -3044,7 +3118,8 @@
   "rb": {
    "table": "leads",
    "column": "pull_count"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -3084,7 +3159,8 @@
     "table": "settings",
     "column": "batch_size"
    }
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -3124,7 +3200,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -3164,7 +3241,8 @@
   "rb": {
    "table": "settings",
    "column": "batch_size"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -3177,7 +3255,8 @@
    "S-PIPE-21.R4",
    "S-PIPE-21.R5",
    "S-PIPE-21.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -3189,7 +3268,8 @@
   "retired": [
    "S-PIPE-21.R7",
    "S-PIPE-21.R8"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -3229,7 +3309,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -3244,7 +3325,8 @@
    "S-PIPE-22.R6",
    "S-PIPE-22.R7",
    "S-PIPE-22.R8"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -3256,7 +3338,8 @@
   "retired": [
    "S-PIPE-22.R9",
    "S-PIPE-22.R10"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -3296,7 +3379,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3346,7 +3430,8 @@
    "args": [
     "panel_boxes"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-LEAD",
@@ -3386,7 +3471,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3398,7 +3484,8 @@
   "retired": [
    "S-LEAD-03.R2",
    "S-LEAD-03.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -3438,7 +3525,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3478,7 +3566,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3490,7 +3579,8 @@
   "retired": [
    "S-LEAD-05.R4",
    "S-LEAD-05.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -3534,7 +3624,8 @@
     "table": "meetings",
     "column": "scheduled_at"
    }
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3574,7 +3665,8 @@
   "rb": {
    "table": "meetings",
    "column": "scheduled_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3614,7 +3706,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3654,7 +3747,8 @@
   "rb": {
    "table": "resale_interests",
    "column": "lead_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3694,7 +3788,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3706,7 +3801,8 @@
   "retired": [
    "S-LEAD-09.R2",
    "S-LEAD-09.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -3746,7 +3842,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3786,7 +3883,8 @@
   "rb": {
    "table": "lead_cil",
    "column": "sent_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3826,7 +3924,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3866,7 +3965,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3906,7 +4006,8 @@
   "rb": {
    "table": "lead_cil",
    "column": "sent_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3918,7 +4019,8 @@
   "retired": [
    "S-LEAD-12.R3",
    "S-LEAD-12.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -3958,7 +4060,8 @@
   "rb": {
    "table": "attempts",
    "column": "outcome"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -3998,7 +4101,8 @@
   "rb": {
    "table": "lead_state",
    "column": "updated_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4048,7 +4152,8 @@
    "args": [
     "attempts_by_batch"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-LEAD",
@@ -4088,7 +4193,8 @@
   "rb": {
    "table": "suppression",
    "column": "reason"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4128,7 +4234,8 @@
   "rb": {
    "table": "leads",
    "column": "is_dnc"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4168,7 +4275,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4180,7 +4288,8 @@
   "retired": [
    "S-LEAD-15.R4",
    "S-LEAD-15.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -4188,7 +4297,8 @@
   "code": "S-LEAD-16.R1",
   "hook": "`[data-testid=wa-<i>]`",
   "call": "link only",
-  "readback": "`href` equals `https://wa.me/` plus the digits of the phone"
+  "readback": "`href` equals `https://wa.me/` plus the digits of the phone",
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -4228,7 +4338,8 @@
   "rb": {
    "table": "meetings",
    "column": "scheduled_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4268,7 +4379,8 @@
   "rb": {
    "table": "meetings",
    "column": "scheduled_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4280,7 +4392,8 @@
   "retired": [
    "S-LEAD-18.R3",
    "S-LEAD-18.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -4320,7 +4433,8 @@
   "rb": {
    "table": "roleplays",
    "column": "author_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4360,7 +4474,8 @@
   "rb": {
    "table": "lead_labels",
    "column": "lead_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4401,7 +4516,8 @@
     "table": "lead_labels",
     "column": "lead_id"
    }
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4441,7 +4557,8 @@
   "rb": {
    "table": "suppression",
    "column": "reason"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -4491,7 +4608,8 @@
    "args": [
     "final_state"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-DEAL",
@@ -4531,7 +4649,8 @@
   "rb": {
    "table": "sales",
    "column": "amount"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-DEAL",
@@ -4543,7 +4662,8 @@
   "retired": [
    "S-DEAL-01.R3",
    "S-DEAL-01.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-DEAL",
@@ -4556,7 +4676,8 @@
    "S-DEAL-02.R4",
    "S-DEAL-02.R5",
    "S-DEAL-02.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-DEAL",
@@ -4596,7 +4717,8 @@
   "rb": {
    "table": "sales",
    "column": "amount"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-CAL",
@@ -4648,7 +4770,8 @@
     "cal_month"
    ]
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "S-CAL",
@@ -4700,7 +4823,8 @@
     "cal_range"
    ]
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "S-CAL",
@@ -4756,7 +4880,8 @@
    "expect": "attr",
    "name": "class",
    "value": "on"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "S-CAL",
@@ -4796,7 +4921,8 @@
   "rb": {
    "table": "meetings",
    "column": "scheduled_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-CAL",
@@ -4853,7 +4979,8 @@
    "expect": "attr",
    "name": "class",
    "value": "on"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-CAL",
@@ -4905,7 +5032,8 @@
     "cal_people"
    ]
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "read_strength": "none"
  },
  {
   "area": "S-CAL",
@@ -4946,7 +5074,8 @@
    "table": "meetings",
    "column": "scheduled_at"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -4992,7 +5121,8 @@
    "table": "notifications",
    "column": "read_at"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -5038,7 +5168,8 @@
    "table": "notifications",
    "column": "target_type"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -5086,7 +5217,8 @@
    "table": "notifications",
    "column": "read_at"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -5149,7 +5281,8 @@
    ]
   },
   "secondRole": "O",
-  "primaryRole": "S"
+  "primaryRole": "S",
+  "read_strength": "dom"
  },
  {
   "area": "S-NOTIF",
@@ -5197,7 +5330,8 @@
    "table": "notification_settings",
    "column": "push"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -5257,7 +5391,8 @@
    ]
   },
   "secondRole": "T",
-  "primaryRole": "S"
+  "primaryRole": "S",
+  "read_strength": "scalar"
  },
  {
   "area": "S-NOTIF",
@@ -5269,7 +5404,8 @@
   "retired": [
    "S-NOTIF-03.R6",
    "S-NOTIF-03.R7"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-NOTIF",
@@ -5318,7 +5454,8 @@
     "rail": "notifs"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "S-NOTIF",
@@ -5366,7 +5503,8 @@
    "table": "push_subscriptions",
    "column": "endpoint"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -5415,7 +5553,8 @@
    "expect": "visible"
   },
   "seed": "test_seed_notif_window",
-  "primaryRole": "S"
+  "primaryRole": "S",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -5429,7 +5568,8 @@
    "S-NOTIF-05.R4"
   ],
   "repointed_selector_from": "`[data-testid=reminder-pop]`",
-  "repointed_why": "the same popup"
+  "repointed_why": "the same popup",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5437,7 +5577,8 @@
   "code": "S-RESALE-01.R1",
   "hook": "`[data-testid=unit-row]`",
   "call": "`resaleLoad()`",
-  "readback": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row"
+  "readback": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5445,7 +5586,8 @@
   "code": "S-RESALE-01.R2",
   "hook": "`[data-testid=unit-filter]`",
   "call": "`resaleLoad({status})`",
-  "readback": "ids equal `test_rows('resale_units',{status})`; the count still shows"
+  "readback": "ids equal `test_rows('resale_units',{status})`; the count still shows",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5457,7 +5599,8 @@
   "retired": [
    "S-RESALE-02.R4",
    "S-RESALE-02.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5465,7 +5608,8 @@
   "code": "S-RESALE-02.R2",
   "hook": "`[data-testid=unit-photo]`",
   "call": "`uploadResalePhotos()`",
-  "readback": "`resale_units.photos` holds the path; the object exists in the `resale` bucket"
+  "readback": "`resale_units.photos` holds the path; the object exists in the `resale` bucket",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5473,7 +5617,8 @@
   "code": "S-RESALE-02.R3",
   "hook": "`[data-testid=unit-save]` twice at the same moment",
   "call": "`test_seed('two_units_concurrent')`",
-  "readback": "two rows, two different `code` values"
+  "readback": "two rows, two different `code` values",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5513,7 +5658,8 @@
   "rb": {
    "table": "resale_interests",
    "column": "lead_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-RESALE",
@@ -5521,7 +5667,8 @@
   "code": "S-RESALE-04.R1",
   "hook": "`[data-testid=req-decide]`",
   "call": "`decideRequest(id)`",
-  "readback": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time"
+  "readback": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5529,7 +5676,8 @@
   "code": "S-RESALE-05.R1",
   "hook": "`[data-testid=unit-status]`",
   "call": "`setUnitStatus(id,status)`",
-  "readback": "`resale_units.status`; the unit appears under the new filter"
+  "readback": "`resale_units.status`; the unit appears under the new filter",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -5537,7 +5685,8 @@
   "code": "S-RESALE-06.R1",
   "hook": "`[data-testid=unit-remaining]`",
   "call": "`saveUnit()`",
-  "readback": "`resale_units.remaining_amount` equals price minus down payment"
+  "readback": "`resale_units.remaining_amount` equals price minus down payment",
+  "read_strength": "none"
  },
  {
   "area": "S-REQ",
@@ -5590,7 +5739,8 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "read_strength": "dom"
  },
  {
   "area": "S-REQ",
@@ -5603,7 +5753,8 @@
    "S-REQ-02.R3",
    "S-REQ-02.R4",
    "S-REQ-02.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-REQ",
@@ -5651,7 +5802,8 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-REQ",
@@ -5663,7 +5815,8 @@
   "retired": [
    "S-REQ-03.R2",
    "S-REQ-03.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-BCAST",
@@ -5675,7 +5828,8 @@
   "retired": [
    "S-BCAST-01.R3",
    "S-BCAST-01.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-BCAST",
@@ -5721,7 +5875,8 @@
     "rail": "bcast"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-BCAST",
@@ -5729,7 +5884,8 @@
   "code": "S-BCAST-02.R1",
   "hook": "`[data-testid=bcast-read]`",
   "call": "`drawBroadcasts()`",
-  "readback": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`"
+  "readback": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`",
+  "read_strength": "none"
  },
  {
   "area": "S-BCAST",
@@ -5737,7 +5893,8 @@
   "code": "S-BCAST-03.R1",
   "hook": "`[data-testid=bcast-badge]`",
   "call": "`markBcastBadge()`",
-  "readback": "badge equals the unread count for this user"
+  "readback": "badge equals the unread count for this user",
+  "read_strength": "none"
  },
  {
   "area": "S-TOOLS",
@@ -5795,7 +5952,8 @@
     "roi"
    ]
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "read_strength": "scalar"
  },
  {
   "area": "S-TOOLS",
@@ -5807,7 +5965,8 @@
   "retired": [
    "S-TOOLS-01.R3",
    "S-TOOLS-01.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-KNOW",
@@ -5855,7 +6014,8 @@
    "table": "map_points",
    "column": "name_ar"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-KNOW",
@@ -5902,7 +6062,8 @@
     "rail": "sv"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "S-KNOW",
@@ -5950,7 +6111,8 @@
    "table": "knowledge_pages",
    "column": "node_key"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-KNOW",
@@ -5963,7 +6125,8 @@
    "S-KNOW-03.R2",
    "S-KNOW-03.R3"
   ],
-  "unwritten_why": "unwritten: the page editor save path was not read."
+  "unwritten_why": "unwritten: the page editor save path was not read.",
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -6011,7 +6174,8 @@
   "rb": {
    "table": "labels",
    "column": "kind"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -6069,7 +6233,8 @@
     "label_lead_count"
    ]
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "scalar"
  },
  {
   "area": "S-LABEL",
@@ -6117,7 +6282,8 @@
   "rb": {
    "table": "labels",
    "column": "kind"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -6160,7 +6326,8 @@
     "table": "routing",
     "column": "share_pct"
    }
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -6173,7 +6340,8 @@
    "S-LABEL-03.R4",
    "S-LABEL-03.R5",
    "S-LABEL-03.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -6185,7 +6353,8 @@
   "retired": [
    "S-LABEL-03.R7",
    "S-LABEL-03.R8"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6193,7 +6362,8 @@
   "code": "O-PIPE-01.R1",
   "hook": "`[data-testid=mp-batch-row]`",
   "call": "`drawLeadsAdminBatch()`",
-  "readback": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state"
+  "readback": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state",
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6201,7 +6371,8 @@
   "code": "O-PIPE-02.R1",
   "hook": "`[data-testid=mp-follow-row]`",
   "call": "`drawLeadsAdminFollow()`",
-  "readback": "callback time, seller, late flag and minutes equal `test_scalar('follow_late',{scope})`"
+  "readback": "callback time, seller, late flag and minutes equal `test_scalar('follow_late',{scope})`",
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6209,7 +6380,8 @@
   "code": "O-PIPE-03.R1",
   "hook": "`[data-testid=mp-meet-row]`",
   "call": "`drawLeadsAdminMeet()`",
-  "readback": "time, seller, held state, saved result and the late flag for an unheld past meeting"
+  "readback": "time, seller, held state, saved result and the late flag for an unheld past meeting",
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6217,7 +6389,8 @@
   "code": "O-PIPE-04.R1",
   "hook": "`[data-testid=mp-done-row]`",
   "call": "`drawLeadsAdminDone()`",
-  "readback": "held meetings in scope, newest first, with seller and details"
+  "readback": "held meetings in scope, newest first, with seller and details",
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6258,7 +6431,8 @@
     "column": "phone_e164"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "O-PIPE",
@@ -6270,7 +6444,8 @@
   "retired": [
    "O-PIPE-05.R6",
    "O-PIPE-05.R7"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6309,7 +6484,8 @@
     "column": "dist_mode"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-PIPE",
@@ -6341,7 +6517,8 @@
     "column": "row_count"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "O-PIPE",
@@ -6353,7 +6530,8 @@
   "retired": [
    "O-PIPE-06.R2",
    "O-PIPE-06.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6394,7 +6572,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-PIPE",
@@ -6402,7 +6581,8 @@
   "code": "O-PIPE-07.R2",
   "hook": "`[data-testid=mp-lead-row]` on a team lead's pipeline screens",
   "call": "policy on `leads`",
-  "readback": "every row the team lead sees is inside their scope: `test_scalar('team_leads',{team})` returns exactly that set and no row falls outside it"
+  "readback": "every row the team lead sees is inside their scope: `test_scalar('team_leads',{team})` returns exactly that set and no row falls outside it",
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -6415,7 +6595,8 @@
    "O-PIPE-07.R4",
    "O-PIPE-07.R5",
    "O-PIPE-07.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-OVER",
@@ -6447,7 +6628,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-OVER",
@@ -6479,7 +6661,8 @@
     "column": "entered_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-OVER",
@@ -6512,7 +6695,8 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "distinctness of the company figure against the team rows; a comparison across cells"
+  "readback_why": "distinctness of the company figure against the team rows; a comparison across cells",
+  "read_strength": "none"
  },
  {
   "area": "O-OVER",
@@ -6544,7 +6728,8 @@
     "column": "pool_clock_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "scalar"
  },
  {
   "area": "O-OVER",
@@ -6577,7 +6762,8 @@
    }
   },
   "secondRole": "H",
-  "seed": "test_seed_overdue_callback"
+  "seed": "test_seed_overdue_callback",
+  "read_strength": "scalar"
  },
  {
   "area": "O-KPI",
@@ -6609,7 +6795,8 @@
     "column": "opened_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-KPI",
@@ -6641,7 +6828,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-KPI",
@@ -6673,7 +6861,8 @@
     "column": "outcome"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-KPI",
@@ -6706,7 +6895,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
+  "readback_why": "two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
+  "read_strength": "none"
  },
  {
   "area": "O-KPI",
@@ -6741,7 +6931,8 @@
     "column": "id"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "O-KPI",
@@ -6773,7 +6964,8 @@
     "column": "outcome"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "scalar"
  },
  {
   "area": "O-KPI",
@@ -6805,7 +6997,8 @@
     "column": "seller_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-KPI",
@@ -6837,7 +7030,8 @@
     "column": "status"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "read_strength": "dom"
  },
  {
   "area": "O-KPI",
@@ -6867,7 +7061,8 @@
     "column": "active"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-KPI",
@@ -6909,7 +7104,8 @@
    }
   },
   "secondRole": "T",
-  "seed": "test_seed_kpi_target"
+  "seed": "test_seed_kpi_target",
+  "read_strength": "dom"
  },
  {
   "area": "O-KPI",
@@ -6941,7 +7137,8 @@
     "column": "opened_at"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "O-AUDIT",
@@ -6953,7 +7150,8 @@
   "retired": [
    "O-AUDIT-01.R3",
    "O-AUDIT-01.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-AUDIT",
@@ -6985,7 +7183,8 @@
     "column": "event_type"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "O-AUDIT",
@@ -7030,7 +7229,8 @@
     "column": "entity_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-AUDIT",
@@ -7084,7 +7284,8 @@
     "column": "action"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-AUDIT",
@@ -7092,7 +7293,8 @@
   "code": "O-AUDIT-04.R1",
   "hook": "`[data-testid=dist-log]`",
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "readback": "one log row per handover: giver, receiver, count, time, reason"
+  "readback": "one log row per handover: giver, receiver, count, time, reason",
+  "read_strength": "none"
  },
  {
   "area": "O-AUDIT",
@@ -7128,7 +7330,8 @@
     "column": "entity_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-OPS",
@@ -7140,7 +7343,8 @@
   "retired": [
    "O-OPS-01.R5",
    "O-OPS-01.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-OPS",
@@ -7184,7 +7388,8 @@
   "rb": {
    "table": "backup_jobs",
    "column": "kind"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "O-OPS",
@@ -7228,7 +7433,8 @@
   "rb": {
    "table": "backup_jobs",
    "column": "created_at"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "O-OPS",
@@ -7236,7 +7442,8 @@
   "code": "O-OPS-01.R4",
   "hook": "`[data-testid=ops-buckets]`",
   "call": "`test_scalar('bucket_export')`",
-  "readback": "both buckets exported on the same schedule as the dump"
+  "readback": "both buckets exported on the same schedule as the dump",
+  "read_strength": "none"
  },
  {
   "area": "O-OPS",
@@ -7287,7 +7494,8 @@
   "rb": {
    "table": "ops_faults",
    "column": "kind"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "O-OPS",
@@ -7329,7 +7537,8 @@
   "rb": {
    "table": "ops_faults",
    "column": "severity"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "O-OPS",
@@ -7337,7 +7546,8 @@
   "code": "O-OPS-03.R1",
   "hook": "`#att-save`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
   "call": "`saveSettings()`",
-  "readback": "one `settings` row holds work hours, holidays, office points and the notification defaults per event and role"
+  "readback": "one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
+  "read_strength": "none"
  },
  {
   "area": "O-OPS",
@@ -7380,7 +7590,8 @@
   "rb": {
    "table": "leads",
    "column": "last_attempt_at"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-OPS",
@@ -7424,7 +7635,8 @@
   "rb": {
    "table": "audit_log",
    "column": "detail"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-OPS",
@@ -7461,7 +7673,8 @@
     "column": "phone_e164"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-PERF",
@@ -7469,7 +7682,8 @@
   "code": "O-PERF-01.R1",
   "hook": "`[data-testid=perf-mark]`",
   "call": "the stress suite on the 50-seller, 25,000-lead profile",
-  "readback": "first screen under 3s, list page under 2s, search under 1s, panel under 1s, in its own suite"
+  "readback": "first screen under 3s, list page under 2s, search under 1s, panel under 1s, in its own suite",
+  "read_strength": "none"
  },
  {
   "area": "O-PERF",
@@ -7506,7 +7720,8 @@
   "dom": {
    "selector": "[data-testid=load-more]",
    "expect": "visible"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-PERF",
@@ -7549,7 +7764,8 @@
     "column": "lead_id"
    }
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "read_strength": "dom"
  },
  {
   "area": "O-PERF",
@@ -7592,7 +7808,8 @@
     "column": "lead_id"
    }
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "read_strength": "dom"
  },
  {
   "area": "O-PERF",
@@ -7634,7 +7851,8 @@
   "rb": {
    "table": "batches",
    "column": "closed_at"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -7666,7 +7884,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "scalar"
  },
  {
   "area": "O-DATA",
@@ -7699,7 +7918,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "a filtered count equal to another count; needs two filters applied and the two counts compared"
+  "readback_why": "a filtered count equal to another count; needs two filters applied and the two counts compared",
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -7729,7 +7949,8 @@
     "column": "name"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-DATA",
@@ -7764,7 +7985,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "a count before and after «مسح الفلاتر»; the same two-count comparison"
+  "readback_why": "a count before and after «مسح الفلاتر»; the same two-count comparison",
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -7796,7 +8018,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "scalar"
  },
  {
   "area": "O-DATA",
@@ -7818,7 +8041,8 @@
   "dom": {
    "ls": "crm_datacols",
    "expect": "present"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -7849,7 +8073,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the value is a downloaded CSV; the dom read-back cannot read a file"
+  "readback_why": "the value is a downloaded CSV; the dom read-back cannot read a file",
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -7887,7 +8112,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the neutralised cell is in the downloaded file"
+  "readback_why": "the neutralised cell is in the downloaded file",
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -7917,7 +8143,8 @@
     "column": "voided_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-DATA",
@@ -7929,7 +8156,8 @@
   "retired": [
    "O-DATA-04.R5",
    "O-DATA-04.R6"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -7970,7 +8198,8 @@
     "column": "added_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-DATA",
@@ -8009,7 +8238,8 @@
     "column": "id"
    }
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8045,7 +8275,8 @@
     "column": "label_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8098,7 +8329,8 @@
     "column": "name"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8135,7 +8367,8 @@
   "rb": {
    "table": "lists",
    "column": "row_count"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-IMPORT",
@@ -8178,7 +8411,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads"
+  "readback_why": "needs an import run with no phone column mapped; the refusal is a toast and the count is compared across two reads",
+  "read_strength": "none"
  },
  {
   "area": "O-IMPORT",
@@ -8217,7 +8451,8 @@
     "column": "phone_e164"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8261,7 +8496,8 @@
     "column": "phone_e164"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8312,7 +8548,8 @@
     "column": "phone_e164"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8356,7 +8593,8 @@
   "rb": {
    "table": "lists",
    "column": "row_count"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-IMPORT",
@@ -8388,7 +8626,8 @@
     "column": "phone_e164"
    }
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8432,7 +8671,8 @@
     "column": "source_seller_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-IMPORT",
@@ -8464,7 +8704,8 @@
     "column": "row_count"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -8496,7 +8737,8 @@
     "column": "owner_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -8528,7 +8770,8 @@
     "column": "owner_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -8566,7 +8809,8 @@
    "column": "owner_id"
   },
   "repointed_selector_from": "`[data-testid=pool-return]`",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -8578,7 +8822,8 @@
   "retired": [
    "O-DIST-03.R4",
    "O-DIST-03.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-DIST",
@@ -8590,7 +8835,8 @@
   "retired": [
    "O-DIST-03.R6",
    "O-DIST-03.R7"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-DIST",
@@ -8631,7 +8877,8 @@
   },
   "secondRole": "O",
   "repointed_selector_from": "`[data-testid=dist-assign]` as a team lead",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -8663,7 +8910,8 @@
     "column": "id"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -8676,7 +8924,8 @@
    "O-DIST-06.R2",
    "O-DIST-06.R3",
    "O-DIST-06.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-DND",
@@ -8688,7 +8937,8 @@
   "retired": [
    "O-DND-01.R3",
    "O-DND-01.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-DND",
@@ -8732,7 +8982,8 @@
   "rb": {
    "table": "suppression",
    "column": "blocked_by"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -8744,7 +8995,8 @@
   "retired": [
    "O-FREE-01.R2",
    "O-FREE-01.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -8757,7 +9009,8 @@
    "O-FREE-02.R2",
    "O-FREE-02.R3",
    "O-FREE-02.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -8770,7 +9023,8 @@
    "O-FREE-03.R2",
    "O-FREE-03.R3",
    "O-FREE-03.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -8821,7 +9075,8 @@
     "column": "freelancer_commission"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-FREE",
@@ -8833,7 +9088,8 @@
   "retired": [
    "O-FREE-05.R2",
    "O-FREE-05.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -8885,7 +9141,8 @@
   "rb": {
    "table": "profiles",
    "column": "phone_e164"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-USERS",
@@ -8930,7 +9187,8 @@
     "column": "username"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -8975,7 +9233,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -8987,7 +9246,8 @@
   "retired": [
    "O-USERS-02.R3",
    "O-USERS-02.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-USERS",
@@ -9032,7 +9292,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -9044,7 +9305,8 @@
   "retired": [
    "O-USERS-03.R4",
    "O-USERS-03.R5"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-USERS",
@@ -9080,7 +9342,8 @@
     "column": "deleted_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -9092,7 +9355,8 @@
   "retired": [
    "O-USERS-04.R2",
    "O-USERS-04.R3"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-USERS",
@@ -9105,7 +9369,8 @@
    "O-USERS-05.R2",
    "O-USERS-05.R3",
    "O-USERS-05.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-ATT",
@@ -9117,7 +9382,8 @@
   "retired": [
    "O-ATT-01.R3",
    "O-ATT-01.R4"
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "O-ATT",
@@ -9149,7 +9415,8 @@
     "column": "profile_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-ATT",
@@ -9194,7 +9461,8 @@
     "column": "active"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-ATT",
@@ -9238,7 +9506,8 @@
   "rb": {
    "table": "attendance",
    "column": "distance_m"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-ATT",
@@ -9268,7 +9537,8 @@
     "column": "updated_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-ATT",
@@ -9277,7 +9547,8 @@
   "hook": "`#punch`, `#punch`",
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "readback": "`attendance.check_in_at`, `check_out_at`, distance for the day",
-  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "read_strength": "none"
  },
  {
   "area": "O-ATT",
@@ -9286,7 +9557,8 @@
   "hook": "`#punch` twice, `#punch` without a check-in, and with location denied",
   "call": "`crm_attendance_punch`",
   "readback": "nothing written each time; the message names the reason, including that the location could not be read",
-  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it"
+  "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
+  "read_strength": "none"
  },
  {
   "area": "A-AUTH",
@@ -9296,7 +9568,8 @@
   "call": "policy on `leads`; then `crm_save_result`",
   "readback": "Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
   "from": "atomic-split",
-  "parent": "A-AUTH-08.R1"
+  "parent": "A-AUTH-08.R1",
+  "read_strength": "none"
  },
  {
   "area": "A-AUTH",
@@ -9306,7 +9579,8 @@
   "call": "policy on `leads`; then `crm_save_result`",
   "readback": "A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
   "from": "atomic-split",
-  "parent": "A-AUTH-08.R1"
+  "parent": "A-AUTH-08.R1",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -9365,7 +9639,8 @@
     "column": "phone_e164"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "dom"
  },
  {
   "area": "A-SHELL",
@@ -9426,7 +9701,8 @@
    "args": [
     "my_account"
    ]
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -9481,7 +9757,8 @@
   "dom": {
    "ls": "crm_build",
    "expect": "present"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -9532,7 +9809,8 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy"
+  "readback_why": "a new worker activating on an open tab cannot be produced by a case; needs a second cached build behind the test proxy",
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -9599,7 +9877,8 @@
   },
   "primaryRole": "S",
   "secondRole": "T",
-  "panelOpened": true
+  "panelOpened": true,
+  "read_strength": "dom"
  },
  {
   "area": "A-SHELL",
@@ -9630,7 +9909,8 @@
     "kind": "idempotence",
     "finding": "same: there is no panel to hold the hook in after the first sign-out."
    }
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -9691,7 +9971,8 @@
   ],
   "secondRole": "T",
   "readback_why": "needs a lead that leaves the user's scope between two loads; no fixture moves a lead out of scope mid-case",
-  "panelOpened": true
+  "panelOpened": true,
+  "read_strength": "none"
  },
  {
   "area": "A-SHELL",
@@ -9753,7 +10034,8 @@
   ],
   "secondRole": "T",
   "readback_why": "needs a 31-day-old draft; dom.ls can write crm_drafts but the app rewrites it as {} on load, so absent cannot be asserted",
-  "panelOpened": true
+  "panelOpened": true,
+  "read_strength": "none"
  },
  {
   "area": "A-UI",
@@ -9816,7 +10098,8 @@
    }
   ],
   "secondRole": "T",
-  "panelOpened": true
+  "panelOpened": true,
+  "read_strength": "dom"
  },
  {
   "area": "A-UI",
@@ -9879,7 +10162,8 @@
    }
   ],
   "secondRole": "T",
-  "panelOpened": true
+  "panelOpened": true,
+  "read_strength": "dom"
  },
  {
   "area": "S-PIPE",
@@ -9921,7 +10205,8 @@
   "rb": {
    "table": "attempts",
    "column": "outcome"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -9964,7 +10249,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10006,7 +10292,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10059,7 +10346,8 @@
    "args": [
     "batch_union"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -10101,7 +10389,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10154,7 +10443,8 @@
    "args": [
     "list_by_label"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -10206,7 +10496,8 @@
    "args": [
     "list_by_label"
    ]
-  }
+  },
+  "read_strength": "scalar"
  },
  {
   "area": "S-PIPE",
@@ -10216,7 +10507,8 @@
   "call": "`addClient()`",
   "readback": "The lead appears in the list at once.",
   "from": "atomic-split",
-  "parent": "S-PIPE-14.R1"
+  "parent": "S-PIPE-14.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -10226,7 +10518,8 @@
   "call": "`addClient()`",
   "readback": "A result set in the same action lands the lead in the right tab with the clock running.",
   "from": "atomic-split",
-  "parent": "S-PIPE-14.R1"
+  "parent": "S-PIPE-14.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -10236,7 +10529,8 @@
   "call": "`addClient()`",
   "readback": "Its source shows what the user typed, and an empty source is accepted.",
   "from": "atomic-split",
-  "parent": "S-PIPE-14.R1"
+  "parent": "S-PIPE-14.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -10278,7 +10572,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10320,7 +10615,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10362,7 +10658,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10405,7 +10702,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10448,7 +10746,8 @@
   "rb": {
    "table": "settings",
    "column": "batch_size"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10490,7 +10789,8 @@
   "rb": {
    "table": "settings",
    "column": "batch_size"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10500,7 +10800,8 @@
   "call": "`saveSettings()`",
   "readback": "After the size is set to 8 the next pull opens 8 for every seller.",
   "from": "atomic-split",
-  "parent": "S-PIPE-16.R2"
+  "parent": "S-PIPE-16.R2",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -10510,7 +10811,8 @@
   "call": "`saveSettings()`",
   "readback": "A batch opened before the change still shows its own size.",
   "from": "atomic-split",
-  "parent": "S-PIPE-16.R2"
+  "parent": "S-PIPE-16.R2",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -10520,7 +10822,8 @@
   "call": "`saveSettings()`",
   "readback": "The change appears in the settings log with its author and its time.",
   "from": "atomic-split",
-  "parent": "S-PIPE-16.R2"
+  "parent": "S-PIPE-16.R2",
+  "read_strength": "none"
  },
  {
   "area": "S-PIPE",
@@ -10562,7 +10865,8 @@
   "rb": {
    "table": "batch_leads",
    "column": "closed_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10604,7 +10908,8 @@
   "rb": {
    "table": "attempts",
    "column": "outcome"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10646,7 +10951,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10688,7 +10994,8 @@
   "rb": {
    "table": "batch_leads",
    "column": "closed_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10730,7 +11037,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10772,7 +11080,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10814,7 +11123,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10856,7 +11166,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10898,7 +11209,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10940,7 +11252,8 @@
   "rb": {
    "table": "batches",
    "column": "size"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -10982,7 +11295,8 @@
   "rb": {
    "table": "leads",
    "column": "pull_count"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -11024,7 +11338,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -11066,7 +11381,8 @@
   "rb": {
    "table": "profiles",
    "column": "pool_days"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -11108,7 +11424,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -11150,7 +11467,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -11197,7 +11515,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-PIPE",
@@ -11244,7 +11563,8 @@
   "rb": {
    "table": "leads",
    "column": "owner_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11286,7 +11606,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11328,7 +11649,8 @@
   "rb": {
    "table": "suppression",
    "column": "reason"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11370,7 +11692,8 @@
   "rb": {
    "table": "meetings",
    "column": "scheduled_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11412,7 +11735,8 @@
   "rb": {
    "table": "meetings",
    "column": "scheduled_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11454,7 +11778,8 @@
   "rb": {
    "table": "lead_state",
    "column": "status_code"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11496,7 +11821,8 @@
   "rb": {
    "table": "suppression",
    "column": "reason"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11538,7 +11864,8 @@
   "rb": {
    "table": "lead_cil",
    "column": "sent_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11581,7 +11908,8 @@
   "rb": {
    "table": "lead_cil",
    "column": "sent_at"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11591,7 +11919,8 @@
   "call": "`crm_save_result`",
   "readback": "Pressing either without saving writes no attempt.",
   "from": "atomic-split",
-  "parent": "S-LEAD-15.R3"
+  "parent": "S-LEAD-15.R3",
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -11601,7 +11930,8 @@
   "call": "`crm_save_result`",
   "readback": "Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
   "from": "atomic-split",
-  "parent": "S-LEAD-15.R3"
+  "parent": "S-LEAD-15.R3",
+  "read_strength": "none"
  },
  {
   "area": "S-LEAD",
@@ -11643,7 +11973,8 @@
   "rb": {
    "table": "roleplays",
    "column": "author_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LEAD",
@@ -11685,7 +12016,8 @@
   "rb": {
    "table": "roleplays",
    "column": "author_id"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-DEAL",
@@ -11727,7 +12059,8 @@
   "rb": {
    "table": "sales",
    "column": "amount"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-DEAL",
@@ -11769,7 +12102,8 @@
   "rb": {
    "table": "sales",
    "column": "amount"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-DEAL",
@@ -11779,7 +12113,8 @@
   "call": "`saveSale()`",
   "readback": "A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "from": "atomic-split",
-  "parent": "S-DEAL-02.R1"
+  "parent": "S-DEAL-02.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-DEAL",
@@ -11789,7 +12124,8 @@
   "call": "`saveSale()`",
   "readback": "The source seller cannot be changed from the tab.",
   "from": "atomic-split",
-  "parent": "S-DEAL-02.R1"
+  "parent": "S-DEAL-02.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-DEAL",
@@ -11799,7 +12135,8 @@
   "call": "`saveSale()`",
   "readback": "The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "from": "atomic-split",
-  "parent": "S-DEAL-02.R1"
+  "parent": "S-DEAL-02.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-NOTIF",
@@ -11849,7 +12186,8 @@
    "table": "notification_settings",
    "column": "push"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -11898,7 +12236,8 @@
   "rb": {
    "table": "notification_settings",
    "column": "push"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-NOTIF",
@@ -11944,7 +12283,8 @@
    "column": "callback_at"
   },
   "secondRole": "T",
-  "readback_why": "the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)"
+  "readback_why": "the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
+  "read_strength": "none"
  },
  {
   "area": "S-NOTIF",
@@ -11996,7 +12336,8 @@
    "selector": "#reminder"
   },
   "seed": "test_seed_notif_window",
-  "primaryRole": "S"
+  "primaryRole": "S",
+  "read_strength": "column"
  },
  {
   "area": "S-RESALE",
@@ -12006,7 +12347,8 @@
   "call": "`openResaleForLead()` and the manager form",
   "readback": "The unit appears at the top of the list with its code.",
   "from": "atomic-split",
-  "parent": "S-RESALE-02.R1"
+  "parent": "S-RESALE-02.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-RESALE",
@@ -12016,7 +12358,8 @@
   "call": "`openResaleForLead()` and the manager form",
   "readback": "A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "from": "atomic-split",
-  "parent": "S-RESALE-02.R1"
+  "parent": "S-RESALE-02.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-REQ",
@@ -12067,7 +12410,8 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "S-REQ",
@@ -12117,7 +12461,8 @@
   "rb": {
    "table": "contact_requests",
    "column": "status"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-REQ",
@@ -12165,7 +12510,8 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "column"
  },
  {
   "area": "S-REQ",
@@ -12211,7 +12557,8 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "S-REQ",
@@ -12257,7 +12604,8 @@
     "column": "status"
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "read_strength": "none"
  },
  {
   "area": "S-BCAST",
@@ -12267,7 +12615,8 @@
   "call": "`sendBroadcast()`",
   "readback": "«اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "from": "atomic-split",
-  "parent": "S-BCAST-01.R1"
+  "parent": "S-BCAST-01.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-BCAST",
@@ -12277,7 +12626,8 @@
   "call": "`sendBroadcast()`",
   "readback": "The recipient list holds exactly the sender's scope.",
   "from": "atomic-split",
-  "parent": "S-BCAST-01.R1"
+  "parent": "S-BCAST-01.R1",
+  "read_strength": "none"
  },
  {
   "area": "S-TOOLS",
@@ -12323,7 +12673,8 @@
    "expect": "attr",
    "name": "value",
    "value": "12.5"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-TOOLS",
@@ -12375,7 +12726,8 @@
    "expect": "attr",
    "name": "value",
    "value": "12.5"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-KNOW",
@@ -12435,7 +12787,8 @@
    {
     "wait": 800
    }
-  ]
+  ],
+  "read_strength": "none"
  },
  {
   "area": "S-KNOW",
@@ -12485,7 +12838,8 @@
   },
   "primaryRole": "S",
   "repointed_selector_from": "`[data-testid=kp-save]`",
-  "repointed_why": "the add control itself: #kmap-add carries data-act=pin-add (crm-hooks.js:108) and stays hidden unless canEditMap() is true (app.js:7291, 8020), while kp-save exists only inside the popup openPointForm() builds (app.js:8054)"
+  "repointed_why": "the add control itself: #kmap-add carries data-act=pin-add (crm-hooks.js:108) and stays hidden unless canEditMap() is true (app.js:7291, 8020), while kp-save exists only inside the popup openPointForm() builds (app.js:8054)",
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -12529,7 +12883,8 @@
   "rb": {
    "table": "routing",
    "column": "share_pct"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LABEL",
@@ -12574,7 +12929,8 @@
   "rb": {
    "table": "routing",
    "column": "share_pct"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -12619,7 +12975,8 @@
   "rb": {
    "table": "routing",
    "column": "share_pct"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "S-LABEL",
@@ -12663,7 +13020,8 @@
   "rb": {
    "table": "routing",
    "column": "share_pct"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "S-LABEL",
@@ -12707,7 +13065,8 @@
   "rb": {
    "table": "routing",
    "column": "share_pct"
-  }
+  },
+  "read_strength": "column"
  },
  {
   "area": "O-PIPE",
@@ -12746,7 +13105,8 @@
     "column": "auto"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-PIPE",
@@ -12787,7 +13147,8 @@
     "column": "dist_mode"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-PIPE",
@@ -12821,7 +13182,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-PIPE",
@@ -12868,7 +13230,8 @@
     "column": "lead_id"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "read_strength": "dom"
  },
  {
   "area": "O-PIPE",
@@ -12878,7 +13241,8 @@
   "call": "policy and function guards",
   "readback": "each row's contact, result, note, attempts, callback and meetings equal `test_scalar('team_leads',{team})`",
   "from": "atomic-split",
-  "parent": "O-PIPE-07.R3"
+  "parent": "O-PIPE-07.R3",
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -12888,7 +13252,8 @@
   "call": "policy and function guards",
   "readback": "the reassignment is written to `leads.owner_id`, inside the team",
   "from": "atomic-split",
-  "parent": "O-PIPE-07.R3"
+  "parent": "O-PIPE-07.R3",
+  "read_strength": "none"
  },
  {
   "area": "O-PIPE",
@@ -12898,7 +13263,8 @@
   "call": "policy and function guards",
   "readback": "a refused change leaves `leads.future_note` as it was, and the refusal carries its code on `[data-testid=toast][data-code]`",
   "from": "atomic-split",
-  "parent": "O-PIPE-07.R3"
+  "parent": "O-PIPE-07.R3",
+  "read_strength": "none"
  },
  {
   "area": "O-AUDIT",
@@ -12941,7 +13307,8 @@
     "column": "entity_id"
    }
   },
-  "secondRole": "S"
+  "secondRole": "S",
+  "read_strength": "column"
  },
  {
   "area": "O-AUDIT",
@@ -12982,7 +13349,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-OPS",
@@ -13025,7 +13393,8 @@
    }
   ],
   "secondRole": "H",
-  "readback_why": "the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
+  "readback_why": "the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+  "read_strength": "none"
  },
  {
   "area": "O-OPS",
@@ -13055,7 +13424,8 @@
   ],
   "secondRole": "H",
   "readback_why": "the requirement is a runbook, not software",
-  "unwritten_why": "unwritten: the requirement names no threshold and no repeat action for a runbook, and a runbook is a document at docs/ops-runbook.md, not a row."
+  "unwritten_why": "unwritten: the requirement names no threshold and no repeat action for a runbook, and a runbook is a document at docs/ops-runbook.md, not a row.",
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -13088,7 +13458,8 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "the exported row set is the file"
+  "readback_why": "the exported row set is the file",
+  "read_strength": "none"
  },
  {
   "area": "O-DATA",
@@ -13123,7 +13494,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the file compared to the count on screen"
+  "readback_why": "the file compared to the count on screen",
+  "read_strength": "none"
  },
  {
   "area": "O-DIST",
@@ -13159,7 +13531,8 @@
     "column": "owner_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-DIST",
@@ -13201,7 +13574,8 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does"
+  "readback_why": "a refused move persists nothing; needs the refusal code read off the toast as O-PIPE-06.R3 does",
+  "read_strength": "none"
  },
  {
   "area": "O-DIST",
@@ -13241,7 +13615,8 @@
    "column": "detail"
   },
   "repointed_selector_from": "`#ci-dist-reason`, `[data-testid=dist-count]`",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -13288,7 +13663,8 @@
    "column": "owner_id"
   },
   "repointed_selector_from": "`#ci-dist-reason`, `[data-testid=dist-count]`",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)"
+  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
+  "read_strength": "dom"
  },
  {
   "area": "O-DIST",
@@ -13298,7 +13674,8 @@
   "call": "`saveLoadCap()` then each of the four paths",
   "readback": "A team lead raises that one seller to 60 and the next handover goes through.",
   "from": "atomic-split",
-  "parent": "O-DIST-06.R1"
+  "parent": "O-DIST-06.R1",
+  "read_strength": "none"
  },
  {
   "area": "O-DIST",
@@ -13308,7 +13685,8 @@
   "call": "`saveLoadCap()` then each of the four paths",
   "readback": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned",
   "from": "atomic-split",
-  "parent": "O-DIST-06.R1"
+  "parent": "O-DIST-06.R1",
+  "read_strength": "none"
  },
  {
   "area": "O-DIST",
@@ -13318,7 +13696,8 @@
   "call": "`saveLoadCap()` then each of the four paths",
   "readback": "A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
   "from": "atomic-split",
-  "parent": "O-DIST-06.R1"
+  "parent": "O-DIST-06.R1",
+  "read_strength": "none"
  },
  {
   "area": "O-DND",
@@ -13328,7 +13707,8 @@
   "call": "`liftBlock(phone)`",
   "readback": "A blocked number shows in the list with its reason, its author and its time.",
   "from": "atomic-split",
-  "parent": "O-DND-01.R1"
+  "parent": "O-DND-01.R1",
+  "read_strength": "none"
  },
  {
   "area": "O-DND",
@@ -13338,7 +13718,8 @@
   "call": "`liftBlock(phone)`",
   "readback": "A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "from": "atomic-split",
-  "parent": "O-DND-01.R1"
+  "parent": "O-DND-01.R1",
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -13391,7 +13772,8 @@
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-FREE",
@@ -13444,7 +13826,8 @@
   "rb": {
    "table": "audit_log",
    "column": "actor_id"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "O-FREE",
@@ -13490,7 +13873,8 @@
   "rb": {
    "table": "leads",
    "column": "freelancer_id"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -13536,7 +13920,8 @@
   "rb": {
    "table": "leads",
    "column": "freelancer_id"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -13582,7 +13967,8 @@
   "rb": {
    "table": "sales",
    "column": "freelancer_id"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -13615,7 +14001,8 @@
     "column": "lead_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-FREE",
@@ -13652,7 +14039,8 @@
   "rb": {
    "table": "sales",
    "column": "commission_closing"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -13689,7 +14077,8 @@
   "rb": {
    "table": "sales",
    "column": "freelancer_commission"
-  }
+  },
+  "read_strength": "none"
  },
  {
   "area": "O-FREE",
@@ -13735,7 +14124,8 @@
   "rb": {
    "table": "freelancer_payouts",
    "column": "amount"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "O-FREE",
@@ -13790,7 +14180,8 @@
   "rb": {
    "table": "freelancer_payouts",
    "column": "paid_by"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -13828,7 +14219,8 @@
     "column": "id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -13866,7 +14258,8 @@
   "rb": {
    "table": "profile_phone_history",
    "column": "phone_e164"
-  }
+  },
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -13913,7 +14306,8 @@
     "column": "username"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -13949,7 +14343,8 @@
     "column": "seller_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "column"
  },
  {
   "area": "O-USERS",
@@ -13983,7 +14378,8 @@
     "column": "team_lead_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -14017,7 +14413,8 @@
     "column": "team_lead_id"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -14064,7 +14461,8 @@
     "column": "id"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "read_strength": "dom"
  },
  {
   "area": "O-USERS",
@@ -14100,7 +14498,8 @@
     "column": "next_action_at"
    }
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "read_strength": "column"
  },
  {
   "area": "O-USERS",
@@ -14133,7 +14532,8 @@
    }
   },
   "secondRole": "O",
-  "readback_why": "an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison"
+  "readback_why": "an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
+  "read_strength": "none"
  },
  {
   "area": "O-ATT",
@@ -14143,7 +14543,8 @@
   "call": "`drawAttendance({from,to})`",
   "readback": "A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "from": "atomic-split",
-  "parent": "O-ATT-01.R1"
+  "parent": "O-ATT-01.R1",
+  "read_strength": "none"
  },
  {
   "area": "O-ATT",
@@ -14177,6 +14578,7 @@
     "column": "check_in_at"
    }
   },
-  "secondRole": "H"
+  "secondRole": "H",
+  "read_strength": "dom"
  }
 ]

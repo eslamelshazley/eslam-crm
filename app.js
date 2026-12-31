@@ -7633,7 +7633,9 @@ function drawTools(which, body) {
         sale_rate_freelancer: v('#sr-fl', SALE_RATES.freelancer),
       };
       btn.disabled = true;
-      const { error } = await sb.from('settings').update(patch).eq('id', 1);
+      /* the function is the only writer of settings now, and it checks the caller's role
+         per key; a direct update would change nothing and still report success */
+      const { error } = await sb.rpc('crm_settings_update', { p_patch: patch });
       btn.disabled = false;
       if (error) return toast(/column|PGRST204|sale_rate/i.test(error.message || '') ? 'لازم أعمدة sale_rate_* تتضاف الأول' : error.message, true);
       saleRatesState.loaded = false;
@@ -8982,10 +8984,12 @@ async function drawAttendance(body) {
   $('att-save').addEventListener('click', async () => {
     const b = $('att-save');
     b.disabled = true; const t = b.textContent; b.textContent = 'بيحفظ…';
-    const { error } = await sb.from('settings').update({
-      work_start: $('att-start').value || '09:00',
-      work_end: $('att-end').value || '18:00',
-    }).eq('id', 1);
+    const { error } = await sb.rpc('crm_settings_update', {
+      p_patch: {
+        work_start: $('att-start').value || '09:00',
+        work_end: $('att-end').value || '18:00',
+      },
+    });
     b.disabled = false; b.textContent = t;
     if (error) return toast(/policy|permission/i.test(error.message || '') ? 'مش مسموح تحفظ المواعيد.' : (error.message || 'مش عارف أحفظ'), true);
     toast('اتحفظ');
@@ -11719,12 +11723,9 @@ async function saveNotifDefault(ev, role, on) {
   row[role] = !!on;
   next[ev] = row;
   notifState.defaults = next;
-  let { error } = await sb.from('settings').update({ notification_defaults: next }).eq('id', 1);
-  if (error && /notification_defaults|column|PGRST204/i.test(error.message || '')) {
-    /* the same value under the name an older server knows */
-    const legacy = await sb.from('settings').update({ notif_defaults: next }).eq('id', 1);
-    error = legacy.error;
-  }
+  /* the function is the only writer of settings on the new chain, and notification_defaults
+     is one of the keys it accepts; the old column name is no longer a way in */
+  let { error } = await sb.rpc('crm_settings_update', { p_patch: { notification_defaults: next } });
   if (error) {
     notifState.defaults = prev;
     toast(/notification_defaults|column|PGRST204/i.test(error.message || '') ? 'لازم عمود notification_defaults يتضاف الأول' : error.message, true);

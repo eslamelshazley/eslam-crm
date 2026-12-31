@@ -4,8 +4,8 @@
   "covered": 272,
   "partial": 82,
   "none": 0,
-  "not_testable": 18,
-  "blocked": 64,
+  "not_testable": 8,
+  "blocked": 74,
   "no_hook": 0,
   "reqs_only_in_suite": 0,
   "suite_only_ids": [],
@@ -23,12 +23,12 @@
   "dynamic_titles": 0,
   "blocked_by_reason": [
     {
-      "reason": "hook not in the build",
-      "requirements": 32
+      "reason": "the read back is prose, not a machine-checkable read",
+      "requirements": 37
     },
     {
-      "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 27
+      "reason": "hook not in the build",
+      "requirements": 32
     },
     {
       "reason": "named query not in the hook layer",

@@ -76,9 +76,21 @@ async function openPipeline(page: Page) {
   await expect(page.locator('.leads-nav .sub-tabs')).toBeVisible({ timeout: 20000 });
 }
 
+/* The module's own marker, and it waits for it. The previous probe counted [data-sub="closed"]
+   once, immediately after the pipeline opened, and a count taken before the module's script has
+   mounted its tabs reads zero - which is a negative answer about the probe, not about the module.
+   crm-freelancers.js is served, loaded by index.html and mounts data-sub="freelancers" and
+   data-sub="closed" on the leads nav, so the tab is the marker; the wait is what makes a zero mean
+   the module is really not there. */
 async function moduleHere(page: Page) {
   await openPipeline(page);
-  return (await page.locator('[data-sub="closed"]').count()) > 0;
+  const marker = page.locator('[data-sub="freelancers"], [data-sub="closed"]');
+  try {
+    await marker.first().waitFor({ state: 'attached', timeout: 10_000 });
+  } catch {
+    /* nothing mounted in ten seconds: the module is not in this build */
+  }
+  return (await marker.count()) > 0;
 }
 
 async function openClosed(page: Page) {

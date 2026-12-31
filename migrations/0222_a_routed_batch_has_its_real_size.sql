@@ -24,6 +24,15 @@
 --
 -- Closes: the routing half of LLD 4.6/4.7's batch contract - a batch that exists has its size.
 -- Design references: S-PIPE-16.R2, LLD 211 (batches.size), LLD 4.6, LLD 4.7, LLD 4.25
+--
+-- Still needed after 0227, and for a narrower reason than its first line suggests. 0227
+-- moved the routing path onto crm_route_by_label, which opens no batch at all (LLD-761,
+-- S-PIPE-21.R7), so the batch this file repairs is no longer one the app creates. The
+-- legacy two-argument crm_route_leads is still on the database, still granted to
+-- authenticated, and still opens a batch with a placeholder size, so the defect is
+-- reachable by a direct call until that function is retired. Keep this file while the
+-- function exists; withdraw the two together, because a fix that outlives what it repairs
+-- is the confusion this note is meant to prevent.
 -- Dependencies: 0156 (the check), 0189 (the installed body this one is taken from), 0221
 -- Behaviour changes to check before deploy: routing to a seller with no open batch stops
 -- raising and starts opening a batch with the routed leads in it. With 0221 in the same window,

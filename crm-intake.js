@@ -34,7 +34,7 @@
    What this file is not: a second writer of any figure. Every number it shows
    is read from the database at the moment it is shown, and every action goes
    through the function or the table that already owns it (crm_add_lead,
-   crm_route_leads, crm_return_to_pool, crm_set_dnc). Where the database has no
+   crm_distribute, crm_reassign, crm_route_by_label, crm_return_to_pool, crm_set_dnc). Where the database has no
    way to record something - the reason on a reassignment, for one - the screen
    says so instead of pretending.
 
@@ -1590,14 +1590,13 @@
       } else {
         res = await callFn('crm_distribute', { p_lead_ids: ids, p_to_seller: to, p_reason: why });
       }
-      /* LLD-938 / LLD-037: only a database without the function falls back. A
-         refusal is the answer, and routing around it would move leads the
-         function just refused to move. */
-      if (res.missing) {
-        var rr = await sb.rpc('crm_route_leads', { p_leads: ids, p_to: to });
-        res = rr.error ? { error: rr.error } : { data: rr.data };
-      }
+      /* 0227: crm_distribute and crm_reassign are on the database (0119:935 and 0119:969,
+         the second replaced by 0203 and 0216), so the crm_route_leads fallback is gone.
+         A database that answers "function not found" is one the app cannot move a lead
+         on, and saying so is better than routing around it with a call that opens a
+         batch the design says a handover must not open (LLD-761). */
       route.disabled = false;
+      if (res.missing) return toast(T('محتاج تشغيل 0119 (crm_distribute / crm_reassign) على الداتابيز'), true);
       if (res.error) return toast(refMsg(res.error), true);
       var moved = (res.data && (res.data.assigned || res.data.routed || res.data.moved || res.data.claimed)) || ids.length;
       var note = await noteMove(ids, why, 'route', to);

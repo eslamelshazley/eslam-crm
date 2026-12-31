@@ -5824,45 +5824,6 @@ function campParseLines(text) {
   return out;
 }
 
-async function campSellersFor(labelId) {
-  const people = leadScopePeople().filter((p) => p.active !== false);
-  const { data: rt } = await sb.from('routing')
-    .select('label_id, seller_id, priority, daily_cap, active')
-    .eq('label_id', labelId).eq('active', true).order('priority');
-  const meta = new Map();
-  (rt || []).forEach((r, i) => meta.set(r.seller_id, { i, cap: Number(r.daily_cap) || 0 }));
-  const onlyRouted = (rt || []).length > 0;
-  return people
-    .filter((p) => !onlyRouted || meta.has(p.id))
-    .map((p) => {
-      const m = meta.get(p.id) || {};
-      return { id: p.id, name: p.full_name || p.username || '', rank: m.i == null ? 999 : m.i, cap: m.cap || 0 };
-    })
-    .sort((a, b) => a.rank - b.rank);
-}
-
-async function campAutoRoute(labelId, leadIds) {
-  const sellers = await campSellersFor(labelId);
-  const queue = (leadIds || []).slice();
-  if (!queue.length) return { routed: 0, left: 0, why: 'empty' };
-  if (!sellers.length) return { routed: 0, left: queue.length, why: 'nosellers' };
-  const { data: owned } = await sb.from('leads').select('owner_id').in('owner_id', sellers.map((s) => s.id));
-  const load = new Map();
-  (owned || []).forEach((l) => load.set(l.owner_id, (load.get(l.owner_id) || 0) + 1));
-  let routed = 0;
-  for (const s of sellers) {
-    if (!queue.length) break;
-    const cap = s.cap || 999999;
-    const room = Math.max(0, cap - (load.get(s.id) || 0));
-    if (!room) continue;
-    const take = queue.splice(0, room);
-    const { error } = await sb.rpc('crm_route_leads', { p_leads: take, p_to: s.id });
-    if (error) { queue.unshift(...take); break; }
-    routed += take.length;
-  }
-  return { routed, left: queue.length, why: '' };
-}
-
 async function drawLeadsAdminCampaign(body) {
   const people = leadScopePeople();
   const ids = people.map((p) => p.id);
@@ -6031,9 +5992,12 @@ async function drawLeadsAdminCampaign(body) {
     const to = ($('camp-seller') || {}).value || '';
     if (!to) return toast('اختار السيلز الأول', true);
     if (!list.length) return toast('مفيش ليدز مختارة', true);
-    const { data, error } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: to });
+    /* 4.24: handing leads to a seller a person chose is crm_distribute, not the label's
+       own split. crm_route_by_label is for "the label decides"; this button is a person
+       deciding. */
+    const { data, error } = await sb.rpc('crm_distribute', { p_lead_ids: list, p_to_seller: to, p_reason: 'campaign handover' });
     if (error) return toast(error.message, true);
-    const routedN = (data && data.routed) || 0;
+    const routedN = (data && (data.assigned != null ? data.assigned : data.routed)) || 0;
     if (routedN) logHandover('route', null, to, routedN, 'campaign');
     campState.sel = new Set();
     toast('اتوزّع ' + routedN + ' ليد');
@@ -9263,61 +9227,6 @@ async function openLabelDist(labelId, after) {
   });
 }
 
-/* يطبّق وضع التوزيع على ليدز اتاخدوا الليبل. بيرجّع عدد اللي اللي اتوزّعوا. */
-async function assignByShare(labelId, leadIds) {
-  const ids = (leadIds || []).filter(Boolean);
-  if (!ids.length) return { assigned: 0, capped: 0 };
-  const { data: rows, error } = await sb.from('routing')
-    .select('seller_id, share_pct, daily_cap, active').eq('label_id', labelId);
-  if (error) return { assigned: 0, capped: 0 };
-  const sellers = (rows || []).filter((r) => r.active !== false && Number(r.share_pct) > 0);
-  if (!sellers.length) return { assigned: 0, capped: ids.length };
-
-  const { data: owned } = await sb.from('leads').select('owner_id').in('owner_id', sellers.map((x) => x.seller_id));
-  const load = new Map();
-  (owned || []).forEach((l) => load.set(l.owner_id, (load.get(l.owner_id) || 0) + 1));
-
-  const { data: links } = await sb.from('lead_labels').select('lead_id').eq('label_id', labelId);
-  const onLabel = (links || []).map((x) => x.lead_id);
-  const count = new Map();
-  for (const part of chunkIds(onLabel, 100)) {
-    const { data: ls } = await sb.from('leads').select('owner_id').in('id', part);
-    (ls || []).forEach((l) => { if (l.owner_id) count.set(l.owner_id, (count.get(l.owner_id) || 0) + 1); });
-  }
-  let total = sellers.reduce((a, s2) => a + (count.get(s2.seller_id) || 0), 0);
-
-  const picks = new Map();
-  let capped = 0;
-  for (const leadId of ids) {
-    const cands = sellers.filter((s2) => {
-      const cap = Number(s2.daily_cap) || 0;
-      return !cap || (load.get(s2.seller_id) || 0) < cap;
-    });
-    if (!cands.length) { capped++; continue; }
-    const totalAfter = total + 1;
-    let best = null;
-    let bestDef = -Infinity;
-    for (const s2 of cands) {
-      const target = (Number(s2.share_pct) / 100) * totalAfter;
-      const def = target - (count.get(s2.seller_id) || 0);
-      if (def > bestDef) { bestDef = def; best = s2; }
-    }
-    if (!best) { capped++; continue; }
-    count.set(best.seller_id, (count.get(best.seller_id) || 0) + 1);
-    load.set(best.seller_id, (load.get(best.seller_id) || 0) + 1);
-    total = totalAfter;
-    if (!picks.has(best.seller_id)) picks.set(best.seller_id, []);
-    picks.get(best.seller_id).push(leadId);
-  }
-
-  let assigned = 0;
-  for (const [sid, list] of picks) {
-    const { error: e } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: sid });
-    if (!e) assigned += list.length;
-  }
-  return { assigned, capped, left: 0 };
-}
-
 async function applyLabelDist(leadIds, labelIds) {
   const ids = (leadIds || []).filter(Boolean);
   const lids = (labelIds || []).filter(Boolean);
@@ -9329,28 +9238,20 @@ async function applyLabelDist(leadIds, labelIds) {
   if (!active.length) return out;
   const { data: rows } = await sb.from('leads').select('id, owner_id').in('id', ids);
   let free = (rows || []).filter((r) => !r.owner_id).map((r) => r.id);
+  /* LLD-563: one call per label, whatever its mode. The mode decides inside
+     crm_route_by_label (fixed seller, priority round robin, or the seller furthest below
+     their share), so this function no longer keeps a branch per mode - and no longer
+     asks crm_route_leads per seller, which opened a batch for each one. */
   for (const lb of active) {
     if (!free.length) break;
-    const m = labelDistMode(lb, lb);
-    if (m === 'seller') {
-      const { error: e } = await sb.rpc('crm_route_leads', { p_leads: free, p_to: lb.dist_seller_id });
-      if (!e) { out.assigned += free.length; free = []; }
-    } else if (m === 'share') {
-      const r = await assignByShare(lb.id, free);
-      out.assigned += r.assigned;
-      out.capped += r.capped;
-      if (r.assigned) {
-        const { data: rows2 } = await sb.from('leads').select('id, owner_id').in('id', free);
-        free = (rows2 || []).filter((x) => !x.owner_id).map((x) => x.id);
-      }
-    } else {
-      const r = await campAutoRoute(lb.id, free);
-      out.assigned += r.routed || 0;
-      if (r.routed) {
-        const { data: rows2 } = await sb.from('leads').select('id, owner_id').in('id', free);
-        free = (rows2 || []).filter((x) => !x.owner_id).map((x) => x.id);
-      }
-    }
+    const { data, error: rErr } = await sb.rpc('crm_route_by_label', { p_lead_ids: free, p_label_id: lb.id });
+    if (rErr) continue;
+    out.assigned += (data && data.routed) || 0;
+    const leftIds = Array.isArray(data && data.left_in_pool) ? data.left_in_pool.map(String) : [];
+    out.capped += leftIds.length;
+    if (!leftIds.length) { free = []; break; }
+    const keep = new Set(leftIds);
+    free = free.filter((id) => keep.has(String(id)));
   }
   /* O-PIPE-05.R3: what nobody eligible could take stays in the pool, and the caller says so */
   out.left = free.length;
@@ -10793,10 +10694,14 @@ async function drawDist(body) {
     const to = $('dist-target').value;
     if (!to) return toast('اختار بياع تحوّل عليه', true);
     const b = $('dist-route'); b.disabled = true; b.textContent = 'بيحوّل…';
-    const { data, error } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: to });
+    /* 4.24 / 6.5.2: the handover of ticked leads to a chosen seller is crm_distribute.
+       crm_route_leads opened a batch for the target seller, which is the batch LLD-761
+       says a handover must not open; the label's own split is crm_route_by_label's and
+       is not what this button does. */
+    const { data, error } = await sb.rpc('crm_distribute', { p_lead_ids: list, p_to_seller: to, p_reason: distState.reason || 'hand over' });
     b.disabled = false; b.textContent = 'حوّل';
     if (error) return toast(distRpcMsg(error), true);
-    const movedN = (data && data.routed) || 0;
+    const movedN = (data && (data.assigned != null ? data.assigned : data.routed)) || 0;
     if (movedN) logHandover('route', distState.seller || null, to, movedN, distState.reason || 'hand over');
     toast('اتحوّل ' + movedN + ' ليد');
     distState.sel = new Set();

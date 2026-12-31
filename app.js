@@ -824,7 +824,7 @@ function dealsMount(host, sub) {
 
 const SELLER_TABS = [['leads', 'inbox', 'بايبلاين'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['notifs', 'bell', 'الإشعارات'], ['tools', 'bars', 'أدوات']];
 const TL_TABS = SELLER_TABS.concat([['resale', 'home', 'ريسيل'], ['labels', 'tag', 'إدارة الليبلز'], ['kpi', 'bars', 'KPI'], ['data', 'table', 'البيانات']]);
-const OWNER_TABS = [['notifs', 'bell', 'الإشعارات'], ['overview', 'eye', 'نظرة سريعة'], ['kpi', 'bars', 'KPI'], ['data', 'table', 'البيانات'], ['labels', 'tag', 'إدارة الليبلز'], ['import', 'up', 'استيراد'], ['users', 'users', 'المستخدمين'], ['dist', 'users', 'التوزيع'], ['attendance', 'clock', 'الحضور'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['leads', 'inbox', 'بايبلاين'], ['resale', 'home', 'ريسيل'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['tools', 'bars', 'أدوات']];
+const OWNER_TABS = [['notifs', 'bell', 'الإشعارات'], ['kpi', 'bars', 'KPI'], ['data', 'table', 'البيانات'], ['labels', 'tag', 'إدارة الليبلز'], ['import', 'up', 'استيراد'], ['users', 'users', 'المستخدمين'], ['dist', 'users', 'التوزيع'], ['attendance', 'clock', 'الحضور'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['leads', 'inbox', 'بايبلاين'], ['resale', 'home', 'ريسيل'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['tools', 'bars', 'أدوات']];
 
 /* 0602: هيد أوف سيلز — تيم ليدر بصلاحية على الشركة كلها، من غير فريق ومن غير سحبة.
    نفس تابات التيم ليدر، زايد KPI والبيانات (بيشوفهم لكل الشركة)، من غير يوزرز
@@ -832,7 +832,7 @@ const OWNER_TABS = [['notifs', 'bell', 'الإشعارات'], ['overview', 'eye'
 /* A-AUTH-06.R3: twelve tabs, the design's ten and the code's ten merged on the eight they
    share. The design's set was missing sv and tools, the code's was missing overview and
    broadcasts; both stay, and the other ten keep their order. */
-const HOS_TABS = ['overview', 'leads', 'cal', 'sv', 'resale', 'requests', 'bcast', 'notifs', 'tools', 'labels', 'kpi', 'data']
+const HOS_TABS = ['leads', 'cal', 'sv', 'resale', 'requests', 'bcast', 'notifs', 'tools', 'labels', 'kpi', 'data']
   .map((k) => TL_TABS.find((t) => t[0] === k) || OWNER_TABS.find((t) => t[0] === k))
   .filter(Boolean);
 
@@ -8401,11 +8401,13 @@ async function drawRequests(which, body) {
 
 /* ============ شاشة المالك ============ */
 
-const ownerState = { tab: 'overview', sellers: [], labels: [], kpiRange: 'today', kpiSeller: 'all', leadSub: 'batch', shownKey: '' };
+/* M-OVERVIEW-01: نظرة سريعة is gone; the app lands on KPI, and the quick glance now
+   lives in أدوات -> التقارير -> نظرة عامة, which reads the same pool rule. */
+const ownerState = { tab: 'kpi', sellers: [], labels: [], kpiRange: 'today', kpiSeller: 'all', leadSub: 'batch', shownKey: '' };
 
 async function renderOwner() {
   const el = $('owner');
-  el.innerHTML = shell(ownerState.tab || 'overview', '<div id="owner-body"></div>', 'owner');
+  el.innerHTML = shell(ownerState.tab || 'kpi', '<div id="owner-body"></div>', 'owner');
   bindRail((k) => {
     if (k === 'leads') ownerState.tab = ownerState.leadSub || 'batch';
     else ownerState.tab = k;
@@ -8457,7 +8459,6 @@ async function renderOwnerBody(opts) {
   ownerState.labels = labels || [];
 
   if (ownerState.shownKey !== oKey) return;   /* المستخدم بدّل تاب تاني - منرسمش نتيجة قديمة */
-  if (ownerState.tab === 'overview') return quietDraw(drawOverview(body), body, restored);
   if (ownerState.tab === 'labels') return quietDraw(drawLabels(body), body, restored);
   if (ownerState.tab === 'import') return quietDraw(drawImport(body), body, restored);
   if (ownerState.tab === 'kpi') {
@@ -9133,59 +9134,6 @@ async function drawAttendance(body) {
     </table></div>` : '<p class="muted">مفيش حركات في المدة دي.</p>';
 }
 
-
-async function drawOverview(body) {
-  const week = daysAgo(7);
-  /* 0612: البول من غير ليدز الاختبار (اللي اسمها بيبدأ بـ QA) */
-  /* 0636: الليد اللي في فترة تبريد مش في البول — العدّاد والباكِتس بيستبعدوه
-     بنفس الشرط اللي pull_batch بيستبعده بيه (pool_clock_at) */
-  const nowIso = new Date().toISOString();
-  /* D-POOL-02: the pool figure is the lead_pool view - the exact set pull_batch hands
-     out - so the tile and a real pull cannot disagree. */
-  const poolQ = await sb.from('lead_pool').select('id', { count: 'exact', head: true });
-  const pool = poolQ;
-  const [attempts, qualRows, meetings, recentOld] = await Promise.all([
-    sb.from('attempts').select('id', { count: 'exact', head: true }).is('voided_at', null).gte('attempted_at', week),
-    /* the qualified tile counts the leads a seller actually qualified in the week:
-       a distinct lead whose attempt result is one of the three qualified results.
-       It used to count leads whose current status is 'qualified', a status no flow
-       ever sets, so the tile was a permanent 0 while the KPI screen said 32. */
-    sb.from('attempts').select('lead_id').is('voided_at', null).gte('attempted_at', week)
-      .in('outcome', ['interested', 'meeting_set', 'future_potential']).limit(20000),
-    sb.from('meetings').select('id', { count: 'exact', head: true }).gte('scheduled_at', week),
-    sb.from('leads').select('id, full_name, phone_e164, project, entered_at').is('owner_id', null).order('entered_at', { ascending: false }).limit(5),
-  ]);
-  const qualified = { count: new Set((qualRows.data || []).map((r) => r.lead_id)).size };
-  let recent = await sb.from('leads').select('id, full_name, phone_e164, project, entered_at')
-    .is('owner_id', null).not('full_name', 'ilike', 'QA %')
-    .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso)
-    .order('entered_at', { ascending: false }).limit(5);
-  if (recent.error) recent = recentOld;
-
-  body.innerHTML = `<div id="screen-overview">
-    <div class="kpi">
-      <div><b data-testid="pool-count">${pool.count ?? 0}</b><span>ليد في البول</span></div>
-      <div><b>${attempts.count ?? 0}</b><span>محاولة آخر 7 أيام</span></div>
-      <div><b>${qualified.count ?? 0}</b><span>متأهل (آخر 7 أيام)</span></div>
-      <div><b>${meetings.count ?? 0}</b><span>ميتنج آخر 7 أيام</span></div>
-    </div>
-    <div class="card" data-t="newest-leads" style="margin-top:14px">
-      <h2>آخر الليدز الداخلة</h2>
-      <ul class="plain">
-        ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span> <button class="ghost small" type="button" data-open-data="${esc(l.id)}">${esc(tr('افتح في البيانات'))}</button></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
-      </ul>
-    </div>
-  </div>`;
-  /* O-OVER-01.R2: the row is a way into the data screen, and it lands on that lead: the
-     phone goes into the search box the data screen always shows. */
-  body.querySelectorAll('[data-open-data]').forEach((b) => b.addEventListener('click', async () => {
-    const l = (recent.data || []).find((x) => String(x.id) === String(b.dataset.openData));
-    dataState.q = l && l.phone_e164 ? l.phone_e164 : '';
-    dataState.page = 0;
-    ownerState.tab = 'data';
-    await renderOwnerBody();
-  }));
-}
 
 /* ---------- توزيع الليبل ---------- */
 function labelDistMode(l, d) {

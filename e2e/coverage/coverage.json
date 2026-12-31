@@ -7,22 +7,18 @@
   "not_testable": 18,
   "blocked": 64,
   "no_hook": 0,
-  "reqs_only_in_suite": 1,
-  "suite_only_ids": [
-    "S-NOTIF-05.R2"
-  ],
-  "retired_ids_still_named": [
-    "S-NOTIF-05.R2"
-  ],
+  "reqs_only_in_suite": 0,
+  "suite_only_ids": [],
+  "retired_ids_still_named": [],
   "reqs_only_in_json": 0,
   "cases_total": 2454,
-  "cases_mapped": 2453,
-  "cases_runnable": 492,
+  "cases_mapped": 2454,
+  "cases_runnable": 493,
   "cases_skipped_at_collection": 1961,
   "orphan_cases": 0,
   "harness_cases": 0,
-  "cases_for_unknown_requirement": 1,
-  "cases_naming_a_retired_id": 1,
+  "cases_for_unknown_requirement": 0,
+  "cases_naming_a_retired_id": 0,
   "cases_naming_no_requirement": 0,
   "dynamic_titles": 0,
   "blocked_by_reason": [

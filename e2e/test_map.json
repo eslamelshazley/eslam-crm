@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:09:25.628Z",
+  "generated_at": "2026-12-31T12:12:06.202Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -11,22 +11,18 @@
     "not_testable": 18,
     "blocked": 64,
     "no_hook": 0,
-    "reqs_only_in_suite": 1,
-    "suite_only_ids": [
-      "S-NOTIF-05.R2"
-    ],
-    "retired_ids_still_named": [
-      "S-NOTIF-05.R2"
-    ],
+    "reqs_only_in_suite": 0,
+    "suite_only_ids": [],
+    "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
     "cases_total": 2454,
-    "cases_mapped": 2453,
-    "cases_runnable": 492,
+    "cases_mapped": 2454,
+    "cases_runnable": 493,
     "cases_skipped_at_collection": 1961,
     "orphan_cases": 0,
     "harness_cases": 0,
-    "cases_for_unknown_requirement": 1,
-    "cases_naming_a_retired_id": 1,
+    "cases_for_unknown_requirement": 0,
+    "cases_naming_a_retired_id": 0,
     "cases_naming_no_requirement": 0,
     "dynamic_titles": 0,
     "blocked_by_reason": [
@@ -11734,6 +11730,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-05.R3-b · a meeting more than fifteen minutes away does not pop yet",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         },
         {
           "file": "req/h3-calendar-and-notifications.spec.ts",
@@ -34874,8 +34877,8 @@
     },
     {
       "file": "req/h3-calendar-and-notifications.spec.ts",
-      "name": "S-NOTIF-05.R2-a · a meeting more than fifteen minutes away does not pop yet",
-      "requirement": "S-NOTIF-05.R2",
+      "name": "S-NOTIF-05.R3-b · a meeting more than fifteen minutes away does not pop yet",
+      "requirement": "S-NOTIF-05.R3",
       "skip": null
     },
     {
@@ -36555,13 +36558,6 @@
   ],
   "orphans": [],
   "harness": [],
-  "unknown_requirement_cases": [
-    {
-      "file": "req/h3-calendar-and-notifications.spec.ts",
-      "name": "S-NOTIF-05.R2-a · a meeting more than fifteen minutes away does not pop yet",
-      "requirement": "S-NOTIF-05.R2",
-      "retired": true
-    }
-  ],
+  "unknown_requirement_cases": [],
   "dynamic_titles": []
 }

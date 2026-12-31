@@ -49,7 +49,7 @@ change, so the next run records the new inventory and the deleted object is no l
 | | |
 | --- | --- |
 | Who | **Eslam (the owner), with the assistant.** Nobody else has the project's keys. |
-| How long | **Not yet measured.** The first quarterly test fills the row below; until then this line says so rather than guessing a number. |
+| How long | **1 h 58 m** for the first test on 31 December 2026 (section 4). That figure is the wall clock from creating the project to the last count on a free-plan project, and most of it was provisioning, not work: the schema chain took 5 minutes, the load 10 seconds and the checks a minute. A restore done calmly, with the dump already in hand, is about **ten minutes of work**; plan the hour for the project and the waiting. |
 | Where | a **separate** Supabase project, never the live one (`O-OPS-01.R2`). |
 
 ### The steps
@@ -72,7 +72,63 @@ checked, the rows and photos counted after the restore, and the passwords reset.
 
 | Quarter | Date | Duration | What was checked | Rows back | Photos back | Passwords reset | What failed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| — | not yet run | — | — | — | — | — | — |
+| 2026-Q4 | 31 December 2026 | **1 h 58 m** wall clock, from the project being created to the last count. Of that: the schema chain 5 m 00 s (159 of 160 files applied), the dump load 10 s, the counts and the row-by-row comparison 63 s. The rest was provisioning and one interrupted browser session. | The schema rebuilt from this repository's migrations alone on a separate free project (`crm-restore-test-20261231`, ref `lqxqgjqexorrpstdimej`, eu-west-1): `0081_live_baseline.sql`, `0081b` and then every file to `0251` in order. Then the dump's 37 tables loaded, every row compared value for value, all 69 check constraints re-validated, the `leads.logged_by` not-null guard checked, and the sequences reset to their maxima. | **1,815 of 1,815**, across 37 tables, **0 content differences** | **none** — the two buckets were not part of this test; the dump carries rows only | **none** — `auth.users` is not in the dump, so no sign-in account was restored and none could be reset | three things, none of them data loss: `0092` cannot run on an empty database, `profiles_username_format` stays `NOT VALID`, and `profiles.is_qa` exists on live and in no file in this repository. Detail below. |
 
-An empty row is the honest state: no restore has been tested. The row is filled the first
-time one is, and the date is the evidence.
+### The 2026-Q4 run, in detail
+
+The project: `crm-restore-test-20261231`, ref `lqxqgjqexorrpstdimej`, eu-west-1, free plan,
+created for this test under the owner's organisation and **deleted after it**, so nothing of it
+is left on the account. The dump is the 37-table JSON export taken from live at 11:59 on the
+same day: 1,815 rows, 748 KB.
+
+**Per-table counts, source against restore** — every one of the 37 matched:
+
+| Table | Rows | Table | Rows | Table | Rows |
+| --- | --- | --- | --- | --- | --- |
+| `profiles` | 15 | `lead_events` | 889 | `resale_interests` | 1 |
+| `settings` | 1 | `attempts` | 102 | `contact_requests` | 4 |
+| `office_points` | 1 | `batches` | 207 | `broadcasts` | 4 |
+| `attendance` | 2 | `batch_leads` | 83 | `broadcast_recipients` | 13 |
+| `leads` | 150 | `meetings` | 4 | `knowledge_pages` | 1 |
+| `lead_state` | 150 | `lead_cil` | 4 | `knowledge_files` | 1 |
+| `lead_status` | 16 | `labels` | 8 | `map_points` | 2 |
+| `lead_labels` | 66 | `lists` | 4 | `freelancers` | 1 |
+| `suppression` | 47 | `notifications` | 23 | `freelancer_payouts` | 1 |
+| `resale_units` | 7 | `resale_unit_owner` | 7 | `sales` | 1 |
+| `profile_phone_history` | 0 | `roleplays` | 0 | `routing` | 0 |
+| `saved_filters` | 0 | `notification_settings` | 0 | `push_subscriptions` | 0 |
+| `sale_split_history` | 0 | | | | |
+
+The comparison was not only a count: every row was read back out of the restored database and
+compared field by field with the dump, after normalising timestamps to UTC. Zero rows differed
+in any table.
+
+**What failed, and what it means for the next restore**
+
+1. **`0092_lead_attribution.sql` stops on an empty database.** It refuses at line 83 unless the
+   owner's profile already exists (`50aa53de-…`, `role_code = 'owner'`), because its last
+   fallback hands the demo leads to that account. On a rebuild the profile is data, not schema,
+   so the order has to be: the chain up to `0091`, then the data, then `0092` onward. This run
+   did exactly that — the column `leads.source_seller_id` was created from `0092`'s own
+   definition before the load, and `0092` was re-run over the loaded data afterwards, where it
+   applied clean (0 leads with a null `logged_by`, the not-null guard satisfied). A rebuild that
+   runs the files strictly in numeric order will stop here and must not be mistaken for a bad
+   dump.
+2. **`profiles_username_format` stays `NOT VALID` (1 of 69 check constraints).** The rule from
+   `0156` is `^[a-z0-9._-]{3,32}$`, and live holds a profile whose username is `qa` — two
+   characters (`a548dbdf-b52f-4598-931f-caff064625cc`, role `seller`). The row is live and
+   correct as far as the application is concerned, so the constraint cannot be validated against
+   real data. Every other one of the 69 validated against the restored rows.
+3. **`profiles.is_qa` exists on live and in no file in this repository.** The dump carries it
+   (6 of 15 profiles true). No migration creates it and no code reads it. It was created on the
+   restore as `boolean not null default false` so the dump could load; the chain itself does not
+   produce it, which is a real hole in "the migrations can rebuild this database".
+
+**Two things this test did not cover, on purpose.** `auth.users` is not in the dump, so the
+restore proves the public schema and its rows, not the logins. The two photo buckets were not
+restored, so the bucket half of `O-OPS-01.R4` is still unmeasured.
+
+**Replaced seeds.** The chain seeds a few rows of its own (`settings`, `retention_policy`,
+`suite_status`, `traceability_*`, two `audit_log` rows, nine `notification_events`). For the
+tables the dump carries, those seed rows were cleared before the load so the live rows are the
+only rows; the tables the dump does not carry keep their seeds.

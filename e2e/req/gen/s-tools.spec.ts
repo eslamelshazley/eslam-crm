@@ -16,198 +16,204 @@ const ROWS = [
   "code": "S-TOOLS-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=roi-calc]"
+   "#roi-amount",
+   ".roi-tiles"
   ],
   "call": "`roiCalc()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-calc]",
+  "skip": "named query not in the hook layer: roi",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=roi-calc]"
+   "#roi-amount",
+   ".roi-tiles"
   ],
   "call": "`roiCalc()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-calc]",
+  "skip": "the hook names no boundary value for S-TOOLS-01.R1",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=roi-calc]"
+   "#roi-amount",
+   ".roi-tiles"
   ],
   "call": "`roiCalc()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-calc]",
+  "skip": "the hook names no refusal path for S-TOOLS-01.R1",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=roi-calc]"
+   "#roi-amount",
+   ".roi-tiles"
   ],
   "call": "`roiCalc()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-calc]",
+  "skip": "named query not in the hook layer: roi",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=roi-calc]"
+   "#roi-amount",
+   ".roi-tiles"
   ],
   "call": "`roiCalc()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-calc]",
+  "skip": "the hook names no second role for S-TOOLS-01.R1",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=roi-calc]"
+   "#roi-amount",
+   ".roi-tiles"
   ],
   "call": "`roiCalc()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-calc]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R1",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook names no boundary value for S-TOOLS-01.R3",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook names no refusal path for S-TOOLS-01.R3",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook names no second role for S-TOOLS-01.R3",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R3",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook names no boundary value for S-TOOLS-01.R4",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook names no refusal path for S-TOOLS-01.R4",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook names no second role for S-TOOLS-01.R4",
   "setup": null
  },
  {
   "code": "S-TOOLS-01.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=roi-year-rate]"
+   "[data-roirate]"
   ],
   "call": "`roiSave()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=roi-year-rate]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R4",
   "setup": null
  }
 ] as any[];

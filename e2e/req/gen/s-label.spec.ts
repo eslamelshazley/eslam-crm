@@ -16,600 +16,612 @@ const ROWS = [
   "code": "S-LABEL-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-save]",
-   "[data-testid=lbl-del]"
+   "[data-lbdel]",
+   "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-save]",
-   "[data-testid=lbl-del]"
+   "[data-lbdel]",
+   "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook names no boundary value for S-LABEL-01.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-save]",
-   "[data-testid=lbl-del]"
+   "[data-lbdel]",
+   "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook names no refusal path for S-LABEL-01.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-save]",
-   "[data-testid=lbl-del]"
+   "[data-lbdel]",
+   "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-save]",
-   "[data-testid=lbl-del]"
+   "[data-lbdel]",
+   "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook names no second role for S-LABEL-01.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-save]",
-   "[data-testid=lbl-del]"
+   "[data-lbdel]",
+   "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-count]"
+   "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-count]",
+  "skip": "named query not in the hook layer: label_lead_count",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-count]"
+   "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-count]",
+  "skip": "the hook names no boundary value for S-LABEL-01.R2",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-count]"
+   "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-count]",
+  "skip": "the hook names no refusal path for S-LABEL-01.R2",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-count]"
+   "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-count]",
+  "skip": "named query not in the hook layer: label_lead_count",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-count]"
+   "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-count]",
+  "skip": "the hook names no second role for S-LABEL-01.R2",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-count]"
+   "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-count]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R2",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-del]"
+   "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-del]"
+   "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook names no boundary value for S-LABEL-01.R3",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-del]"
+   "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook names no refusal path for S-LABEL-01.R3",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-del]"
+   "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-del]"
+   "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook names no second role for S-LABEL-01.R3",
   "setup": null
  },
  {
   "code": "S-LABEL-01.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-del]"
+   "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-del]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R3",
   "setup": null
  },
  {
   "code": "S-LABEL-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-assign]"
+   "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-assign]",
+  "skip": "the read back is prose, not a machine-checkable read: `lead_labels` rows added; chips repainted",
   "setup": null
  },
  {
   "code": "S-LABEL-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-assign]"
+   "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-assign]",
+  "skip": "the hook names no boundary value for S-LABEL-02.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-assign]"
+   "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-assign]",
+  "skip": "the hook names no refusal path for S-LABEL-02.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-assign]"
+   "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-assign]",
+  "skip": "the read back is prose, not a machine-checkable read: `lead_labels` rows added; chips repainted",
   "setup": null
  },
  {
   "code": "S-LABEL-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-assign]"
+   "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-assign]",
+  "skip": "the hook names no second role for S-LABEL-02.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-assign]"
+   "[data-lbladd]"
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-assign]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-02.R1",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no boundary value for S-LABEL-03.R4",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no refusal path for S-LABEL-03.R4",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no second role for S-LABEL-03.R4",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R4",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R5",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R5",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no boundary value for S-LABEL-03.R5",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R5",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no refusal path for S-LABEL-03.R5",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R5",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R5",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no second role for S-LABEL-03.R5",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R5",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R5",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R6",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode",
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R6",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode",
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no boundary value for S-LABEL-03.R6",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R6",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode",
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no refusal path for S-LABEL-03.R6",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R6",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode",
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R6",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode",
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no second role for S-LABEL-03.R6",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R6",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#dist-mode",
+   "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R6",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R7",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#share-total",
+   "#dist-save"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R7",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#share-total",
+   "#dist-save"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no boundary value for S-LABEL-03.R7",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R7",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#share-total",
+   "#dist-save"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no refusal path for S-LABEL-03.R7",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R7",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#share-total",
+   "#dist-save"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R7",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#share-total",
+   "#dist-save"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no second role for S-LABEL-03.R7",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R7",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-share]"
+   "#share-total",
+   "#dist-save"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R7",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R8",
   "kind": "happy",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R8",
   "kind": "boundary",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no boundary value for S-LABEL-03.R8",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R8",
   "kind": "refusal",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no refusal path for S-LABEL-03.R8",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R8",
   "kind": "read-back",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R8",
   "kind": "second-role",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook names no second role for S-LABEL-03.R8",
   "setup": null
  },
  {
   "code": "S-LABEL-03.R8",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=lbl-share]"
+   "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=lbl-share]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R8",
   "setup": null
  }
 ] as any[];

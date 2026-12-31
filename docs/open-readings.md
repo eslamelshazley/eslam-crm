@@ -56,3 +56,28 @@ touches; a case that changes state another case depends on belongs here with its
   itself is proven by S-LABEL-03.R4-a as the owner, because a team lead's share save cannot be
   undone from inside the suite: unchecking every seller is refused, and there is no delete hook
   for a routing row. A case that wrote one would leave a share on a real label for good.
+
+## Decided 2026-12-31, by the owner through main
+
+Each was decided by amending the requirement's wording rather than deleting the row: the row stays,
+the sentence narrows to what the product does and should do, and a case asserts that. The decisions
+are also in `e2e/requirements-atomic.json` under `decisions`, and in `e2e/open-readings.json`.
+
+| row | what was open | what was decided | what changed |
+| --- | --- | --- | --- |
+| S-PIPE-22.R10 | A lead added with no source is stored with `source_text = «إدخال يدوي»`. Does that violate «adding the lead does not imply a source»? | No. «إدخال يدوي» says he typed the lead in himself; it names nobody and does not imply someone sent it to him. The default is intended. | `accept` amended. `req/p20-source-field.spec.ts` asserts the default, and the row closes. |
+| O-AUDIT-02.R1 | The hook named `[data-testid=admin-audit-account]`, which is not an attribute: `crm-admin.js:1496` passes it to the audit table renderer as a cell value. Was a control meant to exist? | No. The audit table itself is the answer; the requirement is about the work being visible, not about a button. | `must` amended. Hook points at `[data-testid=admin-audit]` (`crm-admin.js:1414`), and the read-back is a row of `audit_log`, the same shape O-AUDIT-01.R3 and O-AUDIT-05.R1 already use. |
+| O-AUDIT-03.R1 | Same, for `admin-audit-export`, `-dist` and `-settings` (`crm-admin.js:1501`, `:1521`, `:1527`). | Same: the table is the answer. | `must` amended, hook points at the table. |
+| O-KPI-02.R2 | The M1 half (voided attempts left out of every count) could not be exercised: `attempts.voided_at` exists and the app filters on it in three places, but nothing in the migrations or the app writes it. | M1 is out of scope and no void path will be built for an attempt. An attempt is a call log, not money, which is why sales (0100, 0101) and payouts (0112, 0113) have void paths and attempts do not. The column is a leftover. | `must` and `accept` narrowed to M3. `req/p26-kpi.spec.ts` asserts a no-answer raises calls and not answered. |
+| O-USERS-05.R4 | The team report was said to mark a deactivated account, and no marker existed in the build. | No new marker. The account state the build already returns is the marker: `crm_kpi_seller` in team scope returns `state` as `active` or `inactive` next to `full_name`. | `must` amended. `req/p25-users.spec.ts` asserts the deactivated account stays in the report with its state. |
+
+## What the case counts mean
+
+- **2,449 of 2,454 case rows name a requirement.** A row names one code, in its title; a case that
+  names two requirements is one row and two links, and today no title does.
+- **487 of those rows can run.** The rest are skipped at collection, almost all of them generated
+  scaffolding parked on a requirement whose hook the build does not carry.
+- **5 rows name no requirement at all**, and each is registered in `harness-cases.json` with the
+  reason none states what it asserts. They are not coverage and are not counted as such.
+- The requirement-side figure is separate: **269 of 351 requirements have at least one case that
+  can run**. The two numbers answer different questions and must not be printed as one line.

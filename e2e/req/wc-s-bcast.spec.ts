@@ -8,7 +8,7 @@ import {
   signOut,
   stamp,
 } from '../wc-lib';
-import { hasSeller, hasOwner, hasOwner2, NO_SELLER, openRail } from '../helpers';
+import { hasHos, hasSeller, hasOwner, hasOwner2, NO_HOS, NO_SELLER, openRail } from '../helpers';
 
 /* S-BCAST — broadcasts.
 
@@ -112,6 +112,28 @@ test.describe('S-BCAST · Broadcasts (writer C)', () => {
     const wantIds = want.map((p: any) => p.id).sort();
     expect(offered.sort(), 'the picker offers a different set of people from the owner\'s scope').toEqual(wantIds);
     expect(offered, 'the owner is offered as a recipient of their own broadcast').not.toContain(me);
+  });
+
+  /* ---------- S-BCAST-01.R4 · the head of sales half ---------- */
+  test('S-BCAST-01.R4-b · a head of sales reaches the company, not a team', async ({ page }) => {
+    test.info().annotations.push({
+      type: 'expected-red',
+      description:
+        'bcastRecipients() (app.js:8025) gives every non-owner the team filter (team_lead_id = me.id), so a head of sales reaches only the people whose team lead is the head of sales, where S-BCAST-01.R4 says the company. Expected to fail on the reach line and, with no such people, on the disabled send as well.',
+    });
+    test.skip(!hasHos(), NO_HOS);
+    await signOut(page);
+    await loginAs(page, 'hos');
+    const me = await myId(page);
+    const company = await audience(page, me);
+    test.skip(company.length === 0, 'this stack has no second active profile, so the company scope cannot be measured');
+
+    await openBroadcasts(page, true);
+    const said = ((await page.locator('#bc-count').textContent()) || '').trim();
+    expect(
+      said,
+      'the head of sales is told they will reach «' + said + '» where the company is ' + company.length + ' people',
+    ).toMatch(new RegExp(String(company.length)));
   });
 
   /* ---------- S-BCAST-01.R2 ---------- */

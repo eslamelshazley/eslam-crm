@@ -1,7 +1,9 @@
 import { test, type Page } from '../fixtures';
 import {
+  api,
   apiOne,
   apiRows,
+  myId,
   expect,
   loginAs,
   openRowByPhone,
@@ -83,6 +85,36 @@ test.describe('S-DEAL · Sales and commission (writer C)', () => {
     ).toBeGreaterThanOrEqual(400);
     const rows = await apiRows(page, 'sales', 'select=id&lead_id=eq.' + leadId, 'sales for one lead');
     expect(rows.length, 'the lead holds ' + rows.length + ' sales; the rule is exactly one').toBe(1);
+  });
+
+  /* ---------- S-DEAL-01.R1 · the other half: only the function writes a sale ---------- */
+  test('S-DEAL-01.R1-b · the sales table cannot be written straight from a client, only through its function', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await loginAs(page, 'seller');
+    await refuseOnProduction(page);
+    const { leadId } = await recordSale(page);
+    const me = await myId(page);
+
+    /* the same shape 43-free tries: a hand-made sale row with the commission typed in */
+    const direct = await api(page, 'sales', {
+      method: 'POST',
+      body: {
+        lead_id: leadId,
+        amount: 1000,
+        commission_closing: 1000,
+        commission_source: 0,
+        closing_seller_id: me,
+        created_by: me,
+      },
+      prefer: 'return=representation',
+    });
+    expect(
+      direct.status,
+      'a client wrote a sale straight into the table (HTTP ' + direct.status + '): ' + JSON.stringify(direct.body).slice(0, 200),
+    ).toBeGreaterThanOrEqual(400);
+
+    const rows = await apiRows(page, 'sales', 'select=id&lead_id=eq.' + leadId, 'sales for one lead');
+    expect(rows.length, 'the direct insert added a row: the lead now holds ' + rows.length + ' sales').toBe(1);
   });
 
   /* ---------- S-DEAL-01.R3 ---------- */
@@ -182,6 +214,7 @@ test.describe('S-DEAL · Sales and commission (writer C)', () => {
 
   /* ---------- S-DEAL-02.R4 ---------- */
   test('S-DEAL-02.R4-a · the closed-deals table lists a sale once and a correction changes that same record', async ({ page }) => {
+    test.info().annotations.push({ type: 'expected-red', description: 'the correction form cannot correct the closing seller: crm_update_sale has no p_closing_seller, and the form says so itself (data-t="closing-seller-pending"). The date half of the case should pass.' });
     test.skip(!hasSeller(), NO_SELLER);
     await loginAs(page, 'seller');
     await refuseOnProduction(page);

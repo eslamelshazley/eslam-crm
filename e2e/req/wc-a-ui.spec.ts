@@ -57,6 +57,7 @@ async function meetingLead(page: import('@playwright/test').Page): Promise<{ tai
 test.describe('A-UI · The lead panel boxes (writer C)', () => {
   /* ---------- A-UI-01.R1 ---------- */
   test('A-UI-01.R1-a · every field of a follow-up panel sits in exactly one titled box', async ({ page }) => {
+    test.info().annotations.push({ type: 'expected-red', description: 'on the follow tab the roleplay pair (#rp-dev-<i>, #rp-with-<i>) and the unlabelled #rp-ag textarea sit outside every titled box, so this fails on the product. cb-yes/cb-no are row controls, not panel controls, and are not part of this count.' });
     test.skip(!hasSeller(), NO_SELLER);
     await loginAs(page, 'seller');
     await refuseOnProduction(page);
@@ -135,6 +136,32 @@ test.describe('A-UI · The lead panel boxes (writer C)', () => {
     expect(at('when'), 'المتابعة is not above الملاحظة').toBeLessThan(at('note'));
   });
 
+  /* ---------- A-UI-03.R2 · the meeting half ---------- */
+  test('A-UI-03.R2-b · the meeting result renames المتابعة to الميتنج and brings the meeting box up in its place', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await loginAs(page, 'seller');
+    await refuseOnProduction(page);
+
+    const tail = TAIL();
+    await addClient(page, 'QA meetbox ' + tail, '+2013' + tail);
+    const lead = await openRowByPhone(page, tail);
+
+    await page.locator('#f-status-' + lead.index).selectOption('meeting_set');
+    await page.waitForTimeout(400);
+
+    /* the same box, renamed, in the same place: one when-box, never two */
+    await expect(page.locator('#whenlbl-' + lead.index), 'the time box is still called المتابعة on a meeting result').toHaveText('الميتنج');
+    await expect(page.locator('#mtgwrap-' + lead.index), 'a meeting result does not show the meeting time').toBeVisible();
+    await expect(page.locator('#cbwrap-' + lead.index), 'a meeting result still shows the next-call time').toBeHidden();
+
+    const shown = await visibleBoxes(page);
+    const at = (k: string) => shown.indexOf(k);
+    expect(at('meeting'), 'the meeting details box did not come up on a meeting result').toBeGreaterThanOrEqual(0);
+    expect(at('when'), 'the time box is not above the meeting details').toBeLessThan(at('meeting'));
+    expect(at('meeting'), 'the meeting details box is not above the note').toBeLessThan(at('note'));
+    expect(shown.filter((b) => b === 'when').length, 'the panel shows two time boxes').toBe(1);
+  });
+
   /* ---------- A-UI-03.R3 ---------- */
   test('A-UI-03.R3-a · a lead the seller added outside any batch still offers the result picker', async ({ page }) => {
     test.skip(!hasSeller(), NO_SELLER);
@@ -158,6 +185,7 @@ test.describe('A-UI · The lead panel boxes (writer C)', () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
     test('A-UI-04.R1-a · the follow-up time and سجّل sit inside the first screen with no scrolling', async ({ page }) => {
+      test.info().annotations.push({ type: 'expected-red', description: 'at 390x844 the panel renders inline under the list, so #f-callback-<i> and #save-<i> are below the fold: there is no mobile overlay rule for .ldetail in styles.css. The case prints both offsets and scrollY.' });
       test.skip(!hasSeller(), NO_SELLER);
       await loginAs(page, 'seller');
       await refuseOnProduction(page);
@@ -232,6 +260,7 @@ test.describe('A-UI · The lead panel boxes (writer C)', () => {
 
   /* ---------- A-UI-06.R1 ---------- */
   test('A-UI-06.R1-a · a manager screen carries the same box titles, in the same order, as the seller panel', async ({ page }) => {
+    test.info().annotations.push({ type: 'expected-red', description: 'the manager screens are tables (tr[data-lead]) with no boxed lead view, and the calendar day list has no data-box at all, so there are no titles to compare with the seller panel. Either the manager view should carry the boxes or the requirement should name the seller panel only.' });
     test.skip(!hasSeller(), NO_SELLER);
     await loginAs(page, 'seller');
     await refuseOnProduction(page);
@@ -270,6 +299,7 @@ test.describe('A-UI · The lead panel boxes (writer C)', () => {
 
   /* ---------- A-UI-07.R1 ---------- */
   test('A-UI-07.R1-a · a follow-up lead with nothing saved keeps الاهتمام on screen with a dash per empty field', async ({ page }) => {
+    test.info().annotations.push({ type: 'expected-red', description: 'the box keeps its title, but its empty text fields (مهتم بإيه, المنطقة) render blank with a placeholder instead of a dash; only the بيانات الليد rows use «—».' });
     test.skip(!hasSeller(), NO_SELLER);
     await loginAs(page, 'seller');
     await refuseOnProduction(page);

@@ -1426,13 +1426,15 @@ async function loadSellerTabInner(tab, opts) {
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
 
     /* 0611: الباتش مالوش دعوة بالليدز اللي مشيت لحالها — الفولو والميتنج والاهتمام
-       المستقبلي ليهم تاباتهم. الباتش = ليدز السحبة + ليدز البياع اللي لسه من غير نتيجة. */
+       المستقبلي ليهم تاباتهم. الباتش = ليدز السحبة + ليدز البياع اللي لسه من غير نتيجة.
+       0596: «معاينة / showing» مابقتش نتيجة فى التصميم، فمابقتش فى القايمة دى كمان:
+       ليد لسه شايلها كان بيختفى من تاب السحبة ومالوش تاب يروحله. */
     const movedOn = new Set();
     if (rows.length) {
       const { data: moved } = await sb.from('lead_state')
         .select('lead_id, status_code')
         .in('lead_id', rows.map((r) => r.id))
-        .in('status_code', ['interested', 'meeting_set', 'future_potential', 'showing']);
+        .in('status_code', ['interested', 'meeting_set', 'future_potential']);
       (moved || []).forEach((x) => movedOn.add(x.lead_id));
     }
     rows = rows.filter((r) => !movedOn.has(r.id));

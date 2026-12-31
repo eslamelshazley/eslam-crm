@@ -16,7 +16,10 @@
 -- Design references: O-PIPE-07.R4, O-PIPE-07.R5, O-PIPE-07.R6
 -- Dependencies: 0196 (the lead_state policies), 0196/0197 (internal())
 -- Behaviour changes to check before deploy: the lead_state update policy is restated (same
--- effect, wider row filter) so the trigger can speak. A team lead's write to another seller's
+-- effect, wider row filter) so the trigger can speak, and the trigger now evaluates the
+-- design's predicate whole rather than only the team-lead case. 0218 must be applied with or
+-- before this file: the save and the two release functions write lead_state outside the flag
+-- until it lands, and this trigger refuses a team lead's write unless it is internal. A team lead's write to another seller's
 -- lead_state now fails loudly. Saves that go through crm_save_result are unaffected for the
 -- lead's own seller, and for a team lead they already could not write; they will now see the
 -- refusal instead of a silent no-op.
@@ -39,11 +42,24 @@ begin
     return new;
   end if;
 
-  if public.is_team_lead() and not public.is_company_wide() then
-    if not exists (select 1 from public.leads l
-                    where l.id = new.lead_id and l.owner_id = auth.uid()) then
-      raise exception 'refused:%', 'not_yours' using errcode = 'P0001';
-    end if;
+  -- A write with no caller is the service key, which RLS lets past every policy anyway
+  -- (service_role has bypassrls) and which guard_lead_update already allows the same way.
+  -- Without this, a service-role or job write that lands in lead_state - the import, the
+  -- sweep, log_attempt's own state write - would be refused by a trigger the policy never
+  -- applied to it.
+  if auth.uid() is null then
+    return new;
+  end if;
+
+  -- The design's predicate, whole: seller_can_work(lead_id) or (is_staff() and
+  -- can_view_lead(lead_id) and my_role() in ('head_of_sales','owner')) or internal().
+  -- Anyone failing it is refused, a team lead included - which is exactly the class the
+  -- restated policy below lets through so this trigger can speak.
+  if not (public.seller_can_work(new.lead_id)
+          or (public.is_staff()
+              and public.can_view_lead(new.lead_id)
+              and public.my_role() in ('head_of_sales', 'owner'))) then
+    raise exception 'refused:%', 'not_yours' using errcode = 'P0001';
   end if;
 
   return new;

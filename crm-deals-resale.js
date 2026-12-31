@@ -421,6 +421,13 @@
     if (!host) return;
     S.host = host;
     paint(host);
+    /* M-CLOSED-01: the closed deals that used to be their own tab live here now. */
+    if (typeof window.CRM_CLOSED_DEALS === 'function' && !host.querySelector('[data-merged=closed]')) {
+      var box = document.createElement('div');
+      box.setAttribute('data-merged', 'closed');
+      host.appendChild(box);
+      try { window.CRM_CLOSED_DEALS(false, box); } catch (e) {}
+    }
   }
 
   function registerWithShell() {

@@ -840,7 +840,9 @@ const HOS_TABS = ['overview', 'leads', 'cal', 'sv', 'resale', 'requests', 'bcast
 /* LLD-716: the design's pipeline carries seven sub-tabs, the six the earlier rules name
    plus «مقفولة». The key is the app's, the alias below is the design's. */
 const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign', 'closed', 'dist'];
-const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['closed', 'مقفولة'], ['dist', 'التوزيع']];
+/* M-CLOSED-01: مقفولة merged into أدوات -> البيعات والريسيل, which is the screen about
+   sales and resale anyway. The renderer stays; the tab goes. */
+const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['dist', 'التوزيع']];
 /* 0685: S-PIPE — the rules name the sub-tabs [data-sub="batch|campaign|future|follow|meeting|held"].
    The app's own keys stay as they are; each tab carries both. */
 const SUB_ALIAS = { batch: 'batch', campaign: 'campaign', longterm: 'future', follow: 'follow', meet: 'meeting', done: 'held', closed: 'closed' };
@@ -1969,6 +1971,9 @@ async function drawClosedDeals(restored, hostEl) {
       <td dir="ltr">${esc(money(total(x)))}</td>
     </tr>`).join('')}</tbody></table></div>`;
 }
+/* M-CLOSED-01: the sales screen in أدوات renders this into its own host now that مقفولة
+   is not a tab of its own. */
+window.CRM_CLOSED_DEALS = drawClosedDeals;
 
 /* LLD-1081: the DND tick saves on the press itself, not with «سجّل», and a save that
    fails puts the tick and the lead's own DND fields back (S-LEAD-14.R1). The call is

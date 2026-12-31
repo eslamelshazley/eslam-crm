@@ -3252,6 +3252,15 @@ async function saveLead(i, btn) {
         toast(tr('حد تاني عدّل الليد ده، افتحه تاني وشوف آخر قيمة'), true, 'err.stale_save');
         return;
       }
+      /* O-PIPE-07.R4 to R6: any other refusal is the server's answer too - a team lead's
+         forced write, a lead that moved, a request that is not theirs. Falling through to
+         the legacy path would write exactly what the server just refused, so the refusal is
+         shown and the save stops. toast translates the code into the dictionary's sentence. */
+      if (/refused:|not_yours|lead_moved/i.test(rpcNote)) {
+        if (btn) { btn.disabled = false; btn.dataset.busy = ''; btn.textContent = 'سجّل'; }
+        toast(rpcNote, true);
+        return;
+      }
     }
   } catch (e) { rpcNote = String(e && e.message || e); }
   if (rpcOk) {
@@ -3273,119 +3282,10 @@ async function saveLead(i, btn) {
     if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
     return;
   }
-  /* لو الدالة لسه مااتشغلتش (أو رجّعت خطأ) بنكمل بالطريق القديم — الحفظ مايقفش */
-  if (rpcNote) console.warn('crm_save_result:', rpcNote);
-  const warn = [];
-  /* 0593: الليد اللي كان فولو أو ميتنج ونتيجته اتغيرت لأي حاجة تانية بيرجع البول العام */
-  let returnedToPool = false;
-  try {
-    const { data: rp, error: erp } = await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: statusVal });
-    /* لو ملف 53 لسه مااتشغّلش، الحفظ بيكمل عادي ومبنقلقش البياع */
-    if (erp) { if (!/does not exist|schema cache|PGRST202|42883/i.test(erp.message || '')) warn.push('رجوع الليد للبول العام'); }
-    else returnedToPool = rp === true;
-  } catch (_) { warn.push('رجوع الليد للبول العام'); }
-  btn.disabled = true; btn.textContent = 'بيسجل…';
-  const bval = $('f-budget-' + i).value;
-  const pval = $('f-pay-' + i).value;
-  const dpval = pval === 'installment' ? ($('f-dp-' + i).value || null) : null;
-  const patch = {
-    status_code: statusVal,
-    callback_at: (statusVal === 'interested' && cbVal) ? new Date(cbVal).toISOString() : null,
-    budget_band: bval || null,
-    budget_other: bval === 'other' ? ($('f-budget-other-' + i).value.trim() || null) : null,
-    payment_type: pval || null,
-    down_payment_code: dpval,
-    down_payment_other: dpval === 'other' ? ($('f-dp-other-' + i).value.trim() || null) : null,
-    interest_type: $('f-type-' + i).value.trim() || null,
-    interest_area: $('f-area-' + i).value.trim() || null,
-    note: $('f-note-' + i).value.trim() || null,
-    updated_by: me.id,
-  };
-  const { error: e1 } = await sb.from('lead_state').update(patch).eq('lead_id', lead.id);
-  if (e1) {
-    if (btn) btn.dataset.busy = '';
-    toast(e1.message, true);
-    btn.disabled = false; btn.textContent = 'سجّل';
-    /* 0699: a failed save is a fault in the design's table; guarded so a build without the module is unchanged */
-    if (window.CRM_OPS) window.CRM_OPS.fault('save', e1.message, { screen: 'lead-panel', lead: lead.id, code: (e1.code || '') }, 'fault');
-    return;
-  }
-  /* 0589: كل خطوة بعد كده بيتشاف خطأها. اللي يفشل بيتقال صريح، ومفيش نجاح كدب */
-  const stName = (statuses.find((x) => x.code === patch.status_code) || {}).name_ar || patch.status_code;
-  /* 0593: نوت واحد — الاهتمام المستقبلي بيكتب في نفس النوت اللي التاب بيقراه */
-  if (patch.status_code === 'future_potential') {
-    const { data: fnRes, error: ef } = await sb.rpc('crm_set_future_note', { p_lead_id: lead.id, p_note: patch.note || null });
-    if (ef) warn.push('نوت الاهتمام المستقبلي'); else lead.future_note = (fnRes && fnRes.future_note) || null;
-  }
-  const wantDnc = $('dnc-' + i).checked || statusBlocks(patch.status_code);
-  if (wantDnc && !lead.is_dnc) {
-    /* the DND flag and its reason belong to crm_set_dnc (0107:26); a direct update is
-       refused by the leads policy, so it would change nothing and still look saved */
-    const { error: ed } = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: true, p_reason: stName });
-    if (ed) warn.push('حظر الليد (DND)');
-    else { lead.is_dnc = true; lead.dnc_reason = stName; }
-  } else if (!wantDnc && lead.is_dnc) {
-    const { error: ed } = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: false, p_reason: null });
-    if (ed) warn.push('شيل الحظر (DND)');
-    else { lead.is_dnc = false; lead.dnc_reason = null; }
-    /* 0600: مسح الرقم من قائمة الحظر بقى من حق صاحب الشركة بس. الطريق الصح هو
-       crm_save_result (اللي بيمسحه جوه المعاملة). هنا — لو الدالة نفسها وقعت —
-       بنحاول ونشوف الرقم لسه محظور ولا لأ، ولو لسه بنقولها للبياع صريح. */
-    let blockedStill = false;
-    try {
-      const { error: es } = await sb.from('suppression').delete().eq('phone_e164', lead.phone_e164).eq('source', 'lead');
-      if (es) blockedStill = true;
-      else {
-        const { data: left, error: eq } = await sb.from('suppression').select('phone_e164').eq('phone_e164', lead.phone_e164).eq('source', 'lead').limit(1);
-        blockedStill = !eq && Array.isArray(left) && left.length > 0;
-      }
-    } catch (_) { blockedStill = true; }
-    if (blockedStill && !ed) warn.push('شيل الرقم من قائمة الحظر');
-  }
-
-  if (statusVal === 'meeting_set' && mtgVal) {
-    const iso = new Date(mtgVal).toISOString();
-    const noteVal = null;
-    const { data: ex, error: exErr } = await sb.from('meetings').select('id').eq('lead_id', lead.id).limit(1);
-    if (exErr) warn.push('ميعاد الميتنج');
-    else if (ex && ex.length) {
-      const { error: eu } = await sb.from('meetings').update({ scheduled_at: iso, seller_id: me.id, note: noteVal }).eq('id', ex[0].id);
-      if (eu) warn.push('ميعاد الميتنج'); else lead.meeting_at = iso;
-    } else {
-      const { error: em } = await sb.from('meetings').insert({ lead_id: lead.id, seller_id: me.id, scheduled_at: iso, kind: 'visit', note: noteVal });
-      if (em) warn.push('ميعاد الميتنج'); else lead.meeting_at = iso;
-    }
-  }
-
-  const { error: e2 } = await sb.from('attempts').insert({
-    lead_id: lead.id,
-    seller_id: me.id,
-    batch_id: sellerState.batch ? sellerState.batch.id : null,
-    channel: 'call',
-    outcome: patch.status_code,
-    note: patch.note,
-  });
-  if (e2) {
-    /* النتيجة اتحفظت فعلاً، بس المحاولة مااتسجلتش — بنقولها صريح ومش بنقفل الليد */
-    toast('النتيجة اتحفظت، بس المحاولة مااتسجلتش في تاريخ المكالمات. جرّب تحفظ تاني.', true);
-    btn.disabled = false; btn.textContent = 'سجّل';
-    return;
-  }
-  lead.attempt_count = (lead.attempt_count || 0) + 1;
-  lead.state = { ...(lead.state || {}), ...patch };
-  lead.inBatch = [...(lead.inBatch || []), { outcome: patch.status_code }];
-  /* 0585 + 0640: الحفظ نجح، والحقول كلها اتكتبت في الطريق القديم كمان —
-     فمفيش «متحفظش». المسودات بتتشال والحقل بياخد خط أساس جديد، والرسالة
-     بتقول الحقيقة: نجحت، أو نجحت ما عدا اللي في warn. */
-  try { panelFields(i).forEach(([id]) => draftClearField(id)); snapPanel(i); } catch (_) {}
-  collapseLeadPanel(i);
-  if (warn.length) {
-    toast('اتسجل، بس ' + warn.join(' و ') + ' مااتسجلش. جرّب تاني.', true);
-  } else {
-    toast('اتسجل');
-  }
-  if (patch.status_code === 'has_resale') { btn.disabled = false; btn.textContent = 'سجّل'; await openResaleForLead(lead); return; }
-  if (sellerState.tab === 'batch') drawList(); else await loadSellerTab(sellerState.tab);
+  /* the design has no fallback for a missing or refused crm_save_result: the save fails and
+     says so, instead of writing the result through a second path that can half-succeed */
+  if (btn) { btn.disabled = false; btn.dataset.busy = ''; btn.textContent = 'سجّل'; }
+  toast(rpcNote || 'مش عارف أسجل النتيجة', true);
 }
 
 async function markNoAnswer(i, cb) {
@@ -3413,10 +3313,14 @@ async function markNoAnswer(i, cb) {
   }
 
   let released = false;
+  /* a failed call is not the same as a refusal: the first leaves the lead held with nobody
+     told, the second is the server's answer. Both are tracked, neither loses the attempt. */
+  let routingFailed = false;
   try {
-    const { data: rr } = await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: 'no_answer' });
-    released = rr === true;
-  } catch (_) {}
+    const { data: rr, error: rerr } = await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: 'no_answer' });
+    if (rerr) routingFailed = true;
+    else released = rr === true;
+  } catch (_) { routingFailed = true; }
 
   if (!released) {
     const { error: e1 } = await sb.from('lead_state').update({
@@ -3424,6 +3328,9 @@ async function markNoAnswer(i, cb) {
     }).eq('lead_id', lead.id);
     if (e1) { toast(e1.message, true); if (box) box.disabled = false; return; }
   }
+  /* the attempt stands and is not lost; what did not happen is the release, and the lead is
+     still held by someone who did not reach the client, so the person is told plainly */
+  if (routingFailed) toast('المحاولة اتسجلت، بس الليد مرجعش للبول. رجّعه بنفسك أو كلّم التيم ليدر.', true);
 
   lead.attempt_count = (lead.attempt_count || 0) + 1;
   lead.state = { ...(lead.state || {}), status_code: 'no_answer' };
@@ -3982,18 +3889,35 @@ async function saveAttempt() {
     updated_by: me.id,
   };
 
-  const { error: e1 } = await sb.from('lead_state').update(patch).eq('lead_id', lead.id);
-  if (e1) { toast(e1.message, true); btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده'; return; }
-
-  const { error: e2 } = await sb.from('attempts').insert({
-    lead_id: lead.id,
-    seller_id: me.id,
-    batch_id: sellerState.batch.id,
-    channel: sellerState.channel,
-    outcome: status,
-    note: patch.note,
+  /* 4.8: one call writes the result, its fields and the attempt together, which is why the
+     separate lead_state patch and the separate attempts insert are both gone - two writes
+     for one save could record two attempts or half a result. */
+  const { data: rpcRes, error: e1 } = await sb.rpc('crm_save_result', {
+    p_lead_id: lead.id,
+    p_status: status,
+    p_callback_at: cb ? new Date(cb).toISOString() : null,
+    p_budget: patch.budget_band,
+    p_budget_other: patch.budget_other,
+    p_pay: patch.payment_type,
+    p_dp: patch.down_payment_code,
+    p_dp_other: patch.down_payment_other,
+    p_type: patch.interest_type,
+    p_area: patch.interest_area,
+    p_note: patch.note,
+    p_future_note: status === 'future_potential' ? patch.note : null,
+    p_mtg_at: null,
+    p_dnc: !!($('dnc') && $('dnc').checked) || statusBlocks(status),
+    p_dnc_reason: (statuses.find((x) => x.code === status) || {}).name_ar || status,
+    p_batch_id: sellerState.batch.id,
+    p_channel: sellerState.channel || 'call',
+    p_expected_updated_at: (lead.state && lead.state.updated_at) || null,
   });
-  if (e2) { toast(e2.message, true); btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده'; return; }
+  if (e1) {
+    btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده';
+    /* a refusal is the server's answer and is shown as the dictionary's sentence */
+    return toast(/refused:|not_yours|lead_moved|stale_save/i.test(e1.message || '') ? e1.message : (e1.message || 'مش عارف أسجل النتيجة'), true);
+  }
+  if (!rpcRes || !rpcRes.ok) { btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده'; return toast('مش عارف أسجل النتيجة', true); }
 
   toast('اتسجل');
   lead.attempt_count = (lead.attempt_count || 0) + 1;
@@ -5331,6 +5255,13 @@ function ltTags(l) {
 
 function ltControls(l, i) {
   const when = l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : '';
+  /* the design gives these two controls to the head of sales and the owner; a team lead
+     reads the same row without them, and a forced write is the server's to refuse */
+  const canEdit = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
+  if (!canEdit) {
+    return `<div class="ltctl"><div><span class="tag">${esc(tr('الحالة'))}: ${esc(TT('اهتمام مستقبلي'))}</span></div>`
+      + (when ? `<div><span class="tag">${esc(TT('مهتم في') + ' ' + when)}</span></div>` : '') + '</div>';
+  }
   return `<div class="ltctl">
     <div>
       <label for="lt-st-${i}">الحالة</label>
@@ -5359,7 +5290,19 @@ function wireLongTerm(root, rows, reload) {
     sel.addEventListener('change', async () => {
       const l = rows[Number(sel.dataset.ltStatus)];
       const code = sel.value;
-      const { error } = await sb.from('lead_state').update({ status_code: code, updated_by: me.id }).eq('lead_id', l.id);
+      /* 4.8: the status goes through crm_save_result, the design's writer for it; the rest of
+         the row's fields travel with it so the save is one call and not a bare status poke */
+      const { error } = await sb.rpc('crm_save_result', {
+        p_lead_id: l.id,
+        p_status: code,
+        p_callback_at: (l.state && l.state.callback_at) || null,
+        p_note: (l.state && l.state.note) || null,
+        p_dnc: statusBlocks(code),
+        p_dnc_reason: (statuses.find((x) => x.code === code) || {}).name_ar || code,
+        p_batch_id: null,
+        p_channel: 'call',
+        p_expected_updated_at: (l.state && l.state.updated_at) || null,
+      });
       if (error) return toast(error.message, true);
       toast(code === 'future_potential' ? 'فضل اهتمام مستقبلي' : 'خرج من الاهتمام المستقبلي');
       reload();
@@ -5391,10 +5334,18 @@ function wireLongTerm(root, rows, reload) {
     inp.addEventListener('change', async () => {
       const l = rows[Number(inp.dataset.ltDate)];
       const v = inp.value;
-      const { error } = await sb.from('lead_state').update({
-        callback_at: v ? new Date(v + 'T09:00:00').toISOString() : null,
-        updated_by: me.id,
-      }).eq('lead_id', l.id);
+      /* the date is written by the same function, with the row's status kept as it is */
+      const { error } = await sb.rpc('crm_save_result', {
+        p_lead_id: l.id,
+        p_status: (l.state && l.state.status_code) || 'future_potential',
+        p_callback_at: v ? new Date(v + 'T09:00:00').toISOString() : null,
+        p_note: (l.state && l.state.note) || null,
+        p_dnc: statusBlocks((l.state && l.state.status_code) || 'future_potential'),
+        p_dnc_reason: (statuses.find((x) => x.code === ((l.state && l.state.status_code) || 'future_potential')) || {}).name_ar || 'future_potential',
+        p_batch_id: null,
+        p_channel: 'call',
+        p_expected_updated_at: (l.state && l.state.updated_at) || null,
+      });
       if (error) return toast(error.message, true);
       toast(v ? 'اتحفظ تاريخ المتابعة' : 'اتشال التاريخ');
     });
@@ -6247,6 +6198,9 @@ async function drawLongTermAdmin(body) {
   const filter = longTermState.seller;
   const { rows, error } = await longTermRows(filter);
   const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
+  /* the design gives these two controls to the head of sales and the owner; a team lead reads
+     the row without them, because a control whose write the server always refuses is a trap */
+  const canEdit = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
 
   body.innerHTML = `
     <div class="card">
@@ -6276,11 +6230,11 @@ async function drawLongTermAdmin(body) {
                   <td>${esc(BUD_TXT(l.state) || '—')}</td>
                   <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
                   <td class="num">${l.attempt_count || 0}</td>
-                  <td><input type="date" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}"></td>
-                  <td><select data-lt-status="${i}">
-                    ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(s.name_ar)}</option>`).join('')}
-                  </select></td>
-                  <td class="dnote"><textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea></td>
+                  <td>${canEdit ? `<input type="date" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}</td>
+                  <td>${canEdit ? `<select data-lt-status="${i}">
+                    ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(statusName(s))}</option>`).join('')}
+                  </select>` : esc((statuses.find((s) => s.code === (l.state.status_code || '')) || {}).name_ar || '—')}</td>
+                  <td class="dnote">${canEdit ? `<textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>` : esc(l.future_note || '—')}</td>
                 </tr>`).join('')}
             </tbody>
           </table>
@@ -10860,10 +10814,13 @@ async function drawDist(body) {
     const { data: back } = await sb.from('leads').select('id').in('id', list).is('owner_id', null);
     const backIds = (back || []).map((x) => x.id);
     let resetFailed = false;
-    for (let k = 0; k < backIds.length; k += 500) {
-      const { error: rsErr } = await sb.from('lead_state')
-        .update({ status_code: 'new', callback_at: null, updated_at: new Date().toISOString() })
-        .in('lead_id', backIds.slice(k, k + 500));
+    /* 4.5: the release is crm_release_lead's, one lead at a time. Staff may release any
+       lead, so the per-lead call needs no role guard here, and a refusal on one lead leaves
+       the rest of the pool correct instead of aborting a 500-row write partway. */
+    for (const id of backIds) {
+      const { error: rsErr } = await sb.rpc('crm_release_lead', {
+        p_lead_id: id, p_kind: 'pool_return', p_reason: 'returned_to_pool',
+      });
       if (rsErr) resetFailed = true;
     }
     toast('رجعت ' + n + ' للبول · ' + ready + ' جاهزين للسحب' + (resetFailed ? ' · الحالة ما اترجعتش لجديد' : ''));
@@ -11362,10 +11319,9 @@ function showReminderPopup(opts) {
     const btn = d.querySelector('#pop-save');
     btn.disabled = true; btn.textContent = 'بيحفظ…';
     let err = null;
-    if (isFollow) {
-      const r = await sb.from('lead_state').update({ callback_at: iso, updated_by: me.id }).eq('lead_id', opts.leadId);
-      err = r.error;
-    } else {
+    /* the design gives this popup snooze and dismiss, which are device state; a lead_state
+       write from here is not one of them, so only a meeting's own time is written */
+    if (!isFollow) {
       const r = await sb.from('meetings').update({ scheduled_at: iso }).eq('id', opts.mtgId);
       err = r.error;
     }
@@ -11817,7 +11773,11 @@ function notifWhen(iso) {
 }
 
 async function notifOpen(n) {
-  try { await sb.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id); } catch (_) {}
+  /* a swallowed write here means the notice is still unread on the server while the screen
+     has moved on, so it returns on the next load and the badge never drops; the failure is
+     reported instead of hidden */
+  const { error: readErr } = await sb.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id);
+  if (readErr) toast(readErr.message || 'مش عارف أعلّم الإشعار مقروء', true);
   closeNotifPop();
   refreshNotifBadge();
   const go = n.target_type;

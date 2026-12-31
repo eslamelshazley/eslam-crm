@@ -15,8 +15,9 @@
 --   seventeen tables.
 --
 --   What changes:
---     1. profiles.is_qa boolean not null default false, with a partial unique index so
---        one account holds it at most. Seeded true for the existing qa account.
+--     1. profiles.is_qa boolean not null default false, no uniqueness rule, seeded true for
+--        the three accounts named below. The flag has to admit more than one row: the suite
+--        drives the hooks from two sessions, and 'qa' keeps the access it has today.
 --     2. test._guard() reads is_qa. All seven test functions call it, so one definition
 --        covers all seven; a block at the end of this file proves each of them still
 --        calls it, and stops the chain if one does not.
@@ -41,9 +42,22 @@
 -- (_guard and the seven functions), 0097 and 0188 (the two status writers), 0133 and
 -- 0189 (guard_profile_update), 0134 (profiles_update_self).
 -- Behaviour changes to check before deploy:
---   * The qa account must exist and hold is_qa before the suite runs, or every hook call
---     answers 'test hooks are for the test account only'. This file seeds it from the
---     username, and stops the chain if the seed does not land.
+--   * Three accounts hold the flag, named explicitly in section 1: 'qa', 'qaseed' and
+--     'qaowner'. qa passes the gate today and keeps that access; qaseed is the account the
+--     runner signs in as for every case whose code does not start with O-; qaowner is the
+--     second owner it signs in as for the O- cases, and both make hook calls for their
+--     read-backs. qatl and qatlseller do not pass the gate today and must not gain it: the
+--     seed names the three usernames instead of matching a prefix, and the block after it
+--     stops the chain if any other profile ends up holding the flag.
+--   * The 'qa' row is two characters and profiles_username_format asks for three to
+--     thirty-two. A NOT VALID check still enforces every row it is asked to update, so on a
+--     database where that row predates the check - live is one - the seed cannot touch it
+--     while the check stands. The seed lifts that check for its updates and puts it back
+--     NOT VALID, exactly as it was found; if the check is VALID it is left alone, because a
+--     valid check and a two-character row cannot both be there.
+--   * The seed is three named usernames and not a rule, because e2e/.env is gitignored: nothing
+--     in the code ties the harness account to the flag, so the day that account changes, the flag
+--     has to change with it - by a new migration, or by the owner setting is_qa on the new row.
 --   * A seller's own row: full_name, email and phone still save. The app's own account
 --     form goes through crm_update_my_contact, which is definer and unaffected.
 --   * An owner's user screens (app.js invokeAdmin, crm-people.js) write full_name, email,
@@ -57,20 +71,17 @@
 -- Reverse: see the block at the end of this file.
 -- Selects that would block it: none - one column is added, and functions are replaced.
 --
--- Verified on the scratch chain 2026-12-31: 0225 applied clean, the guard block at the end of the
--- file passed, and the verification script ran 13 PASS with 0 FAIL and exit 0. Two things that
--- came out of that run and are worth carrying here:
---   * The verification script prints thirteen PASS notices, not the eleven its own header
---     comment claims. Thirteen is the count of its checks; nothing failed and nothing was
---     skipped. Its header is the thing that is wrong, and it is not part of this file.
---   * The seed depends on an account whose username is exactly 'qa', and
---     profiles_username_format requires 3 to 32 characters, so such an account cannot be created
---     on any database that carries the check (it is NOT VALID, so a row that predates it can
---     still hold the name). Where no such row predates the check the seed finds nothing and the
---     flag has to be set on the account the suite signs in as, explicitly:
---       update public.profiles set is_qa = true where id = '<the suite account>';
---     Without that, every hook call answers 'test hooks are for the test account only'.
---     Check before deploying:  select id, username from public.profiles where lower(username) = 'qa';
+-- Verified on the scratch chain 2026-12-31 with five accounts mirrored from live (qa, qaseed,
+-- qaowner, qatl, qatlseller): 0225 applied clean, the guard block passed, and the verification
+-- script ran 18 PASS with 0 FAIL and exit 0 - the three seeded accounts reach the hooks, qatl,
+-- qatlseller and an ordinary seller are refused, and the ten-column grant holds. Two notes from
+-- that run:
+--   * The verification script that shipped with this file prints thirteen PASS notices, not the
+--     eleven its own header comment claims; the eighteen above are the same checks plus the
+--     three refusals added for the second seed. Nothing failed or was skipped either time, and
+--     the script's own header is the thing that was wrong.
+--   * The seed lifts profiles_username_format to update the 'qa' row, as the header says. On a
+--     database with no such constraint the lift does nothing and the seed runs unchanged.
 -- ============================================================================
 
 begin;
@@ -82,34 +93,71 @@ begin;
 alter table public.profiles
   add column if not exists is_qa boolean not null default false;
 
-/* at most one profile is the test account, whatever happens to usernames later */
-create unique index if not exists profiles_one_qa
-  on public.profiles ((is_qa)) where is_qa;
+/* No unique index on the flag on purpose. The suite drives the hooks from two
+   sessions, not one: e2e/hook-runner.ts signs in as the seeding account
+   (E2E_SEED_USERNAME) for every case whose code does not start with O-, and as the
+   second owner (E2E_QAOWNER_USERNAME) for the O- cases, and both make hook calls
+   for their read-backs. Both have to pass the guard, so the flag has to admit more
+   than one row. What must not happen is a real seller holding it, and that is a
+   question of which rows get it, not how many. */
 
-/* the account the suite already signs in as keeps working without a second step */
-update public.profiles set is_qa = true
- where lower(coalesce(username, '')) = 'qa' and not is_qa;
+/* The three accounts the suite works through, named one by one. Not a prefix match: a
+   prefix would hand the flag to qatl and qatlseller, which do not pass the gate today.
+   'qa' is two characters and profiles_username_format asks for three to thirty-two; a NOT
+   VALID check still enforces every row it is asked to update, so on a database where that
+   row predates the check (live is one) the check is lifted for the update and put back
+   NOT VALID, exactly as it was found. */
+do $$
+declare
+  v_lifted boolean := false;
+begin
+  if exists (select 1 from pg_constraint
+              where conname = 'profiles_username_format'
+                and conrelid = 'public.profiles'::regclass
+                and not convalidated) then
+    alter table public.profiles drop constraint profiles_username_format;
+    v_lifted := true;
+  end if;
+
+  update public.profiles set is_qa = true
+   where lower(coalesce(username, '')) in ('qa', 'qaseed', 'qaowner')
+     and not is_qa;
+
+  if v_lifted then
+    alter table public.profiles add constraint profiles_username_format
+      check (username is null or username ~ '^[a-z0-9._-]{3,32}$') not valid;
+  end if;
+end $$;
 
 do $$
 declare
+  n_stray int;
   n_named int;
   n_flag  int;
+  r record;
 begin
-  select count(*) into n_named from public.profiles where lower(coalesce(username, '')) = 'qa';
-  select count(*) into n_flag  from public.profiles where is_qa;
+  /* the chain stops here if the flag reaches an account that is not one of the three */
+  select count(*) into n_stray
+    from public.profiles
+   where is_qa and lower(coalesce(username, '')) not in ('qa', 'qaseed', 'qaowner');
+  if n_stray > 0 then
+    raise exception '% profile(s) hold is_qa without being one of the three test accounts', n_stray;
+  end if;
 
-  if n_flag > 1 then
-    raise exception 'more than one profile holds is_qa (%); the hooks answer to one account only', n_flag;
-  end if;
-  if n_named > 1 then
-    raise exception '% profiles carry the username qa; the gate cannot pick one', n_named;
-  end if;
-  if n_named = 1 and n_flag = 0 then
-    raise exception 'the qa profile exists but does not hold is_qa';
-  end if;
-  /* n_named = 0 and n_flag = 0 is a chain built before the qa account exists: allowed,
-     because the account is made by a signup, not by a migration. When it is made:
-       update public.profiles set is_qa = true where lower(username) = 'qa'; */
+  for r in select n as nm from unnest(array['qa','qaseed','qaowner']) n loop
+    select count(*) into n_named from public.profiles where lower(coalesce(username, '')) = r.nm;
+    select count(*) into n_flag  from public.profiles
+     where lower(coalesce(username, '')) = r.nm and is_qa;
+    if n_named > 1 then
+      raise exception '% profiles carry the username %; the gate cannot pick one', n_named, r.nm;
+    end if;
+    if n_named = 1 and n_flag = 0 then
+      raise exception 'the % profile exists but does not hold is_qa', r.nm;
+    end if;
+    /* n_named = 0 is a database built before that account exists: allowed, because the
+       account is made by a signup, not by a migration. When it is made:
+         update public.profiles set is_qa = true where lower(username) = '<name>'; */
+  end loop;
 end $$;
 
 -- ----------------------------------------------------------------------------
@@ -363,8 +411,6 @@ commit;
 --   3. re-apply 0097 and 0188 for the two crm_suite_status_write bodies.
 --   4. put test._guard back as 0082 has it (username = 'qa').
 --   5. drop the flag:
---        drop index if exists public.profiles_one_qa;
 --        alter table public.profiles drop column if exists is_qa;
---      Do not leave the column without the index or the index without the column: the
---      first lets two accounts hold the flag, the second is a dead object.
+--      There is no index to drop with it: the flag deliberately admits more than one row.
 -- ============================================================================

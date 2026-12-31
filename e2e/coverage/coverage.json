@@ -1,19 +1,19 @@
 {
   "reqs_total": 351,
   "reqs_in_json": 351,
-  "covered": 123,
-  "partial": 228,
+  "covered": 124,
+  "partial": 227,
   "none": 0,
   "not_testable": 5,
-  "blocked": 223,
+  "blocked": 222,
   "no_hook": 0,
   "reqs_only_in_suite": 0,
   "suite_only_ids": [],
   "retired_ids_still_named": [],
   "reqs_only_in_json": 0,
-  "cases_total": 2253,
-  "cases_mapped": 2248,
-  "cases_runnable": 280,
+  "cases_total": 2254,
+  "cases_mapped": 2249,
+  "cases_runnable": 281,
   "cases_skipped_at_collection": 1968,
   "orphan_cases": 0,
   "harness_cases": 5,
@@ -24,7 +24,7 @@
   "blocked_by_reason": [
     {
       "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 111
+      "requirements": 110
     },
     {
       "reason": "hook not in the build",

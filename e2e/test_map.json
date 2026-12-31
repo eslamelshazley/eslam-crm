@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-31T11:27:31.989Z",
+  "generated_at": "2026-12-31T11:28:14.091Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 122,
-    "partial": 229,
+    "covered": 123,
+    "partial": 228,
     "none": 0,
     "not_testable": 5,
-    "blocked": 224,
+    "blocked": 223,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
@@ -17,8 +17,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2253,
     "cases_mapped": 2248,
-    "cases_runnable": 278,
-    "cases_skipped_at_collection": 1970,
+    "cases_runnable": 280,
+    "cases_skipped_at_collection": 1968,
     "orphan_cases": 0,
     "harness_cases": 5,
     "cases_for_unknown_requirement": 0,
@@ -27,16 +27,16 @@
     "dynamic_titles": 0,
     "blocked_by_reason": [
       {
-        "reason": "hook not in the build",
-        "requirements": 114
+        "reason": "the read back is prose, not a machine-checkable read",
+        "requirements": 111
       },
       {
-        "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 98
+        "reason": "hook not in the build",
+        "requirements": 99
       },
       {
         "reason": "named query not in the hook layer",
-        "requirements": 10
+        "requirements": 11
       },
       {
         "reason": "unrendered",
@@ -15662,48 +15662,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no boundary value for O-OPS-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no refusal path for O-OPS-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no second role for O-OPS-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1",
           "source": "generated"
         }
       ]
@@ -15717,48 +15717,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no boundary value for O-OPS-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no refusal path for O-OPS-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no second role for O-OPS-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2",
           "source": "generated"
         }
       ]
@@ -15834,48 +15834,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook names no boundary value for O-OPS-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook names no refusal path for O-OPS-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook names no second role for O-OPS-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1",
           "source": "generated"
         }
       ]
@@ -17058,48 +17058,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook names no boundary value for O-IMPORT-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook names no refusal path for O-IMPORT-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook names no second role for O-IMPORT-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2",
           "source": "generated"
         }
       ]
@@ -17278,48 +17278,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no boundary value for O-IMPORT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no refusal path for O-IMPORT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no second role for O-IMPORT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1",
           "source": "generated"
         }
       ]
@@ -17333,48 +17333,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no boundary value for O-IMPORT-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no refusal path for O-IMPORT-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no second role for O-IMPORT-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2",
           "source": "generated"
         }
       ]
@@ -17388,48 +17388,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook names no boundary value for O-IMPORT-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook names no refusal path for O-IMPORT-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook names no second role for O-IMPORT-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5",
           "source": "generated"
         }
       ]
@@ -17441,50 +17441,50 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
-          "name": "O-IMPORT-04.R1 · happy · recorded gap",
+          "name": "O-IMPORT-04.R1 · happy",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook names no boundary value for O-IMPORT-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook names no refusal path for O-IMPORT-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
-          "name": "O-IMPORT-04.R1 · read-back · recorded gap",
+          "name": "O-IMPORT-04.R1 · read-back",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook names no second role for O-IMPORT-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1",
           "source": "generated"
         }
       ]
@@ -17498,48 +17498,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no boundary value for O-IMPORT-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no refusal path for O-IMPORT-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no second role for O-IMPORT-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1",
           "source": "generated"
         }
       ]
@@ -17553,48 +17553,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no boundary value for O-IMPORT-05.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no refusal path for O-IMPORT-05.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no second role for O-IMPORT-05.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2",
           "source": "generated"
         }
       ]
@@ -17773,48 +17773,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no boundary value for O-DIST-03.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no refusal path for O-DIST-03.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no second role for O-DIST-03.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4",
           "source": "generated"
         }
       ]
@@ -17828,48 +17828,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no boundary value for O-DIST-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no refusal path for O-DIST-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no second role for O-DIST-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5",
           "source": "generated"
         }
       ]
@@ -17883,48 +17883,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no boundary value for O-DIST-03.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no refusal path for O-DIST-03.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no second role for O-DIST-03.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6",
           "source": "generated"
         }
       ]
@@ -17938,48 +17938,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no boundary value for O-DIST-03.R7",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no refusal path for O-DIST-03.R7",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no second role for O-DIST-03.R7",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7",
           "source": "generated"
         }
       ]
@@ -18048,48 +18048,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "named query not in the hook layer: seller_load",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook names no boundary value for O-DIST-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook names no refusal path for O-DIST-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "named query not in the hook layer: seller_load",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook names no second role for O-DIST-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1",
           "source": "generated"
         }
       ]
@@ -18274,42 +18274,42 @@
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         }
       ]
@@ -18329,42 +18329,42 @@
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         }
       ]
@@ -23018,181 +23018,181 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · happy · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "named query not in the hook layer: seller_load"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · boundary · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook names no boundary value for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · refusal · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook names no refusal path for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · read-back · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "named query not in the hook layer: seller_load"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · second-role · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook names no second role for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · idempotence · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · happy · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · boundary · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no boundary value for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · refusal · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no refusal path for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · read-back · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · second-role · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no second role for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · happy · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · boundary · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no boundary value for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · refusal · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no refusal path for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · read-back · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · second-role · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no second role for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · happy · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · boundary · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no boundary value for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · refusal · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no refusal path for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · read-back · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · second-role · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no second role for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · happy · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · boundary · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no boundary value for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · refusal · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no refusal path for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · read-back · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · second-role · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no second role for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -23342,73 +23342,73 @@
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · happy · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · boundary · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · refusal · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · read-back · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · second-role · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · idempotence · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · happy · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · boundary · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · refusal · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · read-back · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · second-role · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · idempotence · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -23882,37 +23882,37 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · happy · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · boundary · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook names no boundary value for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · refusal · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook names no refusal path for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · read-back · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · second-role · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook names no second role for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · idempotence · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -24026,217 +24026,217 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · happy · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · boundary · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no boundary value for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no refusal path for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · read-back · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · second-role · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no second role for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · idempotence · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · happy · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · boundary · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no boundary value for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · refusal · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no refusal path for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · read-back · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · second-role · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no second role for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · idempotence · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · happy · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · boundary · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook names no boundary value for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · refusal · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook names no refusal path for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · read-back · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · second-role · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook names no second role for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · idempotence · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
-      "name": "O-IMPORT-04.R1 · happy · recorded gap",
+      "name": "O-IMPORT-04.R1 · happy",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": null
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · boundary · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook names no boundary value for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook names no refusal path for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
-      "name": "O-IMPORT-04.R1 · read-back · recorded gap",
+      "name": "O-IMPORT-04.R1 · read-back",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": null
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · second-role · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook names no second role for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · idempotence · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · happy · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · boundary · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no boundary value for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no refusal path for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · read-back · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · second-role · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no second role for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · idempotence · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · happy · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · boundary · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no boundary value for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · refusal · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no refusal path for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · read-back · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · second-role · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no second role for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · idempotence · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -24746,73 +24746,73 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · happy · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · boundary · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no boundary value for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · refusal · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no refusal path for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · read-back · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · second-role · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no second role for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · idempotence · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · happy · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · boundary · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no boundary value for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · refusal · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no refusal path for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · read-back · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · second-role · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no second role for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · idempotence · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -24854,37 +24854,37 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · happy · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · boundary · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook names no boundary value for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · refusal · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook names no refusal path for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · read-back · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · second-role · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook names no second role for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · idempotence · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",

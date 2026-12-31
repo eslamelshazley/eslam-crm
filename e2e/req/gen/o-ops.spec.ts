@@ -214,132 +214,132 @@ const ROWS = [
   "code": "O-OPS-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
   "setup": null
  },
  {
   "code": "O-OPS-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook names no boundary value for O-OPS-02.R1",
   "setup": null
  },
  {
   "code": "O-OPS-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook names no refusal path for O-OPS-02.R1",
   "setup": null
  },
  {
   "code": "O-OPS-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
   "setup": null
  },
  {
   "code": "O-OPS-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook names no second role for O-OPS-02.R1",
   "setup": null
  },
  {
   "code": "O-OPS-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1",
   "setup": null
  },
  {
   "code": "O-OPS-02.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
   "setup": null
  },
  {
   "code": "O-OPS-02.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook names no boundary value for O-OPS-02.R2",
   "setup": null
  },
  {
   "code": "O-OPS-02.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook names no refusal path for O-OPS-02.R2",
   "setup": null
  },
  {
   "code": "O-OPS-02.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
   "setup": null
  },
  {
   "code": "O-OPS-02.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook names no second role for O-OPS-02.R2",
   "setup": null
  },
  {
   "code": "O-OPS-02.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=fault-row]"
+   "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=fault-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2",
   "setup": null
  },
  {
@@ -424,66 +424,66 @@ const ROWS = [
   "code": "O-OPS-04.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=ops-purge]"
+   "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ops-purge]",
+  "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null
  },
  {
   "code": "O-OPS-04.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=ops-purge]"
+   "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ops-purge]",
+  "skip": "the hook names no boundary value for O-OPS-04.R1",
   "setup": null
  },
  {
   "code": "O-OPS-04.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=ops-purge]"
+   "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ops-purge]",
+  "skip": "the hook names no refusal path for O-OPS-04.R1",
   "setup": null
  },
  {
   "code": "O-OPS-04.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=ops-purge]"
+   "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ops-purge]",
+  "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null
  },
  {
   "code": "O-OPS-04.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=ops-purge]"
+   "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ops-purge]",
+  "skip": "the hook names no second role for O-OPS-04.R1",
   "setup": null
  },
  {
   "code": "O-OPS-04.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=ops-purge]"
+   "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ops-purge]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1",
   "setup": null
  },
  {

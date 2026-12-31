@@ -1,11 +1,11 @@
 {
   "reqs_total": 351,
   "reqs_in_json": 351,
-  "covered": 122,
-  "partial": 229,
+  "covered": 123,
+  "partial": 228,
   "none": 0,
   "not_testable": 5,
-  "blocked": 224,
+  "blocked": 223,
   "no_hook": 0,
   "reqs_only_in_suite": 0,
   "suite_only_ids": [],
@@ -13,8 +13,8 @@
   "reqs_only_in_json": 0,
   "cases_total": 2253,
   "cases_mapped": 2248,
-  "cases_runnable": 278,
-  "cases_skipped_at_collection": 1970,
+  "cases_runnable": 280,
+  "cases_skipped_at_collection": 1968,
   "orphan_cases": 0,
   "harness_cases": 5,
   "cases_for_unknown_requirement": 0,
@@ -23,16 +23,16 @@
   "dynamic_titles": 0,
   "blocked_by_reason": [
     {
-      "reason": "hook not in the build",
-      "requirements": 114
+      "reason": "the read back is prose, not a machine-checkable read",
+      "requirements": 111
     },
     {
-      "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 98
+      "reason": "hook not in the build",
+      "requirements": 99
     },
     {
       "reason": "named query not in the hook layer",
-      "requirements": 10
+      "requirements": 11
     },
     {
       "reason": "unrendered",

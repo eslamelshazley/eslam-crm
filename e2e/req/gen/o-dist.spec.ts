@@ -294,342 +294,342 @@ const ROWS = [
   "code": "O-DIST-05.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-load]"
+   "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-load]",
+  "skip": "named query not in the hook layer: seller_load",
   "setup": null
  },
  {
   "code": "O-DIST-05.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-load]"
+   "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-load]",
+  "skip": "the hook names no boundary value for O-DIST-05.R1",
   "setup": null
  },
  {
   "code": "O-DIST-05.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-load]"
+   "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-load]",
+  "skip": "the hook names no refusal path for O-DIST-05.R1",
   "setup": null
  },
  {
   "code": "O-DIST-05.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-load]"
+   "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-load]",
+  "skip": "named query not in the hook layer: seller_load",
   "setup": null
  },
  {
   "code": "O-DIST-05.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-load]"
+   "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-load]",
+  "skip": "the hook names no second role for O-DIST-05.R1",
   "setup": null
  },
  {
   "code": "O-DIST-05.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-load]"
+   "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-load]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1",
   "setup": null
  },
  {
   "code": "O-DIST-03.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook names no boundary value for O-DIST-03.R4",
   "setup": null
  },
  {
   "code": "O-DIST-03.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook names no refusal path for O-DIST-03.R4",
   "setup": null
  },
  {
   "code": "O-DIST-03.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook names no second role for O-DIST-03.R4",
   "setup": null
  },
  {
   "code": "O-DIST-03.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4",
   "setup": null
  },
  {
   "code": "O-DIST-03.R5",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R5",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook names no boundary value for O-DIST-03.R5",
   "setup": null
  },
  {
   "code": "O-DIST-03.R5",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook names no refusal path for O-DIST-03.R5",
   "setup": null
  },
  {
   "code": "O-DIST-03.R5",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R5",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook names no second role for O-DIST-03.R5",
   "setup": null
  },
  {
   "code": "O-DIST-03.R5",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-reassign]"
+   "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reassign]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5",
   "setup": null
  },
  {
   "code": "O-DIST-03.R6",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R6",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook names no boundary value for O-DIST-03.R6",
   "setup": null
  },
  {
   "code": "O-DIST-03.R6",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook names no refusal path for O-DIST-03.R6",
   "setup": null
  },
  {
   "code": "O-DIST-03.R6",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R6",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook names no second role for O-DIST-03.R6",
   "setup": null
  },
  {
   "code": "O-DIST-03.R6",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6",
   "setup": null
  },
  {
   "code": "O-DIST-03.R7",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R7",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook names no boundary value for O-DIST-03.R7",
   "setup": null
  },
  {
   "code": "O-DIST-03.R7",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook names no refusal path for O-DIST-03.R7",
   "setup": null
  },
  {
   "code": "O-DIST-03.R7",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
   "setup": null
  },
  {
   "code": "O-DIST-03.R7",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook names no second role for O-DIST-03.R7",
   "setup": null
  },
  {
   "code": "O-DIST-03.R7",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-reason]",
+   "#ci-dist-reason",
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-reason]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7",
   "setup": null
  },
  {

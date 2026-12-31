@@ -29,7 +29,9 @@ const ROWS = [
   ],
   "skip": "named query not in the hook layer: cal_month",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R1",
@@ -48,7 +50,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-CAL-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R1",
@@ -67,7 +71,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-CAL-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R1",
@@ -86,7 +92,9 @@ const ROWS = [
   ],
   "skip": "named query not in the hook layer: cal_month",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R1",
@@ -105,7 +113,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-CAL-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R1",
@@ -124,7 +134,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R2",
@@ -148,7 +160,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R2",
@@ -166,7 +180,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-CAL-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R2",
@@ -184,7 +200,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-CAL-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R2",
@@ -208,7 +226,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R2",
@@ -226,7 +246,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-CAL-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-01.R2",
@@ -244,7 +266,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-02.R1",
@@ -262,7 +286,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-02.R1",
@@ -280,7 +306,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-CAL-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-02.R1",
@@ -298,7 +326,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-CAL-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-02.R1",
@@ -316,7 +346,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-02.R1",
@@ -334,7 +366,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-CAL-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-02.R1",
@@ -352,7 +386,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-03.R1",
@@ -368,7 +404,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` is the tab that owns the lead; `data-lead-id` matches",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-03.R1",
@@ -384,7 +422,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-CAL-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-03.R1",
@@ -400,7 +440,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-CAL-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-03.R1",
@@ -416,7 +458,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` is the tab that owns the lead; `data-lead-id` matches",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-03.R1",
@@ -432,7 +476,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-CAL-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-03.R1",
@@ -448,7 +494,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-04.R1",
@@ -467,7 +515,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-04.R1",
@@ -486,7 +536,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-CAL-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-04.R1",
@@ -505,7 +557,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-CAL-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-04.R1",
@@ -524,7 +578,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-04.R1",
@@ -543,7 +599,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-CAL-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-04.R1",
@@ -562,7 +620,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-05.R1",
@@ -585,7 +645,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-05.R1",
@@ -602,7 +664,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-CAL-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-05.R1",
@@ -619,7 +683,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-CAL-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-05.R1",
@@ -642,7 +708,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-05.R1",
@@ -659,7 +727,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-CAL-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-05.R1",
@@ -676,7 +746,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-05.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-06.R1",
@@ -698,7 +770,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-06.R1",
@@ -716,7 +790,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-CAL-06.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-06.R1",
@@ -734,7 +810,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-CAL-06.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-06.R1",
@@ -756,7 +834,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-06.R1",
@@ -774,7 +854,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-CAL-06.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-CAL-06.R1",
@@ -792,7 +874,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-CAL-06.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  }
 ] as any[];
 const SLOW = new Set<string>([]);

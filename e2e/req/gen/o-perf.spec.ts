@@ -28,7 +28,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R1",
@@ -46,7 +48,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R1",
@@ -64,7 +68,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R1",
@@ -82,7 +88,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R1",
@@ -100,7 +108,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R1",
@@ -118,7 +128,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R2",
@@ -137,7 +149,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R2",
@@ -156,7 +170,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PERF-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R2",
@@ -175,7 +191,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PERF-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R2",
@@ -194,7 +212,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R2",
@@ -213,7 +233,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PERF-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-01.R2",
@@ -232,7 +254,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-02.R1",
@@ -250,7 +274,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-02.R1",
@@ -268,7 +294,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PERF-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-02.R1",
@@ -286,7 +314,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PERF-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-02.R1",
@@ -304,7 +334,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-02.R1",
@@ -322,7 +354,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PERF-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-02.R1",
@@ -340,7 +374,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-03.R1",
@@ -358,7 +394,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-03.R1",
@@ -376,7 +414,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PERF-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-03.R1",
@@ -394,7 +434,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PERF-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-03.R1",
@@ -412,7 +454,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-03.R1",
@@ -430,7 +474,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PERF-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-03.R1",
@@ -448,7 +494,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-03.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-04.R1",
@@ -466,7 +514,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-04.R1",
@@ -484,7 +534,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-PERF-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-04.R1",
@@ -502,7 +554,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-PERF-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-04.R1",
@@ -520,7 +574,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-04.R1",
@@ -538,7 +594,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-PERF-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-PERF-04.R1",
@@ -556,7 +614,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-04.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  }
 ] as any[];
 const SLOW = new Set<string>([]);

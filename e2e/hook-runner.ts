@@ -39,8 +39,30 @@ export type HookRow = {
   /* at most six declarative steps to reach a control: {rail}, {sub}, {click}, {type:{sel,text}},
      {press}, {wait}. Not a scripting language - if a row needs a branch, it needs a
      hand-written case, and the generated one should skip rather than pretend. */
-  steps?: Array<{ rail?: string; sub?: string; click?: string; type?: { sel: string; text: string }; press?: string; wait?: number }>;
+  steps?: Array<{ rail?: string; sub?: string; click?: string; type?: { sel: string; text: string }; press?: string; wait?: number; reload?: boolean }>;
+  /* the second session a two-role row needs: S, T, H or O */
+  secondRole?: string;
+  /* the harness already opened the panel for this row (its hook names a panel token), so the
+     panel click must not run again - it toggles */
+  panelOpened?: boolean;
 };
+
+/* who a row is read by. The accounts exist for all four roles; a row that falls back to the
+   seller when it says T is a case asserting a screen the requirement never mentions. */
+async function loginAsRole(page: Page, role: string): Promise<void> {
+  if (role === 'O' && hasOwner2()) return loginAsOwner(page);
+  if (role === 'H') return login(page, 'hos');
+  if (role === 'T') return loginAsSeededTeamLead(page);
+  if (hasSeed()) return loginAsSeed(page);
+  return login(page, 'seller');
+}
+
+function primaryRole(roles: string[]): string {
+  if (roles.includes('O')) return 'O';
+  if (roles.includes('H')) return 'H';
+  if (roles.includes('T')) return 'T';
+  return 'S';
+}
 
 /* Opening a lead is a click on the name cell, not on the row: the app binds the handler to
    `.lname[data-open]`, and the row handler toggles, so a click at the row's centre opens the
@@ -70,6 +92,12 @@ async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Pr
         continue;
       }
       if (st.press) { await page.keyboard.press(String(st.press)); await page.waitForTimeout(400); continue; }
+      if (st.reload) {
+        await page.reload();
+        await page.waitForFunction(() => (window as any).__crmBooted === true, null, { timeout: 30_000 }).catch(() => {});
+        await page.waitForTimeout(1500);
+        continue;
+      }
       if (st.wait) await page.waitForTimeout(Number(st.wait));
     } catch { /* the assertion below says what is missing, in the row's own words */ }
   }
@@ -148,12 +176,11 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   /* the account the row is read by. A team-lead row cannot be proved on the owner's screen
      (the manager lists are the team lead's) and the owner's rows cannot be proved on a team
      lead's, so the row's own roles decide, and the fallback is the account the hooks accept. */
-  const roles = row.roles || [];
-  const teamLeadRow = roles.includes('T') && !roles.includes('O') && !roles.includes('H');
-  if (teamLeadRow) await loginAsSeededTeamLead(page);
-  else if (/^O-/.test(row.code) && hasOwner2()) await loginAsOwner(page);
-  else if (hasSeed()) await loginAsSeed(page);
-  else await login(page, 'seller');
+  const roles = row.roles && row.roles.length ? row.roles : (/^O-/.test(row.code) ? ['O'] : ['S']);
+  /* the second-role case IS the second session: it proves the same hook and the same read-back
+     hold for another role, so it signs in as that role rather than as the primary one */
+  const roleForCase = row.kind === 'second-role' && row.secondRole ? row.secondRole : primaryRole(roles);
+  await loginAsRole(page, roleForCase);
 
   /* The batch controls are exclusive: #pull only exists with no batch open, #close only
      with one. A generated case says which it needs by naming the hook, so the runner puts
@@ -193,7 +220,7 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   /* the panel's own handle counts too: a row whose hook is the panel is a panel row, and
      clicking its row again after the panel is open closes it */
   const PANEL_IDS = ['lead-panel', 'hist-times', 'rp-dev', 'rp-del', 'rl-add', 'lbl-add', 'confirm-yes', 'det-', 'f-status', 'box'];
-  const needsPanel = row.hook.some((s) => PANEL_IDS.some((p) => String(s).includes(p)));
+  const needsPanel = !row.panelOpened && row.hook.some((s) => PANEL_IDS.some((p) => String(s).includes(p)));
   const screen = /^S-PIPE-20\.R[45]$/.test(row.code) ? { rail: 'overview' } : SCREEN[area];
   if (screen) {
     try {
@@ -330,11 +357,23 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   /* a DOM assertion: the element must be there, and it must look the way the row says */
   if (rb.dom) {
     const d = rb.dom;
+    /* a device value the requirement is about: what survives in localStorage after a reload.
+       No table and no element carries it, and a case that asserted the screen instead would
+       pass on a screen that looks identical either way. */
+    if (d.ls) {
+      const got = await page.evaluate((k) => { try { return localStorage.getItem(k); } catch { return null; } }, String(d.ls));
+      if (d.expect === 'present') { expect(got, 'localStorage ' + d.ls + ' holds a value for ' + row.code).not.toBeNull(); return; }
+      expect(got, 'localStorage ' + d.ls + ' for ' + row.code).toContain(String(d.value || ''));
+      return;
+    }
     const el = page.locator(d.selector);
     const n = await el.count();
     if (!n) { test.skip(true, 'the read back selector is not on screen: ' + d.selector); return; }
     const first = el.first();
     if (d.expect === 'hidden') { await expect(first, d.selector + ' is hidden for ' + row.code).toBeHidden(); return; }
+    /* an absence a requirement asks for: the runner used to skip when a selector matched
+       nothing, so "it is not on screen" could never pass */
+    if (d.expect === 'absent') { await expect(el, d.selector + ' is not on screen for ' + row.code).toHaveCount(0); return; }
     if (d.expect === 'visible' || !d.expect) { await expect(first, d.selector + ' is visible for ' + row.code).toBeVisible(); return; }
     if (d.expect === 'text') { await expect(first, d.selector + ' reads the expected text for ' + row.code).toHaveText(new RegExp(String(d.value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); return; }
     if (d.expect === 'attr') { await expect(first, d.selector + ' carries ' + d.name + ' for ' + row.code).toHaveAttribute(String(d.name), new RegExp(String(d.value))); return; }

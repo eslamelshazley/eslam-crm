@@ -26,7 +26,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R2",
@@ -42,7 +44,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-DND-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R2",
@@ -58,7 +62,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DND-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R2",
@@ -74,7 +80,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R2",
@@ -90,7 +98,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for O-DND-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R2",
@@ -106,7 +116,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DND-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R3",
@@ -123,7 +135,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R3",
@@ -140,7 +154,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R3",
@@ -157,7 +173,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R3",
@@ -174,7 +192,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R3",
@@ -191,7 +211,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R3",
@@ -208,7 +230,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R4",
@@ -225,7 +249,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R4",
@@ -242,7 +268,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R4",
@@ -259,7 +287,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R4",
@@ -276,7 +306,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R4",
@@ -293,7 +325,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "O-DND-01.R4",
@@ -310,7 +344,9 @@ const ROWS = [
   ],
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  }
 ] as any[];
 const SLOW = new Set<string>([]);

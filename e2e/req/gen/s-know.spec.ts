@@ -35,7 +35,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R1",
@@ -54,7 +56,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-KNOW-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R1",
@@ -73,7 +77,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-KNOW-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R1",
@@ -98,7 +104,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R1",
@@ -117,7 +125,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-KNOW-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R1",
@@ -136,7 +146,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-01.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R2",
@@ -159,7 +171,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R2",
@@ -177,7 +191,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-KNOW-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R2",
@@ -195,7 +211,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-KNOW-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R2",
@@ -218,7 +236,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R2",
@@ -236,7 +256,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-KNOW-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-01.R2",
@@ -254,7 +276,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-01.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-02.R1",
@@ -276,7 +300,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-02.R1",
@@ -294,7 +320,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-KNOW-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-02.R1",
@@ -312,7 +340,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-KNOW-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-02.R1",
@@ -334,7 +364,9 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-02.R1",
@@ -352,7 +384,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-KNOW-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-02.R1",
@@ -370,7 +404,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-02.R1",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R2",
@@ -387,7 +423,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The point appears after saving.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R2",
@@ -404,7 +442,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-KNOW-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R2",
@@ -421,7 +461,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-KNOW-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R2",
@@ -438,7 +480,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The point appears after saving.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R2",
@@ -455,7 +499,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-KNOW-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R2",
@@ -472,7 +518,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-03.R2",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R3",
@@ -489,7 +537,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R3",
@@ -506,7 +556,9 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-KNOW-03.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R3",
@@ -523,7 +575,9 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-KNOW-03.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R3",
@@ -540,7 +594,9 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused.",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R3",
@@ -557,7 +613,9 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-KNOW-03.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  },
  {
   "code": "S-KNOW-03.R3",
@@ -574,7 +632,9 @@ const ROWS = [
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-03.R3",
   "setup": null,
-  "steps": null
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false
  }
 ] as any[];
 const SLOW = new Set<string>([]);

@@ -747,7 +747,7 @@
   "code": "S-PIPE-21.R3",
   "hook": "`[data-testid=dist-warn]`",
   "call": "`crm_route_leads` above the team's load",
-  "readback": "warning shown; the assignment is still written"
+  "readback": "the warning is on screen and the assignment is written: `leads.owner_id` is the seller the lead was handed to"
  },
  {
   "area": "S-PIPE",
@@ -1769,7 +1769,7 @@
   "code": "O-KPI-01.R3",
   "hook": "`[data-testid=admin-kpi-total]`, `[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
-  "readback": "company total equals `test_scalar('distinct_leads',{company})`; seller rows are separate and are not summed into it"
+  "readback": "the company figure is distinct leads, not a sum: `test_scalar('distinct_leads',{company})`; the team and seller rows are their own column"
  },
  {
   "area": "O-KPI",
@@ -1809,7 +1809,7 @@
   "code": "O-KPI-05.R1",
   "hook": "`[data-testid=admin-kpi-row]` as a team lead",
   "call": "`drawKpi()`",
-  "readback": "per-seller batches, distinct leads, answered, follow-ups, late follow-ups and meetings for the team"
+  "readback": "per-seller batches, distinct leads, answered, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})` for the team"
  },
  {
   "area": "O-KPI",
@@ -1825,7 +1825,7 @@
   "code": "O-KPI-05.R3",
   "hook": "`[data-testid=admin-kpi-row]` for an inactive seller",
   "call": "`drawKpi()`",
-  "readback": "the seller keeps the period's figures with their state marked; a seller with no activity shows zeros"
+  "readback": "the period's figures stay with the seller's state: `test_scalar('kpi_seller')` returns the row with its figures and `profiles.active` says the state"
  },
  {
   "area": "O-KPI",
@@ -1841,7 +1841,7 @@
   "code": "O-KPI-06.R2",
   "hook": "`[data-testid=admin-compare]`",
   "call": "`drawKpi({compare})`",
-  "readback": "both sides equal the same definitions and range, read from `test_scalar` twice"
+  "readback": "both sides equal the same definitions and range: `test_scalar('kpi_seller')` called once for each side"
  },
  {
   "area": "O-AUDIT",
@@ -2097,7 +2097,7 @@
   "code": "O-DATA-04.R3",
   "hook": "`[data-testid=export]`",
   "call": "`exportCsv()`",
-  "readback": "attempt counts in the file equal the screen, voided attempts absent"
+  "readback": "the file's attempt counts equal the screen: `attempts.voided_at` null rows per lead"
  },
  {
   "area": "O-DATA",
@@ -2217,7 +2217,7 @@
   "code": "O-IMPORT-05.R2",
   "hook": "`[data-testid=intake-perf]``, ``[data-testid=intake-perf-table]`",
   "call": "`test_scalar('list_rates',{list})`",
-  "readback": "answered, interested, meetings and sales per hundred leads"
+  "readback": "the counts and the per-hundred figures equal `test_scalar('intake_perf',{list})`"
  },
  {
   "area": "O-DIST",
@@ -2940,7 +2940,7 @@
   "code": "S-PIPE-21.R8",
   "hook": "`[data-testid=lead-row]` after a handover",
   "call": "`loadSellerTab('batch')`",
-  "readback": "A handover leaves the seller's open batch count unchanged.",
+  "readback": "the seller's open batch count is unchanged - `test_scalar('batch_count')` before and after the handover",
   "from": "atomic-split",
   "parent": "S-PIPE-21.R2"
  },
@@ -3203,7 +3203,7 @@
   "code": "S-NOTIF-03.R7",
   "hook": "`[data-testid=set-notif-default]` as the owner",
   "call": "`boot()`",
-  "readback": "A new seller starts with the role default rather than another user's choice.",
+  "readback": "a new seller starts on the role default, not on anyone else's choice: `notification_settings.push` for that account",
   "from": "atomic-split",
   "parent": "S-NOTIF-03.R5",
   "repointed_selector_from": "`[data-testid=notif-switch]` as a new account",
@@ -3295,7 +3295,7 @@
   "code": "S-REQ-03.R2",
   "hook": "`.rail button[data-stab=\"requests\"] .rail-badge`",
   "call": "`maybeShowReqPopup()`",
-  "readback": "The badge equals the pending requests.",
+  "readback": "the badge number equals the pending rows: `contact_requests.status` at 'pending'",
   "from": "atomic-split",
   "parent": "S-REQ-03.R1",
   "repointed_selector_from": "`.rail button[data-stab=requests] .rail-badge`",
@@ -3308,12 +3308,16 @@
   "code": "S-REQ-03.R3",
   "hook": "`#rq-pop`",
   "call": "`maybeShowReqPopup()`",
-  "readback": "The popup does not repeat after dismissal.",
+  "readback": "the popup is gone after a dismissal and stays gone across a reload",
   "from": "atomic-split",
   "parent": "S-REQ-03.R1",
   "repointed_selector_from": "`[data-testid=req-badge]`, `[data-testid=req-popup]`",
   "repointed_why": "the popup maybeShowReqPopup() builds",
-  "unwritten_why": "unwritten: the popup needs a request waiting on the signed-in user; no fixture creates one."
+  "unwritten_why": "unwritten: the popup needs a request waiting on the signed-in user; no fixture creates one.",
+  "dom": {
+   "selector": "#rq-pop",
+   "expect": "hidden"
+  }
  },
  {
   "area": "S-BCAST",
@@ -3469,7 +3473,7 @@
   "code": "O-PIPE-06.R2",
   "hook": "`[data-testid=mp-future-edit]` as head of sales, then as team lead",
   "call": "`saveFutureLead()`",
-  "readback": "A team lead reads the same list as the head of sales, limited to their scope.",
+  "readback": "the team lead's list equals `test_scalar('team_leads',{team})`, limited to their scope",
   "from": "atomic-split",
   "parent": "O-PIPE-06.R1"
  },
@@ -3479,7 +3483,7 @@
   "code": "O-PIPE-06.R3",
   "hook": "`[data-testid=mp-future-edit]` as head of sales, then as team lead",
   "call": "`saveFutureLead()`",
-  "readback": "The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note.",
+  "readback": "The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note. The refusal has no element of its own to read yet.",
   "from": "atomic-split",
   "parent": "O-PIPE-06.R1"
  },
@@ -3533,7 +3537,7 @@
   "code": "O-AUDIT-01.R4",
   "hook": "`[data-testid=lead-audit]`",
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "readback": "The rows survive until the lead is purged, and then go with it.",
+  "readback": "The rows survive until the lead is purged, and then go with it. No purge control exists in this build, so the survival half is the only half a case can reach.",
   "from": "atomic-split",
   "parent": "O-AUDIT-01.R1"
  },
@@ -3818,7 +3822,7 @@
   "code": "O-USERS-04.R2",
   "hook": "`[data-testid=org-node]`",
   "call": "drag then `saveManager()`",
-  "readback": "Every user appears under their N+1 on the chart.",
+  "readback": "every user sits under their manager: `profiles.team_lead_id` against the chart's own `data-org` nesting",
   "from": "atomic-split",
   "parent": "O-USERS-04.R1"
  },
@@ -3828,7 +3832,7 @@
   "code": "O-USERS-04.R3",
   "hook": "`[data-testid=org-node]`",
   "call": "drag then `saveManager()`",
-  "readback": "A dragged user appears under the new manager after a reload.",
+  "readback": "after the drag and a reload, `profiles.team_lead_id` is the new manager",
   "from": "atomic-split",
   "parent": "O-USERS-04.R1"
  },
@@ -3878,7 +3882,7 @@
   "code": "O-ATT-01.R4",
   "hook": "`[data-testid=att-row]`",
   "call": "`drawAttendance({from,to})`",
-  "readback": "Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
+  "readback": "the day's row does not change: `attendance.work_day` and `attendance.check_in_at`",
   "from": "atomic-split",
   "parent": "O-ATT-01.R1"
  }

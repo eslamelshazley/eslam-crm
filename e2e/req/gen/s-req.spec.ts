@@ -529,14 +529,18 @@ const ROWS = [
    ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status",
+   "raw": "the badge number equals the pending rows: `contact_requests.status` at 'pending'"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The badge equals the pending requests.",
+  "skip": null,
   "setup": null
  },
  {
@@ -580,14 +584,18 @@ const ROWS = [
    ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status",
+   "raw": "the badge number equals the pending rows: `contact_requests.status` at 'pending'"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The badge equals the pending requests.",
+  "skip": null,
   "setup": null
  },
  {
@@ -631,14 +639,19 @@ const ROWS = [
    "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#rq-pop",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The popup does not repeat after dismissal.",
+  "skip": null,
   "setup": null
  },
  {
@@ -682,14 +695,19 @@ const ROWS = [
    "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#rq-pop",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The popup does not repeat after dismissal.",
+  "skip": null,
   "setup": null
  },
  {

@@ -1099,14 +1099,18 @@ const ROWS = [
    "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push",
+   "raw": "a new seller starts on the role default, not on anyone else's choice: `notification_settings.push` for that account"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A new seller starts with the role default rather than another user's choice.",
+  "skip": null,
   "setup": null
  },
  {
@@ -1150,14 +1154,18 @@ const ROWS = [
    "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push",
+   "raw": "a new seller starts on the role default, not on anyone else's choice: `notification_settings.push` for that account"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A new seller starts with the role default rather than another user's choice.",
+  "skip": null,
   "setup": null
  },
  {

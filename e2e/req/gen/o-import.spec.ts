@@ -942,12 +942,18 @@ const ROWS = [
    "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "intake_perf"
+   ],
+   "raw": "the counts and the per-hundred figures equal `test_scalar('intake_perf',{list})`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
+  "skip": null,
   "setup": null
  },
  {
@@ -990,12 +996,18 @@ const ROWS = [
    "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "intake_perf"
+   ],
+   "raw": "the counts and the per-hundred figures equal `test_scalar('intake_perf',{list})`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
+  "skip": null,
   "setup": null
  },
  {

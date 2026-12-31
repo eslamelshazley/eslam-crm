@@ -759,12 +759,16 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at",
+   "raw": "the file's attempt counts equal the screen: `attempts.voided_at` null rows per lead"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: attempt counts in the file equal the screen, voided attempts absent",
+  "skip": null,
   "setup": null
  },
  {
@@ -804,12 +808,16 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at",
+   "raw": "the file's attempt counts equal the screen: `attempts.voided_at` null rows per lead"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: attempt counts in the file equal the screen, voided attempts absent",
+  "skip": null,
   "setup": null
  },
  {

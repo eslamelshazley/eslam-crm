@@ -173,10 +173,73 @@ async function typeStable(page: Page, sel: string, value: string): Promise<void>
   throw new Error('could not keep a value in ' + sel);
 }
 
+
+/* One sign-in per role per process, then the session goes into storage and every later case boots
+   straight into it. The form login is the slowest thing in a case - the card repaints, the fields
+   clear, the shell has to paint - and doing it 2,500 times is what makes a pass take hours and
+   what would get the accounts rate-limited halfway through. Opt in with E2E_FAST_LOGIN=1. */
+const SESSIONS = new Map<string, any>();
+
+function projectRef(): string {
+  const url = process.env.SUPABASE_URL || '';
+  const m = /https:\/\/([a-z0-9]+)\.supabase\.co/.exec(url);
+  return m ? m[1] : '';
+}
+
+async function sessionFor(user: string, pass: string): Promise<any | null> {
+  const key = user + ':' + pass;
+  if (SESSIONS.has(key)) return SESSIONS.get(key);
+  const url = process.env.SUPABASE_URL;
+  const anon = process.env.SUPABASE_ANON_KEY;
+  if (!url || !anon) return null;
+  const r = await fetch(url + '/auth/v1/token?grant_type=password', {
+    method: 'POST',
+    headers: { apikey: anon, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: user + '@crm.local', password: pass }),
+  });
+  if (r.status >= 300) return null;
+  const j: any = await r.json();
+  if (!j.access_token) return null;
+  const session = {
+    access_token: j.access_token,
+    token_type: j.token_type || 'bearer',
+    expires_in: j.expires_in || 3600,
+    expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
+    refresh_token: j.refresh_token,
+    user: j.user,
+  };
+  SESSIONS.set(key, session);
+  return session;
+}
+
+async function fastLogin(page: Page, user: string, pass: string): Promise<boolean> {
+  if (process.env.E2E_FAST_LOGIN !== '1') return false;
+  const ref = projectRef();
+  if (!ref) return false;
+  const session = await sessionFor(user, pass).catch(() => null);
+  if (!session) return false;
+  const key = 'sb-' + ref + '-auth-token';
+  await page.addInitScript(([k, v]) => {
+    try { localStorage.setItem(k as string, v as string); } catch { /* private mode */ }
+  }, [key, JSON.stringify(session)]);
+  await page.goto('/');
+  try {
+    await page.waitForFunction(() => {
+      const vis = (el: HTMLElement | null) => !!el && !el.hidden && el.offsetParent !== null;
+      return vis(document.getElementById('seller')) || vis(document.getElementById('owner'));
+    }, null, { timeout: 20_000 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function login(page: Page, who: 'seller' | 'owner' | 'hos' | 'seed' = 'seller'): Promise<void> {
   /* 'seed' is the dedicated seeding seller: every scenario, batch and label is built on it so
      nothing real, and nothing the build agent is verifying, is touched. */
   const c = who === 'owner' ? OWNER : (who === 'hos' ? HOS : (who === 'seed' ? SEED : SELLER));
+  /* the stored session first: one sign-in per role per process, then every case boots into it */
+  if (await fastLogin(page, c.user, c.pass)) return;
   await gotoLogin(page);
   const msg = page.locator('#login-msg');
   /* The card repaints once more after boot and can clear a field typed a moment too early,

@@ -75,6 +75,14 @@ async function call(cfg: { url: string; anonKey: string }, tok: string, fn: stri
 }
 
 export default async function globalSetup(): Promise<void> {
+  /* With more than one worker the oracle rows are seeded once, by the first worker, and every
+     other worker joins it: the rows are shared, and a second seed would only race the first.
+     E2E_SEED=0 says "another worker owns the seed". */
+  if (process.env.E2E_SEED === '0') {
+    /* eslint-disable-next-line no-console */
+    console.log('global-seed: skipped, another worker owns the oracle rows');
+    return;
+  }
   envFile();
   const cfg = projectConfig();
   const tok = await token(cfg);

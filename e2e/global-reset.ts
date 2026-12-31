@@ -37,6 +37,9 @@ function projectConfig(): { url: string; anonKey: string } | null {
 
 export default async function globalTeardown(): Promise<void> {
   envFile();
+  /* only the worker that seeded removes the rows: a worker that resets while another is still
+     asserting would take the other's fixtures away and turn its greens red for no reason */
+  if (process.env.E2E_SEED === '0') { console.log('global-reset: skipped, another worker owns the oracle rows'); return; }
   const cfg = projectConfig();
   if (!cfg) { console.warn('global-reset: no project config, nothing removed'); return; }
   const user = process.env.E2E_SEED_USERNAME || process.env.E2E_SELLER_USERNAME || '';

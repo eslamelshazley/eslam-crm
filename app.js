@@ -4098,7 +4098,10 @@ async function calLoad() {
   });
 
   ev.sort((a, b) => new Date(a.at) - new Date(b.at));
-  return { ev };
+  /* LLD-883: the day list prints each lead's call count, so the count has to travel with the
+     events. It was a local of this function and paintCal read it anyway, which threw a
+     ReferenceError the moment the selected day held one event. */
+  return { ev, histCount };
 }
 
 function calKey(d) {
@@ -4116,7 +4119,7 @@ async function paintCal() {
     const today = new Date();
     if (m.getFullYear() === today.getFullYear() && m.getMonth() === today.getMonth()) calState.day = today.getDate();
   }
-  const { ev } = await calLoad();
+  const { ev, histCount } = await calLoad();
 
   const byDay = new Map();
   ev.forEach((e) => {

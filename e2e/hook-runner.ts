@@ -116,6 +116,7 @@ async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Pr
            measuring the selector immediately after the click found 0 of them at 900ms on a
            screen that paints them, which read as a missing control */
         await page.waitForTimeout(400);
+
         await page.waitForFunction(() => (window as any).__crmBooted !== false, null, { timeout: 15_000 }).catch(() => {});
         await page.waitForTimeout(900);
         continue;

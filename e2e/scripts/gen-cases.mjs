@@ -344,6 +344,8 @@ for (const row of hooks) {
    build that paints every one of them. The mapping is from the function that paints the selector
    to the rail key the shell uses for that screen; a row that already names its own steps keeps
    them, and a row whose control is on the default screen gets nothing. */
+const ADMIN_TAB = { kpi: 'numbers', data: 'table', overview: 'overview' };
+
 const SCREEN_RAIL = {
   drawKpi: 'kpi', drawData: 'data', drawImport: 'import', drawCalendar: 'cal',
   drawDist: 'dist', drawOverview: 'overview', drawUsers: 'users', drawAttendance: 'attendance',
@@ -381,7 +383,14 @@ function screenStep(row) {
     const head = t.lastIndexOf('function ', i);
     const name = head >= 0 ? t.slice(head + 9).split('(')[0].trim() : '';
     const rail = SCREEN_RAIL[name];
-    if (rail) return [{ rail }];
+    if (rail) {
+      /* the management rail opens a hub, and the screen the row wants is a sub-tab inside it:
+         clicking the rail alone lands on the hub, which is why a row that checked immediately
+         after the rail click found none of the hub's controls. Measured on the KPI screen -
+         pane text after the rail click reads الإدارة with its sub-tabs, no kpi-range anywhere. */
+      const tab = ADMIN_TAB[rail];
+      return tab ? [{ rail }, { click: '[data-testid=admin-tab-' + tab + ']' }] : [{ rail }];
+    }
   }
   return null;
 }

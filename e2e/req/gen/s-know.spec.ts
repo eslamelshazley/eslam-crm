@@ -832,8 +832,10 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
-   "table": "map_points",
-   "column": "name_ar"
+   "dom": {
+    "selector": "#kmap-add",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "T",
@@ -909,8 +911,10 @@ const ROWS = [
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
-   "table": "map_points",
-   "column": "name_ar"
+   "dom": {
+    "selector": "#kmap-add",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "T",

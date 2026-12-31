@@ -1559,8 +1559,10 @@ const ROWS = [
   ],
   "call": "`startReminders()` at the event time",
   "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
+   "dom": {
+    "selector": "#reminder",
+    "expect": "visible"
+   }
   },
   "roles": [
    "S",
@@ -1639,8 +1641,10 @@ const ROWS = [
   ],
   "call": "`startReminders()` at the event time",
   "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
+   "dom": {
+    "selector": "#reminder",
+    "expect": "visible"
+   }
   },
   "roles": [
    "S",
@@ -1862,7 +1866,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: another device signs in and reads the same `notification_settings` row for that account"
+  "value": "T: the team lead signs in on another device and reads the same `notification_settings` row for that account"
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -2086,17 +2090,14 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
-  },
+  "rb": null,
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": null,
+  "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2166,17 +2167,14 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
-  },
+  "rb": null,
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": null,
+  "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2219,17 +2217,14 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
-  },
+  "rb": null,
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": null,
+  "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2247,8 +2242,11 @@ const ROWS = [
   ],
   "call": "`startReminders()` before and after the window",
   "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
+   "dom": {
+    "ls": "crm_reminded",
+    "expect": "present",
+    "selector": "#reminder"
+   }
   },
   "roles": [
    "S",
@@ -2327,8 +2325,11 @@ const ROWS = [
   ],
   "call": "`startReminders()` before and after the window",
   "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
+   "dom": {
+    "ls": "crm_reminded",
+    "expect": "present",
+    "selector": "#reminder"
+   }
   },
   "roles": [
    "S",

@@ -69,18 +69,25 @@ const ROWS = [
    "[data-testid=dist-bucket]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-count]",
+    "expect": "text",
+    "value": "0"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the bucket tabs take no input; the screen's refusal sits on the hand-out path, where returning to the pool with nothing ticked is refused with «اختار ليدز الأول» (app.js 10797) and the selection count stays at 0"
  },
  {
   "code": "O-DIST-01.R1",
@@ -399,7 +406,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-02.R2",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -410,7 +417,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a lead already in the pool cannot be returned again"
  },
  {
   "code": "O-DIST-02.R2",
@@ -629,7 +637,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the owner distributes to any seller, the team lead only inside the team"
+  "value": "the owner distributes to any account in the company, not only inside one team"
  },
  {
   "code": "O-DIST-04.R1",
@@ -717,20 +725,26 @@ const ROWS = [
    "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=intake-workload]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: three read-only load figures; the screen takes no input to refuse"
  },
  {
   "code": "O-DIST-05.R1",
@@ -875,14 +889,15 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-03.R4",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a move with no target seller chosen is refused"
  },
  {
   "code": "O-DIST-03.R4",
@@ -1160,14 +1175,15 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-03.R6",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a move with an empty reason is refused"
  },
  {
   "code": "O-DIST-03.R6",
@@ -1384,7 +1400,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "no lead ends with two owners, whichever role moves it"
+  "value": "the head of sales makes the same move and no lead ends with two owners"
  },
  {
   "code": "O-DIST-03.R7",
@@ -1429,7 +1445,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead raises that one seller to 60 and the next handover goes through.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1442,20 +1458,26 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-cap]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a cap of 1 is the smallest value the screen accepts"
  },
  {
   "code": "O-DIST-06.R2",
@@ -1464,20 +1486,24 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "load_cap"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a cap of 0 is refused before the call and writes nothing"
  },
  {
   "code": "O-DIST-06.R2",
@@ -1495,7 +1521,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead raises that one seller to 60 and the next handover goes through.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1508,20 +1534,26 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-cap]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead sets the cap for a seller in their team"
  },
  {
   "code": "O-DIST-06.R2",
@@ -1539,7 +1571,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead raises that one seller to 60 and the next handover goes through.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1567,7 +1599,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1580,20 +1612,24 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller owning exactly the cap count reads as at the cap"
  },
  {
   "code": "O-DIST-06.R3",
@@ -1602,20 +1638,26 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-cap]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the cap is a figure the screen reads; it hands nothing out, so nothing is refused at the cap here"
  },
  {
   "code": "O-DIST-06.R3",
@@ -1639,7 +1681,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1652,20 +1694,26 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-cap]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner reads the same cap figure"
  },
  {
   "code": "O-DIST-06.R3",
@@ -1689,7 +1737,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1711,7 +1759,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1724,20 +1772,24 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-06.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller holding exactly 50 owned leads receives nothing from any path"
  },
  {
   "code": "O-DIST-06.R4",
@@ -1746,20 +1798,24 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-06.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a pull for a seller at their cap is refused and writes no owner"
  },
  {
   "code": "O-DIST-06.R4",
@@ -1777,7 +1833,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1790,20 +1846,24 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-06.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's handover to a capped seller in their team is refused too"
  },
  {
   "code": "O-DIST-06.R4",
@@ -1821,7 +1881,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

@@ -37,7 +37,7 @@ const ROWS = [
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -50,24 +50,28 @@ const ROWS = [
    "[data-testid=unit-row]"
   ],
   "call": "`resaleLoad()`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the count in the header matches the rows"
  },
  {
   "code": "S-RESALE-01.R1",
@@ -76,24 +80,30 @@ const ROWS = [
    "[data-testid=unit-row]"
   ],
   "call": "`resaleLoad()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller sees their own unit and not another seller's"
  },
  {
   "code": "S-RESALE-01.R1",
@@ -120,7 +130,7 @@ const ROWS = [
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -133,24 +143,30 @@ const ROWS = [
    "[data-testid=unit-row]"
   ],
   "call": "`resaleLoad()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the company's units"
  },
  {
   "code": "S-RESALE-01.R1",
@@ -177,7 +193,7 @@ const ROWS = [
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -208,7 +224,7 @@ const ROWS = [
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -221,24 +237,30 @@ const ROWS = [
    "[data-testid=unit-filter]"
   ],
   "call": "`resaleLoad({status})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-filter]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "choosing «متاح» shows only available units and the count still reads"
  },
  {
   "code": "S-RESALE-01.R2",
@@ -260,7 +282,7 @@ const ROWS = [
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -291,7 +313,7 @@ const ROWS = [
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -304,24 +326,30 @@ const ROWS = [
    "[data-testid=unit-filter]"
   ],
   "call": "`resaleLoad({status})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-filter]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner filters the same way"
  },
  {
   "code": "S-RESALE-01.R2",
@@ -348,7 +376,7 @@ const ROWS = [
     "rail": "resale"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -380,7 +408,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -402,7 +430,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-02.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -412,11 +440,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the first photo added appears first on the card"
  },
  {
   "code": "S-RESALE-02.R2",
@@ -434,7 +463,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-02.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -444,11 +473,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot add photos to another seller's unit"
  },
  {
   "code": "S-RESALE-02.R2",
@@ -476,7 +506,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -498,7 +528,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-02.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -508,11 +538,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales adds photos to the same unit"
  },
  {
   "code": "S-RESALE-02.R2",
@@ -540,7 +571,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -570,7 +601,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -583,14 +614,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`test_seed('two_units_concurrent')`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-02.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -600,11 +634,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "two units saved at the same moment get two different codes"
  },
  {
   "code": "S-RESALE-02.R3",
@@ -630,7 +665,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -660,7 +695,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -673,14 +708,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`test_seed('two_units_concurrent')`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-02.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -690,11 +728,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's save gets the next code the same way"
  },
  {
   "code": "S-RESALE-02.R3",
@@ -720,7 +759,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -910,7 +949,7 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -925,7 +964,7 @@ const ROWS = [
   "call": "`decideRequest(id)`",
   "rb": {
    "table": "contact_requests",
-   "column": "decided_by"
+   "column": "status"
   },
   "roles": [
    "S",
@@ -933,18 +972,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "requests"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a decided request leaves the pending list with its author and time"
  },
  {
   "code": "S-RESALE-04.R1",
@@ -955,7 +995,7 @@ const ROWS = [
   "call": "`decideRequest(id)`",
   "rb": {
    "table": "contact_requests",
-   "column": "decided_by"
+   "column": "status"
   },
   "roles": [
    "S",
@@ -963,18 +1003,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "requests"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller who did not list the unit cannot decide its request"
  },
  {
   "code": "S-RESALE-04.R1",
@@ -1000,7 +1041,7 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1015,7 +1056,7 @@ const ROWS = [
   "call": "`decideRequest(id)`",
   "rb": {
    "table": "contact_requests",
-   "column": "decided_by"
+   "column": "status"
   },
   "roles": [
    "S",
@@ -1023,18 +1064,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "requests"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner decides a request on any unit"
  },
  {
   "code": "S-RESALE-04.R1",
@@ -1060,7 +1102,7 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1092,7 +1134,7 @@ const ROWS = [
     "click": "[data-rl-open]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1114,7 +1156,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1124,11 +1166,12 @@ const ROWS = [
     "click": "[data-rl-open]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a unit set to «متباع» leaves the «متاح» filter"
  },
  {
   "code": "S-RESALE-05.R1",
@@ -1146,7 +1189,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1156,11 +1199,12 @@ const ROWS = [
     "click": "[data-rl-open]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot change another seller's unit status"
  },
  {
   "code": "S-RESALE-05.R1",
@@ -1188,7 +1232,7 @@ const ROWS = [
     "click": "[data-rl-open]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1210,7 +1254,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1220,11 +1264,12 @@ const ROWS = [
     "click": "[data-rl-open]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner changes the status of any unit"
  },
  {
   "code": "S-RESALE-05.R1",
@@ -1252,7 +1297,7 @@ const ROWS = [
     "click": "[data-rl-open]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1284,7 +1329,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1306,7 +1351,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-06.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1316,11 +1361,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a price change moves the remaining amount with no manual edit"
  },
  {
   "code": "S-RESALE-06.R1",
@@ -1348,7 +1394,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1380,7 +1426,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1402,7 +1448,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-06.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1412,11 +1458,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the same derived figure"
  },
  {
   "code": "S-RESALE-06.R1",
@@ -1444,7 +1491,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1474,7 +1521,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1487,14 +1534,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-02.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1504,11 +1554,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a unit saved with its required fields appears at the top with its code"
  },
  {
   "code": "S-RESALE-02.R4",
@@ -1517,14 +1568,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-02.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1534,11 +1588,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "an empty title is refused and writes no unit"
  },
  {
   "code": "S-RESALE-02.R4",
@@ -1564,7 +1619,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1577,14 +1632,19 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-save]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-02.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1594,11 +1654,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner saves from the same form"
  },
  {
   "code": "S-RESALE-02.R4",
@@ -1624,7 +1685,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1654,7 +1715,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1667,14 +1728,19 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-rl-add]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-02.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1684,11 +1750,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the seller reaches the form from the lead and the manager from the resale screen"
  },
  {
   "code": "S-RESALE-02.R5",
@@ -1697,14 +1764,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-02.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1714,11 +1784,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no approval step sits in front of either route"
  },
  {
   "code": "S-RESALE-02.R5",
@@ -1744,7 +1815,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1757,14 +1828,19 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-save]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-02.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1774,11 +1850,12 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales reaches the same form from the resale screen"
  },
  {
   "code": "S-RESALE-02.R5",
@@ -1804,7 +1881,7 @@ const ROWS = [
     "click": "#rl-new"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

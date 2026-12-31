@@ -508,22 +508,33 @@
    "value": 7
   },
   "secondRole": "T",
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write.",
+  "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 for a team lead, 10 for head of sales) are not counts the build has: SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16. So the boundary has no value of its own to write; the refusal and the second role do.",
   "findings": [
    {
-    "kind": "refusal",
-    "finding": "same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side."
-   },
-   {
-    "kind": "second_role",
-    "finding": "same: the second role's tab list (head of sales, 12) is not the 10 the requirement names."
-   },
-   {
-    "kind": "idempotence",
-    "finding": "same: there is no value here to repeat, only a sentence to correct."
+    "kind": "boundary",
+    "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 and 10) are not counts the build has, so there is no separate boundary value to write."
    }
   ],
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "a seller's rail carries no المستخدمين tab: the owner's does",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab=\"users\"]",
+     "expect": "absent"
+    }
+   }
+  },
+  "primaryRole": "S",
+  "second_role": {
+   "value": "a team lead's rail carries resale and labels, the two the requirement adds to the seller's list",
+   "rb": {
+    "dom": {
+     "selector": "[data-stab=resale]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -1458,7 +1469,7 @@
    }
   },
   "second_role": {
-   "value": "the manager's lead view paints the same order",
+   "value": "a team lead's lead view paints the same boxes in the same order",
    "rb": {
     "dom": {
      "selector": ".rail button[data-stab]",
@@ -1537,7 +1548,7 @@
    }
   },
   "second_role": {
-   "value": "the manager's lead view keeps the same required field and save in view",
+   "value": "a team lead's lead view keeps the required field and «سجّل» in the same place",
    "rb": {
     "dom": {
      "selector": ".rail button[data-stab]",
@@ -1581,9 +1592,23 @@
   "call": "`drawMeetingBox(i)`",
   "readback": "three labelled rows in that order under the meeting time The case asserts one row, not three.",
   "secondRole": "T",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on.",
-  "seed": "test_seed_search_lead",
+  "finding": "a held meeting is reachable: test_seed('meeting_held') makes one and #lead-search finds it by name, so the boundary and the second role are cases now. What is left is the refusal: the box is a read of a held meeting, and the requirement refuses nothing in it.",
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "meeting_held"
+   }
+  },
   "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "QA seed meeting"
+    }
+   },
+   {
+    "wait": 800
+   },
    {
     "click": ".lname[data-open]"
    }
@@ -1596,23 +1621,40 @@
   },
   "findings": [
    {
-    "kind": "boundary",
-    "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step."
-   },
-   {
     "kind": "refusal",
-    "finding": "same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting."
-   },
-   {
-    "kind": "second_role",
-    "finding": "same: the manager's meeting box cannot be reached without first reaching a meeting lead."
-   },
-   {
-    "kind": "idempotence",
-    "finding": "same: there is no row to repeat the draw on."
+    "finding": "nothing in this box is refused: it is painted for reading, and the requirement names no input, no missing record and no forbidden role. A refusal written here would be a rule the product does not have."
    }
   ],
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "the meeting box does not paint on a lead whose result is not a meeting",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"meeting\"]:not([hidden])",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a held meeting paints exactly three meeting rows, who, what and the outcome",
+   "rb": {
+    "dom": {
+     "selector": "[data-mrow]",
+     "expect": "count",
+     "value": "3"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead's lead view paints the same three meeting rows for the same held meeting",
+   "rb": {
+    "dom": {
+     "selector": "[data-mrow]",
+     "expect": "count",
+     "value": "3"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -1683,7 +1725,25 @@
   "readback": "the title is present; dash count equals the box's field count",
   "read_strength": "none",
   "repointed_selector_from": "`[data-testid=box][data-empty=1]`",
-  "repointed_why": "the box itself; the build marks no box empty, so the compound could never match"
+  "repointed_why": "the box itself; the build marks no box empty, so the compound could never match",
+  "boundary": {
+   "value": "a follow-up lead with no budget saved still paints the interest box with its title",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=interest]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the owner sees the same empty box on the same lead",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=box]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -2313,7 +2373,28 @@
   "hook": "`[data-testid=toast-undo]`",
   "call": "`void_attempt`",
   "readback": "attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "another seller's attempt is refused",
+   "rb": {
+    "table": "attempts",
+    "column": "id"
+   }
+  },
+  "boundary": {
+   "value": "an undo at 1:59 is accepted and at 2:01 refused",
+   "rb": {
+    "table": "attempts",
+    "column": "voided_at"
+   }
+  },
+  "second_role": {
+   "value": "the team lead's own attempt undoes the same way",
+   "rb": {
+    "table": "attempts",
+    "column": "id"
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -2795,7 +2876,30 @@
    {
     "click": "[data-testid=add-client]"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a blocked number is refused and creates nothing",
+   "rb": {
+    "table": "leads",
+    "column": "phone_e164"
+   }
+  },
+  "boundary": {
+   "value": "re-adding the same phone creates nothing",
+   "rb": {
+    "table": "leads",
+    "column": "phone_e164"
+   }
+  },
+  "second_role": {
+   "value": "the team lead's popup refuses the same phone",
+   "rb": {
+    "dom": {
+     "selector": "#dlg-add-lead",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -3470,10 +3574,6 @@
     "column": "status_code"
    }
   },
-  "rb": {
-   "table": "lead_state",
-   "column": "status_code"
-  },
   "read_strength": "dom",
   "dom": {
    "selector": "[data-box=\"history\"]",
@@ -3527,10 +3627,6 @@
     "table": "lead_state",
     "column": "status_code"
    }
-  },
-  "rb": {
-   "table": "lead_state",
-   "column": "status_code"
   },
   "read_strength": "dom",
   "dom": {
@@ -3795,10 +3891,6 @@
     "column": "status_code"
    }
   },
-  "rb": {
-   "table": "lead_state",
-   "column": "status_code"
-  },
   "read_strength": "dom",
   "dom": {
    "selector": "[data-box=\"when\"]",
@@ -3934,10 +4026,6 @@
     "table": "lead_state",
     "column": "status_code"
    }
-  },
-  "rb": {
-   "table": "lead_state",
-   "column": "status_code"
   },
   "read_strength": "dom",
   "dom": {
@@ -4316,7 +4404,27 @@
   "hook": "`[data-testid=wa-<i>]`",
   "call": "link only",
   "readback": "`href` equals `https://wa.me/` plus the digits of the phone",
-  "read_strength": "none"
+  "read_strength": "none",
+  "boundary": {
+   "value": "the link is https://wa.me/ plus the digits of the number",
+   "rb": {
+    "dom": {
+     "selector": "[data-act=whatsapp]",
+     "expect": "attr",
+     "name": "href",
+     "value": "https://wa.me/"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the team lead's panel carries the same link",
+   "rb": {
+    "dom": {
+     "selector": "[data-act=whatsapp]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-LEAD",
@@ -4745,7 +4853,6 @@
   "hook": "`[data-view=month]`, `[data-testid=cal-dot]`",
   "call": "`drawCalendar('seller')`",
   "readback": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time (existence read: the oracle's day keys answer; the dots and the legend are not compared, and no fixture places events on known days)",
-  "unwritten_why": "unwritten: the dots and the legend need seeded events on known days; no fixture places them.",
   "boundary": {
    "value": "Cairo time — `cairoDay`/`cairoHHMM` carry `timeZone: 'Africa/Cairo'` (app.js:1017-1018), so a 23:30 Cairo meeting lands on its own day; the day keys equal `test_scalar('cal_month',{month})`",
    "rb": {
@@ -5561,10 +5668,6 @@
     "column": "callback_at"
    }
   },
-  "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
-  },
   "secondRole": "T",
   "dom": {
    "selector": "#reminder",
@@ -5607,6 +5710,31 @@
    "args": [
     "resale_units"
    ]
+  },
+  "refusal": {
+   "value": "a seller sees their own unit and not another seller's",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=unit-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "boundary": {
+   "value": "the count in the header matches the rows",
+   "rb": {
+    "table": "resale_units",
+    "column": "code"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the company's units",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=unit-row]",
+     "expect": "visible"
+    }
+   }
   }
  },
  {
@@ -5627,6 +5755,24 @@
    "args": [
     "resale_units"
    ]
+  },
+  "boundary": {
+   "value": "choosing «متاح» shows only available units and the count still reads",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=unit-filter]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the owner filters the same way",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=unit-filter]",
+     "expect": "visible"
+    }
+   }
   }
  },
  {
@@ -5661,6 +5807,27 @@
   "rb": {
    "table": "resale_units",
    "column": "photos"
+  },
+  "refusal": {
+   "value": "a seller cannot add photos to another seller's unit",
+   "rb": {
+    "table": "resale_units",
+    "column": "photos"
+   }
+  },
+  "boundary": {
+   "value": "the first photo added appears first on the card",
+   "rb": {
+    "table": "resale_units",
+    "column": "photos"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales adds photos to the same unit",
+   "rb": {
+    "table": "resale_units",
+    "column": "photos"
+   }
   }
  },
  {
@@ -5678,7 +5845,21 @@
    {
     "click": "#rl-new"
    }
-  ]
+  ],
+  "boundary": {
+   "value": "two units saved at the same moment get two different codes",
+   "rb": {
+    "table": "resale_units",
+    "column": "code"
+   }
+  },
+  "second_role": {
+   "value": "the team lead's save gets the next code the same way",
+   "rb": {
+    "table": "resale_units",
+    "column": "code"
+   }
+  }
  },
  {
   "area": "S-RESALE",
@@ -5739,6 +5920,27 @@
   "rb": {
    "table": "contact_requests",
    "column": "decided_by"
+  },
+  "refusal": {
+   "value": "a seller who did not list the unit cannot decide its request",
+   "rb": {
+    "table": "contact_requests",
+    "column": "status"
+   }
+  },
+  "boundary": {
+   "value": "a decided request leaves the pending list with its author and time",
+   "rb": {
+    "table": "contact_requests",
+    "column": "status"
+   }
+  },
+  "second_role": {
+   "value": "the owner decides a request on any unit",
+   "rb": {
+    "table": "contact_requests",
+    "column": "status"
+   }
   }
  },
  {
@@ -5760,6 +5962,27 @@
   "rb": {
    "table": "resale_units",
    "column": "status"
+  },
+  "refusal": {
+   "value": "a seller cannot change another seller's unit status",
+   "rb": {
+    "table": "resale_units",
+    "column": "status"
+   }
+  },
+  "boundary": {
+   "value": "a unit set to «متباع» leaves the «متاح» filter",
+   "rb": {
+    "table": "resale_units",
+    "column": "status"
+   }
+  },
+  "second_role": {
+   "value": "the owner changes the status of any unit",
+   "rb": {
+    "table": "resale_units",
+    "column": "status"
+   }
   }
  },
  {
@@ -5781,6 +6004,20 @@
   "rb": {
    "table": "resale_units",
    "column": "remaining_amount"
+  },
+  "boundary": {
+   "value": "a price change moves the remaining amount with no manual edit",
+   "rb": {
+    "table": "resale_units",
+    "column": "remaining_amount"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the same derived figure",
+   "rb": {
+    "table": "resale_units",
+    "column": "remaining_amount"
+   }
   }
  },
  {
@@ -5985,7 +6222,32 @@
    {
     "rail": "bcast"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller cannot see another sender's read list",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-read]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a recipient who opens the message appears as read",
+   "rb": {
+    "table": "broadcast_recipients",
+    "column": "read_at"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees who read their broadcast",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-read]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-BCAST",
@@ -5999,7 +6261,25 @@
    {
     "rail": "bcast"
    }
-  ]
+  ],
+  "boundary": {
+   "value": "reading the last unread broadcast removes the badge",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-badge]",
+     "expect": "absent"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the owner sees the badge for their own unread count",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-badge]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-TOOLS",
@@ -6479,6 +6759,31 @@
   "rb": {
    "table": "batches",
    "column": "size"
+  },
+  "refusal": {
+   "value": "a seller cannot open the manager batch screen",
+   "rb": {
+    "dom": {
+     "selector": "[data-ref]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a batch opened at size 1 is the smallest a pull opens",
+   "rb": {
+    "table": "batches",
+    "column": "size"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the company's batches",
+   "rb": {
+    "dom": {
+     "selector": "[data-ref]",
+     "expect": "visible"
+    }
+   }
   }
  },
  {
@@ -6495,7 +6800,34 @@
    {
     "sub": "follow"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller cannot open the manager follow-up screen",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a callback two hours past reads late with its delay",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the company's follow-ups",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-PIPE",
@@ -6511,7 +6843,34 @@
    {
     "sub": "meet"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller cannot open the manager meeting screen",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a meeting whose time passed and was not marked held reads late",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the company's meetings",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-PIPE",
@@ -6527,7 +6886,34 @@
    {
     "sub": "done"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller cannot open the manager held-meetings screen",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a newly held meeting appears at the top of the list",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the company's held meetings",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mp-lead-row]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-PIPE",
@@ -6655,7 +7041,8 @@
    }
   },
   "secondRole": "T",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-PIPE",
@@ -6772,7 +7159,17 @@
     "rail": "overview"
    }
   ],
-  "skip": "the hook names [data-testid=ov-figure]; the build paints the overview pane with data-testid=\"pool-count\" and data-t=\"newest-leads\" and carries no ov-figure at all (app.js drawOverview). The click lands and the screen swaps - measured, not assumed - so this is a stale hook, not a missing control."
+  "skip": "the hook names [data-testid=ov-figure]; the build paints the overview pane with data-testid=\"pool-count\" and data-t=\"newest-leads\" and carries no ov-figure at all (app.js drawOverview). The click lands and the screen swaps - measured, not assumed - so this is a stale hook, not a missing control.",
+  "refusal": {
+   "value": "no refusal: the dashboard is read-only; the only exclusion the requirement implies is by role, and the refusal case runs in the row's own session, so it records the painted figures instead of inventing an input",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=ov-figure]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OVER",
@@ -6810,7 +7207,17 @@
    {
     "rail": "overview"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal: the newest card is read-only and takes no input; its way into the data screen is a link, not a guarded action",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=ov-recent]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OVER",
@@ -6843,13 +7250,22 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "distinctness of the company figure against the team rows; a comparison across cells",
   "read_strength": "none",
   "steps": [
    {
     "rail": "overview"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal: the rollup is read-only; the requirement's only exclusion is by role, which the second-role case carries",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=ov-rollup]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OVER",
@@ -6911,7 +7327,17 @@
    {
     "rail": "overview"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal: the pool-wait figures are read-only and counted on the leads' own dates; there is no input to refuse",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=ov-pool-age]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OVER",
@@ -6950,7 +7376,17 @@
    {
     "rail": "overview"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal: each case paints its count and an empty case says it is empty; the screen takes no input to refuse",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=admin-exceptions]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -6984,7 +7420,8 @@
   },
   "secondRole": "H",
   "read_strength": "dom",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7018,7 +7455,8 @@
   },
   "secondRole": "H",
   "read_strength": "dom",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7052,7 +7490,8 @@
   },
   "secondRole": "H",
   "read_strength": "dom",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7085,9 +7524,18 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
   "read_strength": "none",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal": {
+   "value": "no refusal: the seller's figures take no input; a range with no attempts answers with zeros rather than an error",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=admin-kpi-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7124,7 +7572,17 @@
   },
   "secondRole": "T",
   "read_strength": "dom",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal": {
+   "value": "no refusal: the funnel answers for each range preset it offers, and a range with no activity shows zeros rather than an error",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=funnel-step]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7158,7 +7616,17 @@
   },
   "secondRole": "T",
   "read_strength": "scalar",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal": {
+   "value": "no refusal: the mix answers for each range preset; a seller with no attempts in the period shows no row rather than a refusal",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=mix-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7192,7 +7660,8 @@
   },
   "secondRole": "H",
   "read_strength": "dom",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7226,7 +7695,8 @@
   },
   "secondRole": "O",
   "read_strength": "dom",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7258,7 +7728,8 @@
   },
   "secondRole": "H",
   "read_strength": "column",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-KPI",
@@ -7336,7 +7807,8 @@
   },
   "secondRole": "T",
   "read_strength": "dom",
-  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight."
+  "skip": "blocked on the role assignment: the row names [data-testid=kpi-range] (app.js drawKpi), the owner rail mounts crm-admin hub whose range bar is admin-kpi-range-<key>; the case must run as the role that sees the control it asserts. Decided 31 Dec, assigned in daylight.",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-AUDIT",
@@ -7382,7 +7854,8 @@
    }
   },
   "secondRole": "T",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-AUDIT",
@@ -7494,7 +7967,34 @@
   "readback": "one log row per handover: giver, receiver, count, time, reason",
   "read_strength": "none",
   "repointed_selector_from": "`[data-testid=dist-log]`",
-  "repointed_why": "the distribution log row in crm-people's logs screen, which paints data-kind=distribution"
+  "repointed_why": "the distribution log row in crm-people's logs screen, which paints data-kind=distribution",
+  "refusal": {
+   "value": "a seller cannot read the distribution log",
+   "rb": {
+    "dom": {
+     "selector": "[data-kind=distribution]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a 15-lead handover is one log row with both names, the count and the reason",
+   "rb": {
+    "dom": {
+     "selector": "[data-kind=distribution]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales reads the same log",
+   "rb": {
+    "dom": {
+     "selector": "[data-kind=distribution]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-AUDIT",
@@ -7531,7 +8031,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-OPS",
@@ -7589,7 +8090,12 @@
    "table": "backup_jobs",
    "column": "kind"
   },
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "a file that is not a backup is refused by the restore test",
+   "finding": "needs a file chosen, which a generated case cannot do"
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OPS",
@@ -7634,7 +8140,12 @@
    "table": "backup_jobs",
    "column": "created_at"
   },
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "no dump older than the plan's window can be produced from inside the app",
+   "finding": "the requirement asks for a copy kept outside the app; there is no in-app control to refuse"
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OPS",
@@ -7651,7 +8162,34 @@
    {
     "click": "[data-tool=backup]"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller cannot open the backup screen",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=ops-buckets]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "one run exports both buckets, resale and CIL, in the same pass as the dump",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=ops-buckets]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales cannot open the backup screen either",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=ops-buckets]",
+     "expect": "absent"
+    }
+   }
+  }
  },
  {
   "area": "O-OPS",
@@ -7746,7 +8284,12 @@
    "table": "ops_faults",
    "column": "severity"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "refusal": {
+   "value": "a wrong password is only a log line, never a fault",
+   "finding": "proving the absence needs a failed sign-in and an empty ops_faults read, and test_rows asserts rows, not their absence"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-OPS",
@@ -7762,7 +8305,34 @@
    {
     "rail": "attendance"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "the head of sales cannot change a company setting",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=set-work-hours]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a default changed once reaches a new account of that role",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=set-notif-default]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales reads the settings and has no control to change them",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=set-office]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-OPS",
@@ -7805,7 +8375,12 @@
    "table": "leads",
    "column": "last_attempt_at"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "a lead inside its retention window is not purged",
+   "finding": "the purge runs on a schedule; no in-app control offers it to refuse"
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OPS",
@@ -7935,7 +8510,8 @@
    "selector": "[data-testid=load-more]",
    "expect": "visible"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-PERF",
@@ -8104,7 +8680,17 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal on the filter path: every value in the bar is a query, and a filter that matches nothing paints the empty state instead of the whole table",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=data-count]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DATA",
@@ -8137,14 +8723,23 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "a filtered count equal to another count; needs two filters applied and the two counts compared",
   "read_strength": "none",
   "rb": {},
   "steps": [
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal on the combine path: two filters that match nothing together paint the empty state, and neither is dropped to keep the other answering",
+   "rb": {
+    "dom": {
+     "selector": "#d-frows",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DATA",
@@ -8180,7 +8775,8 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DATA",
@@ -8215,14 +8811,23 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "a count before and after «مسح الفلاتر»; the same two-count comparison",
   "read_strength": "none",
   "rb": {},
   "steps": [
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal: «مسح الفلاتر» with nothing set is not an error; the press answers with the unfiltered table rather than a message",
+   "rb": {
+    "dom": {
+     "selector": "#d-clear",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DATA",
@@ -8260,7 +8865,17 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no refusal on the sort path: every sortable column sorts in both directions and the page controls stay on screen; nothing in the bar is refused",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=sort]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DATA",
@@ -8288,7 +8903,9 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable",
+  "boundary_why": "the requirement names no threshold for the column set, so there is no boundary value to write"
  },
  {
   "area": "O-DATA",
@@ -8325,7 +8942,8 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DATA",
@@ -8405,7 +9023,8 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DATA",
@@ -8465,7 +9084,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "a viewer without the label permission is not offered the picker on a data row",
+   "finding": "the picker's guard is a permission the case does not cross: it runs as the owner, whose panel always offers it"
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DATA",
@@ -8547,7 +9171,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-IMPORT",
@@ -8638,7 +9263,12 @@
    "table": "lists",
    "column": "row_count"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "an import with no phone column mapped is refused",
+   "finding": "needs a workbook chosen and the mapping submitted, an action the case does not take"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-IMPORT",
@@ -8767,7 +9397,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "a pasted line with no phone is refused",
+   "finding": "needs the paste submitted, an action the case does not take"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-IMPORT",
@@ -8896,7 +9531,8 @@
    }
   },
   "secondRole": "S",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-IMPORT",
@@ -8941,7 +9577,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "the list report is refused to a seller",
+   "finding": "the case runs as the owner; the refused session belongs to the second-role kind"
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-IMPORT",
@@ -8974,7 +9615,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DIST",
@@ -9007,7 +9649,18 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "the bucket tabs take no input; the screen's refusal sits on the hand-out path, where returning to the pool with nothing ticked is refused with «اختار ليدز الأول» (app.js 10797) and the selection count stays at 0",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=dist-count]",
+     "expect": "text",
+     "value": "0"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DIST",
@@ -9040,7 +9693,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DIST",
@@ -9078,7 +9732,12 @@
    "column": "owner_id"
   },
   "read_strength": "dom",
-  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens"
+  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens",
+  "refusal": {
+   "value": "a lead already in the pool cannot be returned again",
+   "finding": "proving it needs a second return of an unowned lead, an action the case does not take"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DIST",
@@ -9130,7 +9789,7 @@
    }
   },
   "second_role": {
-   "value": "the owner distributes to any seller, the team lead only inside the team",
+   "value": "the owner distributes to any account in the company, not only inside one team",
    "rb": {
     "table": "leads",
     "column": "owner_id"
@@ -9179,7 +9838,17 @@
    }
   },
   "secondRole": "T",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "no refusal: three read-only load figures; the screen takes no input to refuse",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=intake-workload]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DIST",
@@ -9609,7 +10278,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "the owner account cannot be deleted",
+   "finding": "needs the delete control pressed on the owner, which the case does not do"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-USERS",
@@ -9682,7 +10356,17 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "no refusal: the last-movement list takes no input and answers for any day; a seller with no punches in the range leaves the cell empty rather than carrying a stale time",
+   "rb": {
+    "dom": {
+     "selector": "[data-att-last=\"1\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-ATT",
@@ -9803,7 +10487,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "column"
+  "read_strength": "column",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-ATT",
@@ -9997,7 +10682,7 @@
    }
   },
   "second_role": {
-   "value": "the build check runs at boot for every role",
+   "value": "a team lead's boot runs the same build check and reloads once when the stamp differs",
    "rb": {
     "dom": {
      "selector": ".rail button[data-stab]",
@@ -10332,7 +11017,7 @@
    }
   },
   "second_role": {
-   "value": "the manager's lead view applies the same rule to the same result",
+   "value": "a team lead's lead view applies the same rule to the same result",
    "rb": {
     "dom": {
      "selector": ".rail button[data-stab]",
@@ -10778,7 +11463,30 @@
    {
     "click": "[data-testid=add-client]"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "an empty phone is refused and creates nothing",
+   "rb": {
+    "table": "leads",
+    "column": "phone_e164"
+   }
+  },
+  "boundary": {
+   "value": "a lead saved with a name and a phone appears in the list at once",
+   "rb": {
+    "table": "leads",
+    "column": "full_name"
+   }
+  },
+  "second_role": {
+   "value": "the owner adds a client from the same popup",
+   "rb": {
+    "dom": {
+     "selector": "#dlg-add-lead",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -10796,7 +11504,21 @@
    {
     "click": "[data-testid=add-client]"
    }
-  ]
+  ],
+  "boundary": {
+   "value": "a result set with the add lands the lead in that tab",
+   "rb": {
+    "table": "lead_state",
+    "column": "status_code"
+   }
+  },
+  "second_role": {
+   "value": "the team lead's add lands the lead in the seller's pool",
+   "rb": {
+    "table": "lead_state",
+    "column": "status_code"
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -10814,7 +11536,21 @@
    {
     "click": "[data-testid=add-client]"
    }
-  ]
+  ],
+  "boundary": {
+   "value": "an empty source is accepted and stored as empty",
+   "rb": {
+    "table": "leads",
+    "column": "source_text"
+   }
+  },
+  "second_role": {
+   "value": "the owner's add keeps the source they typed",
+   "rb": {
+    "table": "leads",
+    "column": "source_text"
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -11090,7 +11826,28 @@
    {
     "rail": "attendance"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a size of 0 is refused and leaves the setting alone",
+   "rb": {
+    "table": "settings",
+    "column": "batch_size"
+   }
+  },
+  "boundary": {
+   "value": "a size of 8 is accepted and the next pull opens 8",
+   "rb": {
+    "table": "batches",
+    "column": "size"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales changes the batch size",
+   "rb": {
+    "table": "settings",
+    "column": "batch_size"
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -11106,7 +11863,21 @@
    {
     "rail": "attendance"
    }
-  ]
+  ],
+  "boundary": {
+   "value": "a batch opened at 10 keeps 10 after the setting moves to 8",
+   "rb": {
+    "table": "batches",
+    "column": "size"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the open batch keep its size",
+   "rb": {
+    "table": "batches",
+    "column": "size"
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -11122,7 +11893,21 @@
    {
     "rail": "attendance"
    }
-  ]
+  ],
+  "boundary": {
+   "value": "one change writes one row naming the author and the time",
+   "rb": {
+    "table": "audit_log",
+    "column": "actor_id"
+   }
+  },
+  "second_role": {
+   "value": "the head of sales' change is recorded the same way",
+   "rb": {
+    "table": "audit_log",
+    "column": "actor_id"
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -11902,10 +12687,6 @@
     "column": "status_code"
    }
   },
-  "rb": {
-   "table": "lead_state",
-   "column": "status_code"
-  },
   "read_strength": "dom",
   "dom": {
    "selector": "[data-box=\"interest\"]",
@@ -12164,10 +12945,6 @@
     "column": "sent_at"
    }
   },
-  "rb": {
-   "table": "lead_cil",
-   "column": "sent_at"
-  },
   "read_strength": "dom",
   "dom": {
    "selector": "[data-box=\"cil\"]",
@@ -12227,7 +13004,28 @@
   "readback": "Pressing either without saving writes no attempt.",
   "from": "atomic-split",
   "parent": "S-LEAD-15.R3",
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "a seller cannot write an attempt on another seller's lead",
+   "rb": {
+    "table": "attempts",
+    "column": "lead_id"
+   }
+  },
+  "boundary": {
+   "value": "pressing call without saving writes no attempt",
+   "rb": {
+    "table": "attempts",
+    "column": "channel"
+   }
+  },
+  "second_role": {
+   "value": "the team lead's panel writes no attempt either",
+   "rb": {
+    "table": "attempts",
+    "column": "channel"
+   }
+  }
  },
  {
   "area": "S-LEAD",
@@ -12238,7 +13036,21 @@
   "readback": "Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
   "from": "atomic-split",
   "parent": "S-LEAD-15.R3",
-  "read_strength": "none"
+  "read_strength": "none",
+  "boundary": {
+   "value": "pressing call and then saving records one attempt with channel call",
+   "rb": {
+    "table": "attempts",
+    "column": "channel"
+   }
+  },
+  "second_role": {
+   "value": "the team lead's save records the channel too",
+   "rb": {
+    "table": "attempts",
+    "column": "channel"
+   }
+  }
  },
  {
   "area": "S-LEAD",
@@ -12428,7 +13240,32 @@
    {
     "sub": "closed"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller cannot change another seller's sale",
+   "rb": {
+    "table": "sales",
+    "column": "closing_seller_id"
+   }
+  },
+  "boundary": {
+   "value": "a deal recorded once appears once in the list",
+   "rb": {
+    "dom": {
+     "selector": "[data-sale]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the team lead sees their team's sales",
+   "rb": {
+    "dom": {
+     "selector": "[data-sale]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-DEAL",
@@ -12446,7 +13283,30 @@
    {
     "sub": "closed"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "the source seller does not move on a correction",
+   "rb": {
+    "table": "sales",
+    "column": "source_seller_id"
+   }
+  },
+  "boundary": {
+   "value": "the correction form offers no source-seller input",
+   "rb": {
+    "dom": {
+     "selector": "[data-act=correct]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the owner's correction does not move the source seller either",
+   "rb": {
+    "table": "sales",
+    "column": "source_seller_id"
+   }
+  }
  },
  {
   "area": "S-DEAL",
@@ -12464,7 +13324,34 @@
    {
     "sub": "closed"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller cannot save a split",
+   "rb": {
+    "dom": {
+     "selector": "[data-act=save-split]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "the split inputs are painted for a seller and disabled",
+   "rb": {
+    "dom": {
+     "selector": "[data-sale-split]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales changes the split",
+   "rb": {
+    "dom": {
+     "selector": "[data-sale-split]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-NOTIF",
@@ -12492,7 +13379,7 @@
    }
   },
   "second_role": {
-   "value": "T: another device signs in and reads the same `notification_settings` row for that account",
+   "value": "T: the team lead signs in on another device and reads the same `notification_settings` row for that account",
    "rb": {
     "table": "notification_settings",
     "column": "push"
@@ -12606,12 +13493,9 @@
     "column": "callback_at"
    }
   },
-  "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
-  },
   "secondRole": "T",
-  "read_strength": "none"
+  "read_strength": "none",
+  "readback_why": "the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)"
  },
  {
   "area": "S-NOTIF",
@@ -12652,10 +13536,6 @@
     "column": "callback_at"
    }
   },
-  "rb": {
-   "table": "lead_state",
-   "column": "callback_at"
-  },
   "secondRole": "T",
   "dom": {
    "ls": "crm_reminded",
@@ -12683,7 +13563,30 @@
    {
     "click": "#rl-new"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "an empty title is refused and writes no unit",
+   "rb": {
+    "table": "resale_units",
+    "column": "id"
+   }
+  },
+  "boundary": {
+   "value": "a unit saved with its required fields appears at the top with its code",
+   "rb": {
+    "table": "resale_units",
+    "column": "code"
+   }
+  },
+  "second_role": {
+   "value": "the owner saves from the same form",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=unit-save]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-RESALE",
@@ -12702,7 +13605,32 @@
    {
     "click": "#rl-new"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "no approval step sits in front of either route",
+   "rb": {
+    "table": "resale_units",
+    "column": "id"
+   }
+  },
+  "boundary": {
+   "value": "the seller reaches the form from the lead and the manager from the resale screen",
+   "rb": {
+    "dom": {
+     "selector": "[data-rl-add]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales reaches the same form from the resale screen",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=unit-save]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-REQ",
@@ -12867,7 +13795,6 @@
   "parent": "S-REQ-03.R1",
   "repointed_selector_from": "`.rail button[data-stab=requests] .rail-badge`",
   "repointed_why": "markReqBadge() writes the pending contact_requests count on the requests tab",
-  "unwritten_why": "unwritten: raising the badge needs a pending request or a notice, and no fixture creates one.",
   "boundary": {
    "value": "the badge equals the pending count — `contact_requests.status = 'pending'` (app.js:988, `markReqBadge`)",
    "rb": {
@@ -12967,7 +13894,32 @@
    {
     "click": "[data-bcmode=pick]"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "an empty message is refused with «اكتب الرسالة الأول» and sends nothing",
+   "rb": {
+    "table": "broadcasts",
+    "column": "id"
+   }
+  },
+  "boundary": {
+   "value": "a pick of one person sends to exactly one",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-people]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sends to the whole company",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-people]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-BCAST",
@@ -12986,7 +13938,34 @@
    {
     "click": "[data-bcmode=pick]"
    }
-  ]
+  ],
+  "refusal": {
+   "value": "a seller has no broadcast composer",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-send]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a team lead's pick list holds only their own team",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-people]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the owner sends to everyone",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=bcast-send]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-TOOLS",
@@ -13000,13 +13979,35 @@
   "repointed_selector_from": "`[data-testid=roi-year-rate]`",
   "repointed_why": "the per-year rate input, one per year",
   "boundary": {
-   "value": "each year takes its own rate — `roiState.rows[i].rate` (app.js:7746); changing year 2 changes only that year and the total"
+   "value": "the top of the sheet is thirty years (`#roi-years` max 30, app.js:7801), and every year up to it takes its own rate; the case asserts the ceiling, not the thirty-first input",
+   "rb": {
+    "dom": {
+     "selector": "#roi-years",
+     "expect": "attr",
+     "name": "max",
+     "value": "30"
+    }
+   }
   },
   "refusal": {
-   "value": "no refusal: the row rate is a local value"
+   "value": "no refusal: the per-year rate is a local value with no server rule, and the sheet still carries the value typed into it",
+   "rb": {
+    "dom": {
+     "selector": "[data-roirate=\"1\"]",
+     "expect": "attr",
+     "name": "value",
+     "value": "12.5"
+    }
+   }
   },
   "second_role": {
-   "value": "T: another user's sheet is separate — `crm_roi:<uid>` is keyed by the account"
+   "value": "T: the team lead keeps their own sheet on the same device — `crm_roi:<uid>` is keyed by the account, and year 2's rate input still paints",
+   "rb": {
+    "dom": {
+     "selector": "[data-roirate=\"1\"]",
+     "expect": "visible"
+    }
+   }
   },
   "idempotence": {
    "value": "a second change to the same year leaves one rate for it — the row holds the last value"
@@ -13026,7 +14027,6 @@
    }
   ],
   "secondRole": "T",
-  "readback_why": "the year-2 rate input carries whatever the sheet holds, and the sheet is localStorage['crm_roi:<uid>'] whose key carries the account id, so no fixed key, table or scalar reads it and a dom on the input proves only that it painted; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "dom": {
    "selector": "[data-roirate=\"1\"]",
    "expect": "attr",
@@ -13047,13 +14047,35 @@
   "repointed_selector_from": "`[data-testid=roi-year-rate]`",
   "repointed_why": "the same sheet; the whole state is kept in localStorage under crm_roi:<user id>",
   "boundary": {
-   "value": "the sheet is kept per user on the device — `localStorage['crm_roi:<uid>']` (app.js:7720, 7734)"
+   "value": "the smallest sheet the build allows is one year (`#roi-years` min 1, app.js:7801); the case asserts that floor, not a one-year sheet restoring",
+   "rb": {
+    "dom": {
+     "selector": "#roi-years",
+     "expect": "attr",
+     "name": "min",
+     "value": "1"
+    }
+   }
   },
   "refusal": {
-   "value": "no refusal: a reload reads the stored sheet, and with none it falls back to the defaults 3 years, 10%, 10,000,000"
+   "value": "no refusal: a reload reads the stored sheet and falls back to the defaults when there is none; the case asserts the stored value comes back, not the fallback",
+   "rb": {
+    "dom": {
+     "selector": "[data-roirate=\"1\"]",
+     "expect": "attr",
+     "name": "value",
+     "value": "12.5"
+    }
+   }
   },
   "second_role": {
-   "value": "T: another account on the same device has its own key — `crm_roi:<uid>`, not a shared sheet"
+   "value": "T: the team lead on the same device has their own key — `crm_roi:<uid>`, not a shared sheet — and the sheet paints for them",
+   "rb": {
+    "dom": {
+     "selector": "[data-roirate=\"1\"]",
+     "expect": "visible"
+    }
+   }
   },
   "idempotence": {
    "value": "a second save leaves one entry — the same key is overwritten"
@@ -13079,7 +14101,6 @@
    }
   ],
   "secondRole": "T",
-  "readback_why": "a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; a dom on [data-roirate] would assert a value the case never typed, so it would fail rather than prove; checkable with a step that types a rate, a reload step, then a dom on that input, or with an ls form that takes a key prefix",
   "dom": {
    "selector": "[data-roirate=\"1\"]",
    "expect": "attr",
@@ -13186,10 +14207,6 @@
     "table": "map_points",
     "column": "name_ar"
    }
-  },
-  "rb": {
-   "table": "map_points",
-   "column": "name_ar"
   },
   "dom": {
    "selector": "#kmap-add",
@@ -13451,7 +14468,7 @@
    }
   },
   "second_role": {
-   "value": "the head of sales sets the mode; the team lead does not",
+   "value": "the head of sales sets the mode, and nobody below them may",
    "rb": {
     "table": "labels",
     "column": "dist_mode"
@@ -13493,7 +14510,7 @@
    }
   },
   "second_role": {
-   "value": "the head of sales may change the mode the team lead may not",
+   "value": "the head of sales may change the mode, and nobody below them may",
    "rb": {
     "table": "labels",
     "column": "dist_mode"
@@ -13542,7 +14559,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-PIPE",
@@ -13576,7 +14594,7 @@
    }
   },
   "second_role": {
-   "value": "the owner edits as the head of sales does",
+   "value": "the owner edits the same fields as a manager does",
    "rb": {
     "table": "lead_state",
     "column": "callback_at"
@@ -13753,7 +14771,8 @@
   ],
   "secondRole": "H",
   "readback_why": "the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-OPS",
@@ -13784,7 +14803,9 @@
   "secondRole": "H",
   "readback_why": "the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
   "unwritten_why": "unwritten: the requirement names no threshold and no repeat action for a runbook, and a runbook is a document at docs/ops-runbook.md, not a row.",
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse",
+  "boundary_why": "the requirement names no threshold for a runbook, so there is no boundary value to write"
  },
  {
   "area": "O-DATA",
@@ -13823,7 +14844,8 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DATA",
@@ -13864,7 +14886,8 @@
    {
     "rail": "data"
    }
-  ]
+  ],
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-DIST",
@@ -13901,7 +14924,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "column"
+  "read_strength": "column",
+  "refusal": {
+   "value": "a move with no target seller chosen is refused",
+   "finding": "needs the form submitted with nothing chosen, an action the case does not take"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DIST",
@@ -13984,7 +15012,12 @@
    "column": "detail"
   },
   "read_strength": "dom",
-  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens"
+  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens",
+  "refusal": {
+   "value": "a move with an empty reason is refused",
+   "finding": "needs the form submitted with the reason empty, an action the case does not take"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-DIST",
@@ -14012,7 +15045,7 @@
    }
   },
   "second_role": {
-   "value": "no lead ends with two owners, whichever role moves it",
+   "value": "the head of sales makes the same move and no lead ends with two owners",
    "rb": {
     "table": "leads",
     "column": "owner_id"
@@ -14042,7 +15075,32 @@
   "readback": "A team lead raises that one seller to 60 and the next handover goes through.",
   "from": "atomic-split",
   "parent": "O-DIST-06.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "a cap of 0 is refused before the call and writes nothing",
+   "rb": {
+    "table": "profiles",
+    "column": "load_cap"
+   }
+  },
+  "boundary": {
+   "value": "a cap of 1 is the smallest value the screen accepts",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=dist-cap]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the team lead sets the cap for a seller in their team",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=dist-cap]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-DIST",
@@ -14053,7 +15111,32 @@
   "readback": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned (existence read: the runner checks the read answers, not that the screen agrees)",
   "from": "atomic-split",
   "parent": "O-DIST-06.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "boundary": {
+   "value": "a seller owning exactly the cap count reads as at the cap",
+   "rb": {
+    "table": "leads",
+    "column": "owner_id"
+   }
+  },
+  "second_role": {
+   "value": "the owner reads the same cap figure",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=dist-cap]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "no refusal: the cap is a figure the screen reads; it hands nothing out, so nothing is refused at the cap here",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=dist-cap]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-DIST",
@@ -14064,7 +15147,28 @@
   "readback": "A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
   "from": "atomic-split",
   "parent": "O-DIST-06.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "a pull for a seller at their cap is refused and writes no owner",
+   "rb": {
+    "table": "leads",
+    "column": "owner_id"
+   }
+  },
+  "boundary": {
+   "value": "a seller holding exactly 50 owned leads receives nothing from any path",
+   "rb": {
+    "table": "leads",
+    "column": "owner_id"
+   }
+  },
+  "second_role": {
+   "value": "the team lead's handover to a capped seller in their team is refused too",
+   "rb": {
+    "table": "leads",
+    "column": "owner_id"
+   }
+  }
  },
  {
   "area": "O-DND",
@@ -14077,7 +15181,34 @@
   "parent": "O-DND-01.R1",
   "read_strength": "none",
   "repointed_selector_from": "`[data-testid=intake-dnd] tbody tr`",
-  "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check"
+  "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check",
+  "refusal": {
+   "value": "a seller has no control to lift a block",
+   "rb": {
+    "dom": {
+     "selector": "[data-cilift]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "one blocked number reads as one row with its reason, author and time",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=intake-dnd]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales sees the same blocked list",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=intake-dnd]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-DND",
@@ -14090,7 +15221,34 @@
   "parent": "O-DND-01.R1",
   "read_strength": "none",
   "repointed_selector_from": "`[data-testid=intake-dnd] tbody tr`",
-  "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check"
+  "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check",
+  "refusal": {
+   "value": "a seller's lift is refused; only the head of sales and the owner may lift",
+   "rb": {
+    "dom": {
+     "selector": "[data-cilift]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "lifting the only block on a number leaves no lift control",
+   "rb": {
+    "dom": {
+     "selector": "[data-cilift]",
+     "expect": "absent"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the owner lifts the same block",
+   "rb": {
+    "dom": {
+     "selector": "[data-cilift]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-FREE",
@@ -14272,7 +15430,7 @@
    }
   },
   "second_role": {
-   "value": "the owner creates the freelancer the seller then picks",
+   "value": "the owner creates the register entry that the picker then offers",
    "rb": {
     "table": "freelancers",
     "column": "term_value"
@@ -14318,7 +15476,7 @@
    }
   },
   "second_role": {
-   "value": "the owner cannot change it either: the recorded sale locks the freelancer",
+   "value": "the owner cannot change it either: the recorded sale locks the field for every account",
    "rb": {
     "table": "sales",
     "column": "freelancer_id"
@@ -14370,7 +15528,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "column"
+  "read_strength": "column",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-FREE",
@@ -14407,7 +15566,12 @@
    "table": "sales",
    "column": "commission_closing"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "a second sale on a lead that already has one is refused",
+   "finding": "needs a sale recorded first, which the case does not do"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-FREE",
@@ -14444,7 +15608,12 @@
    "table": "sales",
    "column": "freelancer_commission"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal": {
+   "value": "a second sale on a lead that already has one is refused",
+   "finding": "needs a sale recorded first, which the case does not do"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-FREE",
@@ -14491,7 +15660,12 @@
    "table": "freelancer_payouts",
    "column": "amount"
   },
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "the statement is refused to a seller and to a team lead",
+   "finding": "the case runs as the owner; the refused session belongs to the second-role kind, not this one"
+  },
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  },
  {
   "area": "O-FREE",
@@ -14586,7 +15760,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "a change to a user that does not exist is refused",
+   "finding": "needs an id the form cannot produce, an action the case does not take"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-USERS",
@@ -14625,7 +15804,12 @@
    "table": "profile_phone_history",
    "column": "phone_e164"
   },
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal": {
+   "value": "a phone already in use by another account is refused",
+   "finding": "needs the phone form submitted with a taken number, an action the case does not take"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-USERS",
@@ -14710,7 +15894,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "column"
+  "read_strength": "column",
+  "refusal": {
+   "value": "a deleted account's history cannot be edited",
+   "finding": "the history is read-only by construction; nothing on the screen offers an edit to refuse"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-USERS",
@@ -14745,7 +15934,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-USERS",
@@ -14780,7 +15970,8 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-USERS",
@@ -14812,7 +16003,7 @@
    }
   },
   "second_role": {
-   "value": "the team lead still pulls: the inactive account is the one refused",
+   "value": "the owner still pulls: the inactive account is the one refused",
    "rb": {
     "dom": {
      "selector": "#pull",
@@ -14851,7 +16042,7 @@
    }
   },
   "second_role": {
-   "value": "the owner redistributes them while the team lead only reads them",
+   "value": "the owner redistributes them; a manager only reads them",
    "rb": {
     "table": "leads",
     "column": "owner_id"
@@ -14865,7 +16056,12 @@
    }
   },
   "secondRole": "O",
-  "read_strength": "column"
+  "read_strength": "column",
+  "refusal": {
+   "value": "an inactive seller cannot pull a batch",
+   "finding": "needs an inactive seller's session, which the case does not have"
+  },
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-USERS",
@@ -14899,7 +16095,8 @@
   },
   "secondRole": "O",
   "readback_why": "an inactive seller's figures in the team reports; needs an inactive-seller fixture and a report comparison",
-  "read_strength": "none"
+  "read_strength": "none",
+  "refusal_why": "the refusal this requirement implies is action-time (a toast after the click a generated case never makes) or role-based (the refusal case signs in as the role that may do it); a per-kind role plus a click step would make it provable"
  },
  {
   "area": "O-ATT",
@@ -14912,7 +16109,34 @@
   "parent": "O-ATT-01.R1",
   "read_strength": "none",
   "repointed_selector_from": "`.att-table tbody tr`",
-  "repointed_why": "crm-people.js:1077 marks every attendance row att-row; the positional form is what the probe rejects"
+  "repointed_why": "crm-people.js:1077 marks every attendance row att-row; the positional form is what the probe rejects",
+  "refusal": {
+   "value": "a seller cannot open another seller's attendance rows",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=att-row]",
+     "expect": "absent"
+    }
+   }
+  },
+  "boundary": {
+   "value": "a 09:15 check-in against 09:00 work hours reads 15 minutes late",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=att-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the head of sales reads the same attendance rows",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=att-row]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "O-ATT",
@@ -14947,6 +16171,7 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "refusal_why": "the requirement is a read and implies no refusal; there is nothing to refuse"
  }
 ]

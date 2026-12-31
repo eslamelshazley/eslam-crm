@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:38:43.178Z",
+  "generated_at": "2026-12-31T17:25:39.235Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -26,8 +26,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2505,
     "cases_mapped": 2505,
-    "cases_runnable": 2106,
-    "cases_skipped_at_collection": 399,
+    "cases_runnable": 2239,
+    "cases_skipped_at_collection": 266,
     "orphan_cases": 0,
     "harness_cases": 0,
     "cases_for_unknown_requirement": 0,
@@ -776,7 +776,7 @@
           "file": "req/gen/a-auth.spec.ts",
           "name": "A-AUTH-06.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for A-AUTH-06.R1",
+          "skip": "the read back selector is not in the build: .rail button[data-stab=\"users\"]",
           "source": "generated"
         },
         {
@@ -788,9 +788,9 @@
         },
         {
           "file": "req/gen/a-auth.spec.ts",
-          "name": "A-AUTH-06.R1 · second-role · recorded gap",
+          "name": "A-AUTH-06.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for A-AUTH-06.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -2893,16 +2893,16 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-05.R1 · boundary · recorded gap",
+          "name": "A-UI-05.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for A-UI-05.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/a-ui.spec.ts",
           "name": "A-UI-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for A-UI-05.R1",
+          "skip": "the read back selector is not in the build: [data-box=\"meeting\"]:not([hidden])",
           "source": "generated"
         },
         {
@@ -2914,9 +2914,9 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-05.R1 · second-role · recorded gap",
+          "name": "A-UI-05.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for A-UI-05.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -3017,9 +3017,9 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-07.R1 · boundary · recorded gap",
+          "name": "A-UI-07.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for A-UI-07.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -3038,9 +3038,9 @@
         },
         {
           "file": "req/gen/a-ui.spec.ts",
-          "name": "A-UI-07.R1 · second-role · recorded gap",
+          "name": "A-UI-07.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for A-UI-07.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -4430,16 +4430,16 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-06.R3 · boundary · recorded gap",
+          "name": "S-PIPE-06.R3 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-06.R3",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-06.R3 · refusal · recorded gap",
+          "name": "S-PIPE-06.R3 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-PIPE-06.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -4451,9 +4451,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-06.R3 · second-role · recorded gap",
+          "name": "S-PIPE-06.R3 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-06.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5146,16 +5146,16 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R4 · boundary · recorded gap",
+          "name": "S-PIPE-14.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-14.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R4 · refusal · recorded gap",
+          "name": "S-PIPE-14.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-PIPE-14.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5167,9 +5167,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R4 · second-role · recorded gap",
+          "name": "S-PIPE-14.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-14.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5208,9 +5208,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R5 · boundary · recorded gap",
+          "name": "S-PIPE-14.R5 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-14.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5229,9 +5229,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R5 · second-role · recorded gap",
+          "name": "S-PIPE-14.R5 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-14.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5270,9 +5270,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R6 · boundary · recorded gap",
+          "name": "S-PIPE-14.R6 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-14.R6",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5291,9 +5291,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R6 · second-role · recorded gap",
+          "name": "S-PIPE-14.R6 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-14.R6",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5332,16 +5332,16 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R2 · boundary · recorded gap",
+          "name": "S-PIPE-14.R2 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-14.R2",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R2 · refusal · recorded gap",
+          "name": "S-PIPE-14.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-PIPE-14.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5353,9 +5353,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-14.R2 · second-role · recorded gap",
+          "name": "S-PIPE-14.R2 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-14.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5883,16 +5883,16 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-16.R5 · boundary · recorded gap",
+          "name": "S-PIPE-16.R5 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-16.R5",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-16.R5 · refusal · recorded gap",
+          "name": "S-PIPE-16.R5 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-PIPE-16.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5904,9 +5904,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-16.R5 · second-role · recorded gap",
+          "name": "S-PIPE-16.R5 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-16.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5945,9 +5945,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-16.R6 · boundary · recorded gap",
+          "name": "S-PIPE-16.R6 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-16.R6",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5966,9 +5966,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-16.R6 · second-role · recorded gap",
+          "name": "S-PIPE-16.R6 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-16.R6",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -6007,9 +6007,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-16.R7 · boundary · recorded gap",
+          "name": "S-PIPE-16.R7 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-PIPE-16.R7",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -6028,9 +6028,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-16.R7 · second-role · recorded gap",
+          "name": "S-PIPE-16.R7 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-PIPE-16.R7",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -9417,16 +9417,16 @@
         },
         {
           "file": "req/gen/s-lead.spec.ts",
-          "name": "S-LEAD-15.R4 · boundary · recorded gap",
+          "name": "S-LEAD-15.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-LEAD-15.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-lead.spec.ts",
-          "name": "S-LEAD-15.R4 · refusal · recorded gap",
+          "name": "S-LEAD-15.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-LEAD-15.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -9438,9 +9438,9 @@
         },
         {
           "file": "req/gen/s-lead.spec.ts",
-          "name": "S-LEAD-15.R4 · second-role · recorded gap",
+          "name": "S-LEAD-15.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-LEAD-15.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -9479,9 +9479,9 @@
         },
         {
           "file": "req/gen/s-lead.spec.ts",
-          "name": "S-LEAD-15.R5 · boundary · recorded gap",
+          "name": "S-LEAD-15.R5 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-LEAD-15.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -9500,9 +9500,9 @@
         },
         {
           "file": "req/gen/s-lead.spec.ts",
-          "name": "S-LEAD-15.R5 · second-role · recorded gap",
+          "name": "S-LEAD-15.R5 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-LEAD-15.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -9541,9 +9541,9 @@
         },
         {
           "file": "req/gen/s-lead.spec.ts",
-          "name": "S-LEAD-16.R1 · boundary · recorded gap",
+          "name": "S-LEAD-16.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-LEAD-16.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -9562,9 +9562,9 @@
         },
         {
           "file": "req/gen/s-lead.spec.ts",
-          "name": "S-LEAD-16.R1 · second-role · recorded gap",
+          "name": "S-LEAD-16.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-LEAD-16.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10361,16 +10361,16 @@
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R4 · boundary · recorded gap",
+          "name": "S-DEAL-02.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-DEAL-02.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R4 · refusal · recorded gap",
+          "name": "S-DEAL-02.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-DEAL-02.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10382,9 +10382,9 @@
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R4 · second-role · recorded gap",
+          "name": "S-DEAL-02.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-DEAL-02.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10437,16 +10437,16 @@
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R5 · boundary · recorded gap",
+          "name": "S-DEAL-02.R5 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-DEAL-02.R5",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R5 · refusal · recorded gap",
+          "name": "S-DEAL-02.R5 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-DEAL-02.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10458,9 +10458,9 @@
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R5 · second-role · recorded gap",
+          "name": "S-DEAL-02.R5 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-DEAL-02.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10499,16 +10499,16 @@
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R6 · boundary · recorded gap",
+          "name": "S-DEAL-02.R6 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-DEAL-02.R6",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R6 · refusal · recorded gap",
+          "name": "S-DEAL-02.R6 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-DEAL-02.R6",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -10520,9 +10520,9 @@
         },
         {
           "file": "req/gen/s-deal.spec.ts",
-          "name": "S-DEAL-02.R6 · second-role · recorded gap",
+          "name": "S-DEAL-02.R6 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-DEAL-02.R6",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -11746,9 +11746,9 @@
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
-          "name": "S-NOTIF-05.R3 · happy",
+          "name": "S-NOTIF-05.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": null,
+          "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
           "source": "generated"
         },
         {
@@ -11767,9 +11767,9 @@
         },
         {
           "file": "req/gen/s-notif.spec.ts",
-          "name": "S-NOTIF-05.R3 · read-back",
+          "name": "S-NOTIF-05.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": null,
+          "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
           "source": "generated"
         },
         {
@@ -11781,9 +11781,9 @@
         },
         {
           "file": "req/gen/s-notif.spec.ts",
-          "name": "S-NOTIF-05.R3 · idempotence",
+          "name": "S-NOTIF-05.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": null,
+          "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
           "source": "generated"
         },
         {
@@ -11884,16 +11884,16 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-01.R1 · boundary · recorded gap",
+          "name": "S-RESALE-01.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-01.R1 · refusal · recorded gap",
+          "name": "S-RESALE-01.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-RESALE-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -11905,9 +11905,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-01.R1 · second-role · recorded gap",
+          "name": "S-RESALE-01.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -11946,9 +11946,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-01.R2 · boundary · recorded gap",
+          "name": "S-RESALE-01.R2 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-01.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -11967,9 +11967,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-01.R2 · second-role · recorded gap",
+          "name": "S-RESALE-01.R2 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-01.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12008,16 +12008,16 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R4 · boundary · recorded gap",
+          "name": "S-RESALE-02.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-02.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R4 · refusal · recorded gap",
+          "name": "S-RESALE-02.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-RESALE-02.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12029,9 +12029,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R4 · second-role · recorded gap",
+          "name": "S-RESALE-02.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-02.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12070,16 +12070,16 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R5 · boundary · recorded gap",
+          "name": "S-RESALE-02.R5 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-02.R5",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R5 · refusal · recorded gap",
+          "name": "S-RESALE-02.R5 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-RESALE-02.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12091,9 +12091,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R5 · second-role · recorded gap",
+          "name": "S-RESALE-02.R5 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-02.R5",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12132,16 +12132,16 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R2 · boundary · recorded gap",
+          "name": "S-RESALE-02.R2 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-02.R2",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R2 · refusal · recorded gap",
+          "name": "S-RESALE-02.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-RESALE-02.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12153,9 +12153,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R2 · second-role · recorded gap",
+          "name": "S-RESALE-02.R2 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-02.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12194,9 +12194,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R3 · boundary · recorded gap",
+          "name": "S-RESALE-02.R3 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-02.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12215,9 +12215,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-02.R3 · second-role · recorded gap",
+          "name": "S-RESALE-02.R3 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-02.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12318,16 +12318,16 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-04.R1 · boundary · recorded gap",
+          "name": "S-RESALE-04.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-04.R1 · refusal · recorded gap",
+          "name": "S-RESALE-04.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-RESALE-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12339,9 +12339,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-04.R1 · second-role · recorded gap",
+          "name": "S-RESALE-04.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12380,16 +12380,16 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-05.R1 · boundary · recorded gap",
+          "name": "S-RESALE-05.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-05.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-05.R1 · refusal · recorded gap",
+          "name": "S-RESALE-05.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-RESALE-05.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12401,9 +12401,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-05.R1 · second-role · recorded gap",
+          "name": "S-RESALE-05.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-05.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12442,9 +12442,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-06.R1 · boundary · recorded gap",
+          "name": "S-RESALE-06.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-RESALE-06.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12463,9 +12463,9 @@
         },
         {
           "file": "req/gen/s-resale.spec.ts",
-          "name": "S-RESALE-06.R1 · second-role · recorded gap",
+          "name": "S-RESALE-06.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-RESALE-06.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12938,16 +12938,16 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-01.R3 · boundary · recorded gap",
+          "name": "S-BCAST-01.R3 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-BCAST-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-01.R3 · refusal · recorded gap",
+          "name": "S-BCAST-01.R3 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-BCAST-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -12959,9 +12959,9 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-01.R3 · second-role · recorded gap",
+          "name": "S-BCAST-01.R3 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-BCAST-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13007,16 +13007,16 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-01.R4 · boundary · recorded gap",
+          "name": "S-BCAST-01.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-BCAST-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-01.R4 · refusal · recorded gap",
+          "name": "S-BCAST-01.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-BCAST-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13028,9 +13028,9 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-01.R4 · second-role · recorded gap",
+          "name": "S-BCAST-01.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-BCAST-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13138,16 +13138,16 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-02.R1 · boundary · recorded gap",
+          "name": "S-BCAST-02.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-BCAST-02.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-02.R1 · refusal · recorded gap",
+          "name": "S-BCAST-02.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for S-BCAST-02.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13159,9 +13159,9 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-02.R1 · second-role · recorded gap",
+          "name": "S-BCAST-02.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-BCAST-02.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13200,9 +13200,9 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-03.R1 · boundary · recorded gap",
+          "name": "S-BCAST-03.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for S-BCAST-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13221,9 +13221,9 @@
         },
         {
           "file": "req/gen/s-bcast.spec.ts",
-          "name": "S-BCAST-03.R1 · second-role · recorded gap",
+          "name": "S-BCAST-03.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-BCAST-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13324,16 +13324,16 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R3 · boundary · recorded gap",
+          "name": "S-TOOLS-01.R3 · boundary",
           "kind": "boundary",
-          "skip": "the row names no read back for this kind",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R3 · refusal · recorded gap",
+          "name": "S-TOOLS-01.R3 · refusal",
           "kind": "refusal",
-          "skip": "the row names no read back for this kind",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13345,9 +13345,9 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R3 · second-role · recorded gap",
+          "name": "S-TOOLS-01.R3 · second-role",
           "kind": "second-role",
-          "skip": "the row names no read back for this kind",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13386,16 +13386,16 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R4 · boundary · recorded gap",
+          "name": "S-TOOLS-01.R4 · boundary",
           "kind": "boundary",
-          "skip": "the row names no read back for this kind",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R4 · refusal · recorded gap",
+          "name": "S-TOOLS-01.R4 · refusal",
           "kind": "refusal",
-          "skip": "the row names no read back for this kind",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13407,9 +13407,9 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R4 · second-role · recorded gap",
+          "name": "S-TOOLS-01.R4 · second-role",
           "kind": "second-role",
-          "skip": "the row names no read back for this kind",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14309,16 +14309,16 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-01.R1 · boundary · recorded gap",
+          "name": "O-PIPE-01.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-PIPE-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-01.R1 · refusal · recorded gap",
+          "name": "O-PIPE-01.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-PIPE-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14330,9 +14330,9 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-01.R1 · second-role · recorded gap",
+          "name": "O-PIPE-01.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-PIPE-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14371,16 +14371,16 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-02.R1 · boundary · recorded gap",
+          "name": "O-PIPE-02.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-PIPE-02.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-02.R1 · refusal · recorded gap",
+          "name": "O-PIPE-02.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-PIPE-02.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14392,9 +14392,9 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-02.R1 · second-role · recorded gap",
+          "name": "O-PIPE-02.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-PIPE-02.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14433,16 +14433,16 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-03.R1 · boundary · recorded gap",
+          "name": "O-PIPE-03.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-PIPE-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-03.R1 · refusal · recorded gap",
+          "name": "O-PIPE-03.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-PIPE-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14454,9 +14454,9 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-03.R1 · second-role · recorded gap",
+          "name": "O-PIPE-03.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-PIPE-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14495,16 +14495,16 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-04.R1 · boundary · recorded gap",
+          "name": "O-PIPE-04.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-PIPE-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-04.R1 · refusal · recorded gap",
+          "name": "O-PIPE-04.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-PIPE-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -14516,9 +14516,9 @@
         },
         {
           "file": "req/gen/o-pipe.spec.ts",
-          "name": "O-PIPE-04.R1 · second-role · recorded gap",
+          "name": "O-PIPE-04.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-PIPE-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15287,9 +15287,9 @@
         },
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-01.R1 · refusal · recorded gap",
+          "name": "O-OVER-01.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OVER-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15349,9 +15349,9 @@
         },
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-01.R2 · refusal · recorded gap",
+          "name": "O-OVER-01.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OVER-01.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15411,9 +15411,9 @@
         },
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-01.R3 · refusal · recorded gap",
+          "name": "O-OVER-01.R3 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OVER-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15473,9 +15473,9 @@
         },
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-01.R4 · refusal · recorded gap",
+          "name": "O-OVER-01.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OVER-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15535,9 +15535,9 @@
         },
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-03.R1 · refusal · recorded gap",
+          "name": "O-OVER-03.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OVER-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15762,9 +15762,9 @@
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
-          "name": "O-KPI-02.R2 · refusal · recorded gap",
+          "name": "O-KPI-02.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-KPI-02.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15824,9 +15824,9 @@
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
-          "name": "O-KPI-03.R1 · refusal · recorded gap",
+          "name": "O-KPI-03.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-KPI-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15886,9 +15886,9 @@
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
-          "name": "O-KPI-03.R2 · refusal · recorded gap",
+          "name": "O-KPI-03.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-KPI-03.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -16533,16 +16533,16 @@
         },
         {
           "file": "req/gen/o-audit.spec.ts",
-          "name": "O-AUDIT-04.R1 · boundary · recorded gap",
+          "name": "O-AUDIT-04.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-AUDIT-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
-          "name": "O-AUDIT-04.R1 · refusal · recorded gap",
+          "name": "O-AUDIT-04.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-AUDIT-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -16554,9 +16554,9 @@
         },
         {
           "file": "req/gen/o-audit.spec.ts",
-          "name": "O-AUDIT-04.R1 · second-role · recorded gap",
+          "name": "O-AUDIT-04.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-AUDIT-04.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -16776,7 +16776,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OPS-01.R2",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -16831,7 +16831,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OPS-01.R3",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -16884,16 +16884,16 @@
         },
         {
           "file": "req/gen/o-ops.spec.ts",
-          "name": "O-OPS-01.R4 · boundary · recorded gap",
+          "name": "O-OPS-01.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-OPS-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
-          "name": "O-OPS-01.R4 · refusal · recorded gap",
+          "name": "O-OPS-01.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OPS-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -16905,9 +16905,9 @@
         },
         {
           "file": "req/gen/o-ops.spec.ts",
-          "name": "O-OPS-01.R4 · second-role · recorded gap",
+          "name": "O-OPS-01.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-OPS-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17017,7 +17017,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OPS-02.R2",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -17070,16 +17070,16 @@
         },
         {
           "file": "req/gen/o-ops.spec.ts",
-          "name": "O-OPS-03.R1 · boundary · recorded gap",
+          "name": "O-OPS-03.R1 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-OPS-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
-          "name": "O-OPS-03.R1 · refusal · recorded gap",
+          "name": "O-OPS-03.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OPS-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17091,9 +17091,9 @@
         },
         {
           "file": "req/gen/o-ops.spec.ts",
-          "name": "O-OPS-03.R1 · second-role · recorded gap",
+          "name": "O-OPS-03.R1 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-OPS-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17148,7 +17148,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-OPS-04.R1",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -17642,9 +17642,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-01.R1 · refusal · recorded gap",
+          "name": "O-DATA-01.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DATA-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17704,9 +17704,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-01.R2 · refusal · recorded gap",
+          "name": "O-DATA-01.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DATA-01.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17821,9 +17821,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-02.R2 · refusal · recorded gap",
+          "name": "O-DATA-02.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DATA-02.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17883,9 +17883,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-03.R1 · refusal · recorded gap",
+          "name": "O-DATA-03.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DATA-03.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -18312,7 +18312,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DATA-05.R1",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -18560,7 +18560,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-IMPORT-02.R1",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -18746,7 +18746,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-IMPORT-03.R1",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -18994,7 +18994,7 @@
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-IMPORT-05.R1",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -19109,9 +19109,9 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-01.R1 · refusal · recorded gap",
+          "name": "O-DIST-01.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-01.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19235,7 +19235,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-02.R2",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -19297,7 +19297,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-03.R4",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -19421,7 +19421,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-03.R6",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -19605,9 +19605,9 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-05.R1 · refusal · recorded gap",
+          "name": "O-DIST-05.R1 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-05.R1",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19660,16 +19660,16 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R2 · boundary · recorded gap",
+          "name": "O-DIST-06.R2 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-DIST-06.R2",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R2 · refusal · recorded gap",
+          "name": "O-DIST-06.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-06.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19681,9 +19681,9 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R2 · second-role · recorded gap",
+          "name": "O-DIST-06.R2 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-DIST-06.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19722,16 +19722,16 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R3 · boundary · recorded gap",
+          "name": "O-DIST-06.R3 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-DIST-06.R3",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R3 · refusal · recorded gap",
+          "name": "O-DIST-06.R3 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-06.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19743,9 +19743,9 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R3 · second-role · recorded gap",
+          "name": "O-DIST-06.R3 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-DIST-06.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19784,16 +19784,16 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R4 · boundary · recorded gap",
+          "name": "O-DIST-06.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-DIST-06.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R4 · refusal · recorded gap",
+          "name": "O-DIST-06.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DIST-06.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19805,9 +19805,9 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R4 · second-role · recorded gap",
+          "name": "O-DIST-06.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-DIST-06.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19846,16 +19846,16 @@
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
-          "name": "O-DND-01.R3 · boundary · recorded gap",
+          "name": "O-DND-01.R3 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-DND-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
-          "name": "O-DND-01.R3 · refusal · recorded gap",
+          "name": "O-DND-01.R3 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DND-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19867,9 +19867,9 @@
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
-          "name": "O-DND-01.R3 · second-role · recorded gap",
+          "name": "O-DND-01.R3 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-DND-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19908,16 +19908,16 @@
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
-          "name": "O-DND-01.R4 · boundary · recorded gap",
+          "name": "O-DND-01.R4 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-DND-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
-          "name": "O-DND-01.R4 · refusal · recorded gap",
+          "name": "O-DND-01.R4 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DND-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19929,9 +19929,9 @@
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
-          "name": "O-DND-01.R4 · second-role · recorded gap",
+          "name": "O-DND-01.R4 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-DND-01.R4",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -20413,7 +20413,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-FREE-03.R3",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -20475,7 +20475,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-03.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-FREE-03.R4",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -20599,7 +20599,7 @@
           "file": "req/gen/o-free.spec.ts",
           "name": "O-FREE-05.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-FREE-05.R2",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -20909,7 +20909,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-02.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-USERS-02.R3",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -20971,7 +20971,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-02.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-USERS-02.R4",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -21157,7 +21157,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-03.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-USERS-03.R5",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -21219,7 +21219,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-03.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-USERS-03.R2",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -21467,7 +21467,7 @@
           "file": "req/gen/o-users.spec.ts",
           "name": "O-USERS-05.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-USERS-05.R3",
+          "skip": "the row names no read back for this kind",
           "source": "generated"
         },
         {
@@ -21582,16 +21582,16 @@
         },
         {
           "file": "req/gen/o-att.spec.ts",
-          "name": "O-ATT-01.R3 · boundary · recorded gap",
+          "name": "O-ATT-01.R3 · boundary",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-ATT-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-att.spec.ts",
-          "name": "O-ATT-01.R3 · refusal · recorded gap",
+          "name": "O-ATT-01.R3 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-ATT-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -21603,9 +21603,9 @@
         },
         {
           "file": "req/gen/o-att.spec.ts",
-          "name": "O-ATT-01.R3 · second-role · recorded gap",
+          "name": "O-ATT-01.R3 · second-role",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-ATT-01.R3",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -21713,9 +21713,9 @@
         },
         {
           "file": "req/gen/o-att.spec.ts",
-          "name": "O-ATT-01.R2 · refusal · recorded gap",
+          "name": "O-ATT-01.R2 · refusal",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-ATT-01.R2",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -22484,7 +22484,7 @@
       "file": "req/gen/a-auth.spec.ts",
       "name": "A-AUTH-06.R1 · refusal · recorded gap",
       "requirement": "A-AUTH-06.R1",
-      "skip": "the hook names no refusal path for A-AUTH-06.R1"
+      "skip": "the read back selector is not in the build: .rail button[data-stab=\"users\"]"
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -22494,9 +22494,9 @@
     },
     {
       "file": "req/gen/a-auth.spec.ts",
-      "name": "A-AUTH-06.R1 · second-role · recorded gap",
+      "name": "A-AUTH-06.R1 · second-role",
       "requirement": "A-AUTH-06.R1",
-      "skip": "the hook names no second role for A-AUTH-06.R1"
+      "skip": null
     },
     {
       "file": "req/gen/a-auth.spec.ts",
@@ -23484,15 +23484,15 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-05.R1 · boundary · recorded gap",
+      "name": "A-UI-05.R1 · boundary",
       "requirement": "A-UI-05.R1",
-      "skip": "the hook names no boundary value for A-UI-05.R1"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
       "name": "A-UI-05.R1 · refusal · recorded gap",
       "requirement": "A-UI-05.R1",
-      "skip": "the hook names no refusal path for A-UI-05.R1"
+      "skip": "the read back selector is not in the build: [data-box=\"meeting\"]:not([hidden])"
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23502,9 +23502,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-05.R1 · second-role · recorded gap",
+      "name": "A-UI-05.R1 · second-role",
       "requirement": "A-UI-05.R1",
-      "skip": "the hook names no second role for A-UI-05.R1"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23556,9 +23556,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-07.R1 · boundary · recorded gap",
+      "name": "A-UI-07.R1 · boundary",
       "requirement": "A-UI-07.R1",
-      "skip": "the hook names no boundary value for A-UI-07.R1"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23574,9 +23574,9 @@
     },
     {
       "file": "req/gen/a-ui.spec.ts",
-      "name": "A-UI-07.R1 · second-role · recorded gap",
+      "name": "A-UI-07.R1 · second-role",
       "requirement": "A-UI-07.R1",
-      "skip": "the hook names no second role for A-UI-07.R1"
+      "skip": null
     },
     {
       "file": "req/gen/a-ui.spec.ts",
@@ -23706,9 +23706,9 @@
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "name": "O-ATT-01.R2 · refusal · recorded gap",
+      "name": "O-ATT-01.R2 · refusal",
       "requirement": "O-ATT-01.R2",
-      "skip": "the hook names no refusal path for O-ATT-01.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -23916,15 +23916,15 @@
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "name": "O-ATT-01.R3 · boundary · recorded gap",
+      "name": "O-ATT-01.R3 · boundary",
       "requirement": "O-ATT-01.R3",
-      "skip": "the hook names no boundary value for O-ATT-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "name": "O-ATT-01.R3 · refusal · recorded gap",
+      "name": "O-ATT-01.R3 · refusal",
       "requirement": "O-ATT-01.R3",
-      "skip": "the hook names no refusal path for O-ATT-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -23934,9 +23934,9 @@
     },
     {
       "file": "req/gen/o-att.spec.ts",
-      "name": "O-ATT-01.R3 · second-role · recorded gap",
+      "name": "O-ATT-01.R3 · second-role",
       "requirement": "O-ATT-01.R3",
-      "skip": "the hook names no second role for O-ATT-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-att.spec.ts",
@@ -24096,15 +24096,15 @@
     },
     {
       "file": "req/gen/o-audit.spec.ts",
-      "name": "O-AUDIT-04.R1 · boundary · recorded gap",
+      "name": "O-AUDIT-04.R1 · boundary",
       "requirement": "O-AUDIT-04.R1",
-      "skip": "the hook names no boundary value for O-AUDIT-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-audit.spec.ts",
-      "name": "O-AUDIT-04.R1 · refusal · recorded gap",
+      "name": "O-AUDIT-04.R1 · refusal",
       "requirement": "O-AUDIT-04.R1",
-      "skip": "the hook names no refusal path for O-AUDIT-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-audit.spec.ts",
@@ -24114,9 +24114,9 @@
     },
     {
       "file": "req/gen/o-audit.spec.ts",
-      "name": "O-AUDIT-04.R1 · second-role · recorded gap",
+      "name": "O-AUDIT-04.R1 · second-role",
       "requirement": "O-AUDIT-04.R1",
-      "skip": "the hook names no second role for O-AUDIT-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-audit.spec.ts",
@@ -24246,9 +24246,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-01.R1 · refusal · recorded gap",
+      "name": "O-DATA-01.R1 · refusal",
       "requirement": "O-DATA-01.R1",
-      "skip": "the hook names no refusal path for O-DATA-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24282,9 +24282,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-01.R2 · refusal · recorded gap",
+      "name": "O-DATA-01.R2 · refusal",
       "requirement": "O-DATA-01.R2",
-      "skip": "the hook names no refusal path for O-DATA-01.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24354,9 +24354,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-02.R2 · refusal · recorded gap",
+      "name": "O-DATA-02.R2 · refusal",
       "requirement": "O-DATA-02.R2",
-      "skip": "the hook names no refusal path for O-DATA-02.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24390,9 +24390,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-03.R1 · refusal · recorded gap",
+      "name": "O-DATA-03.R1 · refusal",
       "requirement": "O-DATA-03.R1",
-      "skip": "the hook names no refusal path for O-DATA-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24572,7 +24572,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-05.R1 · refusal · recorded gap",
       "requirement": "O-DATA-05.R1",
-      "skip": "the hook names no refusal path for O-DATA-05.R1"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24714,9 +24714,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-01.R1 · refusal · recorded gap",
+      "name": "O-DIST-01.R1 · refusal",
       "requirement": "O-DIST-01.R1",
-      "skip": "the hook names no refusal path for O-DIST-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24788,7 +24788,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-02.R2 · refusal · recorded gap",
       "requirement": "O-DIST-02.R2",
-      "skip": "the hook names no refusal path for O-DIST-02.R2"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24858,9 +24858,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-05.R1 · refusal · recorded gap",
+      "name": "O-DIST-05.R1 · refusal",
       "requirement": "O-DIST-05.R1",
-      "skip": "the hook names no refusal path for O-DIST-05.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24896,7 +24896,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · refusal · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "the hook names no refusal path for O-DIST-03.R4"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24968,7 +24968,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · refusal · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "the hook names no refusal path for O-DIST-03.R6"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25032,15 +25032,15 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R2 · boundary · recorded gap",
+      "name": "O-DIST-06.R2 · boundary",
       "requirement": "O-DIST-06.R2",
-      "skip": "the hook names no boundary value for O-DIST-06.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R2 · refusal · recorded gap",
+      "name": "O-DIST-06.R2 · refusal",
       "requirement": "O-DIST-06.R2",
-      "skip": "the hook names no refusal path for O-DIST-06.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25050,9 +25050,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R2 · second-role · recorded gap",
+      "name": "O-DIST-06.R2 · second-role",
       "requirement": "O-DIST-06.R2",
-      "skip": "the hook names no second role for O-DIST-06.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25068,15 +25068,15 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R3 · boundary · recorded gap",
+      "name": "O-DIST-06.R3 · boundary",
       "requirement": "O-DIST-06.R3",
-      "skip": "the hook names no boundary value for O-DIST-06.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R3 · refusal · recorded gap",
+      "name": "O-DIST-06.R3 · refusal",
       "requirement": "O-DIST-06.R3",
-      "skip": "the hook names no refusal path for O-DIST-06.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25086,9 +25086,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R3 · second-role · recorded gap",
+      "name": "O-DIST-06.R3 · second-role",
       "requirement": "O-DIST-06.R3",
-      "skip": "the hook names no second role for O-DIST-06.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25104,15 +25104,15 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R4 · boundary · recorded gap",
+      "name": "O-DIST-06.R4 · boundary",
       "requirement": "O-DIST-06.R4",
-      "skip": "the hook names no boundary value for O-DIST-06.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R4 · refusal · recorded gap",
+      "name": "O-DIST-06.R4 · refusal",
       "requirement": "O-DIST-06.R4",
-      "skip": "the hook names no refusal path for O-DIST-06.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25122,9 +25122,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R4 · second-role · recorded gap",
+      "name": "O-DIST-06.R4 · second-role",
       "requirement": "O-DIST-06.R4",
-      "skip": "the hook names no second role for O-DIST-06.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25176,15 +25176,15 @@
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
-      "name": "O-DND-01.R3 · boundary · recorded gap",
+      "name": "O-DND-01.R3 · boundary",
       "requirement": "O-DND-01.R3",
-      "skip": "the hook names no boundary value for O-DND-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
-      "name": "O-DND-01.R3 · refusal · recorded gap",
+      "name": "O-DND-01.R3 · refusal",
       "requirement": "O-DND-01.R3",
-      "skip": "the hook names no refusal path for O-DND-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
@@ -25194,9 +25194,9 @@
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
-      "name": "O-DND-01.R3 · second-role · recorded gap",
+      "name": "O-DND-01.R3 · second-role",
       "requirement": "O-DND-01.R3",
-      "skip": "the hook names no second role for O-DND-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
@@ -25212,15 +25212,15 @@
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
-      "name": "O-DND-01.R4 · boundary · recorded gap",
+      "name": "O-DND-01.R4 · boundary",
       "requirement": "O-DND-01.R4",
-      "skip": "the hook names no boundary value for O-DND-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
-      "name": "O-DND-01.R4 · refusal · recorded gap",
+      "name": "O-DND-01.R4 · refusal",
       "requirement": "O-DND-01.R4",
-      "skip": "the hook names no refusal path for O-DND-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
@@ -25230,9 +25230,9 @@
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
-      "name": "O-DND-01.R4 · second-role · recorded gap",
+      "name": "O-DND-01.R4 · second-role",
       "requirement": "O-DND-01.R4",
-      "skip": "the hook names no second role for O-DND-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
@@ -25544,7 +25544,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R3 · refusal · recorded gap",
       "requirement": "O-FREE-03.R3",
-      "skip": "the hook names no refusal path for O-FREE-03.R3"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25580,7 +25580,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-03.R4 · refusal · recorded gap",
       "requirement": "O-FREE-03.R4",
-      "skip": "the hook names no refusal path for O-FREE-03.R4"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25616,7 +25616,7 @@
       "file": "req/gen/o-free.spec.ts",
       "name": "O-FREE-05.R2 · refusal · recorded gap",
       "requirement": "O-FREE-05.R2",
-      "skip": "the hook names no refusal path for O-FREE-05.R2"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -25760,7 +25760,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-02.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-02.R1",
-      "skip": "the hook names no refusal path for O-IMPORT-02.R1"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -25868,7 +25868,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "the hook names no refusal path for O-IMPORT-03.R1"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -26012,7 +26012,7 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "the hook names no refusal path for O-IMPORT-05.R1"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -26190,9 +26190,9 @@
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
-      "name": "O-KPI-02.R2 · refusal · recorded gap",
+      "name": "O-KPI-02.R2 · refusal",
       "requirement": "O-KPI-02.R2",
-      "skip": "the hook names no refusal path for O-KPI-02.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26226,9 +26226,9 @@
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
-      "name": "O-KPI-03.R1 · refusal · recorded gap",
+      "name": "O-KPI-03.R1 · refusal",
       "requirement": "O-KPI-03.R1",
-      "skip": "the hook names no refusal path for O-KPI-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26262,9 +26262,9 @@
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
-      "name": "O-KPI-03.R2 · refusal · recorded gap",
+      "name": "O-KPI-03.R2 · refusal",
       "requirement": "O-KPI-03.R2",
-      "skip": "the hook names no refusal path for O-KPI-03.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26480,7 +26480,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R2 · refusal · recorded gap",
       "requirement": "O-OPS-01.R2",
-      "skip": "the hook names no refusal path for O-OPS-01.R2"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26516,7 +26516,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R3 · refusal · recorded gap",
       "requirement": "O-OPS-01.R3",
-      "skip": "the hook names no refusal path for O-OPS-01.R3"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26544,15 +26544,15 @@
     },
     {
       "file": "req/gen/o-ops.spec.ts",
-      "name": "O-OPS-01.R4 · boundary · recorded gap",
+      "name": "O-OPS-01.R4 · boundary",
       "requirement": "O-OPS-01.R4",
-      "skip": "the hook names no boundary value for O-OPS-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-ops.spec.ts",
-      "name": "O-OPS-01.R4 · refusal · recorded gap",
+      "name": "O-OPS-01.R4 · refusal",
       "requirement": "O-OPS-01.R4",
-      "skip": "the hook names no refusal path for O-OPS-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26562,9 +26562,9 @@
     },
     {
       "file": "req/gen/o-ops.spec.ts",
-      "name": "O-OPS-01.R4 · second-role · recorded gap",
+      "name": "O-OPS-01.R4 · second-role",
       "requirement": "O-OPS-01.R4",
-      "skip": "the hook names no second role for O-OPS-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26624,7 +26624,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · refusal · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "the hook names no refusal path for O-OPS-02.R2"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26652,15 +26652,15 @@
     },
     {
       "file": "req/gen/o-ops.spec.ts",
-      "name": "O-OPS-03.R1 · boundary · recorded gap",
+      "name": "O-OPS-03.R1 · boundary",
       "requirement": "O-OPS-03.R1",
-      "skip": "the hook names no boundary value for O-OPS-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-ops.spec.ts",
-      "name": "O-OPS-03.R1 · refusal · recorded gap",
+      "name": "O-OPS-03.R1 · refusal",
       "requirement": "O-OPS-03.R1",
-      "skip": "the hook names no refusal path for O-OPS-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26670,9 +26670,9 @@
     },
     {
       "file": "req/gen/o-ops.spec.ts",
-      "name": "O-OPS-03.R1 · second-role · recorded gap",
+      "name": "O-OPS-03.R1 · second-role",
       "requirement": "O-OPS-03.R1",
-      "skip": "the hook names no second role for O-OPS-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26696,7 +26696,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · refusal · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "the hook names no refusal path for O-OPS-04.R1"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26874,9 +26874,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-01.R1 · refusal · recorded gap",
+      "name": "O-OVER-01.R1 · refusal",
       "requirement": "O-OVER-01.R1",
-      "skip": "the hook names no refusal path for O-OVER-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26910,9 +26910,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-01.R2 · refusal · recorded gap",
+      "name": "O-OVER-01.R2 · refusal",
       "requirement": "O-OVER-01.R2",
-      "skip": "the hook names no refusal path for O-OVER-01.R2"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26946,9 +26946,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-01.R3 · refusal · recorded gap",
+      "name": "O-OVER-01.R3 · refusal",
       "requirement": "O-OVER-01.R3",
-      "skip": "the hook names no refusal path for O-OVER-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26982,9 +26982,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-01.R4 · refusal · recorded gap",
+      "name": "O-OVER-01.R4 · refusal",
       "requirement": "O-OVER-01.R4",
-      "skip": "the hook names no refusal path for O-OVER-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -27018,9 +27018,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-03.R1 · refusal · recorded gap",
+      "name": "O-OVER-03.R1 · refusal",
       "requirement": "O-OVER-03.R1",
-      "skip": "the hook names no refusal path for O-OVER-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -27228,15 +27228,15 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-01.R1 · boundary · recorded gap",
+      "name": "O-PIPE-01.R1 · boundary",
       "requirement": "O-PIPE-01.R1",
-      "skip": "the hook names no boundary value for O-PIPE-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-01.R1 · refusal · recorded gap",
+      "name": "O-PIPE-01.R1 · refusal",
       "requirement": "O-PIPE-01.R1",
-      "skip": "the hook names no refusal path for O-PIPE-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27246,9 +27246,9 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-01.R1 · second-role · recorded gap",
+      "name": "O-PIPE-01.R1 · second-role",
       "requirement": "O-PIPE-01.R1",
-      "skip": "the hook names no second role for O-PIPE-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27264,15 +27264,15 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-02.R1 · boundary · recorded gap",
+      "name": "O-PIPE-02.R1 · boundary",
       "requirement": "O-PIPE-02.R1",
-      "skip": "the hook names no boundary value for O-PIPE-02.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-02.R1 · refusal · recorded gap",
+      "name": "O-PIPE-02.R1 · refusal",
       "requirement": "O-PIPE-02.R1",
-      "skip": "the hook names no refusal path for O-PIPE-02.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27282,9 +27282,9 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-02.R1 · second-role · recorded gap",
+      "name": "O-PIPE-02.R1 · second-role",
       "requirement": "O-PIPE-02.R1",
-      "skip": "the hook names no second role for O-PIPE-02.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27300,15 +27300,15 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-03.R1 · boundary · recorded gap",
+      "name": "O-PIPE-03.R1 · boundary",
       "requirement": "O-PIPE-03.R1",
-      "skip": "the hook names no boundary value for O-PIPE-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-03.R1 · refusal · recorded gap",
+      "name": "O-PIPE-03.R1 · refusal",
       "requirement": "O-PIPE-03.R1",
-      "skip": "the hook names no refusal path for O-PIPE-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27318,9 +27318,9 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-03.R1 · second-role · recorded gap",
+      "name": "O-PIPE-03.R1 · second-role",
       "requirement": "O-PIPE-03.R1",
-      "skip": "the hook names no second role for O-PIPE-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27336,15 +27336,15 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-04.R1 · boundary · recorded gap",
+      "name": "O-PIPE-04.R1 · boundary",
       "requirement": "O-PIPE-04.R1",
-      "skip": "the hook names no boundary value for O-PIPE-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-04.R1 · refusal · recorded gap",
+      "name": "O-PIPE-04.R1 · refusal",
       "requirement": "O-PIPE-04.R1",
-      "skip": "the hook names no refusal path for O-PIPE-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27354,9 +27354,9 @@
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
-      "name": "O-PIPE-04.R1 · second-role · recorded gap",
+      "name": "O-PIPE-04.R1 · second-role",
       "requirement": "O-PIPE-04.R1",
-      "skip": "the hook names no second role for O-PIPE-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/o-pipe.spec.ts",
@@ -27920,7 +27920,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-03.R2 · refusal · recorded gap",
       "requirement": "O-USERS-03.R2",
-      "skip": "the hook names no refusal path for O-USERS-03.R2"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -27956,7 +27956,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-02.R3 · refusal · recorded gap",
       "requirement": "O-USERS-02.R3",
-      "skip": "the hook names no refusal path for O-USERS-02.R3"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -27992,7 +27992,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-02.R4 · refusal · recorded gap",
       "requirement": "O-USERS-02.R4",
-      "skip": "the hook names no refusal path for O-USERS-02.R4"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -28064,7 +28064,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-03.R5 · refusal · recorded gap",
       "requirement": "O-USERS-03.R5",
-      "skip": "the hook names no refusal path for O-USERS-03.R5"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -28208,7 +28208,7 @@
       "file": "req/gen/o-users.spec.ts",
       "name": "O-USERS-05.R3 · refusal · recorded gap",
       "requirement": "O-USERS-05.R3",
-      "skip": "the hook names no refusal path for O-USERS-05.R3"
+      "skip": "the row names no read back for this kind"
     },
     {
       "file": "req/gen/o-users.spec.ts",
@@ -28308,15 +28308,15 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-02.R1 · boundary · recorded gap",
+      "name": "S-BCAST-02.R1 · boundary",
       "requirement": "S-BCAST-02.R1",
-      "skip": "the hook names no boundary value for S-BCAST-02.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-02.R1 · refusal · recorded gap",
+      "name": "S-BCAST-02.R1 · refusal",
       "requirement": "S-BCAST-02.R1",
-      "skip": "the hook names no refusal path for S-BCAST-02.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28326,9 +28326,9 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-02.R1 · second-role · recorded gap",
+      "name": "S-BCAST-02.R1 · second-role",
       "requirement": "S-BCAST-02.R1",
-      "skip": "the hook names no second role for S-BCAST-02.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28344,9 +28344,9 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-03.R1 · boundary · recorded gap",
+      "name": "S-BCAST-03.R1 · boundary",
       "requirement": "S-BCAST-03.R1",
-      "skip": "the hook names no boundary value for S-BCAST-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28362,9 +28362,9 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-03.R1 · second-role · recorded gap",
+      "name": "S-BCAST-03.R1 · second-role",
       "requirement": "S-BCAST-03.R1",
-      "skip": "the hook names no second role for S-BCAST-03.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28380,15 +28380,15 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-01.R3 · boundary · recorded gap",
+      "name": "S-BCAST-01.R3 · boundary",
       "requirement": "S-BCAST-01.R3",
-      "skip": "the hook names no boundary value for S-BCAST-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-01.R3 · refusal · recorded gap",
+      "name": "S-BCAST-01.R3 · refusal",
       "requirement": "S-BCAST-01.R3",
-      "skip": "the hook names no refusal path for S-BCAST-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28398,9 +28398,9 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-01.R3 · second-role · recorded gap",
+      "name": "S-BCAST-01.R3 · second-role",
       "requirement": "S-BCAST-01.R3",
-      "skip": "the hook names no second role for S-BCAST-01.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28416,15 +28416,15 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-01.R4 · boundary · recorded gap",
+      "name": "S-BCAST-01.R4 · boundary",
       "requirement": "S-BCAST-01.R4",
-      "skip": "the hook names no boundary value for S-BCAST-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-01.R4 · refusal · recorded gap",
+      "name": "S-BCAST-01.R4 · refusal",
       "requirement": "S-BCAST-01.R4",
-      "skip": "the hook names no refusal path for S-BCAST-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28434,9 +28434,9 @@
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
-      "name": "S-BCAST-01.R4 · second-role · recorded gap",
+      "name": "S-BCAST-01.R4 · second-role",
       "requirement": "S-BCAST-01.R4",
-      "skip": "the hook names no second role for S-BCAST-01.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-bcast.spec.ts",
@@ -28848,15 +28848,15 @@
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R4 · boundary · recorded gap",
+      "name": "S-DEAL-02.R4 · boundary",
       "requirement": "S-DEAL-02.R4",
-      "skip": "the hook names no boundary value for S-DEAL-02.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R4 · refusal · recorded gap",
+      "name": "S-DEAL-02.R4 · refusal",
       "requirement": "S-DEAL-02.R4",
-      "skip": "the hook names no refusal path for S-DEAL-02.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
@@ -28866,9 +28866,9 @@
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R4 · second-role · recorded gap",
+      "name": "S-DEAL-02.R4 · second-role",
       "requirement": "S-DEAL-02.R4",
-      "skip": "the hook names no second role for S-DEAL-02.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
@@ -28884,15 +28884,15 @@
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R5 · boundary · recorded gap",
+      "name": "S-DEAL-02.R5 · boundary",
       "requirement": "S-DEAL-02.R5",
-      "skip": "the hook names no boundary value for S-DEAL-02.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R5 · refusal · recorded gap",
+      "name": "S-DEAL-02.R5 · refusal",
       "requirement": "S-DEAL-02.R5",
-      "skip": "the hook names no refusal path for S-DEAL-02.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
@@ -28902,9 +28902,9 @@
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R5 · second-role · recorded gap",
+      "name": "S-DEAL-02.R5 · second-role",
       "requirement": "S-DEAL-02.R5",
-      "skip": "the hook names no second role for S-DEAL-02.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
@@ -28920,15 +28920,15 @@
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R6 · boundary · recorded gap",
+      "name": "S-DEAL-02.R6 · boundary",
       "requirement": "S-DEAL-02.R6",
-      "skip": "the hook names no boundary value for S-DEAL-02.R6"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R6 · refusal · recorded gap",
+      "name": "S-DEAL-02.R6 · refusal",
       "requirement": "S-DEAL-02.R6",
-      "skip": "the hook names no refusal path for S-DEAL-02.R6"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
@@ -28938,9 +28938,9 @@
     },
     {
       "file": "req/gen/s-deal.spec.ts",
-      "name": "S-DEAL-02.R6 · second-role · recorded gap",
+      "name": "S-DEAL-02.R6 · second-role",
       "requirement": "S-DEAL-02.R6",
-      "skip": "the hook names no second role for S-DEAL-02.R6"
+      "skip": null
     },
     {
       "file": "req/gen/s-deal.spec.ts",
@@ -30180,9 +30180,9 @@
     },
     {
       "file": "req/gen/s-lead.spec.ts",
-      "name": "S-LEAD-16.R1 · boundary · recorded gap",
+      "name": "S-LEAD-16.R1 · boundary",
       "requirement": "S-LEAD-16.R1",
-      "skip": "the hook names no boundary value for S-LEAD-16.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-lead.spec.ts",
@@ -30198,9 +30198,9 @@
     },
     {
       "file": "req/gen/s-lead.spec.ts",
-      "name": "S-LEAD-16.R1 · second-role · recorded gap",
+      "name": "S-LEAD-16.R1 · second-role",
       "requirement": "S-LEAD-16.R1",
-      "skip": "the hook names no second role for S-LEAD-16.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-lead.spec.ts",
@@ -30756,15 +30756,15 @@
     },
     {
       "file": "req/gen/s-lead.spec.ts",
-      "name": "S-LEAD-15.R4 · boundary · recorded gap",
+      "name": "S-LEAD-15.R4 · boundary",
       "requirement": "S-LEAD-15.R4",
-      "skip": "the hook names no boundary value for S-LEAD-15.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-lead.spec.ts",
-      "name": "S-LEAD-15.R4 · refusal · recorded gap",
+      "name": "S-LEAD-15.R4 · refusal",
       "requirement": "S-LEAD-15.R4",
-      "skip": "the hook names no refusal path for S-LEAD-15.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-lead.spec.ts",
@@ -30774,9 +30774,9 @@
     },
     {
       "file": "req/gen/s-lead.spec.ts",
-      "name": "S-LEAD-15.R4 · second-role · recorded gap",
+      "name": "S-LEAD-15.R4 · second-role",
       "requirement": "S-LEAD-15.R4",
-      "skip": "the hook names no second role for S-LEAD-15.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-lead.spec.ts",
@@ -30792,9 +30792,9 @@
     },
     {
       "file": "req/gen/s-lead.spec.ts",
-      "name": "S-LEAD-15.R5 · boundary · recorded gap",
+      "name": "S-LEAD-15.R5 · boundary",
       "requirement": "S-LEAD-15.R5",
-      "skip": "the hook names no boundary value for S-LEAD-15.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-lead.spec.ts",
@@ -30810,9 +30810,9 @@
     },
     {
       "file": "req/gen/s-lead.spec.ts",
-      "name": "S-LEAD-15.R5 · second-role · recorded gap",
+      "name": "S-LEAD-15.R5 · second-role",
       "requirement": "S-LEAD-15.R5",
-      "skip": "the hook names no second role for S-LEAD-15.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-lead.spec.ts",
@@ -31290,9 +31290,9 @@
     },
     {
       "file": "req/gen/s-notif.spec.ts",
-      "name": "S-NOTIF-05.R3 · happy",
+      "name": "S-NOTIF-05.R3 · happy · recorded gap",
       "requirement": "S-NOTIF-05.R3",
-      "skip": null
+      "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)"
     },
     {
       "file": "req/gen/s-notif.spec.ts",
@@ -31308,9 +31308,9 @@
     },
     {
       "file": "req/gen/s-notif.spec.ts",
-      "name": "S-NOTIF-05.R3 · read-back",
+      "name": "S-NOTIF-05.R3 · read-back · recorded gap",
       "requirement": "S-NOTIF-05.R3",
-      "skip": null
+      "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)"
     },
     {
       "file": "req/gen/s-notif.spec.ts",
@@ -31320,9 +31320,9 @@
     },
     {
       "file": "req/gen/s-notif.spec.ts",
-      "name": "S-NOTIF-05.R3 · idempotence",
+      "name": "S-NOTIF-05.R3 · idempotence · recorded gap",
       "requirement": "S-NOTIF-05.R3",
-      "skip": null
+      "skip": "recorded as a finding, not a gap to fill: the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)"
     },
     {
       "file": "req/gen/s-notif.spec.ts",
@@ -31836,15 +31836,15 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-06.R3 · boundary · recorded gap",
+      "name": "S-PIPE-06.R3 · boundary",
       "requirement": "S-PIPE-06.R3",
-      "skip": "the hook names no boundary value for S-PIPE-06.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-06.R3 · refusal · recorded gap",
+      "name": "S-PIPE-06.R3 · refusal",
       "requirement": "S-PIPE-06.R3",
-      "skip": "the hook names no refusal path for S-PIPE-06.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -31854,9 +31854,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-06.R3 · second-role · recorded gap",
+      "name": "S-PIPE-06.R3 · second-role",
       "requirement": "S-PIPE-06.R3",
-      "skip": "the hook names no second role for S-PIPE-06.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32196,15 +32196,15 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R2 · boundary · recorded gap",
+      "name": "S-PIPE-14.R2 · boundary",
       "requirement": "S-PIPE-14.R2",
-      "skip": "the hook names no boundary value for S-PIPE-14.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R2 · refusal · recorded gap",
+      "name": "S-PIPE-14.R2 · refusal",
       "requirement": "S-PIPE-14.R2",
-      "skip": "the hook names no refusal path for S-PIPE-14.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32214,9 +32214,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R2 · second-role · recorded gap",
+      "name": "S-PIPE-14.R2 · second-role",
       "requirement": "S-PIPE-14.R2",
-      "skip": "the hook names no second role for S-PIPE-14.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32880,15 +32880,15 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R4 · boundary · recorded gap",
+      "name": "S-PIPE-14.R4 · boundary",
       "requirement": "S-PIPE-14.R4",
-      "skip": "the hook names no boundary value for S-PIPE-14.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R4 · refusal · recorded gap",
+      "name": "S-PIPE-14.R4 · refusal",
       "requirement": "S-PIPE-14.R4",
-      "skip": "the hook names no refusal path for S-PIPE-14.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32898,9 +32898,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R4 · second-role · recorded gap",
+      "name": "S-PIPE-14.R4 · second-role",
       "requirement": "S-PIPE-14.R4",
-      "skip": "the hook names no second role for S-PIPE-14.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32916,9 +32916,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R5 · boundary · recorded gap",
+      "name": "S-PIPE-14.R5 · boundary",
       "requirement": "S-PIPE-14.R5",
-      "skip": "the hook names no boundary value for S-PIPE-14.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32934,9 +32934,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R5 · second-role · recorded gap",
+      "name": "S-PIPE-14.R5 · second-role",
       "requirement": "S-PIPE-14.R5",
-      "skip": "the hook names no second role for S-PIPE-14.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32952,9 +32952,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R6 · boundary · recorded gap",
+      "name": "S-PIPE-14.R6 · boundary",
       "requirement": "S-PIPE-14.R6",
-      "skip": "the hook names no boundary value for S-PIPE-14.R6"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32970,9 +32970,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-14.R6 · second-role · recorded gap",
+      "name": "S-PIPE-14.R6 · second-role",
       "requirement": "S-PIPE-14.R6",
-      "skip": "the hook names no second role for S-PIPE-14.R6"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -33204,15 +33204,15 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-16.R5 · boundary · recorded gap",
+      "name": "S-PIPE-16.R5 · boundary",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the hook names no boundary value for S-PIPE-16.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-16.R5 · refusal · recorded gap",
+      "name": "S-PIPE-16.R5 · refusal",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the hook names no refusal path for S-PIPE-16.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -33222,9 +33222,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-16.R5 · second-role · recorded gap",
+      "name": "S-PIPE-16.R5 · second-role",
       "requirement": "S-PIPE-16.R5",
-      "skip": "the hook names no second role for S-PIPE-16.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -33240,9 +33240,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-16.R6 · boundary · recorded gap",
+      "name": "S-PIPE-16.R6 · boundary",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the hook names no boundary value for S-PIPE-16.R6"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -33258,9 +33258,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-16.R6 · second-role · recorded gap",
+      "name": "S-PIPE-16.R6 · second-role",
       "requirement": "S-PIPE-16.R6",
-      "skip": "the hook names no second role for S-PIPE-16.R6"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -33276,9 +33276,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-16.R7 · boundary · recorded gap",
+      "name": "S-PIPE-16.R7 · boundary",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the hook names no boundary value for S-PIPE-16.R7"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -33294,9 +33294,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-16.R7 · second-role · recorded gap",
+      "name": "S-PIPE-16.R7 · second-role",
       "requirement": "S-PIPE-16.R7",
-      "skip": "the hook names no second role for S-PIPE-16.R7"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -34176,15 +34176,15 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-01.R1 · boundary · recorded gap",
+      "name": "S-RESALE-01.R1 · boundary",
       "requirement": "S-RESALE-01.R1",
-      "skip": "the hook names no boundary value for S-RESALE-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-01.R1 · refusal · recorded gap",
+      "name": "S-RESALE-01.R1 · refusal",
       "requirement": "S-RESALE-01.R1",
-      "skip": "the hook names no refusal path for S-RESALE-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34194,9 +34194,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-01.R1 · second-role · recorded gap",
+      "name": "S-RESALE-01.R1 · second-role",
       "requirement": "S-RESALE-01.R1",
-      "skip": "the hook names no second role for S-RESALE-01.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34212,9 +34212,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-01.R2 · boundary · recorded gap",
+      "name": "S-RESALE-01.R2 · boundary",
       "requirement": "S-RESALE-01.R2",
-      "skip": "the hook names no boundary value for S-RESALE-01.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34230,9 +34230,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-01.R2 · second-role · recorded gap",
+      "name": "S-RESALE-01.R2 · second-role",
       "requirement": "S-RESALE-01.R2",
-      "skip": "the hook names no second role for S-RESALE-01.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34248,15 +34248,15 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R2 · boundary · recorded gap",
+      "name": "S-RESALE-02.R2 · boundary",
       "requirement": "S-RESALE-02.R2",
-      "skip": "the hook names no boundary value for S-RESALE-02.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R2 · refusal · recorded gap",
+      "name": "S-RESALE-02.R2 · refusal",
       "requirement": "S-RESALE-02.R2",
-      "skip": "the hook names no refusal path for S-RESALE-02.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34266,9 +34266,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R2 · second-role · recorded gap",
+      "name": "S-RESALE-02.R2 · second-role",
       "requirement": "S-RESALE-02.R2",
-      "skip": "the hook names no second role for S-RESALE-02.R2"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34284,9 +34284,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R3 · boundary · recorded gap",
+      "name": "S-RESALE-02.R3 · boundary",
       "requirement": "S-RESALE-02.R3",
-      "skip": "the hook names no boundary value for S-RESALE-02.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34302,9 +34302,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R3 · second-role · recorded gap",
+      "name": "S-RESALE-02.R3 · second-role",
       "requirement": "S-RESALE-02.R3",
-      "skip": "the hook names no second role for S-RESALE-02.R3"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34356,15 +34356,15 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-04.R1 · boundary · recorded gap",
+      "name": "S-RESALE-04.R1 · boundary",
       "requirement": "S-RESALE-04.R1",
-      "skip": "the hook names no boundary value for S-RESALE-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-04.R1 · refusal · recorded gap",
+      "name": "S-RESALE-04.R1 · refusal",
       "requirement": "S-RESALE-04.R1",
-      "skip": "the hook names no refusal path for S-RESALE-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34374,9 +34374,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-04.R1 · second-role · recorded gap",
+      "name": "S-RESALE-04.R1 · second-role",
       "requirement": "S-RESALE-04.R1",
-      "skip": "the hook names no second role for S-RESALE-04.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34392,15 +34392,15 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-05.R1 · boundary · recorded gap",
+      "name": "S-RESALE-05.R1 · boundary",
       "requirement": "S-RESALE-05.R1",
-      "skip": "the hook names no boundary value for S-RESALE-05.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-05.R1 · refusal · recorded gap",
+      "name": "S-RESALE-05.R1 · refusal",
       "requirement": "S-RESALE-05.R1",
-      "skip": "the hook names no refusal path for S-RESALE-05.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34410,9 +34410,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-05.R1 · second-role · recorded gap",
+      "name": "S-RESALE-05.R1 · second-role",
       "requirement": "S-RESALE-05.R1",
-      "skip": "the hook names no second role for S-RESALE-05.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34428,9 +34428,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-06.R1 · boundary · recorded gap",
+      "name": "S-RESALE-06.R1 · boundary",
       "requirement": "S-RESALE-06.R1",
-      "skip": "the hook names no boundary value for S-RESALE-06.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34446,9 +34446,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-06.R1 · second-role · recorded gap",
+      "name": "S-RESALE-06.R1 · second-role",
       "requirement": "S-RESALE-06.R1",
-      "skip": "the hook names no second role for S-RESALE-06.R1"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34464,15 +34464,15 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R4 · boundary · recorded gap",
+      "name": "S-RESALE-02.R4 · boundary",
       "requirement": "S-RESALE-02.R4",
-      "skip": "the hook names no boundary value for S-RESALE-02.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R4 · refusal · recorded gap",
+      "name": "S-RESALE-02.R4 · refusal",
       "requirement": "S-RESALE-02.R4",
-      "skip": "the hook names no refusal path for S-RESALE-02.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34482,9 +34482,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R4 · second-role · recorded gap",
+      "name": "S-RESALE-02.R4 · second-role",
       "requirement": "S-RESALE-02.R4",
-      "skip": "the hook names no second role for S-RESALE-02.R4"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34500,15 +34500,15 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R5 · boundary · recorded gap",
+      "name": "S-RESALE-02.R5 · boundary",
       "requirement": "S-RESALE-02.R5",
-      "skip": "the hook names no boundary value for S-RESALE-02.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R5 · refusal · recorded gap",
+      "name": "S-RESALE-02.R5 · refusal",
       "requirement": "S-RESALE-02.R5",
-      "skip": "the hook names no refusal path for S-RESALE-02.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34518,9 +34518,9 @@
     },
     {
       "file": "req/gen/s-resale.spec.ts",
-      "name": "S-RESALE-02.R5 · second-role · recorded gap",
+      "name": "S-RESALE-02.R5 · second-role",
       "requirement": "S-RESALE-02.R5",
-      "skip": "the hook names no second role for S-RESALE-02.R5"
+      "skip": null
     },
     {
       "file": "req/gen/s-resale.spec.ts",
@@ -34572,15 +34572,15 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R3 · boundary · recorded gap",
+      "name": "S-TOOLS-01.R3 · boundary",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "the row names no read back for this kind"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R3 · refusal · recorded gap",
+      "name": "S-TOOLS-01.R3 · refusal",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "the row names no read back for this kind"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34590,9 +34590,9 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R3 · second-role · recorded gap",
+      "name": "S-TOOLS-01.R3 · second-role",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "the row names no read back for this kind"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34608,15 +34608,15 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R4 · boundary · recorded gap",
+      "name": "S-TOOLS-01.R4 · boundary",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "the row names no read back for this kind"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R4 · refusal · recorded gap",
+      "name": "S-TOOLS-01.R4 · refusal",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "the row names no read back for this kind"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34626,9 +34626,9 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R4 · second-role · recorded gap",
+      "name": "S-TOOLS-01.R4 · second-role",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "the row names no read back for this kind"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",

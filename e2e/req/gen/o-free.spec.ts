@@ -1104,7 +1104,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the owner creates the freelancer the seller then picks"
+  "value": "the owner creates the register entry that the picker then offers"
  },
  {
   "code": "O-FREE-02.R3",
@@ -1272,7 +1272,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the owner cannot change it either: the recorded sale locks the freelancer"
+  "value": "the owner cannot change it either: the recorded sale locks the field for every account"
  },
  {
   "code": "O-FREE-02.R4",
@@ -1512,14 +1512,15 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-03.R3",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a second sale on a lead that already has one is refused"
  },
  {
   "code": "O-FREE-03.R3",
@@ -1659,14 +1660,15 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-03.R4",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a second sale on a lead that already has one is refused"
  },
  {
   "code": "O-FREE-03.R4",
@@ -1823,7 +1825,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-05.R2",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -1837,7 +1839,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the statement is refused to a seller and to a team lead"
  },
  {
   "code": "O-FREE-05.R2",

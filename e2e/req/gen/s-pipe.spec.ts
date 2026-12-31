@@ -1896,7 +1896,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1909,18 +1909,22 @@ const ROWS = [
    "[data-testid=toast-undo]"
   ],
   "call": "`void_attempt`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "an undo at 1:59 is accepted and at 2:01 refused"
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1929,18 +1933,22 @@ const ROWS = [
    "[data-testid=toast-undo]"
   ],
   "call": "`void_attempt`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "another seller's attempt is refused"
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1956,7 +1964,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1969,18 +1977,22 @@ const ROWS = [
    "[data-testid=toast-undo]"
   ],
   "call": "`void_attempt`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no second role for S-PIPE-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's own attempt undoes the same way"
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1996,7 +2008,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -3427,7 +3439,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -3442,25 +3454,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()` on an existing phone",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-14.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "re-adding the same phone creates nothing"
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3471,25 +3487,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()` on an existing phone",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-14.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a blocked number is refused and creates nothing"
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3514,7 +3534,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -3529,25 +3549,31 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()` on an existing phone",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#dlg-add-lead",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-PIPE-14.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's popup refuses the same phone"
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3572,7 +3598,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6355,7 +6381,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6370,25 +6396,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-14.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a lead saved with a name and a phone appears in the list at once"
  },
  {
   "code": "S-PIPE-14.R4",
@@ -6399,25 +6429,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-14.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "an empty phone is refused and creates nothing"
  },
  {
   "code": "S-PIPE-14.R4",
@@ -6442,7 +6476,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6457,25 +6491,31 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#dlg-add-lead",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-PIPE-14.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner adds a client from the same popup"
  },
  {
   "code": "S-PIPE-14.R4",
@@ -6500,7 +6540,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6529,7 +6569,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6544,25 +6584,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-14.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a result set with the add lands the lead in that tab"
  },
  {
   "code": "S-PIPE-14.R5",
@@ -6587,7 +6631,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6616,7 +6660,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6631,25 +6675,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-PIPE-14.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's add lands the lead in the seller's pool"
  },
  {
   "code": "S-PIPE-14.R5",
@@ -6674,7 +6722,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6703,7 +6751,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6718,25 +6766,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "source_text"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-14.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "an empty source is accepted and stored as empty"
  },
  {
   "code": "S-PIPE-14.R6",
@@ -6761,7 +6813,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6790,7 +6842,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6805,25 +6857,29 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "source_text"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-PIPE-14.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner's add keeps the source they typed"
  },
  {
   "code": "S-PIPE-14.R6",
@@ -6848,7 +6904,7 @@ const ROWS = [
     "click": "[data-testid=add-client]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -7835,7 +7891,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -7848,25 +7904,29 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-16.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a size of 8 is accepted and the next pull opens 8"
  },
  {
   "code": "S-PIPE-16.R5",
@@ -7875,25 +7935,29 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "batch_size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-16.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a size of 0 is refused and leaves the setting alone"
  },
  {
   "code": "S-PIPE-16.R5",
@@ -7916,7 +7980,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -7929,25 +7993,29 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "batch_size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-PIPE-16.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales changes the batch size"
  },
  {
   "code": "S-PIPE-16.R5",
@@ -7970,7 +8038,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -7997,7 +8065,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -8010,25 +8078,29 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-16.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a batch opened at 10 keeps 10 after the setting moves to 8"
  },
  {
   "code": "S-PIPE-16.R6",
@@ -8051,7 +8123,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -8078,7 +8150,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -8091,25 +8163,29 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-PIPE-16.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the open batch keep its size"
  },
  {
   "code": "S-PIPE-16.R6",
@@ -8132,7 +8208,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -8159,7 +8235,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -8172,25 +8248,29 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-PIPE-16.R7",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "one change writes one row naming the author and the time"
  },
  {
   "code": "S-PIPE-16.R7",
@@ -8213,7 +8293,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -8240,7 +8320,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -8253,25 +8333,29 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-PIPE-16.R7",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales' change is recorded the same way"
  },
  {
   "code": "S-PIPE-16.R7",
@@ -8294,7 +8378,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

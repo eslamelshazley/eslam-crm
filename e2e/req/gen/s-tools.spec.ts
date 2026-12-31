@@ -264,14 +264,21 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#roi-years",
+    "expect": "attr",
+    "name": "max",
+    "value": "30"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the row names no read back for this kind",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -292,7 +299,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "each year takes its own rate — `roiState.rows[i].rate` (app.js:7746); changing year 2 changes only that year and the total"
+  "value": "the top of the sheet is thirty years (`#roi-years` max 30, app.js:7801), and every year up to it takes its own rate; the case asserts the ceiling, not the thirty-first input"
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -301,14 +308,21 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the row names no read back for this kind",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -329,7 +343,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "no refusal: the row rate is a local value"
+  "value": "no refusal: the per-year rate is a local value with no server rule, and the sheet still carries the value typed into it"
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -381,14 +395,19 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the row names no read back for this kind",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -409,7 +428,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: another user's sheet is separate — `crm_roi:<uid>` is keyed by the account"
+  "value": "T: the team lead keeps their own sheet on the same device — `crm_roi:<uid>` is keyed by the account, and year 2's rate input still paints"
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -511,14 +530,21 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#roi-years",
+    "expect": "attr",
+    "name": "min",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the row names no read back for this kind",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -545,7 +571,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the sheet is kept per user on the device — `localStorage['crm_roi:<uid>']` (app.js:7720, 7734)"
+  "value": "the smallest sheet the build allows is one year (`#roi-years` min 1, app.js:7801); the case asserts that floor, not a one-year sheet restoring"
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -554,14 +580,21 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the row names no read back for this kind",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -588,7 +621,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "no refusal: a reload reads the stored sheet, and with none it falls back to the defaults 3 years, 10%, 10,000,000"
+  "value": "no refusal: a reload reads the stored sheet and falls back to the defaults when there is none; the case asserts the stored value comes back, not the fallback"
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -646,14 +679,19 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the row names no read back for this kind",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -680,7 +718,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: another account on the same device has its own key — `crm_roi:<uid>`, not a shared sheet"
+  "value": "T: the team lead on the same device has their own key — `crm_roi:<uid>`, not a shared sheet — and the sheet paints for them"
  },
  {
   "code": "S-TOOLS-01.R4",

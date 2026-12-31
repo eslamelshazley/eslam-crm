@@ -555,7 +555,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-03.R2",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -566,7 +566,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner account cannot be deleted"
  },
  {
   "code": "O-USERS-03.R2",
@@ -722,7 +723,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-02.R3",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -733,7 +734,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a change to a user that does not exist is refused"
  },
  {
   "code": "O-USERS-02.R3",
@@ -889,7 +891,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-02.R4",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -900,7 +902,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a phone already in use by another account is refused"
  },
  {
   "code": "O-USERS-02.R4",
@@ -1226,7 +1229,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-03.R5",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -1237,7 +1240,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a deleted account's history cannot be edited"
  },
  {
   "code": "O-USERS-03.R5",
@@ -1779,7 +1783,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the team lead still pulls: the inactive account is the one refused"
+  "value": "the owner still pulls: the inactive account is the one refused"
  },
  {
   "code": "O-USERS-05.R2",
@@ -1870,14 +1874,15 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-05.R3",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "an inactive seller cannot pull a batch"
  },
  {
   "code": "O-USERS-05.R3",
@@ -1926,7 +1931,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the owner redistributes them while the team lead only reads them"
+  "value": "the owner redistributes them; a manager only reads them"
  },
  {
   "code": "O-USERS-05.R3",

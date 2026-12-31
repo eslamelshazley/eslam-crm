@@ -258,7 +258,14 @@ function deriveRb(row) {
   const sc = text.match(/test_scalar\(\s*'([a-z0-9_]+)'/);
   if (sc) {
     if (!SCALARS.has(sc[1])) return { rb: null, why: 'named query not in the hook layer: ' + sc[1] };
-    return { rb: { fn: 'test_scalar', args: [sc[1]], raw: text }, why: null };
+    /* the arguments the sentence names, passed to the oracle: a sentence that says {filters} and
+       a call that sends {} run green on the wrong answer, which is worse than a red */
+    const argsObj = {};
+    const a = text.match(/test_scalar\(\s*'[a-z0-9_]+'\s*,\s*\{([^}]*)\}/);
+    if (a) for (const m of a[1].matchAll(/([a-z_]+)\s*:\s*'([^']*)'/g)) argsObj[m[1]] = m[2];
+    const rbOut = { fn: 'test_scalar', args: [sc[1]], raw: text };
+    if (Object.keys(argsObj).length) rbOut.args_obj = argsObj;
+    return { rb: rbOut, why: null };
   }
   const tr = text.match(/test_rows\(\s*'([a-z0-9_]+)'/);
   if (tr) {

@@ -566,7 +566,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -579,20 +579,26 @@ const ROWS = [
    "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-kind=distribution]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-AUDIT-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a 15-lead handover is one log row with both names, the count and the reason"
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -601,20 +607,26 @@ const ROWS = [
    "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-kind=distribution]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-AUDIT-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot read the distribution log"
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -632,7 +644,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -645,20 +657,26 @@ const ROWS = [
    "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-kind=distribution]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-AUDIT-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales reads the same log"
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -676,7 +694,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

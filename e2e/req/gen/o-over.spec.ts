@@ -77,11 +77,16 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-figure]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OVER-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -92,7 +97,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the dashboard is read-only; the only exclusion the requirement implies is by role, and the refusal case runs in the row's own session, so it records the painted figures instead of inventing an input"
  },
  {
   "code": "O-OVER-01.R1",
@@ -247,11 +253,16 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-recent]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OVER-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -262,7 +273,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the newest card is read-only and takes no input; its way into the data screen is a link, not a guarded action"
  },
  {
   "code": "O-OVER-01.R2",
@@ -421,13 +433,18 @@ const ROWS = [
    "[data-testid=ov-rollup]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-rollup]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OVER-01.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -438,7 +455,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the rollup is read-only; the requirement's only exclusion is by role, which the second-role case carries"
  },
  {
   "code": "O-OVER-01.R3",
@@ -611,12 +629,22 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-pool-age]",
+    "expect": "visible"
+   },
+   "cmp": {
+    "sel": "[data-testid=admin-over-pool-count]",
+    "take": "number",
+    "field": "count"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OVER-01.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -627,7 +655,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the pool-wait figures are read-only and counted on the leads' own dates; there is no input to refuse"
  },
  {
   "code": "O-OVER-01.R4",
@@ -804,13 +833,18 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-exceptions]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OVER-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -821,7 +855,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": "test_seed_overdue_callback",
-  "finding": null
+  "finding": null,
+  "value": "no refusal: each case paints its count and an empty case says it is empty; the screen takes no input to refuse"
  },
  {
   "code": "O-OVER-03.R1",

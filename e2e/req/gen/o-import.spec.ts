@@ -457,7 +457,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-02.R1",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -468,7 +468,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "an import with no phone column mapped is refused"
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -965,7 +966,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-03.R1",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -979,7 +980,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a pasted line with no phone is refused"
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -1640,7 +1642,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-05.R1",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -1654,7 +1656,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the list report is refused to a seller"
  },
  {
   "code": "O-IMPORT-05.R1",

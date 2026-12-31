@@ -216,7 +216,7 @@ const ROWS = [
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -229,24 +229,28 @@ const ROWS = [
    "[data-testid=bcast-read]"
   ],
   "call": "`drawBroadcasts()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "read_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-BCAST-02.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a recipient who opens the message appears as read"
  },
  {
   "code": "S-BCAST-02.R1",
@@ -255,24 +259,30 @@ const ROWS = [
    "[data-testid=bcast-read]"
   ],
   "call": "`drawBroadcasts()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-read]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-BCAST-02.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot see another sender's read list"
  },
  {
   "code": "S-BCAST-02.R1",
@@ -300,7 +310,7 @@ const ROWS = [
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -313,24 +323,30 @@ const ROWS = [
    "[data-testid=bcast-read]"
   ],
   "call": "`drawBroadcasts()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-read]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-BCAST-02.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees who read their broadcast"
  },
  {
   "code": "S-BCAST-02.R1",
@@ -358,7 +374,7 @@ const ROWS = [
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -385,7 +401,7 @@ const ROWS = [
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -398,25 +414,31 @@ const ROWS = [
    "[data-testid=bcast-badge]"
   ],
   "call": "`markBcastBadge()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-badge]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-BCAST-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "reading the last unread broadcast removes the badge"
  },
  {
   "code": "S-BCAST-03.R1",
@@ -439,7 +461,7 @@ const ROWS = [
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -466,7 +488,7 @@ const ROWS = [
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -479,25 +501,31 @@ const ROWS = [
    "[data-testid=bcast-badge]"
   ],
   "call": "`markBcastBadge()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-badge]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-BCAST-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner sees the badge for their own unread count"
  },
  {
   "code": "S-BCAST-03.R1",
@@ -520,7 +548,7 @@ const ROWS = [
     "rail": "bcast"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -550,7 +578,7 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -564,13 +592,18 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-people]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-BCAST-01.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -580,11 +613,12 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a pick of one person sends to exactly one"
  },
  {
   "code": "S-BCAST-01.R3",
@@ -594,13 +628,16 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcasts",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-BCAST-01.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -610,11 +647,12 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "an empty message is refused with «اكتب الرسالة الأول» and sends nothing"
  },
  {
   "code": "S-BCAST-01.R3",
@@ -640,7 +678,7 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -654,13 +692,18 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-people]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-BCAST-01.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -670,11 +713,12 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sends to the whole company"
  },
  {
   "code": "S-BCAST-01.R3",
@@ -700,7 +744,7 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -730,7 +774,7 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -744,13 +788,18 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-people]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-BCAST-01.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -760,11 +809,12 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a team lead's pick list holds only their own team"
  },
  {
   "code": "S-BCAST-01.R4",
@@ -774,13 +824,18 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-send]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-BCAST-01.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -790,11 +845,12 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller has no broadcast composer"
  },
  {
   "code": "S-BCAST-01.R4",
@@ -820,7 +876,7 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -834,13 +890,18 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=bcast-send]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-BCAST-01.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -850,11 +911,12 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner sends to everyone"
  },
  {
   "code": "S-BCAST-01.R4",
@@ -880,7 +942,7 @@ const ROWS = [
     "click": "[data-bcmode=pick]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

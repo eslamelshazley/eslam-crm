@@ -589,12 +589,17 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-kpi-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-KPI-02.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -605,7 +610,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the seller's figures take no input; a range with no attempts answers with zeros rather than an error"
  },
  {
   "code": "O-KPI-02.R2",
@@ -762,20 +768,26 @@ const ROWS = [
    "[data-testid=funnel-step]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=funnel-step]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-KPI-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the funnel answers for each range preset it offers, and a range with no activity shows zeros rather than an error"
  },
  {
   "code": "O-KPI-03.R1",
@@ -920,20 +932,26 @@ const ROWS = [
    "[data-testid=mix-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mix-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-KPI-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the mix answers for each range preset; a seller with no attempts in the period shows no row rather than a refusal"
  },
  {
   "code": "O-KPI-03.R2",

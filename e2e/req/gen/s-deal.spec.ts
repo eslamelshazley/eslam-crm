@@ -665,7 +665,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -679,22 +679,28 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-sale]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no boundary value for S-DEAL-02.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a deal recorded once appears once in the list"
  },
  {
   "code": "S-DEAL-02.R4",
@@ -704,22 +710,26 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "closing_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no refusal path for S-DEAL-02.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot change another seller's sale"
  },
  {
   "code": "S-DEAL-02.R4",
@@ -740,7 +750,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -754,22 +764,28 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-sale]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no second role for S-DEAL-02.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead sees their team's sales"
  },
  {
   "code": "S-DEAL-02.R4",
@@ -790,7 +806,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -815,7 +831,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -829,22 +845,28 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-act=correct]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no boundary value for S-DEAL-02.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the correction form offers no source-seller input"
  },
  {
   "code": "S-DEAL-02.R5",
@@ -854,22 +876,26 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "source_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no refusal path for S-DEAL-02.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the source seller does not move on a correction"
  },
  {
   "code": "S-DEAL-02.R5",
@@ -890,7 +916,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -904,22 +930,26 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "source_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no second role for S-DEAL-02.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner's correction does not move the source seller either"
  },
  {
   "code": "S-DEAL-02.R5",
@@ -940,7 +970,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -965,7 +995,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -979,22 +1009,28 @@ const ROWS = [
    "[data-sale-split]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-sale-split]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no boundary value for S-DEAL-02.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the split inputs are painted for a seller and disabled"
  },
  {
   "code": "S-DEAL-02.R6",
@@ -1004,22 +1040,28 @@ const ROWS = [
    "[data-sale-split]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-act=save-split]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no refusal path for S-DEAL-02.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot save a split"
  },
  {
   "code": "S-DEAL-02.R6",
@@ -1040,7 +1082,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1054,22 +1096,28 @@ const ROWS = [
    "[data-sale-split]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-sale-split]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no second role for S-DEAL-02.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales changes the split"
  },
  {
   "code": "S-DEAL-02.R6",
@@ -1090,7 +1138,7 @@ const ROWS = [
     "sub": "closed"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

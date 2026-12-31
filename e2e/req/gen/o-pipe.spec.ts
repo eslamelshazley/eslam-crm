@@ -35,7 +35,7 @@ const ROWS = [
     "sub": "batch"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -57,18 +57,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "batch"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a batch opened at size 1 is the smallest a pull opens"
  },
  {
   "code": "O-PIPE-01.R1",
@@ -78,26 +79,29 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": {
-   "table": "batches",
-   "column": "size"
+   "dom": {
+    "selector": "[data-ref]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "batch"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot open the manager batch screen"
  },
  {
   "code": "O-PIPE-01.R1",
@@ -122,7 +126,7 @@ const ROWS = [
     "sub": "batch"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -136,26 +140,29 @@ const ROWS = [
   ],
   "call": "`drawLeadsAdminBatch()`",
   "rb": {
-   "table": "batches",
-   "column": "size"
+   "dom": {
+    "selector": "[data-ref]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "batch"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the company's batches"
  },
  {
   "code": "O-PIPE-01.R1",
@@ -180,7 +187,7 @@ const ROWS = [
     "sub": "batch"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -206,7 +213,7 @@ const ROWS = [
     "sub": "follow"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -219,24 +226,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-02.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "follow"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a callback two hours past reads late with its delay"
  },
  {
   "code": "O-PIPE-02.R1",
@@ -245,24 +258,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-02.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "follow"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot open the manager follow-up screen"
  },
  {
   "code": "O-PIPE-02.R1",
@@ -284,7 +303,7 @@ const ROWS = [
     "sub": "follow"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -297,24 +316,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-02.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "follow"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the company's follow-ups"
  },
  {
   "code": "O-PIPE-02.R1",
@@ -336,7 +361,7 @@ const ROWS = [
     "sub": "follow"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -362,7 +387,7 @@ const ROWS = [
     "sub": "meet"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -375,24 +400,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminMeet()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "meet"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a meeting whose time passed and was not marked held reads late"
  },
  {
   "code": "O-PIPE-03.R1",
@@ -401,24 +432,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminMeet()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "meet"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot open the manager meeting screen"
  },
  {
   "code": "O-PIPE-03.R1",
@@ -440,7 +477,7 @@ const ROWS = [
     "sub": "meet"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -453,24 +490,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminMeet()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "meet"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the company's meetings"
  },
  {
   "code": "O-PIPE-03.R1",
@@ -492,7 +535,7 @@ const ROWS = [
     "sub": "meet"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -518,7 +561,7 @@ const ROWS = [
     "sub": "done"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -531,24 +574,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminDone()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "done"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a newly held meeting appears at the top of the list"
  },
  {
   "code": "O-PIPE-04.R1",
@@ -557,24 +606,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminDone()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "done"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot open the manager held-meetings screen"
  },
  {
   "code": "O-PIPE-04.R1",
@@ -596,7 +651,7 @@ const ROWS = [
     "sub": "done"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -609,24 +664,30 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminDone()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "sub": "done"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the company's held meetings"
  },
  {
   "code": "O-PIPE-04.R1",
@@ -648,7 +709,7 @@ const ROWS = [
     "sub": "done"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1652,7 +1713,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the head of sales sets the mode; the team lead does not"
+  "value": "the head of sales sets the mode, and nobody below them may"
  },
  {
   "code": "O-PIPE-05.R6",
@@ -1834,7 +1895,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the head of sales may change the mode the team lead may not"
+  "value": "the head of sales may change the mode, and nobody below them may"
  },
  {
   "code": "O-PIPE-05.R7",
@@ -2204,7 +2265,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the owner edits as the head of sales does"
+  "value": "the owner edits the same fields as a manager does"
  },
  {
   "code": "O-PIPE-06.R3",

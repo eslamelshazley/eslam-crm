@@ -174,8 +174,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"history\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -245,8 +247,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"history\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -316,8 +320,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"interest\"]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "S"
@@ -387,8 +393,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"interest\"]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "S"
@@ -1208,8 +1216,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"when\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -1279,8 +1289,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"when\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -1634,8 +1646,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[id^=\"dpwrap-\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -1705,8 +1719,10 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[id^=\"dpwrap-\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -2936,7 +2952,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -2949,18 +2965,26 @@ const ROWS = [
    "[data-testid=wa-]"
   ],
   "call": "link only",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-act=whatsapp]",
+    "expect": "attr",
+    "name": "href",
+    "value": "https://wa.me/"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no boundary value for S-LEAD-16.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the link is https://wa.me/ plus the digits of the number"
  },
  {
   "code": "S-LEAD-16.R1",
@@ -2976,7 +3000,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-16.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -2996,7 +3020,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -3009,18 +3033,24 @@ const ROWS = [
    "[data-testid=wa-]"
   ],
   "call": "link only",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-act=whatsapp]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no second role for S-LEAD-16.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's panel carries the same link"
  },
  {
   "code": "S-LEAD-16.R1",
@@ -3036,7 +3066,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -4127,8 +4157,10 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"interest\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -4201,8 +4233,10 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": {
-   "table": "lead_state",
-   "column": "status_code"
+   "dom": {
+    "selector": "[data-box=\"interest\"]",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S"
@@ -5028,8 +5062,10 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": {
-   "table": "lead_cil",
-   "column": "sent_at"
+   "dom": {
+    "selector": "[data-box=\"cil\"]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "S"
@@ -5105,8 +5141,10 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": {
-   "table": "lead_cil",
-   "column": "sent_at"
+   "dom": {
+    "selector": "[data-box=\"cil\"]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "S"
@@ -5342,7 +5380,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5357,18 +5395,22 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no boundary value for S-LEAD-15.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "pressing call without saving writes no attempt"
  },
  {
   "code": "S-LEAD-15.R4",
@@ -5379,18 +5421,22 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "lead_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no refusal path for S-LEAD-15.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot write an attempt on another seller's lead"
  },
  {
   "code": "S-LEAD-15.R4",
@@ -5408,7 +5454,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5423,18 +5469,22 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no second role for S-LEAD-15.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's panel writes no attempt either"
  },
  {
   "code": "S-LEAD-15.R4",
@@ -5452,7 +5502,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5474,7 +5524,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5489,18 +5539,22 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no boundary value for S-LEAD-15.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "pressing call and then saving records one attempt with channel call"
  },
  {
   "code": "S-LEAD-15.R5",
@@ -5518,7 +5572,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-15.R5",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5540,7 +5594,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5555,18 +5609,22 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no second role for S-LEAD-15.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's save records the channel too"
  },
  {
   "code": "S-LEAD-15.R5",
@@ -5584,7 +5642,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

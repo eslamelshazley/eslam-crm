@@ -4907,7 +4907,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Show two separate figures and never let one stand for the other: the open batch's own lead count, and the seller's owned-lead count across every tab. Both are true counts, both page, and neither is the other.",
+   "must": "Show two separate figures and never let one stand for the other: the open batch's own lead count, and the seller's owned-lead count across every tab. Both are true counts, both page, and neither is the other. The seller pipeline header carries four counters in this order - the batch number, the seller's total owned leads, the count in the pool, and the batch size - with the label before the figure in each; the batch size is stated twice, once as the batch number at the start and once as «batch of N leads» at the end.",
    "accept": "A seller with an open batch of 10 and 40 owned leads sees 10 as the batch count and 40 as the owned count, and the header of each list names which figure it is.",
    "cites": [],
    "verdict": {

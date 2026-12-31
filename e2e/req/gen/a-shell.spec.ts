@@ -2655,7 +2655,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the build check runs at boot for every role"
+  "value": "a team lead's boot runs the same build check and reloads once when the stamp differs"
  },
  {
   "code": "A-SHELL-07.R2",

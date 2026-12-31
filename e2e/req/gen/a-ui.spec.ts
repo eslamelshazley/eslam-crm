@@ -423,7 +423,7 @@ const ROWS = [
   "primaryRole": "S",
   "seed": "test_seed_search_lead",
   "finding": null,
-  "value": "the manager's lead view paints the same order"
+  "value": "a team lead's lead view paints the same boxes in the same order"
  },
  {
   "code": "A-UI-02.R1",
@@ -640,7 +640,7 @@ const ROWS = [
   "primaryRole": "S",
   "seed": null,
   "finding": null,
-  "value": "the manager's lead view keeps the same required field and save in view"
+  "value": "a team lead's lead view keeps the required field and «سجّل» in the same place"
  },
  {
   "code": "A-UI-04.R1",
@@ -704,14 +704,28 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
+    "type": {
+     "sel": "#lead-search",
+     "text": "QA seed meeting"
+    }
+   },
+   {
+    "wait": 800
+   },
+   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": "test_seed_search_lead",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "meeting_held"
+   }
+  },
+  "finding": "a held meeting is reachable: test_seed('meeting_held') makes one and #lead-search finds it by name, so the boundary and the second role are cases now. What is left is the refusal: the box is a read of a held meeting, and the requirement refuses nothing in it."
  },
  {
   "code": "A-UI-05.R1",
@@ -720,16 +734,31 @@ const ROWS = [
    "[data-testid=meet-who]"
   ],
   "call": "`drawMeetingBox(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-mrow]",
+    "expect": "count",
+    "value": "3"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "QA seed meeting"
+    }
+   },
+   {
+    "wait": 800
+   },
    {
     "click": ".lname[data-open]"
    }
@@ -737,8 +766,14 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": "test_seed_search_lead",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "meeting_held"
+   }
+  },
+  "finding": "a held meeting is reachable: test_seed('meeting_held') makes one and #lead-search finds it by name, so the boundary and the second role are cases now. What is left is the refusal: the box is a read of a held meeting, and the requirement refuses nothing in it.",
+  "value": "a held meeting paints exactly three meeting rows, who, what and the outcome"
  },
  {
   "code": "A-UI-05.R1",
@@ -754,9 +789,18 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-05.R1",
+  "skip": "the read back selector is not in the build: [data-box=\"meeting\"]:not([hidden])",
   "setup": null,
   "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "QA seed meeting"
+    }
+   },
+   {
+    "wait": 800
+   },
    {
     "click": ".lname[data-open]"
    }
@@ -764,8 +808,14 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": "test_seed_search_lead",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "meeting_held"
+   }
+  },
+  "finding": "a held meeting is reachable: test_seed('meeting_held') makes one and #lead-search finds it by name, so the boundary and the second role are cases now. What is left is the refusal: the box is a read of a held meeting, and the requirement refuses nothing in it.",
+  "value": "the meeting box does not paint on a lead whose result is not a meeting"
  },
  {
   "code": "A-UI-05.R1",
@@ -792,14 +842,28 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
+    "type": {
+     "sel": "#lead-search",
+     "text": "QA seed meeting"
+    }
+   },
+   {
+    "wait": 800
+   },
+   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": "test_seed_search_lead",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "meeting_held"
+   }
+  },
+  "finding": "a held meeting is reachable: test_seed('meeting_held') makes one and #lead-search finds it by name, so the boundary and the second role are cases now. What is left is the refusal: the box is a read of a held meeting, and the requirement refuses nothing in it."
  },
  {
   "code": "A-UI-05.R1",
@@ -808,16 +872,31 @@ const ROWS = [
    "[data-testid=meet-who]"
   ],
   "call": "`drawMeetingBox(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-mrow]",
+    "expect": "count",
+    "value": "3"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "QA seed meeting"
+    }
+   },
+   {
+    "wait": 800
+   },
    {
     "click": ".lname[data-open]"
    }
@@ -825,8 +904,14 @@ const ROWS = [
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": "test_seed_search_lead",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "meeting_held"
+   }
+  },
+  "finding": "a held meeting is reachable: test_seed('meeting_held') makes one and #lead-search finds it by name, so the boundary and the second role are cases now. What is left is the refusal: the box is a read of a held meeting, and the requirement refuses nothing in it.",
+  "value": "a team lead's lead view paints the same three meeting rows for the same held meeting"
  },
  {
   "code": "A-UI-05.R1",
@@ -853,14 +938,28 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
+    "type": {
+     "sel": "#lead-search",
+     "text": "QA seed meeting"
+    }
+   },
+   {
+    "wait": 800
+   },
+   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": "test_seed_search_lead",
-  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "meeting_held"
+   }
+  },
+  "finding": "a held meeting is reachable: test_seed('meeting_held') makes one and #lead-search finds it by name, so the boundary and the second role are cases now. What is left is the refusal: the box is a read of a held meeting, and the requirement refuses nothing in it."
  },
  {
   "code": "A-UI-06.R1",
@@ -1080,7 +1179,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1093,21 +1192,27 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)` with an empty state",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=interest]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-07.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a follow-up lead with no budget saved still paints the interest box with its title"
  },
  {
   "code": "A-UI-07.R1",
@@ -1126,7 +1231,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-07.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1149,7 +1254,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1162,21 +1267,27 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)` with an empty state",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=box]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-07.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner sees the same empty box on the same lead"
  },
  {
   "code": "A-UI-07.R1",
@@ -1195,7 +1306,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1587,7 +1698,7 @@ const ROWS = [
   "primaryRole": "S",
   "seed": null,
   "finding": null,
-  "value": "the manager's lead view applies the same rule to the same result"
+  "value": "a team lead's lead view applies the same rule to the same result"
  },
  {
   "code": "A-UI-03.R2",

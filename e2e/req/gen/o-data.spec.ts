@@ -82,12 +82,17 @@ const ROWS = [
    "[data-testid=data-count]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=data-count]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DATA-01.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -98,7 +103,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal on the filter path: every value in the bar is a query, and a filter that matches nothing paints the empty state instead of the whole table"
  },
  {
   "code": "O-DATA-01.R1",
@@ -261,12 +267,17 @@ const ROWS = [
    "#d-frows"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#d-frows",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DATA-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -277,7 +288,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal on the combine path: two filters that match nothing together paint the empty state, and neither is dropped to keep the other answering"
  },
  {
   "code": "O-DATA-01.R2",
@@ -609,12 +621,17 @@ const ROWS = [
    "#d-clear"
   ],
   "call": "`resetFilterValue()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#d-clear",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DATA-02.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -625,7 +642,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: «مسح الفلاتر» with nothing set is not an error; the press answers with the unfiltered table rather than a message"
  },
  {
   "code": "O-DATA-02.R2",
@@ -788,12 +806,17 @@ const ROWS = [
    "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=sort]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DATA-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -804,7 +827,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal on the sort path: every sortable column sorts in both directions and the page controls stay on screen; nothing in the bar is refused"
  },
  {
   "code": "O-DATA-03.R1",
@@ -1633,7 +1657,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DATA-05.R1",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -1644,7 +1668,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a viewer without the label permission is not offered the picker on a data row"
  },
  {
   "code": "O-DATA-05.R1",

@@ -1861,9 +1861,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
+  "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 for a team lead, 10 for head of sales) are not counts the build has: SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16. So the boundary has no value of its own to write; the refusal and the second role do."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1884,9 +1884,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
+  "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 for a team lead, 10 for head of sales) are not counts the build has: SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16. So the boundary has no value of its own to write; the refusal and the second role do."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1902,14 +1902,15 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-06.R1",
+  "skip": "the read back selector is not in the build: .rail button[data-stab=\"users\"]",
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
+  "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 for a team lead, 10 for head of sales) are not counts the build has: SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16. So the boundary has no value of its own to write; the refusal and the second role do.",
+  "value": "a seller's rail carries no المستخدمين tab: the owner's does"
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1936,9 +1937,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
+  "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 for a team lead, 10 for head of sales) are not counts the build has: SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16. So the boundary has no value of its own to write; the refusal and the second role do."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1947,21 +1948,27 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` per role",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-stab=resale]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
+  "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 for a team lead, 10 for head of sales) are not counts the build has: SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16. So the boundary has no value of its own to write; the refusal and the second role do.",
+  "value": "a team lead's rail carries resale and labels, the two the requirement adds to the seller's list"
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1988,9 +1995,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
+  "finding": "the smallest count the requirement names is the seller's 7, which this row's own case already asserts, and the two between it and the owner's 16 (9 for a team lead, 10 for head of sales) are not counts the build has: SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16. So the boundary has no value of its own to write; the refusal and the second role do."
  },
  {
   "code": "A-AUTH-06.R2",

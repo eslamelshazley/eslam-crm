@@ -71,19 +71,25 @@ const ROWS = [
    "[data-att-last=\"1\"]"
   ],
   "call": "`drawAttendance()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-att-last=\"1\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-ATT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal: the last-movement list takes no input and answers for any day; a seller with no punches in the range leaves the cell empty rather than carrying a stale time"
  },
  {
   "code": "O-ATT-01.R2",
@@ -949,7 +955,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -962,23 +968,29 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=att-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-ATT-01.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a 09:15 check-in against 09:00 work hours reads 15 minutes late"
  },
  {
   "code": "O-ATT-01.R3",
@@ -987,23 +999,29 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=att-row]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-ATT-01.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot open another seller's attendance rows"
  },
  {
   "code": "O-ATT-01.R3",
@@ -1024,7 +1042,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1037,23 +1055,29 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=att-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-ATT-01.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales reads the same attendance rows"
  },
  {
   "code": "O-ATT-01.R3",
@@ -1074,7 +1098,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

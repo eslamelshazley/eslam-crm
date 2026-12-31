@@ -178,7 +178,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -192,19 +192,25 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=intake-dnd]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DND-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "one blocked number reads as one row with its reason, author and time"
  },
  {
   "code": "O-DND-01.R3",
@@ -214,19 +220,25 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-cilift]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DND-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller has no control to lift a block"
  },
  {
   "code": "O-DND-01.R3",
@@ -244,7 +256,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -258,19 +270,25 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=intake-dnd]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DND-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales sees the same blocked list"
  },
  {
   "code": "O-DND-01.R3",
@@ -288,7 +306,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -310,7 +328,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -324,19 +342,25 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-cilift]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DND-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "lifting the only block on a number leaves no lift control"
  },
  {
   "code": "O-DND-01.R4",
@@ -346,19 +370,25 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-cilift]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DND-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller's lift is refused; only the head of sales and the owner may lift"
  },
  {
   "code": "O-DND-01.R4",
@@ -376,7 +406,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -390,19 +420,25 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-cilift]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DND-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the owner lifts the same block"
  },
  {
   "code": "O-DND-01.R4",
@@ -420,7 +456,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

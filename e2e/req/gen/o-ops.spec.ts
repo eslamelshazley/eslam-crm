@@ -87,7 +87,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-01.R2",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -101,7 +101,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a file that is not a backup is refused by the restore test"
  },
  {
   "code": "O-OPS-01.R2",
@@ -272,7 +273,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-01.R3",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -286,7 +287,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no dump older than the plan's window can be produced from inside the app"
  },
  {
   "code": "O-OPS-01.R3",
@@ -403,7 +405,7 @@ const ROWS = [
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -416,11 +418,16 @@ const ROWS = [
    "[data-testid=ops-buckets]"
   ],
   "call": "`test_scalar('bucket_export')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ops-buckets]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-01.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -430,11 +437,12 @@ const ROWS = [
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "one run exports both buckets, resale and CIL, in the same pass as the dump"
  },
  {
   "code": "O-OPS-01.R4",
@@ -443,11 +451,16 @@ const ROWS = [
    "[data-testid=ops-buckets]"
   ],
   "call": "`test_scalar('bucket_export')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ops-buckets]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-01.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -457,11 +470,12 @@ const ROWS = [
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot open the backup screen"
  },
  {
   "code": "O-OPS-01.R4",
@@ -484,7 +498,7 @@ const ROWS = [
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -497,11 +511,16 @@ const ROWS = [
    "[data-testid=ops-buckets]"
   ],
   "call": "`test_scalar('bucket_export')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ops-buckets]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-01.R4",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -511,11 +530,12 @@ const ROWS = [
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales cannot open the backup screen either"
  },
  {
   "code": "O-OPS-01.R4",
@@ -538,7 +558,7 @@ const ROWS = [
     "click": "[data-tool=backup]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -814,7 +834,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-02.R2",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -828,7 +848,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a wrong password is only a log line, never a fault"
  },
  {
   "code": "O-OPS-02.R2",
@@ -945,7 +966,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -960,22 +981,28 @@ const ROWS = [
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=set-notif-default]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a default changed once reaches a new account of that role"
  },
  {
   "code": "O-OPS-03.R1",
@@ -986,22 +1013,28 @@ const ROWS = [
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=set-work-hours]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales cannot change a company setting"
  },
  {
   "code": "O-OPS-03.R1",
@@ -1023,7 +1056,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1038,22 +1071,28 @@ const ROWS = [
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=set-office]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the head of sales reads the settings and has no control to change them"
  },
  {
   "code": "O-OPS-03.R1",
@@ -1075,7 +1114,7 @@ const ROWS = [
     "rail": "attendance"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1159,7 +1198,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-04.R1",
+  "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
    {
@@ -1173,7 +1212,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a lead inside its retention window is not purged"
  },
  {
   "code": "O-OPS-04.R1",

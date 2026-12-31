@@ -36,7 +36,32 @@ export type HookRow = {
      lead has to be proved on a team lead's screen, and a clean account has no manager rows, so
      the case signs in as one the fixture makes. */
   roles?: string[];
+  /* at most six declarative steps to reach a control: {rail}, {sub}, {click}, {type:{sel,text}},
+     {press}, {wait}. Not a scripting language - if a row needs a branch, it needs a
+     hand-written case, and the generated one should skip rather than pretend. */
+  steps?: Array<{ rail?: string; sub?: string; click?: string; type?: { sel: string; text: string }; press?: string; wait?: number }>;
 };
+
+async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Promise<void> {
+  for (const st of steps.slice(0, 6)) {
+    try {
+      if (st.rail) { await page.click('.rail button[data-stab="' + st.rail + '"]'); await page.waitForTimeout(900); continue; }
+      if (st.sub) { await page.click('[data-leadtab="' + st.sub + '"]'); await page.waitForTimeout(900); continue; }
+      if (st.click) {
+        const el = page.locator(st.click);
+        if (await el.count()) { await el.first().click(); await page.waitForTimeout(700); }
+        continue;
+      }
+      if (st.type) {
+        const el = page.locator(st.type.sel);
+        if (await el.count()) { await el.first().fill(String(st.type.text || '')); await page.waitForTimeout(500); }
+        continue;
+      }
+      if (st.press) { await page.keyboard.press(String(st.press)); await page.waitForTimeout(400); continue; }
+      if (st.wait) await page.waitForTimeout(Number(st.wait));
+    } catch { /* the assertion below says what is missing, in the row's own words */ }
+  }
+}
 
 /* A team lead with at least one seller in their scope. The fixture makes the account, because
    a manager screen with no sellers under it is empty and a row selector would match nothing -
@@ -262,6 +287,9 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
     /* the panel paints its fields right after the click; wait for one of them rather than sleep */
     await page.waitForSelector('.ldetail:not([hidden])', { timeout: 10_000 }).catch(() => {});
   }
+
+  /* 0. the last mile: whatever this row says it takes to reach the control */
+  if (row.steps && row.steps.length) await replaySteps(page, row.steps);
 
   /* 1. the hook is on screen */
   const found = await page.evaluate((sels) => {

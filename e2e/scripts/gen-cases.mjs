@@ -270,6 +270,9 @@ for (const row of hooks) {
       roles: ROLES.get(row.code) || [],
       skip,
       setup: row.setup || null,
+      /* the last mile to a control: a short click-and-type sequence the case replays before
+         it probes, for anything behind a menu, a search box or an open panel */
+      steps: Array.isArray(row.steps) && row.steps.length ? row.steps : null,
     };
     if (!byArea.has(row.area)) byArea.set(row.area, { title: row.areaTitle, rows: [] });
     byArea.get(row.area).rows.push(entry);

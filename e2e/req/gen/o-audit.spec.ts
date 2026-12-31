@@ -32,7 +32,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -48,7 +49,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-AUDIT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -64,7 +66,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-AUDIT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -86,7 +89,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -102,7 +106,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-AUDIT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -118,7 +123,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -135,7 +141,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -152,7 +159,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-AUDIT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -169,7 +177,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-AUDIT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -186,7 +195,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -203,7 +213,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-AUDIT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -220,7 +231,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -235,7 +247,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -250,7 +263,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-AUDIT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -265,7 +279,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-AUDIT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -280,7 +295,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -295,7 +311,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-AUDIT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -310,7 +327,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -326,7 +344,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-log]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -342,7 +361,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-log]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -358,7 +378,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-log]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -374,7 +395,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-log]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -390,7 +412,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-log]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -406,7 +429,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-log]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -424,7 +448,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -442,7 +467,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-AUDIT-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -460,7 +486,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-AUDIT-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -478,7 +505,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -496,7 +524,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-AUDIT-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -514,7 +543,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -534,7 +564,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -554,7 +585,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-AUDIT-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -574,7 +606,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-AUDIT-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -594,7 +627,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -614,7 +648,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-AUDIT-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -634,7 +669,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -655,7 +691,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -672,7 +709,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-AUDIT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -689,7 +727,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-AUDIT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -710,7 +749,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -727,7 +767,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-AUDIT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -744,7 +785,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

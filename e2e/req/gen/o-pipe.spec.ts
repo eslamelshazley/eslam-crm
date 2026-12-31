@@ -26,7 +26,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-01.R1",
@@ -42,7 +43,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-01.R1",
@@ -58,7 +60,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-01.R1",
@@ -74,7 +77,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-01.R1",
@@ -90,7 +94,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-01.R1",
@@ -106,7 +111,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-batch-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-02.R1",
@@ -122,7 +128,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-02.R1",
@@ -138,7 +145,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-02.R1",
@@ -154,7 +162,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-02.R1",
@@ -170,7 +179,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-02.R1",
@@ -186,7 +196,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-02.R1",
@@ -202,7 +213,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-follow-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-03.R1",
@@ -218,7 +230,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-03.R1",
@@ -234,7 +247,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-03.R1",
@@ -250,7 +264,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-03.R1",
@@ -266,7 +281,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-03.R1",
@@ -282,7 +298,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-03.R1",
@@ -298,7 +315,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-meet-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-04.R1",
@@ -314,7 +332,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-04.R1",
@@ -330,7 +349,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-04.R1",
@@ -346,7 +366,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-04.R1",
@@ -362,7 +383,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-04.R1",
@@ -378,7 +400,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-04.R1",
@@ -394,7 +417,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=mp-done-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R1",
@@ -411,7 +435,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `lists` row and its leads; duplicates and blocked numbers dropped and counted",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R1",
@@ -428,7 +453,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PIPE-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R1",
@@ -445,7 +471,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PIPE-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R1",
@@ -462,7 +489,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `lists` row and its leads; duplicates and blocked numbers dropped and counted",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R1",
@@ -479,7 +507,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PIPE-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R1",
@@ -496,7 +525,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R3",
@@ -514,7 +544,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R3",
@@ -528,7 +559,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-PIPE-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R3",
@@ -542,7 +574,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-PIPE-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R3",
@@ -560,7 +593,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R3",
@@ -574,7 +608,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-PIPE-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R3",
@@ -588,7 +623,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R4",
@@ -610,7 +646,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R4",
@@ -626,7 +663,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PIPE-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R4",
@@ -642,7 +680,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PIPE-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R4",
@@ -664,7 +703,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R4",
@@ -680,7 +720,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PIPE-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R4",
@@ -696,7 +737,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R1",
@@ -716,7 +758,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R1",
@@ -730,7 +773,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R1",
@@ -744,7 +788,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R1",
@@ -764,7 +809,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R1",
@@ -778,7 +824,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-PIPE-07.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R1",
@@ -792,7 +839,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R2",
@@ -812,7 +860,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R2",
@@ -826,7 +875,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R2",
@@ -840,7 +890,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R2",
@@ -860,7 +911,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R2",
@@ -874,7 +926,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-PIPE-07.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R2",
@@ -888,7 +941,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R6",
@@ -908,7 +962,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R6",
@@ -924,7 +979,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PIPE-05.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R6",
@@ -940,7 +996,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PIPE-05.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R6",
@@ -960,7 +1017,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R6",
@@ -976,7 +1034,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PIPE-05.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R6",
@@ -992,7 +1051,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1012,7 +1072,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1028,7 +1089,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PIPE-05.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1044,7 +1106,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PIPE-05.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1064,7 +1127,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1080,7 +1144,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PIPE-05.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1096,7 +1161,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1118,7 +1184,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1134,7 +1201,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PIPE-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1150,7 +1218,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PIPE-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1172,7 +1241,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1188,7 +1258,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PIPE-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1204,7 +1275,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1227,7 +1299,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1243,7 +1316,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PIPE-06.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1259,7 +1333,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PIPE-06.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1282,7 +1357,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1298,7 +1374,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PIPE-06.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1314,7 +1391,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R4",
@@ -1334,7 +1412,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R4",
@@ -1348,7 +1427,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R4",
@@ -1362,7 +1442,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R4",
@@ -1382,7 +1463,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R4",
@@ -1396,7 +1478,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-PIPE-07.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R4",
@@ -1410,7 +1493,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R5",
@@ -1428,7 +1512,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R5",
@@ -1442,7 +1527,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R5",
@@ -1456,7 +1542,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R5",
@@ -1474,7 +1561,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R5",
@@ -1488,7 +1576,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-PIPE-07.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R5",
@@ -1502,7 +1591,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R6",
@@ -1520,7 +1610,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R6",
@@ -1534,7 +1625,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-PIPE-07.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R6",
@@ -1548,7 +1640,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-PIPE-07.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R6",
@@ -1566,7 +1659,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R6",
@@ -1580,7 +1674,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-PIPE-07.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PIPE-07.R6",
@@ -1594,7 +1689,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

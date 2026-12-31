@@ -31,7 +31,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R1",
@@ -46,7 +47,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R1",
@@ -61,7 +63,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R1",
@@ -82,7 +85,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R1",
@@ -97,7 +101,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R1",
@@ -112,7 +117,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R3",
@@ -134,7 +140,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R3",
@@ -150,7 +157,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R3",
@@ -166,7 +174,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R3",
@@ -188,7 +197,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R3",
@@ -204,7 +214,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-01.R3",
@@ -220,7 +231,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R1",
@@ -241,7 +253,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R1",
@@ -256,7 +269,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R1",
@@ -271,7 +285,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R1",
@@ -292,7 +307,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R1",
@@ -307,7 +323,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R1",
@@ -322,7 +339,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R2",
@@ -337,7 +355,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R2",
@@ -352,7 +371,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R2",
@@ -367,7 +387,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R2",
@@ -382,7 +403,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R2",
@@ -397,7 +419,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-02.R2",
@@ -412,7 +435,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R1",
@@ -428,7 +452,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: funnel",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R1",
@@ -444,7 +469,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R1",
@@ -460,7 +486,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R1",
@@ -476,7 +503,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: funnel",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R1",
@@ -492,7 +520,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R1",
@@ -508,7 +537,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R2",
@@ -524,7 +554,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: result_mix",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R2",
@@ -540,7 +571,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R2",
@@ -556,7 +588,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R2",
@@ -572,7 +605,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: result_mix",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R2",
@@ -588,7 +622,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-03.R2",
@@ -604,7 +639,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R1",
@@ -624,7 +660,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R1",
@@ -638,7 +675,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-KPI-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R1",
@@ -652,7 +690,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-KPI-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R1",
@@ -672,7 +711,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R1",
@@ -686,7 +726,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-KPI-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R1",
@@ -700,7 +741,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R2",
@@ -721,7 +763,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R2",
@@ -736,7 +779,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-KPI-05.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R2",
@@ -751,7 +795,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-KPI-05.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R2",
@@ -772,7 +817,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R2",
@@ -787,7 +833,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-KPI-05.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R2",
@@ -802,7 +849,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R3",
@@ -822,7 +870,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R3",
@@ -836,7 +885,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-KPI-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R3",
@@ -850,7 +900,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-KPI-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R3",
@@ -870,7 +921,8 @@ const ROWS = [
    "T"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R3",
@@ -884,7 +936,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-KPI-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-05.R3",
@@ -898,7 +951,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R1",
@@ -915,7 +969,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: target_actual",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R1",
@@ -932,7 +987,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R1",
@@ -949,7 +1005,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R1",
@@ -966,7 +1023,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: target_actual",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R1",
@@ -983,7 +1041,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R1",
@@ -1000,7 +1059,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R2",
@@ -1022,7 +1082,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R2",
@@ -1038,7 +1099,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-KPI-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R2",
@@ -1054,7 +1116,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-KPI-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R2",
@@ -1076,7 +1139,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R2",
@@ -1092,7 +1156,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-KPI-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-KPI-06.R2",
@@ -1108,7 +1173,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-KPI-06.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

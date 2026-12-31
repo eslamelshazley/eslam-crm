@@ -27,7 +27,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `sales` row for the lead; a second call refused; `sales` count still 1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R1",
@@ -44,7 +45,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-DEAL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R1",
@@ -61,7 +63,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-DEAL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R1",
@@ -78,7 +81,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `sales` row for the lead; a second call refused; `sales` count still 1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R1",
@@ -95,7 +99,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-DEAL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R1",
@@ -112,7 +117,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R2",
@@ -128,7 +134,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R2",
@@ -144,7 +151,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-DEAL-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R2",
@@ -160,7 +168,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-DEAL-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R2",
@@ -176,7 +185,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R2",
@@ -192,7 +202,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-DEAL-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R2",
@@ -208,7 +219,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R3",
@@ -225,7 +237,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A deal's commission equals its amount times its share, shown per seller for the period.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R3",
@@ -242,7 +255,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-DEAL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R3",
@@ -259,7 +273,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-DEAL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R3",
@@ -276,7 +291,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A deal's commission equals its amount times its share, shown per seller for the period.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R3",
@@ -293,7 +309,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-DEAL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R3",
@@ -310,7 +327,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R4",
@@ -327,7 +345,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R4",
@@ -344,7 +363,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-DEAL-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R4",
@@ -361,7 +381,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-DEAL-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R4",
@@ -378,7 +399,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R4",
@@ -395,7 +417,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-DEAL-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-01.R4",
@@ -412,7 +435,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R4",
@@ -427,7 +451,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R4",
@@ -442,7 +467,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R4",
@@ -457,7 +483,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R4",
@@ -472,7 +499,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R4",
@@ -487,7 +515,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R4",
@@ -502,7 +531,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R5",
@@ -517,7 +547,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R5",
@@ -532,7 +563,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R5",
@@ -547,7 +579,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R5",
@@ -562,7 +595,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R5",
@@ -577,7 +611,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R5",
@@ -592,7 +627,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R6",
@@ -607,7 +643,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R6",
@@ -622,7 +659,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R6",
@@ -637,7 +675,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R6",
@@ -652,7 +691,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R6",
@@ -667,7 +707,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-DEAL-02.R6",
@@ -682,7 +723,8 @@ const ROWS = [
    "S"
   ],
   "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

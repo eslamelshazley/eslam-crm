@@ -29,7 +29,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R2",
@@ -48,7 +49,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-BCAST-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R2",
@@ -67,7 +69,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-BCAST-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R2",
@@ -86,7 +89,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R2",
@@ -105,7 +109,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-BCAST-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R2",
@@ -124,7 +129,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-02.R1",
@@ -140,7 +146,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-02.R1",
@@ -156,7 +163,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-02.R1",
@@ -172,7 +180,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-02.R1",
@@ -188,7 +197,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-02.R1",
@@ -204,7 +214,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-02.R1",
@@ -220,7 +231,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-read]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-03.R1",
@@ -237,7 +249,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-03.R1",
@@ -254,7 +267,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-03.R1",
@@ -271,7 +285,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-03.R1",
@@ -288,7 +303,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-03.R1",
@@ -305,7 +321,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-03.R1",
@@ -322,7 +339,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-badge]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R3",
@@ -339,7 +357,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R3",
@@ -356,7 +375,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R3",
@@ -373,7 +393,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R3",
@@ -390,7 +411,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R3",
@@ -407,7 +429,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R3",
@@ -424,7 +447,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R4",
@@ -441,7 +465,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R4",
@@ -458,7 +483,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R4",
@@ -475,7 +501,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R4",
@@ -492,7 +519,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R4",
@@ -509,7 +537,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-BCAST-01.R4",
@@ -526,7 +555,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=bcast-people]",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

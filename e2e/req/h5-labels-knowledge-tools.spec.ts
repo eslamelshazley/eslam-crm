@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures';
 import { REQUIREMENTS, resolveCode } from '../requirements';
-import { hasSeller, NO_SELLER, login, openRail } from '../helpers';
+import { hasSeller, hasOwner, NO_SELLER, login, openRail } from '../helpers';
 import { rows } from '../hooks';
 
 /* H5 — Labels, knowledge and tools. Five cases per requirement, named with its code plus
@@ -164,5 +164,129 @@ test.describe('H5 · the knowledge tree', () => {
     test.skip(!listed, 'مفيش نقاط على الخريطة');
     const pins = await page.locator('#kmap .leaflet-marker-icon').count();
     expect(pins, 'كل نقطة في القايمة ليها دبوس على الخريطة').toBe(listed);
+  });
+});
+
+/* ---- written 31 December 2026: S-LABEL-03 ----
+   Label distribution. The save path read before writing: a share save writes
+   labels.dist_mode='share', dist_seller_id=null, auto=false, then one routing row per picked
+   seller (share_pct, priority in the order picked, the existing daily cap kept), then deletes
+   the routing rows of the sellers no longer picked; a total other than 100 is refused before
+   anything is written. The mode picker is hidden for a team lead, who writes shares only.
+   Written against the build; not run. */
+
+const NO_OWNER = 'E2E_OWNER_USERNAME and E2E_OWNER_PASSWORD are not set';
+
+test.describe('H5 · label distribution', () => {
+  const openDist = async (page: any, labelId: string) => {
+    await page.locator('[data-ldist="' + labelId + '"]').first().click();
+    await expect(page.locator('#distovl')).toBeVisible({ timeout: 20_000 });
+  };
+  const labelRow = async (page: any, id: string) => ((await rows(page, 'labels', {} as any)) || []).find((l: any) => String(l.id) === String(id)) || {};
+
+  test('S-LABEL-03.R4-a · a share split saves one routing row per seller with its percentage', async ({ page }) => {
+    test.skip(!hasOwner(), NO_OWNER);
+    await login(page, 'owner');
+    await openRail(page, 'labels');
+    await expect(page.locator('#screen-labels')).toBeVisible({ timeout: 20_000 });
+    const labels = await rows(page, 'labels', {} as any);
+    test.skip(!(labels || []).length, 'مفيش ليبلز في القاعدة');
+    const lbl = (labels as any[])[0];
+    const was = { mode: lbl.dist_mode || 'none', seller: lbl.dist_seller_id || '', auto: !!lbl.auto };
+    const wasShares = await rows(page, 'routing', { label_id: lbl.id } as any);
+    await openDist(page, lbl.id);
+    await page.selectOption('#dist-mode', 'share');
+    const boxes = page.locator('#distovl [data-shs]');
+    const ids = await boxes.evaluateAll((els) => els.map((e) => e.getAttribute('data-shs')));
+    test.skip(ids.length < 2, 'محتاج سيلزين على الأقل في القايمة');
+    await boxes.nth(0).check();
+    await boxes.nth(1).check();
+    await page.fill('[data-shp="' + ids[0] + '"]', '60');
+    await page.fill('[data-shp="' + ids[1] + '"]', '40');
+    await expect(page.locator('#share-total'), 'المجموع اتظبط على 100').toContainText('100');
+    await page.click('#dist-save');
+    await expect(page.locator('#toast')).toContainText('اتحفظ التوزيع');
+    const after = await labelRow(page, lbl.id);
+    expect(after.dist_mode, 'الليبل بقى نسب').toBe('share');
+    expect(after.dist_seller_id || '', 'ومفيش سيلز معين').toBe('');
+    const shares = await rows(page, 'routing', { label_id: lbl.id } as any);
+    const first = (shares as any[]).find((r: any) => String(r.seller_id) === String(ids[0])) || {};
+    const second = (shares as any[]).find((r: any) => String(r.seller_id) === String(ids[1])) || {};
+    expect(Number(first.share_pct), 'نسبة السيلز الأول').toBe(60);
+    expect(Number(second.share_pct), 'نسبة السيلز التاني').toBe(40);
+    expect(Number(first.priority), 'الأول أولوية 1').toBe(1);
+    expect(Number(second.priority), 'التاني أولوية 2').toBe(2);
+    /* put the label back the way the other cases expect to find it */
+    await openDist(page, lbl.id);
+    if (was.mode === 'share' && (wasShares as any[]).length) {
+      await page.selectOption('#dist-mode', 'share');
+      const all = page.locator('#distovl [data-shs]');
+      const allIds = await all.evaluateAll((els) => els.map((e) => e.getAttribute('data-shs')));
+      for (const sid of allIds) {
+        const prior = (wasShares as any[]).find((r: any) => String(r.seller_id) === String(sid));
+        const box = page.locator('[data-shs="' + sid + '"]');
+        if (prior && Number(prior.share_pct) > 0) {
+          await box.check();
+          await page.fill('[data-shp="' + sid + '"]', String(Number(prior.share_pct)));
+        } else if (await box.isChecked()) {
+          await box.uncheck();
+        }
+      }
+      await page.click('#dist-save');
+      await page.waitForTimeout(1500);
+    } else {
+      await page.selectOption('#dist-mode', was.mode);
+      if (was.mode === 'seller' && was.seller) await page.selectOption('#dist-seller', String(was.seller));
+      await page.click('#dist-save');
+      await page.waitForTimeout(1500);
+      const back = await labelRow(page, lbl.id);
+      expect(back.dist_mode || 'none', 'الليبل رجع لطريقة توزيعه').toBe(was.mode);
+    }
+  });
+
+  test('S-LABEL-03.R7-a · a split that adds up to ninety percent is refused and nothing is saved', async ({ page }) => {
+    test.skip(!hasOwner(), NO_OWNER);
+    await login(page, 'owner');
+    await openRail(page, 'labels');
+    await expect(page.locator('#screen-labels')).toBeVisible({ timeout: 20_000 });
+    const labels = await rows(page, 'labels', {} as any);
+    test.skip(!(labels || []).length, 'مفيش ليبلز في القاعدة');
+    const lbl = (labels as any[])[0];
+    const before = await labelRow(page, lbl.id);
+    const beforeShares = await rows(page, 'routing', { label_id: lbl.id } as any);
+    await openDist(page, lbl.id);
+    await page.selectOption('#dist-mode', 'share');
+    const boxes = page.locator('#distovl [data-shs]');
+    const ids = await boxes.evaluateAll((els) => els.map((e) => e.getAttribute('data-shs')));
+    test.skip(!ids.length, 'مفيش سيلز في القايمة');
+    await boxes.nth(0).check();
+    await page.fill('[data-shp="' + ids[0] + '"]', '90');
+    await expect(page.locator('#share-total'), 'الشاشة بتقول الناقص').toContainText('90');
+    await page.click('#dist-save');
+    await expect(page.locator('#toast'), 'الرفض بيقول المجموع غلط').toContainText('100');
+    await expect(page.locator('#distovl'), 'البوب أب بيفضل مفتوح').toBeVisible();
+    const after = await labelRow(page, lbl.id);
+    expect(after.dist_mode || 'none', 'الوضع ما اتغيرش').toBe(before.dist_mode || 'none');
+    const afterShares = await rows(page, 'routing', { label_id: lbl.id } as any);
+    expect((afterShares as any[]).length, 'مفيش صف نسب اتكتب').toBe((beforeShares as any[]).length);
+    await page.click('#dist-cancel');
+  });
+
+  test('S-LABEL-03.R8-a · a seller who is switched off is not offered in the split', async ({ page }) => {
+    test.skip(!hasOwner(), NO_OWNER);
+    await login(page, 'owner');
+    await openRail(page, 'labels');
+    await expect(page.locator('#screen-labels')).toBeVisible({ timeout: 20_000 });
+    const labels = await rows(page, 'labels', {} as any);
+    test.skip(!(labels || []).length, 'مفيش ليبلز في القاعدة');
+    const people = await rows(page, 'profiles', {} as any);
+    const off = (people || []).filter((p: any) => p.active === false && ['owner', 'head_of_sales'].indexOf(p.role_code) === -1);
+    test.skip(!off.length, 'مفيش حساب متقفل في القاعدة');
+    await openDist(page, (labels as any[])[0].id);
+    const offered = await page.locator('#distovl [data-shs]').evaluateAll((els) => els.map((e) => e.getAttribute('data-shs')));
+    for (const p of off as any[]) {
+      expect(offered, 'الحساب المتقفل ' + (p.username || p.id) + ' مش في التقسيم').not.toContain(String(p.id));
+    }
+    await page.click('#dist-cancel');
   });
 });

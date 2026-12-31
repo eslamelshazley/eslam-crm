@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures';
 import { REQUIREMENTS, resolveCode } from '../requirements';
 import { hasSeller, NO_SELLER, login, openRail, expectToast } from '../helpers';
-import { rows } from '../hooks';
+import { rows, raw } from '../hooks';
 
 /* H3 — Calendar and notifications. Five cases per requirement, named with its code plus
    a suffix (‑a … ‑e). A case still marked fixme reads as not written, never as a pass. */
@@ -283,5 +283,90 @@ test.describe('H3 · the meeting line under an event', () => {
     }
     if (withDetail) expect(sawDetail, 'الميتنج اللي عليه بيانات بيوري الملخص').toBe(true);
     if (bare) expect(sawBare, 'الميتنج الفاضي مش بيوري ملخص').toBe(true);
+  });
+});
+
+/* ---- written 31 December 2026: S-NOTIF-05 ----
+   The reminder popup. The fixture is test.test_seed_reminder (migration 0263): a meeting on the
+   signed-in seller at now() plus the minutes asked for. The window the app applies is fifteen
+   minutes before the time to sixty minutes after it, and the app checks at boot and every 45
+   seconds. Written against the build; not run. */
+
+test.describe('H3 · due reminders', () => {
+  const seedReminder = async (page: any, minutes: number) => {
+    const seeded = await raw(page, 'test_seed_reminder', { p_minutes: minutes });
+    expect(seeded.status, 'الفيكستشور اتعمل').toBeLessThan(300);
+    return seeded.body as any;
+  };
+  const cleanup = async (page: any, leadId: string) => {
+    await raw(page, 'test_reset_reminder', { p_lead: leadId });
+  };
+
+  test('S-NOTIF-05.R1-a · a meeting inside the window pops once, with snooze and dismiss', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const made = await seedReminder(page, 5);
+    await page.reload();
+    await page.waitForFunction(() => (window as any).__crmBooted === true, null, { timeout: 30_000 });
+    const pop = page.locator('#reminder');
+    await expect(pop, 'المنبه طلع').toBeVisible({ timeout: 30_000 });
+    await expect(pop).toContainText('عندك ميتنج');
+    await expect(pop, 'اسم العميل').toContainText('QA reminder seed');
+    await expect(pop.locator('[data-snooze]'), 'فيه تأجيل').toHaveCount(3);
+    await page.click('#pop-close');
+    await expect(pop, 'اتقفل').toHaveCount(0);
+    /* once per event: the same meeting does not come back on the next load */
+    await page.reload();
+    await page.waitForTimeout(9000);
+    await expect(page.locator('#reminder'), 'مش بيرجع تاني لنفس الميتنج').toHaveCount(0);
+    await cleanup(page, String(made.lead_id));
+  });
+
+  test('S-NOTIF-05.R2-a · a meeting more than fifteen minutes away does not pop yet', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const made = await seedReminder(page, 90);
+    await page.reload();
+    await page.waitForFunction(() => (window as any).__crmBooted === true, null, { timeout: 30_000 });
+    await page.waitForTimeout(9000);
+    await expect(page.locator('#reminder'), 'بعيد عن الميعاد، مفيش منبه').toHaveCount(0);
+    await cleanup(page, String(made.lead_id));
+  });
+
+  test('S-NOTIF-05.R3-a · a time that passed while the tab was closed is not shown when it opens', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    /* a meeting thirty minutes in the past: its window opened and closed before this load */
+    const made = await seedReminder(page, -30);
+    await page.reload();
+    await page.waitForFunction(() => (window as any).__crmBooted === true, null, { timeout: 30_000 });
+    await page.waitForTimeout(9000);
+    await expect(page.locator('#reminder'), 'اللي فاته وقته مش بيطلع متأخر').toHaveCount(0);
+    await cleanup(page, String(made.lead_id));
+  });
+
+  test('S-NOTIF-05.R4-a · a snoozed reminder returns when the snooze runs out, and the mark survives a reload', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    const made = await seedReminder(page, -10);
+    /* the device marks: a snooze that has already run out, and no reminded mark */
+    await page.evaluate((mtgId) => {
+      const m = JSON.parse(localStorage.getItem('crm_snooze') || '{}');
+      m['m' + mtgId] = Date.now() - 1000;
+      localStorage.setItem('crm_snooze', JSON.stringify(m));
+    }, String(made.meeting_id));
+    await page.reload();
+    await page.waitForFunction(() => (window as any).__crmBooted === true, null, { timeout: 30_000 });
+    const pop = page.locator('#reminder');
+    await expect(pop, 'المنبه المؤجل رجع').toBeVisible({ timeout: 30_000 });
+    await page.click('#pop-close');
+    await expect(pop).toHaveCount(0);
+    const marks = await page.evaluate(() => JSON.parse(localStorage.getItem('crm_reminded') || '[]'));
+    expect(marks, 'العلامة اتحطت على الجهاز').toContain('m' + String(made.meeting_id));
+    /* the mark survives a reload, so it does not pop again on that device */
+    await page.reload();
+    await page.waitForTimeout(9000);
+    await expect(page.locator('#reminder'), 'العلامة فضلت بعد الريلود').toHaveCount(0);
+    await cleanup(page, String(made.lead_id));
   });
 });

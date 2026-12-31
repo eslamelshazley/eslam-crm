@@ -145,7 +145,8 @@
   "retired": [
    "A-SHELL-02.R3",
    "A-SHELL-02.R4"
-  ]
+  ],
+  "unwritten_why": "unwritten: the read-only half is covered by A-SHELL-02.R3-b and the theme half by A-SHELL-03.R1."
  },
  {
   "area": "A-SHELL",
@@ -153,7 +154,8 @@
   "code": "A-SHELL-02.R2",
   "hook": "`#ma-phone`, `#ma-save`",
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "readback": "`profiles.phone_e164` in +20 form for every local form seeded"
+  "readback": "`profiles.phone_e164` in +20 form for every local form seeded",
+  "unwritten_why": "unwritten: not read."
  },
  {
   "area": "A-SHELL",
@@ -169,7 +171,8 @@
   "code": "A-SHELL-04.R1",
   "hook": "`[data-testid=lang-toggle]`",
   "call": "`setLang('en')`",
-  "readback": "`documentElement.lang` and `dir`; one known label's text"
+  "readback": "`documentElement.lang` and `dir`; one known label's text",
+  "unwritten_why": "unwritten: the language switch on a signed-in screen was not read."
  },
  {
   "area": "A-SHELL",
@@ -185,7 +188,8 @@
   "code": "A-SHELL-05.R1",
   "hook": "`[data-testid=screen-root]` per management screen",
   "call": "`setLang('en')`",
-  "readback": "no Arabic character left in any `[data-i18n]` node on the screen"
+  "readback": "no Arabic character left in any `[data-i18n]` node on the screen",
+  "unwritten_why": "unwritten: not read."
  },
  {
   "area": "A-SHELL",
@@ -205,7 +209,8 @@
   "retired": [
    "A-SHELL-07.R2",
    "A-SHELL-07.R3"
-  ]
+  ],
+  "unwritten_why": "partly covered by A-SHELL-07.R2-a and A-SHELL-07.R3-a; the one-deploy-one-reload rule needs both halves in one run."
  },
  {
   "area": "A-SHELL",
@@ -227,7 +232,8 @@
    "A-SHELL-09.R3",
    "A-SHELL-09.R4",
    "A-SHELL-09.R5"
-  ]
+  ],
+  "unwritten_why": "unwritten: not read."
  },
  {
   "area": "A-SHELL",
@@ -1134,7 +1140,8 @@
   "code": "S-CAL-01.R1",
   "hook": "`[data-view=month]`, `[data-testid=cal-dot]`",
   "call": "`drawCalendar('seller')`",
-  "readback": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time"
+  "readback": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time",
+  "unwritten_why": "unwritten: the dots and the legend need seeded events on known days; no fixture places them."
  },
  {
   "area": "S-CAL",
@@ -1142,7 +1149,8 @@
   "code": "S-CAL-01.R2",
   "hook": "`[data-view=month]`",
   "call": "`calLoad()`",
-  "readback": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched"
+  "readback": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched",
+  "unwritten_why": "unwritten: proving only the visible range loads needs an event in the next month; no fixture places one."
  },
  {
   "area": "S-CAL",
@@ -1166,7 +1174,8 @@
   "code": "S-CAL-04.R1",
   "hook": "`[data-testid=cal-next]`, `[data-testid=cal-prev]`",
   "call": "`drawCalendar()`",
-  "readback": "one month or one week per press; `data-view` unchanged"
+  "readback": "one month or one week per press; `data-view` unchanged",
+  "unwritten_why": "unwritten: the step controls were not read."
  },
  {
   "area": "S-CAL",
@@ -1174,7 +1183,8 @@
   "code": "S-CAL-05.R1",
   "hook": "`[data-testid=cal-seller]`",
   "call": "`drawCalendar('seller')`",
-  "readback": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner"
+  "readback": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner",
+  "unwritten_why": "unwritten: needs a manager session and a second seller with events."
  },
  {
   "area": "S-CAL",
@@ -1258,7 +1268,8 @@
   "call": "`enablePush()`",
   "readback": "`push_subscriptions` row with endpoint, p256dh and auth for the user",
   "repointed_selector_from": "`[data-testid=push-enable]`",
-  "repointed_why": "the \"فعّل إشعارات الموبايل\" button that calls enablePush()"
+  "repointed_why": "the \"فعّل إشعارات الموبايل\" button that calls enablePush()",
+  "unwritten_why": "unwritten: a real push subscription is not available to the suite; the screen states are covered by S-NOTIF-04.R2."
  },
  {
   "area": "S-NOTIF",
@@ -1493,7 +1504,8 @@
   "code": "S-KNOW-01.R2",
   "hook": "`[data-testid=kmap-item]`",
   "call": "`drawKmap(node)`",
-  "readback": "the map centre equals that point's lat and lng"
+  "readback": "the map centre equals that point's lat and lng",
+  "unwritten_why": "unwritten: centring the map on a pin is Leaflet state, not DOM; a case would need a screenshot comparison."
  },
  {
   "area": "S-KNOW",
@@ -1515,7 +1527,8 @@
   "retired": [
    "S-KNOW-03.R2",
    "S-KNOW-03.R3"
-  ]
+  ],
+  "unwritten_why": "unwritten: the page editor save path was not read."
  },
  {
   "area": "S-LABEL",
@@ -1525,7 +1538,8 @@
   "call": "`saveLabel()`, `deleteLabel()`",
   "readback": "`labels` row created, renamed, then gone",
   "repointed_selector_from": "`[data-testid=lbl-save]`, `[data-testid=lbl-del]`",
-  "repointed_why": "create is #lb-add, rename is data-lbedit, delete is data-lbdel on the owner labels screen"
+  "repointed_why": "create is #lb-add, rename is data-lbedit, delete is data-lbdel on the owner labels screen",
+  "unwritten_why": "unwritten: create and rename are read, but delete is the three-statement path S-LABEL-01.R3 records."
  },
  {
   "area": "S-LABEL",
@@ -1545,7 +1559,8 @@
   "call": "`deleteLabel()` with `test_fail_next`",
   "readback": "on failure the label, its `lead_labels` links and its `routing` rows all survive",
   "repointed_selector_from": "`[data-testid=lbl-del]`",
-  "repointed_why": "the delete button; the delete itself is three statements in app.js, not one transaction"
+  "repointed_why": "the delete button; the delete itself is three statements in app.js, not one transaction",
+  "unwritten_why": "not written as a pass on purpose: the build deletes in three statements behind a confirm, not in one transaction."
  },
  {
   "area": "S-LABEL",
@@ -1555,7 +1570,8 @@
   "call": "`assignByLabel(label,leads)`",
   "readback": "`lead_labels` rows added; chips repainted",
   "repointed_selector_from": "`[data-testid=lbl-assign]`",
-  "repointed_why": "the \"+ ليبل\" button on a lead row, which opens the label picker"
+  "repointed_why": "the \"+ ليبل\" button on a lead row, which opens the label picker",
+  "unwritten_why": "unwritten: needs an open lead to add a label to, and the picker save path was not read."
  },
  {
   "area": "S-LABEL",
@@ -3235,7 +3251,8 @@
   "from": "atomic-split",
   "parent": "S-REQ-02.R1",
   "repointed_selector_from": "`[data-testid=req-approve]`",
-  "repointed_why": "approve and refuse call crm_decide_request"
+  "repointed_why": "approve and refuse call crm_decide_request",
+  "unwritten_why": "unwritten: needs a pending request on a unit the qa seller listed; only the approve path is covered, by S-REQ-02.R2-a."
  },
  {
   "area": "S-REQ",
@@ -3247,7 +3264,8 @@
   "from": "atomic-split",
   "parent": "S-REQ-02.R1",
   "repointed_selector_from": "`[data-testid=req-approve]`",
-  "repointed_why": "the same buttons, shown to whoever may decide"
+  "repointed_why": "the same buttons, shown to whoever may decide",
+  "unwritten_why": "unwritten: same fixture as S-REQ-02.R3."
  },
  {
   "area": "S-REQ",
@@ -3269,7 +3287,8 @@
   "from": "atomic-split",
   "parent": "S-REQ-03.R1",
   "repointed_selector_from": "`.rail button[data-stab=requests] .rail-badge`",
-  "repointed_why": "markReqBadge() writes the pending contact_requests count on the requests tab"
+  "repointed_why": "markReqBadge() writes the pending contact_requests count on the requests tab",
+  "unwritten_why": "unwritten: raising the badge needs a pending request or a notice, and no fixture creates one."
  },
  {
   "area": "S-REQ",
@@ -3281,7 +3300,8 @@
   "from": "atomic-split",
   "parent": "S-REQ-03.R1",
   "repointed_selector_from": "`[data-testid=req-badge]`, `[data-testid=req-popup]`",
-  "repointed_why": "the popup maybeShowReqPopup() builds"
+  "repointed_why": "the popup maybeShowReqPopup() builds",
+  "unwritten_why": "unwritten: the popup needs a request waiting on the signed-in user; no fixture creates one."
  },
  {
   "area": "S-BCAST",
@@ -3335,7 +3355,8 @@
   "call": "`openPointForm()` as a manager, then as a seller",
   "readback": "The point appears after saving.",
   "from": "atomic-split",
-  "parent": "S-KNOW-03.R1"
+  "parent": "S-KNOW-03.R1",
+  "unwritten_why": "unwritten: the page editor save path was not read."
  },
  {
   "area": "S-KNOW",
@@ -3345,7 +3366,8 @@
   "call": "`openPointForm()` as a manager, then as a seller",
   "readback": "A seller has no add control, and a forced add is refused.",
   "from": "atomic-split",
-  "parent": "S-KNOW-03.R1"
+  "parent": "S-KNOW-03.R1",
+  "unwritten_why": "unwritten: the page editor save path was not read."
  },
  {
   "area": "S-LABEL",
@@ -3369,7 +3391,8 @@
   "from": "atomic-split",
   "parent": "S-LABEL-03.R1",
   "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
-  "repointed_why": "the mode picker; \"مفيش\" keeps the lead in the pool"
+  "repointed_why": "the mode picker; \"مفيش\" keeps the lead in the pool",
+  "unwritten_why": "unwritten: needs a labelled lead sitting in the pool with nobody eligible to take it; the pool path is crm_route_by_label and there is no fixture that puts one there."
  },
  {
   "area": "S-LABEL",
@@ -3381,7 +3404,8 @@
   "from": "atomic-split",
   "parent": "S-LABEL-03.R1",
   "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
-  "repointed_why": "the label's own mode and shares, apart from a campaign's"
+  "repointed_why": "the label's own mode and shares, apart from a campaign's",
+  "unwritten_why": "unwritten: the shares-only dialog needs a team-lead session, and the suite has no team-lead account."
  },
  {
   "area": "S-LABEL",

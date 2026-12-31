@@ -18,3 +18,13 @@ touches; a case that changes state another case depends on belongs here with its
 - **A-SHELL-07.R3-a** intercepts `sw.js` with a worker whose cache names a newer build and asserts
   one reload. It cannot assert that the tab then shows the new build, because the served
   `index.html` in a test is still the old one; only a real deploy makes that half true.
+
+## Fixtures added on 31 December 2026
+
+- **test.test_seed_reminder(p_minutes)** and **test.test_reset_reminder(p_lead)** (migration 0263)
+  exist so the reminder cases can put a meeting at a chosen distance from now. The seed writes a
+  lead, its lead_state and a meeting on the caller, nothing else; the reset takes all three away.
+  A case that seeds one and dies before its cleanup leaves a «QA reminder seed» lead behind.
+- **S-LABEL-03.R4-a** writes a share split on the first label and then restores the label's
+  previous mode and percentages in the same case. It writes routing rows, so a run that dies in
+  the middle leaves that label split between two sellers.

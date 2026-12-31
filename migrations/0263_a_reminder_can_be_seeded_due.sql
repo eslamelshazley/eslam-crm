@@ -1,0 +1,66 @@
+-- ============================================================================
+-- 0263_a_reminder_can_be_seeded_due.sql
+-- Status: not applied to live by this branch. Numbered 0263 by the writer on 31 December 2026
+--   (the ledger's highest is 0262).
+-- What it does: adds two test-only functions so the reminder cases have a fixture at all.
+--   test.test_seed_reminder(p_minutes) puts a meeting on the caller at now() + p_minutes
+--   minutes, with its lead and its lead_state, and returns the ids. test.test_reset_reminder
+--   takes them away again.
+--   No product table, policy, trigger or grant changes: the fixture writes the rows a seller
+--   writes through the meeting panel, and the reminder is still the app's own timer reading
+--   meetings and lead_state. The window the app uses (fifteen minutes before to sixty after)
+--   is not encoded here, because it is the app's rule and the case is what proves it.
+-- Dependencies: 0082 (the guard, the schema and the grants), 0156 (lead_state_callback_required)
+-- Reverse: drop function test.test_seed_reminder(integer), test.test_reset_reminder(uuid);
+-- ============================================================================
+
+begin;
+
+create or replace function test.test_seed_reminder(p_minutes integer default 5)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, test
+as $fn$
+declare
+  v_uid uuid;
+  v_lead uuid;
+  v_meet uuid;
+  v_at timestamptz;
+begin
+  v_uid := test._guard();
+  v_at := now() + make_interval(mins => coalesce(p_minutes, 5));
+  insert into public.leads (full_name, phone_e164, phone_raw, owner_id, project)
+  values ('QA reminder seed', '+20105' || lpad((random() * 9999999)::int::text, 7, '0'),
+          '+20105', v_uid, 'QA seed')
+  returning id into v_lead;
+  insert into public.lead_state (lead_id, status_code, updated_by)
+  values (v_lead, 'meeting_set', v_uid);
+  insert into public.meetings (lead_id, seller_id, scheduled_at, kind, held)
+  values (v_lead, v_uid, v_at, 'visit', false)
+  returning id into v_meet;
+  return jsonb_build_object('lead_id', v_lead, 'meeting_id', v_meet, 'seller_id', v_uid,
+                            'scheduled_at', v_at);
+end $fn$;
+
+create or replace function test.test_reset_reminder(p_lead uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public, test
+as $fn$
+begin
+  perform test._guard();
+  delete from public.meetings where lead_id = p_lead;
+  delete from public.lead_state where lead_id = p_lead;
+  delete from public.leads where id = p_lead;
+end $fn$;
+
+-- 0082 revoked execute from public and anon for the functions that existed then; a function
+-- created later starts open, so the same two lines are needed here.
+revoke execute on function test.test_seed_reminder(integer) from public, anon;
+revoke execute on function test.test_reset_reminder(uuid) from public, anon;
+grant execute on function test.test_seed_reminder(integer) to authenticated;
+grant execute on function test.test_reset_reminder(uuid) to authenticated;
+
+commit;

@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -35,8 +35,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -59,8 +57,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -83,8 +79,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -111,8 +105,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -135,8 +127,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -159,8 +149,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -172,18 +160,23 @@ const ROWS = [
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=login-pass]",
+    "expect": "attr",
+    "name": "type",
+    "value": "password"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -205,8 +198,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -228,8 +219,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -241,18 +230,23 @@ const ROWS = [
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=login-pass]",
+    "expect": "attr",
+    "name": "type",
+    "value": "password"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `[data-testid=login-pass]` attribute `type` flips password/text",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -274,8 +268,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -297,8 +289,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -319,8 +309,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -341,8 +329,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -363,8 +349,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -385,8 +369,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -407,8 +389,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -429,8 +409,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -451,8 +429,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -473,8 +449,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -495,8 +469,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -517,8 +489,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -539,8 +509,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -561,8 +529,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -588,8 +554,6 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -615,8 +579,6 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -642,8 +604,6 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -669,8 +629,6 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -696,8 +654,6 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -723,8 +679,6 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -745,8 +699,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -767,8 +719,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -789,8 +739,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -811,8 +759,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -833,8 +779,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -855,8 +799,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -877,8 +819,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -899,8 +839,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -921,8 +859,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -943,8 +879,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -965,8 +899,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -987,8 +919,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1009,8 +939,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1031,8 +959,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1053,8 +979,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1075,8 +999,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1097,8 +1019,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1119,8 +1039,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1131,18 +1049,22 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` per role",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": 7
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: count and order of `[data-testid=rail-item]`: 7, 9, 10, 16",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1163,8 +1085,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1185,8 +1105,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1197,18 +1115,22 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` per role",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": 7
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: count and order of `[data-testid=rail-item]`: 7, 9, 10, 16",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1229,8 +1151,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1251,8 +1171,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1263,18 +1181,23 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` with a saved tab",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab].on",
+    "expect": "attr",
+    "name": "data-stab",
+    "value": "leads"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage['crmtab:<uid>']`; `data-screen` on the shell",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1295,8 +1218,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-06.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1317,8 +1238,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-06.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1329,18 +1248,23 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` with a saved tab",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab].on",
+    "expect": "attr",
+    "name": "data-stab",
+    "value": "leads"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `localStorage['crmtab:<uid>']`; `data-screen` on the shell",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1361,8 +1285,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-06.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1383,8 +1305,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-06.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1395,18 +1315,21 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`boot()` after reload",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: session present; `#login-card` hidden",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1427,8 +1350,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1449,8 +1370,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1461,18 +1380,21 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`boot()` after reload",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: session present; `#login-card` hidden",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1493,8 +1415,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1515,8 +1435,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1537,8 +1455,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1559,8 +1475,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-07.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1581,8 +1495,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-07.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1603,8 +1515,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1625,8 +1535,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-07.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1647,8 +1555,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1667,8 +1573,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1687,8 +1591,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1707,8 +1609,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1727,8 +1627,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1747,8 +1645,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1767,8 +1663,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1787,8 +1681,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1807,8 +1699,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1827,8 +1717,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1847,8 +1735,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1867,8 +1753,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1887,8 +1771,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1907,8 +1789,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1927,8 +1807,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1947,8 +1825,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1967,8 +1843,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1987,8 +1861,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2007,8 +1879,6 @@ const ROWS = [
   "skip": "the hook names no selector for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -2022,8 +1892,6 @@ test.describe('A-AUTH · Access and session (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

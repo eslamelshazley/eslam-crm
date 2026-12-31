@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -32,8 +32,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -51,8 +49,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -70,8 +66,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -95,8 +89,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -114,8 +106,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -133,8 +123,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -152,8 +140,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: note box and DND tick visible; no other box",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -171,8 +157,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -190,8 +174,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -209,8 +191,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: note box and DND tick visible; no other box",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -228,8 +208,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -247,8 +225,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -266,8 +242,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: budget, payment, type, area, CIL, note and callback visible",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -285,8 +259,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -304,8 +276,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -323,8 +293,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: budget, payment, type, area, CIL, note and callback visible",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -342,8 +310,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -361,8 +327,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -384,8 +348,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -403,8 +365,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -422,8 +382,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -445,8 +403,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -464,8 +420,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -483,8 +437,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -509,8 +461,6 @@ const ROWS = [
    "row": "with-meetbox"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -530,8 +480,6 @@ const ROWS = [
    "row": "with-meetbox"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -551,8 +499,6 @@ const ROWS = [
    "row": "with-meetbox"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -577,8 +523,6 @@ const ROWS = [
    "row": "with-meetbox"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -598,8 +542,6 @@ const ROWS = [
    "row": "with-meetbox"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -619,8 +561,6 @@ const ROWS = [
    "row": "with-meetbox"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -639,8 +579,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `meetings` count still 1; `scheduled_at` updated",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -659,8 +597,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -679,8 +615,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -699,8 +633,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `meetings` count still 1; `scheduled_at` updated",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -719,8 +651,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -739,8 +669,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -762,8 +690,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -781,8 +707,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -800,8 +724,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -823,8 +745,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -842,8 +762,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -861,8 +779,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -883,8 +799,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `resale_units` row; `resale_interests` row linking the lead; no review step",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -905,8 +819,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -927,8 +839,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -949,8 +859,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `resale_units` row; `resale_interests` row linking the lead; no review step",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -971,8 +879,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -993,8 +899,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-07.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1012,8 +916,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: note box only",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1031,8 +933,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-08.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1050,8 +950,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-08.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1069,8 +967,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: note box only",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1088,8 +984,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-08.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1107,8 +1001,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-08.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1126,8 +1018,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `lead_state` unchanged, `attempts` count unchanged, `meetings` count unchanged",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1145,8 +1035,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1164,8 +1052,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1183,8 +1069,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `lead_state` unchanged, `attempts` count unchanged, `meetings` count unchanged",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1202,8 +1086,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1221,8 +1103,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1240,8 +1120,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#toast` text «اتسجل»; `#det-<i>` hidden",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1259,8 +1137,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-10.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1278,8 +1154,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-10.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1297,8 +1171,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#toast` text «اتسجل»; `#det-<i>` hidden",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1316,8 +1188,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-10.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1335,8 +1205,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-10.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1354,8 +1222,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: down-payment picker visible; its free-text box only for «أخرى»",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1373,8 +1239,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-11.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1392,8 +1256,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-11.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1411,8 +1273,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: down-payment picker visible; its free-text box only for «أخرى»",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1430,8 +1290,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-11.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1449,8 +1307,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-11.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1473,8 +1329,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1493,8 +1347,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-11.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1513,8 +1365,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-11.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1537,8 +1387,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1557,8 +1405,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-11.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1577,8 +1423,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-11.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1600,8 +1444,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1619,8 +1461,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-12.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1638,8 +1478,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-12.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1661,8 +1499,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1680,8 +1516,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-12.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1699,8 +1533,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1724,8 +1556,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1743,8 +1573,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-13.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1762,8 +1590,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-13.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1787,8 +1613,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1806,8 +1630,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-13.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1825,8 +1647,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1848,8 +1668,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1867,8 +1685,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-13.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1886,8 +1702,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-13.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1909,8 +1723,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1928,8 +1740,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-13.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1947,8 +1757,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1972,8 +1780,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1991,8 +1797,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-13.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2010,8 +1814,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-13.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2035,8 +1837,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2054,8 +1854,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-13.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2073,8 +1871,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2096,8 +1892,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2115,8 +1909,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-14.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2134,8 +1926,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-14.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2157,8 +1947,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2176,8 +1964,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-14.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2195,8 +1981,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-14.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2214,8 +1998,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the blocked lead is absent from every batch",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2233,8 +2015,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-14.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2252,8 +2032,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-14.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2271,8 +2049,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the blocked lead is absent from every batch",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2290,8 +2066,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-14.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2309,8 +2083,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-14.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2332,8 +2104,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2351,8 +2121,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-15.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2370,8 +2138,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-15.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2393,8 +2159,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2412,8 +2176,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-15.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2431,8 +2193,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-15.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2447,11 +2207,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2466,11 +2224,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no boundary value for S-LEAD-16.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2485,11 +2241,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no refusal path for S-LEAD-16.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2504,11 +2258,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2523,11 +2275,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no second role for S-LEAD-16.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2542,11 +2292,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-16.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2568,8 +2316,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2587,8 +2333,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-17.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2606,8 +2350,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-17.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2629,8 +2371,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2648,8 +2388,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-17.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2667,8 +2405,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-17.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2686,8 +2422,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `meetings` detail columns; the same values in the calendar day list",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2705,8 +2439,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-17.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2724,8 +2456,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-17.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2743,8 +2473,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `meetings` detail columns; the same values in the calendar day list",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2762,8 +2490,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-17.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2781,8 +2507,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-17.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2803,8 +2527,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: that row gone; the lead and the other roleplays unchanged",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2825,8 +2547,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-18.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2847,8 +2567,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-18.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2869,8 +2587,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: that row gone; the lead and the other roleplays unchanged",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2891,8 +2607,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-18.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2913,8 +2627,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-18.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2934,8 +2646,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; chips repainted",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2955,8 +2665,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-19.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2976,8 +2684,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-19.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -2997,8 +2703,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; chips repainted",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3018,8 +2722,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-19.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3039,8 +2741,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-19.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3065,8 +2765,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3086,8 +2784,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-19.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3107,8 +2803,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-19.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3133,8 +2827,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3154,8 +2846,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-19.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3175,8 +2865,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-19.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3195,8 +2883,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `suppression` row for the phone; the lead is never pulled again",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3215,8 +2901,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-20.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3235,8 +2919,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-20.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3255,8 +2937,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `suppression` row for the phone; the lead is never pulled again",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3275,8 +2955,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-20.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3295,8 +2973,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-20.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3323,8 +2999,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3345,8 +3019,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-21.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3367,8 +3039,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-21.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3395,8 +3065,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3417,8 +3085,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-21.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3439,8 +3105,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-21.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3459,8 +3123,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: No other box is visible for «مش مهتم».",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3479,8 +3141,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3499,8 +3159,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3519,8 +3177,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: No other box is visible for «مش مهتم».",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3539,8 +3195,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3559,8 +3213,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3579,8 +3231,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Saving «مش مهتم» leaves the lead on the DND list with the status as its reason.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3599,8 +3249,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3619,8 +3267,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3639,8 +3285,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Saving «مش مهتم» leaves the lead on the DND list with the status as its reason.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3659,8 +3303,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3679,8 +3321,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3700,8 +3340,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A save with no meeting time is refused and nothing is written.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3721,8 +3359,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3742,8 +3378,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3763,8 +3397,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A save with no meeting time is refused and nothing is written.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3784,8 +3416,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3805,8 +3435,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3826,8 +3454,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The meeting shows on the calendar at that time and the lead is in the meeting tab.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3847,8 +3473,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-05.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3868,8 +3492,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-05.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3889,8 +3511,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The meeting shows on the calendar at that time and the lead is in the meeting tab.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3910,8 +3530,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-05.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3931,8 +3549,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3951,8 +3567,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The option exists in the picker and its chip appears on the row.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3971,8 +3585,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-09.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -3991,8 +3603,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-09.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4011,8 +3621,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The option exists in the picker and its chip appears on the row.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4031,8 +3639,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-09.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4051,8 +3657,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-09.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4071,8 +3675,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The lead is nobody's and it is on the blocked list.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4091,8 +3693,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-09.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4111,8 +3711,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-09.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4131,8 +3729,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The lead is nobody's and it is on the blocked list.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4151,8 +3747,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-09.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4171,8 +3765,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-09.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4192,8 +3784,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A yes shows the prefilled mail, the photo control and «CIL اتبعت».",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4213,8 +3803,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-12.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4234,8 +3822,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-12.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4255,8 +3841,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A yes shows the prefilled mail, the photo control and «CIL اتبعت».",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4276,8 +3860,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-12.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4297,8 +3879,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4322,8 +3902,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4343,8 +3921,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-12.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4364,8 +3940,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-12.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4389,8 +3963,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4410,8 +3982,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-12.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4431,8 +4001,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4449,11 +4017,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4470,11 +4036,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no boundary value for S-LEAD-15.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4491,11 +4055,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no refusal path for S-LEAD-15.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4512,11 +4074,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4533,11 +4093,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no second role for S-LEAD-15.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4554,11 +4112,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-15.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4575,11 +4131,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4596,11 +4150,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no boundary value for S-LEAD-15.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4617,11 +4169,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no refusal path for S-LEAD-15.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4638,11 +4188,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4659,11 +4207,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook names no second role for S-LEAD-15.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4680,11 +4226,9 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=wa-]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-15.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4705,8 +4249,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The author's roleplay reads back on that lead under their own name.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4727,8 +4269,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-18.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4749,8 +4289,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-18.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4771,8 +4309,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The author's roleplay reads back on that lead under their own name.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4793,8 +4329,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-18.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4815,8 +4349,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-18.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4837,8 +4369,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The other agent sees the shared roleplay under «رول بلاي مشترك معاك».",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4859,8 +4389,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-LEAD-18.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4881,8 +4409,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-LEAD-18.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4903,8 +4429,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The other agent sees the shared roleplay under «رول بلاي مشترك معاك».",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4925,8 +4449,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-LEAD-18.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -4947,8 +4469,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-18.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -4962,8 +4482,6 @@ test.describe('S-LEAD · The panel and its results (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -29,8 +29,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -51,8 +49,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -73,8 +69,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -95,8 +89,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -117,8 +109,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -139,8 +129,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=perf-mark]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -162,8 +150,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -185,8 +171,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-PERF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -208,8 +192,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-PERF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -231,8 +213,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -254,8 +234,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-PERF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -277,8 +255,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -289,18 +265,19 @@ const ROWS = [
    "#pull"
   ],
   "call": "`test_seed('concurrent_pull')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -311,7 +288,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`test_seed('concurrent_pull')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S",
    "T",
@@ -321,8 +301,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-PERF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -333,7 +311,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`test_seed('concurrent_pull')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S",
    "T",
@@ -343,8 +324,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-PERF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -355,18 +334,19 @@ const ROWS = [
    "#pull"
   ],
   "call": "`test_seed('concurrent_pull')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -377,7 +357,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`test_seed('concurrent_pull')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S",
    "T",
@@ -387,8 +370,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-PERF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -399,7 +380,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`test_seed('concurrent_pull')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S",
    "T",
@@ -409,8 +393,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -421,18 +403,19 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -443,7 +426,10 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
@@ -453,8 +439,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-PERF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -465,7 +449,10 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
@@ -475,8 +462,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-PERF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -487,18 +472,19 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -509,7 +495,10 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
@@ -519,8 +508,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-PERF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -531,7 +518,10 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
@@ -541,8 +531,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -563,8 +551,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -585,8 +571,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-PERF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -607,8 +591,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-PERF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -629,8 +611,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -651,8 +631,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-PERF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -673,8 +651,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -688,8 +664,6 @@ test.describe('O-PERF · Speed, concurrency and failure (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

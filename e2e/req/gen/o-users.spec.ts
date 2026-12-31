@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -20,15 +20,16 @@ const ROWS = [
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `profiles` row with a unique username, role and `active=true`; auth user created",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -40,15 +41,16 @@ const ROWS = [
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no boundary value for O-USERS-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -60,15 +62,16 @@ const ROWS = [
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -80,15 +83,16 @@ const ROWS = [
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `profiles` row with a unique username, role and `active=true`; auth user created",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -100,15 +104,16 @@ const ROWS = [
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no second role for O-USERS-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -120,15 +125,16 @@ const ROWS = [
    "[data-testid=user-role]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -139,15 +145,16 @@ const ROWS = [
    "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused; the message names the username; `profiles` count unchanged",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -158,15 +165,16 @@ const ROWS = [
    "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no boundary value for O-USERS-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -177,15 +185,16 @@ const ROWS = [
    "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -196,15 +205,16 @@ const ROWS = [
    "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused; the message names the username; `profiles` count unchanged",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -215,15 +225,16 @@ const ROWS = [
    "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no second role for O-USERS-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -234,15 +245,16 @@ const ROWS = [
    "[data-act=new]"
   ],
   "call": "`invokeAdmin('create')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "username"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -254,15 +266,16 @@ const ROWS = [
    "[data-testid=user-phone]"
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: sign-in with the new password; a phone already in use refused",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -274,15 +287,16 @@ const ROWS = [
    "[data-testid=user-phone]"
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no boundary value for O-USERS-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -294,15 +308,16 @@ const ROWS = [
    "[data-testid=user-phone]"
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -314,15 +329,16 @@ const ROWS = [
    "[data-testid=user-phone]"
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: sign-in with the new password; a phone already in use refused",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -334,15 +350,16 @@ const ROWS = [
    "[data-testid=user-phone]"
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no second role for O-USERS-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -354,15 +371,16 @@ const ROWS = [
    "[data-testid=user-phone]"
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -373,15 +391,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -392,15 +411,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no boundary value for O-USERS-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -411,15 +431,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -430,15 +451,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -449,15 +471,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no second role for O-USERS-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -468,15 +491,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -487,15 +511,16 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A changed name, role and manager read back on the profile.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -506,15 +531,16 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no boundary value for O-USERS-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -525,15 +551,16 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -544,15 +571,16 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A changed name, role and manager read back on the profile.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -563,15 +591,16 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no second role for O-USERS-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -582,15 +611,16 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -608,8 +638,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -627,8 +655,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-USERS-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -646,8 +672,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -665,8 +689,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -684,8 +706,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-USERS-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -703,8 +723,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -715,15 +733,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "deleted_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A deleted account cannot sign in, and a new user cannot take its username.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -734,15 +753,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "deleted_at"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no boundary value for O-USERS-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -753,15 +773,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "deleted_at"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -772,15 +793,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "deleted_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A deleted account cannot sign in, and a new user cannot take its username.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -791,15 +813,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "deleted_at"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no second role for O-USERS-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -810,15 +833,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "deleted_at"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -829,15 +853,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "seller_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Its attempts and meetings still read with its name, and its numbers still show in the reports for the periods it worked.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -848,15 +873,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "seller_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no boundary value for O-USERS-03.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -867,15 +893,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "seller_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-03.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -886,15 +913,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "seller_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Its attempts and meetings still read with its name, and its numbers still show in the reports for the periods it worked.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -905,15 +933,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "seller_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no second role for O-USERS-03.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -924,15 +953,16 @@ const ROWS = [
    "[data-testid=user-del]"
   ],
   "call": "`invokeAdmin('delete')`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "seller_id"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -954,8 +984,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -973,8 +1001,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-USERS-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -992,8 +1018,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1015,8 +1039,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1034,8 +1056,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-USERS-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1053,8 +1073,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1076,8 +1094,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1095,8 +1111,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-USERS-04.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1114,8 +1128,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-04.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1137,8 +1149,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1156,8 +1166,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-USERS-04.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1175,8 +1183,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1187,16 +1193,17 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: An inactive seller pulls nothing.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1207,7 +1214,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
@@ -1215,8 +1225,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-USERS-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1227,7 +1235,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
@@ -1235,8 +1246,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1247,16 +1256,17 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: An inactive seller pulls nothing.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1267,7 +1277,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
@@ -1275,8 +1288,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-USERS-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1287,7 +1298,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
@@ -1295,8 +1309,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1307,16 +1319,17 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Their leads stay with them, and their late follow-ups appear in the exception list.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1327,7 +1340,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "O"
@@ -1335,8 +1351,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-USERS-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1347,7 +1361,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "O"
@@ -1355,8 +1372,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1367,16 +1382,17 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Their leads stay with them, and their late follow-ups appear in the exception list.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1387,7 +1403,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "O"
@@ -1395,8 +1414,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-USERS-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1407,7 +1424,10 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "O"
@@ -1415,8 +1435,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1435,8 +1453,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1455,8 +1471,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-USERS-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1475,8 +1489,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1495,8 +1507,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1515,8 +1525,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-USERS-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1535,8 +1543,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1550,8 +1556,6 @@ test.describe('O-USERS · Accounts and the org chart (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

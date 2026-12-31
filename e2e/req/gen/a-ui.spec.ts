@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -19,18 +19,22 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "panel_field_dupes"
+   ],
+   "raw": "`test_scalar('panel_field_dupes')` returns an empty array"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: panel_field_dupes",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -51,8 +55,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -73,8 +75,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -85,18 +85,22 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "panel_field_dupes"
+   ],
+   "raw": "`test_scalar('panel_field_dupes')` returns an empty array"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: panel_field_dupes",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -117,8 +121,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -139,8 +141,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -161,8 +161,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -183,8 +181,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -205,8 +201,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -227,8 +221,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -249,8 +241,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -271,8 +261,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -293,8 +281,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -315,8 +301,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -337,8 +321,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -359,8 +341,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -381,8 +361,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -403,8 +381,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -425,8 +401,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -447,8 +421,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -469,8 +441,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -491,8 +461,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -513,8 +481,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -535,8 +501,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -557,8 +521,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -579,8 +541,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -601,8 +561,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -623,8 +581,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -645,8 +601,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -667,8 +621,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -689,8 +641,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -711,8 +661,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -733,8 +681,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -755,8 +701,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -777,8 +721,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -799,8 +741,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=box][data-empty=1]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -828,8 +768,6 @@ const ROWS = [
    "row": "with-chips"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -852,8 +790,6 @@ const ROWS = [
    "row": "with-chips"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -876,8 +812,6 @@ const ROWS = [
    "row": "with-chips"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -905,8 +839,6 @@ const ROWS = [
    "row": "with-chips"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -929,8 +861,6 @@ const ROWS = [
    "row": "with-chips"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -953,8 +883,6 @@ const ROWS = [
    "row": "with-chips"
   },
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -965,18 +893,21 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=interest]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: «جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -997,8 +928,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1019,8 +948,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1031,18 +958,21 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=interest]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: «جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1063,8 +993,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1085,8 +1013,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1097,18 +1023,21 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=result]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A self-added lead outside a batch still offers the picker.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1129,8 +1058,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1151,8 +1078,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1163,18 +1088,21 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=result]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A self-added lead outside a batch still offers the picker.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1195,8 +1123,6 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1217,8 +1143,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1232,8 +1156,6 @@ test.describe('A-UI · The lead panel (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

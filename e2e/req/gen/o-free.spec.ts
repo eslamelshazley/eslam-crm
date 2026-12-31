@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -19,16 +19,24 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_term_value"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the recorded sale keeps its term and amount; a later sale uses the new term",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "seed": null,
-  "primaryRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -39,16 +47,24 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_term_value"
+  },
   "roles": [
    "O",
    "H"
   ],
   "skip": "the hook names no boundary value for O-FREE-04.R1",
   "setup": null,
-  "steps": null,
-  "seed": null,
-  "primaryRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -59,16 +75,24 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_term_value"
+  },
   "roles": [
    "O",
    "H"
   ],
   "skip": "the hook names no refusal path for O-FREE-04.R1",
   "setup": null,
-  "steps": null,
-  "seed": null,
-  "primaryRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -79,16 +103,24 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_term_value"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the recorded sale keeps its term and amount; a later sale uses the new term",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "seed": null,
-  "primaryRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -99,16 +131,24 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_term_value"
+  },
   "roles": [
    "O",
    "H"
   ],
   "skip": "the hook names no second role for O-FREE-04.R1",
   "setup": null,
-  "steps": null,
-  "seed": null,
-  "primaryRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -119,16 +159,24 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_term_value"
+  },
   "roles": [
    "O",
    "H"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-04.R1",
   "setup": null,
-  "steps": null,
-  "seed": null,
-  "primaryRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -148,8 +196,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -169,8 +215,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -190,8 +234,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -211,8 +253,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -232,8 +272,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -253,8 +291,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -277,8 +313,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -301,8 +335,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -325,8 +357,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -349,8 +379,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -373,8 +401,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -397,8 +423,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -418,8 +442,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -439,8 +461,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -460,8 +480,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -481,8 +499,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -502,8 +518,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -523,8 +537,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -546,8 +558,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -569,8 +579,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -592,8 +600,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -615,8 +621,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -638,8 +642,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -661,8 +663,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -684,8 +684,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -707,8 +705,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -730,8 +726,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -753,8 +747,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -776,8 +768,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -799,8 +789,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -822,8 +810,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -845,8 +831,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -868,8 +852,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -891,8 +873,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -914,8 +894,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -937,8 +915,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -961,8 +937,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -981,8 +955,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1001,8 +973,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1025,8 +995,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1045,8 +1013,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1065,8 +1031,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1085,8 +1049,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1105,8 +1067,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1125,8 +1085,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1145,8 +1103,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1165,8 +1121,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1185,8 +1139,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1205,8 +1157,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1225,8 +1175,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1245,8 +1193,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1265,8 +1211,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1285,8 +1229,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1305,8 +1247,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1326,8 +1266,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A freelancer with two closed sales and one payout marked shows the remaining balance.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1347,8 +1285,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1368,8 +1304,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1389,8 +1323,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A freelancer with two closed sales and one payout marked shows the remaining balance.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1410,8 +1342,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1431,8 +1361,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1452,8 +1380,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A payout marked paid records the owner and the time, and a team lead or a seller cannot open the screen.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1473,8 +1399,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-FREE-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1494,8 +1418,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1515,8 +1437,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A payout marked paid records the owner and the time, and a team lead or a seller cannot open the screen.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1536,8 +1456,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-FREE-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1557,8 +1475,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1572,8 +1488,6 @@ test.describe('O-FREE · Freelancers (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

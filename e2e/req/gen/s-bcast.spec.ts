@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -31,8 +31,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -55,8 +53,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-BCAST-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -79,8 +75,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-BCAST-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -103,8 +97,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -127,8 +119,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-BCAST-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -151,8 +141,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -163,17 +151,21 @@ const ROWS = [
    "[data-testid=bcast-read]"
   ],
   "call": "`drawBroadcasts()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "broadcast_recipients"
+   ],
+   "raw": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-read]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -190,11 +182,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-read]",
+  "skip": "the hook names no boundary value for S-BCAST-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -211,11 +201,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-read]",
+  "skip": "the hook names no refusal path for S-BCAST-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -226,17 +214,21 @@ const ROWS = [
    "[data-testid=bcast-read]"
   ],
   "call": "`drawBroadcasts()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "broadcast_recipients"
+   ],
+   "raw": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-read]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -253,11 +245,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-read]",
+  "skip": "the hook names no second role for S-BCAST-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -274,11 +264,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-read]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -296,11 +284,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-badge]",
+  "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -318,11 +304,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-badge]",
+  "skip": "the hook names no boundary value for S-BCAST-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -340,11 +324,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-badge]",
+  "skip": "the hook names no refusal path for S-BCAST-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -362,11 +344,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-badge]",
+  "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -384,11 +364,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-badge]",
+  "skip": "the hook names no second role for S-BCAST-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -406,11 +384,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-badge]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -428,11 +404,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -450,11 +424,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook names no boundary value for S-BCAST-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -472,11 +444,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook names no refusal path for S-BCAST-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -494,11 +464,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -516,11 +484,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook names no second role for S-BCAST-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -538,11 +504,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -560,11 +524,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -582,11 +544,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook names no boundary value for S-BCAST-01.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -604,11 +564,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook names no refusal path for S-BCAST-01.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -626,11 +584,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -648,11 +604,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook names no second role for S-BCAST-01.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -670,11 +624,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=bcast-people]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -688,8 +640,6 @@ test.describe('S-BCAST · Broadcasts (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

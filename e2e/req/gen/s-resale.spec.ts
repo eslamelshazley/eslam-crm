@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -19,17 +19,21 @@ const ROWS = [
    "[data-testid=unit-row]"
   ],
   "call": "`resaleLoad()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ],
+   "raw": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-row]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -46,11 +50,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-row]",
+  "skip": "the hook names no boundary value for S-RESALE-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -67,11 +69,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-row]",
+  "skip": "the hook names no refusal path for S-RESALE-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -82,17 +82,21 @@ const ROWS = [
    "[data-testid=unit-row]"
   ],
   "call": "`resaleLoad()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ],
+   "raw": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-row]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -109,11 +113,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-row]",
+  "skip": "the hook names no second role for S-RESALE-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -130,11 +132,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -145,17 +145,21 @@ const ROWS = [
    "[data-testid=unit-filter]"
   ],
   "call": "`resaleLoad({status})`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ],
+   "raw": "ids equal `test_rows('resale_units',{status})`; the count still shows"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-filter]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -172,11 +176,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-filter]",
+  "skip": "the hook names no boundary value for S-RESALE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -193,11 +195,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-filter]",
+  "skip": "the hook names no refusal path for S-RESALE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -208,17 +208,21 @@ const ROWS = [
    "[data-testid=unit-filter]"
   ],
   "call": "`resaleLoad({status})`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ],
+   "raw": "ids equal `test_rows('resale_units',{status})`; the count still shows"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-filter]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -235,11 +239,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-filter]",
+  "skip": "the hook names no second role for S-RESALE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -256,11 +258,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-filter]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -271,17 +271,19 @@ const ROWS = [
    "[data-testid=unit-photo]"
   ],
   "call": "`uploadResalePhotos()`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "photos",
+   "raw": "`resale_units.photos` holds the path; the object exists in the `resale` bucket"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-photo]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -298,11 +300,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-photo]",
+  "skip": "the hook names no boundary value for S-RESALE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -319,11 +319,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-photo]",
+  "skip": "the hook names no refusal path for S-RESALE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -334,17 +332,19 @@ const ROWS = [
    "[data-testid=unit-photo]"
   ],
   "call": "`uploadResalePhotos()`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "photos",
+   "raw": "`resale_units.photos` holds the path; the object exists in the `resale` bucket"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-photo]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -361,11 +361,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-photo]",
+  "skip": "the hook names no second role for S-RESALE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -382,11 +380,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-photo]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -404,11 +400,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -426,11 +420,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no boundary value for S-RESALE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -448,11 +440,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no refusal path for S-RESALE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -470,11 +460,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -492,11 +480,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no second role for S-RESALE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -514,11 +500,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -539,8 +523,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -561,8 +543,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-RESALE-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -583,8 +563,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-RESALE-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -605,8 +583,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -627,8 +603,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-RESALE-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -649,8 +623,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -671,8 +643,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -693,8 +663,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -715,8 +683,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -737,8 +703,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -759,8 +723,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -781,8 +743,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=req-decide]",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -793,17 +753,19 @@ const ROWS = [
    "[data-testid=unit-status]"
   ],
   "call": "`setUnitStatus(id,status)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "status",
+   "raw": "`resale_units.status`; the unit appears under the new filter"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-status]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -820,11 +782,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-status]",
+  "skip": "the hook names no boundary value for S-RESALE-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -841,11 +801,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-status]",
+  "skip": "the hook names no refusal path for S-RESALE-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -856,17 +814,19 @@ const ROWS = [
    "[data-testid=unit-status]"
   ],
   "call": "`setUnitStatus(id,status)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "status",
+   "raw": "`resale_units.status`; the unit appears under the new filter"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-status]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -883,11 +843,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-status]",
+  "skip": "the hook names no second role for S-RESALE-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -904,11 +862,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-status]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -919,17 +875,19 @@ const ROWS = [
    "[data-testid=unit-remaining]"
   ],
   "call": "`saveUnit()`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "remaining_amount",
+   "raw": "`resale_units.remaining_amount` equals price minus down payment"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-remaining]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -946,11 +904,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-remaining]",
+  "skip": "the hook names no boundary value for S-RESALE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -967,11 +923,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-remaining]",
+  "skip": "the hook names no refusal path for S-RESALE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -982,17 +936,19 @@ const ROWS = [
    "[data-testid=unit-remaining]"
   ],
   "call": "`saveUnit()`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "remaining_amount",
+   "raw": "`resale_units.remaining_amount` equals price minus down payment"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-remaining]",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1009,11 +965,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-remaining]",
+  "skip": "the hook names no second role for S-RESALE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1030,11 +984,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-remaining]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-06.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1052,11 +1004,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1074,11 +1024,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no boundary value for S-RESALE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1096,11 +1044,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no refusal path for S-RESALE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1118,11 +1064,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1140,11 +1084,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no second role for S-RESALE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1162,11 +1104,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1184,11 +1124,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1206,11 +1144,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no boundary value for S-RESALE-02.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1228,11 +1164,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no refusal path for S-RESALE-02.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1250,11 +1184,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1272,11 +1204,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook names no second role for S-RESALE-02.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1294,11 +1224,9 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=unit-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R5",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1312,8 +1240,6 @@ test.describe('S-RESALE · Resale units (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

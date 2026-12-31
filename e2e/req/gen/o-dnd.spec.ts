@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -27,8 +27,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -47,8 +45,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-DND-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -67,8 +63,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DND-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -87,8 +81,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -107,8 +99,6 @@ const ROWS = [
   "skip": "the hook names no second role for O-DND-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -127,8 +117,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-DND-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -148,8 +136,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -169,8 +155,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -190,8 +174,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -211,8 +193,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -232,8 +212,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -253,8 +231,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -274,8 +250,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -295,8 +269,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -316,8 +288,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -337,8 +307,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -358,8 +326,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -379,8 +345,6 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -394,8 +358,6 @@ test.describe('O-DND · Blocked numbers (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
+import { runHookCase, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -36,8 +36,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -59,8 +57,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -82,8 +78,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -111,8 +105,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -134,8 +126,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -157,8 +147,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -183,8 +171,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -205,8 +191,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -227,8 +211,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -253,8 +235,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -275,8 +255,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -297,8 +275,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -323,8 +299,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -345,8 +319,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -367,8 +339,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -393,8 +363,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -415,8 +383,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -437,8 +403,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-02.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -449,18 +413,22 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_events"
+   ],
+   "raw": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: notif_events",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -481,8 +449,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -503,8 +469,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -515,18 +479,22 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_events"
+   ],
+   "raw": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: notif_events",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -547,8 +515,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -569,8 +535,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -595,8 +559,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -617,8 +579,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -639,8 +599,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -665,8 +623,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -687,8 +643,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -709,8 +663,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -721,18 +673,22 @@ const ROWS = [
    "[data-testid=notif-meta]"
   ],
   "call": "`drawNotifSettings()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_meta"
+   ],
+   "raw": "name, priority and needs-action equal `test_scalar('notif_meta',{event})`"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: notif_meta",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -753,8 +709,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -775,8 +729,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -787,18 +739,22 @@ const ROWS = [
    "[data-testid=notif-meta]"
   ],
   "call": "`drawNotifSettings()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_meta"
+   ],
+   "raw": "name, priority and needs-action equal `test_scalar('notif_meta',{event})`"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: notif_meta",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -819,8 +775,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -841,8 +795,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -866,8 +818,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -891,8 +841,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -916,8 +864,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -941,8 +887,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -966,8 +910,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -991,8 +933,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1013,8 +953,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1035,8 +973,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1057,8 +993,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1079,8 +1013,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1101,8 +1033,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1123,8 +1053,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1145,8 +1073,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
   "setup": null,
   "steps": null,
-  "seed": "test_seed_notif_window",
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1167,8 +1093,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": "test_seed_notif_window",
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1189,8 +1113,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": "test_seed_notif_window",
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1211,8 +1133,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
   "setup": null,
   "steps": null,
-  "seed": "test_seed_notif_window",
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1233,8 +1153,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": "test_seed_notif_window",
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1255,8 +1173,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": "test_seed_notif_window",
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1277,8 +1193,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1299,8 +1213,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-03.R6",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1321,8 +1233,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-03.R6",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1343,8 +1253,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1365,8 +1273,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-03.R6",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1387,8 +1293,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R6",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1413,8 +1317,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1435,8 +1337,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-03.R7",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1457,8 +1357,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-03.R7",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1483,8 +1381,6 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1505,8 +1401,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-03.R7",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1527,8 +1421,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R7",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1549,8 +1441,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1571,8 +1461,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1593,8 +1481,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1615,8 +1501,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1637,8 +1521,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1659,8 +1541,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R3",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1681,8 +1561,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1703,8 +1581,6 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1725,8 +1601,6 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1747,8 +1621,6 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1769,8 +1641,6 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1791,8 +1661,6 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R4",
   "setup": null,
   "steps": null,
-  "seed": null,
-  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1806,8 +1674,6 @@ test.describe('S-NOTIF · Notifications and reminders (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
-    /* and the fixtures the row named, whether the case passed or died on an assertion */
-    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

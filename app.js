@@ -3998,18 +3998,35 @@ async function saveAttempt() {
     updated_by: me.id,
   };
 
-  const { error: e1 } = await sb.from('lead_state').update(patch).eq('lead_id', lead.id);
-  if (e1) { toast(e1.message, true); btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده'; return; }
-
-  const { error: e2 } = await sb.from('attempts').insert({
-    lead_id: lead.id,
-    seller_id: me.id,
-    batch_id: sellerState.batch.id,
-    channel: sellerState.channel,
-    outcome: status,
-    note: patch.note,
+  /* 4.8: one call writes the result, its fields and the attempt together, which is why the
+     separate lead_state patch and the separate attempts insert are both gone - two writes
+     for one save could record two attempts or half a result. */
+  const { data: rpcRes, error: e1 } = await sb.rpc('crm_save_result', {
+    p_lead_id: lead.id,
+    p_status: status,
+    p_callback_at: cb ? new Date(cb).toISOString() : null,
+    p_budget: patch.budget_band,
+    p_budget_other: patch.budget_other,
+    p_pay: patch.payment_type,
+    p_dp: patch.down_payment_code,
+    p_dp_other: patch.down_payment_other,
+    p_type: patch.interest_type,
+    p_area: patch.interest_area,
+    p_note: patch.note,
+    p_future_note: status === 'future_potential' ? patch.note : null,
+    p_mtg_at: null,
+    p_dnc: !!($('dnc') && $('dnc').checked) || statusBlocks(status),
+    p_dnc_reason: (statuses.find((x) => x.code === status) || {}).name_ar || status,
+    p_batch_id: sellerState.batch.id,
+    p_channel: sellerState.channel || 'call',
+    p_expected_updated_at: (lead.state && lead.state.updated_at) || null,
   });
-  if (e2) { toast(e2.message, true); btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده'; return; }
+  if (e1) {
+    btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده';
+    /* a refusal is the server's answer and is shown as the dictionary's sentence */
+    return toast(/refused:|not_yours|lead_moved|stale_save/i.test(e1.message || '') ? e1.message : (e1.message || 'مش عارف أسجل النتيجة'), true);
+  }
+  if (!rpcRes || !rpcRes.ok) { btn.disabled = false; btn.textContent = 'سجّل وروح للي بعده'; return toast('مش عارف أسجل النتيجة', true); }
 
   toast('اتسجل');
   lead.attempt_count = (lead.attempt_count || 0) + 1;

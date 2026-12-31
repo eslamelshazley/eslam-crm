@@ -341,10 +341,10 @@
     overview: { fn: 'crm_overview', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     /* LLD-573: crm_kpi_seller(p_from, p_to, p_scope, p_id) declares no p_seller, so
        the call answered PGRST202 and the key always fell back to the screen. */
-    kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
+    kpiSeller: { fn: 'crm_kpi_seller', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: null }; } },
     kpiCompany: { fn: 'crm_kpi_company', args: function (a) { return { p_from: a.from, p_to: a.to }; } },
-    funnel: { fn: 'crm_kpi_funnel', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
-    mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
+    funnel: { fn: 'crm_kpi_funnel', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: null }; } },
+    mix: { fn: 'crm_kpi_mix', args: function (a) { return { p_from: a.from, p_to: a.to, p_scope: isCompany() ? 'company' : 'team', p_id: null }; } },
     exceptions: { fn: 'crm_exceptions', args: function () { return { p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id) }; } },
     /* LLD-076: crm_audit_page(p_action, p_cursor, p_limit, p_actor, p_from, p_to).
        This sent p_kind, a parameter the function does not declare, so the call
@@ -359,7 +359,11 @@
     kpi: {
       compose: async function (a) {
         var scope = isCompany() ? 'company' : 'team';
-        var sid = isCompany() ? null : (S.me && S.me.id);
+        /* O-KPI-05.R1: p_id narrows a team scope to one seller, and the team itself is
+           my_team_lead_id() inside the function, so a team lead sends no id. Sending their
+           own id asked for one seller whose profile is a team lead, which matched no row
+           and painted an empty table. */
+        var sid = null;
         var seller = await rpc('crm_kpi_seller', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
         var fnl = await rpc('crm_kpi_funnel', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
         var mx = await rpc('crm_kpi_mix', { p_from: a.from, p_to: a.to, p_scope: scope, p_id: sid });
@@ -1072,12 +1076,13 @@
       (S.kpiLocal ? '<p class="muted" data-t="kpi-source">' + T('الأرقام دي محسوبة في الشاشة، مش من دوال crm_kpi_* لسه') + '</p>' : '');
     /* LLD-1176: the company cell is labelled distinct, because it is not the sum
        of the seller rows — one lead held by two sellers is one here and two
-       there (O-KPI-01.R3). */
+       there (O-KPI-01.R3). A team lead's total is the team's, so the cell says so
+       rather than calling it the company (O-KPI-05.R1). */
     html += card('الإجمالي', tableHtml(['', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'], [[
-      T('الشركة') + ' · ' + T('مختلفة مش مجموع'), t.batches, t.leads, t.answered, t.qualified, t.fu, t.meetings, t.held, t.sales
+      (isCompany() ? T('الشركة') : T('الفريق')) + ' · ' + T('مختلفة مش مجموع'), t.batches, t.leads, t.answered, t.qualified, t.fu, t.meetings, t.held, t.sales
     ]], 'admin-kpi-total'), ' data-t="company-total"');
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-      '<div class="card" style="min-width:150px" data-t="pool"><p class="muted" style="margin:0">' + T('البول') + '</p>' +
+      '<div class="card" style="min-width:150px" data-t="pool" data-testid="tl-pool"><p class="muted" style="margin:0">' + T('البول') + '</p>' +
       '<div style="font-size:26px;font-weight:700" dir="ltr" data-testid="admin-kpi-pool">' + num(F.pool || 0) + '</div></div></div>';
     html += card('البائع', kpiSellerTable(rows), ' data-t="seller-rows"');
     html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'), ' data-t="funnel"');
@@ -1124,15 +1129,15 @@
       ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
       ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'],
       ['mix', 'مزيج النتائج']];
-    return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-kpi-row"><thead><tr>' +
+    return '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
       COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) {
-        return '<tr>' +
-          '<td data-col="name">' + esc(r.name) + '</td>' +
+        return '<tr data-testid="admin-kpi-row">' +
+          '<td data-col="name" data-testid="tl-kpi-row">' + esc(r.name) + '</td>' +
           '<td data-col="state" data-t="seller-state">' + (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))) + '</td>' +
           '<td dir="ltr" data-col="calls">' + num(r.calls || 0) + '</td>' +
           '<td dir="ltr" data-col="batches">' + num(r.batches) + '</td>' +
-          '<td dir="ltr" data-col="open-batch-leads" data-t="open-batch-leads">' + num(r.openBatches || 0) + '</td>' +
+          '<td dir="ltr" data-col="open-batch-leads" data-t="open-batch-leads" data-testid="tl-open-batch">' + num(r.openBatches || 0) + '</td>' +
           '<td dir="ltr" data-col="leads">' + num(r.leads) + '</td>' +
           '<td dir="ltr" data-col="answered">' + num(r.answered) + '</td>' +
           '<td dir="ltr" data-col="qualified">' + num(r.qualified) + '</td>' +

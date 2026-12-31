@@ -823,7 +823,7 @@ function dealsMount(host, sub) {
 /* ---------- الهيكل: تابات على الجانب ---------- */
 
 const SELLER_TABS = [['leads', 'inbox', 'بايبلاين'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['notifs', 'bell', 'الإشعارات'], ['tools', 'bars', 'أدوات']];
-const TL_TABS = SELLER_TABS.concat([['resale', 'home', 'ريسيل'], ['labels', 'tag', 'إدارة الليبلز'], ['data', 'table', 'البيانات']]);
+const TL_TABS = SELLER_TABS.concat([['resale', 'home', 'ريسيل'], ['labels', 'tag', 'إدارة الليبلز'], ['kpi', 'bars', 'KPI'], ['data', 'table', 'البيانات']]);
 const OWNER_TABS = [['notifs', 'bell', 'الإشعارات'], ['overview', 'eye', 'نظرة سريعة'], ['kpi', 'bars', 'KPI'], ['data', 'table', 'البيانات'], ['labels', 'tag', 'إدارة الليبلز'], ['import', 'up', 'استيراد'], ['users', 'users', 'المستخدمين'], ['dist', 'users', 'التوزيع'], ['attendance', 'clock', 'الحضور'], ['cal', 'cal', 'الكالندر'], ['sv', 'pin', 'معرفة'], ['leads', 'inbox', 'بايبلاين'], ['resale', 'home', 'ريسيل'], ['requests', 'bell', 'الريكوستات'], ['bcast', 'mega', 'برودكاستس'], ['tools', 'bars', 'أدوات']];
 
 /* 0602: هيد أوف سيلز — تيم ليدر بصلاحية على الشركة كلها، من غير فريق ومن غير سحبة.

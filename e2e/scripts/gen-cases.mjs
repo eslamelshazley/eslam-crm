@@ -395,8 +395,10 @@ function screenStep(row) {
          clicking the rail alone lands on the hub, which is why a row that checked immediately
          after the rail click found none of the hub's controls. Measured on the KPI screen -
          pane text after the rail click reads الإدارة with its sub-tabs, no kpi-range anywhere. */
-      const tab = ADMIN_TAB[rail];
-      return tab ? [{ rail }, { click: '[data-testid=admin-tab-' + tab + ']' }] : [{ rail }];
+      /* the management rail mounts crm-admin's hub, and the hub opens its own tab itself
+         (app.js calls CRM_ADMIN.tab('kpi') after mount). The hub's keys are over/kpi/data/
+         audit/ops, so a second click is not needed and a wrong key would hang the case. */
+      return [{ rail }];
     }
   }
   return null;

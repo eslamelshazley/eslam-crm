@@ -189,9 +189,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "data"
-   },
-   {
-    "click": "[data-testid=admin-tab-table]"
    }
   ],
   "secondRole": "H",
@@ -219,9 +216,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "data"
-   },
-   {
-    "click": "[data-testid=admin-tab-table]"
    }
   ],
   "secondRole": "H",
@@ -252,9 +246,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "data"
-   },
-   {
-    "click": "[data-testid=admin-tab-table]"
    }
   ],
   "secondRole": "H",
@@ -283,9 +274,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "data"
-   },
-   {
-    "click": "[data-testid=admin-tab-table]"
    }
   ],
   "secondRole": "H",
@@ -315,9 +303,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "data"
-   },
-   {
-    "click": "[data-testid=admin-tab-table]"
    }
   ],
   "secondRole": "H",
@@ -346,9 +331,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "data"
-   },
-   {
-    "click": "[data-testid=admin-tab-table]"
    }
   ],
   "secondRole": "H",

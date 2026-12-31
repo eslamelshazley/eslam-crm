@@ -893,9 +893,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "H",
@@ -925,9 +922,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "H",
@@ -958,9 +952,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "H",
@@ -991,9 +982,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "H",
@@ -1023,9 +1011,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "H",
@@ -1056,9 +1041,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "H",
@@ -1090,9 +1072,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1123,9 +1102,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1157,9 +1133,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1191,9 +1164,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1224,9 +1194,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1258,9 +1225,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1292,9 +1256,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1325,9 +1286,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1359,9 +1317,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1393,9 +1348,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1426,9 +1378,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",
@@ -1460,9 +1409,6 @@ const ROWS = [
   "steps": [
    {
     "rail": "overview"
-   },
-   {
-    "click": "[data-testid=admin-tab-overview]"
    }
   ],
   "secondRole": "T",

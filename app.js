@@ -10876,10 +10876,13 @@ async function drawDist(body) {
     const { data: back } = await sb.from('leads').select('id').in('id', list).is('owner_id', null);
     const backIds = (back || []).map((x) => x.id);
     let resetFailed = false;
-    for (let k = 0; k < backIds.length; k += 500) {
-      const { error: rsErr } = await sb.from('lead_state')
-        .update({ status_code: 'new', callback_at: null, updated_at: new Date().toISOString() })
-        .in('lead_id', backIds.slice(k, k + 500));
+    /* 4.5: the release is crm_release_lead's, one lead at a time. Staff may release any
+       lead, so the per-lead call needs no role guard here, and a refusal on one lead leaves
+       the rest of the pool correct instead of aborting a 500-row write partway. */
+    for (const id of backIds) {
+      const { error: rsErr } = await sb.rpc('crm_release_lead', {
+        p_lead_id: id, p_kind: 'pool_return', p_reason: 'returned_to_pool',
+      });
       if (rsErr) resetFailed = true;
     }
     toast('رجعت ' + n + ' للبول · ' + ready + ' جاهزين للسحب' + (resetFailed ? ' · الحالة ما اترجعتش لجديد' : ''));

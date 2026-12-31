@@ -157,6 +157,13 @@ The headers in `migrations/*.sql` are the record of what ran; the ledger is not.
 were blocked mid-run on 31 December — once on `0226`, then again on `0243` — each time because a
 number the figures chain wanted was already the database chain's.
 
+**The rule that stops it happening again.** A new migration takes **the next free number above the highest
+number in `migration_ledger`** — not the next number in the branch it was written on. That single habit is
+the whole cause of the three applies that were blocked today (0226, 0243, and the test branch's 0226).
+At the time of writing the highest number in the ledger is **0259**, so the next one is **0260**; it is
+reserved for the test branch's `0226_test_seed_satisfies_the_rules.sql`, which has to be renumbered before
+it runs. Read the ledger first, every time; it takes one query.
+
 **The fix, and why it is not done yet.** One pass, in this order: read the ledger fresh; rename
 only the colliding files whose number is free, and free a number only on an exact md5 match;
 write one ledger row per renamed file with its real md5; **and update every LLD row in the live

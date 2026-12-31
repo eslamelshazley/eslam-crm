@@ -1030,6 +1030,7 @@
     "err.routing_not_yours": "Routing is the owner's and the head of sales', not yours",
     "err.attempt_cap": "This lead has reached the attempt cap",
     "err.stale_save": "Someone else changed this lead - refresh and look again",
+    "err.lead_moved": "The lead was taken off that seller - refresh the screen",
     "طباعة": "Print",
     "الملف نزل": "The file was downloaded",
     "التسويات": "Adjustments",

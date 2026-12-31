@@ -1212,7 +1212,7 @@
       '<p class="ppl-sub">' + esc(T('عدد الليدز في السحبة الواحدة. نفس الإعداد اللي في تاب الأدوات، والقيمة واحدة.')) + '</p>' +
       '<div class="att-grid">' +
         '<div><label for="ppl-batch">' + T('عدد الليدز في السحبة') + '</label>' +
-          '<input id="ppl-batch" data-f="batch_size" type="number" min="1" max="100" step="1" value="' + esc(bs) + '"></div>' +
+          '<input id="ppl-batch" data-f="batch_size" data-testid="set-batch-size" type="number" min="1" max="100" step="1" value="' + esc(bs) + '"></div>' +
       '</div>' +
       '<div class="actions"><button class="primary small" type="button" data-act="save-batch">' + T('حفظ') + '</button></div>' +
     '</div>';

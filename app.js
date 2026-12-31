@@ -59,6 +59,35 @@ function paintCountdowns(root) {
 }
 setInterval(() => { if (document.querySelector('.cd[data-at]')) paintCountdowns(); }, 30000);
 const tr = (s) => (window.crmTr ? window.crmTr(s) : s);
+
+/* O-PERF-01.R1: the stress profile reads these marks to time the first screen, a list page,
+   the search and the panel. Each mark is a real timestamp on the device plus a line in the
+   page's own hidden element, so a suite can read either the element or window.CRM_PERF. */
+const PERF = { marks: [] };
+function perfMark(name, extra) {
+  try {
+    const t = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+    const m = { name: name, at: Math.round(t) };
+    if (extra) Object.keys(extra).forEach((k) => { m[k] = extra[k]; });
+    PERF.marks.push(m);
+    try { if (window.performance && performance.mark) performance.mark('crm:' + name); } catch (_) {}
+    let el = document.getElementById('perf-mark');
+    if (!el) {
+      const wrap = document.createElement('span');
+      wrap.innerHTML = '<span id="perf-mark" data-testid="perf-mark" hidden></span>';
+      el = wrap.firstElementChild;
+      (document.body || document.documentElement).appendChild(el);
+    }
+    el.setAttribute('data-marks', String(PERF.marks.length));
+    el.setAttribute('data-last', name);
+    el.setAttribute('data-last-at', String(m.at));
+    el.setAttribute('data-total-at', String(Math.round(PERF.marks.reduce((a, x) => a + x.at, 0) / 1000)));
+  } catch (_) { /* a mark that cannot be written is not worth a broken screen */ }
+}
+window.CRM_PERF = {
+  marks: () => PERF.marks.slice(),
+  reset: () => { PERF.marks.length = 0; },
+};
 const TT = (s) => (window.crmTr ? window.crmTr(s) : s);
 const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString();
 
@@ -347,6 +376,7 @@ async function afterLogin(uid) {
 
   window.__boot && window.__boot.push('profile-ok');
   me = p;
+  perfMark('boot', { role: p.role_code });
   /* A-SHELL-09.R4/R5: the sweep is part of the load, so a stale draft never comes back */
   try { draftSweep(); } catch (e) { /* a draft that cannot be swept is still only a draft */ }
   /* 0622: the module mounts itself into the seller pipeline strip, or into its own strip at
@@ -952,7 +982,13 @@ async function markReqBadge() {
        screen filters on, because the rule does not name the column value. */
     const [nq, rq] = await Promise.all([
       sb.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null),
-      sb.from('contact_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+      /* S-REQ-01: the badge is the requests waiting for THIS viewer: a seller is asked to
+         decide the requests on their own listings, not the company's */
+      (() => {
+        let rq = sb.from('contact_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending');
+        if (!isBossRole()) rq = rq.eq('lister_id', me.id);
+        return rq;
+      })(),
     ]);
     const n = nq.error ? 0 : (nq.count || 0);
     const pendingReqs = rq.error ? 0 : (rq.count || 0);
@@ -1142,10 +1178,9 @@ function searchRowHtml(id, countId, ph, dataT) {
 /* 0635: فوق تاب المتابعة — كام ميعاد فات، وكام النهاردة، وكام جاي، من نفس الصفوف
    اللي بتترسم تحتها. اللي مالوش ميعاد بيتحسب لوحده عشان المجموع يفضل مساوي للصفوف. */
 function followCountsHtml(leads) {
-  const dayOf = (d) => {
-    const x = new Date(d);
-    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-  };
+  /* S-PIPE-11: late, today and coming are Cairo days, the same clock the rest of the app
+     groups by, so a phone set to another timezone does not bucket a callback on the wrong day */
+  const dayOf = (d) => cairoDay(d);
   const today = dayOf(Date.now());
   let late = 0; let due = 0; let coming = 0; let none = 0;
   (leads || []).forEach((l) => {
@@ -1914,7 +1949,7 @@ async function drawClosedDeals(restored, hostEl) {
     + Number(x.commission_source || 0) + Number(x.freelancer_commission || 0);
   card.innerHTML = `<h2>مقفولة</h2>
     <div class="dtable-wrap"><table class="dtable" data-testid="closed-table"><thead><tr>
-      <th>التاريخ</th><th>العميل</th><th>المبلغ</th><th>اللي قفل</th><th>مصدر الليد</th><th>النسب</th><th>العمولة</th>
+      <th>التاريخ</th><th>العميل</th><th>المبلغ</th><th>اللي قفل</th><th>مصدر الليد</th><th>النسب</th><th>العمولة</th><th></th>
     </tr></thead><tbody>${list.map((x) => `<tr data-sale="${esc(x.id)}" data-testid="closed-row"${x.voided_at ? ' class="voided"' : ''}>
       <td dir="ltr">${esc(x.sale_date || '')}</td>
       <td>${esc(leadName.get(x.lead_id) || '—')}</td>
@@ -1923,7 +1958,52 @@ async function drawClosedDeals(restored, hostEl) {
       <td>${esc(who(x.source_seller_id))}</td>
       <td data-t="split" dir="ltr">${esc(String(x.split_pct_closing) + '% / ' + String(x.split_pct_tl) + '% / ' + String(x.split_pct_source) + '%')}</td>
       <td dir="ltr">${esc(money(total(x)))}</td>
-    </tr>`).join('')}</tbody></table></div>`;
+      <td>${(isBossRole() && !x.voided_at) ? `<button class="ghost small" type="button" data-deal-edit="${esc(x.id)}" data-testid="deal-edit">${esc(tr('تعديل'))}</button>` : ''}</td>
+    </tr>
+    ${(isBossRole() && !x.voided_at) ? `<tr class="deal-edit-row" data-edit-for="${esc(x.id)}" hidden><td colspan="8">
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <div><label>${esc(tr('قيمة البيع'))}</label><input type="number" min="0" step="1" data-de-amount="${esc(x.id)}" value="${esc(x.amount)}"></div>
+        <div><label>${esc(tr('اللي قفل'))}</label><select data-de-seller="${esc(x.id)}">
+          ${(() => {
+            const pool = (ownerState.sellers || []).filter((sv) => sv.role_code !== 'owner' && sv.role_code !== 'head_of_sales');
+            if (!pool.some((sv) => sv.id === x.closing_seller_id)) pool.unshift({ id: x.closing_seller_id, full_name: who(x.closing_seller_id) });
+            return pool.map((sv) => `<option value="${esc(sv.id)}"${sv.id === x.closing_seller_id ? ' selected' : ''}>${esc(sv.full_name || sv.username || '')}</option>`).join('');
+          })()}
+        </select></div>
+        <div><label>${esc(tr('تاريخ البيعة'))}</label><input type="date" data-de-date="${esc(x.id)}" value="${esc(x.sale_date || '')}"></div>
+        <div><label>${esc(tr('مصدر الليد'))}</label><span class="tag">${esc(who(x.source_seller_id))}</span></div>
+        <button class="primary small" type="button" data-de-save="${esc(x.id)}">${esc(tr('حفظ التعديل'))}</button>
+      </div>
+      <p class="muted">${esc(tr('مصدر الليد مش بيتغير من هنا. تصحيح البيعة بيمشي على crm_update_sale ويسجّل التغيير.'))}</p>
+    </td></tr>` : ''}`).join('')}</tbody></table></div>`;
+
+  /* S-DEAL-02.R1: the correction goes through crm_update_sale, the one writer that recomputes
+     the commission and records the change; the source seller is text and never an input, so
+     the correction cannot move it. */
+  card.querySelectorAll('[data-deal-edit]').forEach((b) => b.addEventListener('click', () => {
+    const row = card.querySelector('[data-edit-for="' + b.dataset.dealEdit + '"]');
+    if (row) row.hidden = !row.hidden;
+  }));
+  card.querySelectorAll('[data-de-save]').forEach((b) => b.addEventListener('click', async () => {
+    const id = b.dataset.deSave;
+    const amt = card.querySelector('[data-de-amount="' + id + '"]');
+    const sel = card.querySelector('[data-de-seller="' + id + '"]');
+    const dt = card.querySelector('[data-de-date="' + id + '"]');
+    b.disabled = true;
+    const { error: de } = await sb.rpc('crm_update_sale', {
+      p_sale_id: id,
+      p_amount: amt ? Number(amt.value) : null,
+      p_closing_seller: sel ? sel.value : null,
+      p_sale_date: dt && dt.value ? dt.value : null,
+    });
+    b.disabled = false;
+    if (de) {
+      return toast(/could not find the function|PGRST202/i.test(de.message || '')
+        ? tr('تصحيح البيعة لسه مش متاح على السيرفر') : de.message, true);
+    }
+    toast(tr('البيعة اتعدلت'));
+    try { drawClosedDeals(true, hostEl); } catch (_) { /* the next open shows it */ }
+  }));
 }
 
 /* LLD-1081: the DND tick saves on the press itself, not with «سجّل», and a save that
@@ -2295,7 +2375,7 @@ function drawList(hostEl, opts) {
         </select>
         <div class="notebox">
           <textarea id="rp-ag-${i}" rows="3" placeholder="النتيجة"></textarea>
-          <button class="ghost small" type="button" data-rpagent="${i}" data-act="roleplay-add" data-testid="rl-add">حفظ ومشاركة مع الأجنت</button>
+          <button class="ghost small" type="button" data-rpagent="${i}" data-act="roleplay-add" data-testid="rp-agent">حفظ ومشاركة مع الأجنت</button>
         </div>
         ${(l.roleplays || []).length ? `<ul class="plain rplist">${(l.roleplays || []).map((r) => `<li class="item"><b>${r.kind === 'developer' ? 'رول بلاي مع المطور' : 'رول بلاي مع أجنت'}</b>${r.with_id ? ' · ' + esc(sellerState.names.get(r.with_id) || '') : ''}<br><span class="tag">${esc(sellerState.names.get(r.author_id) || '')} · ${esc(crmDT(r.created_at))}</span><br>${esc(r.result || '')}
   ${(r.author_id === me.id || isBossRole()) ? `<div class="actions"><button class="ghost small" type="button" data-rpdel="${r.id}" data-act="roleplay-del" data-testid="rp-del">حذف الرول بلاي</button></div>` : ''}
@@ -3973,8 +4053,9 @@ async function closeBatch() {
 const calState = { ym: null, day: null, seller: 'all', which: 'seller', view: 'month', weekStart: null };
 
 function calMonth() {
-  const now = new Date();
-  return calState.ym || new Date(now.getFullYear(), now.getMonth(), 1);
+  /* S-CAL-01: the grid opens on the Cairo month, the same clock its «today» marker uses */
+  const k = calKey(new Date());
+  return calState.ym || new Date(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 1);
 }
 
 function weekStartOf(d) {
@@ -4113,8 +4194,11 @@ async function paintCal() {
   /* 0645: الكالندر بيفتح على النهارده — يوم متحددش معناه شاشة فاضية لازم
      المستخدم يشغّلها بنفسه عشان تعرفه أي حاجة. بنسيب الاختيار بره الشهر الحالي. */
   if (calState.day == null && view === 'month') {
-    const today = new Date();
-    if (m.getFullYear() === today.getFullYear() && m.getMonth() === today.getMonth()) calState.day = today.getDate();
+    /* S-CAL-01: the day the grid opens on is the Cairo day, the same clock the «today» marker
+       on the same grid uses, so a device a day behind Cairo does not open on the wrong day */
+    const todayK = calKey(new Date());
+    const todayParts = todayK.split('-').map(Number);
+    if (m.getFullYear() === todayParts[0] && m.getMonth() === todayParts[1] - 1) calState.day = todayParts[2];
   }
   const { ev } = await calLoad();
 
@@ -4147,7 +4231,7 @@ async function paintCal() {
              not only for a seller. A manager opens the same panel the data table gives them. */
           const openable = !!e.leadId;
           return `
-          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span><span class="tag" data-t="history-count" data-count="${histCount.get(e.leadId) || 0}">${esc(tr('مكالمات') + ' ' + (histCount.get(e.leadId) || 0))}</span>
+          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · <span data-testid="cal-event">${esc(e.lead)}</span><br><span class="tag">${esc(e.seller)}</span><span class="tag" data-t="history-count" data-count="${histCount.get(e.leadId) || 0}">${esc(tr('مكالمات') + ' ' + (histCount.get(e.leadId) || 0))}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
@@ -4702,6 +4786,12 @@ function dataQuery(rng) {
 
   let q = sb.from('leads').select(cols, { count: 'exact' });
 
+  /* the owner's number: a QA fixture is not work. is_test is the generated column that is true
+     only for a lead named «QA %», so no real lead can match it, and the count on the screen
+     stops moving every time the suite runs. The export reads this query too, so the file and
+     the number agree. */
+  q = q.eq('is_test', false);
+
   if (st.seller === 'none') q = q.is('owner_id', null);
   else if (st.seller !== 'all') q = q.eq('owner_id', st.seller);
   /* LLD-1223: a team lead's table is their team. drawData sets this per render; the
@@ -4959,7 +5049,23 @@ async function openLeadPanelForBoss(leadId) {
   host.hidden = false;
   const bar = document.createElement('div');
   bar.className = 'lead-modal-bar';
-  bar.innerHTML = `<button class="ghost small" type="button" id="lead-modal-close">${esc(tr('رجوع'))}</button>`;
+  /* O-OPS-04.R3: a request to delete a customer's data is not a user account delete: this
+     masks the name and the phone, keeps the lead, its attempts and its meetings, and puts the
+     number in the permanent suppression list. It is its own control and its own call. */
+  const canAnon = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
+  bar.innerHTML = `<button class="ghost small" type="button" id="lead-modal-close">${esc(tr('رجوع'))}</button>`
+    + (canAnon ? ` <button class="ghost small" type="button" id="lead-anon" data-testid="data-delete">${esc(tr('امسح بيانات العميل'))}</button>` : '');
+  const anonBtn = bar.querySelector('#lead-anon');
+  if (anonBtn) anonBtn.addEventListener('click', async () => {
+    if (!confirm('هيمسح اسم العميل وتليفونه، ويسيب الليد ومحاولاته وميتنجاته، والرقم يتعمله حظر دائم. نكمل؟')) return;
+    anonBtn.disabled = true;
+    const { error: aerr } = await sb.rpc('crm_anonymize_lead', { p_lead_id: leadId });
+    anonBtn.disabled = false;
+    if (aerr) return toast(aerr.message, true);
+    toast('اتمسحت بيانات العميل والرقم اتحظر');
+    try { host.hidden = true; host.innerHTML = ''; } catch (_) {}
+    try { loadDataRows(); } catch (_) {}
+  });
   const body = document.createElement('div');
   body.className = 'lead-modal-body';
   host.appendChild(bar);
@@ -5169,6 +5275,7 @@ async function loadDataRows() {
   const printBtn = $('d-print');
   if (printBtn) printBtn.addEventListener('click', () => printLeads(printBtn));
 
+  perfMark('data-rows', { rows: rows.length, total: total });
   paintRowLblsMany(rows.map((l) => l.id));
 
   out.querySelectorAll('[data-flbl]').forEach((c) => c.addEventListener('click', () => {
@@ -5547,6 +5654,18 @@ function chunkIds(arr, n) {
   return out;
 }
 
+/* O-PIPE-02.R1 / O-PIPE-03.R1: how late a row is, in hours and minutes, so a manager reads the
+   delay itself instead of working it out from two times on a phone screen. */
+function lateFor(iso) {
+  const t = iso ? new Date(iso).getTime() : 0;
+  if (!t) return '';
+  const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (mins < 60) return cdWords(Math.max(1, mins), 'min');
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return cdWords(h, 'hr') + (m ? ' ' + cdWords(m, 'min') : '');
+}
+
 /* ---------- الليدز (ادمن): الباتش، الفولو اب، الميتنج ---------- */
 
 async function drawLeadsAdminBatch(body) {
@@ -5569,7 +5688,7 @@ async function drawLeadsAdminBatch(body) {
     const isOpen = (b.state || '') !== 'closed';
     const hoursOpen = b.opened_at ? (Date.now() - new Date(b.opened_at).getTime()) / 3600000 : 0;
     const tooOld = isOpen && hoursOpen > ageH;
-    return `<tr data-ref="${esc(b.batch_id)}" data-act="expand-batch">
+    return `<tr data-ref="${esc(b.batch_id)}" data-act="expand-batch" data-testid="mp-batch-row">
       <td class="dname" data-t="batch-seller"><b>${esc(b.seller_name || names.get(b.seller_id) || '—')}</b></td>
       <td class="num" data-t="batch-size">${b.size || 0}</td>
       <td class="num" data-t="batch-worked">${b.worked || 0}</td>
@@ -5577,6 +5696,7 @@ async function drawLeadsAdminBatch(body) {
       <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
       <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>
+      <td><button class="ghost small" type="button" data-act="expand-batch">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
@@ -5585,7 +5705,7 @@ async function drawLeadsAdminBatch(body) {
     <p class="muted">السحبات في نطاقك: الحجم، والليدز اللي اشتغل عليها، وفاضل كام لسه، وحالة كل سحبة.</p>
     ${error ? `<p class="msg err">${esc(error.message)}</p>` : (rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>السيلز</th><th>الحجم</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
+        <thead><tr><th>السيلز</th><th>الحجم</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش سحبات</p>')}
     ${moreRowsHtml('batches', rowsB.length)}
@@ -5598,10 +5718,10 @@ async function drawLeadsAdminBatch(body) {
     if (next && next.classList.contains('batch-expand')) { next.remove(); return; }
     const det = document.createElement('tr');
     det.className = 'batch-expand';
-    det.innerHTML = `<td colspan="7" class="muted">بيجيب ليدز السحبة…</td>`;
+    det.innerHTML = `<td colspan="8" class="muted">بيجيب ليدز السحبة…</td>`;
     row.after(det);
     const { data: links, error: lerr } = await sb.from('batch_leads').select('lead_id, closed_at').eq('batch_id', id);
-    if (lerr) { det.innerHTML = `<td colspan="7" class="msg err">${esc(lerr.message)}</td>`; return; }
+    if (lerr) { det.innerHTML = `<td colspan="8" class="msg err">${esc(lerr.message)}</td>`; return; }
     const lids = (links || []).map((x) => x.lead_id);
     let leads = [];
     for (const part of chunkIds(lids, 100)) {
@@ -5610,7 +5730,7 @@ async function drawLeadsAdminBatch(body) {
     }
     const byId = new Map(leads.map((l) => [l.id, l]));
     const closed = new Set((links || []).filter((x) => x.closed_at).map((x) => x.lead_id));
-    det.innerHTML = `<td colspan="7">${lids.length
+    det.innerHTML = `<td colspan="8">${lids.length
       ? `<ul class="plain">${lids.map((lid) => {
         const l = byId.get(lid) || {};
         return `<li class="item" data-lead="${esc(lid)}"><b>${esc(l.full_name || 'بدون اسم')}</b> · ${esc(l.phone_e164 || '')}${closed.has(lid) ? '' : ' · <span class="chip mini">مفتوح</span>'}</li>`;
@@ -5655,12 +5775,12 @@ async function drawLeadsAdminFollow(body) {
   });
   const rowsHtml = rows.map(({ l, st }) => {
     const late = st.callback_at && new Date(st.callback_at).getTime() < now;
-    return `<tr data-lead="${esc(l.id)}">
+    return `<tr data-lead="${esc(l.id)}" data-testid="mp-follow-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
       <td>${esc(l.project || '—')}</td>
-      <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(cdText(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
+      <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(tr('متأخر'))} ${esc(lateFor(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
       <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
       <td>${esc(String(st.note || '').slice(0, 120) || '—')}</td>
@@ -5684,46 +5804,58 @@ async function drawLeadsAdminFollow(body) {
 }
 
 async function drawLeadsAdminMeet(body) {
+  await loadStatuses();
   const people = leadScopePeople();
   const ids = people.map((p) => p.id);
   const names = new Map(people.map((p) => [p.id, p.full_name || p.username || '']));
   let mt = [];
   if (ids.length) {
     const { data } = await sb.from('meetings')
-      .select('id, lead_id, seller_id, scheduled_at, held, result')
+      .select('id, lead_id, seller_id, scheduled_at, held, kind')
       .in('seller_id', ids).gte('scheduled_at', daysAgo(14))
       .order('scheduled_at', { ascending: true }).limit(adminCap.meet);
     mt = data || [];
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
   const leadById = new Map();
+  const stateBy = new Map();
   for (const part of chunkIds(leadIds, 100)) {
     const { data: ls } = await sb.from('leads').select('id, full_name, phone_e164, project').in('id', part);
     (ls || []).forEach((l) => leadById.set(l.id, l));
+    /* O-PIPE-03.R1: the result on the row is the lead's saved result, not the meeting's own
+       blob, so a result changed after the meeting still shows on the meeting's row */
+    const { data: sts } = await sb.from('lead_state').select('lead_id, status_code').in('lead_id', part);
+    (sts || []).forEach((s) => stateBy.set(s.lead_id, s));
   }
+  const stName = (c) => ((statuses.find((x) => x.code === c) || {}).name_ar || '—');
   const now = Date.now();
   const rowsHtml = mt.map((m) => {
     const l = leadById.get(m.lead_id) || {};
+    const st = stateBy.get(m.lead_id) || {};
     const when = m.scheduled_at ? new Date(m.scheduled_at).getTime() : 0;
+    /* O-PIPE-03.R1: a meeting whose time passed and was not marked held is the one a manager
+       chases, so it carries the late chip and the delay beside the held state */
     const late = !m.held && when && when < now;
-    return `<tr>
+    return `<tr data-lead="${esc(m.lead_id || '')}" data-testid="mp-meet-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
-      <td>${esc(names.get(m.seller_id) || '—')}</td>
+      <td>${esc(names.get(m.seller_id) || '—')}${sellerStateBadge(m.seller_id)}</td>
       <td>${esc(l.project || '—')}</td>
-      <td><span class="chip mini${m.held ? ' ok' : (late ? ' dnc' : '')}">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
-      <td>${m.held ? 'اتعمل' : (late ? 'متأخر' : 'جاي')}</td>
-      <td>${esc(m.result || '—')}</td>
+      <td>${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</td>
+      <td>${esc(m.kind === 'visit' ? 'زيارة' : (m.kind === 'online' ? 'مكالمة' : '—'))}</td>
+      <td><span class="chip mini${m.held ? ' ok' : ''}" data-chip="held">${m.held ? 'تم' : 'لسه'}</span>${late ? `<span class="chip mini dnc" data-chip="late">${esc(tr('متأخر'))} · ${esc(lateFor(m.scheduled_at))}</span>` : ''}</td>
+      <td>${esc(st.status_code ? stName(st.status_code) : '—')}</td>
+      <td><button class="ghost small" type="button" data-open-lead="${esc(m.lead_id || '')}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
   body.innerHTML = `<div class="card" data-sub="meeting">
     <h2>الميتنج</h2>
-    <p class="muted">ميتنجات الفريق من آخر أسبوعين والجاي، مرتبة بالميعاد.</p>
+    <p class="muted">ميتنجات الفريق من آخر أسبوعين والجاي، مرتبة بالميعاد، ومعاها النتيجة المسجّلة وحالة الميتنج.</p>
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج</div></div>
       ${searchRowHtml('meet-search', 'meet-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>الميعاد</th><th>الحالة</th><th>النتيجة</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>الميعاد</th><th>النوع</th><th>الحالة</th><th>النتيجة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات في الفترة دي.</p>'}
     ${moreRowsHtml('meet', mt.length)}
@@ -5746,14 +5878,20 @@ async function drawLeadsAdminDone(body) {
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
   const leadById = new Map();
+  const saleBy = new Map();
   for (const part of chunkIds(leadIds, 100)) {
     const { data: ls } = await sb.from('leads').select('id, full_name, phone_e164, project').in('id', part);
     (ls || []).forEach((l) => leadById.set(l.id, l));
+    /* O-PIPE-04.R1: the amount a held meeting produced; a sale voided after the meeting
+       leaves the row standing and the money off it */
+    const { data: sl } = await sb.from('sales').select('lead_id, amount, voided_by').in('lead_id', part);
+    (sl || []).forEach((x) => { if (!x.voided_by) saleBy.set(x.lead_id, x); });
   }
   const rowsHtml = mt.map((m) => {
     const l = leadById.get(m.lead_id) || {};
     const x = meetExtras(m);
-    return `<tr>
+    const sale = saleBy.get(m.lead_id);
+    return `<tr data-lead="${esc(m.lead_id || '')}" data-testid="mp-done-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(m.seller_id) || '—')}</td>
@@ -5764,6 +5902,7 @@ async function drawLeadsAdminDone(body) {
         `<div data-mrow="what"><b>${esc(tr('إيه'))}</b> · ${esc(tr('المشروع'))}: ${esc(x.proj || '—')} · ${esc(tr('المكان'))}: ${esc(meetPlaceName(x.pl) || '—')}</div>`,
         `<div data-mrow="outcome"><b>${esc(tr('النتيجة'))}</b> · ${esc(tr('الدايركت سيلز'))}: ${esc(x.ds || '—')} · ${esc(tr('الفيدباك'))}: ${esc(x.fb || '—')}</div>`,
       ].join('')}</td>
+      <td class="num">${sale ? esc(fmtMoney(sale.amount)) : ''}</td>
       <td><button class="ghost small" type="button" data-open-lead="${esc(m.lead_id)}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
@@ -5774,7 +5913,7 @@ async function drawLeadsAdminDone(body) {
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج تم</div></div>
       ${searchRowHtml('done-search', 'done-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th><th></th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th><th>البيعة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات اتعملت في الفترة دي.</p>'}
     ${moreRowsHtml('done', mt.length)}
@@ -5823,36 +5962,80 @@ function campParseLines(text) {
 
 async function campSellersFor(labelId) {
   const people = leadScopePeople().filter((p) => p.active !== false);
-  const { data: rt } = await sb.from('routing')
-    .select('label_id, seller_id, priority, daily_cap, active')
+  /* O-PIPE-05.R2: the mode is the campaign's own setting on its routing rows (0121 adds the
+     column); a database without it reads as round robin, which is what this screen did before
+     the mode existed. The shares are the rows' share_pct. */
+  let rt = [];
+  const wide = await sb.from('routing')
+    .select('label_id, seller_id, priority, daily_cap, active, share_pct, mode')
     .eq('label_id', labelId).eq('active', true).order('priority');
+  if (wide.error) {
+    const narrow = await sb.from('routing')
+      .select('label_id, seller_id, priority, daily_cap, active, share_pct')
+      .eq('label_id', labelId).eq('active', true).order('priority');
+    rt = narrow.data || [];
+  } else rt = wide.data || [];
   const meta = new Map();
-  (rt || []).forEach((r, i) => meta.set(r.seller_id, { i, cap: Number(r.daily_cap) || 0 }));
-  const onlyRouted = (rt || []).length > 0;
-  return people
+  rt.forEach((r, i) => meta.set(r.seller_id, { i, cap: Number(r.daily_cap) || 0, share: Number(r.share_pct) || 0 }));
+  const onlyRouted = rt.length > 0;
+  const mode = (rt[0] && rt[0].mode) || 'round_robin';
+  const sellers = people
     .filter((p) => !onlyRouted || meta.has(p.id))
     .map((p) => {
       const m = meta.get(p.id) || {};
-      return { id: p.id, name: p.full_name || p.username || '', rank: m.i == null ? 999 : m.i, cap: m.cap || 0 };
+      return {
+        id: p.id, name: p.full_name || p.username || '',
+        rank: m.i == null ? 999 : m.i, cap: m.cap || 0, share: m.share || 0,
+      };
     })
     .sort((a, b) => a.rank - b.rank);
+  return { sellers, mode };
 }
 
 async function campAutoRoute(labelId, leadIds) {
-  const sellers = await campSellersFor(labelId);
+  const cfg = await campSellersFor(labelId);
+  const sellers = cfg.sellers || [];
+  const mode = cfg.mode || 'round_robin';
   const queue = (leadIds || []).slice();
   if (!queue.length) return { routed: 0, left: 0, why: 'empty' };
   if (!sellers.length) return { routed: 0, left: queue.length, why: 'nosellers' };
   const { data: owned } = await sb.from('leads').select('owner_id').in('owner_id', sellers.map((s) => s.id));
   const load = new Map();
   (owned || []).forEach((l) => load.set(l.owner_id, (load.get(l.owner_id) || 0) + 1));
+  const roomOf = (s) => Math.max(0, (s.cap || 999999) - (load.get(s.id) || 0));
+  /* O-PIPE-05.R2 / O-PIPE-05.R6: the mode decides who gets the next lead - one fixed seller,
+     the priority order, or the shares the rows carry - and no mode ever hands a lead to a
+     seller already at their cap. What does not fit stays in the queue for the pool. */
+  const plan = [];
+  if (mode === 'fixed') {
+    const s = sellers[0];
+    if (s) plan.push([s, Math.min(queue.length, roomOf(s))]);
+  } else if (mode === 'shares') {
+    const total = sellers.reduce((a, s) => a + (s.share || 0), 0);
+    if (total > 0) {
+      sellers.forEach((s) => {
+        const want = Math.floor((queue.length * (s.share || 0)) / total);
+        plan.push([s, Math.min(want, roomOf(s))]);
+      });
+      /* the remainder goes to the biggest share that still has room */
+      let left = queue.length - plan.reduce((a, x) => a + x[1], 0);
+      sellers.slice().sort((a, b) => (b.share || 0) - (a.share || 0)).forEach((s) => {
+        if (left <= 0) return;
+        const already = plan.filter((x) => x[0] === s).reduce((a, x) => a + x[1], 0);
+        const take = Math.min(left, Math.max(0, roomOf(s) - already));
+        if (take > 0) { plan.push([s, take]); left -= take; }
+      });
+    }
+  } else {
+    sellers.forEach((s) => {
+      const take = Math.min(queue.length, roomOf(s));
+      if (take > 0) plan.push([s, take]);
+    });
+  }
   let routed = 0;
-  for (const s of sellers) {
-    if (!queue.length) break;
-    const cap = s.cap || 999999;
-    const room = Math.max(0, cap - (load.get(s.id) || 0));
-    if (!room) continue;
-    const take = queue.splice(0, room);
+  for (const [s, n] of plan) {
+    if (!queue.length || n <= 0) continue;
+    const take = queue.splice(0, Math.min(n, queue.length));
     const { error } = await sb.rpc('crm_route_leads', { p_leads: take, p_to: s.id });
     if (error) { queue.unshift(...take); break; }
     routed += take.length;
@@ -5893,6 +6076,14 @@ async function drawLeadsAdminCampaign(body) {
   const inScope = allLeads.filter((l) => !l.owner_id || ids.includes(l.owner_id));
   const chosenLabel = campState.label && campIds.includes(campState.label) ? campState.label : '';
   const shown = chosenLabel ? inScope.filter((l) => campOf.get(l.id) === chosenLabel) : inScope;
+  /* O-PIPE-05.R2 / O-PIPE-05.R7: the mode is the campaign's own control, painted for the head
+     of sales and the owner only. A team lead sees no control, and a forced write is the
+     routing trigger's to refuse. */
+  const canCampMode = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
+  let campMode = 'round_robin';
+  if (chosenLabel) {
+    try { const cc = await campSellersFor(chosenLabel); campMode = cc.mode || 'round_robin'; } catch (_) { /* the select still paints */ }
+  }
 
   const stByLead = new Map();
   for (const part of chunkIds(shown.map((l) => l.id), 100)) {
@@ -5932,6 +6123,14 @@ async function drawLeadsAdminCampaign(body) {
         <label for="camp-seller">السيلز</label>
         <select id="camp-seller"><option value="">اختار سيلز…</option>${sellerOpts}</select>
       </div>
+      ${canCampMode && chosenLabel ? `<div>
+        <label for="camp-mode">طريقة التوزيع</label>
+        <select id="camp-mode" data-f="route-mode" data-testid="camp-mode">
+          <option value="round_robin"${campMode === 'round_robin' ? ' selected' : ''}>بالدور حسب الأولوية</option>
+          <option value="fixed"${campMode === 'fixed' ? ' selected' : ''}>سيلز واحد</option>
+          <option value="shares"${campMode === 'shares' ? ' selected' : ''}>بالنسب</option>
+        </select>
+      </div>` : ''}
     </div>
     <div class="actions">
       <button class="primary small" type="button" id="camp-route-sel" data-act="distribute">وزّع المختار</button>
@@ -5987,6 +6186,23 @@ async function drawLeadsAdminCampaign(body) {
 
   const sel0 = $('camp-label');
   if (sel0) sel0.addEventListener('change', (e) => { campState.label = e.target.value; campState.sel = new Set(); renderOwnerBody(); });
+  /* O-PIPE-05.R2: the mode is one setting for the campaign, so it is written to every routing
+     row that campaign owns, and the rows are what campAutoRoute reads it back from */
+  const modeSel = $('camp-mode');
+  if (modeSel) modeSel.addEventListener('change', async (e) => {
+    const lid = $('camp-label') ? $('camp-label').value : '';
+    if (!lid) return;
+    const want = e.target.value;
+    const { error } = await sb.from('routing').update({ mode: want }).eq('label_id', lid);
+    if (error) {
+      e.target.value = campMode;
+      toast(/split|not_yours|policy|permission/i.test(error.message || '')
+        ? 'تغيير طريقة التوزيع للهيد أوف سيلز أو المالك بس' : error.message, true);
+      return;
+    }
+    campMode = want;
+    toast('طريقة التوزيع اتغيرت');
+  });
   const distBtn = $('camp-dist');
   if (distBtn) distBtn.addEventListener('click', () => {
     const lid = $('camp-label').value;
@@ -6215,7 +6431,7 @@ async function drawLongTermAdmin(body) {
         <div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div></div>
         <div class="dwrap">
           <table class="dtable">
-            <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>المنطقة</th><th>البادجت</th><th>آخر مكالمة</th><th>محاولات</th><th>متابعة في</th><th>الحالة</th><th>نوت</th></tr></thead>
+            <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>المنطقة</th><th>البادجت</th><th>آخر مكالمة</th><th>محاولات</th><th>متابعة في</th><th>الحالة</th><th>نوت</th><th></th></tr></thead>
             <tbody>
               ${rows.map((l, i) => `
                 <tr>
@@ -6227,11 +6443,12 @@ async function drawLongTermAdmin(body) {
                   <td>${esc(BUD_TXT(l.state) || '—')}</td>
                   <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
                   <td class="num">${l.attempt_count || 0}</td>
-                  <td>${canEdit ? `<input type="date" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}</td>
-                  <td>${canEdit ? `<select data-lt-status="${i}">
+                  <td>${canEdit ? `<input type="date" data-f="when" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}${l.state.callback_at && new Date(l.state.callback_at).getTime() < Date.now() ? ` <span class="chip mini dnc" data-chip="passed">${esc(tr('فات'))}</span>` : ''}</td>
+                  <td>${canEdit ? `<select data-f="status" data-lt-status="${i}">
                     ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(statusName(s))}</option>`).join('')}
                   </select>` : esc((statuses.find((s) => s.code === (l.state.status_code || '')) || {}).name_ar || '—')}</td>
-                  <td class="dnote">${canEdit ? `<textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>` : esc(l.future_note || '—')}</td>
+                  <td class="dnote">${canEdit ? `<textarea rows="2" data-f="note" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>` : esc(l.future_note || '—')}</td>
+                  <td>${canEdit ? `<button class="ghost small" type="button" data-open-lead="${esc(l.id)}" data-testid="mp-future-edit">${esc(tr('تعديل'))}</button>` : ''}</td>
                 </tr>`).join('')}
             </tbody>
           </table>
@@ -6676,7 +6893,7 @@ function resaleUnitCard(u, ints, i, ctx) {
           </div>
           <label for="rl-note-${i}">ملاحظة</label>
           <input id="rl-note-${i}" placeholder="اختياري">
-          <button class="primary" data-rl-attach="${u.id}" data-i="${i}">ضيف العميل</button>
+          <button class="primary" data-rl-attach="${u.id}" data-i="${i}" data-testid="rl-add">ضيف العميل</button>
         </div>
       </div>` : ''}
   </li>`;
@@ -7064,11 +7281,14 @@ async function drawResale(which, body) {
 }
 
 /* ---------- بوب الريكوستات أول ما يفتح ---------- */
-let reqPopupShown = false;
+/* S-REQ-02: once per session, not once per page load - the flag survives a reload in the same
+   tab and is gone when the tab is */
+let reqPopupShown = (() => { try { return sessionStorage.getItem('crm_reqpop') === '1'; } catch (_) { return false; } })();
 
 async function maybeShowReqPopup() {
   if (reqPopupShown || !me || !me.id) return;
   reqPopupShown = true;
+  try { sessionStorage.setItem('crm_reqpop', '1'); } catch (_) { /* private mode still shows it once */ }
   try {
     const boss = isBossRole();
     let q = sb.from('contact_requests').select('id, unit_id, requester_name, created_at, reminded_at, remind_count').eq('status', 'pending');
@@ -7373,6 +7593,24 @@ async function drawBackup(holder) {
       <p class="muted" id="ops-backup-out" data-testid="ops-dump" hidden></p>
       <p class="note-line">${esc(backupCoverNote())}</p>
     </div>
+    <div class="card" data-testid="ops-buckets">
+      <h2>صور الوحدات</h2>
+      <p class="muted">النسخة بتشيل بيانات الصور بس، مش الصور نفسها. من هنا بتصدّر قايمة الصور اللي في البكتين اللي الصور بتتخزن فيهم، وتنزّلها مع النسخة.</p>
+      <div class="actions">
+        <button class="ghost small" type="button" id="ops-bucket-resale" data-testid="ops-bucket-resale">صدّر صور الريسيل</button>
+        <button class="ghost small" type="button" id="ops-bucket-cil" data-testid="ops-bucket-cil">صدّر صور CIL</button>
+      </div>
+      <p class="muted" id="ops-bucket-out" hidden></p>
+    </div>
+    <div class="card" data-testid="ops-purge">
+      <h2>الاحتفاظ والمسح</h2>
+      <p class="muted">بيمسح اللي عدّى المدة اللي في جدول سياسة الاحتفاظ: الليد وكل اللي تحته، والسجلات اللي ليها مدة لوحدها. الأول بيعدّ من غير ما يمسح، وبعدها بتأكد.</p>
+      <div class="actions">
+        <button class="ghost small" type="button" id="ops-purge-count" data-testid="ops-purge-count">عدّ اللي عدّى</button>
+        <button class="primary small" type="button" id="ops-purge-go" data-testid="ops-purge-go">امسح اللي عدّى</button>
+      </div>
+      <div id="ops-purge-out"></div>
+    </div>
     <div class="card">
       <h2>اختبار استرجاع</h2>
       <p class="muted">اختار ملف نسخة، ونقراه ونتحقق من شكله ونقولك هيرجّع إيه بالظبط — من غير ما نكتب أي حاجة في قاعدة البيانات.</p>
@@ -7454,6 +7692,81 @@ async function drawBackup(holder) {
     } catch (e) {
       toast((e && e.message) || 'مش عارف أعمل نسخة', true);
     } finally { bb.disabled = false; }
+  });
+
+  /* O-OPS-01.R4: the database dump carries the photos' metadata only, so the two buckets are
+     exported beside it. One manifest per bucket: every object with its size and its time,
+     folder by folder, downloaded as JSON next to the dump. */
+  const exportBucket = async (bucket, btn) => {
+    const out = $('ops-bucket-out');
+    if (!out || !btn) return;
+    btn.disabled = true;
+    try {
+      const files = [];
+      const walk = async (prefix, depth) => {
+        let page = 0;
+        for (;;) {
+          const { data, error } = await sb.storage.from(bucket).list(prefix, { limit: 1000, offset: page * 1000 });
+          if (error) throw error;
+          const got = data || [];
+          for (const f of got) {
+            const path = prefix ? prefix + '/' + f.name : f.name;
+            /* a folder comes back without metadata; its files are one level down */
+            if (!f.metadata && depth < 3) { await walk(path, depth + 1); continue; }
+            files.push({ path, size: (f.metadata && f.metadata.size) || null, updated_at: f.updated_at || null });
+          }
+          if (got.length < 1000) break;
+          page += 1;
+          if (page > 20) break;
+        }
+      };
+      await walk('', 0);
+      const payload = { bucket, exported_at: new Date().toISOString(), count: files.length, files };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bucket-' + bucket + '-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} }, 5000);
+      out.hidden = false;
+      out.textContent = 'اتصدّر ' + files.length + ' ملف من «' + bucket + '».';
+    } catch (e) {
+      out.hidden = false;
+      out.textContent = 'مش عارف أقرا البكت «' + bucket + '»: ' + ((e && e.message) || e);
+    }
+    btn.disabled = false;
+  };
+  const br = $('ops-bucket-resale');
+  if (br) br.addEventListener('click', () => exportBucket('resale', br));
+  const bc = $('ops-bucket-cil');
+  if (bc) bc.addEventListener('click', () => exportBucket('cil', bc));
+
+  /* O-OPS-04.R1: the purge is the design's function, and it follows the policy table, not a
+     number typed here. The count runs first and writes nothing; the delete asks before it. */
+  const purgeOut = $('ops-purge-out');
+  const runPurge = async (dry, btn) => {
+    if (!purgeOut || !btn) return;
+    btn.disabled = true;
+    purgeOut.innerHTML = '<p class="muted">' + esc(tr(dry ? 'بيعدّ' : 'بيمسح')) + '…</p>';
+    const { data, error } = await sb.rpc('crm_purge_retention', { p_dry_run: !!dry });
+    btn.disabled = false;
+    if (error) { purgeOut.innerHTML = '<p class="msg err">' + esc(error.message) + '</p>'; return; }
+    const res = data || {};
+    const rows = Object.keys(res).map((k) => {
+      const v = res[k];
+      const n = (v && typeof v === 'object') ? (v.count !== undefined ? v.count : JSON.stringify(v)) : v;
+      return '<tr><td>' + esc(k) + '</td><td dir="ltr" style="text-align:start">' + esc(String(n)) + '</td></tr>';
+    }).join('');
+    purgeOut.innerHTML = rows
+      ? '<div class="dtable-wrap"><table class="dtable"><thead><tr><th>' + esc(tr('الجدول')) + '</th><th>' + esc(tr(dry ? 'هيتمسح' : 'اتمسح')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      : '<p class="muted">' + esc(tr('مفيش حاجة عدّت المدة')) + '</p>';
+  };
+  const pc = $('ops-purge-count');
+  if (pc) pc.addEventListener('click', () => runPurge(true, pc));
+  const pg = $('ops-purge-go');
+  if (pg) pg.addEventListener('click', () => {
+    if (!confirm('يمسح كل اللي عدّى مدة الاحتفاظ؟ مش هينفع نرجّعه.')) return;
+    runPurge(false, pg);
   });
 
   const rb = $('ops-restore-test');
@@ -8057,7 +8370,8 @@ async function bcastRecipients() {
   const { data } = await sb.from('profiles')
     .select('id, full_name, role_code, team_lead_id, active').eq('active', true);
   const all = (data || []).filter((p) => p.id !== me.id);
-  if (me.role_code === 'owner') return all;
+  /* S-BCAST-01: the owner and the head of sales send to the company; a team lead to their team */
+  if (me.role_code === 'owner' || me.role_code === 'head_of_sales') return all;
   return all.filter((p) => p.team_lead_id === me.id);
 }
 
@@ -8168,20 +8482,26 @@ async function drawBroadcasts(which, body) {
     if (bcastState.busy) return;
     bcastState.busy = true;
     sendBtn.disabled = true;
-    const { data: ins, error: e1 } = await sb.from('broadcasts').insert({
-      sender_id: me.id,
-      sender_name: me.full_name || me.username || '',
-      body: txt,
-      audience: bcastState.mode === 'pick' ? 'pick' : (me.role_code === 'owner' ? 'all' : 'team'),
-      recipient_count: targets.length,
-    }).select('id').single();
-    if (e1) { bcastState.busy = false; sendBtn.disabled = false; return toast(e1.message, true); }
-    const { error: e2 } = await sb.from('broadcast_recipients').insert(
-      targets.map((p) => ({ broadcast_id: ins.id, user_id: p.id }))
-    );
+    /* S-BCAST-01.R1: the send is crm_send_broadcast's, so the audience and the team guard are
+       the server's and its refusals (bcast_empty, bcast_no_pick, not_my_team) are reachable */
+    const audience = bcastState.mode === 'pick'
+      ? 'pick'
+      : ((me.role_code === 'owner' || me.role_code === 'head_of_sales') ? 'all' : 'team');
+    const { error: e1 } = await sb.rpc('crm_send_broadcast', {
+      p_audience: audience,
+      p_body: txt,
+      p_user_ids: audience === 'pick' ? targets.map((p) => p.id) : null,
+    });
     bcastState.busy = false;
     sendBtn.disabled = false;
-    if (e2) return toast(e2.message, true);
+    if (e1) {
+      const code = /refused:([a-z_]+)/.exec(e1.message || '');
+      const words = {
+        bcast_empty: 'الرسالة فاضية', bcast_no_pick: 'اختار حد على الأقل',
+        not_my_team: 'مش من فريقك', not_yours: 'مش من حقك',
+      };
+      return toast(code && words[code[1]] ? words[code[1]] : e1.message, true, code ? 'err.' + code[1] : undefined);
+    }
     draftClearField('bc-body');
     toast('البرودكاست اتبعت');
     drawBroadcasts(which, body);
@@ -8519,7 +8839,8 @@ async function kpiCompute(since, until) {
    a team is the sellers whose team_lead_id is that team lead, the same membership the data
    screen uses for a team lead, because the rule names teams and app.js holds no team table. */
 const cmpState = { aFrom: '', aTo: '', bFrom: '', bTo: '', scopeA: 'all', scopeB: 'all' };
-function cmpDay(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+/* O-KPI-06.R2: the compare windows are Cairo days, like every other day the screen groups by */
+function cmpDay(d) { return cairoDay(d); }
 function cmpDefaults() {
   if (cmpState.aFrom) return;
   const today = new Date();
@@ -8834,7 +9155,7 @@ async function drawAttendance(body) {
       ${day ? '<div class="actions"><button class="ghost" id="att-clearday">مسح اليوم</button></div>' : ''}
       <div id="att-out">${attTable}</div>
     </div>
-    <div class="card">
+    <div class="card" data-testid="set-office">
       <h2>مواقع الحضور</h2>
       <p class="muted">أي نقطة مفعّلة هنا الحضور بيتقبل جواها. تقدر تضيف أكتر من نقطة، وكل واحدة ليها نصف قطرها. صاحب الشركة والتيم ليدر يقدروا يضيفوا ويعدّلوا ويحذفوا.</p>
       ${officeState.err ? `<p class="msg err">${esc(/does not exist|Could not find the table/i.test(officeState.err.message || '') ? 'لازم ملف 32_office_points.sql يتشغل مرة واحدة في Supabase.' : officeState.err.message)}</p>` : ''}
@@ -9034,11 +9355,68 @@ async function drawOverview(body) {
     sb.from('meetings').select('id', { count: 'exact', head: true }).gte('scheduled_at', week),
     sb.from('leads').select('id, full_name, phone_e164, project, entered_at').is('owner_id', null).order('entered_at', { ascending: false }).limit(5),
   ]);
+  /* O-OVER-01.R2: the five newest leads in scope, whoever holds them, and never a QA
+     fixture. The pool-only read is the fallback for a database without is_test. */
   let recent = await sb.from('leads').select('id, full_name, phone_e164, project, entered_at')
-    .is('owner_id', null).not('full_name', 'ilike', 'QA %')
-    .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso)
+    .eq('is_test', false)
     .order('entered_at', { ascending: false }).limit(5);
   if (recent.error) recent = recentOld;
+
+  /* O-OVER-01.R3 / M6: the roll-up is the same week cut by team, by seller and for the pool,
+     and the company row is counted distinct across the company - a lead two sellers called
+     is one there - so it is never the sum of the rows under it. */
+  const weekAtt = await sb.from('attempts').select('seller_id, lead_id, outcome')
+    .is('voided_at', null).gte('attempted_at', week).limit(20000);
+  const rollBySeller = new Map();
+  const allWorked = new Set();
+  const allAnswered = new Set();
+  (weekAtt.data || []).forEach((a) => {
+    const k = a.seller_id || '';
+    if (!rollBySeller.has(k)) rollBySeller.set(k, { calls: 0, leads: new Set(), ans: new Set() });
+    const r = rollBySeller.get(k);
+    r.calls += 1;
+    if (a.lead_id) {
+      r.leads.add(a.lead_id);
+      allWorked.add(a.lead_id);
+      if (a.outcome && a.outcome !== 'no_answer') { r.ans.add(a.lead_id); allAnswered.add(a.lead_id); }
+    }
+  });
+  const people = (ownerState.sellers || []);
+  const personOf = new Map(people.map((x) => [x.id, x]));
+  const companyWide = isCompanyWide();
+  const rollRows = [];
+  rollRows.push({
+    kind: 'company',
+    name: companyWide ? 'الشركة كلها' : 'الفريق',
+    calls: (weekAtt.data || []).length, leads: allWorked.size, answered: allAnswered.size,
+  });
+  if (companyWide) {
+    const teamAgg = new Map();
+    rollBySeller.forEach((r, sid) => {
+      const p = personOf.get(sid);
+      const key = (p && p.team_lead_id) || 'pool';
+      if (!teamAgg.has(key)) teamAgg.set(key, { calls: 0, leads: new Set(), ans: new Set() });
+      const t = teamAgg.get(key);
+      t.calls += r.calls;
+      r.leads.forEach((x) => t.leads.add(x));
+      r.ans.forEach((x) => t.ans.add(x));
+    });
+    teamAgg.forEach((t, key) => {
+      const p = personOf.get(key);
+      rollRows.push({
+        kind: 'team', name: key === 'pool' ? 'من غير تيم' : ((p && (p.full_name || p.username)) || '—'),
+        calls: t.calls, leads: t.leads.size, answered: t.ans.size,
+      });
+    });
+  }
+  rollBySeller.forEach((r, sid) => {
+    const p = personOf.get(sid);
+    rollRows.push({
+      kind: 'seller', name: (p && (p.full_name || p.username)) || '—',
+      calls: r.calls, leads: r.leads.size, answered: r.ans.size,
+    });
+  });
+  rollRows.push({ kind: 'pool', name: 'البول العام', calls: 0, leads: pool.count || 0, answered: 0 });
 
   body.innerHTML = `<div id="screen-overview">
     <div class="kpi">
@@ -9047,11 +9425,21 @@ async function drawOverview(body) {
       <div><b>${qualified.count ?? 0}</b><span>متأهل</span></div>
       <div><b>${meetings.count ?? 0}</b><span>ميتنج آخر 7 أيام</span></div>
     </div>
-    <div class="card" data-t="newest-leads" style="margin-top:14px">
-      <h2>آخر الليدز الداخلة</h2>
+    <div class="card" data-t="newest-leads" data-testid="ov-recent" style="margin-top:14px">
+      <h2>آخر 5 ليدز داخلة</h2>
       <ul class="plain">
-        ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span> <button class="ghost small" type="button" data-open-data="${esc(l.id)}">${esc(tr('افتح في البيانات'))}</button></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
+        ${(recent.data || []).map((l) => `<li class="item" data-lead="${esc(l.id)}"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span> <button class="ghost small" type="button" data-open-data="${esc(l.id)}">${esc(tr('افتح في البيانات'))}</button></li>`).join('') || '<li class="item">مفيش ليدز لسه</li>'}
       </ul>
+    </div>
+    <div class="card" data-testid="ov-rollup" style="margin-top:14px">
+      <h2>الأرقام بالتيم وبالبائع وفي البول</h2>
+      <p class="muted">نفس أرقام الأسبوع مقطوعة بالتيم وبالبائع، والشركة عددها ليدز مختلفة مش مجموع الصفوف اللي تحتها.</p>
+      <div class="dwrap"><table class="dtable">
+        <thead><tr><th>النطاق</th><th>مكالمات الأسبوع</th><th>ليدز اشتُغل عليها</th><th>اتجاوب عليهم</th></tr></thead>
+        <tbody>
+          ${rollRows.map((r) => `<tr data-scope="${esc(r.kind)}"><td><b>${esc(r.name)}</b></td><td class="num">${r.calls}</td><td class="num">${r.leads}</td><td class="num">${r.answered}</td></tr>`).join('')}
+        </tbody>
+      </table></div>
     </div>
   </div>`;
   /* O-OVER-01.R2: the row is a way into the data screen, and it lands on that lead: the
@@ -9433,6 +9821,20 @@ async function drawLabels(body, refresh) {
   };
 
   body.innerHTML = `
+    <div class="card" data-testid="lbl-assign">
+      <h2>${T('حط ليبل على ليدز')}</h2>
+      <p class="muted">${T('اختار الليبل، دوّر على الليدز، علّم اللي عايزه، وبعدها ضيف أو شيل. شيبس الليد بتتحدث من الكتابة نفسها.')}</p>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <div><label for="lba-label">${T('الليبل')}</label>
+          <select id="lba-label">${ownerState.labels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select></div>
+        <div><label for="lba-q">${T('دوّر')}</label>
+          <input id="lba-q" type="text" placeholder="${T('اسم أو 01...')}" autocomplete="off"></div>
+        <button class="ghost small" type="button" id="lba-find">${T('هات الليدز')}</button>
+        <button class="primary small" type="button" data-act="label-apply" data-testid="lbl-assign-apply">${T('ضيف الليبل')}</button>
+        <button class="ghost small" type="button" data-act="label-remove">${T('شيل الليبل')}</button>
+      </div>
+      <ul class="plain" id="lba-hits"></ul>
+    </div>
     <div class="card" id="screen-labels">
       <button class="card-toggle" type="button" id="lbl-toggle">
         <h2>${T('إدارة الليبلز')}</h2><i class="arw2">${open ? '▲' : '▼'}</i>
@@ -9474,6 +9876,57 @@ async function drawLabels(body, refresh) {
     $('lbl-toggle').querySelector('.arw2').textContent = nowOpen ? '▲' : '▼';
     try { localStorage.setItem('crm_lblopen', nowOpen ? '1' : '0'); } catch (e) {}
   });
+
+  /* S-LABEL-02.R1: a label is added to chosen leads and removed from them here. One insert or
+     one delete over the ticked ids, and the row's chips repaint from the write, not from a
+     reload. The two buttons carry the data-act the rule names. */
+  const lbaHits = $('lba-hits');
+  const lbaSel = new Set();
+  const paintHits = (rows) => {
+    if (!lbaHits) return;
+    lbaHits.innerHTML = rows.length
+      ? rows.map((l) => `<li class="item"><label class="chk"><input type="checkbox" data-lba-pick="${esc(l.id)}"${lbaSel.has(l.id) ? ' checked' : ''}> <b>${esc(l.full_name || 'بدون اسم')}</b> · ${esc(l.phone_e164 || '')}</label></li>`).join('')
+      : `<li class="item">${T('مفيش نتايج')}</li>`;
+    lbaHits.querySelectorAll('[data-lba-pick]').forEach((cb) => cb.addEventListener('change', () => {
+      if (cb.checked) lbaSel.add(cb.dataset.lbaPick); else lbaSel.delete(cb.dataset.lbaPick);
+    }));
+  };
+  const findHits = async () => {
+    const qEl = $('lba-q');
+    const term = String((qEl && qEl.value) || '').trim().replace(/[%,()]/g, '');
+    let qq = sb.from('leads').select('id, full_name, phone_e164')
+      .order('entered_at', { ascending: false }).limit(10);
+    if (term) qq = qq.or('full_name.ilike.%' + term + '%,phone_e164.ilike.%' + term + '%');
+    const { data, error } = await qq;
+    if (error) { toast(error.message, true); return; }
+    paintHits(data || []);
+  };
+  const lbaFind = $('lba-find');
+  if (lbaFind) lbaFind.addEventListener('click', findHits);
+  const applyLabel = async (add) => {
+    const labelEl = $('lba-label');
+    const labelId = labelEl ? labelEl.value : '';
+    if (!labelId) { toast(T('اختار الليبل'), true); return; }
+    if (!lbaSel.size) { toast(T('علّم ليد واحد على الأقل'), true); return; }
+    const ids = Array.from(lbaSel);
+    if (add) {
+      const { error } = await sb.from('lead_labels')
+        .insert(ids.map((id) => ({ lead_id: id, label_id: labelId, added_by: me.id })));
+      if (error && !/duplicate/i.test(error.message || '')) { toast(error.message, true); return; }
+    } else {
+      const { error } = await sb.from('lead_labels').delete().eq('label_id', labelId).in('lead_id', ids);
+      if (error) { toast(error.message, true); return; }
+    }
+    try { await paintRowLblsMany(ids); } catch (_) { /* the chips repaint on the next paint */ }
+    toast(add ? T('الليبل اتضاف') : T('الليبل اتشال'));
+    lbaSel.clear();
+    findHits();
+  };
+  const applyBtn = body.querySelector('[data-act="label-apply"]');
+  if (applyBtn) applyBtn.addEventListener('click', () => applyLabel(true));
+  const removeBtn = body.querySelector('[data-act="label-remove"]');
+  if (removeBtn) removeBtn.addEventListener('click', () => applyLabel(false));
+  if (lbaHits) findHits();
 
   const list = $('lbl-list');
   const repaint = () => { list.innerHTML = ownerState.labels.map(rowHtml).join('') || `<li class="item">${T('مفيش ليبلز')}</li>`; };

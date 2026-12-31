@@ -154,132 +154,132 @@ const ROWS = [
   "code": "S-CAL-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=cal-view-week]"
+   "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-view-week]",
+  "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null
  },
  {
   "code": "S-CAL-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=cal-view-week]"
+   "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-view-week]",
+  "skip": "the hook names no boundary value for S-CAL-02.R1",
   "setup": null
  },
  {
   "code": "S-CAL-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=cal-view-week]"
+   "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-view-week]",
+  "skip": "the hook names no refusal path for S-CAL-02.R1",
   "setup": null
  },
  {
   "code": "S-CAL-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=cal-view-week]"
+   "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-view-week]",
+  "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null
  },
  {
   "code": "S-CAL-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=cal-view-week]"
+   "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-view-week]",
+  "skip": "the hook names no second role for S-CAL-02.R1",
   "setup": null
  },
  {
   "code": "S-CAL-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=cal-view-week]"
+   "[data-act=view-week]"
   ],
   "call": "`calWeekStart()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-view-week]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-CAL-02.R1",
   "setup": null
  },
  {
   "code": "S-CAL-03.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=cal-event]"
+   "[data-testid=cal-day-meet]"
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-event]",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` is the tab that owns the lead; `data-lead-id` matches",
   "setup": null
  },
  {
   "code": "S-CAL-03.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=cal-event]"
+   "[data-testid=cal-day-meet]"
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-event]",
+  "skip": "the hook names no boundary value for S-CAL-03.R1",
   "setup": null
  },
  {
   "code": "S-CAL-03.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=cal-event]"
+   "[data-testid=cal-day-meet]"
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-event]",
+  "skip": "the hook names no refusal path for S-CAL-03.R1",
   "setup": null
  },
  {
   "code": "S-CAL-03.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=cal-event]"
+   "[data-testid=cal-day-meet]"
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-event]",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` is the tab that owns the lead; `data-lead-id` matches",
   "setup": null
  },
  {
   "code": "S-CAL-03.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=cal-event]"
+   "[data-testid=cal-day-meet]"
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-event]",
+  "skip": "the hook names no second role for S-CAL-03.R1",
   "setup": null
  },
  {
   "code": "S-CAL-03.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=cal-event]"
+   "[data-testid=cal-day-meet]"
   ],
   "call": "`openCalLead(id)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cal-event]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-CAL-03.R1",
   "setup": null
  },
  {

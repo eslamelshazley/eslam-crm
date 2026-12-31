@@ -22,8 +22,11 @@ const ROWS = [
    "[data-testid=imp-kind]"
   ],
   "call": "`drawImport()` upload",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "rb": {
+   "table": "lists",
+   "column": "name_ar"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -36,7 +39,10 @@ const ROWS = [
    "[data-testid=imp-kind]"
   ],
   "call": "`drawImport()` upload",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "name_ar"
+  },
   "skip": "the hook names no boundary value for O-IMPORT-01.R1",
   "setup": null
  },
@@ -50,7 +56,10 @@ const ROWS = [
    "[data-testid=imp-kind]"
   ],
   "call": "`drawImport()` upload",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "name_ar"
+  },
   "skip": "the hook names no refusal path for O-IMPORT-01.R1",
   "setup": null
  },
@@ -64,8 +73,11 @@ const ROWS = [
    "[data-testid=imp-kind]"
   ],
   "call": "`drawImport()` upload",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `lists` row with name, vendor, price, kind; the chosen labels on its leads",
+  "rb": {
+   "table": "lists",
+   "column": "name_ar"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -78,7 +90,10 @@ const ROWS = [
    "[data-testid=imp-kind]"
   ],
   "call": "`drawImport()` upload",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "name_ar"
+  },
   "skip": "the hook names no second role for O-IMPORT-01.R1",
   "setup": null
  },
@@ -92,7 +107,10 @@ const ROWS = [
    "[data-testid=imp-kind]"
   ],
   "call": "`drawImport()` upload",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "name_ar"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R1",
   "setup": null
  },

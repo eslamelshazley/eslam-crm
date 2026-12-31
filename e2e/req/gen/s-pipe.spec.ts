@@ -1008,66 +1008,66 @@ const ROWS = [
   "code": "S-PIPE-07.R1",
   "kind": "happy",
   "hook": [
-   "#list-search"
+   "#d-q"
   ],
   "call": "`filterList()`",
   "rb": null,
-  "skip": "hook not in the build: #list-search",
+  "skip": "named query not in the hook layer: list_filter",
   "setup": null
  },
  {
   "code": "S-PIPE-07.R1",
   "kind": "boundary",
   "hook": [
-   "#list-search"
+   "#d-q"
   ],
   "call": "`filterList()`",
   "rb": null,
-  "skip": "hook not in the build: #list-search",
+  "skip": "the hook names no boundary value for S-PIPE-07.R1",
   "setup": null
  },
  {
   "code": "S-PIPE-07.R1",
   "kind": "refusal",
   "hook": [
-   "#list-search"
+   "#d-q"
   ],
   "call": "`filterList()`",
   "rb": null,
-  "skip": "hook not in the build: #list-search",
+  "skip": "the hook names no refusal path for S-PIPE-07.R1",
   "setup": null
  },
  {
   "code": "S-PIPE-07.R1",
   "kind": "read-back",
   "hook": [
-   "#list-search"
+   "#d-q"
   ],
   "call": "`filterList()`",
   "rb": null,
-  "skip": "hook not in the build: #list-search",
+  "skip": "named query not in the hook layer: list_filter",
   "setup": null
  },
  {
   "code": "S-PIPE-07.R1",
   "kind": "second-role",
   "hook": [
-   "#list-search"
+   "#d-q"
   ],
   "call": "`filterList()`",
   "rb": null,
-  "skip": "hook not in the build: #list-search",
+  "skip": "the hook names no second role for S-PIPE-07.R1",
   "setup": null
  },
  {
   "code": "S-PIPE-07.R1",
   "kind": "idempotence",
   "hook": [
-   "#list-search"
+   "#d-q"
   ],
   "call": "`filterList()`",
   "rb": null,
-  "skip": "hook not in the build: #list-search",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-07.R1",
   "setup": null
  },
  {
@@ -1234,8 +1234,12 @@ const ROWS = [
    "[data-testid=fnote-save]"
   ],
   "call": "`saveFutureNote(i)`",
-  "rb": null,
-  "skip": "hook not in the build: #f-fnote-",
+  "rb": {
+   "table": "leads",
+   "column": "future_note",
+   "raw": "`leads.future_note` after reload"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1247,7 +1251,7 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-fnote-",
+  "skip": "the hook names no boundary value for S-PIPE-10.R2",
   "setup": null
  },
  {
@@ -1259,7 +1263,7 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-fnote-",
+  "skip": "the hook names no refusal path for S-PIPE-10.R2",
   "setup": null
  },
  {
@@ -1270,8 +1274,12 @@ const ROWS = [
    "[data-testid=fnote-save]"
   ],
   "call": "`saveFutureNote(i)`",
-  "rb": null,
-  "skip": "hook not in the build: #f-fnote-",
+  "rb": {
+   "table": "leads",
+   "column": "future_note",
+   "raw": "`leads.future_note` after reload"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1283,7 +1291,7 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-fnote-",
+  "skip": "the hook names no second role for S-PIPE-10.R2",
   "setup": null
  },
  {
@@ -1295,7 +1303,7 @@ const ROWS = [
   ],
   "call": "`saveFutureNote(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-fnote-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-10.R2",
   "setup": null
  },
  {
@@ -1695,7 +1703,7 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
-  "skip": "hook not in the build: #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
  {
@@ -1707,7 +1715,7 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
-  "skip": "hook not in the build: #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
  {
@@ -1719,7 +1727,7 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
-  "skip": "hook not in the build: #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
  {
@@ -1731,7 +1739,7 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
-  "skip": "hook not in the build: #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
  {
@@ -1743,7 +1751,7 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
-  "skip": "hook not in the build: #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
  {
@@ -1755,7 +1763,7 @@ const ROWS = [
   ],
   "call": "`addClient()` on an existing phone",
   "rb": null,
-  "skip": "hook not in the build: #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-phone",
   "setup": null
  },
  {
@@ -1765,8 +1773,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "`leads.owner_id` null; `suppression` row for the phone"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1777,7 +1789,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for S-PIPE-15.R2",
   "setup": null
  },
  {
@@ -1788,7 +1800,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for S-PIPE-15.R2",
   "setup": null
  },
  {
@@ -1798,8 +1810,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "`leads.owner_id` null; `suppression` row for the phone"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1810,7 +1826,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for S-PIPE-15.R2",
   "setup": null
  },
  {
@@ -1821,7 +1837,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R2",
   "setup": null
  },
  {
@@ -1831,8 +1847,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code",
+   "raw": "`lead_state.status_code` new; `resale_interests` row for the lead still there"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1843,7 +1863,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for S-PIPE-15.R3",
   "setup": null
  },
  {
@@ -1854,7 +1874,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for S-PIPE-15.R3",
   "setup": null
  },
  {
@@ -1864,8 +1884,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code",
+   "raw": "`lead_state.status_code` new; `resale_interests` row for the lead still there"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1876,7 +1900,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for S-PIPE-15.R3",
   "setup": null
  },
  {
@@ -1887,7 +1911,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R3",
   "setup": null
  },
  {
@@ -2108,66 +2132,66 @@ const ROWS = [
   "code": "S-PIPE-19.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=col-pull]"
+   "[data-testid=pull-count]"
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pull]",
+  "skip": "the read back is prose, not a machine-checkable read: the column is in the six lists, the data table and the CSV header",
   "setup": null
  },
  {
   "code": "S-PIPE-19.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=col-pull]"
+   "[data-testid=pull-count]"
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pull]",
+  "skip": "the hook names no boundary value for S-PIPE-19.R2",
   "setup": null
  },
  {
   "code": "S-PIPE-19.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=col-pull]"
+   "[data-testid=pull-count]"
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pull]",
+  "skip": "the hook names no refusal path for S-PIPE-19.R2",
   "setup": null
  },
  {
   "code": "S-PIPE-19.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=col-pull]"
+   "[data-testid=pull-count]"
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pull]",
+  "skip": "the read back is prose, not a machine-checkable read: the column is in the six lists, the data table and the CSV header",
   "setup": null
  },
  {
   "code": "S-PIPE-19.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=col-pull]"
+   "[data-testid=pull-count]"
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pull]",
+  "skip": "the hook names no second role for S-PIPE-19.R2",
   "setup": null
  },
  {
   "code": "S-PIPE-19.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=col-pull]"
+   "[data-testid=pull-count]"
   ],
   "call": "`drawList()` and `exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=col-pull]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-19.R2",
   "setup": null
  },
  {
@@ -3031,7 +3055,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3045,7 +3069,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3059,7 +3083,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3073,7 +3097,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3087,7 +3111,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3101,7 +3125,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3115,7 +3139,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3129,7 +3153,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3143,7 +3167,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3157,7 +3181,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3171,7 +3195,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3185,7 +3209,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3199,7 +3223,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3213,7 +3237,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3227,7 +3251,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3241,7 +3265,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3255,7 +3279,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3269,7 +3293,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
+  "skip": "hook not in the build: #ac-name, #ac-phone",
   "setup": null
  },
  {
@@ -3412,7 +3436,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: A follow-up, meeting or future-interest lead stays in its own tab while it is active.",
   "setup": null
  },
  {
@@ -3423,7 +3447,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for S-PIPE-15.R5",
   "setup": null
  },
  {
@@ -3434,7 +3458,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for S-PIPE-15.R5",
   "setup": null
  },
  {
@@ -3445,7 +3469,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: A follow-up, meeting or future-interest lead stays in its own tab while it is active.",
   "setup": null
  },
  {
@@ -3456,7 +3480,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for S-PIPE-15.R5",
   "setup": null
  },
  {
@@ -3467,7 +3491,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R5",
   "setup": null
  },
  {
@@ -3477,8 +3501,12 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`crm_save_result` once per result",
-  "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "`leads.owner_id` and `lead_state.status_code` per the final-states table, tab by tab"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -3489,7 +3517,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for S-PIPE-15.R6",
   "setup": null
  },
  {
@@ -3500,7 +3528,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for S-PIPE-15.R6",
   "setup": null
  },
  {
@@ -3510,8 +3538,12 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`crm_save_result` once per result",
-  "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "`leads.owner_id` and `lead_state.status_code` per the final-states table, tab by tab"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -3522,7 +3554,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for S-PIPE-15.R6",
   "setup": null
  },
  {
@@ -3533,7 +3565,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R6",
   "setup": null
  },
  {
@@ -4872,7 +4904,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A lead added by a seller with a follow-up result appears in his follow-up tab at once with the clock running.",
   "setup": null
  },
  {
@@ -4883,7 +4915,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook names no boundary value for S-PIPE-22.R9",
   "setup": null
  },
  {
@@ -4894,7 +4926,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook names no refusal path for S-PIPE-22.R9",
   "setup": null
  },
  {
@@ -4905,7 +4937,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A lead added by a seller with a follow-up result appears in his follow-up tab at once with the clock running.",
   "setup": null
  },
  {
@@ -4916,7 +4948,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook names no second role for S-PIPE-22.R9",
   "setup": null
  },
  {
@@ -4927,7 +4959,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R9",
   "setup": null
  },
  {
@@ -4938,7 +4970,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the read back is prose, not a machine-checkable read: Its source field is whatever he typed, including empty.",
   "setup": null
  },
  {
@@ -4949,7 +4981,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook names no boundary value for S-PIPE-22.R10",
   "setup": null
  },
  {
@@ -4960,7 +4992,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook names no refusal path for S-PIPE-22.R10",
   "setup": null
  },
  {
@@ -4971,7 +5003,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the read back is prose, not a machine-checkable read: Its source field is whatever he typed, including empty.",
   "setup": null
  },
  {
@@ -4982,7 +5014,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook names no second role for S-PIPE-22.R10",
   "setup": null
  },
  {
@@ -4993,7 +5025,7 @@ const ROWS = [
   ],
   "call": "`addClient()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=ac-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R10",
   "setup": null
  }
 ] as any[];

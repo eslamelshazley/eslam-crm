@@ -162,66 +162,66 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-return]"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-return]",
+  "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "setup": null
  },
  {
   "code": "O-DIST-02.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-return]"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-return]",
+  "skip": "the hook names no boundary value for O-DIST-02.R2",
   "setup": null
  },
  {
   "code": "O-DIST-02.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-return]"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-return]",
+  "skip": "the hook names no refusal path for O-DIST-02.R2",
   "setup": null
  },
  {
   "code": "O-DIST-02.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-return]"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-return]",
+  "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "setup": null
  },
  {
   "code": "O-DIST-02.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-return]"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-return]",
+  "skip": "the hook names no second role for O-DIST-02.R2",
   "setup": null
  },
  {
   "code": "O-DIST-02.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-return]"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dist-return]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R2",
   "setup": null
  },
  {

@@ -504,7 +504,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: «جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
   "setup": null
  },
  {
@@ -515,7 +515,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for A-UI-03.R2",
   "setup": null
  },
  {
@@ -526,7 +526,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for A-UI-03.R2",
   "setup": null
  },
  {
@@ -537,7 +537,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: «جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
   "setup": null
  },
  {
@@ -548,7 +548,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for A-UI-03.R2",
   "setup": null
  },
  {
@@ -559,7 +559,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R2",
   "setup": null
  },
  {
@@ -570,7 +570,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: A self-added lead outside a batch still offers the picker.",
   "setup": null
  },
  {
@@ -581,7 +581,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for A-UI-03.R3",
   "setup": null
  },
  {
@@ -592,7 +592,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for A-UI-03.R3",
   "setup": null
  },
  {
@@ -603,7 +603,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: A self-added lead outside a batch still offers the picker.",
   "setup": null
  },
  {
@@ -614,7 +614,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for A-UI-03.R3",
   "setup": null
  },
  {
@@ -625,7 +625,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)` per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R3",
   "setup": null
  }
 ] as any[];

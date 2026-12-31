@@ -1,18 +1,104 @@
 {
-  "what": "Cases that have actually been run and seen to pass. The map counts a requirement as covered when a case can run; this file is the weaker/stronger claim kept separate - a case here ran, passed, and was watched. A case not here is runnable, not verified.",
-  "environment": "local replica of the stack (Postgres 19 + PostgREST 18 + GoTrue, static server, chromium), never production",
-  "cases": [
-    { "file": "tests/00-smoke.spec.ts", "name": "A-AUTH-01.R1 · صفحة الدخول بتفتح وباين فيها اسم المستخدم والباسورد", "requirement": "A-AUTH-01.R1", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "tests/00-smoke.spec.ts", "name": "A-AUTH-02.R1 · باسورد غلط بيترفض والرسالة بتظهر", "requirement": "A-AUTH-02.R1", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "tests/01-auth.spec.ts", "name": "A-AUTH-01.R1 · السيلز بيدخل ويشوف شغله وبعدين يخرج", "requirement": "A-AUTH-01.R1", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "tests/01-auth.spec.ts", "name": "A-AUTH-04.R1 · الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل", "requirement": "A-AUTH-04.R1", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "req/p4-permissions.spec.ts", "name": "A-AUTH-08.R4-a · a seller's direct read never crosses into another seller's rows", "requirement": "A-AUTH-08.R4", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "req/p4-permissions.spec.ts", "name": "A-AUTH-08.R5-a · a seller forcing a manager function is refused by the function", "requirement": "A-AUTH-08.R5", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "req/p4-permissions.spec.ts", "name": "A-AUTH-08.R2-a · a seller's distribution and account deletion are refused by the database", "requirement": "A-AUTH-08.R2", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "req/p13-batch-close-atomic.spec.ts", "name": "S-PIPE-03.R3 · a refused close leaves the batch open with every lead still in it", "requirement": "S-PIPE-03.R3", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "req/p2-viewport-and-ledger.spec.ts", "name": "O-OPS-03.R1-a · 0110 and 0114 are recorded and 0076 and 0079 are not", "requirement": "O-OPS-03.R1", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "req/p15-pool-cooling.spec.ts", "name": "S-PIPE-18.R5 · a returned lead is not pulled again before its cooling ends", "requirement": "S-PIPE-18.R5", "ran_at": "2026-12-31", "result": "passed" },
-    { "file": "req/p14-phone-panel.spec.ts", "name": "A-UI-04.R1-a · a follow-up lead opens with المتابعة and سجّل on the first screen", "requirement": "A-UI-04.R1", "ran_at": "2026-12-31", "result": "failed on the product: the when box ends at y 1647 in an 844-high viewport" },
-    { "file": "req/p1-lead-panel.spec.ts", "name": "A-UI-01.R1-a · every visible field of a follow-up panel sits inside exactly one titled box", "requirement": "A-UI-01.R1", "ran_at": "2026-12-31", "result": "failed on the product: the role-play and sale blocks are not fieldset.pbox" }
-  ]
+ "what": "Cases that have actually been run and seen to pass. The map counts a requirement as covered when a case can run; this file is the weaker/stronger claim kept separate - a case here ran, passed, and was watched. A case not here is runnable, not verified.",
+ "environment": "local replica of the stack (Postgres 19 + PostgREST 18 + GoTrue, static server, chromium), never production",
+ "cases": [
+  {
+   "file": "tests/00-smoke.spec.ts",
+   "name": "A-AUTH-01.R1 · صفحة الدخول بتفتح وباين فيها اسم المستخدم والباسورد",
+   "requirement": "A-AUTH-01.R1",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "tests/00-smoke.spec.ts",
+   "name": "A-AUTH-02.R1 · باسورد غلط بيترفض والرسالة بتظهر",
+   "requirement": "A-AUTH-02.R1",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "tests/01-auth.spec.ts",
+   "name": "A-AUTH-01.R1 · السيلز بيدخل ويشوف شغله وبعدين يخرج",
+   "requirement": "A-AUTH-01.R1",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "tests/01-auth.spec.ts",
+   "name": "A-AUTH-04.R1 · الخروج بيمسح شاشات ومسودات وستاش التابات بتاعة اللي كان داخل",
+   "requirement": "A-AUTH-04.R1",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p4-permissions.spec.ts",
+   "name": "A-AUTH-08.R4-a · a seller's direct read never crosses into another seller's rows",
+   "requirement": "A-AUTH-08.R4",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p4-permissions.spec.ts",
+   "name": "A-AUTH-08.R5-a · a seller forcing a manager function is refused by the function",
+   "requirement": "A-AUTH-08.R5",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p4-permissions.spec.ts",
+   "name": "A-AUTH-08.R2-a · a seller's distribution and account deletion are refused by the database",
+   "requirement": "A-AUTH-08.R2",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p13-batch-close-atomic.spec.ts",
+   "name": "S-PIPE-03.R3 · a refused close leaves the batch open with every lead still in it",
+   "requirement": "S-PIPE-03.R3",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p2-viewport-and-ledger.spec.ts",
+   "name": "O-OPS-03.R1-a · 0110 and 0114 are recorded and 0076 and 0079 are not",
+   "requirement": "O-OPS-03.R1",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p15-pool-cooling.spec.ts",
+   "name": "S-PIPE-18.R5 · a returned lead is not pulled again before its cooling ends",
+   "requirement": "S-PIPE-18.R5",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p14-phone-panel.spec.ts",
+   "name": "A-UI-04.R1-a · a follow-up lead opens with المتابعة and سجّل on the first screen",
+   "requirement": "A-UI-04.R1",
+   "ran_at": "2026-12-31",
+   "result": "failed on the product: the when box ends at y 1647 in an 844-high viewport"
+  },
+  {
+   "file": "req/p1-lead-panel.spec.ts",
+   "name": "A-UI-01.R1-a · every visible field of a follow-up panel sits inside exactly one titled box",
+   "requirement": "A-UI-01.R1",
+   "ran_at": "2026-12-31",
+   "result": "failed on the product: the role-play and sale blocks are not fieldset.pbox"
+  },
+  {
+   "file": "req/p17-assign-cap.spec.ts",
+   "name": "S-PIPE-21.R6 · a seller at their cap is handed nothing, and the lead stays put",
+   "requirement": "S-PIPE-21.R6",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  },
+  {
+   "file": "req/p18-pool-days.spec.ts",
+   "name": "S-PIPE-22.R6 · the period is set per seller, refused outside its range, and it is what the clock uses",
+   "requirement": "S-PIPE-22.R6",
+   "ran_at": "2026-12-31",
+   "result": "passed"
+  }
+ ]
 }

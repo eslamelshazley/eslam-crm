@@ -87,8 +87,11 @@ const ROWS = [
    "[data-testid=office-del]"
   ],
   "call": "`saveOffice()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `office_points` row created, edited, paused, deleted with its radius",
+  "rb": {
+   "table": "office_points",
+   "column": "radius_m"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -100,7 +103,10 @@ const ROWS = [
    "[data-testid=office-del]"
   ],
   "call": "`saveOffice()`",
-  "rb": null,
+  "rb": {
+   "table": "office_points",
+   "column": "radius_m"
+  },
   "skip": "the hook names no boundary value for O-ATT-02.R1",
   "setup": null
  },
@@ -113,7 +119,10 @@ const ROWS = [
    "[data-testid=office-del]"
   ],
   "call": "`saveOffice()`",
-  "rb": null,
+  "rb": {
+   "table": "office_points",
+   "column": "radius_m"
+  },
   "skip": "the hook names no refusal path for O-ATT-02.R1",
   "setup": null
  },
@@ -126,8 +135,11 @@ const ROWS = [
    "[data-testid=office-del]"
   ],
   "call": "`saveOffice()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: `office_points` row created, edited, paused, deleted with its radius",
+  "rb": {
+   "table": "office_points",
+   "column": "radius_m"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -139,7 +151,10 @@ const ROWS = [
    "[data-testid=office-del]"
   ],
   "call": "`saveOffice()`",
-  "rb": null,
+  "rb": {
+   "table": "office_points",
+   "column": "radius_m"
+  },
   "skip": "the hook names no second role for O-ATT-02.R1",
   "setup": null
  },
@@ -152,7 +167,10 @@ const ROWS = [
    "[data-testid=office-del]"
   ],
   "call": "`saveOffice()`",
-  "rb": null,
+  "rb": {
+   "table": "office_points",
+   "column": "radius_m"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R1",
   "setup": null
  },

@@ -280,72 +280,72 @@ const ROWS = [
   "code": "O-PIPE-05.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=camp-upload]",
+   "#camp-up-go",
    "[data-testid=camp-label]"
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-upload]",
+  "skip": "the read back is prose, not a machine-checkable read: `lists` row and its leads; duplicates and blocked numbers dropped and counted",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=camp-upload]",
+   "#camp-up-go",
    "[data-testid=camp-label]"
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-upload]",
+  "skip": "the hook names no boundary value for O-PIPE-05.R1",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=camp-upload]",
+   "#camp-up-go",
    "[data-testid=camp-label]"
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-upload]",
+  "skip": "the hook names no refusal path for O-PIPE-05.R1",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=camp-upload]",
+   "#camp-up-go",
    "[data-testid=camp-label]"
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-upload]",
+  "skip": "the read back is prose, not a machine-checkable read: `lists` row and its leads; duplicates and blocked numbers dropped and counted",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=camp-upload]",
+   "#camp-up-go",
    "[data-testid=camp-label]"
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-upload]",
+  "skip": "the hook names no second role for O-PIPE-05.R1",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=camp-upload]",
+   "#camp-up-go",
    "[data-testid=camp-label]"
   ],
   "call": "`campParseLines()` then import",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-upload]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R1",
   "setup": null
  },
  {

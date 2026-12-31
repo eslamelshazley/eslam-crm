@@ -295,8 +295,11 @@ const ROWS = [
    "[data-testid=settings-log]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: one log row per changed setting with who, when, old and new",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -306,7 +309,10 @@ const ROWS = [
    "[data-testid=settings-log]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook names no boundary value for O-AUDIT-05.R1",
   "setup": null
  },
@@ -317,7 +323,10 @@ const ROWS = [
    "[data-testid=settings-log]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook names no refusal path for O-AUDIT-05.R1",
   "setup": null
  },
@@ -328,8 +337,11 @@ const ROWS = [
    "[data-testid=settings-log]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: one log row per changed setting with who, when, old and new",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -339,7 +351,10 @@ const ROWS = [
    "[data-testid=settings-log]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook names no second role for O-AUDIT-05.R1",
   "setup": null
  },
@@ -350,7 +365,10 @@ const ROWS = [
    "[data-testid=settings-log]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-05.R1",
   "setup": null
  },
@@ -361,8 +379,11 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: Each of those fields leaves a row naming the person, the time and both values.",
+  "rb": {
+   "table": "audit_log",
+   "column": "from_value"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -372,7 +393,10 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "from_value"
+  },
   "skip": "the hook names no boundary value for O-AUDIT-01.R3",
   "setup": null
  },
@@ -383,7 +407,10 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "from_value"
+  },
   "skip": "the hook names no refusal path for O-AUDIT-01.R3",
   "setup": null
  },
@@ -394,8 +421,11 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: Each of those fields leaves a row naming the person, the time and both values.",
+  "rb": {
+   "table": "audit_log",
+   "column": "from_value"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -405,7 +435,10 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "from_value"
+  },
   "skip": "the hook names no second role for O-AUDIT-01.R3",
   "setup": null
  },
@@ -416,7 +449,10 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "from_value"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R3",
   "setup": null
  },

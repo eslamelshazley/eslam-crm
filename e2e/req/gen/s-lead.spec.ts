@@ -98,7 +98,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: note box and DND tick visible; no other box",
   "setup": null
  },
  {
@@ -109,7 +109,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for S-LEAD-02.R1",
   "setup": null
  },
  {
@@ -120,7 +120,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for S-LEAD-02.R1",
   "setup": null
  },
  {
@@ -131,7 +131,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: note box and DND tick visible; no other box",
   "setup": null
  },
  {
@@ -142,7 +142,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for S-LEAD-02.R1",
   "setup": null
  },
  {
@@ -153,7 +153,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-02.R1",
   "setup": null
  },
  {
@@ -164,7 +164,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: budget, payment, type, area, CIL, note and callback visible",
   "setup": null
  },
  {
@@ -175,7 +175,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for S-LEAD-04.R1",
   "setup": null
  },
  {
@@ -186,7 +186,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for S-LEAD-04.R1",
   "setup": null
  },
  {
@@ -197,7 +197,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: budget, payment, type, area, CIL, note and callback visible",
   "setup": null
  },
  {
@@ -208,7 +208,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for S-LEAD-04.R1",
   "setup": null
  },
  {
@@ -219,7 +219,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-04.R1",
   "setup": null
  },
  {
@@ -229,8 +229,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result` guard",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code",
+   "raw": "no `attempts` row; `lead_state.status_code` unchanged; message"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -241,7 +245,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` guard",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for S-LEAD-04.R2",
   "setup": null
  },
  {
@@ -252,7 +256,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` guard",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for S-LEAD-04.R2",
   "setup": null
  },
  {
@@ -262,8 +266,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result` guard",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code",
+   "raw": "no `attempts` row; `lead_state.status_code` unchanged; message"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -274,7 +282,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` guard",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for S-LEAD-04.R2",
   "setup": null
  },
  {
@@ -285,7 +293,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` guard",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-04.R2",
   "setup": null
  },
  {
@@ -295,8 +303,13 @@ const ROWS = [
    "[data-testid=meetbox]"
   ],
   "call": "`drawPanel(i)` with `meetings.held=true`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=meetbox]",
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=meetbox]",
+    "expect": "visible"
+   }
+  },
+  "skip": null,
   "setup": {
    "row": "with-meetbox"
   }
@@ -309,7 +322,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with `meetings.held=true`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meetbox]",
+  "skip": "the hook names no boundary value for S-LEAD-05.R2",
   "setup": {
    "row": "with-meetbox"
   }
@@ -322,7 +335,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with `meetings.held=true`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meetbox]",
+  "skip": "the hook names no refusal path for S-LEAD-05.R2",
   "setup": {
    "row": "with-meetbox"
   }
@@ -334,8 +347,13 @@ const ROWS = [
    "[data-testid=meetbox]"
   ],
   "call": "`drawPanel(i)` with `meetings.held=true`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=meetbox]",
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=meetbox]",
+    "expect": "visible"
+   }
+  },
+  "skip": null,
   "setup": {
    "row": "with-meetbox"
   }
@@ -348,7 +366,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with `meetings.held=true`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meetbox]",
+  "skip": "the hook names no second role for S-LEAD-05.R2",
   "setup": {
    "row": "with-meetbox"
   }
@@ -361,7 +379,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)` with `meetings.held=true`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=meetbox]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R2",
   "setup": {
    "row": "with-meetbox"
   }
@@ -375,7 +393,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-mtg-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `meetings` count still 1; `scheduled_at` updated",
   "setup": null
  },
  {
@@ -387,7 +405,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-mtg-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-05.R3",
   "setup": null
  },
  {
@@ -399,7 +417,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-mtg-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-05.R3",
   "setup": null
  },
  {
@@ -411,7 +429,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-mtg-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `meetings` count still 1; `scheduled_at` updated",
   "setup": null
  },
  {
@@ -423,7 +441,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-mtg-, #save-",
+  "skip": "the hook names no second role for S-LEAD-05.R3",
   "setup": null
  },
  {
@@ -435,7 +453,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-mtg-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R3",
   "setup": null
  },
  {
@@ -445,8 +463,12 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)`",
-  "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "note box only; `leads.owner_id` unchanged"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -457,7 +479,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for S-LEAD-06.R1",
   "setup": null
  },
  {
@@ -468,7 +490,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for S-LEAD-06.R1",
   "setup": null
  },
  {
@@ -478,8 +500,12 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)`",
-  "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "note box only; `leads.owner_id` unchanged"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -490,7 +516,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for S-LEAD-06.R1",
   "setup": null
  },
  {
@@ -501,7 +527,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-06.R1",
   "setup": null
  },
  {
@@ -578,7 +604,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: note box only",
   "setup": null
  },
  {
@@ -589,7 +615,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for S-LEAD-08.R1",
   "setup": null
  },
  {
@@ -600,7 +626,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for S-LEAD-08.R1",
   "setup": null
  },
  {
@@ -611,7 +637,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the read back is prose, not a machine-checkable read: note box only",
   "setup": null
  },
  {
@@ -622,7 +648,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for S-LEAD-08.R1",
   "setup": null
  },
  {
@@ -633,7 +659,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-08.R1",
   "setup": null
  },
  {
@@ -644,7 +670,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `lead_state` unchanged, `attempts` count unchanged, `meetings` count unchanged",
   "setup": null
  },
  {
@@ -655,7 +681,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for S-LEAD-10.R1",
   "setup": null
  },
  {
@@ -666,7 +692,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for S-LEAD-10.R1",
   "setup": null
  },
  {
@@ -677,7 +703,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `lead_state` unchanged, `attempts` count unchanged, `meetings` count unchanged",
   "setup": null
  },
  {
@@ -688,7 +714,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for S-LEAD-10.R1",
   "setup": null
  },
  {
@@ -699,7 +725,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-10.R1",
   "setup": null
  },
  {
@@ -710,7 +736,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `#toast` text «اتسجل»; `#det-<i>` hidden",
   "setup": null
  },
  {
@@ -721,7 +747,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for S-LEAD-10.R2",
   "setup": null
  },
  {
@@ -732,7 +758,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for S-LEAD-10.R2",
   "setup": null
  },
  {
@@ -743,7 +769,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `#toast` text «اتسجل»; `#det-<i>` hidden",
   "setup": null
  },
  {
@@ -754,7 +780,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for S-LEAD-10.R2",
   "setup": null
  },
  {
@@ -765,7 +791,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-10.R2",
   "setup": null
  },
  {
@@ -776,7 +802,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-pay-",
+  "skip": "the read back is prose, not a machine-checkable read: down-payment picker visible; its free-text box only for «أخرى»",
   "setup": null
  },
  {
@@ -787,7 +813,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-pay-",
+  "skip": "the hook names no boundary value for S-LEAD-11.R1",
   "setup": null
  },
  {
@@ -798,7 +824,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-pay-",
+  "skip": "the hook names no refusal path for S-LEAD-11.R1",
   "setup": null
  },
  {
@@ -809,7 +835,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-pay-",
+  "skip": "the read back is prose, not a machine-checkable read: down-payment picker visible; its free-text box only for «أخرى»",
   "setup": null
  },
  {
@@ -820,7 +846,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-pay-",
+  "skip": "the hook names no second role for S-LEAD-11.R1",
   "setup": null
  },
  {
@@ -831,7 +857,7 @@ const ROWS = [
   ],
   "call": "`applyResultVis(i)`",
   "rb": null,
-  "skip": "hook not in the build: #f-pay-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-11.R1",
   "setup": null
  },
  {
@@ -842,8 +868,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "lead_state",
+   "column": "payment_type",
+   "raw": "`lead_state.payment_type`, `down_payment_code`; repainted on reopen"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -855,7 +885,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for S-LEAD-11.R2",
   "setup": null
  },
  {
@@ -867,7 +897,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for S-LEAD-11.R2",
   "setup": null
  },
  {
@@ -878,8 +908,12 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
-  "skip": "hook not in the build: #save-",
+  "rb": {
+   "table": "lead_state",
+   "column": "payment_type",
+   "raw": "`lead_state.payment_type`, `down_payment_code`; repainted on reopen"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -891,7 +925,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for S-LEAD-11.R2",
   "setup": null
  },
  {
@@ -903,7 +937,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-11.R2",
   "setup": null
  },
  {
@@ -913,8 +947,12 @@ const ROWS = [
    "[data-testid=cil-yes]"
   ],
   "call": "`saveCil(lead,true)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-yes]",
+  "rb": {
+   "table": "lead_cil",
+   "column": "needs_cil",
+   "raw": "`lead_cil.needs_cil` true after reload"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -925,7 +963,7 @@ const ROWS = [
   ],
   "call": "`saveCil(lead,true)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-yes]",
+  "skip": "the hook names no boundary value for S-LEAD-12.R1",
   "setup": null
  },
  {
@@ -936,7 +974,7 @@ const ROWS = [
   ],
   "call": "`saveCil(lead,true)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-yes]",
+  "skip": "the hook names no refusal path for S-LEAD-12.R1",
   "setup": null
  },
  {
@@ -946,8 +984,12 @@ const ROWS = [
    "[data-testid=cil-yes]"
   ],
   "call": "`saveCil(lead,true)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-yes]",
+  "rb": {
+   "table": "lead_cil",
+   "column": "needs_cil",
+   "raw": "`lead_cil.needs_cil` true after reload"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -958,7 +1000,7 @@ const ROWS = [
   ],
   "call": "`saveCil(lead,true)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-yes]",
+  "skip": "the hook names no second role for S-LEAD-12.R1",
   "setup": null
  },
  {
@@ -969,7 +1011,7 @@ const ROWS = [
   ],
   "call": "`saveCil(lead,true)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-yes]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R1",
   "setup": null
  },
  {
@@ -979,8 +1021,14 @@ const ROWS = [
    "[data-testid=hist]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=hist]",
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "attempts"
+   ],
+   "raw": "`test_rows('attempts',{lead_id,voided:false})` newest first; voided absent from list and count"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -991,7 +1039,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist]",
+  "skip": "the hook names no boundary value for S-LEAD-13.R1",
   "setup": null
  },
  {
@@ -1002,7 +1050,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist]",
+  "skip": "the hook names no refusal path for S-LEAD-13.R1",
   "setup": null
  },
  {
@@ -1012,8 +1060,14 @@ const ROWS = [
    "[data-testid=hist]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=hist]",
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "attempts"
+   ],
+   "raw": "`test_rows('attempts',{lead_id,voided:false})` newest first; voided absent from list and count"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1024,7 +1078,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist]",
+  "skip": "the hook names no second role for S-LEAD-13.R1",
   "setup": null
  },
  {
@@ -1035,7 +1089,7 @@ const ROWS = [
   ],
   "call": "`drawPanel(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=hist]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R1",
   "setup": null
  },
  {
@@ -1185,8 +1239,12 @@ const ROWS = [
    "[data-testid=dnc-]"
   ],
   "call": "`toggleDnc(i)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=dnc-]",
+  "rb": {
+   "table": "leads",
+   "column": "is_dnc",
+   "raw": "`leads.is_dnc` written at once; tick reverts when `test_fail_next` fails the write"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1197,7 +1255,7 @@ const ROWS = [
   ],
   "call": "`toggleDnc(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnc-]",
+  "skip": "the hook names no boundary value for S-LEAD-14.R1",
   "setup": null
  },
  {
@@ -1208,7 +1266,7 @@ const ROWS = [
   ],
   "call": "`toggleDnc(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnc-]",
+  "skip": "the hook names no refusal path for S-LEAD-14.R1",
   "setup": null
  },
  {
@@ -1218,8 +1276,12 @@ const ROWS = [
    "[data-testid=dnc-]"
   ],
   "call": "`toggleDnc(i)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=dnc-]",
+  "rb": {
+   "table": "leads",
+   "column": "is_dnc",
+   "raw": "`leads.is_dnc` written at once; tick reverts when `test_fail_next` fails the write"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1230,7 +1292,7 @@ const ROWS = [
   ],
   "call": "`toggleDnc(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnc-]",
+  "skip": "the hook names no second role for S-LEAD-14.R1",
   "setup": null
  },
  {
@@ -1241,7 +1303,7 @@ const ROWS = [
   ],
   "call": "`toggleDnc(i)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnc-]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-14.R1",
   "setup": null
  },
  {
@@ -1317,8 +1379,12 @@ const ROWS = [
    "[data-testid=call-]"
   ],
   "call": "link only",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=call-]",
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164",
+   "raw": "`href` equals `tel:` plus `leads.phone_e164`"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1329,7 +1395,7 @@ const ROWS = [
   ],
   "call": "link only",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-]",
+  "skip": "the hook names no boundary value for S-LEAD-15.R1",
   "setup": null
  },
  {
@@ -1340,7 +1406,7 @@ const ROWS = [
   ],
   "call": "link only",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-]",
+  "skip": "the hook names no refusal path for S-LEAD-15.R1",
   "setup": null
  },
  {
@@ -1350,8 +1416,12 @@ const ROWS = [
    "[data-testid=call-]"
   ],
   "call": "link only",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=call-]",
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164",
+   "raw": "`href` equals `tel:` plus `leads.phone_e164`"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1362,7 +1432,7 @@ const ROWS = [
   ],
   "call": "link only",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-]",
+  "skip": "the hook names no second role for S-LEAD-15.R1",
   "setup": null
  },
  {
@@ -1373,7 +1443,7 @@ const ROWS = [
   ],
   "call": "link only",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-15.R1",
   "setup": null
  },
  {
@@ -1799,7 +1869,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `suppression` row for the phone; the lead is never pulled again",
   "setup": null
  },
  {
@@ -1811,7 +1881,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-20.R1",
   "setup": null
  },
  {
@@ -1823,7 +1893,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-20.R1",
   "setup": null
  },
  {
@@ -1835,7 +1905,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: `suppression` row for the phone; the lead is never pulled again",
   "setup": null
  },
  {
@@ -1847,7 +1917,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no second role for S-LEAD-20.R1",
   "setup": null
  },
  {
@@ -1859,7 +1929,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-20.R1",
   "setup": null
  },
  {
@@ -1869,8 +1939,14 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`crm_save_result` once per result",
-  "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "final_state"
+   ],
+   "raw": "`test_scalar('final_state',{result})` matches the final-states table: keep, return, block"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1881,7 +1957,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no boundary value for S-LEAD-21.R1",
   "setup": null
  },
  {
@@ -1892,7 +1968,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no refusal path for S-LEAD-21.R1",
   "setup": null
  },
  {
@@ -1902,8 +1978,14 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`crm_save_result` once per result",
-  "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "final_state"
+   ],
+   "raw": "`test_scalar('final_state',{result})` matches the final-states table: keep, return, block"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -1914,7 +1996,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook names no second role for S-LEAD-21.R1",
   "setup": null
  },
  {
@@ -1925,7 +2007,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` once per result",
   "rb": null,
-  "skip": "hook not in the build: #f-status-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-21.R1",
   "setup": null
  },
  {
@@ -1937,7 +2019,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: No other box is visible for «مش مهتم».",
   "setup": null
  },
  {
@@ -1949,7 +2031,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-03.R2",
   "setup": null
  },
  {
@@ -1961,7 +2043,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-03.R2",
   "setup": null
  },
  {
@@ -1973,7 +2055,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: No other box is visible for «مش مهتم».",
   "setup": null
  },
  {
@@ -1985,7 +2067,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no second role for S-LEAD-03.R2",
   "setup": null
  },
  {
@@ -1997,7 +2079,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-03.R2",
   "setup": null
  },
  {
@@ -2009,7 +2091,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: Saving «مش مهتم» leaves the lead on the DND list with the status as its reason.",
   "setup": null
  },
  {
@@ -2021,7 +2103,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-03.R3",
   "setup": null
  },
  {
@@ -2033,7 +2115,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-03.R3",
   "setup": null
  },
  {
@@ -2045,7 +2127,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: Saving «مش مهتم» leaves the lead on the DND list with the status as its reason.",
   "setup": null
  },
  {
@@ -2057,7 +2139,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no second role for S-LEAD-03.R3",
   "setup": null
  },
  {
@@ -2069,7 +2151,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-03.R3",
   "setup": null
  },
  {
@@ -2082,7 +2164,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: A save with no meeting time is refused and nothing is written.",
   "setup": null
  },
  {
@@ -2095,7 +2177,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-05.R4",
   "setup": null
  },
  {
@@ -2108,7 +2190,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-05.R4",
   "setup": null
  },
  {
@@ -2121,7 +2203,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: A save with no meeting time is refused and nothing is written.",
   "setup": null
  },
  {
@@ -2134,7 +2216,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook names no second role for S-LEAD-05.R4",
   "setup": null
  },
  {
@@ -2147,7 +2229,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R4",
   "setup": null
  },
  {
@@ -2160,7 +2242,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: The meeting shows on the calendar at that time and the lead is in the meeting tab.",
   "setup": null
  },
  {
@@ -2173,7 +2255,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-05.R5",
   "setup": null
  },
  {
@@ -2186,7 +2268,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-05.R5",
   "setup": null
  },
  {
@@ -2199,7 +2281,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: The meeting shows on the calendar at that time and the lead is in the meeting tab.",
   "setup": null
  },
  {
@@ -2212,7 +2294,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook names no second role for S-LEAD-05.R5",
   "setup": null
  },
  {
@@ -2225,7 +2307,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R5",
   "setup": null
  },
  {
@@ -2237,7 +2319,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: The option exists in the picker and its chip appears on the row.",
   "setup": null
  },
  {
@@ -2249,7 +2331,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-09.R2",
   "setup": null
  },
  {
@@ -2261,7 +2343,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-09.R2",
   "setup": null
  },
  {
@@ -2273,7 +2355,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: The option exists in the picker and its chip appears on the row.",
   "setup": null
  },
  {
@@ -2285,7 +2367,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no second role for S-LEAD-09.R2",
   "setup": null
  },
  {
@@ -2297,7 +2379,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-09.R2",
   "setup": null
  },
  {
@@ -2309,7 +2391,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: The lead is nobody's and it is on the blocked list.",
   "setup": null
  },
  {
@@ -2321,7 +2403,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no boundary value for S-LEAD-09.R3",
   "setup": null
  },
  {
@@ -2333,7 +2415,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no refusal path for S-LEAD-09.R3",
   "setup": null
  },
  {
@@ -2345,7 +2427,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the read back is prose, not a machine-checkable read: The lead is nobody's and it is on the blocked list.",
   "setup": null
  },
  {
@@ -2357,7 +2439,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook names no second role for S-LEAD-09.R3",
   "setup": null
  },
  {
@@ -2369,7 +2451,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with broker",
   "rb": null,
-  "skip": "hook not in the build: #f-status-, #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-09.R3",
   "setup": null
  },
  {
@@ -2382,7 +2464,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the read back is prose, not a machine-checkable read: A yes shows the prefilled mail, the photo control and «CIL اتبعت».",
   "setup": null
  },
  {
@@ -2395,7 +2477,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook names no boundary value for S-LEAD-12.R3",
   "setup": null
  },
  {
@@ -2408,7 +2490,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook names no refusal path for S-LEAD-12.R3",
   "setup": null
  },
  {
@@ -2421,7 +2503,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the read back is prose, not a machine-checkable read: A yes shows the prefilled mail, the photo control and «CIL اتبعت».",
   "setup": null
  },
  {
@@ -2434,7 +2516,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook names no second role for S-LEAD-12.R3",
   "setup": null
  },
  {
@@ -2447,7 +2529,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R3",
   "setup": null
  },
  {
@@ -2459,8 +2541,12 @@ const ROWS = [
    "[data-testid=cil-sent]"
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "rb": {
+   "table": "lead_cil",
+   "column": "photo_path",
+   "raw": "`lead_cil.photo_path`, `sent_at`; the row chip shows sent"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -2473,7 +2559,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook names no boundary value for S-LEAD-12.R4",
   "setup": null
  },
  {
@@ -2486,7 +2572,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook names no refusal path for S-LEAD-12.R4",
   "setup": null
  },
  {
@@ -2498,8 +2584,12 @@ const ROWS = [
    "[data-testid=cil-sent]"
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "rb": {
+   "table": "lead_cil",
+   "column": "photo_path",
+   "raw": "`lead_cil.photo_path`, `sent_at`; the row chip shows sent"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -2512,7 +2602,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook names no second role for S-LEAD-12.R4",
   "setup": null
  },
  {
@@ -2525,7 +2615,7 @@ const ROWS = [
   ],
   "call": "`uploadCilPhoto()` then `markCilSent()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R4",
   "setup": null
  },
  {
@@ -2538,7 +2628,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2551,7 +2641,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2564,7 +2654,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2577,7 +2667,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2590,7 +2680,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2603,7 +2693,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2616,7 +2706,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2629,7 +2719,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2642,7 +2732,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2655,7 +2745,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2668,7 +2758,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2681,7 +2771,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
+  "skip": "hook not in the build: [data-testid=wa-]",
   "setup": null
  },
  {
@@ -2692,7 +2782,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the read back is prose, not a machine-checkable read: The author's roleplay reads back on that lead under their own name.",
   "setup": null
  },
  {
@@ -2703,7 +2793,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook names no boundary value for S-LEAD-18.R3",
   "setup": null
  },
  {
@@ -2714,7 +2804,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook names no refusal path for S-LEAD-18.R3",
   "setup": null
  },
  {
@@ -2725,7 +2815,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the read back is prose, not a machine-checkable read: The author's roleplay reads back on that lead under their own name.",
   "setup": null
  },
  {
@@ -2736,7 +2826,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook names no second role for S-LEAD-18.R3",
   "setup": null
  },
  {
@@ -2747,7 +2837,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-18.R3",
   "setup": null
  },
  {
@@ -2758,7 +2848,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the read back is prose, not a machine-checkable read: The other agent sees the shared roleplay under «رول بلاي مشترك معاك».",
   "setup": null
  },
  {
@@ -2769,7 +2859,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook names no boundary value for S-LEAD-18.R4",
   "setup": null
  },
  {
@@ -2780,7 +2870,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook names no refusal path for S-LEAD-18.R4",
   "setup": null
  },
  {
@@ -2791,7 +2881,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the read back is prose, not a machine-checkable read: The other agent sees the shared roleplay under «رول بلاي مشترك معاك».",
   "setup": null
  },
  {
@@ -2802,7 +2892,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook names no second role for S-LEAD-18.R4",
   "setup": null
  },
  {
@@ -2813,7 +2903,7 @@ const ROWS = [
   ],
   "call": "`saveRoleplay()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=rp-dev]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-18.R4",
   "setup": null
  }
 ] as any[];

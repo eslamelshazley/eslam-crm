@@ -982,7 +982,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: A draft typed inside 30 days comes back on redraw for the same user, screen and field.",
   "setup": null
  },
  {
@@ -993,7 +993,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no boundary value for A-SHELL-09.R2",
   "setup": null
  },
  {
@@ -1004,7 +1004,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no refusal path for A-SHELL-09.R2",
   "setup": null
  },
  {
@@ -1015,7 +1015,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: A draft typed inside 30 days comes back on redraw for the same user, screen and field.",
   "setup": null
  },
  {
@@ -1026,7 +1026,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no second role for A-SHELL-09.R2",
   "setup": null
  },
  {
@@ -1037,7 +1037,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R2",
   "setup": null
  },
  {
@@ -1048,7 +1048,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
   "setup": null
  },
  {
@@ -1059,7 +1059,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no boundary value for A-SHELL-09.R3",
   "setup": null
  },
  {
@@ -1070,7 +1070,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no refusal path for A-SHELL-09.R3",
   "setup": null
  },
  {
@@ -1081,7 +1081,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
   "setup": null
  },
  {
@@ -1092,7 +1092,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no second role for A-SHELL-09.R3",
   "setup": null
  },
  {
@@ -1103,7 +1103,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R3",
   "setup": null
  },
  {
@@ -1114,7 +1114,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
   "setup": null
  },
  {
@@ -1125,7 +1125,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no boundary value for A-SHELL-09.R4",
   "setup": null
  },
  {
@@ -1136,7 +1136,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no refusal path for A-SHELL-09.R4",
   "setup": null
  },
  {
@@ -1147,7 +1147,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
   "setup": null
  },
  {
@@ -1158,7 +1158,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no second role for A-SHELL-09.R4",
   "setup": null
  },
  {
@@ -1169,7 +1169,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R4",
   "setup": null
  },
  {
@@ -1180,7 +1180,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
   "setup": null
  },
  {
@@ -1191,7 +1191,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no boundary value for A-SHELL-09.R5",
   "setup": null
  },
  {
@@ -1202,7 +1202,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no refusal path for A-SHELL-09.R5",
   "setup": null
  },
  {
@@ -1213,7 +1213,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
   "setup": null
  },
  {
@@ -1224,7 +1224,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook names no second role for A-SHELL-09.R5",
   "setup": null
  },
  {
@@ -1235,7 +1235,7 @@ const ROWS = [
   ],
   "call": "`draftSet()` per keystroke",
   "rb": null,
-  "skip": "hook not in the build: #f-note-",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R5",
   "setup": null
  }
 ] as any[];

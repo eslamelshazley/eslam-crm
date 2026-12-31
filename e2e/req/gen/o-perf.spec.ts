@@ -224,7 +224,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
   "setup": null
  },
  {
@@ -235,7 +235,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for O-PERF-03.R1",
   "setup": null
  },
  {
@@ -246,7 +246,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for O-PERF-03.R1",
   "setup": null
  },
  {
@@ -257,7 +257,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
   "setup": null
  },
  {
@@ -268,7 +268,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for O-PERF-03.R1",
   "setup": null
  },
  {
@@ -279,7 +279,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PERF-03.R1",
   "setup": null
  },
  {
@@ -290,7 +290,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
   "setup": null
  },
  {
@@ -301,7 +301,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no boundary value for O-PERF-04.R1",
   "setup": null
  },
  {
@@ -312,7 +312,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no refusal path for O-PERF-04.R1",
   "setup": null
  },
  {
@@ -323,7 +323,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
   "setup": null
  },
  {
@@ -334,7 +334,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook names no second role for O-PERF-04.R1",
   "setup": null
  },
  {
@@ -345,7 +345,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
   "rb": null,
-  "skip": "hook not in the build: #save-",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PERF-04.R1",
   "setup": null
  }
 ] as any[];

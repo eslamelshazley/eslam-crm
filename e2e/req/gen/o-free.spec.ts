@@ -158,8 +158,11 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount.",
+  "rb": {
+   "table": "freelancers",
+   "column": "term"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -170,7 +173,10 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "term"
+  },
   "skip": "the hook names no boundary value for O-FREE-01.R2",
   "setup": null
  },
@@ -182,7 +188,10 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "term"
+  },
   "skip": "the hook names no refusal path for O-FREE-01.R2",
   "setup": null
  },
@@ -194,8 +203,11 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: The register holds a freelancer on a percentage and another on a fixed amount.",
+  "rb": {
+   "table": "freelancers",
+   "column": "term"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -206,7 +218,10 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "term"
+  },
   "skip": "the hook names no second role for O-FREE-01.R2",
   "setup": null
  },
@@ -218,7 +233,10 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "term"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2",
   "setup": null
  },

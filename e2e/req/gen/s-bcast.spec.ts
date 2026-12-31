@@ -19,8 +19,11 @@ const ROWS = [
    "[data-testid=bcast-send]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: one `broadcast_recipients` row per person",
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -30,7 +33,10 @@ const ROWS = [
    "[data-testid=bcast-send]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
   "skip": "the hook names no boundary value for S-BCAST-01.R2",
   "setup": null
  },
@@ -41,7 +47,10 @@ const ROWS = [
    "[data-testid=bcast-send]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
   "skip": "the hook names no refusal path for S-BCAST-01.R2",
   "setup": null
  },
@@ -52,8 +61,11 @@ const ROWS = [
    "[data-testid=bcast-send]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: one `broadcast_recipients` row per person",
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -63,7 +75,10 @@ const ROWS = [
    "[data-testid=bcast-send]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
   "skip": "the hook names no second role for S-BCAST-01.R2",
   "setup": null
  },
@@ -74,7 +89,10 @@ const ROWS = [
    "[data-testid=bcast-send]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R2",
   "setup": null
  },

@@ -1875,9 +1875,6 @@
     } catch (e) { window.__crmAdminRegErr = String(e && e.message || e); }
   }
 
-  /* M-CALC-01: the ROI screen in أدوات renders this now. */
-  window.CRM_ADMIN_CALC = paintCalc;
-
   window.CRM_ADMIN = {
     version: '20261230-01',
     mount: mountInto,

@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-31T11:41:11.389Z",
+  "generated_at": "2026-12-31T11:42:06.671Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 227,
-    "partial": 124,
+    "covered": 230,
+    "partial": 121,
     "none": 0,
     "not_testable": 18,
-    "blocked": 106,
+    "blocked": 103,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2402,
-    "cases_mapped": 2397,
-    "cases_runnable": 423,
+    "cases_total": 2406,
+    "cases_mapped": 2401,
+    "cases_runnable": 427,
     "cases_skipped_at_collection": 1974,
     "orphan_cases": 0,
     "harness_cases": 5,
@@ -32,7 +32,7 @@
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 35
+        "requirements": 32
       },
       {
         "reason": "named query not in the hook layer",
@@ -14097,9 +14097,9 @@
       "area": "O-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-pipe.spec.ts",
@@ -14142,6 +14142,20 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p22-import.spec.ts",
+          "name": "O-PIPE-05.R1 · a repeated number in the list is added once and counted as a duplicate",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p22-import.spec.ts",
+          "name": "O-PIPE-05.R1 · a number on the suppression list is blocked rather than added",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -16532,9 +16546,9 @@
       "area": "O-OPS",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -16577,6 +16591,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p23-retention.spec.ts",
+          "name": "O-OPS-04.R1 · a dry run reports what it would purge and deletes nothing",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -16587,9 +16608,9 @@
       "area": "O-OPS",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -16632,6 +16653,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/p24-export-audit.spec.ts",
+          "name": "O-OPS-04.R2 · a seller exports only their own leads and the export is recorded with its scope",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -34696,6 +34724,18 @@
       "skip": null
     },
     {
+      "file": "req/p22-import.spec.ts",
+      "name": "O-PIPE-05.R1 · a repeated number in the list is added once and counted as a duplicate",
+      "requirement": "O-PIPE-05.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p22-import.spec.ts",
+      "name": "O-PIPE-05.R1 · a number on the suppression list is blocked rather than added",
+      "requirement": "O-PIPE-05.R1",
+      "skip": null
+    },
+    {
       "file": "req/p22-ops-data-trail.spec.ts",
       "name": "O-OPS-02.R1 · إغلاق باتش مرفوض بيتسجل في الأخطاء بوقته وباللي عمله وبخطورته",
       "requirement": "O-OPS-02.R1",
@@ -34732,6 +34772,12 @@
       "skip": null
     },
     {
+      "file": "req/p23-retention.spec.ts",
+      "name": "O-OPS-04.R1 · a dry run reports what it would purge and deletes nothing",
+      "requirement": "O-OPS-04.R1",
+      "skip": null
+    },
+    {
       "file": "req/p23-team-lead.spec.ts",
       "name": "O-DIST-03.R5 · التيم ليدر ميقدرش ينقل ليد لسيلز بره فريقه",
       "requirement": "O-DIST-03.R5",
@@ -34759,6 +34805,12 @@
       "file": "req/p23-team-lead.spec.ts",
       "name": "O-DATA-04.R5 · تصدير التيم ليدر فيه صفوف فريقه بس",
       "requirement": "O-DATA-04.R5",
+      "skip": null
+    },
+    {
+      "file": "req/p24-export-audit.spec.ts",
+      "name": "O-OPS-04.R2 · a seller exports only their own leads and the export is recorded with its scope",
+      "requirement": "O-OPS-04.R2",
       "skip": null
     },
     {

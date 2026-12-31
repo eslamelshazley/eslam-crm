@@ -11381,10 +11381,9 @@ function showReminderPopup(opts) {
     const btn = d.querySelector('#pop-save');
     btn.disabled = true; btn.textContent = 'بيحفظ…';
     let err = null;
-    if (isFollow) {
-      const r = await sb.from('lead_state').update({ callback_at: iso, updated_by: me.id }).eq('lead_id', opts.leadId);
-      err = r.error;
-    } else {
+    /* the design gives this popup snooze and dismiss, which are device state; a lead_state
+       write from here is not one of them, so only a meeting's own time is written */
+    if (!isFollow) {
       const r = await sb.from('meetings').update({ scheduled_at: iso }).eq('id', opts.mtgId);
       err = r.error;
     }

@@ -212,12 +212,15 @@ const ROWS = [
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -309,12 +312,15 @@ const ROWS = [
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -371,12 +377,15 @@ const ROWS = [
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the fact is that no profiles row exists; test_rows asserts rows, not their absence",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -797,14 +806,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -879,14 +891,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -931,14 +946,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -956,14 +974,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1038,14 +1059,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1090,14 +1114,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1115,14 +1142,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1197,14 +1227,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1249,14 +1282,17 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same two-screen hook",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1419,12 +1455,15 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "commission_closing"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1465,7 +1504,10 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "commission_closing"
+  },
   "roles": [
    "O",
    "H"
@@ -1486,12 +1528,15 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "commission_closing"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1532,12 +1577,15 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_commission"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1554,12 +1602,15 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_commission"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1600,7 +1651,10 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_commission"
+  },
   "roles": [
    "O",
    "H"
@@ -1621,12 +1675,15 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_commission"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1667,12 +1724,15 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same, plus the arithmetic is a sentence built from sales columns",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",

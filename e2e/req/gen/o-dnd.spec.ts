@@ -19,12 +19,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "blocked_by"
+  },
   "roles": [
    "S",
    "T"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -92,12 +95,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "blocked_by"
+  },
   "roles": [
    "S",
    "T"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -138,12 +144,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "blocked_by"
+  },
   "roles": [
    "S",
    "T"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",

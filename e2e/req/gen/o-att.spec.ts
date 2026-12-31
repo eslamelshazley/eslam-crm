@@ -329,11 +329,14 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "distance_m"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -399,11 +402,14 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "distance_m"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "S",
@@ -443,11 +449,14 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "work_day"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "S",

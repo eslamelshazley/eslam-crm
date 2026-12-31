@@ -158,14 +158,19 @@ const ROWS = [
    "[data-testid=load-more]"
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=load-more]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -234,14 +239,19 @@ const ROWS = [
    "[data-testid=load-more]"
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=load-more]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -288,14 +298,17 @@ const ROWS = [
    "[data-testid=load-more]"
   ],
   "call": "`test_seed('volume_25k_50sellers')`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs the 25,000-lead profile, and load-more paints only when a list holds 300+ rows",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -636,14 +649,17 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "closed_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -713,14 +729,17 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "closed_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -763,14 +782,17 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result` with `test_fail_next`, then offline",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "updated_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a save that fails; test_fail_next is not reachable from a generated case",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",

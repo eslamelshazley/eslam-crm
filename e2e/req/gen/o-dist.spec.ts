@@ -310,14 +310,17 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=pool-return]"
+   "#ci-pool"
   ],
   "call": "`crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -330,7 +333,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=pool-return]"
+   "#ci-pool"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -354,10 +357,13 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=pool-return]"
+   "#ci-pool"
   ],
   "call": "`crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
@@ -374,14 +380,17 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=pool-return]"
+   "#ci-pool"
   ],
   "call": "`crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -394,7 +403,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=pool-return]"
+   "#ci-pool"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -420,14 +429,17 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=pool-return]"
+   "#ci-pool"
   ],
   "call": "`crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "batch_leads",
+   "column": "closed_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=pool-return] in app.js drawDist, but التوزيع mounts crm-intake's view, whose return control is #ci-pool; needs a repoint",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -441,14 +453,14 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-assign]"
+   "#ci-route"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
+  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -461,7 +473,7 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-assign]"
+   "#ci-route"
   ],
   "call": "`crm_route_leads`",
   "rb": {
@@ -485,7 +497,7 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-assign]"
+   "#ci-route"
   ],
   "call": "`crm_route_leads`",
   "rb": {
@@ -511,14 +523,14 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-assign]"
+   "#ci-route"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
+  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -531,7 +543,7 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-assign]"
+   "#ci-route"
   ],
   "call": "`crm_route_leads`",
   "rb": {
@@ -555,14 +567,14 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-assign]"
+   "#ci-route"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook names [data-testid=dist-assign] in drawDist; the mounted view's move button is #ci-route",
+  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1010,17 +1022,19 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "happy",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "detail"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1033,8 +1047,7 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "boundary",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1060,11 +1073,13 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "refusal",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "detail"
+  },
   "roles": [
    "T",
    "H",
@@ -1083,17 +1098,19 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "read-back",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "detail"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1106,8 +1123,7 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "second-role",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1135,17 +1151,19 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "idempotence",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the hook's #dist-count belongs to the retired screen; the mounted view counts in [data-t=bucket-count], so the hook needs a repoint",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1159,17 +1177,19 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "happy",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1182,8 +1202,7 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "boundary",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1209,8 +1228,7 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "refusal",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1238,17 +1256,19 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "read-back",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1261,8 +1281,7 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "second-role",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1288,17 +1307,19 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "idempotence",
   "hook": [
-   "#ci-dist-reason",
-   "[data-testid=dist-count]"
+   "[data-t=bucket-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the same hook problem, and the fact is an invariant across leads rather than one element",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",

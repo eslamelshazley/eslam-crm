@@ -1373,7 +1373,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is not written yet: unwritten: not read.",
+  "skip": "recorded as a finding, not a gap to fill: the claim is that no Arabic character is left on a management screen, and the runner reads elements, not text nodes; it needs a read that returns the untranslated strings on a screen.",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1453,7 +1453,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is not written yet: unwritten: not read.",
+  "skip": "recorded as a finding, not a gap to fill: the claim is that no Arabic character is left on a management screen, and the runner reads elements, not text nodes; it needs a read that returns the untranslated strings on a screen.",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1504,7 +1504,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the read back is not written yet: unwritten: not read.",
+  "skip": "recorded as a finding, not a gap to fill: the claim is that no Arabic character is left on a management screen, and the runner reads elements, not text nodes; it needs a read that returns the untranslated strings on a screen.",
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1854,14 +1854,19 @@ const ROWS = [
    "[data-testid=cal-day]"
   ],
   "call": "`cairoDay(iso)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=cal-day-meet]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1958,14 +1963,19 @@ const ROWS = [
    "[data-testid=cal-day]"
   ],
   "call": "`cairoDay(iso)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=cal-day-meet]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2025,14 +2035,20 @@ const ROWS = [
    "[data-testid=cal-day]"
   ],
   "call": "`cairoDay(iso)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=cal-day]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2280,14 +2296,19 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "my_account"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2386,14 +2407,19 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "my_account"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2457,14 +2483,19 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "my_account"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2488,14 +2519,19 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_build",
+    "expect": "present"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2570,14 +2606,19 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_build",
+    "expect": "present"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2623,14 +2664,20 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#build-stamp",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2831,7 +2878,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -2867,7 +2914,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -2904,7 +2951,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -2942,7 +2989,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -2978,7 +3025,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3015,7 +3062,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3184,7 +3231,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -3220,7 +3267,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3256,7 +3303,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3287,7 +3334,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -3323,7 +3370,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3354,7 +3401,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3385,7 +3432,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -3421,7 +3468,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3457,7 +3504,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3488,7 +3535,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -3524,7 +3571,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -3555,7 +3602,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,

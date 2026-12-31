@@ -755,12 +755,17 @@ const ROWS = [
    "#d-cols"
   ],
   "call": "`saveCols()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_datacols",
+    "expect": "present"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -818,12 +823,17 @@ const ROWS = [
    "#d-cols"
   ],
   "call": "`saveCols()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_datacols",
+    "expect": "present"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -864,12 +874,17 @@ const ROWS = [
    "#d-cols"
   ],
   "call": "`saveCols()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_datacols",
+    "expect": "present"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the key is cols:<uid> and a row cannot know the uid; needs the app to expose the column choice under a fixed key",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",

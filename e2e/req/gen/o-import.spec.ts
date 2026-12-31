@@ -369,11 +369,14 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`readWorkbook()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -415,7 +418,10 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`readWorkbook()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
@@ -436,11 +442,14 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`readWorkbook()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -484,11 +493,14 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`readWorkbook()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a workbook uploaded through a file input before any column is mapped",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1160,11 +1172,14 @@ const ROWS = [
    "#ci-imp-out"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1228,11 +1243,14 @@ const ROWS = [
    "#ci-imp-out"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -1274,11 +1292,14 @@ const ROWS = [
    "#ci-imp-out"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",

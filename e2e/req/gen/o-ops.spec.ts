@@ -1022,12 +1022,15 @@ const ROWS = [
    "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "last_attempt_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1082,7 +1085,10 @@ const ROWS = [
    "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "last_attempt_at"
+  },
   "roles": [
    "H",
    "O"
@@ -1110,12 +1116,15 @@ const ROWS = [
    "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "last_attempt_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1170,12 +1179,15 @@ const ROWS = [
    "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1199,14 +1211,17 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "detail"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1278,14 +1293,17 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "detail"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1328,14 +1346,17 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "action"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",

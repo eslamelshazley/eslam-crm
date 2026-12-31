@@ -40,7 +40,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": {
    "fn": "test_seed",
@@ -77,7 +77,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": {
    "fn": "test_seed",
@@ -115,7 +115,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": {
    "fn": "test_seed",
@@ -154,7 +154,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": {
    "fn": "test_seed",
@@ -192,7 +192,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": {
    "fn": "test_seed",
@@ -231,7 +231,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": {
    "fn": "test_seed",
@@ -274,7 +274,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": "test_seed_search_lead",
   "finding": null
@@ -309,7 +309,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": "test_seed_search_lead",
   "finding": null,
@@ -345,7 +345,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": "test_seed_search_lead",
   "finding": null,
@@ -383,7 +383,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": "test_seed_search_lead",
   "finding": null
@@ -419,7 +419,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": "test_seed_search_lead",
   "finding": null,
@@ -456,7 +456,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": "test_seed_search_lead",
   "finding": null,
@@ -469,14 +469,19 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`openPanel(i)` at 390x844",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"save-\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -487,7 +492,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -522,7 +527,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -559,7 +564,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -572,14 +577,19 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`openPanel(i)` at 390x844",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"save-\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -590,7 +600,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -626,7 +636,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -639,14 +649,20 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`openPanel(i)` at 390x844",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"save-\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -657,7 +673,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -871,7 +887,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -906,7 +922,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -943,7 +959,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -974,7 +990,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -1010,7 +1026,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1041,7 +1057,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1424,7 +1440,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -1459,7 +1475,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1495,7 +1511,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1531,7 +1547,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -1567,7 +1583,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1604,7 +1620,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1640,7 +1656,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -1675,7 +1691,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1711,7 +1727,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1747,7 +1763,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null
@@ -1783,7 +1799,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,
@@ -1820,7 +1836,7 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false,
+  "panelOpened": true,
   "primaryRole": "S",
   "seed": null,
   "finding": null,

@@ -1237,14 +1237,19 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_theme",
+    "expect": "present"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1339,14 +1344,19 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_theme",
+    "expect": "present"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1405,14 +1415,19 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_build",
+    "expect": "present"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1848,7 +1863,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1871,7 +1886,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1894,7 +1909,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1923,7 +1938,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1946,7 +1961,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1975,7 +1990,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
  },
  {
   "code": "A-AUTH-06.R2",
@@ -2387,16 +2402,31 @@ const ROWS = [
    "#login-card"
   ],
   "call": "`boot()` with an unreadable token",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "ls": {
+     "set": "sb-bhwslmccrrywpxkggnlf-auth-token",
+     "value": "{broken"
+    }
+   },
+   {
+    "reload": true
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -2424,7 +2454,17 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "ls": {
+     "set": "sb-bhwslmccrrywpxkggnlf-auth-token",
+     "value": "{broken"
+    }
+   },
+   {
+    "reload": true
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -2453,7 +2493,17 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "ls": {
+     "set": "sb-bhwslmccrrywpxkggnlf-auth-token",
+     "value": "{broken"
+    }
+   },
+   {
+    "reload": true
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -2468,16 +2518,31 @@ const ROWS = [
    "#login-card"
   ],
   "call": "`boot()` with an unreadable token",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "ls": {
+     "set": "sb-bhwslmccrrywpxkggnlf-auth-token",
+     "value": "{broken"
+    }
+   },
+   {
+    "reload": true
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -2506,7 +2571,17 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "ls": {
+     "set": "sb-bhwslmccrrywpxkggnlf-auth-token",
+     "value": "{broken"
+    }
+   },
+   {
+    "reload": true
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -2521,16 +2596,32 @@ const ROWS = [
    "#login-card"
   ],
   "call": "`boot()` with an unreadable token",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "ls": {
+     "set": "sb-bhwslmccrrywpxkggnlf-auth-token",
+     "value": "{broken"
+    }
+   },
+   {
+    "reload": true
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,

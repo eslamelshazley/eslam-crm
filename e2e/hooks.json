@@ -1569,19 +1569,25 @@
    "name": "data-mrow",
    "value": "who"
   },
-  "boundary": {
-   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step."
-  },
-  "refusal": {
-   "finding": "same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting."
-  },
-  "second_role": {
-   "finding": "same: the manager's meeting box cannot be reached without first reaching a meeting lead."
-  },
-  "idempotence": {
-   "finding": "same: there is no row to repeat the draw on."
-  },
-  "readback_why": "the three rows only paint on a lead whose result is a meeting, and reaching one means trying rows until meetbox appears - a branch, not a step."
+  "readback_why": "the three rows only paint on a lead whose result is a meeting, and reaching one means trying rows until meetbox appears - a branch, not a step.",
+  "findings": [
+   {
+    "kind": "boundary",
+    "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step."
+   },
+   {
+    "kind": "refusal",
+    "finding": "same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting."
+   },
+   {
+    "kind": "second_role",
+    "finding": "same: the manager's meeting box cannot be reached without first reaching a meeting lead."
+   },
+   {
+    "kind": "idempotence",
+    "finding": "same: there is no row to repeat the draw on."
+   }
+  ]
  },
  {
   "area": "A-UI",
@@ -9601,18 +9607,24 @@
   "secondRole": "T",
   "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out.",
   "readback_why": "signing out empties the panel the hook names, so the hook check fails before the localStorage read can run",
-  "boundary": {
-   "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case."
-  },
-  "refusal": {
-   "finding": "same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then."
-  },
-  "second_role": {
-   "finding": "same, on the second session."
-  },
-  "idempotence": {
-   "finding": "same: there is no panel to hold the hook in after the first sign-out."
-  }
+  "findings": [
+   {
+    "kind": "boundary",
+    "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case."
+   },
+   {
+    "kind": "refusal",
+    "finding": "same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then."
+   },
+   {
+    "kind": "second_role",
+    "finding": "same, on the second session."
+   },
+   {
+    "kind": "idempotence",
+    "finding": "same: there is no panel to hold the hook in after the first sign-out."
+   }
+  ]
  },
  {
   "area": "A-SHELL",

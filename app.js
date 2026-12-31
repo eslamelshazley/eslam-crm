@@ -3252,6 +3252,15 @@ async function saveLead(i, btn) {
         toast(tr('حد تاني عدّل الليد ده، افتحه تاني وشوف آخر قيمة'), true, 'err.stale_save');
         return;
       }
+      /* O-PIPE-07.R4 to R6: any other refusal is the server's answer too - a team lead's
+         forced write, a lead that moved, a request that is not theirs. Falling through to
+         the legacy path would write exactly what the server just refused, so the refusal is
+         shown and the save stops. toast translates the code into the dictionary's sentence. */
+      if (/refused:|not_yours|lead_moved/i.test(rpcNote)) {
+        if (btn) { btn.disabled = false; btn.dataset.busy = ''; btn.textContent = 'سجّل'; }
+        toast(rpcNote, true);
+        return;
+      }
     }
   } catch (e) { rpcNote = String(e && e.message || e); }
   if (rpcOk) {

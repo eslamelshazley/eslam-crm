@@ -21,7 +21,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-role]",
+  "skip": "the read back is prose, not a machine-checkable read: `profiles` row with a unique username, role and `active=true`; auth user created",
   "setup": null
  },
  {
@@ -33,7 +33,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-role]",
+  "skip": "the hook names no boundary value for O-USERS-01.R1",
   "setup": null
  },
  {
@@ -45,7 +45,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-role]",
+  "skip": "the hook names no refusal path for O-USERS-01.R1",
   "setup": null
  },
  {
@@ -57,7 +57,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-role]",
+  "skip": "the read back is prose, not a machine-checkable read: `profiles` row with a unique username, role and `active=true`; auth user created",
   "setup": null
  },
  {
@@ -69,7 +69,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-role]",
+  "skip": "the hook names no second role for O-USERS-01.R1",
   "setup": null
  },
  {
@@ -81,7 +81,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-role]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R1",
   "setup": null
  },
  {
@@ -159,7 +159,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+  "skip": "the read back is prose, not a machine-checkable read: sign-in with the new password; a phone already in use refused",
   "setup": null
  },
  {
@@ -171,7 +171,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+  "skip": "the hook names no boundary value for O-USERS-02.R2",
   "setup": null
  },
  {
@@ -183,7 +183,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+  "skip": "the hook names no refusal path for O-USERS-02.R2",
   "setup": null
  },
  {
@@ -195,7 +195,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+  "skip": "the read back is prose, not a machine-checkable read: sign-in with the new password; a phone already in use refused",
   "setup": null
  },
  {
@@ -207,7 +207,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+  "skip": "the hook names no second role for O-USERS-02.R2",
   "setup": null
  },
  {
@@ -219,7 +219,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-pass], [data-testid=user-phone]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R2",
   "setup": null
  },
  {
@@ -230,7 +230,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the read back is prose, not a machine-checkable read: that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged",
   "setup": null
  },
  {
@@ -241,7 +241,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no boundary value for O-USERS-03.R2",
   "setup": null
  },
  {
@@ -252,7 +252,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no refusal path for O-USERS-03.R2",
   "setup": null
  },
  {
@@ -263,7 +263,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the read back is prose, not a machine-checkable read: that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged",
   "setup": null
  },
  {
@@ -274,7 +274,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no second role for O-USERS-03.R2",
   "setup": null
  },
  {
@@ -285,7 +285,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R2",
   "setup": null
  },
  {
@@ -296,7 +296,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A changed name, role and manager read back on the profile.",
   "setup": null
  },
  {
@@ -307,7 +307,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook names no boundary value for O-USERS-02.R3",
   "setup": null
  },
  {
@@ -318,7 +318,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook names no refusal path for O-USERS-02.R3",
   "setup": null
  },
  {
@@ -329,7 +329,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the read back is prose, not a machine-checkable read: A changed name, role and manager read back on the profile.",
   "setup": null
  },
  {
@@ -340,7 +340,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook names no second role for O-USERS-02.R3",
   "setup": null
  },
  {
@@ -351,7 +351,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R3",
   "setup": null
  },
  {
@@ -362,7 +362,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
   "setup": null
  },
  {
@@ -373,7 +373,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook names no boundary value for O-USERS-02.R4",
   "setup": null
  },
  {
@@ -384,7 +384,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook names no refusal path for O-USERS-02.R4",
   "setup": null
  },
  {
@@ -395,7 +395,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
   "setup": null
  },
  {
@@ -406,7 +406,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook names no second role for O-USERS-02.R4",
   "setup": null
  },
  {
@@ -417,7 +417,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-save]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R4",
   "setup": null
  },
  {
@@ -428,7 +428,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the read back is prose, not a machine-checkable read: A deleted account cannot sign in, and a new user cannot take its username.",
   "setup": null
  },
  {
@@ -439,7 +439,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no boundary value for O-USERS-03.R4",
   "setup": null
  },
  {
@@ -450,7 +450,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no refusal path for O-USERS-03.R4",
   "setup": null
  },
  {
@@ -461,7 +461,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the read back is prose, not a machine-checkable read: A deleted account cannot sign in, and a new user cannot take its username.",
   "setup": null
  },
  {
@@ -472,7 +472,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no second role for O-USERS-03.R4",
   "setup": null
  },
  {
@@ -483,7 +483,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R4",
   "setup": null
  },
  {
@@ -494,7 +494,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the read back is prose, not a machine-checkable read: Its attempts and meetings still read with its name, and its numbers still show in the reports for the periods it worked.",
   "setup": null
  },
  {
@@ -505,7 +505,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no boundary value for O-USERS-03.R5",
   "setup": null
  },
  {
@@ -516,7 +516,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no refusal path for O-USERS-03.R5",
   "setup": null
  },
  {
@@ -527,7 +527,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the read back is prose, not a machine-checkable read: Its attempts and meetings still read with its name, and its numbers still show in the reports for the periods it worked.",
   "setup": null
  },
  {
@@ -538,7 +538,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook names no second role for O-USERS-03.R5",
   "setup": null
  },
  {
@@ -549,7 +549,7 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=user-del]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R5",
   "setup": null
  },
  {
@@ -560,7 +560,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the read back is prose, not a machine-checkable read: Every user appears under their N+1 on the chart.",
   "setup": null
  },
  {
@@ -571,7 +571,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook names no boundary value for O-USERS-04.R2",
   "setup": null
  },
  {
@@ -582,7 +582,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook names no refusal path for O-USERS-04.R2",
   "setup": null
  },
  {
@@ -593,7 +593,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the read back is prose, not a machine-checkable read: Every user appears under their N+1 on the chart.",
   "setup": null
  },
  {
@@ -604,7 +604,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook names no second role for O-USERS-04.R2",
   "setup": null
  },
  {
@@ -615,7 +615,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R2",
   "setup": null
  },
  {
@@ -626,7 +626,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the read back is prose, not a machine-checkable read: A dragged user appears under the new manager after a reload.",
   "setup": null
  },
  {
@@ -637,7 +637,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook names no boundary value for O-USERS-04.R3",
   "setup": null
  },
  {
@@ -648,7 +648,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook names no refusal path for O-USERS-04.R3",
   "setup": null
  },
  {
@@ -659,7 +659,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the read back is prose, not a machine-checkable read: A dragged user appears under the new manager after a reload.",
   "setup": null
  },
  {
@@ -670,7 +670,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook names no second role for O-USERS-04.R3",
   "setup": null
  },
  {
@@ -681,7 +681,7 @@ const ROWS = [
   ],
   "call": "drag then `saveManager()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=org-node]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R3",
   "setup": null
  },
  {

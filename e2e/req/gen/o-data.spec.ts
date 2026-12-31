@@ -33,7 +33,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -58,7 +62,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -81,7 +89,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-01.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -109,7 +121,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -136,7 +152,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -162,7 +182,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -190,7 +214,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -214,7 +242,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -236,7 +268,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-01.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -263,7 +299,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -289,7 +329,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -314,7 +358,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -340,7 +388,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -364,7 +416,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -386,7 +442,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-02.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -411,7 +471,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -435,7 +499,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -460,7 +528,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -488,7 +560,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -514,7 +590,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -536,7 +616,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-02.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -563,7 +647,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -587,7 +675,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -614,7 +706,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -643,7 +739,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -668,7 +768,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -691,7 +795,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-03.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -719,7 +827,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -746,7 +858,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -772,7 +888,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -799,7 +919,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -820,7 +944,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-DATA-03.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -841,7 +969,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-03.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -867,7 +999,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -891,7 +1027,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -918,7 +1058,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -939,7 +1083,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -963,7 +1111,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -985,7 +1137,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1006,7 +1162,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1030,7 +1190,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1052,7 +1216,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1074,7 +1242,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1098,7 +1270,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1123,7 +1299,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1145,7 +1325,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1169,7 +1353,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1191,7 +1379,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1217,7 +1409,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1241,7 +1437,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1263,7 +1463,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1288,7 +1492,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1312,7 +1520,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1337,7 +1549,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1537,7 +1753,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
@@ -1560,7 +1780,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
@@ -1586,7 +1810,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
@@ -1613,7 +1841,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
@@ -1636,7 +1868,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
@@ -1660,7 +1896,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
@@ -1683,7 +1923,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1708,7 +1952,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1731,7 +1979,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1753,7 +2005,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1778,7 +2034,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1801,7 +2061,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the exported row set is the file",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -1824,7 +2088,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1849,7 +2117,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1872,7 +2144,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R6",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1894,7 +2170,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1921,7 +2201,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -1944,7 +2228,11 @@ const ROWS = [
   ],
   "skip": "recorded as a finding, not a gap to fill: the file compared to the count on screen",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,

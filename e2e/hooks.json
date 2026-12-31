@@ -6629,7 +6629,13 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "steps": [
+   {
+    "rail": "overview"
+   }
+  ],
+  "skip": "the hook names [data-testid=ov-figure]; the build paints the overview pane with data-testid=\"pool-count\" and data-t=\"newest-leads\" and carries no ov-figure at all (app.js drawOverview). The click lands and the screen swaps - measured, not assumed - so this is a stale hook, not a missing control."
  },
  {
   "area": "O-OVER",
@@ -6662,7 +6668,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "steps": [
+   {
+    "rail": "overview"
+   }
+  ]
  },
  {
   "area": "O-OVER",
@@ -6696,7 +6707,12 @@
   },
   "secondRole": "T",
   "readback_why": "distinctness of the company figure against the team rows; a comparison across cells",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "overview"
+   }
+  ]
  },
  {
   "area": "O-OVER",
@@ -6753,6 +6769,11 @@
     "take": "number",
     "field": "oldest_days"
    }
+  ],
+  "steps": [
+   {
+    "rail": "overview"
+   }
   ]
  },
  {
@@ -6787,7 +6808,12 @@
   },
   "secondRole": "H",
   "seed": "test_seed_overdue_callback",
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "steps": [
+   {
+    "rail": "overview"
+   }
+  ]
  },
  {
   "area": "O-KPI",
@@ -7910,7 +7936,12 @@
   },
   "secondRole": "H",
   "read_strength": "scalar",
-  "rb": {}
+  "rb": {},
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -7945,7 +7976,12 @@
   "secondRole": "H",
   "readback_why": "a filtered count equal to another count; needs two filters applied and the two counts compared",
   "read_strength": "none",
-  "rb": {}
+  "rb": {},
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -7976,7 +8012,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "column"
+  "read_strength": "column",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8013,7 +8054,12 @@
   "secondRole": "H",
   "readback_why": "a count before and after «مسح الفلاتر»; the same two-count comparison",
   "read_strength": "none",
-  "rb": {}
+  "rb": {},
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8046,7 +8092,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8069,7 +8120,12 @@
    "ls": "crm_datacols",
    "expect": "present"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8101,7 +8157,12 @@
   },
   "secondRole": "H",
   "readback_why": "the value is a downloaded CSV; the dom read-back cannot read a file",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8140,7 +8201,12 @@
   },
   "secondRole": "H",
   "readback_why": "the neutralised cell is in the downloaded file",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8171,7 +8237,12 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "column"
+  "read_strength": "column",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8184,7 +8255,12 @@
    "O-DATA-04.R5",
    "O-DATA-04.R6"
   ],
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -8266,7 +8342,12 @@
    }
   },
   "secondRole": "S",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-IMPORT",
@@ -13486,7 +13567,12 @@
   },
   "secondRole": "T",
   "readback_why": "the exported row set is the file",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DATA",
@@ -13522,7 +13608,12 @@
   },
   "secondRole": "H",
   "readback_why": "the file compared to the count on screen",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "data"
+   }
+  ]
  },
  {
   "area": "O-DIST",

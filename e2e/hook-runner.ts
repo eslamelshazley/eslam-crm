@@ -105,7 +105,16 @@ async function openFirstLead(page: Page): Promise<boolean> {
 async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Promise<void> {
   for (const st of steps.slice(0, 6)) {
     try {
-      if (st.rail) { await page.click('.rail button[data-stab="' + st.rail + '"]'); await page.waitForTimeout(900); continue; }
+      if (st.rail) {
+        /* the rail is painted by the shell, which arrives after the sign-in settles: clicking
+           before it exists silently did nothing and the case then read the previous screen,
+           which is why an overview row was checking the data screen */
+        const railBtn = page.locator('.rail button[data-stab="' + st.rail + '"]').first();
+        await railBtn.waitFor({ state: 'visible', timeout: 20_000 });
+        await railBtn.click();
+        await page.waitForTimeout(900);
+        continue;
+      }
       if (st.sub) { await page.click('[data-leadtab="' + st.sub + '"]'); await page.waitForTimeout(900); continue; }
       if (st.click) {
         const el = page.locator(st.click);

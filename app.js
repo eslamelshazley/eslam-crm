@@ -2429,10 +2429,11 @@ function drawList(hostEl, opts) {
     const pEl = $('pool-count');
     if (!pEl) return;
     try {
-      const nowIso = new Date().toISOString();
-      const { count } = await sb.from('leads').select('id', { count: 'exact', head: true })
-        .is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %')
-        .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso);
+      /* D-POOL-03: the seller's own pool figure read leads directly, and row-level
+         security hides unowned leads from a seller, so it always painted 0 while the
+         pull could hand out 72. It reads lead_pool now, the same view the pull draws
+         from and the same number the owner's screens show. */
+      const { count } = await sb.from('lead_pool').select('id', { count: 'exact', head: true });
       pEl.textContent = count == null ? '—' : String(count);
     } catch (_) { pEl.textContent = '—'; }
   })();

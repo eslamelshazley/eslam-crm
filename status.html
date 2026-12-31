@@ -1,109 +1,87 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Platform status</title>
-<script>window.CRM_BUILD="20261231-0005";</script>
-<!-- 0713: the stylesheet's cache-buster is written from window.CRM_BUILD at parse time, so it
-     cannot drift from the printed build the way a typed ?v= did for two builds running. The
-     build id itself is stamped by bump-build.sh in one place. -->
+<script>window.CRM_BUILD="20261231-0013";</script>
+<script>try{var t=localStorage.getItem("crm_theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var mm=document.querySelector('meta[name="theme-color"]');if(mm)mm.setAttribute("content","#181d1b");}}catch(e){}</script>
+<script>try{if(localStorage.getItem("crm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
 <script>document.write('<link rel="stylesheet" href="styles.css?v=' + (window.CRM_BUILD || '') + '">');</script>
-<script src="config.js?v=20261231-0005"></script>
+<script src="config.js?v=20261231-0013"></script>
 <style>
-  body.status-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
-  .status-card { width: min(760px, 100%); padding: 28px; border-radius: 20px; }
-  .status-card h1 { margin: 0 0 6px; font-size: 26px; }
-  .status-card .sub { margin: 0 0 10px; opacity: .75; font-size: 14px; }
-  .status-block { margin-bottom: 26px; }
-  .status-block:last-of-type { margin-bottom: 10px; }
-  .status-block h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; letter-spacing: .02em; opacity: .9; }
-  .status-figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .status-fig { padding: 16px 12px; border-radius: 16px; text-align: center; min-height: 92px;
-                border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column;
-                justify-content: center; }
-  .status-fig b { display: block; font-size: 32px; line-height: 1.1; }
-  .status-fig span { display: block; margin-top: 6px; font-size: 12.5px; opacity: .8; }
-  .status-fig i { display: block; margin-top: 4px; font-style: normal; font-size: 12px; opacity: .65; }
-  .status-fig.missing b { font-size: 15px; line-height: 1.6; opacity: .7; }
-  .status-when { font-size: 13px; opacity: .7; margin: 0; }
-  .status-build { font-size: 12px; opacity: .75; margin: 2px 0 22px; letter-spacing: .02em; }
-  .status-build b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; opacity: 1; }
-  .status-build i { font-style: normal; opacity: .55; margin-inline-start: 8px; }
-  .status-err { color: #FF8A92; font-size: 14px; margin: 12px 0 0; }
-  .status-err.info { color: rgba(255, 255, 255, .6); }
-  #page-err { margin: 14px 0 18px; }
-  .tr-wrap { overflow: auto; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; }
-  .tr-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .tr-table th, .tr-table td { text-align: start; padding: 9px 10px;
-                               border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
-  .tr-table th { background: rgba(20,20,24,.95); font-weight: 600; font-size: 12.5px; opacity: .9; }
-  .tr-table tr:last-child td { border-bottom: 0; }
-  .tr-table td.n { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 15px; }
-  .tr-table td.null { opacity: .45; }
-  .tr-table td.tr-note { opacity: .7; font-size: 12.5px; line-height: 1.5; }
-  .tr-repo-note { margin: 18px 0 0; font-size: 12px; opacity: .6; line-height: 1.6; }
-  @media (max-width: 620px) {
-    .status-figs { grid-template-columns: repeat(2, 1fr); }
-  }
+  /* The three blocks are the whole page. Every figure is a row in the database,
+     read at load: only the layout is a build. Colours come from styles.css
+     tokens, so the light theme and the dark theme both work without a second
+     set of rules here. */
+  body.status-page{ margin:0; background:var(--sand); color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif; }
+  .status-wrap{ max-width:620px; margin:0 auto; padding:18px 14px 40px;
+    display:flex; flex-direction:column; gap:14px; }
+  .status-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .fig{ background:var(--page); border:1px solid var(--hair); border-radius:14px;
+    padding:14px 4px; text-align:center; }
+  .fig b{ display:block; font-size:clamp(19px,6.4vw,32px); line-height:1.15; font-weight:600;
+    font-variant-numeric:tabular-nums; unicode-bidi:isolate; }
+  .fig span{ display:block; margin-top:5px; font-size:clamp(10px,2.9vw,13px);
+    color:var(--ink2); line-height:1.3; }
+  .fig.none b{ font-size:clamp(11px,3vw,14px); color:var(--ink2); font-weight:500; }
+  .status-links{ background:var(--page); border:1px solid var(--hair); border-radius:14px;
+    padding:2px 14px; }
+  .link-row{ display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:11px 0; border-bottom:1px solid var(--hair); }
+  .link-row:last-child{ border-bottom:0; }
+  .link-row span{ font-size:clamp(12px,3.4vw,14px); color:var(--ink2); }
+  .link-row b{ font-size:clamp(13px,3.8vw,15px); font-weight:600; white-space:nowrap;
+    font-variant-numeric:tabular-nums; unicode-bidi:isolate; }
+  .status-err{ margin:0; color:var(--red); font-size:14px; line-height:1.6; }
 </style>
 </head>
 <body class="status-page">
-  <main class="card status-card">
-    <h1>Platform status</h1>
-    <p class="sub">Every figure here is a row in the database, read when this page loads.
-      A number changes with an UPDATE on public.traceability_figures; nothing on this page
-      needs a build or a deploy.</p>
-    <p class="status-build">build <b dir="ltr" id="page-build"></b> <i>the page's own stamp, not a figure</i></p>
-    <p class="status-err" id="page-err" hidden></p>
-
-    <section class="status-block">
-      <h2>Traceability</h2>
-      <div class="status-figs" id="figs"></div>
-      <p class="status-err" id="fig-err" hidden></p>
-    </section>
-
-    <section class="status-block">
-      <h2>Layers</h2>
-      <div class="tr-wrap">
-        <table class="tr-table">
-          <thead><tr>
-            <th>Layer</th><th>Items</th><th>Carries a pointer forward</th><th>Note</th>
-          </tr></thead>
-          <tbody id="layers"></tbody>
-        </table>
-      </div>
-      <p class="status-err" id="lay-err" hidden></p>
-    </section>
-
-    <p class="status-when" id="when" hidden></p>
-    <p class="tr-repo-note">The ids behind these figures, which LLD id carries no code pointer, the code
-      verdicts and the retired containers, are still counted by the build into
-      traceability.json. This page does not read that file any more: a figure that cannot be
-      corrected without a build is the thing this page stopped showing.</p>
+  <main class="status-wrap">
+    <section class="status-row" id="row-reqs" aria-label="requirements"></section>
+    <section class="status-row" id="row-cases" aria-label="test cases"></section>
+    <section class="status-links" id="links" aria-label="traceability"></section>
+    <p class="status-err" id="err" hidden></p>
   </main>
 <script>
 (function () {
   'use strict';
 
-  var pb = document.getElementById('page-build');
-  if (pb) pb.textContent = window.CRM_BUILD || '\u2014';
-
   var cfg = window.CRM_CONFIG || {};
   var REST = cfg.url ? String(cfg.url).replace(/\/+$/, '') + '/rest/v1/' : '';
   var KEY = cfg.anonKey || '';
 
+  var rowReqs = document.getElementById('row-reqs');
+  var rowCases = document.getElementById('row-cases');
+  var links = document.getElementById('links');
+  var err = document.getElementById('err');
+
+  /* the captions are layout; the numbers are rows */
+  var REQS = [
+    ['requirements_live', 'Reqs'],
+    ['requirements_tested', 'tested'],
+    ['requirements_passed', 'passed'],
+    ['requirements_failed', 'failed']
+  ];
+  var CASES = [
+    ['cases_written', 'TCs'],
+    ['cases_executed', 'executed'],
+    ['cases_passed', 'passed'],
+    ['cases_failed', 'failed']
+  ];
+
+  function num(n) {
+    if (n === null || n === undefined || n === '') return null;
+    var v = Number(n);
+    if (!isFinite(v)) return null;
+    return v.toLocaleString('en-US');
+  }
   function esc(v) {
     return String(v === null || v === undefined ? '' : v).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
-  }
-  function figNum(n) { return (n === null || n === undefined) ? null : String(n); }
-  function say(el, msg, cls) {
-    if (!el) return;
-    el.hidden = false;
-    el.className = 'status-err' + (cls ? ' ' + cls : '');
-    el.textContent = msg;
   }
   function read(path) {
     return fetch(REST + path, {
@@ -114,79 +92,55 @@
       return r.json();
     });
   }
-  function whenOf(rows) {
-    var newest = null;
-    rows.forEach(function (r) {
-      if (!r || !r.updated_at) return;
-      var t = new Date(r.updated_at);
-      if (!isNaN(t) && (!newest || t > newest)) newest = t;
-    });
-    return newest;
-  }
 
-  var FIGS = 'traceability_figures_public?select=key,label,value,note,sort_order,updated_at&order=sort_order.asc';
-  var LAYS = 'traceability_layers_public?select=layer,label,items,linked,note,sort_order,updated_at&order=sort_order.asc';
-
-  var figBox = document.getElementById('figs');
-  var layBox = document.getElementById('layers');
-  var pageErr = document.getElementById('page-err');
-  var figErr = document.getElementById('fig-err');
-  var layErr = document.getElementById('lay-err');
-  var when = document.getElementById('when');
-
-  function paintFigures(rows) {
-    if (!rows.length) {
-      say(figErr, 'public.traceability_figures_public returned no rows. Migration 0196 may not be applied on this project yet.', 'info');
-      return;
-    }
-    figBox.innerHTML = rows.map(function (r) {
-      var n = figNum(r.value);
-      var missing = (n === null);
-      return '<div class="status-fig' + (missing ? ' missing' : '') + '">' +
-        '<b dir="ltr">' + (missing ? 'not measured' : esc(n)) + '</b>' +
-        '<span>' + esc(r.label) + '</span>' +
-        (r.note ? '<i>' + esc(r.note) + '</i>' : '') + '</div>';
+  function paintRow(box, pairs, byKey) {
+    box.innerHTML = pairs.map(function (p) {
+      var row = byKey[p[0]];
+      var has = row && row.value !== null && row.value !== undefined;
+      var shown = has ? num(row.value) : null;
+      return '<div class="fig' + (shown === null ? ' none' : '') + '">' +
+        '<b dir="ltr">' + (shown === null ? 'not measured' : esc(shown)) + '</b>' +
+        '<span>' + esc(p[1]) + '</span></div>';
     }).join('');
   }
 
-  function paintLayers(rows) {
-    if (!rows.length) {
-      say(layErr, 'public.traceability_layers_public returned no rows. Migration 0196 may not be applied on this project yet.', 'info');
-      return;
-    }
-    layBox.innerHTML = rows.map(function (r) {
-      var items = figNum(r.items);
-      var linked = figNum(r.linked);
-      return '<tr>' +
-        '<td>' + esc(r.label || r.layer) + '</td>' +
-        '<td class="n">' + (items === null ? '<span class="null">\u2014</span>' : esc(items)) + '</td>' +
-        '<td class="n">' + (linked === null ? '<span class="null">\u2014</span>' : esc(linked)) + '</td>' +
-        '<td class="tr-note">' + esc(r.note || '') + '</td>' +
-        '</tr>';
+  function paintLinks(rows) {
+    if (!rows.length) return;
+    links.innerHTML = rows.map(function (r) {
+      var c = num(r.covered);
+      var t = num(r.total);
+      var shown = (c === null && t === null) ? 'not measured' : (c === null ? '\u2014' : c) + ' / ' + (t === null ? '\u2014' : t);
+      return '<div class="link-row"><span>' + esc(r.label || r.key) + '</span>' +
+        '<b dir="ltr">' + esc(shown) + '</b></div>';
     }).join('');
   }
 
   if (!REST || !KEY) {
-    say(pageErr, 'config.js did not load, so this page has no database to read. Nothing is printed from a built-in copy.');
+    err.hidden = false;
+    err.textContent = 'config.js did not load, so this page has no database to read. No number is printed from a built-in copy.';
     return;
   }
 
-  Promise.all([read(FIGS), read(LAYS)]).then(function (res) {
+  Promise.all([
+    read('traceability_figures_public?select=key,value&order=sort_order.asc'),
+    read('traceability_links_public?select=key,label,covered,total,sort_order&order=sort_order.asc')
+  ]).then(function (res) {
     var figs = Array.isArray(res[0]) ? res[0] : [];
-    var lays = Array.isArray(res[1]) ? res[1] : [];
-    paintFigures(figs);
-    paintLayers(lays);
-    var newest = whenOf(figs.concat(lays));
-    if (when && newest) {
-      when.hidden = false;
-      when.textContent = 'Read from the database at load. Newest row updated ' +
-        newest.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + '.';
+    var byKey = {};
+    figs.forEach(function (r) { byKey[r.key] = r; });
+
+    if (!figs.length) {
+      err.hidden = false;
+      err.textContent = 'public.traceability_figures_public returned no rows. No number on this page is typed or cached; reload when the database answers.';
+      return;
     }
+    paintRow(rowReqs, REQS, byKey);
+    paintRow(rowCases, CASES, byKey);
+    paintLinks(Array.isArray(res[1]) ? res[1] : []);
   }).catch(function (e) {
-    if (figErr) figErr.hidden = true;
-    if (layErr) layErr.hidden = true;
-    say(pageErr, 'The database did not answer (' + (e && e.message ? e.message : 'no response') +
-      '). No figure on this page is typed or cached; reload when it answers.');
+    err.hidden = false;
+    err.textContent = 'The database did not answer (' + (e && e.message ? e.message : 'no response') +
+      '). No number on this page is typed or cached; reload when it answers.';
   });
 })();
 </script>

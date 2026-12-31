@@ -1,5 +1,13 @@
 # Migrations
 
+> **Read this before applying anything.** The live `migration_ledger` table records the *database*
+> chain, not the figures chain in this folder, and applying through the dashboard SQL editor does
+> not write to it at all. The two chains overlap on **0225, 0226, 0227 and 0243**, which is what
+> blocked two applies on 31 December 2026. The fix (renames, ledger rows and LLD pointer updates in
+> one verified pass) is written down in `docs/ops-runbook.md` section 5 and is deliberately
+> deferred. Do not rename a file here on your own: the live LLD rows cite several of them by name,
+> and the status page counts a row only when its pointer resolves.
+
 Every migration applied to the Supabase project, in the order it ran, one file each.
 Each file carries a header with the date it was applied, one line of what it does, and whether it is live or was superseded. The SQL below the header is byte-for-byte what was applied; only the header block was added.
 

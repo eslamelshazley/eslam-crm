@@ -9380,5 +9380,8 @@
   }
  ],
  "open": [],
- "requirement_gaps": []
+ "requirement_gaps": [],
+ "status": "stale",
+ "superseded_by": "e2e/traceability.json",
+ "stale_note": "This file is a second copy of the HLD rule text and it is out of date. It was last written at build 20261230-0703 and holds 524 rules; e2e/traceability.json holds 606 HLD rows, so this file is 82 rows behind, and it has no rule text for HLD-525 to HLD-527 or for the 79 rows written on 31 December 2026 (HLD-528 to HLD-606). Nothing in the tree reads it; it is kept only because its text for HLD-001 to HLD-524 is the only copy of those sentences outside docs/HLD.md. The register is e2e/traceability.json and the prose is docs/HLD.md. See known_stale_artefacts in e2e/traceability.json."
 }

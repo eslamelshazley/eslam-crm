@@ -1235,7 +1235,7 @@ async function enrich(rows) {
   if (!ids.length) return [];
   const [{ data: states }, { data: meets }, { data: atts }] = await Promise.all([
     sb.from('lead_state').select('lead_id, status_code, callback_at, budget_band, budget_other, down_payment_code, down_payment_other, interest_type, interest_area, payment_type, note, updated_at').in('lead_id', ids),
-    sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback').in('lead_id', ids).order('scheduled_at'),
+    sb.from('meetings').select('id, lead_id, scheduled_at, held, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback').in('lead_id', ids).order('scheduled_at'),
     sb.from('attempts').select('lead_id, seller_id, outcome, attempted_at, note, channel, batch_id, voided_at').in('lead_id', ids).is('voided_at', null).order('attempted_at', { ascending: false }),
   ]);
   /* 0610: عدد مرات السحب — قراءة لوحدها، فلو العمود لسه مش موجود القوايم بتشتغل عادي */
@@ -1426,13 +1426,15 @@ async function loadSellerTabInner(tab, opts) {
     (mine || []).forEach((l) => { if (!shown.has(l.id) && !inBatch.has(l.id)) rows.push(l); });
 
     /* 0611: الباتش مالوش دعوة بالليدز اللي مشيت لحالها — الفولو والميتنج والاهتمام
-       المستقبلي ليهم تاباتهم. الباتش = ليدز السحبة + ليدز البياع اللي لسه من غير نتيجة. */
+       المستقبلي ليهم تاباتهم. الباتش = ليدز السحبة + ليدز البياع اللي لسه من غير نتيجة.
+       0596: «معاينة / showing» مابقتش نتيجة فى التصميم، فمابقتش فى القايمة دى كمان:
+       ليد لسه شايلها كان بيختفى من تاب السحبة ومالوش تاب يروحله. */
     const movedOn = new Set();
     if (rows.length) {
       const { data: moved } = await sb.from('lead_state')
         .select('lead_id, status_code')
         .in('lead_id', rows.map((r) => r.id))
-        .in('status_code', ['interested', 'meeting_set', 'future_potential', 'showing']);
+        .in('status_code', ['interested', 'meeting_set', 'future_potential']);
       (moved || []).forEach((x) => movedOn.add(x.lead_id));
     }
     rows = rows.filter((r) => !movedOn.has(r.id));
@@ -1474,7 +1476,7 @@ async function loadSellerTabInner(tab, opts) {
       rows = ids.map((id) => byId.get(id)).filter(Boolean);
     }
   } else if (sellerState.tab === 'done') {
-    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, result, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback')
+    const { data: mt } = await sb.from('meetings').select('id, lead_id, scheduled_at, held, approach_code, developer_name, project_name, place_code, direct_sales_name, feedback')
       .eq('seller_id', me.id).eq('held', true).order('scheduled_at', { ascending: false }).order('lead_id').limit(300);
     doneMt = mt || [];
     const ids = Array.from(new Set(doneMt.map((m) => m.lead_id).filter(Boolean)));
@@ -3025,14 +3027,14 @@ async function ensureMeeting(i, lead) {
      this panel, so it is read first and updated; only a lead with no meeting gets an insert,
      which is what the unique on lead_id is there to enforce. */
   const { data: found } = await sb.from('meetings')
-    .select('id, lead_id, scheduled_at, held, result').eq('lead_id', lead.id).maybeSingle();
+    .select('id, lead_id, scheduled_at, held').eq('lead_id', lead.id).maybeSingle();
   if (found) {
     if (v) {
       const isoNew = new Date(v).toISOString();
       if (new Date(found.scheduled_at).getTime() !== new Date(isoNew).getTime()) {
         const { data: upd, error: ue } = await sb.from('meetings')
           .update({ scheduled_at: isoNew }).eq('id', found.id)
-          .select('id, lead_id, scheduled_at, held, result').single();
+          .select('id, lead_id, scheduled_at, held').single();
         if (!ue && upd) { lead.meeting = upd; return upd; }
       }
     }
@@ -3043,7 +3045,7 @@ async function ensureMeeting(i, lead) {
   const iso = new Date(v).toISOString();
   const { data, error } = await sb.from('meetings').insert({
     lead_id: lead.id, seller_id: me.id, scheduled_at: iso, kind: 'visit',
-  }).select('id, lead_id, scheduled_at, held, result').single();
+  }).select('id, lead_id, scheduled_at, held').single();
   if (error) { toast(error.message, true); return null; }
   lead.meeting = data;
   return data;
@@ -4037,7 +4039,7 @@ async function calLoad() {
     ids = [calState.seller];
   }
 
-  let mq = sb.from('meetings').select('id, lead_id, seller_id, scheduled_at, kind, note, held, result')
+  let mq = sb.from('meetings').select('id, lead_id, seller_id, scheduled_at, kind, note, held')
     .gte('scheduled_at', start.toISOString()).lte('scheduled_at', end.toISOString())
     .order('scheduled_at');
   if (ids) mq = mq.in('seller_id', ids);
@@ -5693,7 +5695,9 @@ async function drawLeadsAdminMeet(body) {
   let mt = [];
   if (ids.length) {
     const { data } = await sb.from('meetings')
-      .select('id, lead_id, seller_id, scheduled_at, held, result')
+      /* LLD-095: the outcome column is meetings.feedback. The blob is retired and about to
+         be dropped, so nothing here reads it. */
+      .select('id, lead_id, seller_id, scheduled_at, held, feedback')
       .in('seller_id', ids).gte('scheduled_at', daysAgo(14))
       .order('scheduled_at', { ascending: true }).limit(adminCap.meet);
     mt = data || [];
@@ -5716,7 +5720,7 @@ async function drawLeadsAdminMeet(body) {
       <td>${esc(l.project || '—')}</td>
       <td><span class="chip mini${m.held ? ' ok' : (late ? ' dnc' : '')}">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
       <td>${m.held ? 'اتعمل' : (late ? 'متأخر' : 'جاي')}</td>
-      <td>${esc(m.result || '—')}</td>
+      <td>${esc(m.feedback || '—')}</td>
     </tr>`;
   }).join('');
 
@@ -5741,7 +5745,9 @@ async function drawLeadsAdminDone(body) {
   let mt = [];
   if (ids.length) {
     const { data } = await sb.from('meetings')
-      .select('id, lead_id, seller_id, scheduled_at, held, result')
+      /* LLD-095: the outcome column is meetings.feedback. The blob is retired and about to
+         be dropped, so nothing here reads it. */
+      .select('id, lead_id, seller_id, scheduled_at, held, feedback')
       .in('seller_id', ids).eq('held', true)
       .gte('scheduled_at', daysAgo(60))
       .order('scheduled_at', { ascending: false }).limit(adminCap.done);
@@ -5822,45 +5828,6 @@ function campParseLines(text) {
     out.push({ phone, name: rest[0] || '', project: rest[1] || '' });
   });
   return out;
-}
-
-async function campSellersFor(labelId) {
-  const people = leadScopePeople().filter((p) => p.active !== false);
-  const { data: rt } = await sb.from('routing')
-    .select('label_id, seller_id, priority, daily_cap, active')
-    .eq('label_id', labelId).eq('active', true).order('priority');
-  const meta = new Map();
-  (rt || []).forEach((r, i) => meta.set(r.seller_id, { i, cap: Number(r.daily_cap) || 0 }));
-  const onlyRouted = (rt || []).length > 0;
-  return people
-    .filter((p) => !onlyRouted || meta.has(p.id))
-    .map((p) => {
-      const m = meta.get(p.id) || {};
-      return { id: p.id, name: p.full_name || p.username || '', rank: m.i == null ? 999 : m.i, cap: m.cap || 0 };
-    })
-    .sort((a, b) => a.rank - b.rank);
-}
-
-async function campAutoRoute(labelId, leadIds) {
-  const sellers = await campSellersFor(labelId);
-  const queue = (leadIds || []).slice();
-  if (!queue.length) return { routed: 0, left: 0, why: 'empty' };
-  if (!sellers.length) return { routed: 0, left: queue.length, why: 'nosellers' };
-  const { data: owned } = await sb.from('leads').select('owner_id').in('owner_id', sellers.map((s) => s.id));
-  const load = new Map();
-  (owned || []).forEach((l) => load.set(l.owner_id, (load.get(l.owner_id) || 0) + 1));
-  let routed = 0;
-  for (const s of sellers) {
-    if (!queue.length) break;
-    const cap = s.cap || 999999;
-    const room = Math.max(0, cap - (load.get(s.id) || 0));
-    if (!room) continue;
-    const take = queue.splice(0, room);
-    const { error } = await sb.rpc('crm_route_leads', { p_leads: take, p_to: s.id });
-    if (error) { queue.unshift(...take); break; }
-    routed += take.length;
-  }
-  return { routed, left: queue.length, why: '' };
 }
 
 async function drawLeadsAdminCampaign(body) {
@@ -6031,9 +5998,12 @@ async function drawLeadsAdminCampaign(body) {
     const to = ($('camp-seller') || {}).value || '';
     if (!to) return toast('اختار السيلز الأول', true);
     if (!list.length) return toast('مفيش ليدز مختارة', true);
-    const { data, error } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: to });
+    /* 4.24: handing leads to a seller a person chose is crm_distribute, not the label's
+       own split. crm_route_by_label is for "the label decides"; this button is a person
+       deciding. */
+    const { data, error } = await sb.rpc('crm_distribute', { p_lead_ids: list, p_to_seller: to, p_reason: 'campaign handover' });
     if (error) return toast(error.message, true);
-    const routedN = (data && data.routed) || 0;
+    const routedN = (data && (data.assigned != null ? data.assigned : data.routed)) || 0;
     if (routedN) logHandover('route', null, to, routedN, 'campaign');
     campState.sel = new Set();
     toast('اتوزّع ' + routedN + ' ليد');
@@ -7351,7 +7321,10 @@ const BACKUP_TABLES = ['profiles','settings','office_points','attendance','profi
   'freelancers','freelancer_payouts','sales','sale_split_history'];
 
 function backupCoverNote() {
-  return 'مش داخل التصدير: auth.users (مش متاح من الـ API) وملفات التخزين (الباكِتس مش صفوف).';
+  /* LLD-1307 / O-OPS-01.R4: the two photo buckets are exported by tools/export-buckets.mjs
+     in the same weekly run as this dump, because their bytes cannot ride in this JSON.
+     The note says so instead of claiming the photos are nowhere. */
+  return 'مش داخل التصدير: auth.users (مش متاح من الـ API). صور الوحدات و CIL بتتصدّر بأمر tools/export-buckets.mjs في نفس وقت النسخة.';
 }
 
 async function drawBackup(holder) {
@@ -7505,7 +7478,8 @@ async function drawBackup(holder) {
           ${perTable.length ? `<ul class="plain">${perTable.map((r) => `<li class="item">${esc(r.table)} — ${r.rows} صف${r.known ? '' : ' (مش معروف)'}</li>`).join('')}</ul>` : ''}
           ${problems.length ? `<ul class="plain">${problems.slice(0, 12).map((p) => `<li class="item muted">${esc(p)}</li>`).join('')}</ul>` : ''}
           ${notes.length ? `<details><summary class="muted">${notes.length} جدول مش في الملف</summary><ul class="plain">${notes.map((p) => `<li class="item muted">${esc(p)}</li>`).join('')}</ul></details>` : ''}
-          <p class="muted">الإجمالي اللي هيرجع: ${total} صف في ${perTable.length} جدول. مفيش أي كتابة حصلت.</p>`;
+          <p class="muted">الإجمالي اللي هيرجع: ${total} صف في ${perTable.length} جدول. مفيش أي كتابة حصلت.</p>
+          <p class="muted">الصور (الباكِتس resale و cil) مش في الملف ده: بتترجع من مجلد التصدير بأمر tools/restore-buckets.mjs، اللي بيتحقق من بصمة كل صورة بعد ما يرفعها.</p>`;
       }
       const { error } = await sb.from('backup_jobs').insert({
         created_by: me.id, kind: 'restore_test',
@@ -9259,61 +9233,6 @@ async function openLabelDist(labelId, after) {
   });
 }
 
-/* يطبّق وضع التوزيع على ليدز اتاخدوا الليبل. بيرجّع عدد اللي اللي اتوزّعوا. */
-async function assignByShare(labelId, leadIds) {
-  const ids = (leadIds || []).filter(Boolean);
-  if (!ids.length) return { assigned: 0, capped: 0 };
-  const { data: rows, error } = await sb.from('routing')
-    .select('seller_id, share_pct, daily_cap, active').eq('label_id', labelId);
-  if (error) return { assigned: 0, capped: 0 };
-  const sellers = (rows || []).filter((r) => r.active !== false && Number(r.share_pct) > 0);
-  if (!sellers.length) return { assigned: 0, capped: ids.length };
-
-  const { data: owned } = await sb.from('leads').select('owner_id').in('owner_id', sellers.map((x) => x.seller_id));
-  const load = new Map();
-  (owned || []).forEach((l) => load.set(l.owner_id, (load.get(l.owner_id) || 0) + 1));
-
-  const { data: links } = await sb.from('lead_labels').select('lead_id').eq('label_id', labelId);
-  const onLabel = (links || []).map((x) => x.lead_id);
-  const count = new Map();
-  for (const part of chunkIds(onLabel, 100)) {
-    const { data: ls } = await sb.from('leads').select('owner_id').in('id', part);
-    (ls || []).forEach((l) => { if (l.owner_id) count.set(l.owner_id, (count.get(l.owner_id) || 0) + 1); });
-  }
-  let total = sellers.reduce((a, s2) => a + (count.get(s2.seller_id) || 0), 0);
-
-  const picks = new Map();
-  let capped = 0;
-  for (const leadId of ids) {
-    const cands = sellers.filter((s2) => {
-      const cap = Number(s2.daily_cap) || 0;
-      return !cap || (load.get(s2.seller_id) || 0) < cap;
-    });
-    if (!cands.length) { capped++; continue; }
-    const totalAfter = total + 1;
-    let best = null;
-    let bestDef = -Infinity;
-    for (const s2 of cands) {
-      const target = (Number(s2.share_pct) / 100) * totalAfter;
-      const def = target - (count.get(s2.seller_id) || 0);
-      if (def > bestDef) { bestDef = def; best = s2; }
-    }
-    if (!best) { capped++; continue; }
-    count.set(best.seller_id, (count.get(best.seller_id) || 0) + 1);
-    load.set(best.seller_id, (load.get(best.seller_id) || 0) + 1);
-    total = totalAfter;
-    if (!picks.has(best.seller_id)) picks.set(best.seller_id, []);
-    picks.get(best.seller_id).push(leadId);
-  }
-
-  let assigned = 0;
-  for (const [sid, list] of picks) {
-    const { error: e } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: sid });
-    if (!e) assigned += list.length;
-  }
-  return { assigned, capped, left: 0 };
-}
-
 async function applyLabelDist(leadIds, labelIds) {
   const ids = (leadIds || []).filter(Boolean);
   const lids = (labelIds || []).filter(Boolean);
@@ -9325,28 +9244,20 @@ async function applyLabelDist(leadIds, labelIds) {
   if (!active.length) return out;
   const { data: rows } = await sb.from('leads').select('id, owner_id').in('id', ids);
   let free = (rows || []).filter((r) => !r.owner_id).map((r) => r.id);
+  /* LLD-563: one call per label, whatever its mode. The mode decides inside
+     crm_route_by_label (fixed seller, priority round robin, or the seller furthest below
+     their share), so this function no longer keeps a branch per mode - and no longer
+     asks crm_route_leads per seller, which opened a batch for each one. */
   for (const lb of active) {
     if (!free.length) break;
-    const m = labelDistMode(lb, lb);
-    if (m === 'seller') {
-      const { error: e } = await sb.rpc('crm_route_leads', { p_leads: free, p_to: lb.dist_seller_id });
-      if (!e) { out.assigned += free.length; free = []; }
-    } else if (m === 'share') {
-      const r = await assignByShare(lb.id, free);
-      out.assigned += r.assigned;
-      out.capped += r.capped;
-      if (r.assigned) {
-        const { data: rows2 } = await sb.from('leads').select('id, owner_id').in('id', free);
-        free = (rows2 || []).filter((x) => !x.owner_id).map((x) => x.id);
-      }
-    } else {
-      const r = await campAutoRoute(lb.id, free);
-      out.assigned += r.routed || 0;
-      if (r.routed) {
-        const { data: rows2 } = await sb.from('leads').select('id, owner_id').in('id', free);
-        free = (rows2 || []).filter((x) => !x.owner_id).map((x) => x.id);
-      }
-    }
+    const { data, error: rErr } = await sb.rpc('crm_route_by_label', { p_lead_ids: free, p_label_id: lb.id });
+    if (rErr) continue;
+    out.assigned += (data && data.routed) || 0;
+    const leftIds = Array.isArray(data && data.left_in_pool) ? data.left_in_pool.map(String) : [];
+    out.capped += leftIds.length;
+    if (!leftIds.length) { free = []; break; }
+    const keep = new Set(leftIds);
+    free = free.filter((id) => keep.has(String(id)));
   }
   /* O-PIPE-05.R3: what nobody eligible could take stays in the pool, and the caller says so */
   out.left = free.length;
@@ -9612,28 +9523,28 @@ const MEET_PLACE = [['', 'مش محدد'], ['site', 'الموقع'], ['dev_offic
 const meetPlaceName = (v) => ((MEET_PLACE.find((x) => x[0] === v) || ['', ''])[1] || '');
 const meetApproachName = (v) => ((MEET_APPROACH.find((x) => x[0] === v) || ['', ''])[1] || '');
 
-// The meeting details live as JSON in meetings.result until the columns exist,
-// and are written to the real columns too once they are there.
+/* LLD-010 / LLD-095: the six columns on meetings are the record, and meetings.result is
+   retired: decision 10 has the app stop writing it, keep it read-only for one release,
+   then drop it (0150). This is the read half of that: the blob is no longer read at all,
+   so a row whose details were written before the columns existed shows empty boxes here
+   instead of a value out of a column that is about to disappear. Empty and recoverable is
+   the honest state while the column still holds them; a detail read out of a doomed column
+   is a detail the next deploy silently deletes. */
 const meetExtras = (m) => {
   const out = { a: '', dev: '', proj: '', pl: '', ds: '', fb: '' };
   if (!m) return out;
-  /* LLD-010: the six columns are the record. The blob is only what a row written before the
-     columns existed still carries, so it is read when the columns are empty. */
   const col = { a: m.approach_code, dev: m.developer_name, proj: m.project_name, pl: m.place_code, ds: m.direct_sales_name, fb: m.feedback };
   Object.keys(out).forEach((k) => { if (col[k] != null && col[k] !== '') out[k] = String(col[k]); });
-  if (Object.keys(out).some((k) => !out[k])) {
-    try {
-      const j = JSON.parse(m.result || '{}');
-      if (j && typeof j === 'object') Object.keys(out).forEach((k) => { if (!out[k] && j[k] != null && j[k] !== '') out[k] = String(j[k]); });
-    } catch (_) {}
-  }
   return out;
 };
 
 const saveMeetingExtras = async (mtg, patch) => {
   const next = { ...meetExtras(mtg), ...patch };
-  /* LLD-010: the six columns are written from the form. The blob is written only when the
-     server does not have the columns yet, so a new meeting never leaves them empty. */
+  /* LLD-010 / LLD-095: the six columns are written from the form and the blob is never
+     written. There used to be a fallback here that wrote JSON into meetings.result when the
+     server answered PGRST204, i.e. when the columns did not exist yet; the columns exist,
+     the column is being dropped, and a fallback that writes a doomed column is a second
+     store nobody would find again. If the write fails, the failure reaches the screen. */
   const cols = {
     approach_code: next.a || null,
     developer_name: next.dev || null,
@@ -9642,13 +9553,7 @@ const saveMeetingExtras = async (mtg, patch) => {
     direct_sales_name: next.ds || null,
     feedback: next.fb || null,
   };
-  let r = await sb.from('meetings').update(cols).eq('id', mtg.id);
-  if (r.error && /PGRST204|column/i.test(r.error.message || '')) {
-    const body = { result: JSON.stringify(next) };
-    r = await sb.from('meetings').update(body).eq('id', mtg.id);
-    if (!r.error) mtg.result = body.result;
-    return r;
-  }
+  const r = await sb.from('meetings').update(cols).eq('id', mtg.id);
   if (!r.error) Object.assign(mtg, cols);
   return r;
 };
@@ -10378,7 +10283,7 @@ ${leadAddFields('nl')}
 
     btn.disabled = false; btn.textContent = 'استورد';
     out.hidden = false;
-    out.textContent = `اتضاف ${added}، مكرر أو محظور ${dup}، رقم غلط ${bad}${autoAssigned ? ` · اتوزّع ${autoAssigned} على سيلز حسب إعداد الليبل` : ''}${autoCapped ? ` · ${autoCapped} فضلوا من غير سيلز (السيلز على السقف)` : ''}${ignored ? ` · ${ignored} عمود متجاهل` : ''}.`;
+    out.textContent = `اتضاف ${added}، مكرر أو محظور ${dup}، رقم غلط ${bad}${autoAssigned ? ` · اتوزّع ${autoAssigned} على سيلز حسب إعداد الليبل` : ''}${autoCapped ? ` · ${autoCapped} فضلوا من غير سيلز (مفيش سيلز فاضي أو الليبل مالوش وضع توزيع)` : ''}${ignored ? ` · ${ignored} عمود متجاهل` : ''}.`;
     await renderOwnerBody();
   });
 }
@@ -10627,7 +10532,9 @@ async function drawDist(body) {
   const stName = (c) => (statuses.find((x) => x.code === c) || {}).name_ar || c || 'جديد';
 
   const { data: ls } = await sb.from('leads')
-    .select('id, full_name, phone_e164, project, owner_id, locked_until, attempt_count, is_dnc, pull_count')
+    /* LLD-095: the lock column is retired; a lead's rest is the pool clock (D1, S-PIPE-20.R4),
+       so that is what this list reads to show a lead that is not pullable yet. */
+    .select('id, full_name, phone_e164, project, owner_id, pool_clock_at, attempt_count, is_dnc, pull_count')
     .eq('owner_id', chosen).order('full_name');
   /* 0612: ليدز الاختبار (اسمها بيبدأ بـ QA) مش بتظهر في شاشة التوزيع */
   const leads = (ls || []).filter((l) => !/^QA\s/i.test(l.full_name || ''));
@@ -10686,7 +10593,7 @@ async function drawDist(body) {
 
   const rowsHtml = shown.map(({ l, bs, primary }) => {
     const code = (stateOf.get(l.id) || {}).status_code || 'new';
-    const locked = l.locked_until && new Date(l.locked_until).getTime() > now;
+    const cooling = l.pool_clock_at && new Date(l.pool_clock_at).getTime() > now;
     const chips = (bs.length ? bs : ['none']).map(chipOf).join('');
     return `<label class="dist-row">
       <input type="checkbox" data-lead="${l.id}" ${distState.sel.has(l.id) ? 'checked' : ''}>
@@ -10698,7 +10605,7 @@ async function drawDist(body) {
         ${chips}
         <span class="chip mini${code === 'new' || code === 'no_answer' ? '' : ' ok'}">${esc(stName(code))}</span>
         ${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}
-        ${locked ? '<span class="chip mini">مقفول</span>' : ''}
+        ${cooling ? '<span class="chip mini">مستني التبريد</span>' : ''}
         ${(l.pull_count || 0) >= 1 ? `<span class="chip mini pulls" data-testid="pull-count" data-t="pull-count">${esc(tr('سحب') + ' ×' + l.pull_count)}</span>` : ''}
       </span>
     </label>`;
@@ -10789,10 +10696,14 @@ async function drawDist(body) {
     const to = $('dist-target').value;
     if (!to) return toast('اختار بياع تحوّل عليه', true);
     const b = $('dist-route'); b.disabled = true; b.textContent = 'بيحوّل…';
-    const { data, error } = await sb.rpc('crm_route_leads', { p_leads: list, p_to: to });
+    /* 4.24 / 6.5.2: the handover of ticked leads to a chosen seller is crm_distribute.
+       crm_route_leads opened a batch for the target seller, which is the batch LLD-761
+       says a handover must not open; the label's own split is crm_route_by_label's and
+       is not what this button does. */
+    const { data, error } = await sb.rpc('crm_distribute', { p_lead_ids: list, p_to_seller: to, p_reason: distState.reason || 'hand over' });
     b.disabled = false; b.textContent = 'حوّل';
     if (error) return toast(distRpcMsg(error), true);
-    const movedN = (data && data.routed) || 0;
+    const movedN = (data && (data.assigned != null ? data.assigned : data.routed)) || 0;
     if (movedN) logHandover('route', distState.seller || null, to, movedN, distState.reason || 'hand over');
     toast('اتحوّل ' + movedN + ' ليد');
     distState.sel = new Set();

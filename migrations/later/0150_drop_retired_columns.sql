@@ -23,7 +23,22 @@
 -- number instead of colliding. The number is not the instruction; the instruction is
 -- the header: deploy this alone, at least one release after everything else.
 --
--- THIS FILE IS A GUARD, NOT A GESTURE. At 2816e64 the precondition is NOT met:
+-- Status of the precondition, 31 December 2026. 0228 cleared the half this file was
+-- waiting for: no function in the tree writes or names leads.locked_until any more (the
+-- eight that did were replaced, each body the last definition in chain order), and the app
+-- no longer reads leads.locked_until or meetings.result anywhere — five meetings selects,
+-- two of them returning clauses, would have failed the moment the column went. What is
+-- left before this file can run is live state, not code: no function on live that no file
+-- in the tree carries still names either column, the lead_pool view is 0158's version
+-- (which does not name the lock), and, for meetings.result, the owner has decided what
+-- happens to rows whose details live only in the blob, since 0121 records his rule that
+-- the backfill is not run. The two selects at the end of this header answer the first two.
+--
+-- This file is the artefact behind two rows: LLD-1294 (the design's own file name,
+-- 81_drop_retired_columns.sql) and LLD-324 (the design's 0127, which in this repository is
+-- a different file that drops two dead functions).
+--
+-- THIS FILE IS A GUARD, NOT A GESTURE. At 2816e64 the precondition was NOT met:
 --   leads.locked_until   still written by close_batch (0125), crm_release_lead
 --                        (0104b:74, 0105:85, 0106:83), the pull (0104b:148) and the
 --                        sale close (0100:120); still read by app.js:10045 and :10104

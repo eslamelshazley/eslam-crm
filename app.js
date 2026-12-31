@@ -9830,9 +9830,10 @@ function leadAddFields(prefix) {
 
       out.hidden = false; out.className = 'msg ok';
       out.textContent = 'اتضاف: ' + (name || phone) + ' · ' + phone;
-      ['name', 'phone', 'project', 'area', 'type', 'note'].forEach((k) => { const el = document.getElementById(prefix + '-' + k); if (el) el.value = ''; });
-      document.getElementById(prefix + '-budget').value = ''; document.getElementById(prefix + '-pay').value = '';
-      ['name', 'phone', 'project', 'area', 'notes'].forEach((k) => draftClearField(prefix + '-' + k));
+      /* only the fields the dialog still paints: the interest, budget, payment, unit-type and
+         note inputs are gone, and reaching for one would throw after a successful add */
+      ['name', 'phone', 'project', 'label'].forEach((k) => { const el = document.getElementById(prefix + '-' + k); if (el) el.value = ''; });
+      ['name', 'phone', 'project'].forEach((k) => draftClearField(prefix + '-' + k));
       toast('العميل اتضاف');
     } catch (e) {
       out.hidden = false; out.className = 'msg err';

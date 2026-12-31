@@ -123,8 +123,13 @@ async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Pr
       }
       if (st.sub) { await page.click('[data-leadtab="' + st.sub + '"]'); await page.waitForTimeout(900); continue; }
       if (st.click) {
-        const el = page.locator(st.click);
-        if (await el.count()) { await el.first().click(); await page.waitForTimeout(700); }
+        /* a step that clicks a control the previous step has not painted yet did nothing at all
+           and said nothing: the hub's sub-tabs arrive after the rail click, so the sub-tab click
+           found no element and was skipped in silence. It waits for the element now. */
+        const el = page.locator(st.click).first();
+        await el.waitFor({ state: 'visible', timeout: 15_000 });
+        await el.click();
+        await page.waitForTimeout(700);
         continue;
       }
       if (st.type) {

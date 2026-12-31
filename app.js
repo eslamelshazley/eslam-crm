@@ -10283,7 +10283,7 @@ ${leadAddFields('nl')}
 
     btn.disabled = false; btn.textContent = 'استورد';
     out.hidden = false;
-    out.textContent = `اتضاف ${added}، مكرر أو محظور ${dup}، رقم غلط ${bad}${autoAssigned ? ` · اتوزّع ${autoAssigned} على سيلز حسب إعداد الليبل` : ''}${autoCapped ? ` · ${autoCapped} فضلوا من غير سيلز (السيلز على السقف)` : ''}${ignored ? ` · ${ignored} عمود متجاهل` : ''}.`;
+    out.textContent = `اتضاف ${added}، مكرر أو محظور ${dup}، رقم غلط ${bad}${autoAssigned ? ` · اتوزّع ${autoAssigned} على سيلز حسب إعداد الليبل` : ''}${autoCapped ? ` · ${autoCapped} فضلوا من غير سيلز (مفيش سيلز فاضي أو الليبل مالوش وضع توزيع)` : ''}${ignored ? ` · ${ignored} عمود متجاهل` : ''}.`;
     await renderOwnerBody();
   });
 }

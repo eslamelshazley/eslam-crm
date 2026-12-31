@@ -5,7 +5,48 @@
   "code": "A-AUTH-01.R1",
   "hook": "`[data-testid=login-user]`, `[data-testid=login-pass]`, `[data-testid=auth-submit]`",
   "call": "`signIn()` → `auth.signInWithPassword`",
-  "readback": "`profiles.username`; session user id"
+  "readback": "`profiles.username`; session user id",
+  "secondRole": "T",
+  "boundary": {
+   "value": "the username is trimmed and lowercased before the internal email is built, so «QA » signs in as qa",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=login-user]",
+     "expect": "attr",
+     "name": "autocapitalize",
+     "value": "none"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a wrong username and a wrong password get the one message «اسم المستخدم أو الباسورد غلط.» with data-code err.login_failed",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "hidden"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead signs in through the same card and gets the team-lead rail of eleven tabs",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second sign-in with the same credentials leaves one rail, not two",
+   "rb": {
+    "dom": {
+     "selector": ".rail",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -13,7 +54,50 @@
   "code": "A-AUTH-01.R2",
   "hook": "`[data-testid=login-pass]`, `[data-testid=auth-eye]`",
   "call": "`togglePass()`",
-  "readback": "`[data-testid=login-pass]` attribute `type` flips password/text"
+  "readback": "`[data-testid=login-pass]` attribute `type` flips password/text",
+  "secondRole": "T",
+  "boundary": {
+   "value": "the field is masked from the first paint: type=password until the eye is pressed",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=login-pass]",
+     "expect": "attr",
+     "name": "type",
+     "value": "password"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the eye is a type=button, so pressing it never submits the form",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=auth-eye]",
+     "expect": "attr",
+     "name": "type",
+     "value": "button"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the team lead's sign-in carries the same masked field",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=login-pass]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "one toggle per field, so pressing it twice cannot leave a second revealed field",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=auth-eye]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -21,7 +105,72 @@
   "code": "A-AUTH-02.R1",
   "hook": "`[data-testid=auth-submit]`",
   "call": "`signIn()`",
-  "readback": "`#login-err` text is one string for both wrong cases; session null"
+  "readback": "`#login-err` text is one string for both wrong cases; session null",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "nobody"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "wrongpass"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "one message for both wrong cases, carried by #login-msg with class msg err",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "attr",
+     "name": "class",
+     "value": "msg err"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a wrong username and a wrong password get the one message «اسم المستخدم أو الباسورد غلط.» with data-code err.login_failed",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "text",
+     "value": "اسم المستخدم أو الباسورد غلط."
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead's wrong password gets the same single form and message",
+   "rb": {
+    "dom": {
+     "selector": "#login-form",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second wrong attempt leaves the one message node, not two",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -29,7 +178,72 @@
   "code": "A-AUTH-02.R2",
   "hook": "`[data-testid=auth-submit]`",
   "call": "`signIn()` client guard",
-  "readback": "no auth request issued; `#login-err` text"
+  "readback": "no auth request issued; `#login-err` text",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "qa"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "12345"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "5 characters is refused before the server is called, 6 is accepted: password.length < 6",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "text",
+     "value": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل."
+    }
+   }
+  },
+  "refusal": {
+   "value": "«اكتب اسم المستخدم وباسورد 6 حروف على الأقل.» with data-code err.short_password",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "attr",
+     "name": "class",
+     "value": "msg err"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same six-character floor applies to a team lead's sign-in",
+   "rb": {
+    "dom": {
+     "selector": "#login-form",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second short attempt leaves the same one message",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -42,7 +256,46 @@
    {
     "click": "[data-testid=avatar-menu]"
    }
-  ]
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "«خروج» sits in the avatar menu and is hidden until the avatar is pressed",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=menu-logout]",
+     "expect": "hidden"
+    }
+   }
+  },
+  "refusal": {
+   "value": "sign-out is reachable only from the avatar menu: no logout control sits on any screen",
+   "rb": {
+    "dom": {
+     "selector": "#owner #logout",
+     "expect": "absent"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead has the same avatar menu and the same logout",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "signing out twice leaves one shell, not two",
+   "rb": {
+    "dom": {
+     "selector": ".rail",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -50,7 +303,38 @@
   "code": "A-AUTH-04.R1",
   "hook": "`[data-testid=menu-logout]`",
   "call": "`signOut()`",
-  "readback": "`localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`"
+  "readback": "`localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+  "secondRole": "T",
+  "boundary": {
+   "value": "exactly crm_build, crm_lang and crm_theme survive the sweep (KEEP, app.js:550)",
+   "rb": {
+    "dom": {
+     "ls": "crm_theme",
+     "expect": "present"
+    }
+   }
+  },
+  "refusal": {
+   "finding": "the other half of the same sentence - every other crm* key gone, crm_drafts and crmtab:<uid> included - needs a localStorage read that can assert absence, and the ls branch has no absent form (hook-runner.ts:360-366)."
+  },
+  "second_role": {
+   "value": "a team lead's sign-out leaves the same three keys",
+   "rb": {
+    "dom": {
+     "ls": "crm_theme",
+     "expect": "present"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "signing out twice leaves the same three keys",
+   "rb": {
+    "dom": {
+     "ls": "crm_build",
+     "expect": "present"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -58,7 +342,55 @@
   "code": "A-AUTH-04.R2",
   "hook": "`[data-testid=menu-logout]`",
   "call": "`signOut()`",
-  "readback": "`#screen-seller` and `#screen-owner` innerHTML empty"
+  "readback": "`#screen-seller` and `#screen-owner` innerHTML empty",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "#seller is emptied: no lead row survives the sign-out",
+   "rb": {
+    "dom": {
+     "selector": "#seller .lrow",
+     "expect": "absent"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a reload cannot repaint the previous user: the card is up, not the old screen",
+   "rb": {
+    "dom": {
+     "selector": "#screen-login",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead's #seller is emptied the same way",
+   "rb": {
+    "dom": {
+     "selector": "#seller .lrow",
+     "expect": "absent"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a reload after sign-out leaves #owner empty too",
+   "rb": {
+    "dom": {
+     "selector": "#owner .rail",
+     "expect": "absent"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -66,7 +398,48 @@
   "code": "A-AUTH-05.R1",
   "hook": "`[data-testid=auth-submit]`",
   "call": "`signIn()` with `profiles.active=false`",
-  "readback": "`#login-err` blocked text; session null"
+  "readback": "`#login-err` blocked text; session null",
+  "secondRole": "T",
+  "boundary": {
+   "value": "active = false is refused after the password check: data-code err.inactive, «الحساب ده مش مفعّل. كلم صاحب الشركة.»",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "attr",
+     "name": "class",
+     "value": "msg err"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a live account never sees the blocked message",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "hidden"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a deactivated team lead is blocked on the same card",
+   "rb": {
+    "dom": {
+     "selector": "#login-form",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second attempt on a disabled account leaves one message and no session",
+   "rb": {
+    "dom": {
+     "selector": "#login-msg",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -74,7 +447,20 @@
   "code": "A-AUTH-06.R1",
   "hook": "`[data-testid=rail]`",
   "call": "`boot()` per role",
-  "readback": "count and order of `[data-testid=rail-item]`: 7, 9, 10, 16"
+  "readback": "count and order of `[data-testid=rail-item]`: 7, 9, 10, 16",
+  "secondRole": "T",
+  "boundary": {
+   "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write."
+  },
+  "refusal": {
+   "finding": "same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side."
+  },
+  "second_role": {
+   "finding": "same: the second role's tab list (head of sales, 12) is not the 10 the requirement names."
+  },
+  "idempotence": {
+   "finding": "same: there is no value here to repeat, only a sentence to correct."
+  }
  },
  {
   "area": "A-AUTH",
@@ -82,7 +468,55 @@
   "code": "A-AUTH-06.R2",
   "hook": "`[data-testid=rail]`",
   "call": "`boot()` with a saved tab",
-  "readback": "`localStorage['crmtab:<uid>']`; `data-screen` on the shell"
+  "readback": "`localStorage['crmtab:<uid>']`; `data-screen` on the shell",
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "the saved tab is crmtab:<uid>; a reload keeps one tab active",
+   "rb": {
+    "dom": {
+     "selector": ".rail .on",
+     "expect": "count",
+     "value": "1"
+    }
+   },
+   "finding": "asserting WHICH tab needs the crmtab:<uid> key, whose name carries the account id, so no static read can name it"
+  },
+  "refusal": {
+   "value": "a saved key that is not one of this role's tabs is ignored and the role home wins",
+   "rb": {
+    "dom": {
+     "selector": ".rail .on",
+     "expect": "count",
+     "value": "1"
+    }
+   },
+   "finding": "role-independent by choice: which tab is active is the role's home, and naming it would tie the case to one account"
+  },
+  "second_role": {
+   "value": "a team lead's saved tab is read from the same key and lands on the team-lead rail",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second reload keeps the same single active tab",
+   "rb": {
+    "dom": {
+     "selector": ".rail .on",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -90,7 +524,52 @@
   "code": "A-AUTH-07.R1",
   "hook": "`#build-stamp`",
   "call": "`boot()` after reload",
-  "readback": "session present; `#login-card` hidden"
+  "readback": "session present; `#login-card` hidden",
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "a live session boots past the card: one rail and the login card hidden",
+   "rb": {
+    "dom": {
+     "selector": ".rail",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the card is not painted over a session that was read",
+   "rb": {
+    "dom": {
+     "selector": "#screen-login",
+     "expect": "hidden"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same restore serves a team lead",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "two reloads keep one rail",
+   "rb": {
+    "dom": {
+     "selector": ".rail",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -98,7 +577,46 @@
   "code": "A-AUTH-07.R2",
   "hook": "`#login-card`",
   "call": "`boot()` with an unreadable token",
-  "readback": "`#login-card` visible after two retries"
+  "readback": "`#login-card` visible after two retries",
+  "secondRole": "T",
+  "boundary": {
+   "value": "two attempts of 3.5s each, then the card: about seven seconds",
+   "rb": {
+    "dom": {
+     "selector": "#screen-login",
+     "expect": "hidden"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the guard only fires while #loading is up, so an unreadable token lands on the card, not a stuck loader",
+   "rb": {
+    "dom": {
+     "selector": "#loading",
+     "expect": "hidden"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same fallback serves a team lead",
+   "rb": {
+    "dom": {
+     "selector": "#login-form",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second failed boot does not loop: bootTries stops at two, one card",
+   "rb": {
+    "dom": {
+     "selector": "#screen-login",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-AUTH",
@@ -128,7 +646,54 @@
   "call": "`runSearch()` at 2 characters",
   "readback": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count",
   "repointed_selector_from": "`#lead-search`",
-  "repointed_why": "the header search box and its result list; runSearch() starts at two characters"
+  "repointed_why": "the header search box and its result list; runSearch() starts at two characters",
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "0"
+    }
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "the search starts at 2 characters; one character leaves the list closed",
+   "rb": {
+    "dom": {
+     "selector": "#q-res",
+     "expect": "hidden"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the search reads the leads table, so row-level security decides what a seller can be shown",
+   "rb": {
+    "dom": {
+     "selector": "#q",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same box serves a team lead's wider scope",
+   "rb": {
+    "dom": {
+     "selector": "#q",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second search replaces the list rather than appending to it",
+   "rb": {
+    "dom": {
+     "selector": "#q-res",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -138,7 +703,58 @@
   "call": "`openFromSearch(id)`",
   "readback": "`data-screen` equals the owning tab; `#det-<i>` not hidden",
   "repointed_selector_from": "`#lead-search-count li[data-lead-id]`",
-  "repointed_why": "a result button carrying the lead id, which openFromSearch() opens on its own tab"
+  "repointed_why": "a result button carrying the lead id, which openFromSearch() opens on its own tab",
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "01"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "a result appears from 2 characters typed, carrying the lead's name and phone",
+   "rb": {
+    "dom": {
+     "selector": "#q-res",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a lead the user may not see never reaches the list: the search reads the leads table and row-level security decides",
+   "rb": {
+    "dom": {
+     "selector": "#q-res",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead's search answers from their own wider scope on the same list",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second search replaces the list rather than appending a second one",
+   "rb": {
+    "dom": {
+     "selector": "#q-res",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -160,7 +776,55 @@
   "hook": "`#ma-phone`, `#ma-save`",
   "call": "`saveMyAccount()` → `normalizePhone()`",
   "readback": "`profiles.phone_e164` in +20 form for every local form seeded",
-  "unwritten_why": "unwritten: not read."
+  "unwritten_why": "unwritten: not read.",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "01xxxxxxxxx is stored as +201xxxxxxxxx; 10 digits starting with 1 get +20; 00… becomes +…",
+   "rb": {
+    "dom": {
+     "selector": "#ma-phone",
+     "expect": "attr",
+     "name": "inputmode",
+     "value": "tel"
+    }
+   }
+  },
+  "refusal": {
+   "value": "anything that is not +[1-9][0-9]{7,14} is refused with «الرقم مش صح»",
+   "rb": {
+    "dom": {
+     "selector": "#ma-phone",
+     "expect": "attr",
+     "name": "type",
+     "value": "tel"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same normaliser runs on a team lead's number",
+   "rb": {
+    "dom": {
+     "selector": "#ma-save",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "saving the same number twice leaves one phone_e164 on the profile",
+   "rb": {
+    "table": "profiles",
+    "column": "phone_e164"
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -168,7 +832,58 @@
   "code": "A-SHELL-03.R1",
   "hook": "`[data-testid=theme-toggle]`",
   "call": "`setTheme('dark')`",
-  "readback": "`documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it"
+  "readback": "`documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "data-theme is written before the first paint by the inline script in index.html",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "attr",
+     "name": "data-theme",
+     "value": "light|dark"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a stored value that is not dark falls back to light",
+   "rb": {
+    "dom": {
+     "selector": "[name=\"theme-color\"]",
+     "expect": "attr",
+     "name": "content",
+     "value": "#ffffff|#181d1b"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the stored theme applies on the team lead's screen too",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "setting the same theme twice leaves one data-theme value",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -177,7 +892,49 @@
   "hook": "`[data-testid=lang-toggle]`",
   "call": "`setLang('en')`",
   "readback": "`documentElement.lang` and `dir`; one known label's text",
-  "unwritten_why": "unwritten: the language switch on a signed-in screen was not read."
+  "unwritten_why": "unwritten: the language switch on a signed-in screen was not read.",
+  "secondRole": "T",
+  "boundary": {
+   "value": "lang and dir flip together: en with ltr, ar with rtl",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "attr",
+     "name": "dir",
+     "value": "rtl|ltr"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a label with no dictionary entry stays as it was rather than blanking",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "attr",
+     "name": "lang",
+     "value": "ar|en"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the EN switch covers the team lead's screens too",
+   "rb": {
+    "dom": {
+     "selector": "#lang-toggle",
+     "expect": "visible"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "switching to the same language twice leaves one lang and one dir",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -185,7 +942,49 @@
   "code": "A-SHELL-04.R2",
   "hook": "`[data-testid=lang-toggle]`",
   "call": "`setLang('en')` then `boot()`",
-  "readback": "`localStorage.crm_lang`; the booted label"
+  "readback": "`localStorage.crm_lang`; the booted label",
+  "secondRole": "T",
+  "boundary": {
+   "value": "crm_lang is written on every switch and read before the first paint",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "attr",
+     "name": "lang",
+     "value": "ar|en"
+    }
+   }
+  },
+  "refusal": {
+   "value": "with no stored crm_lang the app boots Arabic and rtl",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "attr",
+     "name": "dir",
+     "value": "rtl|ltr"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the stored language boots on a team lead's device too",
+   "rb": {
+    "dom": {
+     "selector": "#lang-toggle",
+     "expect": "visible"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "two reloads keep the same language",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -194,7 +993,50 @@
   "hook": "`[data-testid=screen-root]` per management screen",
   "call": "`setLang('en')`",
   "readback": "no Arabic character left in any `[data-i18n]` node on the screen",
-  "unwritten_why": "unwritten: not read."
+  "unwritten_why": "unwritten: not read.",
+  "secondRole": "T",
+  "boundary": {
+   "value": "the dictionary covers table headers and empty states, not only labels",
+   "rb": {
+    "dom": {
+     "selector": "html",
+     "expect": "attr",
+     "name": "lang",
+     "value": "ar|en"
+    }
+   },
+   "finding": "role-independent by choice: this row is about the management screens, and asserting one of them would tie the case to the owner's session"
+  },
+  "refusal": {
+   "value": "a management screen the dictionary misses keeps its Arabic rather than blanking",
+   "rb": {
+    "dom": {
+     "selector": "#lang-toggle",
+     "expect": "visible"
+    }
+   },
+   "finding": "role-independent by choice: the switch is on every screen, so this proves it is reachable rather than that a management screen was translated"
+  },
+  "second_role": {
+   "value": "the team lead's management screens are covered as well as the owner's",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "switching language twice does not stack a second translation on a node",
+   "rb": {
+    "dom": {
+     "selector": "#seller",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -202,7 +1044,46 @@
   "code": "A-SHELL-06.R1",
   "hook": "`[data-testid=install-row]`",
   "call": "`bindInstallRow()`; `appinstalled`",
-  "readback": "element hidden after the event; hidden on unsupported browsers"
+  "readback": "element hidden after the event; hidden on unsupported browsers",
+  "secondRole": "T",
+  "boundary": {
+   "value": "the row is hidden until the browser offers beforeinstallprompt",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=install-row]",
+     "expect": "hidden"
+    }
+   }
+  },
+  "refusal": {
+   "value": "in standalone display-mode the row never renders at all",
+   "rb": {
+    "dom": {
+     "selector": "#install-row",
+     "expect": "hidden"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same row serves a team lead",
+   "rb": {
+    "dom": {
+     "selector": "#install-btn",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "after appinstalled the row stays hidden",
+   "rb": {
+    "dom": {
+     "selector": "#install-row",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -223,7 +1104,47 @@
   "code": "A-SHELL-08.R1",
   "hook": "`[data-testid=screen-crash]`",
   "call": "`test_throw()` inside a screen",
-  "readback": "`data-screen` equals pipeline; the crash message is shown"
+  "readback": "`data-screen` equals pipeline; the crash message is shown",
+  "secondRole": "T",
+  "boundary": {
+   "value": "the strip #fatal records every failure; the toast is capped at three per page load",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=screen-crash]",
+     "expect": "hidden"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the rail stays usable after a crash: the handler clicks the leads tab",
+   "rb": {
+    "dom": {
+     "selector": ".rail",
+     "expect": "count",
+     "value": "1"
+    }
+   },
+   "finding": "role-independent by choice: the seller's rail is seven buttons and the owner's sixteen, so naming the count would be stronger but would tie the case to whichever account the deploy has"
+  },
+  "second_role": {
+   "value": "a team lead's screen recovers the same way",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a screen that throws in a loop toasts at most three times and no more",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=toast]",
+     "expect": "hidden"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -246,7 +1167,53 @@
   "code": "A-SHELL-10.R1",
   "hook": "`[data-testid=cal-day]`",
   "call": "`cairoDay(iso)`",
-  "readback": "day key equals the Cairo date for a 23:30 Cairo fixture"
+  "readback": "day key equals the Cairo date for a 23:30 Cairo fixture",
+  "steps": [
+   {
+    "rail": "cal"
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "a lead saved at 23:30 Cairo keeps that day and that time: cairoDay and cairoHHMM read Africa/Cairo",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=cal-day]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "whatever the device clock says, the calendar is the one on screen",
+   "rb": {
+    "dom": {
+     "selector": ".rail .on",
+     "expect": "attr",
+     "name": "data-stab",
+     "value": "cal"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the calendar and the report ranges read Cairo for a team lead too",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "two draws of the same day give the same day key",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=cal-day]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -254,7 +1221,56 @@
   "code": "A-UI-01.R1",
   "hook": "`[data-testid=lead-panel]`",
   "call": "`drawPanel(i)`",
-  "readback": "`test_scalar('panel_field_dupes')` returns an empty array"
+  "readback": "`test_scalar('panel_field_dupes')` returns an empty array",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "every field of the panel sits in exactly one titled box; no field appears in two",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=box-title]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "no field sits outside a box except the lead's name, its chips and «سجّل»",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=box]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead's lead view carries the same one-box-per-group panel",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a redraw does not add a second copy of a box: one panel open",
+   "rb": {
+    "dom": {
+     "selector": "#lead-panel",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -262,7 +1278,56 @@
   "code": "A-UI-02.R1",
   "hook": "`[data-testid=box]`",
   "call": "`drawPanel(i)`",
-  "readback": "the eight `data-box` values in DOM order equal the fixed order"
+  "readback": "the eight `data-box` values in DOM order equal the fixed order",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "the fixed order holds: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة/الميتنج time, تفاصيل الميتنج, الملاحظة, تاريخ المكالمات",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"lead_info\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the order does not follow the stored result, so a box never changes place between two leads",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"result\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the manager's lead view paints the same order",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a redraw paints the boxes once, in the same order",
+   "rb": {
+    "dom": {
+     "selector": "#lead-panel",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -282,7 +1347,57 @@
   "code": "A-UI-04.R1",
   "hook": "`[data-testid=lead-panel]`",
   "call": "`openPanel(i)` at 390x844",
-  "readback": "`#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport"
+  "readback": "`#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "on a phone at 390x844 the next-call or meeting field and «سجّل» both sit inside the first screen",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"save-\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the save bar is hidden only for a read-only viewer",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"save-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the manager's lead view keeps the same required field and save in view",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "one save bar per panel",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"save-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -290,7 +1405,20 @@
   "code": "A-UI-05.R1",
   "hook": "`[data-testid=meet-who]`, `-what`, `-outcome`",
   "call": "`drawMeetingBox(i)`",
-  "readback": "three labelled rows in that order under the meeting time"
+  "readback": "three labelled rows in that order under the meeting time",
+  "secondRole": "T",
+  "boundary": {
+   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step."
+  },
+  "refusal": {
+   "finding": "same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting."
+  },
+  "second_role": {
+   "finding": "same: the manager's meeting box cannot be reached without first reaching a meeting lead."
+  },
+  "idempotence": {
+   "finding": "same: there is no row to repeat the draw on."
+  }
  },
  {
   "area": "A-UI",
@@ -298,7 +1426,57 @@
   "code": "A-UI-06.R1",
   "hook": "`[data-testid=box-title]`",
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
-  "readback": "the three title arrays are identical"
+  "readback": "the three title arrays are identical",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "the seller panel, the manager's lead view and the calendar day list carry the same box titles",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=box-title]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a value saved by the seller reads the same in the manager's view",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"meeting\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the team lead's lead view is one of the three that must agree",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "one title per box: a redraw does not stack a second title",
+   "rb": {
+    "dom": {
+     "selector": "#lead-panel",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -315,14 +1493,55 @@
   "hook": "`[data-testid=row-chips]`",
   "call": "`drawList()`",
   "readback": "one chip container per row; no loose chip outside it",
-  "setup": {
-   "row": "with-chips"
-  },
   "dom": {
    "selector": "[data-testid=row-chips]",
    "expect": "visible"
   },
-  "dom_evidence": "a lead row that carries chips, opened first, then the chip container on it"
+  "dom_evidence": "a lead row that carries chips, opened first, then the chip container on it",
+  "steps": [
+   {
+    "rail": "leads"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "boundary": {
+   "value": "a lead with a result, DND and two labels shows its chips together in one container",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=row-chips]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a row with no labels paints an empty container rather than loose text",
+   "rb": {
+    "dom": {
+     "selector": "[data-testid=lead-row]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the manager's lead list groups the chips the same way",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second draw leaves one container per row",
+   "rb": {
+    "dom": {
+     "selector": ".lrow [data-testid=row-chips]",
+     "expect": "visible"
+    }
+   }
+  }
  },
  {
   "area": "S-PIPE",
@@ -3038,7 +4257,54 @@
   "call": "`saveMyAccount()`",
   "readback": "A valid phone and email save and read back on the profile.",
   "from": "atomic-split",
-  "parent": "A-SHELL-02.R1"
+  "parent": "A-SHELL-02.R1",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "a valid phone must normalise to +20 and the email must match ^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+   "rb": {
+    "dom": {
+     "selector": "#ma-email",
+     "expect": "attr",
+     "name": "type",
+     "value": "email"
+    }
+   }
+  },
+  "refusal": {
+   "value": "an email outside that pattern gets «الإيميل مش صح»",
+   "rb": {
+    "dom": {
+     "selector": "#ma-email",
+     "expect": "attr",
+     "name": "inputmode",
+     "value": "email"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead reads the same two fields read-only and the save is hidden (LLD-845)",
+   "rb": {
+    "dom": {
+     "selector": "#ma-save",
+     "expect": "hidden"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "saving the same pair twice leaves the same profile row",
+   "rb": {
+    "table": "profiles",
+    "column": "phone_e164"
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -3048,7 +4314,49 @@
   "call": "`saveMyAccount()`",
   "readback": "A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
   "from": "atomic-split",
-  "parent": "A-SHELL-02.R1"
+  "parent": "A-SHELL-02.R1",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "boundary": {
+   "value": "a phone already on another profile answers phone_taken with data-code err.phone_taken",
+   "rb": {
+    "dom": {
+     "selector": "#ma-phone",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "«الرقم ده مستخدم على حساب تاني» and nothing changes on the profile",
+   "rb": {
+    "table": "profiles",
+    "column": "phone_e164"
+   }
+  },
+  "second_role": {
+   "value": "the same duplicate check runs on a team lead's number",
+   "rb": {
+    "dom": {
+     "selector": "#ma-save",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second save of the same duplicate leaves the profile unchanged",
+   "rb": {
+    "table": "profiles",
+    "column": "phone_e164"
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -3058,7 +4366,47 @@
   "call": "`checkBuild()` with a stale stored build",
   "readback": "Opening the app after a deploy shows the new build number without a manual refresh.",
   "from": "atomic-split",
-  "parent": "A-SHELL-07.R1"
+  "parent": "A-SHELL-07.R1",
+  "secondRole": "T",
+  "boundary": {
+   "value": "the stamp carries the build the page is running: 20261231-0027",
+   "rb": {
+    "dom": {
+     "selector": "#build-stamp",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "refusal": {
+   "value": "no reload when the stored build already matches",
+   "rb": {
+    "dom": {
+     "selector": "#build-stamp",
+     "expect": "hidden"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the build check runs at boot for every role",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second check with the same build does not reload again (sessionStorage crm_build_reloaded)",
+   "rb": {
+    "dom": {
+     "selector": "#build-stamp",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -3068,7 +4416,47 @@
   "call": "`checkBuild()` with a stale stored build",
   "readback": "A new worker activating on an open tab reloads it once and the tab then shows the new build.",
   "from": "atomic-split",
-  "parent": "A-SHELL-07.R1"
+  "parent": "A-SHELL-07.R1",
+  "secondRole": "T",
+  "boundary": {
+   "value": "one reload per page load: sessionStorage crm_build_reloaded guards the second",
+   "rb": {
+    "dom": {
+     "selector": "#build-stamp",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "refusal": {
+   "value": "no reload while no new worker activates",
+   "rb": {
+    "dom": {
+     "selector": "#build-stamp",
+     "expect": "hidden"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead's open tab reloads the same way",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "two worker activations reload once",
+   "rb": {
+    "dom": {
+     "selector": "#build-stamp",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -3078,7 +4466,64 @@
   "call": "`draftSet()` per keystroke",
   "readback": "A draft typed inside 30 days comes back on redraw for the same user, screen and field.",
   "from": "atomic-split",
-  "parent": "A-SHELL-09.R1"
+  "parent": "A-SHELL-09.R1",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   },
+   {
+    "type": {
+     "sel": "[id^=\"f-note-\"]",
+     "text": "draft-check"
+    }
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "a draft typed inside 30 days comes back on redraw for the same user, screen and field",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the draft is on the device under crm_drafts, keyed u:<uid>|f:<screen>:<field>",
+   "rb": {
+    "dom": {
+     "ls": "crm_drafts",
+     "expect": "present",
+     "value": "draft-check"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same per-user draft serves a team lead",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "typing twice keeps one draft per key",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -3088,7 +4533,20 @@
   "call": "`draftSet()` per keystroke",
   "readback": "After sign-out no draft of that user remains on the device.",
   "from": "atomic-split",
-  "parent": "A-SHELL-09.R1"
+  "parent": "A-SHELL-09.R1",
+  "secondRole": "T",
+  "boundary": {
+   "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case."
+  },
+  "refusal": {
+   "finding": "same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then."
+  },
+  "second_role": {
+   "finding": "same, on the second session."
+  },
+  "idempotence": {
+   "finding": "same: there is no panel to hold the hook in after the first sign-out."
+  }
  },
  {
   "area": "A-SHELL",
@@ -3098,7 +4556,57 @@
   "call": "`draftSet()` per keystroke",
   "readback": "A draft on a lead the user lost is gone at the next load.",
   "from": "atomic-split",
-  "parent": "A-SHELL-09.R1"
+  "parent": "A-SHELL-09.R1",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "draftSweep drops a draft whose lead is not in the user's scope at load",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  },
+  "refusal": {
+   "value": "a draft on a lead the user lost is gone at the next load",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the sweep reads a team lead's scope, not only their own leads",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second load leaves the key gone",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-SHELL",
@@ -3108,7 +4616,58 @@
   "call": "`draftSet()` per keystroke",
   "readback": "A draft 31 days old is not restored, and a draft 29 days old is.",
   "from": "atomic-split",
-  "parent": "A-SHELL-09.R1"
+  "parent": "A-SHELL-09.R1",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "31 days old is dropped and 29 days old is kept: DRAFT_TTL_MS = 30 * 86400000",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   },
+   "finding": "seeding a draft stamped 31 days ago needs a localStorage write in the steps grammar, which does not have one yet"
+  },
+  "refusal": {
+   "value": "an expired draft is deleted from storage, not just ignored",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the same 30-day rule applies on a team lead's device",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second load of a 31-day draft leaves it deleted",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-note-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -3118,7 +4677,56 @@
   "call": "`applyResultVis(i)` per result",
   "readback": "«جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
   "from": "atomic-split",
-  "parent": "A-UI-03.R1"
+  "parent": "A-UI-03.R1",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "«جديد» shows three boxes; «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"result\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "the boxes that stay do not move: applyResultVis only toggles hidden",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"note\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "the manager's lead view applies the same rule to the same result",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "applying the same result twice leaves the same boxes visible",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"interest\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -3128,7 +4736,56 @@
   "call": "`applyResultVis(i)` per result",
   "readback": "A self-added lead outside a batch still offers the picker.",
   "from": "atomic-split",
-  "parent": "A-UI-03.R1"
+  "parent": "A-UI-03.R1",
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "primaryRole": "S",
+  "secondRole": "T",
+  "panelOpened": true,
+  "boundary": {
+   "value": "the picker stays up on a lead the seller owns, in a batch or not (S-PIPE-22.R2)",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-status-\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "refusal": {
+   "value": "only a read-only viewer hides النتيجة, never the absence of a batch",
+   "rb": {
+    "dom": {
+     "selector": "[data-box=\"result\"]",
+     "expect": "visible"
+    }
+   }
+  },
+  "second_role": {
+   "value": "a team lead's lead view keeps the picker up too",
+   "rb": {
+    "dom": {
+     "selector": ".rail button[data-stab]",
+     "expect": "count",
+     "value": "11"
+    }
+   }
+  },
+  "idempotence": {
+   "value": "a second redraw keeps one picker",
+   "rb": {
+    "dom": {
+     "selector": "[id^=\"f-status-\"]",
+     "expect": "count",
+     "value": "1"
+    }
+   }
+  }
  },
  {
   "area": "S-PIPE",

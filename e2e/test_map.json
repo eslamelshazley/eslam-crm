@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-30T23:16:37.989Z",
+  "generated_at": "2026-12-31T11:24:46.954Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 106,
-    "partial": 245,
+    "covered": 156,
+    "partial": 195,
     "none": 0,
-    "not_testable": 6,
-    "blocked": 239,
+    "not_testable": 5,
+    "blocked": 190,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2244,
-    "cases_mapped": 2239,
-    "cases_runnable": 238,
-    "cases_skipped_at_collection": 2001,
+    "cases_total": 2296,
+    "cases_mapped": 2291,
+    "cases_runnable": 291,
+    "cases_skipped_at_collection": 2000,
     "orphan_cases": 0,
     "harness_cases": 5,
     "cases_for_unknown_requirement": 0,
@@ -28,11 +28,11 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 155
+        "requirements": 115
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 72
+        "requirements": 63
       },
       {
         "reason": "named query not in the hook layer",
@@ -43,7 +43,10 @@
         "requirements": 2
       }
     ],
-    "requirements_with_no_test": []
+    "requirements_with_no_test": [],
+    "requirements_verified": 9,
+    "cases_verified": 10,
+    "cases_verified_failed": 2
   },
   "requirements": [
     {
@@ -2634,9 +2637,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2679,6 +2682,20 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-UI-04.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p14-phone-panel.spec.ts",
+          "name": "A-UI-04.R1-a · a follow-up lead opens with المتابعة and سجّل on the first screen",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/p2-viewport-and-ledger.spec.ts",
+          "name": "A-UI-04.R1-a · the when box and the save sit inside 390x844 · ",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3184,9 +3201,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "not-testable",
-      "reason": "Every case for this rule needs a pull to run, and a pull draws real leads out of the live pool his sellers work from into the test account. The suite will not do that to his business, so the refusal path is checked by hand.",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -3229,6 +3246,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-01.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/p16-dnd-and-empty-pull.spec.ts",
+          "name": "S-PIPE-01.R2-a · a pull that finds nothing opens no batch and says so",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3616,6 +3640,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-03.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/p13-batch-close-atomic.spec.ts",
+          "name": "S-PIPE-03.R3 · a refused close leaves the batch open with every lead still in it",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -3867,9 +3898,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -3912,6 +3943,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=row-chip-cil]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-05.R2 · the CIL chip sits unmarked before the CIL is sent and marked after",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4108,9 +4146,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4153,6 +4191,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-06.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-06.R2 · a second «مردش» in the same batch is refused and writes nothing",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4163,9 +4208,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4208,6 +4253,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=toast-undo]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-06.R3 · the undo belongs to the seller whose attempt it is",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4507,9 +4559,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4552,6 +4604,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-fnote-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-10.R2 · a note on a future-interest lead is still there when the tab is reopened",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4913,9 +4972,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4958,6 +5017,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-14.R5 · the add-client popup takes a result in the same action (measures a gap)",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4968,9 +5034,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5013,6 +5079,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #ac-name, #ac-phone, [data-testid=ac-save]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-14.R6 · the source is a field the user fills, and an empty one is accepted (measures a gap)",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5271,9 +5344,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5316,6 +5389,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-15.R6 · any result outside the three that keep a lead releases it at the save",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5388,9 +5468,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5433,6 +5513,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-15.R3 · a released lead comes back at «جديد» for the next holder",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5622,9 +5709,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5667,6 +5754,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-16.R6 · a batch already open keeps the size it opened with",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -5677,9 +5771,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5722,6 +5816,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-16.R7 · the change is in the settings log with who made it and when",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -6035,9 +6136,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6080,6 +6181,20 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-18.R5",
           "source": "generated"
+        },
+        {
+          "file": "req/p15-pool-cooling.spec.ts",
+          "name": "S-PIPE-18.R5 · a returned lead is not pulled again before its cooling ends",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-18.R5 · a no-answer sets the cooling clock that keeps the lead out of pulls",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -6207,9 +6322,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6252,6 +6367,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=col-pull]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-19.R2 · the pull count shows on the row and agrees with the table",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -6757,9 +6879,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6802,6 +6924,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R4",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-22.R4 · the private-pool clock starts when the lead enters the pool and restarts on activity",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -6867,9 +6996,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6912,6 +7041,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R6",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-22.R6 · the period resolves to 14 days and follows the setting",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -6922,9 +7058,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6967,6 +7103,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R7",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-22.R7 · the lead that leaves is one row, its history names the seller it left, its source is untouched",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7032,9 +7175,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -7077,6 +7220,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=ac-save]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-22.R9 · a lead the seller adds himself enters his own list with the follow-up result",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7087,9 +7237,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -7132,6 +7282,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=ac-save]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-22.R10 · the source is whatever was typed, and an empty one is accepted",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7252,9 +7409,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7297,6 +7454,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-02.R1 · «جديد» shows the note box alone",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7307,9 +7471,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7352,6 +7516,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-03.R2 · «مش مهتم» shows the note box only",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7362,9 +7533,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7407,6 +7578,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-03.R3 · saving «مش مهتم» blocks the number with the result as its reason",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7417,9 +7595,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7462,6 +7640,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-04.R1 · a follow-up shows the budget, payment, type, area, CIL, note and next call",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7596,9 +7781,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7641,6 +7826,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-, #f-mtg-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-05.R5 · the meeting row is created by the same save as the result",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7651,9 +7843,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7696,6 +7888,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=meetbox]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-05.R2 · a held meeting keeps its details box and unlocks its fields",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7706,9 +7905,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7751,6 +7950,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-mtg-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-05.R3 · a new meeting time updates the one meeting instead of making a second",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7761,9 +7967,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7806,6 +8012,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-06.R1 · «اهتمام مستقبلي» shows the note box and keeps the lead reachable with no batch",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7816,9 +8029,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7861,6 +8074,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-07.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-07.R1 · «ريسيل» offers the new-unit button and opens the unit form with the lead attached",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7871,9 +8091,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7916,6 +8136,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-08.R1 · «رقم غلط» shows the note box only",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7926,9 +8153,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7971,6 +8198,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-09.R2 · «بروكر» is offered in the picker and its chip shows on the row",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -7981,9 +8215,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8026,6 +8260,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-09.R3 · saving «بروكر» blocks the number and returns the lead to the general pool",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8036,9 +8277,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8081,6 +8322,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-10.R1 · a save the server refuses writes nothing",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8153,9 +8401,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8198,6 +8446,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-pay-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-11.R1 · the down-payment picker belongs to تقسيط, and its detail box to «أخرى»",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8208,9 +8463,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8253,6 +8508,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-11.R2 · the band, the payment and the down payment come back on the lead",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8263,9 +8525,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8308,6 +8570,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=cil-yes]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-12.R1 · the CIL answer is recorded per lead and comes back after a reload",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8318,9 +8587,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8363,6 +8632,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-12.R3 · a yes answer offers the prefilled mail, the photo control and the sent button",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8373,9 +8649,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8418,6 +8694,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=cil-mail], [data-testid=cil-photo], [data-testid=cil-sent]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-12.R4 · «CIL اتبعت» marks the row chip",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8428,9 +8711,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8473,6 +8756,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=hist]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-13.R1 · the call history is newest first and leaves out a voided attempt",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8669,9 +8959,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8714,6 +9004,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-14.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-14.R2 · a blocked lead is not in the pool a pull reads",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8724,9 +9021,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8769,6 +9066,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=call-]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-15.R1 · the call button carries the lead\\'s +20 number",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8779,9 +9083,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8824,6 +9128,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-15.R4 · pressing اتصال or واتساب writes nothing",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8834,9 +9145,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8879,6 +9190,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=call-], [data-testid=wa-], #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-15.R5 · the attempt carries the channel of the last button pressed",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -8889,9 +9207,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8934,6 +9252,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=wa-]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-16.R1 · WhatsApp opens wa.me for the lead\\'s number in a new tab",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9061,9 +9386,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9106,6 +9431,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=rp-dev]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-18.R3 · a developer roleplay is saved per lead and reads back under its author",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9116,9 +9448,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9161,6 +9493,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=rp-dev]",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-18.R4 · a shared roleplay is seen by the agent it was shared with",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9343,9 +9682,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9388,6 +9727,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-, #save-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-20.R1 · «رقم غلط» blocks the number so it is never handed out again",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9398,9 +9744,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9443,6 +9789,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #f-status-",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-21.R1 · each result produces the state the final-states table names",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -15718,9 +16071,9 @@
       "area": "O-OPS",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -15763,6 +16116,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=set-office]",
           "source": "generated"
+        },
+        {
+          "file": "req/p2-viewport-and-ledger.spec.ts",
+          "name": "O-OPS-03.R1-a · 0110 and 0114 are recorded and 0076 and 0079 are not",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -15938,9 +16298,9 @@
       "area": "O-PERF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
@@ -15986,9 +16346,9 @@
         },
         {
           "file": "req/stress.spec.ts",
-          "name": "O-PERF-01.R1 · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G",
+          "name": "O-PERF-01.R1 · the four numbers, on the profile the requirement names",
           "kind": null,
-          "skip": "marked fixme: not written",
+          "skip": null,
           "source": "written"
         }
       ]
@@ -18317,9 +18677,9 @@
       "area": "O-DND",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-dnd.spec.ts",
@@ -18362,6 +18722,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DND-01.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/p16-dnd-and-empty-pull.spec.ts",
+          "name": "O-DND-01.R2-a · a seller cannot delete the suppression row their own block created",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -33203,6 +33570,36 @@
       "skip": null
     },
     {
+      "file": "req/p13-batch-close-atomic.spec.ts",
+      "name": "S-PIPE-03.R3 · a refused close leaves the batch open with every lead still in it",
+      "requirement": "S-PIPE-03.R3",
+      "skip": null
+    },
+    {
+      "file": "req/p14-phone-panel.spec.ts",
+      "name": "A-UI-04.R1-a · a follow-up lead opens with المتابعة and سجّل on the first screen",
+      "requirement": "A-UI-04.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p15-pool-cooling.spec.ts",
+      "name": "S-PIPE-18.R5 · a returned lead is not pulled again before its cooling ends",
+      "requirement": "S-PIPE-18.R5",
+      "skip": null
+    },
+    {
+      "file": "req/p16-dnd-and-empty-pull.spec.ts",
+      "name": "O-DND-01.R2-a · a seller cannot delete the suppression row their own block created",
+      "requirement": "O-DND-01.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p16-dnd-and-empty-pull.spec.ts",
+      "name": "S-PIPE-01.R2-a · a pull that finds nothing opens no batch and says so",
+      "requirement": "S-PIPE-01.R2",
+      "skip": null
+    },
+    {
       "file": "req/p2-pool-batch.spec.ts",
       "name": "S-PIPE-05.R1-a · a blocked lead carries the DND chip with its reason in the row",
       "requirement": "S-PIPE-05.R1",
@@ -33230,6 +33627,18 @@
       "file": "req/p2-pool-batch.spec.ts",
       "name": "S-PIPE-02.R2 · السحبة اللي ليدزها اتحركوا مش «فاضية»، والرقم بيعد ليدز السحبة مش اللي مستني",
       "requirement": "S-PIPE-02.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p2-viewport-and-ledger.spec.ts",
+      "name": "A-UI-04.R1-a · the when box and the save sit inside 390x844 · ",
+      "requirement": "A-UI-04.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p2-viewport-and-ledger.spec.ts",
+      "name": "O-OPS-03.R1-a · 0110 and 0114 are recorded and 0076 and 0079 are not",
+      "requirement": "O-OPS-03.R1",
       "skip": null
     },
     {
@@ -33420,9 +33829,279 @@
     },
     {
       "file": "req/stress.spec.ts",
-      "name": "O-PERF-01.R1 · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G",
+      "name": "O-PERF-01.R1 · the four numbers, on the profile the requirement names",
       "requirement": "O-PERF-01.R1",
-      "skip": "marked fixme: not written"
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-02.R1 · «جديد» shows the note box alone",
+      "requirement": "S-LEAD-02.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-03.R2 · «مش مهتم» shows the note box only",
+      "requirement": "S-LEAD-03.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-03.R3 · saving «مش مهتم» blocks the number with the result as its reason",
+      "requirement": "S-LEAD-03.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-04.R1 · a follow-up shows the budget, payment, type, area, CIL, note and next call",
+      "requirement": "S-LEAD-04.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-05.R5 · the meeting row is created by the same save as the result",
+      "requirement": "S-LEAD-05.R5",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-05.R2 · a held meeting keeps its details box and unlocks its fields",
+      "requirement": "S-LEAD-05.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-05.R3 · a new meeting time updates the one meeting instead of making a second",
+      "requirement": "S-LEAD-05.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-06.R1 · «اهتمام مستقبلي» shows the note box and keeps the lead reachable with no batch",
+      "requirement": "S-LEAD-06.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-07.R1 · «ريسيل» offers the new-unit button and opens the unit form with the lead attached",
+      "requirement": "S-LEAD-07.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-08.R1 · «رقم غلط» shows the note box only",
+      "requirement": "S-LEAD-08.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-09.R2 · «بروكر» is offered in the picker and its chip shows on the row",
+      "requirement": "S-LEAD-09.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-09.R3 · saving «بروكر» blocks the number and returns the lead to the general pool",
+      "requirement": "S-LEAD-09.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-10.R1 · a save the server refuses writes nothing",
+      "requirement": "S-LEAD-10.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-11.R1 · the down-payment picker belongs to تقسيط, and its detail box to «أخرى»",
+      "requirement": "S-LEAD-11.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-11.R2 · the band, the payment and the down payment come back on the lead",
+      "requirement": "S-LEAD-11.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-12.R1 · the CIL answer is recorded per lead and comes back after a reload",
+      "requirement": "S-LEAD-12.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-12.R3 · a yes answer offers the prefilled mail, the photo control and the sent button",
+      "requirement": "S-LEAD-12.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-12.R4 · «CIL اتبعت» marks the row chip",
+      "requirement": "S-LEAD-12.R4",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-13.R1 · the call history is newest first and leaves out a voided attempt",
+      "requirement": "S-LEAD-13.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-14.R2 · a blocked lead is not in the pool a pull reads",
+      "requirement": "S-LEAD-14.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-15.R1 · the call button carries the lead\\'s +20 number",
+      "requirement": "S-LEAD-15.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-15.R4 · pressing اتصال or واتساب writes nothing",
+      "requirement": "S-LEAD-15.R4",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-15.R5 · the attempt carries the channel of the last button pressed",
+      "requirement": "S-LEAD-15.R5",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-16.R1 · WhatsApp opens wa.me for the lead\\'s number in a new tab",
+      "requirement": "S-LEAD-16.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-18.R3 · a developer roleplay is saved per lead and reads back under its author",
+      "requirement": "S-LEAD-18.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-18.R4 · a shared roleplay is seen by the agent it was shared with",
+      "requirement": "S-LEAD-18.R4",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-20.R1 · «رقم غلط» blocks the number so it is never handed out again",
+      "requirement": "S-LEAD-20.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-21.R1 · each result produces the state the final-states table names",
+      "requirement": "S-LEAD-21.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-05.R2 · the CIL chip sits unmarked before the CIL is sent and marked after",
+      "requirement": "S-PIPE-05.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-06.R2 · a second «مردش» in the same batch is refused and writes nothing",
+      "requirement": "S-PIPE-06.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-06.R3 · the undo belongs to the seller whose attempt it is",
+      "requirement": "S-PIPE-06.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-10.R2 · a note on a future-interest lead is still there when the tab is reopened",
+      "requirement": "S-PIPE-10.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-14.R5 · the add-client popup takes a result in the same action (measures a gap)",
+      "requirement": "S-PIPE-14.R5",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-14.R6 · the source is a field the user fills, and an empty one is accepted (measures a gap)",
+      "requirement": "S-PIPE-14.R6",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-15.R6 · any result outside the three that keep a lead releases it at the save",
+      "requirement": "S-PIPE-15.R6",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-15.R3 · a released lead comes back at «جديد» for the next holder",
+      "requirement": "S-PIPE-15.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-16.R6 · a batch already open keeps the size it opened with",
+      "requirement": "S-PIPE-16.R6",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-16.R7 · the change is in the settings log with who made it and when",
+      "requirement": "S-PIPE-16.R7",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-18.R5 · a no-answer sets the cooling clock that keeps the lead out of pulls",
+      "requirement": "S-PIPE-18.R5",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-19.R2 · the pull count shows on the row and agrees with the table",
+      "requirement": "S-PIPE-19.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-22.R4 · the private-pool clock starts when the lead enters the pool and restarts on activity",
+      "requirement": "S-PIPE-22.R4",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-22.R6 · the period resolves to 14 days and follows the setting",
+      "requirement": "S-PIPE-22.R6",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-22.R7 · the lead that leaves is one row, its history names the seller it left, its source is untouched",
+      "requirement": "S-PIPE-22.R7",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-22.R9 · a lead the seller adds himself enters his own list with the follow-up result",
+      "requirement": "S-PIPE-22.R9",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-22.R10 · the source is whatever was typed, and an empty one is accepted",
+      "requirement": "S-PIPE-22.R10",
+      "skip": null
     },
     {
       "file": "tests/00-smoke.spec.ts",

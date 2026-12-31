@@ -533,8 +533,12 @@ const ROWS = [
    "[data-testid=row-chip-dnd]"
   ],
   "call": "`drawList()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-dnd]",
+  "rb": {
+   "table": "leads",
+   "column": "is_dnc",
+   "raw": "`leads.is_dnc` and `leads.dnc_reason` match the chip"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -545,7 +549,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-dnd]",
+  "skip": "the hook names no boundary value for S-PIPE-05.R1",
   "setup": null
  },
  {
@@ -556,7 +560,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-dnd]",
+  "skip": "the hook names no refusal path for S-PIPE-05.R1",
   "setup": null
  },
  {
@@ -566,8 +570,12 @@ const ROWS = [
    "[data-testid=row-chip-dnd]"
   ],
   "call": "`drawList()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-dnd]",
+  "rb": {
+   "table": "leads",
+   "column": "is_dnc",
+   "raw": "`leads.is_dnc` and `leads.dnc_reason` match the chip"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -578,7 +586,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-dnd]",
+  "skip": "the hook names no second role for S-PIPE-05.R1",
   "setup": null
  },
  {
@@ -589,7 +597,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-dnd]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-05.R1",
   "setup": null
  },
  {
@@ -599,8 +607,12 @@ const ROWS = [
    "[data-testid=row-chip-cil]"
   ],
   "call": "`drawList()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-cil]",
+  "rb": {
+   "table": "lead_cil",
+   "column": "sent_at",
+   "raw": "chip state follows `lead_cil.sent_at` null or set"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -611,7 +623,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-cil]",
+  "skip": "the hook names no boundary value for S-PIPE-05.R2",
   "setup": null
  },
  {
@@ -622,7 +634,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-cil]",
+  "skip": "the hook names no refusal path for S-PIPE-05.R2",
   "setup": null
  },
  {
@@ -632,8 +644,12 @@ const ROWS = [
    "[data-testid=row-chip-cil]"
   ],
   "call": "`drawList()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-cil]",
+  "rb": {
+   "table": "lead_cil",
+   "column": "sent_at",
+   "raw": "chip state follows `lead_cil.sent_at` null or set"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -644,7 +660,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-cil]",
+  "skip": "the hook names no second role for S-PIPE-05.R2",
   "setup": null
  },
  {
@@ -655,7 +671,7 @@ const ROWS = [
   ],
   "call": "`drawList()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=row-chip-cil]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-05.R2",
   "setup": null
  },
  {

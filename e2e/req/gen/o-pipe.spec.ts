@@ -352,66 +352,74 @@ const ROWS = [
   "code": "O-PIPE-05.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=camp-assign]"
+   "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-assign]",
+  "rb": {
+   "table": "labels",
+   "column": "auto",
+   "raw": "owner set inside the team; the campaign's `labels.auto`, `dist_mode` and `routing` unchanged"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-05.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=camp-assign]"
+   "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-assign]",
+  "skip": "the hook names no boundary value for O-PIPE-05.R3",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=camp-assign]"
+   "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-assign]",
+  "skip": "the hook names no refusal path for O-PIPE-05.R3",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=camp-assign]"
+   "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-assign]",
+  "rb": {
+   "table": "labels",
+   "column": "auto",
+   "raw": "owner set inside the team; the campaign's `labels.auto`, `dist_mode` and `routing` unchanged"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-05.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=camp-assign]"
+   "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-assign]",
+  "skip": "the hook names no second role for O-PIPE-05.R3",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=camp-assign]"
+   "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-assign]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R3",
   "setup": null
  },
  {
@@ -484,66 +492,66 @@ const ROWS = [
   "code": "O-PIPE-07.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=mp-lead-row]"
+   "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-lead-row]",
+  "skip": "named query not in the hook layer: team_leads",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=mp-lead-row]"
+   "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-lead-row]",
+  "skip": "the hook names no boundary value for O-PIPE-07.R1",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=mp-lead-row]"
+   "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-lead-row]",
+  "skip": "the hook names no refusal path for O-PIPE-07.R1",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=mp-lead-row]"
+   "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-lead-row]",
+  "skip": "named query not in the hook layer: team_leads",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=mp-lead-row]"
+   "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-lead-row]",
+  "skip": "the hook names no second role for O-PIPE-07.R1",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=mp-lead-row]"
+   "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-lead-row]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R1",
   "setup": null
  },
  {

@@ -516,66 +516,66 @@ const ROWS = [
   "code": "O-ATT-01.R4",
   "kind": "happy",
   "hook": [
-   ".att-table tbody tr"
+   "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: .att-table tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "boundary",
   "hook": [
-   ".att-table tbody tr"
+   "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: .att-table tbody tr",
+  "skip": "the hook names no boundary value for O-ATT-01.R4",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "refusal",
   "hook": [
-   ".att-table tbody tr"
+   "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: .att-table tbody tr",
+  "skip": "the hook names no refusal path for O-ATT-01.R4",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "read-back",
   "hook": [
-   ".att-table tbody tr"
+   "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: .att-table tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: Moving the start to 10:00 afterwards does not change that day. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "second-role",
   "hook": [
-   ".att-table tbody tr"
+   "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: .att-table tbody tr",
+  "skip": "the hook names no second role for O-ATT-01.R4",
   "setup": null
  },
  {
   "code": "O-ATT-01.R4",
   "kind": "idempotence",
   "hook": [
-   ".att-table tbody tr"
+   "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
   "rb": null,
-  "skip": "hook not in the build: .att-table tbody tr",
+  "skip": "the hook does not say what a second identical action should leave behind for O-ATT-01.R4",
   "setup": null
  }
 ] as any[];

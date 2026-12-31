@@ -4968,7 +4968,23 @@ async function openLeadPanelForBoss(leadId) {
   host.hidden = false;
   const bar = document.createElement('div');
   bar.className = 'lead-modal-bar';
-  bar.innerHTML = `<button class="ghost small" type="button" id="lead-modal-close">${esc(tr('رجوع'))}</button>`;
+  /* O-OPS-04.R3: a request to delete a customer's data is not a user account delete: this
+     masks the name and the phone, keeps the lead, its attempts and its meetings, and puts the
+     number in the permanent suppression list. It is its own control and its own call. */
+  const canAnon = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
+  bar.innerHTML = `<button class="ghost small" type="button" id="lead-modal-close">${esc(tr('رجوع'))}</button>`
+    + (canAnon ? ` <button class="ghost small" type="button" id="lead-anon" data-testid="data-delete">${esc(tr('امسح بيانات العميل'))}</button>` : '');
+  const anonBtn = bar.querySelector('#lead-anon');
+  if (anonBtn) anonBtn.addEventListener('click', async () => {
+    if (!confirm('هيمسح اسم العميل وتليفونه، ويسيب الليد ومحاولاته وميتنجاته، والرقم يتعمله حظر دائم. نكمل؟')) return;
+    anonBtn.disabled = true;
+    const { error: aerr } = await sb.rpc('crm_anonymize_lead', { p_lead_id: leadId });
+    anonBtn.disabled = false;
+    if (aerr) return toast(aerr.message, true);
+    toast('اتمسحت بيانات العميل والرقم اتحظر');
+    try { host.hidden = true; host.innerHTML = ''; } catch (_) {}
+    try { loadDataRows(); } catch (_) {}
+  });
   const body = document.createElement('div');
   body.className = 'lead-modal-body';
   host.appendChild(bar);
@@ -7492,6 +7508,24 @@ async function drawBackup(holder) {
       <p class="muted" id="ops-backup-out" data-testid="ops-dump" hidden></p>
       <p class="note-line">${esc(backupCoverNote())}</p>
     </div>
+    <div class="card" data-testid="ops-buckets">
+      <h2>صور الوحدات</h2>
+      <p class="muted">النسخة بتشيل بيانات الصور بس، مش الصور نفسها. من هنا بتصدّر قايمة الصور اللي في البكتين اللي الصور بتتخزن فيهم، وتنزّلها مع النسخة.</p>
+      <div class="actions">
+        <button class="ghost small" type="button" id="ops-bucket-resale" data-testid="ops-bucket-resale">صدّر صور الريسيل</button>
+        <button class="ghost small" type="button" id="ops-bucket-cil" data-testid="ops-bucket-cil">صدّر صور CIL</button>
+      </div>
+      <p class="muted" id="ops-bucket-out" hidden></p>
+    </div>
+    <div class="card" data-testid="ops-purge">
+      <h2>الاحتفاظ والمسح</h2>
+      <p class="muted">بيمسح اللي عدّى المدة اللي في جدول سياسة الاحتفاظ: الليد وكل اللي تحته، والسجلات اللي ليها مدة لوحدها. الأول بيعدّ من غير ما يمسح، وبعدها بتأكد.</p>
+      <div class="actions">
+        <button class="ghost small" type="button" id="ops-purge-count" data-testid="ops-purge-count">عدّ اللي عدّى</button>
+        <button class="primary small" type="button" id="ops-purge-go" data-testid="ops-purge-go">امسح اللي عدّى</button>
+      </div>
+      <div id="ops-purge-out"></div>
+    </div>
     <div class="card">
       <h2>اختبار استرجاع</h2>
       <p class="muted">اختار ملف نسخة، ونقراه ونتحقق من شكله ونقولك هيرجّع إيه بالظبط — من غير ما نكتب أي حاجة في قاعدة البيانات.</p>
@@ -7573,6 +7607,81 @@ async function drawBackup(holder) {
     } catch (e) {
       toast((e && e.message) || 'مش عارف أعمل نسخة', true);
     } finally { bb.disabled = false; }
+  });
+
+  /* O-OPS-01.R4: the database dump carries the photos' metadata only, so the two buckets are
+     exported beside it. One manifest per bucket: every object with its size and its time,
+     folder by folder, downloaded as JSON next to the dump. */
+  const exportBucket = async (bucket, btn) => {
+    const out = $('ops-bucket-out');
+    if (!out || !btn) return;
+    btn.disabled = true;
+    try {
+      const files = [];
+      const walk = async (prefix, depth) => {
+        let page = 0;
+        for (;;) {
+          const { data, error } = await sb.storage.from(bucket).list(prefix, { limit: 1000, offset: page * 1000 });
+          if (error) throw error;
+          const got = data || [];
+          for (const f of got) {
+            const path = prefix ? prefix + '/' + f.name : f.name;
+            /* a folder comes back without metadata; its files are one level down */
+            if (!f.metadata && depth < 3) { await walk(path, depth + 1); continue; }
+            files.push({ path, size: (f.metadata && f.metadata.size) || null, updated_at: f.updated_at || null });
+          }
+          if (got.length < 1000) break;
+          page += 1;
+          if (page > 20) break;
+        }
+      };
+      await walk('', 0);
+      const payload = { bucket, exported_at: new Date().toISOString(), count: files.length, files };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bucket-' + bucket + '-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} }, 5000);
+      out.hidden = false;
+      out.textContent = 'اتصدّر ' + files.length + ' ملف من «' + bucket + '».';
+    } catch (e) {
+      out.hidden = false;
+      out.textContent = 'مش عارف أقرا البكت «' + bucket + '»: ' + ((e && e.message) || e);
+    }
+    btn.disabled = false;
+  };
+  const br = $('ops-bucket-resale');
+  if (br) br.addEventListener('click', () => exportBucket('resale', br));
+  const bc = $('ops-bucket-cil');
+  if (bc) bc.addEventListener('click', () => exportBucket('cil', bc));
+
+  /* O-OPS-04.R1: the purge is the design's function, and it follows the policy table, not a
+     number typed here. The count runs first and writes nothing; the delete asks before it. */
+  const purgeOut = $('ops-purge-out');
+  const runPurge = async (dry, btn) => {
+    if (!purgeOut || !btn) return;
+    btn.disabled = true;
+    purgeOut.innerHTML = '<p class="muted">' + esc(tr(dry ? 'بيعدّ' : 'بيمسح')) + '…</p>';
+    const { data, error } = await sb.rpc('crm_purge_retention', { p_dry_run: !!dry });
+    btn.disabled = false;
+    if (error) { purgeOut.innerHTML = '<p class="msg err">' + esc(error.message) + '</p>'; return; }
+    const res = data || {};
+    const rows = Object.keys(res).map((k) => {
+      const v = res[k];
+      const n = (v && typeof v === 'object') ? (v.count !== undefined ? v.count : JSON.stringify(v)) : v;
+      return '<tr><td>' + esc(k) + '</td><td dir="ltr" style="text-align:start">' + esc(String(n)) + '</td></tr>';
+    }).join('');
+    purgeOut.innerHTML = rows
+      ? '<div class="dtable-wrap"><table class="dtable"><thead><tr><th>' + esc(tr('الجدول')) + '</th><th>' + esc(tr(dry ? 'هيتمسح' : 'اتمسح')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      : '<p class="muted">' + esc(tr('مفيش حاجة عدّت المدة')) + '</p>';
+  };
+  const pc = $('ops-purge-count');
+  if (pc) pc.addEventListener('click', () => runPurge(true, pc));
+  const pg = $('ops-purge-go');
+  if (pg) pg.addEventListener('click', () => {
+    if (!confirm('يمسح كل اللي عدّى مدة الاحتفاظ؟ مش هينفع نرجّعه.')) return;
+    runPurge(false, pg);
   });
 
   const rb = $('ops-restore-test');

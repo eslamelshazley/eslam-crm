@@ -6234,7 +6234,7 @@ async function drawLongTermAdmin(body) {
                   <td>${canEdit ? `<select data-lt-status="${i}">
                     ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(statusName(s))}</option>`).join('')}
                   </select>` : esc((statuses.find((s) => s.code === (l.state.status_code || '')) || {}).name_ar || '—')}</td>
-                  <td class="dnote"><textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea></td>
+                  <td class="dnote">${canEdit ? `<textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>` : esc(l.future_note || '—')}</td>
                 </tr>`).join('')}
             </tbody>
           </table>

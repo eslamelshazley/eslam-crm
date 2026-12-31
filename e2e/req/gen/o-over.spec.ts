@@ -551,10 +551,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": {
-   "dom": {
-    "selector": "[data-testid=ov-pool-age]",
-    "expect": "visible"
-   }
+   "fn": "test_scalar",
+   "args": [
+    "pool_age"
+   ]
   },
   "roles": [
    "H",
@@ -568,7 +568,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the head of sales reads the same waiting times"
+  "value": "the head of sales reads the same waiting time and the same never-pulled and never-called counts"
  },
  {
   "code": "O-OVER-01.R4",
@@ -617,10 +617,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_overdue_callback",
   "finding": null
  },
  {
@@ -642,10 +642,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_overdue_callback",
   "finding": null,
   "value": "an empty case says it is empty rather than disappearing from the five"
  },
@@ -665,10 +665,10 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OVER-03.R1",
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_overdue_callback",
   "finding": null
  },
  {
@@ -693,10 +693,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_overdue_callback",
   "finding": null
  },
  {
@@ -707,10 +707,10 @@ const ROWS = [
   ],
   "call": "`drawOverview()`",
   "rb": {
-   "dom": {
-    "selector": "[data-testid=exc-row]",
-    "expect": "visible"
-   }
+   "fn": "test_scalar",
+   "args": [
+    "exceptions"
+   ]
   },
   "roles": [
    "T",
@@ -720,12 +720,12 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_overdue_callback",
   "finding": null,
-  "value": "the team lead reads the same five cases for their team"
+  "value": "the head of sales reads the same five exception cases and their counts"
  },
  {
   "code": "O-OVER-03.R1",
@@ -746,10 +746,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_overdue_callback",
   "finding": null,
   "value": "reading twice returns the same counts and writes nothing"
  }

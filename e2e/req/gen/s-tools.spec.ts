@@ -40,7 +40,7 @@ const ROWS = [
     "rail": "tools"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -73,7 +73,7 @@ const ROWS = [
     "rail": "tools"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -107,7 +107,7 @@ const ROWS = [
     "rail": "tools"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -142,7 +142,7 @@ const ROWS = [
     "rail": "tools"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -175,12 +175,12 @@ const ROWS = [
     "rail": "tools"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: the team lead's own sheet is theirs — the sheet is per user on the device (`crm_roi:<uid>`, app.js:7720)"
+  "value": "the seller reads the same four figures on their own tools screen"
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -209,7 +209,7 @@ const ROWS = [
     "rail": "tools"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

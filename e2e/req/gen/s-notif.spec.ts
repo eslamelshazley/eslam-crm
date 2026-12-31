@@ -595,11 +595,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "O",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null
  },
@@ -611,10 +614,11 @@ const ROWS = [
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": {
-   "fn": "test_scalar",
-   "args": [
-    "notif_events"
-   ]
+   "dom": {
+    "selector": "[data-testid=notif-row]",
+    "expect": "count",
+    "value": "8"
+   }
   },
   "roles": [
    "S",
@@ -627,14 +631,17 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "O",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
-  "value": "8 seller events — `SELLER_EVENTS` (app.js:11621) and `MANAGER_EVENTS` (11622); the switches equal `test_scalar('notif_events',{role})`"
+  "value": "the seller's list holds eight rows, one per seller event (lead_new, lead_moved, meeting_soon, request_waiting, request_reply, reminder_due, broadcast, label_change)"
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -644,10 +651,10 @@ const ROWS = [
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": {
-   "fn": "test_scalar",
-   "args": [
-    "notif_events"
-   ]
+   "dom": {
+    "selector": "[data-nev-row=batch_open]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "S",
@@ -660,14 +667,17 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "O",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
-  "value": "no refusal: the list is a read per role, and an event the role cannot receive is not offered"
+  "value": "no row for an event the seller cannot receive: batch_open is not in the seller's list"
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -694,11 +704,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "O",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null
  },
@@ -726,11 +739,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "O",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "O: the owner's list is the manager set plus the owner-only events, never fewer than the head of sales' — `MANAGER_EVENTS` plus additions (app.js:11622)"
@@ -759,11 +775,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "O",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "a second render leaves one switch per event — no duplicate row for the same event"
@@ -977,11 +996,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null
  },
@@ -1009,11 +1031,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "each event carries who receives it, its priority and whether it needs an action — `test_scalar('notif_meta',{event})`; the priority list is app.js:11643"
@@ -1042,11 +1067,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "no refusal: the metadata is a read"
@@ -1076,11 +1104,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null
  },
@@ -1108,11 +1139,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "T: the team lead reads the same metadata for their own list"
@@ -1141,11 +1175,14 @@ const ROWS = [
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "a second render leaves one metadata block per event"

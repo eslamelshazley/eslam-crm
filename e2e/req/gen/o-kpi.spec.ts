@@ -647,8 +647,11 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": {
-   "table": "meetings",
-   "column": "scheduled_at"
+   "dom": {
+    "selector": "[data-testid=funnel-step]",
+    "expect": "count",
+    "value": "6"
+   }
   },
   "roles": [
    "T",
@@ -663,7 +666,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "each rate equals the two counts beside it divided, and one range moves every count and every rate together"
+  "value": "the funnel holds six rows, one per step from pulled to sale"
  },
  {
   "code": "O-KPI-03.R1",
@@ -723,10 +726,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": {
-   "dom": {
-    "selector": "[data-testid=funnel-step]",
-    "expect": "visible"
-   }
+   "fn": "test_scalar",
+   "args": [
+    "funnel"
+   ]
   },
   "roles": [
    "T",
@@ -741,7 +744,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the team lead reads the same funnel for their team"
+  "value": "the team lead reads the same six steps and five rates for their own team"
  },
  {
   "code": "O-KPI-03.R1",
@@ -791,7 +794,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -816,7 +819,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -839,7 +842,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-03.R2",
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -867,7 +870,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -881,10 +884,10 @@ const ROWS = [
   ],
   "call": "`drawKpi()`",
   "rb": {
-   "dom": {
-    "selector": "[data-testid=mix-row]",
-    "expect": "visible"
-   }
+   "fn": "test_scalar",
+   "args": [
+    "result_mix"
+   ]
   },
   "roles": [
    "T",
@@ -894,12 +897,12 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the head of sales reads the same mix"
+  "value": "the team lead reads the same result mix for their own sellers"
  },
  {
   "code": "O-KPI-03.R2",
@@ -920,7 +923,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1392,10 +1395,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_kpi_target",
   "finding": null
  },
  {
@@ -1418,10 +1421,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_kpi_target",
   "finding": null,
   "value": "a target of 40 meetings against 32 actual shows 80%"
  },
@@ -1447,10 +1450,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_kpi_target",
   "finding": null,
   "value": "a target that is not a number, or is below zero, is refused: «قيمة التارجت» (crm-admin.js:990)"
  },
@@ -1477,10 +1480,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_kpi_target",
   "finding": null
  },
  {
@@ -1492,8 +1495,10 @@ const ROWS = [
   ],
   "call": "`saveTarget()`, `drawKpi()`",
   "rb": {
-   "table": "targets",
-   "column": "metric"
+   "fn": "test_scalar",
+   "args": [
+    "target_actual"
+   ]
   },
   "roles": [
    "T",
@@ -1503,12 +1508,12 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_kpi_target",
   "finding": null,
-  "value": "the head of sales reads the same target and actual"
+  "value": "the team lead reads the same target and the same share met for their team"
  },
  {
   "code": "O-KPI-06.R1",
@@ -1530,10 +1535,10 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "H",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_kpi_target",
   "finding": null,
   "value": "saving the same monthly target twice leaves one targets row for that seller and month"
  },

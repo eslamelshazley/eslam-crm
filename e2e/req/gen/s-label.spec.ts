@@ -222,7 +222,7 @@ const ROWS = [
     "rail": "labels"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -253,7 +253,7 @@ const ROWS = [
     "rail": "labels"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -285,7 +285,7 @@ const ROWS = [
     "rail": "labels"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -318,7 +318,7 @@ const ROWS = [
     "rail": "labels"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -349,12 +349,12 @@ const ROWS = [
     "rail": "labels"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: the team lead reads the same count — the labels screen is theirs (TL_TABS, app.js:826)"
+  "value": "the team lead reads the same count on each label row"
  },
  {
   "code": "S-LABEL-01.R2",
@@ -381,7 +381,7 @@ const ROWS = [
     "rail": "labels"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

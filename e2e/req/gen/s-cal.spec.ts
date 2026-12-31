@@ -160,7 +160,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: the team lead's calendar draws the same month over team scope — `drawCalendar('seller')`"
+  "value": "the team lead's month grid dots the same Cairo days for their own team"
  },
  {
   "code": "S-CAL-01.R1",
@@ -382,7 +382,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -410,7 +414,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -439,7 +447,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -463,7 +475,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -491,7 +507,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -515,7 +535,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the selected day is the same before and after; `data-view` is week",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -688,7 +712,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   },
+   {
+    "click": "[data-testid=cal-next]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -717,7 +748,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   },
+   {
+    "click": "[data-testid=cal-next]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -747,7 +785,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   },
+   {
+    "click": "[data-testid=cal-next]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -772,7 +817,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   },
+   {
+    "click": "[data-testid=cal-next]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -801,7 +853,14 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   },
+   {
+    "click": "[data-testid=cal-next]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
@@ -826,7 +885,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: one month or one week per press; `data-view` unchanged",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   },
+   {
+    "click": "[data-testid=cal-next]"
+   }
+  ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,

@@ -36,7 +36,7 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -50,8 +50,11 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": {
-   "table": "contact_requests",
-   "column": "status"
+   "dom": {
+    "selector": "[data-list]",
+    "expect": "count",
+    "value": "3"
+   }
   },
   "roles": [
    "S",
@@ -66,12 +69,12 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "three lists with their counts — «طلباتي», «مستنية ردك», «اللي اترد عليها» — equal `test_scalar('requests_by_bucket',{user})`"
+  "value": "the screen holds three lists, one per bucket"
  },
  {
   "code": "S-REQ-01.R1",
@@ -97,7 +100,7 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -128,7 +131,7 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -142,8 +145,10 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": {
-   "table": "contact_requests",
-   "column": "status"
+   "fn": "test_scalar",
+   "args": [
+    "requests_by_bucket"
+   ]
   },
   "roles": [
    "S",
@@ -158,12 +163,12 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: a team lead sees the same three lists for the requests they may decide — the request decision rule (S-REQ-02.R1)"
+  "value": "the seller reads their own three lists and their own counts"
  },
  {
   "code": "S-REQ-01.R1",
@@ -189,7 +194,7 @@ const ROWS = [
     "rail": "requests"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

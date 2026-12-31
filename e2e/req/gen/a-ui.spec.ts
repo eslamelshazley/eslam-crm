@@ -36,16 +36,18 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "rail": "leads"
-   },
-   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "lead_private_pool"
+   }
+  },
   "finding": null
  },
  {
@@ -71,16 +73,18 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "rail": "leads"
-   },
-   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "lead_private_pool"
+   }
+  },
   "finding": null,
   "value": "every field of the panel sits in exactly one titled box; no field appears in two"
  },
@@ -107,16 +111,18 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "rail": "leads"
-   },
-   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "lead_private_pool"
+   }
+  },
   "finding": null,
   "value": "no field sits outside a box except the lead's name, its chips and «سجّل»"
  },
@@ -144,16 +150,18 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "rail": "leads"
-   },
-   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "lead_private_pool"
+   }
+  },
   "finding": null
  },
  {
@@ -180,16 +188,18 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "rail": "leads"
-   },
-   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "lead_private_pool"
+   }
+  },
   "finding": null,
   "value": "a team lead's lead view carries the same one-box-per-group panel"
  },
@@ -217,16 +227,18 @@ const ROWS = [
   "setup": null,
   "steps": [
    {
-    "rail": "leads"
-   },
-   {
     "click": ".lname[data-open]"
    }
   ],
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
-  "seed": null,
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "lead_private_pool"
+   }
+  },
   "finding": null,
   "value": "a redraw does not add a second copy of a box: one panel open"
  },

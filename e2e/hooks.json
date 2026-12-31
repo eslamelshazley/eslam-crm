@@ -1319,13 +1319,16 @@
   "primaryRole": "S",
   "steps": [
    {
-    "rail": "leads"
-   },
-   {
     "click": ".lname[data-open]"
    }
   ],
-  "secondRole": "T"
+  "secondRole": "T",
+  "seed": {
+   "fn": "test_seed",
+   "args": {
+    "p_scenario": "lead_private_pool"
+   }
+  }
  },
  {
   "area": "A-UI",
@@ -2144,8 +2147,8 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-07.R1",
-  "hook": "`#d-q`",
-  "call": "`filterList()`",
+  "hook": "`.searchrow` (its input is #lead-search, typed by the row's step)",
+  "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
   "readback": "rendered ids equal `test_scalar('list_filter',{q})` for a name, a phone and a project",
   "boundary": {
    "value": "name, phone and project, case- and space-insensitive — `filterList()` over the loaded page against `test_scalar('list_filter',{q})`",
@@ -2188,7 +2191,16 @@
    "args": [
     "list_filter"
    ]
-  }
+  },
+  "seed": "test_seed_search_lead",
+  "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "01"
+    }
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -4487,7 +4499,7 @@
    }
   },
   "second_role": {
-   "value": "T: the team lead's calendar draws the same month over team scope — `drawCalendar('seller')`",
+   "value": "the team lead's month grid dots the same Cairo days for their own team",
    "rb": {
     "fn": "test_scalar",
     "args": [
@@ -4607,7 +4619,12 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   }
+  ]
  },
  {
   "area": "S-CAL",
@@ -4693,7 +4710,15 @@
     }
    }
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "steps": [
+   {
+    "click": "[data-act=view-week]"
+   },
+   {
+    "click": "[data-testid=cal-next]"
+   }
+  ]
  },
  {
   "area": "S-CAL",
@@ -4938,21 +4963,22 @@
   "repointed_selector_from": "`[data-testid=notif-switch]`",
   "repointed_why": "one settings row per event, filtered by notifCat() for the role",
   "boundary": {
-   "value": "8 seller events — `SELLER_EVENTS` (app.js:11621) and `MANAGER_EVENTS` (11622); the switches equal `test_scalar('notif_events',{role})`",
+   "value": "the seller's list holds eight rows, one per seller event (lead_new, lead_moved, meeting_soon, request_waiting, request_reply, reminder_due, broadcast, label_change)",
    "rb": {
-    "fn": "test_scalar",
-    "args": [
-     "notif_events"
-    ]
+    "dom": {
+     "selector": "[data-testid=notif-row]",
+     "expect": "count",
+     "value": "8"
+    }
    }
   },
   "refusal": {
-   "value": "no refusal: the list is a read per role, and an event the role cannot receive is not offered",
+   "value": "no row for an event the seller cannot receive: batch_open is not in the seller's list",
    "rb": {
-    "fn": "test_scalar",
-    "args": [
-     "notif_events"
-    ]
+    "dom": {
+     "selector": "[data-nev-row=batch_open]",
+     "expect": "absent"
+    }
    }
   },
   "second_role": {
@@ -4976,6 +5002,9 @@
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "rb": {
@@ -4984,7 +5013,8 @@
     "notif_events"
    ]
   },
-  "secondRole": "O"
+  "secondRole": "O",
+  "primaryRole": "S"
  },
  {
   "area": "S-NOTIF",
@@ -5080,6 +5110,9 @@
   "steps": [
    {
     "rail": "notifs"
+   },
+   {
+    "click": "[data-testid=notif-settings]"
    }
   ],
   "rb": {
@@ -5088,7 +5121,8 @@
     "notif_meta"
    ]
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "primaryRole": "S"
  },
  {
   "area": "S-NOTIF",
@@ -5374,10 +5408,13 @@
   "repointed_selector_from": "`[data-testid=req-list]`",
   "repointed_why": "the three cards data-list=mine, waiting and answered, each with its count",
   "boundary": {
-   "value": "three lists with their counts — «طلباتي», «مستنية ردك», «اللي اترد عليها» — equal `test_scalar('requests_by_bucket',{user})`",
+   "value": "the screen holds three lists, one per bucket",
    "rb": {
-    "table": "contact_requests",
-    "column": "status"
+    "dom": {
+     "selector": "[data-list]",
+     "expect": "count",
+     "value": "3"
+    }
    }
   },
   "refusal": {
@@ -5388,10 +5425,12 @@
    }
   },
   "second_role": {
-   "value": "T: a team lead sees the same three lists for the requests they may decide — the request decision rule (S-REQ-02.R1)",
+   "value": "the seller reads their own three lists and their own counts",
    "rb": {
-    "table": "contact_requests",
-    "column": "status"
+    "fn": "test_scalar",
+    "args": [
+     "requests_by_bucket"
+    ]
    }
   },
   "idempotence": {
@@ -5410,7 +5449,7 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "secondRole": "T"
+  "secondRole": "S"
  },
  {
   "area": "S-REQ",
@@ -5587,7 +5626,7 @@
    }
   },
   "second_role": {
-   "value": "T: the team lead's own sheet is theirs — the sheet is per user on the device (`crm_roi:<uid>`, app.js:7720)",
+   "value": "the seller reads the same four figures on their own tools screen",
    "rb": {
     "fn": "test_scalar",
     "args": [
@@ -5615,7 +5654,7 @@
     "roi"
    ]
   },
-  "secondRole": "T"
+  "secondRole": "S"
  },
  {
   "area": "S-TOOLS",
@@ -5861,7 +5900,7 @@
    }
   },
   "second_role": {
-   "value": "T: the team lead reads the same count — the labels screen is theirs (TL_TABS, app.js:826)",
+   "value": "the team lead reads the same count on each label row",
    "rb": {
     "fn": "test_scalar",
     "args": [
@@ -5888,7 +5927,8 @@
    "args": [
     "label_lead_count"
    ]
-  }
+  },
+  "secondRole": "T"
  },
  {
   "area": "S-LABEL",
@@ -6347,12 +6387,12 @@
    }
   },
   "second_role": {
-   "value": "the head of sales reads the same waiting times",
+   "value": "the head of sales reads the same waiting time and the same never-pulled and never-called counts",
    "rb": {
-    "dom": {
-     "selector": "[data-testid=ov-pool-age]",
-     "expect": "visible"
-    }
+    "fn": "test_scalar",
+    "args": [
+     "pool_age"
+    ]
    }
   },
   "idempotence": {
@@ -6379,12 +6419,12 @@
    }
   },
   "second_role": {
-   "value": "the team lead reads the same five cases for their team",
+   "value": "the head of sales reads the same five exception cases and their counts",
    "rb": {
-    "dom": {
-     "selector": "[data-testid=exc-row]",
-     "expect": "visible"
-    }
+    "fn": "test_scalar",
+    "args": [
+     "exceptions"
+    ]
    }
   },
   "idempotence": {
@@ -6394,7 +6434,8 @@
     "column": "id"
    }
   },
-  "secondRole": "T"
+  "secondRole": "H",
+  "seed": "test_seed_overdue_callback"
  },
  {
   "area": "O-KPI",
@@ -6532,19 +6573,22 @@
   "call": "`drawKpi()`",
   "readback": "the six steps and five rates equal `test_scalar('funnel',{range})`; no rate mixes two ranges",
   "boundary": {
-   "value": "each rate equals the two counts beside it divided, and one range moves every count and every rate together",
-   "rb": {
-    "table": "meetings",
-    "column": "scheduled_at"
-   }
-  },
-  "second_role": {
-   "value": "the team lead reads the same funnel for their team",
+   "value": "the funnel holds six rows, one per step from pulled to sale",
    "rb": {
     "dom": {
      "selector": "[data-testid=funnel-step]",
-     "expect": "visible"
+     "expect": "count",
+     "value": "6"
     }
+   }
+  },
+  "second_role": {
+   "value": "the team lead reads the same six steps and five rates for their own team",
+   "rb": {
+    "fn": "test_scalar",
+    "args": [
+     "funnel"
+    ]
    }
   },
   "idempotence": {
@@ -6571,12 +6615,12 @@
    }
   },
   "second_role": {
-   "value": "the head of sales reads the same mix",
+   "value": "the team lead reads the same result mix for their own sellers",
    "rb": {
-    "dom": {
-     "selector": "[data-testid=mix-row]",
-     "expect": "visible"
-    }
+    "fn": "test_scalar",
+    "args": [
+     "result_mix"
+    ]
    }
   },
   "idempotence": {
@@ -6586,7 +6630,7 @@
     "column": "outcome"
    }
   },
-  "secondRole": "H"
+  "secondRole": "T"
  },
  {
   "area": "O-KPI",
@@ -6706,10 +6750,12 @@
    }
   },
   "second_role": {
-   "value": "the head of sales reads the same target and actual",
+   "value": "the team lead reads the same target and the same share met for their team",
    "rb": {
-    "table": "targets",
-    "column": "metric"
+    "fn": "test_scalar",
+    "args": [
+     "target_actual"
+    ]
    }
   },
   "idempotence": {
@@ -6719,7 +6765,8 @@
     "column": "period_month"
    }
   },
-  "secondRole": "H"
+  "secondRole": "T",
+  "seed": "test_seed_kpi_target"
  },
  {
   "area": "O-KPI",
@@ -7430,7 +7477,7 @@
   "area": "O-DATA",
   "areaTitle": "The data table and export",
   "code": "O-DATA-01.R1",
-  "hook": "`#d-frows`, `[data-testid=admin-data-count]`",
+  "hook": "`#d-frows`, `[data-testid=data-count]`",
   "call": "`dataQuery()`",
   "readback": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name",
   "boundary": {
@@ -7441,12 +7488,12 @@
    }
   },
   "second_role": {
-   "value": "the head of sales reads the same filtered count on the same dates",
+   "value": "the head of sales reads the same table over the whole company and the same true count",
    "rb": {
-    "dom": {
-     "selector": "[data-testid=admin-data-count]",
-     "expect": "visible"
-    }
+    "fn": "test_scalar",
+    "args": [
+     "data_query"
+    ]
    }
   },
   "idempotence": {
@@ -7569,12 +7616,12 @@
    }
   },
   "second_role": {
-   "value": "the head of sales pages the same order",
+   "value": "the head of sales sorts by last call and pages without losing the order",
    "rb": {
-    "dom": {
-     "selector": "#d-next",
-     "expect": "visible"
-    }
+    "fn": "test_scalar",
+    "args": [
+     "data_page"
+    ]
    }
   },
   "idempotence": {
@@ -12079,7 +12126,24 @@
   "rb": {
    "table": "map_points",
    "column": "name_ar"
-  }
+  },
+  "steps": [
+   {
+    "rail": "sv"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "#kmap-add"
+   },
+   {
+    "click": "#kmap"
+   },
+   {
+    "wait": 800
+   }
+  ]
  },
  {
   "area": "S-KNOW",

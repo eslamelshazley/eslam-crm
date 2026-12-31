@@ -17,7 +17,7 @@ const ROWS = [
   "kind": "happy",
   "hook": [
    "#d-frows",
-   "[data-testid=admin-data-count]"
+   "[data-testid=data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": {
@@ -45,7 +45,7 @@ const ROWS = [
   "kind": "boundary",
   "hook": [
    "#d-frows",
-   "[data-testid=admin-data-count]"
+   "[data-testid=data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": {
@@ -71,7 +71,7 @@ const ROWS = [
   "kind": "refusal",
   "hook": [
    "#d-frows",
-   "[data-testid=admin-data-count]"
+   "[data-testid=data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": null,
@@ -93,7 +93,7 @@ const ROWS = [
   "kind": "read-back",
   "hook": [
    "#d-frows",
-   "[data-testid=admin-data-count]"
+   "[data-testid=data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": {
@@ -121,14 +121,14 @@ const ROWS = [
   "kind": "second-role",
   "hook": [
    "#d-frows",
-   "[data-testid=admin-data-count]"
+   "[data-testid=data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": {
-   "dom": {
-    "selector": "[data-testid=admin-data-count]",
-    "expect": "visible"
-   }
+   "fn": "test_scalar",
+   "args": [
+    "data_query"
+   ]
   },
   "roles": [
    "H",
@@ -142,14 +142,14 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the head of sales reads the same filtered count on the same dates"
+  "value": "the head of sales reads the same table over the whole company and the same true count"
  },
  {
   "code": "O-DATA-01.R1",
   "kind": "idempotence",
   "hook": [
    "#d-frows",
-   "[data-testid=admin-data-count]"
+   "[data-testid=data-count]"
   ],
   "call": "`dataQuery()`",
   "rb": {
@@ -703,10 +703,10 @@ const ROWS = [
   ],
   "call": "`dataQuery({sort,page})`",
   "rb": {
-   "dom": {
-    "selector": "#d-next",
-    "expect": "visible"
-   }
+   "fn": "test_scalar",
+   "args": [
+    "data_page"
+   ]
   },
   "roles": [
    "H",
@@ -720,7 +720,7 @@ const ROWS = [
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "the head of sales pages the same order"
+  "value": "the head of sales sorts by last call and pages without losing the order"
  },
  {
   "code": "O-DATA-03.R1",

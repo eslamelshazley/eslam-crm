@@ -2006,9 +2006,9 @@ const ROWS = [
   "code": "S-PIPE-07.R1",
   "kind": "happy",
   "hook": [
-   "#d-q"
+   ".searchrow"
   ],
-  "call": "`filterList()`",
+  "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
   "rb": {
    "fn": "test_scalar",
    "args": [
@@ -2021,20 +2021,27 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "01"
+    }
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null
  },
  {
   "code": "S-PIPE-07.R1",
   "kind": "boundary",
   "hook": [
-   "#d-q"
+   ".searchrow"
   ],
-  "call": "`filterList()`",
+  "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
   "rb": {
    "fn": "test_scalar",
    "args": [
@@ -2046,11 +2053,18 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "01"
+    }
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "name, phone and project, case- and space-insensitive — `filterList()` over the loaded page against `test_scalar('list_filter',{q})`"
  },
@@ -2058,9 +2072,9 @@ const ROWS = [
   "code": "S-PIPE-07.R1",
   "kind": "refusal",
   "hook": [
-   "#d-q"
+   ".searchrow"
   ],
-  "call": "`filterList()`",
+  "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
   "rb": {
    "fn": "test_scalar",
    "args": [
@@ -2072,11 +2086,18 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "01"
+    }
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "no refusal: a query that matches nothing paints the empty state, not an error card"
  },
@@ -2084,9 +2105,9 @@ const ROWS = [
   "code": "S-PIPE-07.R1",
   "kind": "read-back",
   "hook": [
-   "#d-q"
+   ".searchrow"
   ],
-  "call": "`filterList()`",
+  "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
   "rb": {
    "fn": "test_scalar",
    "args": [
@@ -2099,20 +2120,27 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "01"
+    }
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null
  },
  {
   "code": "S-PIPE-07.R1",
   "kind": "second-role",
   "hook": [
-   "#d-q"
+   ".searchrow"
   ],
-  "call": "`filterList()`",
+  "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
   "rb": {
    "fn": "test_scalar",
    "args": [
@@ -2124,11 +2152,18 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "01"
+    }
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "T: the team lead's list filters the same way — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
@@ -2136,9 +2171,9 @@ const ROWS = [
   "code": "S-PIPE-07.R1",
   "kind": "idempotence",
   "hook": [
-   "#d-q"
+   ".searchrow"
   ],
-  "call": "`filterList()`",
+  "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
   "rb": {
    "fn": "test_scalar",
    "args": [
@@ -2150,11 +2185,18 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#lead-search",
+     "text": "01"
+    }
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "finding": null,
   "value": "a second search with the same text leaves the same rows — the filter is recomputed, ids equal `test_scalar('list_filter')`"
  },

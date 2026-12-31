@@ -592,7 +592,23 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "sv"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "#kmap-add"
+   },
+   {
+    "click": "#kmap"
+   },
+   {
+    "wait": 800
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -617,7 +633,23 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "sv"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "#kmap-add"
+   },
+   {
+    "click": "#kmap"
+   },
+   {
+    "wait": 800
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -643,7 +675,23 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "sv"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "#kmap-add"
+   },
+   {
+    "click": "#kmap"
+   },
+   {
+    "wait": 800
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -669,7 +717,23 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "sv"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "#kmap-add"
+   },
+   {
+    "click": "#kmap"
+   },
+   {
+    "wait": 800
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -694,7 +758,23 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "sv"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "#kmap-add"
+   },
+   {
+    "click": "#kmap"
+   },
+   {
+    "wait": 800
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -720,7 +800,23 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "sv"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "#kmap-add"
+   },
+   {
+    "click": "#kmap"
+   },
+   {
+    "wait": 800
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,

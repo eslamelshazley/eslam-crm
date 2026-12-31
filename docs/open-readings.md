@@ -28,3 +28,17 @@ touches; a case that changes state another case depends on belongs here with its
 - **S-LABEL-03.R4-a** writes a share split on the first label and then restores the label's
   previous mode and percentages in the same case. It writes routing rows, so a run that dies in
   the middle leaves that label split between two sellers.
+
+## Settled
+
+- **S-NOTIF-05.R2 · the reminder window.** Settled 31 December 2026 by the owner. The requirement
+  says a reminder shows from fifteen minutes before an event until sixty minutes after it; the
+  build fires once near the time and skips any event whose time has already passed unless it was
+  snoozed (`checkMeetings`: `mins <= 0 && mode !== 'snooze'` returns). The build is right: a
+  reminder for a meeting that is already over tells him something he knows. So the row now reads
+  "once, near the time, and it does not chase a time that has passed", S-NOTIF-05.R3 keeps the
+  honest half both agree on (a window that passed while the tab was closed produces nothing on
+  reopen), and the sixty-minutes-after half is not a gap to close.
+  The exception is deliberate and is the point of S-NOTIF-05.R4: a snoozed reminder does fire for
+  a past time, because he asked to be reminded again. It looks like a contradiction of the rule
+  above and is not one.

@@ -1287,7 +1287,7 @@
   "code": "S-NOTIF-05.R1",
   "hook": "`#reminder`",
   "call": "`startReminders()` at the event time",
-  "readback": "one pop per event; `localStorage` reminded mark set",
+  "readback": "the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
   "repointed_selector_from": "`[data-testid=reminder-pop]`",
   "repointed_why": "the popup showReminderPopup() builds, with snooze and dismiss"
  },
@@ -1297,7 +1297,7 @@
   "code": "S-NOTIF-05.R2",
   "hook": "`#reminder`",
   "call": "`startReminders()` before and after the window",
-  "readback": "no pop 16 minutes early or 61 minutes late; snooze state on the device",
+  "readback": "the same popup: a reminder fires once near the time, from fifteen minutes before, and does not chase a time that has passed. Settled 31 December 2026: «once, near the time» is the intent, so the requirement's sixty-minutes-after half is wider than the product should be and the build is right",
   "retired": [
    "S-NOTIF-05.R3",
    "S-NOTIF-05.R4"
@@ -3203,7 +3203,7 @@
   "code": "S-NOTIF-05.R3",
   "hook": "`#reminder`",
   "call": "`startReminders()` before and after the window",
-  "readback": "A callback whose window passed while the app was closed produces no reminder when it is reopened.",
+  "readback": "the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
   "from": "atomic-split",
   "parent": "S-NOTIF-05.R2",
   "repointed_selector_from": "`[data-testid=reminder-pop]`",
@@ -3215,7 +3215,7 @@
   "code": "S-NOTIF-05.R4",
   "hook": "`#reminder`",
   "call": "`startReminders()` before and after the window",
-  "readback": "A snoozed reminder returns after its snooze, and the reminded mark survives a reload on that device.",
+  "readback": "the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
   "from": "atomic-split",
   "parent": "S-NOTIF-05.R2",
   "repointed_selector_from": "`[data-testid=reminder-pop]`",

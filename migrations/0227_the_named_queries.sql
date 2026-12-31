@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0227_the_named_queries.sql
--- Status: applied on live, 2026-12-31.
+-- Status: new, not applied
 -- What it does: gives test_scalar the named queries the suite calls and it did not have. Each
 -- is one branch of the same function, in the same shape as the seventeen already there.
 --
@@ -37,6 +37,24 @@
 --   resale_interests_count     rows in resale_interests
 --   freelancers_count          rows in freelancers
 --   audit_count                rows in audit_log for one action value (all of them with none)
+--
+-- Fourth batch, the account, the import, the money and the counters:
+--   my_account               {phone_e164, email} of the caller
+--   open_list                the list the caller last imported: name, vendor, price, kind, labels
+--   import_report            {sheets, unmapped, rows} - rows is the list's row_count; sheets and
+--                            unmapped are the upload screen's own state and answer null, because
+--                            no table carries them and a number here would be invented
+--   lead_audit_count         audit rows on the caller's current lead
+--   open_sale                the current lead's live sale: net_company and freelancer_amount
+--   open_payout              the latest live payout: paid_by and paid_at
+--   team_targets             {sellers}: the sellers on the caller's team
+--   knowledge_points_count   rows in map_points
+--   suppressions_count       rows in suppression
+--   lead_in_batches          {in_batches}: how many batches the current lead has been in
+--   csv_cell(value)          the app's csvCell escaping applied to a value - the one key that
+--                            takes an argument, because the sentence names the value
+-- open_lead also carries cooling_until now. No column holds it: it is the lead's pool_clock_at
+-- plus the cooling period - the owner's own cooling_hours, else the company's, else three.
 --
 -- Third batch, the lead row and the pool keys:
 --   open_lead            the caller's current lead as one row: id, owner, owner_count,
@@ -669,6 +687,13 @@ begin
              'pool_flag', l.pool_flag,
              'pool_entered_at', l.pool_entered_at,
              'pool_clock_at', l.pool_clock_at,
+             /* no column carries a lead's cooling end: it is the pool clock plus the cooling
+                period, the owner's own override when they have one and the company's when not */
+             'cooling_until', case when l.pool_clock_at is null then null
+                                   else l.pool_clock_at + make_interval(hours => coalesce(
+                                          (select p.cooling_hours from public.profiles p where p.id = l.owner_id),
+                                          (select st.cooling_hours from public.settings st where st.id = 1),
+                                          3)) end,
              'callback_at', (select s.callback_at from public.lead_state s where s.lead_id = l.id),
              'source_seller_id', l.source_seller_id,
              'batch_id', (select b.id from public.batches b
@@ -702,6 +727,115 @@ begin
              'pool_days', (select p.pool_days from public.profiles p where p.id = coalesce(v_seller, v_uid)),
              'company_days', (select s.pool_days from public.settings s where s.id = 1))
       into v_out;
+
+
+  /* ---- 0227 fourth batch: the account, the import, the money and the counters -------- */
+
+  elsif p_key = 'my_account' then
+    select jsonb_build_object('phone_e164', p.phone_e164, 'email', p.email)
+      into v_out from public.profiles p where p.id = v_uid;
+
+  /* the list the caller last imported: its identity, its price and its campaign label.
+     With none, null - the screen shows an empty import form. */
+  elsif p_key = 'open_list' then
+    select jsonb_build_object(
+             'id', l.id, 'name', l.name, 'vendor', l.vendor, 'price', l.price, 'kind', l.kind,
+             'labels', case when l.campaign_label_id is null then '[]'::jsonb
+                            else jsonb_build_array(l.campaign_label_id) end)
+      into v_out
+      from public.lists l
+     where l.imported_by = v_uid
+     order by l.created_at desc
+     limit 1;
+
+  /* the import report. rows is a database fact (the list's row_count); sheets and unmapped are
+     the screen's own state during an upload and no table carries them, so they answer null
+     rather than a number this function would be inventing. */
+  elsif p_key = 'import_report' then
+    select jsonb_build_object('list_id', l.id, 'rows', l.row_count,
+                              'sheets', null, 'unmapped', null)
+      into v_out
+      from public.lists l
+     where l.imported_by = v_uid
+     order by l.created_at desc
+     limit 1;
+
+  elsif p_key = 'lead_audit_count' then
+    v_cur_lead := coalesce(v_lead, test._current_lead(v_uid));
+    select to_jsonb(count(*)) into v_out
+      from public.lead_events e where e.lead_id = v_cur_lead;
+
+  /* the sale on the caller's current lead, if it has one that is not voided. net_company is the
+     amount less the seller's commission, the source seller's, the team lead's and the
+     freelancer's - the five figures O-FREE-03.R1 names, with the net as their difference. */
+  elsif p_key = 'open_sale' then
+    v_cur_lead := coalesce(v_lead, test._current_lead(v_uid));
+    select jsonb_build_object(
+             'sale_id', sa.id,
+             'amount', sa.amount,
+             'freelancer_amount', coalesce(sa.freelancer_commission, 0),
+             'net_company', coalesce(sa.amount, 0)
+                            - coalesce(sa.commission_closing, 0)
+                            - coalesce(sa.commission_source, 0)
+                            - coalesce(sa.commission_tl, 0)
+                            - coalesce(sa.freelancer_commission, 0))
+      into v_out
+      from public.sales sa
+     where sa.lead_id = v_cur_lead and sa.voided_at is null
+     order by sa.created_at desc limit 1;
+
+  /* the latest payout that is not voided, for the caller as the freelancer or as the payer */
+  elsif p_key = 'open_payout' then
+    select jsonb_build_object('payout_id', fp.id, 'amount', fp.amount,
+                              'paid_by', fp.paid_by, 'paid_at', fp.paid_at)
+      into v_out
+      from public.freelancer_payouts fp
+     where fp.voided_at is null
+       and (fp.freelancer_id = v_uid or fp.paid_by = v_uid)
+     order by fp.paid_at desc nulls last, fp.created_at desc
+     limit 1;
+
+  /* the sellers on the caller's team, which is what a team target is written per */
+  elsif p_key = 'team_targets' then
+    select jsonb_build_object('sellers',
+             coalesce((select jsonb_agg(p.id order by p.full_name nulls last, p.id)
+                         from public.profiles p
+                        where p.team_lead_id = coalesce(v_seller, v_uid) and coalesce(p.active, true)),
+                      '[]'::jsonb))
+      into v_out;
+
+  elsif p_key = 'knowledge_points_count' then
+    select to_jsonb(count(*)) into v_out from public.map_points;
+
+  elsif p_key = 'suppressions_count' then
+    select to_jsonb(count(*)) into v_out from public.suppression;
+
+  /* how many batches the caller's current lead has been in */
+  elsif p_key = 'lead_in_batches' then
+    v_cur_lead := coalesce(v_lead, test._current_lead(v_uid));
+    select jsonb_build_object('in_batches',
+             (select count(*) from public.batch_leads bl where bl.lead_id = v_cur_lead))
+      into v_out;
+
+  /* the one key with an argument: the app's csvCell escaping, so a sentence can name the value
+     and the cell the export would write. A value starting with = + - @ tab or return, and not
+     a plain number, is prefixed with an apostrophe so Excel does not run it as a formula; a
+     value holding a quote, comma, newline or return is wrapped and its quotes doubled. */
+  elsif p_key = 'csv_cell' then
+    declare
+      v_val text := coalesce(p_args ->> 'value', p_args ->> 'v', '');
+    begin
+      if v_val ~ '^[=+\-@\t\r]' and v_val !~ '^[+-]?\d+(\.\d+)?$' then
+        v_val := '''' || v_val;
+      end if;
+      /* the wrap test in plain characters rather than a bracket expression: a quote, a comma,
+         a newline or a return */
+      if position('"' in v_val) > 0 or position(',' in v_val) > 0
+         or position(chr(10) in v_val) > 0 or position(chr(13) in v_val) > 0 then
+        v_val := '"' || replace(v_val, '"', '""') || '"';
+      end if;
+      v_out := to_jsonb(v_val);
+    end;
 
   else
     raise exception 'unknown scalar %', p_key;

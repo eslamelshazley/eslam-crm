@@ -1,6 +1,13 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "النسخ الاحتياطي": "Backup",
+    "إدارة": "Management",
+    "البيعات والريسيل": "Sales and resale",
+    "معدلات العمولة": "Commission rates",
+    "كلها نسبة من سعر البيعة: البائع اللي قفل، التيم ليدر، والفريلانسر. السيلز بيشوفها ومش بيعدّلها.": "All of them are a share of the sale price: the seller who closed, the team lead, and the freelancer. Sellers see them and cannot edit them.",
+    "نسبة الفريلانسر (%)": "Freelancer share (%)",
+    "حفظ المعدلات": "Save the rates",
     "آخر": "Last",
     "آخر 90 يوم": "Last 90 days",
     "أرقام التيم": "Team numbers",

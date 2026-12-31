@@ -48,5 +48,22 @@ export default defineConfig({
     actionTimeout: 20_000,
     navigationTimeout: 45_000,
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  /* The login card's own cases run as a step of their own, after everything else. The file is
+     named for the twenty failed sign-ins it drives: a locked account in the middle of the suite
+     leaves every case after it red on sign-in, which reads as a product failure and is the
+     harness's own doing. As its own project with the suite as a dependency, the lockout happens
+     once, at the end, and no case is scheduled behind it. */
+  projects: [
+    {
+      name: 'suite',
+      testIgnore: /20-login-hardening\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'login-hardening',
+      testMatch: /20-login-hardening\.spec\.ts/,
+      dependencies: ['suite'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
 });

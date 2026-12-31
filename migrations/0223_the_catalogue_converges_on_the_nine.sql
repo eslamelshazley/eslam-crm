@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0223_the_catalogue_converges_on_the_nine.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: makes notification_events the HLD's nine on a database that already has the
 -- draft, and on one that never did. 0217 is applied on live with its ten rows and stays exactly
 -- as it is: its number is spent, so this is a new file that converges the catalogue rather than

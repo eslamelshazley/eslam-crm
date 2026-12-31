@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0220_one_release_sends_one_notice.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: drops the lead_released insert from crm_release_lead. One release was sending
 -- the seller two notices for the same event: crm_release_lead inserted a 'lead_released' row
 -- (0165:366, restated by 0218) and trg_notif_lead (0134:139) fired 'lead_moved' on the same

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0222_a_routed_batch_has_its_real_size.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: fixes crm_route_leads so routing to a seller who has no open batch works again.
 -- The function opened the batch with a placeholder size of 0 and filled it afterwards, which
 -- was legal until 0156 added batches_size_check (size between 1 and 50). Since then the insert

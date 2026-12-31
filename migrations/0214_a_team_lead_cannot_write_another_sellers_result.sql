@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0214_a_team_lead_cannot_write_another_sellers_result.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: a team lead's write to lead_state on a lead that is not theirs now raises
 -- refused:not_yours instead of being filtered away by the policy.
 -- The rule: on the long-term tab a team lead sees the same rows with no control, and a

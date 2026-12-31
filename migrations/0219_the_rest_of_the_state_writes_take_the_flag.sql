@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0219_the_rest_of_the_state_writes_take_the_flag.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: the four remaining definer paths that write lead_state with no flag, found
 -- by the design agent's review of 0218. With 0214's trigger on lead_state, each of them
 -- refuses a team lead, and the first one would have taken the CRM down for team leads on the

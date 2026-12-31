@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0221_a_batch_that_opens_says_so.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: gives batch_open a writer. HLD 5.5 (docs/HLD.md:322) has the event - "a batch
 -- opens for the team", recipients team lead, head of sales and owner, normal priority, no
 -- action flag - and no function raised it, so the code was in the catalogue and silent.

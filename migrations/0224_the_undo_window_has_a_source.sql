@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0224_the_undo_window_has_a_source.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: puts crm_void_attempt in the repository. It is live and app.js calls it
 -- (app.js:3067) but no file here defines it, so the two-minute window LLD-525 asks for could not
 -- be read or checked from the source. The body below is the live definition from the read-only

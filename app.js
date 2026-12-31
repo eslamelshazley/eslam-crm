@@ -1926,6 +1926,59 @@ async function drawClosedDeals(restored, hostEl) {
     </tr>`).join('')}</tbody></table></div>`;
 }
 
+/* LLD-1081: the DND tick saves on the press itself, not with «سجّل», and a save that
+   fails puts the tick and the lead's own DND fields back (S-LEAD-14.R1). The call is
+   crm_set_dnc, which writes the flag alone; a server without it keeps the older path
+   through crm_save_result, and both are reverted the same way. */
+function dncTick(box, i) {
+  const lead = (sellerState.leads || [])[i];
+  if (!lead) return;
+  const want = box.checked;
+  const wasDnc = !!lead.is_dnc;
+  const wasReason = lead.dnc_reason || null;
+  const sel = $('f-status-' + i);
+  const status = (sel && sel.value) || (lead.state || {}).status_code || 'new';
+  const reason = want ? ((statuses.find((x) => x.code === status) || {}).name_ar || status) : null;
+  /* 0644: خط الأساس بيتحرك مع الضغطة نفسها، مش بعد ما النداء يرجع */
+  lead.is_dnc = want;
+  lead.dnc_reason = reason;
+  notePanelWrite(lead.id, (async () => {
+  box.disabled = true;
+  try {
+    let ok = false;
+    let err = null;
+    const r = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: want, p_reason: reason });
+    if (!r.error && r.data && r.data.ok) ok = true;
+    else if (r.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(r.error.message || '')) {
+      const r2 = await sb.rpc('crm_save_result', {
+        p_lead_id: lead.id, p_status: status, p_dnc: want, p_dnc_reason: reason,
+        p_batch_id: sellerState.batch ? sellerState.batch.id : null, p_channel: 'call',
+      });
+      if (!r2.error && r2.data && r2.data.ok) ok = true; else err = r2.error || new Error('rpc');
+    } else err = r.error || new Error('rpc');
+    if (!ok) throw err || new Error('rpc');
+    /* 0638: الصف لازم يورّي الشرائح الجديدة على طول — قبل كده الشريحة مكانتش
+       بتتغير غير لما القايمة تترسم من جديد */
+    try {
+      const cell = document.querySelector('.lrow[data-lead="' + lead.id + '"] .lname');
+      const chip = cell ? cell.querySelector('.chip.dnc, .chip.stchip') : null;
+      if (chip) {
+        const code = (lead.state || {}).status_code || 'new';
+        const stName = (statuses.find((x) => x.code === code) || {}).name_ar || '';
+        if (want) { chip.className = 'chip mini dnc'; chip.textContent = 'DND · ' + (reason || ''); }
+        else { chip.className = 'chip mini stchip'; chip.textContent = stName; chip.hidden = !stName; }
+      }
+    } catch (_) { /* الشريحة مش موجودة — مش مشكلة */ }
+    toast(want ? 'اتسجل: DND' : 'اتسجل: شيلنا DND');
+  } catch (e) {
+    box.checked = !want;
+    lead.is_dnc = wasDnc;
+    lead.dnc_reason = wasReason;
+    toast((e && e.message) || 'مش عارف أحفظ DND', true);
+  } finally { box.disabled = false; }
+  })());
+}
+
 function drawList(hostEl, opts) {
   /* 0633: the same panel serves the seller's list and the boss's single lead opened from
      البيانات. One code path: the host and the read-only flag are the only differences. */
@@ -2682,54 +2735,7 @@ function drawList(hostEl, opts) {
      مابيلمسش الحالة ولا الملكية، ولو مش موجود بنرجع للطريق القديم. */
   el.querySelectorAll('input[id^="dnc-"]').forEach((box) => {
     const i = Number(box.id.split('dnc-')[1]);
-    box.addEventListener('change', () => {
-      const lead = (sellerState.leads || [])[i];
-      if (!lead) return;
-      const want = box.checked;
-      const wasDnc = !!lead.is_dnc;
-      const wasReason = lead.dnc_reason || null;
-      const sel = $('f-status-' + i);
-      const status = (sel && sel.value) || (lead.state || {}).status_code || 'new';
-      const reason = want ? ((statuses.find((x) => x.code === status) || {}).name_ar || status) : null;
-      /* 0644: خط الأساس بيتحرك مع الضغطة نفسها، مش بعد ما النداء يرجع */
-      lead.is_dnc = want;
-      lead.dnc_reason = reason;
-      notePanelWrite(lead.id, (async () => {
-      box.disabled = true;
-      try {
-        let ok = false;
-        let err = null;
-        const r = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: want, p_reason: reason });
-        if (!r.error && r.data && r.data.ok) ok = true;
-        else if (r.error && /does not exist|schema cache|PGRST202|42883|no function matches/i.test(r.error.message || '')) {
-          const r2 = await sb.rpc('crm_save_result', {
-            p_lead_id: lead.id, p_status: status, p_dnc: want, p_dnc_reason: reason,
-            p_batch_id: sellerState.batch ? sellerState.batch.id : null, p_channel: 'call',
-          });
-          if (!r2.error && r2.data && r2.data.ok) ok = true; else err = r2.error || new Error('rpc');
-        } else err = r.error || new Error('rpc');
-        if (!ok) throw err || new Error('rpc');
-        /* 0638: الصف لازم يورّي الشرائح الجديدة على طول — قبل كده الشريحة مكانتش
-           بتتغير غير لما القايمة تترسم من جديد */
-        try {
-          const cell = document.querySelector('.lrow[data-lead="' + lead.id + '"] .lname');
-          const chip = cell ? cell.querySelector('.chip.dnc, .chip.stchip') : null;
-          if (chip) {
-            const code = (lead.state || {}).status_code || 'new';
-            const stName = (statuses.find((x) => x.code === code) || {}).name_ar || '';
-            if (want) { chip.className = 'chip mini dnc'; chip.textContent = 'DND · ' + (reason || ''); }
-            else { chip.className = 'chip mini stchip'; chip.textContent = stName; chip.hidden = !stName; }
-          }
-        } catch (_) { /* الشريحة مش موجودة — مش مشكلة */ }
-        toast(want ? 'اتسجل: DND' : 'اتسجل: شيلنا DND');
-      } catch (e) {
-        box.checked = !want;
-        lead.is_dnc = wasDnc;
-        lead.dnc_reason = wasReason;
-        toast((e && e.message) || 'مش عارف أحفظ DND', true);
-      } finally { box.disabled = false; }
-      })());
-    });
+    box.addEventListener('change', () => dncTick(box, i));
   });
 
 
@@ -7782,6 +7788,20 @@ function drawRoi(body) {
   }));
 }
 
+/* LLD-787: the list under the map selects an area or a project and moves the map to it,
+   which is S-KNOW-01.R2: a press on a name centres the map on that pin and opens it. */
+function pinList(map, pins, legend) {
+  const checkpoints = pins.filter((p) => p.kind === 'checkpoint').length;
+  legend.innerHTML = `<p class="muted">${MAP_AREAS.length} منطقة و${MAP_PROJECTS.length + checkpoints} مشروع ونقطة. دوس على أي دبوس أو أي اسم تحت.</p>`
+    + `<div class="kmap-list">${pins.map((p, i) => `<button type="button" class="chip mini${p.kind === 'area' ? '' : ' ok'}" data-kgo="${i}">${esc(p.ar)}</button>`).join('')}</div>`;
+  legend.querySelectorAll('[data-kgo]').forEach((b) => b.addEventListener('click', () => {
+    const p = pins[Number(b.dataset.kgo)];
+    if (!p) return;
+    map.setView([p.lat, p.lng], 14);
+    p.marker.openPopup();
+  }));
+}
+
 async function drawKmap() {
   const el = $('kmap');
   if (!el) return;
@@ -7865,16 +7885,7 @@ async function drawKmap() {
   svState.pins = pins;
 
   const legend = $('kmap-legend');
-  if (legend) {
-    legend.innerHTML = `<p class="muted">${MAP_AREAS.length} منطقة و${MAP_PROJECTS.length + dbPoints.length} مشروع ونقطة. دوس على أي دبوس أو أي اسم تحت.</p>`
-      + `<div class="kmap-list">${pins.map((p, i) => `<button type="button" class="chip mini${p.kind === 'area' ? '' : ' ok'}" data-kgo="${i}">${esc(p.ar)}</button>`).join('')}</div>`;
-    legend.querySelectorAll('[data-kgo]').forEach((b) => b.addEventListener('click', () => {
-      const p = pins[Number(b.dataset.kgo)];
-      if (!p) return;
-      map.setView([p.lat, p.lng], 14);
-      p.marker.openPopup();
-    }));
-  }
+  if (legend) pinList(map, pins, legend);
 
   const search = $('kmap-search');
   const results = $('kmap-results');
@@ -9711,26 +9722,12 @@ function leadAddFields(prefix) {
       </div>
       <div class="row">
         <div><label for="${p}-project">المشروع</label><input id="${p}-project" list="${p}-projects" placeholder="مثال: بالم هيلز"><datalist id="${p}-projects"></datalist></div>
-        <div><label for="${p}-area">المنطقة</label><input id="${p}-area" placeholder="الشيخ زايد / بالم هيلز"></div>
-      </div>
-      <div class="row">
-        <div><label for="${p}-type">نوع الوحدة</label><input id="${p}-type" placeholder="شقة / فيلا / مكتب"></div>
-        <div><label for="${p}-budget">البادجت</label>
-          <select id="${p}-budget"><option value="">${TT('مش محدد')}</option>${BUDGETS.map(([v, t]) => `<option value="${v}">${TT(t)}</option>`).join('')}</select>
-        </div>
-      </div>
-      <div class="row">
-        <div><label for="${p}-pay">الدفع</label>
-          <select id="${p}-pay"><option value="">مش محدد</option>${PAYS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
-        </div>
         ${addLabels.length ? `<div><label for="${p}-label">الليبل</label>
           <select id="${p}-label"><option value="">بدون ليبل</option>${addLabels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
         </div>` : ''}
       </div>
       ${addSellers.length ? `<label for="${p}-seller">السيلز</label>
       <select id="${p}-seller"><option value="">بدون سيلز</option>${addSellers.map((s) => `<option value="${s.id}">${esc(s.full_name || s.username || '')}</option>`).join('')}</select>` : ''}
-      <label for="${p}-note">ملاحظة</label>
-      <input id="${p}-note" placeholder="اختياري">
       ${(window.CRM_FREE ? window.CRM_FREE.freelancerSelectHtml(p) : '')}
       <button class="primary" id="${p}-go">أضف العميل</button>
       <p id="${p}-out" class="msg" data-t="err" hidden></p>
@@ -9832,18 +9829,8 @@ function leadAddFields(prefix) {
         return;
       }
 
-      const patch = {
-        budget_band: document.getElementById(prefix + '-budget').value || null,
-        payment_type: document.getElementById(prefix + '-pay').value || null,
-        interest_area: document.getElementById(prefix + '-area').value.trim() || null,
-        interest_type: document.getElementById(prefix + '-type').value.trim() || null,
-        note: document.getElementById(prefix + '-note').value.trim() || null,
-      };
-      if (patch.budget_band || patch.payment_type || patch.interest_area || patch.interest_type || patch.note) {
-        patch.updated_by = me.id;
-        const { error: e2 } = await sb.from('lead_state').update(patch).eq('lead_id', made.id);
-        if (e2) toast(e2.message, true);
-      }
+      /* the design gives this block to crm_save_result alone; a new lead lands as a lead and
+         the block is filled in from the lead's own screen */
 
       const lblEl = document.getElementById(prefix + '-label');
       const lbl = lblEl ? lblEl.value : '';
@@ -9854,9 +9841,10 @@ function leadAddFields(prefix) {
 
       out.hidden = false; out.className = 'msg ok';
       out.textContent = 'اتضاف: ' + (name || phone) + ' · ' + phone;
-      ['name', 'phone', 'project', 'area', 'type', 'note'].forEach((k) => { const el = document.getElementById(prefix + '-' + k); if (el) el.value = ''; });
-      document.getElementById(prefix + '-budget').value = ''; document.getElementById(prefix + '-pay').value = '';
-      ['name', 'phone', 'project', 'area', 'notes'].forEach((k) => draftClearField(prefix + '-' + k));
+      /* only the fields the dialog still paints: the interest, budget, payment, unit-type and
+         note inputs are gone, and reaching for one would throw after a successful add */
+      ['name', 'phone', 'project', 'label'].forEach((k) => { const el = document.getElementById(prefix + '-' + k); if (el) el.value = ''; });
+      ['name', 'phone', 'project'].forEach((k) => draftClearField(prefix + '-' + k));
       toast('العميل اتضاف');
     } catch (e) {
       out.hidden = false; out.className = 'msg err';
@@ -9947,23 +9935,20 @@ ${leadAddFields('nl')}
   let wbPick = 0;
   let fileName = '';
   const impState = { headers: [], rows: [], map: {} };
-  const IMP_FIELDS = [['', 'تجاهل'], ['name', 'الاسم'], ['phone', 'الموبايل'], ['project', 'المشروع'], ['area', 'المنطقة'], ['type', 'نوع الوحدة'], ['budget', 'البادجت'], ['pay', 'الدفع'], ['label', 'الليبل'], ['note', 'ملاحظة']];
+  /* the interest, budget, payment, unit-type and note block belongs to crm_save_result alone,
+     so the import neither maps it nor carries it: a file that still has those columns loads
+     its name, phone, project and label and ignores the rest. */
+  const IMP_FIELDS = [['', 'تجاهل'], ['name', 'الاسم'], ['phone', 'الموبايل'], ['project', 'المشروع'], ['label', 'الليبل']];
   // Checked before the loose list: a header like "Request (Type - Delivery - Budget - Location)"
   // must land on the note, not on type or budget, and "Client Number" must land on the phone.
   const IMP_STRONG = [
-    ['note', /(request|inquir|enquir|complain|comment|remark|feedback|ملاحظ|استفسار|استعلام|طلب|شكوى|تعليق)/i],
     ['phone', /(phone|mobile|mobi|tel|msisdn|whatsapp|number|num\.?\b|موبايل|محمول|تليفون|هاتف|جوال|رقم)/i],
   ];
   const IMP_GUESS = [
     ['phone', /(phone|mobile|tel|msisdn|موبايل|محمول|تليفون|هاتف|رقم|جوال)/i],
     ['name', /(name|client|lead|اسم|عميل)/i],
     ['project', /(project|compound|مشروع|كمبوند)/i],
-    ['area', /(area|district|region|منطقة|منطقه|حي)/i],
-    ['type', /(type|نوع)/i],
-    ['budget', /(budget|price|ميزانيه|ميزانية|بادجت|سعر)/i],
-    ['pay', /(pay|cash|install|دفع|تقسيط|كاش)/i],
     ['label', /(label|tag|list|ليبل|تاج|لستة|لسته)/i],
-    ['note', /(note|comment|remark|ملاحظة|ملاحظه|ملاحظات|تعليق)/i],
   ];
 
   const splitRow = (line) => {
@@ -10392,33 +10377,9 @@ ${leadAddFields('nl')}
         autoCapped += dr.capped;
       } catch (x) {}
 
-      const groups = new Map();
-      (inserted || []).forEach((row) => {
-        const r = fresh.find((x) => x.phone_e164 === row.phone_e164);
-        if (!r) return;
-        const b = budgetCode(r.budget);
-        const p = payCode(r.pay);
-        if (!r.area && !r.type && !b[0] && !b[1] && !p && !r.note) return;
-        const key = [r.area, r.type, b[0], b[1], p, r.note].join('|');
-        if (!groups.has(key)) {
-          groups.set(key, {
-            ids: [],
-            patch: {
-              interest_area: r.area || null,
-              interest_type: r.type || null,
-              budget_band: b[0],
-              budget_other: b[1],
-              payment_type: p,
-              note: r.note || null,
-              updated_by: me.id,
-            },
-          });
-        }
-        groups.get(key).ids.push(row.id);
-      });
-      for (const g of groups.values()) {
-        await sb.from('lead_state').update(g.patch).in('lead_id', g.ids);
-      }
+      /* the design gives the interest, budget, payment and note block to crm_save_result
+         alone, so the import does not write it: the rows land as leads and the block is
+         filled in from the lead itself, one lead at a time. */
     }
 
     btn.disabled = false; btn.textContent = 'استورد';

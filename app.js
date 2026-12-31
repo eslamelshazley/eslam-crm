@@ -59,6 +59,35 @@ function paintCountdowns(root) {
 }
 setInterval(() => { if (document.querySelector('.cd[data-at]')) paintCountdowns(); }, 30000);
 const tr = (s) => (window.crmTr ? window.crmTr(s) : s);
+
+/* O-PERF-01.R1: the stress profile reads these marks to time the first screen, a list page,
+   the search and the panel. Each mark is a real timestamp on the device plus a line in the
+   page's own hidden element, so a suite can read either the element or window.CRM_PERF. */
+const PERF = { marks: [] };
+function perfMark(name, extra) {
+  try {
+    const t = (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+    const m = { name: name, at: Math.round(t) };
+    if (extra) Object.keys(extra).forEach((k) => { m[k] = extra[k]; });
+    PERF.marks.push(m);
+    try { if (window.performance && performance.mark) performance.mark('crm:' + name); } catch (_) {}
+    let el = document.getElementById('perf-mark');
+    if (!el) {
+      const wrap = document.createElement('span');
+      wrap.innerHTML = '<span id="perf-mark" data-testid="perf-mark" hidden></span>';
+      el = wrap.firstElementChild;
+      (document.body || document.documentElement).appendChild(el);
+    }
+    el.setAttribute('data-marks', String(PERF.marks.length));
+    el.setAttribute('data-last', name);
+    el.setAttribute('data-last-at', String(m.at));
+    el.setAttribute('data-total-at', String(Math.round(PERF.marks.reduce((a, x) => a + x.at, 0) / 1000)));
+  } catch (_) { /* a mark that cannot be written is not worth a broken screen */ }
+}
+window.CRM_PERF = {
+  marks: () => PERF.marks.slice(),
+  reset: () => { PERF.marks.length = 0; },
+};
 const TT = (s) => (window.crmTr ? window.crmTr(s) : s);
 const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString();
 
@@ -347,6 +376,7 @@ async function afterLogin(uid) {
 
   window.__boot && window.__boot.push('profile-ok');
   me = p;
+  perfMark('boot', { role: p.role_code });
   /* A-SHELL-09.R4/R5: the sweep is part of the load, so a stale draft never comes back */
   try { draftSweep(); } catch (e) { /* a draft that cannot be swept is still only a draft */ }
   /* 0622: the module mounts itself into the seller pipeline strip, or into its own strip at
@@ -1914,7 +1944,7 @@ async function drawClosedDeals(restored, hostEl) {
     + Number(x.commission_source || 0) + Number(x.freelancer_commission || 0);
   card.innerHTML = `<h2>مقفولة</h2>
     <div class="dtable-wrap"><table class="dtable" data-testid="closed-table"><thead><tr>
-      <th>التاريخ</th><th>العميل</th><th>المبلغ</th><th>اللي قفل</th><th>مصدر الليد</th><th>النسب</th><th>العمولة</th>
+      <th>التاريخ</th><th>العميل</th><th>المبلغ</th><th>اللي قفل</th><th>مصدر الليد</th><th>النسب</th><th>العمولة</th><th></th>
     </tr></thead><tbody>${list.map((x) => `<tr data-sale="${esc(x.id)}" data-testid="closed-row"${x.voided_at ? ' class="voided"' : ''}>
       <td dir="ltr">${esc(x.sale_date || '')}</td>
       <td>${esc(leadName.get(x.lead_id) || '—')}</td>
@@ -1923,7 +1953,52 @@ async function drawClosedDeals(restored, hostEl) {
       <td>${esc(who(x.source_seller_id))}</td>
       <td data-t="split" dir="ltr">${esc(String(x.split_pct_closing) + '% / ' + String(x.split_pct_tl) + '% / ' + String(x.split_pct_source) + '%')}</td>
       <td dir="ltr">${esc(money(total(x)))}</td>
-    </tr>`).join('')}</tbody></table></div>`;
+      <td>${(isBossRole() && !x.voided_at) ? `<button class="ghost small" type="button" data-deal-edit="${esc(x.id)}" data-testid="deal-edit">${esc(tr('تعديل'))}</button>` : ''}</td>
+    </tr>
+    ${(isBossRole() && !x.voided_at) ? `<tr class="deal-edit-row" data-edit-for="${esc(x.id)}" hidden><td colspan="8">
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <div><label>${esc(tr('قيمة البيع'))}</label><input type="number" min="0" step="1" data-de-amount="${esc(x.id)}" value="${esc(x.amount)}"></div>
+        <div><label>${esc(tr('اللي قفل'))}</label><select data-de-seller="${esc(x.id)}">
+          ${(() => {
+            const pool = (ownerState.sellers || []).filter((sv) => sv.role_code !== 'owner' && sv.role_code !== 'head_of_sales');
+            if (!pool.some((sv) => sv.id === x.closing_seller_id)) pool.unshift({ id: x.closing_seller_id, full_name: who(x.closing_seller_id) });
+            return pool.map((sv) => `<option value="${esc(sv.id)}"${sv.id === x.closing_seller_id ? ' selected' : ''}>${esc(sv.full_name || sv.username || '')}</option>`).join('');
+          })()}
+        </select></div>
+        <div><label>${esc(tr('تاريخ البيعة'))}</label><input type="date" data-de-date="${esc(x.id)}" value="${esc(x.sale_date || '')}"></div>
+        <div><label>${esc(tr('مصدر الليد'))}</label><span class="tag">${esc(who(x.source_seller_id))}</span></div>
+        <button class="primary small" type="button" data-de-save="${esc(x.id)}">${esc(tr('حفظ التعديل'))}</button>
+      </div>
+      <p class="muted">${esc(tr('مصدر الليد مش بيتغير من هنا. تصحيح البيعة بيمشي على crm_update_sale ويسجّل التغيير.'))}</p>
+    </td></tr>` : ''}`).join('')}</tbody></table></div>`;
+
+  /* S-DEAL-02.R1: the correction goes through crm_update_sale, the one writer that recomputes
+     the commission and records the change; the source seller is text and never an input, so
+     the correction cannot move it. */
+  card.querySelectorAll('[data-deal-edit]').forEach((b) => b.addEventListener('click', () => {
+    const row = card.querySelector('[data-edit-for="' + b.dataset.dealEdit + '"]');
+    if (row) row.hidden = !row.hidden;
+  }));
+  card.querySelectorAll('[data-de-save]').forEach((b) => b.addEventListener('click', async () => {
+    const id = b.dataset.deSave;
+    const amt = card.querySelector('[data-de-amount="' + id + '"]');
+    const sel = card.querySelector('[data-de-seller="' + id + '"]');
+    const dt = card.querySelector('[data-de-date="' + id + '"]');
+    b.disabled = true;
+    const { error: de } = await sb.rpc('crm_update_sale', {
+      p_sale_id: id,
+      p_amount: amt ? Number(amt.value) : null,
+      p_closing_seller: sel ? sel.value : null,
+      p_sale_date: dt && dt.value ? dt.value : null,
+    });
+    b.disabled = false;
+    if (de) {
+      return toast(/could not find the function|PGRST202/i.test(de.message || '')
+        ? tr('تصحيح البيعة لسه مش متاح على السيرفر') : de.message, true);
+    }
+    toast(tr('البيعة اتعدلت'));
+    try { drawClosedDeals(true, hostEl); } catch (_) { /* the next open shows it */ }
+  }));
 }
 
 function drawList(hostEl, opts) {
@@ -4150,7 +4225,7 @@ async function paintCal() {
              not only for a seller. A manager opens the same panel the data table gives them. */
           const openable = !!e.leadId;
           return `
-          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · ${esc(e.lead)}<br><span class="tag">${esc(e.seller)}</span><span class="tag" data-t="history-count" data-count="${histCount.get(e.leadId) || 0}">${esc(tr('مكالمات') + ' ' + (histCount.get(e.leadId) || 0))}</span>
+          <li data-testid="cal-day-meet" class="item${openable ? ' cal-ev-click event' : ''}"${openable ? ` role="button" tabindex="0" data-cal-lead="${esc(e.leadId)}" data-cal-type="${esc(e.type)}" data-lead="${esc(e.leadId)}"` : ''}><b>${esc(cairoHHMM(e.at))}</b> · ${e.type === 'meeting' ? 'ميتنج' : 'فولو'} · <span data-testid="cal-event">${esc(e.lead)}</span><br><span class="tag">${esc(e.seller)}</span><span class="tag" data-t="history-count" data-count="${histCount.get(e.leadId) || 0}">${esc(tr('مكالمات') + ' ' + (histCount.get(e.leadId) || 0))}</span>
             ${e.type !== 'follow' ? `<span class="chip mini${e.held ? ' ok' : ''}">${e.held ? 'تم' : 'لسه'}</span>` : ''}
             ${e.x && (e.x.a || e.x.dev || e.x.pl || e.x.ds || e.x.fb) ? `<div class="mtgsum">${[
               e.x.a ? 'الطريقة: ' + meetApproachName(e.x.a) : '',
@@ -5194,6 +5269,7 @@ async function loadDataRows() {
   const printBtn = $('d-print');
   if (printBtn) printBtn.addEventListener('click', () => printLeads(printBtn));
 
+  perfMark('data-rows', { rows: rows.length, total: total });
   paintRowLblsMany(rows.map((l) => l.id));
 
   out.querySelectorAll('[data-flbl]').forEach((c) => c.addEventListener('click', () => {

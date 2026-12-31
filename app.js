@@ -6198,6 +6198,9 @@ async function drawLongTermAdmin(body) {
   const filter = longTermState.seller;
   const { rows, error } = await longTermRows(filter);
   const names = new Map((ownerState.sellers || []).map((s) => [s.id, s.full_name || s.username || '']));
+  /* the design gives these two controls to the head of sales and the owner; a team lead reads
+     the row without them, because a control whose write the server always refuses is a trap */
+  const canEdit = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
 
   body.innerHTML = `
     <div class="card">
@@ -6227,10 +6230,10 @@ async function drawLongTermAdmin(body) {
                   <td>${esc(BUD_TXT(l.state) || '—')}</td>
                   <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
                   <td class="num">${l.attempt_count || 0}</td>
-                  <td><input type="date" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}"></td>
-                  <td><select data-lt-status="${i}">
-                    ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(s.name_ar)}</option>`).join('')}
-                  </select></td>
+                  <td>${canEdit ? `<input type="date" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}</td>
+                  <td>${canEdit ? `<select data-lt-status="${i}">
+                    ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(statusName(s))}</option>`).join('')}
+                  </select>` : esc((statuses.find((s) => s.code === (l.state.status_code || '')) || {}).name_ar || '—')}</td>
                   <td class="dnote"><textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea></td>
                 </tr>`).join('')}
             </tbody>

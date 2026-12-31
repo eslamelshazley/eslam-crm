@@ -141,6 +141,7 @@ as $fn$
 declare
   v_me uuid := auth.uid();
   v_mode text;
+  v_campaign boolean := false;
   v_day timestamptz;
   v_total int := 0;
   v_assigned jsonb := '{}'::jsonb;      -- seller -> leads given in this call
@@ -164,9 +165,18 @@ begin
                               'left_in_pool', '[]'::jsonb, 'reasons', '{}'::jsonb);
   end if;
 
+  /* LLD-761's sibling rule, from the window: the mode and the candidate set come from the same
+     KIND of row. A label carries its own share rows (is_campaign false) and a campaign's rows
+     (is_campaign true), and the design separates who may change them. Taking the mode from one
+     kind and the sellers from both would route by a mode nobody chose for those sellers. */
+  select exists (select 1 from public.routing r
+                  where r.label_id = p_label_id and r.active and r.is_campaign)
+    into v_campaign;
+
   select r.mode into v_mode
     from public.routing r
    where r.label_id = p_label_id and r.active
+     and r.is_campaign = v_campaign
    order by r.priority, r.seller_id
    limit 1;
 
@@ -202,6 +212,7 @@ begin
           from public.routing rt
           join public.profiles p on p.id = rt.seller_id
          where rt.label_id = p_label_id and rt.active
+           and rt.is_campaign = v_campaign
            and coalesce(p.active, true)
            and p.deleted_at is null
       ) c

@@ -1269,7 +1269,11 @@
   "readback": "`push_subscriptions` row with endpoint, p256dh and auth for the user",
   "repointed_selector_from": "`[data-testid=push-enable]`",
   "repointed_why": "the \"فعّل إشعارات الموبايل\" button that calls enablePush()",
-  "unwritten_why": "unwritten: a real push subscription is not available to the suite; the screen states are covered by S-NOTIF-04.R2."
+  "unwritten_why": "unwritten: a real push subscription is not available to the suite; the screen states are covered by S-NOTIF-04.R2.",
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  }
  },
  {
   "area": "S-NOTIF",
@@ -1571,7 +1575,11 @@
   "readback": "`lead_labels` rows added; chips repainted",
   "repointed_selector_from": "`[data-testid=lbl-assign]`",
   "repointed_why": "the \"+ ليبل\" button on a lead row, which opens the label picker",
-  "unwritten_why": "unwritten: needs an open lead to add a label to, and the picker save path was not read."
+  "unwritten_why": "unwritten: needs an open lead to add a label to, and the picker save path was not read.",
+  "rb": {
+   "table": "lead_labels",
+   "column": "lead_id"
+  }
  },
  {
   "area": "S-LABEL",

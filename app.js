@@ -9078,11 +9078,68 @@ async function drawOverview(body) {
     sb.from('meetings').select('id', { count: 'exact', head: true }).gte('scheduled_at', week),
     sb.from('leads').select('id, full_name, phone_e164, project, entered_at').is('owner_id', null).order('entered_at', { ascending: false }).limit(5),
   ]);
+  /* O-OVER-01.R2: the five newest leads in scope, whoever holds them, and never a QA
+     fixture. The pool-only read is the fallback for a database without is_test. */
   let recent = await sb.from('leads').select('id, full_name, phone_e164, project, entered_at')
-    .is('owner_id', null).not('full_name', 'ilike', 'QA %')
-    .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso)
+    .eq('is_test', false)
     .order('entered_at', { ascending: false }).limit(5);
   if (recent.error) recent = recentOld;
+
+  /* O-OVER-01.R3 / M6: the roll-up is the same week cut by team, by seller and for the pool,
+     and the company row is counted distinct across the company - a lead two sellers called
+     is one there - so it is never the sum of the rows under it. */
+  const weekAtt = await sb.from('attempts').select('seller_id, lead_id, outcome')
+    .is('voided_at', null).gte('attempted_at', week).limit(20000);
+  const rollBySeller = new Map();
+  const allWorked = new Set();
+  const allAnswered = new Set();
+  (weekAtt.data || []).forEach((a) => {
+    const k = a.seller_id || '';
+    if (!rollBySeller.has(k)) rollBySeller.set(k, { calls: 0, leads: new Set(), ans: new Set() });
+    const r = rollBySeller.get(k);
+    r.calls += 1;
+    if (a.lead_id) {
+      r.leads.add(a.lead_id);
+      allWorked.add(a.lead_id);
+      if (a.outcome && a.outcome !== 'no_answer') { r.ans.add(a.lead_id); allAnswered.add(a.lead_id); }
+    }
+  });
+  const people = (ownerState.sellers || []);
+  const personOf = new Map(people.map((x) => [x.id, x]));
+  const companyWide = isCompanyWide();
+  const rollRows = [];
+  rollRows.push({
+    kind: 'company',
+    name: companyWide ? 'الشركة كلها' : 'الفريق',
+    calls: (weekAtt.data || []).length, leads: allWorked.size, answered: allAnswered.size,
+  });
+  if (companyWide) {
+    const teamAgg = new Map();
+    rollBySeller.forEach((r, sid) => {
+      const p = personOf.get(sid);
+      const key = (p && p.team_lead_id) || 'pool';
+      if (!teamAgg.has(key)) teamAgg.set(key, { calls: 0, leads: new Set(), ans: new Set() });
+      const t = teamAgg.get(key);
+      t.calls += r.calls;
+      r.leads.forEach((x) => t.leads.add(x));
+      r.ans.forEach((x) => t.ans.add(x));
+    });
+    teamAgg.forEach((t, key) => {
+      const p = personOf.get(key);
+      rollRows.push({
+        kind: 'team', name: key === 'pool' ? 'من غير تيم' : ((p && (p.full_name || p.username)) || '—'),
+        calls: t.calls, leads: t.leads.size, answered: t.ans.size,
+      });
+    });
+  }
+  rollBySeller.forEach((r, sid) => {
+    const p = personOf.get(sid);
+    rollRows.push({
+      kind: 'seller', name: (p && (p.full_name || p.username)) || '—',
+      calls: r.calls, leads: r.leads.size, answered: r.ans.size,
+    });
+  });
+  rollRows.push({ kind: 'pool', name: 'البول العام', calls: 0, leads: pool.count || 0, answered: 0 });
 
   body.innerHTML = `<div id="screen-overview">
     <div class="kpi">
@@ -9091,11 +9148,21 @@ async function drawOverview(body) {
       <div><b>${qualified.count ?? 0}</b><span>متأهل</span></div>
       <div><b>${meetings.count ?? 0}</b><span>ميتنج آخر 7 أيام</span></div>
     </div>
-    <div class="card" data-t="newest-leads" style="margin-top:14px">
-      <h2>آخر الليدز الداخلة</h2>
+    <div class="card" data-t="newest-leads" data-testid="ov-recent" style="margin-top:14px">
+      <h2>آخر 5 ليدز داخلة</h2>
       <ul class="plain">
-        ${(recent.data || []).map((l) => `<li class="item"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span> <button class="ghost small" type="button" data-open-data="${esc(l.id)}">${esc(tr('افتح في البيانات'))}</button></li>`).join('') || '<li class="item">مفيش ليدز في البول</li>'}
+        ${(recent.data || []).map((l) => `<li class="item" data-lead="${esc(l.id)}"><b>${esc(l.full_name || 'بدون اسم')}</b><br><span class="tag">${esc(l.phone_e164)} · ${esc(l.project || '')}</span> <button class="ghost small" type="button" data-open-data="${esc(l.id)}">${esc(tr('افتح في البيانات'))}</button></li>`).join('') || '<li class="item">مفيش ليدز لسه</li>'}
       </ul>
+    </div>
+    <div class="card" data-testid="ov-rollup" style="margin-top:14px">
+      <h2>الأرقام بالتيم وبالبائع وفي البول</h2>
+      <p class="muted">نفس أرقام الأسبوع مقطوعة بالتيم وبالبائع، والشركة عددها ليدز مختلفة مش مجموع الصفوف اللي تحتها.</p>
+      <div class="dwrap"><table class="dtable">
+        <thead><tr><th>النطاق</th><th>مكالمات الأسبوع</th><th>ليدز اشتُغل عليها</th><th>اتجاوب عليهم</th></tr></thead>
+        <tbody>
+          ${rollRows.map((r) => `<tr data-scope="${esc(r.kind)}"><td><b>${esc(r.name)}</b></td><td class="num">${r.calls}</td><td class="num">${r.leads}</td><td class="num">${r.answered}</td></tr>`).join('')}
+        </tbody>
+      </table></div>
     </div>
   </div>`;
   /* O-OVER-01.R2: the row is a way into the data screen, and it lands on that lead: the

@@ -684,28 +684,69 @@
       qualified: Object.keys(allQual).length, fu: Object.keys(allFu).length,
       meetings: meet.length, held: meet.filter(function (m) { return m.held; }).length, sales: sales.length
     };
-    var funnel = [
-      ['سحب', total.leads, '—'],
-      ['اتجاوب عليهم', total.answered, pct(total.answered, total.leads)],
-      ['متابعات', total.fu, pct(total.fu, total.answered)],
-      ['ميتنج', total.meetings, pct(total.meetings, total.fu)],
-      ['ميتنجز حصلت', total.held, pct(total.held, total.meetings)],
-      ['بيعة', total.sales, pct(total.sales, total.held)]
-    ];
+    /* O-KPI-03.R1: the funnel is the design's own function when it answers, so the six steps
+       and the five rates are the numbers the scalar reads and not this screen's arithmetic.
+       The list below is the fallback for a database without crm_kpi_funnel. */
+    var FUNNEL_LABEL = { pulled: 'سحب', answered: 'اتجاوب عليهم', followup: 'متابعات', meeting: 'ميتنج', held: 'ميتنجز حصلت', sale: 'بيعة' };
+    /* the two functions take Cairo dates, and this screen's bounds are instants with an
+       exclusive end, so the last day is included by stepping a millisecond back */
+    var kFrom = cairoYmd(new Date(b.from));
+    var kTo = cairoYmd(new Date(new Date(b.to).getTime() - 1));
+    var funnel = null;
+    try {
+      var fr = await sb.rpc('crm_kpi_funnel', {
+        p_from: kFrom, p_to: kTo,
+        p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id)
+      });
+      if (!fr.error && fr.data && Array.isArray(fr.data.steps) && fr.data.steps.length) {
+        funnel = fr.data.steps.map(function (st) {
+          var r = st.rate_from_previous;
+          return {
+            key: st.key, label: FUNNEL_LABEL[st.key] || st.key, count: st.count || 0,
+            rate: (r === null || r === undefined) ? '—' : (Math.round(Number(r) * 1000) / 10) + '%'
+          };
+        });
+      }
+    } catch (e) { funnel = null; }
+    if (!funnel) {
+      funnel = [
+        { key: 'pulled', label: 'سحب', count: total.leads, rate: '—' },
+        { key: 'answered', label: 'اتجاوب عليهم', count: total.answered, rate: pct(total.answered, total.leads) },
+        { key: 'followup', label: 'متابعات', count: total.fu, rate: pct(total.fu, total.answered) },
+        { key: 'meeting', label: 'ميتنج', count: total.meetings, rate: pct(total.meetings, total.fu) },
+        { key: 'held', label: 'ميتنجز حصلت', count: total.held, rate: pct(total.held, total.meetings) },
+        { key: 'sale', label: 'بيعة', count: total.sales, rate: pct(total.sales, total.held) }
+      ];
+    }
 
-    var states = await fetchAll('lead_state', 'lead_id, status_code', null, 40000);
     var statusNames = {};
     try {
       var stq = await sb.from('lead_status').select('code, name_ar');
       (stq.data || []).forEach(function (x) { statusNames[x.code] = x.name_ar; });
     } catch (e) {}
-    var mix = {};
-    states.forEach(function (x) {
-      if (!allLeads[x.lead_id]) return;
-      var n = statusNames[x.status_code] || x.status_code;
-      mix[n] = (mix[n] || 0) + 1;
-    });
-    var mixRows = Object.keys(mix).sort(function (x, y) { return mix[y] - mix[x]; }).map(function (k) { return [k, mix[k]]; });
+    /* O-KPI-03.R2: the mix is per seller, so a seller burning leads on «مش مهتم» and «رقم
+       غلط» is visible without opening a lead. The function returns one row per seller and
+       result; the fallback builds the same shape from the attempts this screen already read. */
+    var mixRows = null;
+    try {
+      var mx = await sb.rpc('crm_kpi_mix', {
+        p_from: kFrom, p_to: kTo,
+        p_scope: isCompany() ? 'company' : 'team', p_id: isCompany() ? null : (S.me && S.me.id)
+      });
+      if (!mx.error && mx.data && Array.isArray(mx.data.rows) && mx.data.rows.length) mixRows = mx.data.rows;
+    } catch (e) { mixRows = null; }
+    if (!mixRows) {
+      var mixCount = {};
+      att.forEach(function (x) {
+        var k = (x.seller_id || '—') + '|' + (x.outcome || '—');
+        mixCount[k] = (mixCount[k] || 0) + 1;
+      });
+      mixRows = Object.keys(mixCount).map(function (k) {
+        var parts = k.split('|');
+        return { seller_id: parts[0], status_code: parts[1], name_ar: statusNames[parts[1]] || parts[1], count: mixCount[k] };
+      });
+    }
+    /* statusNames labels the fallback's rows with the dictionary's own words */
     return { rows: perSeller, total: total, funnel: funnel, mix: mixRows, pool: poolCount };
   };
 
@@ -817,9 +858,11 @@
             ['النطاق', 'المقياس', 'التارجت', 'الفعلي', 'النسبة'].map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') +
           '</tr></thead><tbody>' + rows.map(function (r) {
             /* O-KPI-06.R1: the share the item reads is [data-t="target"] */
+            /* O-KPI-06.R1: the target and the actual it is measured against are a pair, so
+               a row that shows one of them without the other is not a row at all */
             return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td>' +
-              '<td dir="ltr" style="text-align:start">' + esc(r[2]) + '</td>' +
-              '<td dir="ltr" style="text-align:start">' + esc(r[3]) + '</td>' +
+              '<td dir="ltr" style="text-align:start" data-testid="kpi-target">' + esc(r[2]) + '</td>' +
+              '<td dir="ltr" style="text-align:start" data-testid="kpi-actual">' + esc(r[3]) + '</td>' +
               '<td dir="ltr" style="text-align:start" data-t="target">' + esc(r[4]) + '</td></tr>';
           }).join('') + '</tbody></table></div>'
         : '<p class="muted" data-testid="admin-targets-row-empty">' + T('مفيش بيانات') + '</p>');
@@ -910,7 +953,7 @@
        name without a wrapper. */
     var html = '<div data-testid="admin-kpi" id="screen-kpi">' + kpiSubTabs('numbers') + rangeBar('admin-kpi') +
       '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>' +
-      (S.kpiLocal ? '<p class="muted" data-t="kpi-source">' + T('الأرقام دي محسوبة في الشاشة، مش من دوال crm_kpi_* لسه') + '</p>' : '');
+      (S.kpiLocal ? '<p class="muted" data-t="kpi-source">' + T('صفوف البائعين محسوبة في الشاشة، والمراحل والمزيج من دوال crm_kpi_*') + '</p>' : '');
     /* LLD-1176: the company cell is labelled distinct, because it is not the sum
        of the seller rows — one lead held by two sellers is one here and two
        there (O-KPI-01.R3). */
@@ -921,8 +964,8 @@
       '<div class="card" style="min-width:150px" data-t="pool"><p class="muted" style="margin:0">' + T('البول') + '</p>' +
       '<div style="font-size:26px;font-weight:700" dir="ltr" data-testid="admin-kpi-pool">' + num(F.pool || 0) + '</div></div></div>';
     html += card('البائع', kpiSellerTable(rows), ' data-t="seller-rows"');
-    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'), ' data-t="funnel"');
-    html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
+    html += card('المرحلة', funnelTable(F.funnel || []), ' data-t="funnel"');
+    html += card('مزيج النتائج', mixTable(rows, F.mix || []), ' data-t="mix"');
     html += card('الأهداف', '<div data-slot="targets"><p class="muted">' + T('بيقرأ') + '…</p></div>', ' data-testid="admin-targets"');
     /* 0701: the card carries no title of its own — compareCard paints «مقارنة» once, in the row
        that holds the two month pickers, so the word is not printed twice. */
@@ -936,6 +979,47 @@
     var cslot = host.querySelector('[data-slot="compare"]');
     if (cslot) compareCard(cslot);
   }
+  /* O-KPI-03.R1: one row per funnel step, each carrying the step it is, so a case reads the
+     six counts and the five rates off the row rather than out of the page. */
+  function funnelTable(steps) {
+    if (!steps.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
+    return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-funnel"><thead><tr>' +
+      ['المرحلة', 'العدد', 'النسبة'].map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + steps.map(function (r) {
+        return '<tr data-testid="funnel-step" data-step="' + esc(r.key || '') + '">' +
+          '<td>' + esc(T(r.label || '')) + '</td>' +
+          '<td dir="ltr" style="text-align:start">' + num(r.count || 0) + '</td>' +
+          '<td dir="ltr" style="text-align:start">' + esc(r.rate || '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  /* O-KPI-03.R2: one row per seller, a column per result, so the mix reads across a team and
+     a seller with nothing but «مش مهتم» is a row of one column. */
+  function mixTable(sellerRows, mixRows) {
+    if (!mixRows || !mixRows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
+    var cols = [], seen = {}, by = {};
+    mixRows.forEach(function (r) {
+      var k = r.name_ar || r.status_code || '—';
+      if (!seen[k]) { seen[k] = true; cols.push(k); }
+      var row = by[r.seller_id] || (by[r.seller_id] = { total: 0 });
+      row[k] = (row[k] || 0) + Number(r.count || 0);
+      row.total += Number(r.count || 0);
+    });
+    var list = (sellerRows || []).filter(function (x) { return by[x.id]; });
+    Object.keys(by).forEach(function (id) {
+      if (!list.some(function (x) { return x.id === id; })) list.push({ id: id, name: sellerName(id) });
+    });
+    return '<div class="dtable-wrap"><table class="dtable" data-testid="admin-mix"><thead><tr>' +
+      ['البائع'].concat(cols).concat(['الإجمالي']).map(function (h) { return '<th>' + esc(T(h)) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + list.map(function (sv) {
+        var r = by[sv.id] || {};
+        return '<tr data-testid="mix-row" data-seller="' + esc(sv.id) + '">' +
+          '<td>' + esc(sv.name || '—') + '</td>' +
+          cols.map(function (k) { return '<td dir="ltr" style="text-align:start">' + num(r[k] || 0) + '</td>'; }).join('') +
+          '<td dir="ltr" style="text-align:start">' + num(r.total || 0) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
   /* LLD-791 / LLD-1183: the seller rows, with the state the rule marks and the
      open-batch count the team screen carries. A custom table, not tableHtml,
      because two cells carry their own data-t hooks. */

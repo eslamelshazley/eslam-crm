@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '../fixtures';
-import { hasSeed, loginAsSeed, openRail, openSubTab, saveResult } from '../helpers';
+import { hasSeed, loginAsSeed, openRail, openSubTab, pickResult, field, localDateTime } from '../helpers';
 import { seed, reset } from '../hooks';
 
 const NO_SEED = 'E2E_SEED_USERNAME and E2E_SEED_PASSWORD are not set';
@@ -31,7 +31,9 @@ async function openLeadById(page: Page, leadId: string): Promise<string> {
     if (await row.count()) {
       const det = (await row.getAttribute('data-det')) || '';
       const index = det.replace('det-', '');
-      const panel = page.locator('#det-' + index);
+      /* the open panel answers to #lead-panel and parks its own det-<i> in data-det
+         (app.js LLD-1057), so both addresses are the same element */
+      const panel = page.locator('#lead-panel[data-det="det-' + index + '"], #det-' + index).first();
       /* on a phone the row itself is the tap target; the name link is the desktop one */
       await row.locator('.lname[data-open]').first().click().catch(() => {});
       if (!(await panel.isVisible().catch(() => false))) {
@@ -81,7 +83,15 @@ test.describe('A-UI-04 · the panel on a phone', () => {
     await page.reload();
     await afterBoot(page);
     let index = await openLeadById(page, s.lead_id);
-    await saveResult(page, index, { status: 'interested', callback: new Date(Date.now() + 24 * 3600 * 1000) });
+    const openedLead = await page.locator('#lead-panel').first().getAttribute('data-lead');
+    expect(openedLead, 'the panel that opened is the seeded lead, not another row').toBe(s.lead_id);
+    /* the save is written here rather than through saveResult: its ownership guard resolves the
+       lead by row index, and on a phone the same index exists in more than one list, so it
+       would guard a different row. The panel's own data-lead is the identity that matters, and
+       the line above has just proved it is the seeded lead. */
+    await pickResult(page, index, 'interested');
+    await field(page, index, 'f-callback').fill(localDateTime(new Date(Date.now() + 24 * 3600 * 1000)));
+    await field(page, index, 'save').click();
     await page.waitForTimeout(2500);
 
     await page.reload();

@@ -337,6 +337,14 @@ for (const row of hooks) {
          panel for this row */
       secondRole: row.secondRole || null,
       panelOpened: row.panelOpened === true,
+      /* the two fields the runner reads and the entry never passed through: a row that names the
+         role it is read by, and a row that asks for the fixture it needs before it signs in. An
+         agent proved the gap by putting both on two rows and finding neither in the generated
+         spec, which is how a row ends up red for our reason instead of the product's. */
+      primaryRole: row.primaryRole || null,
+      seed: row.seed || null,
+      setup: row.setup || null,
+      finding: row.finding || null,
     };
     /* the value travels with the case, so a reader sees which boundary, refusal, role or repeat
        action it is about instead of a case that only shares the row's hook */

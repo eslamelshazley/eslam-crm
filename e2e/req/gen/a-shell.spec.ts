@@ -44,7 +44,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-01.R1",
@@ -78,6 +81,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the search starts at 2 characters; one character leaves the list closed"
  },
  {
@@ -112,6 +118,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the search reads the leads table, so row-level security decides what a seller can be shown"
  },
  {
@@ -146,7 +155,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-01.R1",
@@ -181,6 +193,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same box serves a team lead's wider scope"
  },
  {
@@ -216,6 +231,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second search replaces the list rather than appending to it"
  },
  {
@@ -246,7 +264,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_search_lead",
+  "finding": null
  },
  {
   "code": "A-SHELL-01.R2",
@@ -282,6 +303,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_search_lead",
+  "finding": null,
   "value": "a result appears from 2 characters typed, carrying the lead's name and phone"
  },
  {
@@ -319,6 +343,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_search_lead",
+  "finding": null,
   "value": "a lead the user may not see never reaches the list: the search reads the leads table and row-level security decides"
  },
  {
@@ -349,7 +376,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_search_lead",
+  "finding": null
  },
  {
   "code": "A-SHELL-01.R2",
@@ -386,6 +416,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_search_lead",
+  "finding": null,
   "value": "a team lead's search answers from their own wider scope on the same list"
  },
  {
@@ -417,6 +450,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_search_lead",
+  "finding": null,
   "value": "a second search replaces the list rather than appending a second one"
  },
  {
@@ -449,7 +485,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-02.R2",
@@ -483,6 +522,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "01xxxxxxxxx is stored as +201xxxxxxxxx; 10 digits starting with 1 get +20; 00… becomes +…"
  },
  {
@@ -519,6 +561,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "anything that is not +[1-9][0-9]{7,14} is refused with «الرقم مش صح»"
  },
  {
@@ -551,7 +596,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-02.R2",
@@ -586,6 +634,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same normaliser runs on a team lead's number"
  },
  {
@@ -618,6 +669,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same number twice leaves one phone_e164 on the profile"
  },
  {
@@ -652,7 +706,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-03.R1",
@@ -687,6 +744,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "data-theme is written before the first paint by the inline script in index.html"
  },
  {
@@ -722,6 +782,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a stored value that is not dark falls back to light"
  },
  {
@@ -756,7 +819,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-03.R1",
@@ -790,6 +856,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the stored theme applies on the team lead's screen too"
  },
  {
@@ -824,6 +893,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "setting the same theme twice leaves one data-theme value"
  },
  {
@@ -848,7 +920,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-04.R1",
@@ -880,6 +955,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "lang and dir flip together: en with ltr, ar with rtl"
  },
  {
@@ -912,6 +990,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a label with no dictionary entry stays as it was rather than blanking"
  },
  {
@@ -936,7 +1017,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-04.R1",
@@ -966,6 +1050,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the EN switch covers the team lead's screens too"
  },
  {
@@ -991,6 +1078,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "switching to the same language twice leaves one lang and one dir"
  },
  {
@@ -1025,7 +1115,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-04.R2",
@@ -1060,6 +1153,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "crm_lang is written on every switch and read before the first paint"
  },
  {
@@ -1095,6 +1191,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "with no stored crm_lang the app boots Arabic and rtl"
  },
  {
@@ -1129,7 +1228,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-04.R2",
@@ -1162,6 +1264,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the stored language boots on a team lead's device too"
  },
  {
@@ -1196,6 +1301,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two reloads keep the same language"
  },
  {
@@ -1215,7 +1323,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-05.R1",
@@ -1242,6 +1353,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the dictionary covers table headers and empty states, not only labels"
  },
  {
@@ -1267,6 +1381,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a management screen the dictionary misses keeps its Arabic rather than blanking"
  },
  {
@@ -1286,7 +1403,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-05.R1",
@@ -1312,6 +1432,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team lead's management screens are covered as well as the owner's"
  },
  {
@@ -1332,6 +1455,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "switching language twice does not stack a second translation on a node"
  },
  {
@@ -1357,7 +1483,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-06.R1",
@@ -1383,6 +1512,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the row is hidden until the browser offers beforeinstallprompt"
  },
  {
@@ -1409,6 +1541,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "in standalone display-mode the row never renders at all"
  },
  {
@@ -1434,7 +1569,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-06.R1",
@@ -1461,6 +1599,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same row serves a team lead"
  },
  {
@@ -1488,6 +1629,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "after appinstalled the row stays hidden"
  },
  {
@@ -1508,7 +1652,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-08.R1",
@@ -1534,6 +1681,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the strip #fatal records every failure; the toast is capped at three per page load"
  },
  {
@@ -1561,6 +1711,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the rail stays usable after a crash: the handler clicks the leads tab"
  },
  {
@@ -1581,7 +1734,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-08.R1",
@@ -1608,6 +1764,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's screen recovers the same way"
  },
  {
@@ -1629,6 +1788,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a screen that throws in a loop toasts at most three times and no more"
  },
  {
@@ -1656,7 +1818,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_cairo_edge",
+  "finding": null
  },
  {
   "code": "A-SHELL-10.R1",
@@ -1689,6 +1854,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_cairo_edge",
+  "finding": null,
   "value": "a lead saved at 23:30 Cairo keeps that day and that time, so it lands on today's Cairo day list"
  },
  {
@@ -1724,6 +1892,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_cairo_edge",
+  "finding": null,
   "value": "whatever the device clock says, the calendar is the one on screen"
  },
  {
@@ -1751,7 +1922,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_cairo_edge",
+  "finding": null
  },
  {
   "code": "A-SHELL-10.R1",
@@ -1785,6 +1959,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_cairo_edge",
+  "finding": null,
   "value": "the calendar and the report ranges read Cairo for a team lead too"
  },
  {
@@ -1813,6 +1990,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": "test_seed_cairo_edge",
+  "finding": null,
   "value": "two draws of the same day give the same day key"
  },
  {
@@ -1845,7 +2025,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-02.R3",
@@ -1880,6 +2063,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a valid phone must normalise to +20 and the email must match ^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
  },
  {
@@ -1917,6 +2103,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an email outside that pattern gets «الإيميل مش صح»"
  },
  {
@@ -1949,7 +2138,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-02.R3",
@@ -1984,6 +2176,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead reads the same two fields read-only and the save is hidden (LLD-845)"
  },
  {
@@ -2017,6 +2212,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same pair twice leaves the same profile row"
  },
  {
@@ -2046,7 +2244,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-02.R4",
@@ -2081,6 +2282,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a phone already on another profile answers phone_taken with data-code err.phone_taken"
  },
  {
@@ -2114,6 +2318,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«الرقم ده مستخدم على حساب تاني» and nothing changes on the profile"
  },
  {
@@ -2143,7 +2350,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-02.R4",
@@ -2179,6 +2389,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same duplicate check runs on a team lead's number"
  },
  {
@@ -2209,6 +2422,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same duplicate leaves the profile unchanged"
  },
  {
@@ -2229,7 +2445,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-07.R2",
@@ -2256,6 +2475,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the stamp carries the build the page is running: 20261231-0027"
  },
  {
@@ -2282,6 +2504,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no reload when the stored build already matches"
  },
  {
@@ -2302,7 +2527,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-07.R2",
@@ -2329,6 +2557,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the build check runs at boot for every role"
  },
  {
@@ -2350,6 +2581,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second check with the same build does not reload again (sessionStorage crm_build_reloaded)"
  },
  {
@@ -2370,7 +2604,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-07.R3",
@@ -2397,6 +2634,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one reload per page load: sessionStorage crm_build_reloaded guards the second"
  },
  {
@@ -2423,6 +2663,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no reload while no new worker activates"
  },
  {
@@ -2443,7 +2686,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-07.R3",
@@ -2470,6 +2716,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's open tab reloads the same way"
  },
  {
@@ -2491,6 +2740,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two worker activations reload once"
  },
  {
@@ -2525,7 +2777,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-09.R2",
@@ -2559,6 +2814,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a draft typed inside 30 days comes back on redraw for the same user, screen and field"
  },
  {
@@ -2593,6 +2851,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the draft is on the device under crm_drafts, keyed u:<uid>|f:<screen>:<field>"
  },
  {
@@ -2627,7 +2888,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-09.R2",
@@ -2661,6 +2925,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the same per-user draft serves a team lead"
  },
  {
@@ -2695,6 +2962,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "typing twice keeps one draft per key"
  },
  {
@@ -2715,7 +2985,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out."
  },
  {
   "code": "A-SHELL-09.R3",
@@ -2735,7 +3008,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out."
  },
  {
   "code": "A-SHELL-09.R3",
@@ -2755,7 +3031,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out."
  },
  {
   "code": "A-SHELL-09.R3",
@@ -2775,7 +3054,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out."
  },
  {
   "code": "A-SHELL-09.R3",
@@ -2795,7 +3077,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out."
  },
  {
   "code": "A-SHELL-09.R3",
@@ -2815,7 +3100,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the hook is a panel field (#f-note-<i>) and the requirement is about the state after sign-out, which empties the panel (clearUserCache, app.js:560-575), so no case can hold both the hook and the state it describes. It needs a hook that survives the sign-out, or a hand-written case. | same: proving 'no draft of that user remains' means being signed out, and the panel the hook names is gone by then. | same, on the second session. | same: there is no panel to hold the hook in after the first sign-out."
  },
  {
   "code": "A-SHELL-09.R4",
@@ -2842,7 +3130,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-09.R4",
@@ -2876,6 +3167,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "draftSweep drops a draft whose lead is not in the user's scope at load"
  },
  {
@@ -2909,6 +3203,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a draft on a lead the user lost is gone at the next load"
  },
  {
@@ -2936,7 +3233,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-09.R4",
@@ -2970,6 +3270,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the sweep reads a team lead's scope, not only their own leads"
  },
  {
@@ -2998,6 +3301,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves the key gone"
  },
  {
@@ -3025,7 +3331,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-09.R5",
@@ -3059,6 +3368,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "31 days old is dropped and 29 days old is kept: DRAFT_TTL_MS = 30 * 86400000"
  },
  {
@@ -3092,6 +3404,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "an expired draft is deleted from storage, not just ignored"
  },
  {
@@ -3119,7 +3434,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-SHELL-09.R5",
@@ -3153,6 +3471,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the same 30-day rule applies on a team lead's device"
  },
  {
@@ -3181,6 +3502,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a second load of a 31-day draft leaves it deleted"
  }
 ] as any[];

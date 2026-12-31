@@ -33,7 +33,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-01.R1",
@@ -56,6 +59,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one panel at a time — `openPanel(i)` closes the previous `#det-<i>`; the boxes equal `test_scalar('panel_boxes',{result})`"
  },
  {
@@ -79,6 +85,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: opening a second lead replaces the first panel instead of refusing"
  },
  {
@@ -102,7 +111,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-01.R1",
@@ -125,6 +137,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead opens the same lead from the team's pipeline — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -148,6 +163,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second open of the same lead leaves one panel — the same `#det-<i>`, not two"
  },
  {
@@ -168,7 +186,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-02.R1",
@@ -189,6 +210,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«جديد» shows the note box and the DND tick only — `applyResultVis(i)` against `test_scalar('panel_boxes',{result:'new'})`"
  },
  {
@@ -210,6 +234,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the other boxes are hidden, not disabled"
  },
  {
@@ -230,7 +257,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-02.R1",
@@ -251,6 +281,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same boxes on the same lead — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -272,6 +305,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second apply leaves the same boxes — visibility is recomputed from the result, not toggled twice"
  },
  {
@@ -292,7 +328,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-04.R1",
@@ -313,6 +352,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "budget, payment, type, area, CIL, note and the next-call time — `test_scalar('panel_boxes',{result:'interested'})`"
  },
  {
@@ -334,6 +376,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal for the boxes; the save needs a callback: `refused:callback_required` «حدد معاد المكالمة الجاية الأول»"
  },
  {
@@ -354,7 +399,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-04.R1",
@@ -375,6 +423,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same boxes — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -396,6 +447,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second apply leaves the same boxes — recomputed from the result, not doubled"
  },
  {
@@ -416,7 +470,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-04.R2",
@@ -437,6 +494,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an empty next-call time is the boundary — the guard at app.js:3265 fires before the call"
  },
  {
@@ -458,6 +518,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "client guard → «حدد معاد المكالمة الجاية الأول» (`err.callback_required`); the server repeats it as `refused:callback_required`"
  },
  {
@@ -478,7 +541,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-04.R2",
@@ -499,6 +565,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the lead still at its old status — `lead_state.status_code` unchanged and no `attempts` row"
  },
  {
@@ -520,6 +589,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save with no callback is refused the same way — nothing written, `attempts` count unchanged"
  },
  {
@@ -544,7 +616,10 @@ const ROWS = [
   },
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R2",
@@ -567,6 +642,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`meetings.held = true` keeps the details box and opens its fields — `[data-testid=meetbox]`"
  },
  {
@@ -590,6 +668,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the box is a state of `meetings.held`; a save without a meeting raises `refused:meeting_required`"
  },
  {
@@ -614,7 +695,10 @@ const ROWS = [
   },
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R2",
@@ -637,6 +721,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same held meeting and its details — pm 'Meeting and its details [read, own record]' = 1 for T1"
  },
  {
@@ -660,6 +747,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second «الميتنج تم» leaves one `meetings` row — `held` true once"
  },
  {
@@ -681,7 +771,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R3",
@@ -703,6 +796,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one `meetings` row per lead — a changed time updates `scheduled_at`, it does not insert"
  },
  {
@@ -725,6 +821,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the update writes; a write against a missing lead raises `refused:lead_not_found`"
  },
  {
@@ -746,7 +845,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R3",
@@ -768,6 +870,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same single meeting in the calendar day list — pm 'Meeting and its details [read, own record]' = 1 for T1"
  },
  {
@@ -790,6 +895,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save with a new time leaves one `meetings` row carrying the new `scheduled_at`"
  },
  {
@@ -810,7 +918,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-06.R1",
@@ -831,6 +942,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«اهتمام مستقبلي» shows the note box only and keeps `leads.owner_id`, so the lead stays reachable with no open batch"
  },
  {
@@ -852,6 +966,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the result keeps the lead; a stale panel raises `refused:stale_save`"
  },
  {
@@ -872,7 +989,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-06.R1",
@@ -893,6 +1013,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same lead in the future-interest tab — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -914,6 +1037,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `lead_state` row and `leads.owner_id` unchanged"
  },
  {
@@ -937,7 +1063,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-07.R1",
@@ -961,6 +1090,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«حط وحدة جديدة» opens the unit form with the lead attached — `openResaleForLead(lead)` writes `resale_units` and `resale_interests` with no review step"
  },
  {
@@ -985,6 +1117,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal for a seller: the unit saves directly; a missing unit field raises `refused:deal_field_required`"
  },
  {
@@ -1008,7 +1143,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-07.R1",
@@ -1032,6 +1170,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales reads the same unit and its interested client — pm 'Resale unit [read, other record]' = 1 for H, 0 for S1 on another seller's"
  },
  {
@@ -1056,6 +1197,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same unit leaves one `resale_units` row and one `resale_interests` link"
  },
  {
@@ -1076,7 +1220,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-08.R1",
@@ -1097,6 +1244,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«رقم غلط» shows the note box only — no rich, callback or meeting box (`applyResultVis`)"
  },
  {
@@ -1118,6 +1268,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal for the boxes; the save blocks the number (D4) and a seller cannot lift it — `refused:seller_cannot_lift`"
  },
  {
@@ -1138,7 +1291,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-08.R1",
@@ -1159,6 +1315,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same panel and the blocked number — pm 'DND and the blocked-number list [read, other record]' = 1 for T1"
  },
  {
@@ -1180,6 +1339,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `suppression` row — the number is blocked once"
  },
  {
@@ -1200,7 +1362,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-10.R1",
@@ -1221,6 +1386,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one transaction: status, attempt and meeting move together — `crm_save_result` (0235), so a failure writes none of them"
  },
  {
@@ -1242,6 +1410,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_save_result` refuses `refused:attempt_cap`, `refused:stale_save`, `refused:callback_required` and `refused:meeting_required`; the build carries no failure-injection hook (`test_fail_next` is not in it)"
  },
  {
@@ -1262,7 +1433,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-10.R1",
@@ -1283,6 +1457,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same unchanged state after a failed save — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -1304,6 +1481,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save after a failure is the same call: `attempts` and `meetings` counts unchanged"
  },
  {
@@ -1324,7 +1504,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-10.R2",
@@ -1345,6 +1528,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the panel closes and «اتسجل» toasts — `#toast` text after a successful save and `#det-<i>` hidden"
  },
  {
@@ -1366,6 +1552,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a failed save keeps the panel open with `err.<code>` instead of closing it"
  },
  {
@@ -1386,7 +1575,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-10.R2",
@@ -1407,6 +1599,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the new status on the row — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -1428,6 +1623,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same result leaves one `attempts` row and the panel closed again"
  },
  {
@@ -1448,7 +1646,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-11.R1",
@@ -1469,6 +1670,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the down-payment picker only for تقسيط, its free-text box only for «أخرى» — `applyResultVis(i)`"
  },
  {
@@ -1490,6 +1694,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: switching payment to cash hides and clears the band rather than saving a stale one"
  },
  {
@@ -1510,7 +1717,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-11.R1",
@@ -1531,6 +1741,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same payment and down payment — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -1552,6 +1765,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second switch to cash leaves the down payment cleared, not doubled"
  },
  {
@@ -1573,7 +1789,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-11.R2",
@@ -1595,6 +1814,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`lead_state.payment_type` and `down_payment_code` repaint on reopen — the band and the free text are stored as chosen"
  },
  {
@@ -1617,6 +1839,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the values are stored; a stale panel raises `refused:stale_save`"
  },
  {
@@ -1638,7 +1863,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-11.R2",
@@ -1660,6 +1888,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same values — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -1682,6 +1913,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `lead_state` row carrying the last values"
  },
  {
@@ -1702,7 +1936,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-12.R1",
@@ -1723,6 +1960,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the answer lives on `lead_cil.needs_cil` and survives a reload — `saveCil(lead,true)`"
  },
  {
@@ -1744,6 +1984,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the answer writes; a write against a missing lead raises `refused:lead_not_found`"
  },
  {
@@ -1764,7 +2007,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-12.R1",
@@ -1785,6 +2031,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same answer — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -1806,6 +2055,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second «yes» leaves one `lead_cil` row — the same row is updated"
  },
  {
@@ -1826,7 +2078,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-13.R1",
@@ -1847,6 +2102,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "voided attempts are out of both list and count — `voided_at` (0224); `test_rows('attempts',{lead_id,voided:false})` newest first"
  },
  {
@@ -1868,6 +2126,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the list is a read; voiding after the window is refused `refused:undo_window`"
  },
  {
@@ -1888,7 +2149,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-13.R1",
@@ -1909,6 +2173,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same history — pm 'Attempt and call history [read, own record]' = 1 for T1, 0 for S1 on another seller's"
  },
  {
@@ -1930,6 +2197,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second void of the same attempt is refused `refused:attempt_not_found` — the list stays as it was"
  },
  {
@@ -1950,7 +2220,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-13.R2",
@@ -1971,6 +2244,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "three separate values: `leads.last_attempt_at`, `lead_state.updated_at`, `leads.updated_at` — the update time is the newest of the three"
  },
  {
@@ -1992,6 +2268,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the three are read from their own columns; one timestamp standing for another is the defect the requirement names"
  },
  {
@@ -2012,7 +2291,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-13.R2",
@@ -2033,6 +2315,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same three times — pm 'Attempt and call history [read, own record]' = 1 for T1"
  },
  {
@@ -2054,6 +2339,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the same three values — no column is overwritten by another"
  },
  {
@@ -2077,7 +2365,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-13.R3",
@@ -2100,6 +2391,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one group per batch, newest first — the groups equal `test_scalar('attempts_by_batch')`"
  },
  {
@@ -2123,6 +2417,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the groups are a read; a lead pulled once has one group"
  },
  {
@@ -2146,7 +2443,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-13.R3",
@@ -2169,6 +2469,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same groups — pm 'Attempt and call history [read, own record]' = 1 for T1"
  },
  {
@@ -2192,6 +2495,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the same groups — one group per batch and no attempt counted twice"
  },
  {
@@ -2212,7 +2518,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-14.R1",
@@ -2233,6 +2542,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the tick writes `leads.is_dnc` at once and reverts if the write fails — `toggleDnc(i)` then `crm_set_dnc`"
  },
  {
@@ -2254,6 +2566,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_set_dnc` refuses `refused:not_yours` and `refused:lead_not_found`; the tick reverts to its old state"
  },
  {
@@ -2274,7 +2589,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-14.R1",
@@ -2295,6 +2613,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same DND — pm 'DND and the blocked-number list [read, other record]' = 1 for T1"
  },
  {
@@ -2316,6 +2637,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second tick unticks it — one flag on one column, `leads.is_dnc` false again"
  },
  {
@@ -2336,7 +2660,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-14.R2",
@@ -2357,6 +2684,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a blocked lead is out of `lead_pool` (0158: `coalesce(l.is_dnc,false) = false`), so no pull can hand it out"
  },
  {
@@ -2378,6 +2708,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "not refused, filtered: the pull never sees it; an empty pool answers `refused:pool_empty`"
  },
  {
@@ -2398,7 +2731,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-14.R2",
@@ -2419,6 +2755,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's pool figure excludes it too — the same view"
  },
  {
@@ -2440,6 +2779,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull leaves it out again — `is_dnc` unchanged and no `batch_leads` row for it"
  },
  {
@@ -2460,7 +2802,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R1",
@@ -2481,6 +2826,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`href` is `tel:` plus `leads.phone_e164`, stored in +20 form — a number it cannot normalise is refused at the add"
  },
  {
@@ -2502,6 +2850,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_add_lead` refuses a number it cannot normalise: `refused:bad_phone` («That number is not valid»)"
  },
  {
@@ -2522,7 +2873,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R1",
@@ -2543,6 +2897,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same number and the same link on the lead — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -2564,6 +2921,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one link with the same `href` — the row is repainted from `leads.phone_e164`"
  },
  {
@@ -2581,7 +2941,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-16.R1",
@@ -2598,7 +2961,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-16.R1",
@@ -2615,7 +2981,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-16.R1",
@@ -2632,7 +3001,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-16.R1",
@@ -2649,7 +3021,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-16.R1",
@@ -2666,7 +3041,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-17.R1",
@@ -2686,7 +3064,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-17.R1",
@@ -2707,6 +3088,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the fields stay locked while `meetings.held` is false and open after the tick — `[data-testid=meet-field]`"
  },
  {
@@ -2728,6 +3112,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the lock is a state of `held`; saving extras on an unheld meeting writes nothing"
  },
  {
@@ -2748,7 +3135,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-17.R1",
@@ -2769,6 +3159,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same locked fields — pm 'Meeting and its details [read, own record]' = 1 for T1"
  },
  {
@@ -2790,6 +3183,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second tick leaves the fields open once — `meetings.held` true, not a second meeting"
  },
  {
@@ -2810,7 +3206,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-17.R2",
@@ -2831,6 +3230,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the details land on the `meetings` row and read back in the day list (`[data-testid=cal-day-meet]`)"
  },
  {
@@ -2852,6 +3254,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the details write onto the meeting; a missing meeting raises `refused:lead_not_found`"
  },
  {
@@ -2872,7 +3277,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-17.R2",
@@ -2893,6 +3301,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same feedback line in the day list — pm 'Meeting and its details [read, own record]' = 1 for T1"
  },
  {
@@ -2914,6 +3325,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one meeting row carrying the last details"
  },
  {
@@ -2937,7 +3351,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-18.R2",
@@ -2961,6 +3378,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the author or a manager deletes one roleplay — the `roleplays_delete` policy (`author_id = auth.uid() or is_owner() or same_team(author_id)`)"
  },
  {
@@ -2985,6 +3405,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "another seller's roleplay is not deletable: the policy's `using` refuses it and the row stays"
  },
  {
@@ -3008,7 +3431,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-18.R2",
@@ -3032,6 +3458,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: a team lead deletes a roleplay on their team's lead through `same_team` — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -3056,6 +3485,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second delete leaves nothing more to delete — the row is gone, the lead and the other roleplays unchanged"
  },
  {
@@ -3078,7 +3510,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-19.R1",
@@ -3101,6 +3536,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a boss adds and removes labels on any visible lead — `setLeadLabels()`; `canLabelLeads()` is true for the owner and the team lead (app.js:3684)"
  },
  {
@@ -3124,6 +3562,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller is refused «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس» (`err.label_edit`) on the same control"
  },
  {
@@ -3146,7 +3587,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-19.R1",
@@ -3169,6 +3613,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "S: the seller sees no add control, and the forced `test_force('lead_labels','add','seller',<lead>)` is refused with the same sentence"
  },
  {
@@ -3192,6 +3639,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second add of the same label leaves one `lead_labels` row — the pair is unique"
  },
  {
@@ -3216,7 +3666,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-19.R2",
@@ -3239,6 +3692,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the control is absent for a seller: `canLabelLeads()` is false for role seller (app.js:3684)"
  },
  {
@@ -3262,6 +3718,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`err.label_edit` «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس»; a forced `test_force('lead_labels','add','seller',<lead>)` is refused with it"
  },
  {
@@ -3286,7 +3745,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-19.R2",
@@ -3309,6 +3771,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead has the control and the write — `canLabelLeads()` true, pm 'Labels on a lead [read, own record]' = 1 for T1"
  },
  {
@@ -3332,6 +3797,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second forced add is refused the same way — `lead_labels` unchanged"
  },
  {
@@ -3353,7 +3821,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-20.R1",
@@ -3375,6 +3846,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«رقم غلط» writes a `suppression` row for the phone (D4), and `lead_pool` excludes that phone (0158)"
  },
  {
@@ -3397,6 +3871,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "lifting is not the seller's: `crm_lift_block` refuses `refused:seller_cannot_lift` «فك الحظر للإدارة بس»"
  },
  {
@@ -3418,7 +3895,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-20.R1",
@@ -3440,6 +3920,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales lifts the block with `crm_lift_block`; a seller is refused `refused:seller_cannot_lift`"
  },
  {
@@ -3462,6 +3945,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `suppression` row — the number is blocked once and never pulled again"
  },
  {
@@ -3488,7 +3974,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-21.R1",
@@ -3514,6 +4003,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the D4 table per result: keep (follow-up, meeting, future interest), return (new, broker, resale, not interested), block (not interested, wrong number, broker) — `test_scalar('final_state',{result})`"
  },
  {
@@ -3540,6 +4032,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: each result produces its own state; a block is lifted only by `crm_lift_block`, which refuses a seller `refused:seller_cannot_lift`"
  },
  {
@@ -3566,7 +4061,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-21.R1",
@@ -3592,6 +4090,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner reads the same final state on the data table and the blocked list — pm 'Lead: contact, result, note, callback [read, other record]' = 1 for O"
  },
  {
@@ -3618,6 +4119,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same result leaves the same state — one `lead_state` row and one `suppression` row where the table blocks"
  },
  {
@@ -3639,7 +4143,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-03.R2",
@@ -3661,6 +4168,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«مش مهتم» shows the note box only — `applyResultVis(i)` against `test_scalar('panel_boxes',{result})`"
  },
  {
@@ -3683,6 +4193,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal for the boxes; the save's own refusal on a stale panel is `refused:stale_save`"
  },
  {
@@ -3704,7 +4217,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-03.R2",
@@ -3726,6 +4242,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same panel for the lead — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -3748,6 +4267,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of «مش مهتم» leaves one `attempts` row and one `lead_state` — no second result row"
  },
  {
@@ -3769,7 +4291,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-03.R3",
@@ -3791,6 +4316,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the block carries the status name as its reason — `leads.dnc_reason` plus a `suppression` row for the phone"
  },
  {
@@ -3813,6 +4341,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "lifting it is refused to a seller: `crm_lift_block` → `refused:seller_cannot_lift` «فك الحظر للإدارة بس»"
  },
  {
@@ -3834,7 +4365,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-03.R3",
@@ -3856,6 +4390,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales or the owner lifts the block — `crm_lift_block` refuses a seller `refused:seller_cannot_lift`"
  },
  {
@@ -3878,6 +4415,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `suppression` row for the phone — the block is written once"
  },
  {
@@ -3900,7 +4440,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R4",
@@ -3923,6 +4466,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an empty meeting time is the boundary — the guard at app.js:3266 fires before the call"
  },
  {
@@ -3946,6 +4492,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "client guard → «حدد معاد الميتنج الأول» (`err.meeting_required`); the server repeats `refused:meeting_required`"
  },
  {
@@ -3968,7 +4517,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R4",
@@ -3991,6 +4543,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the lead unchanged — no `meetings` row and `lead_state.status_code` as it was"
  },
  {
@@ -4014,6 +4569,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save with no time is refused the same way — nothing written"
  },
  {
@@ -4036,7 +4594,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R5",
@@ -4059,6 +4620,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the `meetings` row is written in the same save as the result — `crm_save_result` (0235)"
  },
  {
@@ -4082,6 +4646,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the pair is written together; a stale panel raises `refused:stale_save`"
  },
  {
@@ -4104,7 +4671,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-05.R5",
@@ -4127,6 +4697,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same meeting in the meeting tab and on the calendar — pm 'Meeting and its details [read, own record]' = 1 for T1"
  },
  {
@@ -4150,6 +4723,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `meetings` row — the time updates, no second meeting"
  },
  {
@@ -4171,7 +4747,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-09.R2",
@@ -4193,6 +4772,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«بروكر» is one of the picker's options and its chip paints on the row — `#f-status-<i>` options"
  },
  {
@@ -4215,6 +4797,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the option is offered and the save writes; a stale panel raises `refused:stale_save`"
  },
  {
@@ -4236,7 +4821,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-09.R2",
@@ -4258,6 +4846,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same broker chip — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -4280,6 +4871,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of «بروكر» leaves one `lead_state` row and one block"
  },
  {
@@ -4301,7 +4895,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-09.R3",
@@ -4323,6 +4920,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the D4 row for «بروكر»: a `suppression` row with the status as its reason, and `leads.owner_id` null"
  },
  {
@@ -4345,6 +4945,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "lifting it is the head of sales' or the owner's — `crm_lift_block` refuses a seller `refused:seller_cannot_lift`"
  },
  {
@@ -4366,7 +4969,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-09.R3",
@@ -4388,6 +4994,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales lifts the block with `crm_lift_block`; a seller is refused `refused:seller_cannot_lift`"
  },
  {
@@ -4410,6 +5019,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `suppression` row and `leads.owner_id` still null"
  },
  {
@@ -4432,7 +5044,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-12.R3",
@@ -4455,6 +5070,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a yes paints the prefilled mail, `[data-testid=cil-photo]` and «CIL اتبعت» — `lead_cil.needs_cil` true"
  },
  {
@@ -4478,6 +5096,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the controls follow the answer; a photo upload with no lead raises `refused:lead_not_found`"
  },
  {
@@ -4500,7 +5121,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-12.R3",
@@ -4523,6 +5147,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same controls and the marked chip — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -4546,6 +5173,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second yes leaves one `lead_cil` row and the same controls"
  },
  {
@@ -4568,7 +5198,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-12.R4",
@@ -4591,6 +5224,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«CIL اتبعت» writes `lead_cil.sent_at` and the row chip marks; the photo lands in `lead_cil.photo_path`"
  },
  {
@@ -4614,6 +5250,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the marks write; a write against a missing lead raises `refused:lead_not_found`"
  },
  {
@@ -4636,7 +5275,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-12.R4",
@@ -4659,6 +5301,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the marked chip — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -4682,6 +5327,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second «CIL اتبعت» leaves one `sent_at` — the same row is written again"
  },
  {
@@ -4701,7 +5349,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R4",
@@ -4720,7 +5371,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R4",
@@ -4739,7 +5393,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R4",
@@ -4758,7 +5415,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R4",
@@ -4777,7 +5437,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R4",
@@ -4796,7 +5459,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R5",
@@ -4815,7 +5481,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R5",
@@ -4834,7 +5503,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R5",
@@ -4853,7 +5525,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R5",
@@ -4872,7 +5547,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R5",
@@ -4891,7 +5569,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-15.R5",
@@ -4910,7 +5591,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-18.R3",
@@ -4933,7 +5617,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-18.R3",
@@ -4957,6 +5644,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one roleplay per lead and author — `roleplays.author_id` with the lead, saved by `saveRoleplay()`"
  },
  {
@@ -4981,6 +5671,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the save writes; another author's roleplay is not editable under the same policy"
  },
  {
@@ -5004,7 +5697,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-18.R3",
@@ -5028,6 +5724,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same roleplay under the author's name (`same_team` on the read policy)"
  },
  {
@@ -5052,6 +5751,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save by the same author leaves one roleplay row for that lead and author"
  },
  {
@@ -5075,7 +5777,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-18.R4",
@@ -5099,6 +5804,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a shared roleplay names the other agent (`roleplays.with_id`) and shows under «رول بلاي مشترك معاك»"
  },
  {
@@ -5123,6 +5831,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the share writes; the read policy admits the named agent (`with_id = auth.uid()`)"
  },
  {
@@ -5146,7 +5857,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LEAD-18.R4",
@@ -5170,6 +5884,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads it through `same_team`; the named agent reads it through `with_id`"
  },
  {
@@ -5194,6 +5911,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one shared roleplay for the same pair, not two"
  }
 ] as any[];

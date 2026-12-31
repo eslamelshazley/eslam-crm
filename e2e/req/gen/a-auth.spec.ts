@@ -36,7 +36,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-01.R1",
@@ -66,6 +69,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the username is trimmed and lowercased before the internal email is built, so «QA » signs in as qa"
  },
  {
@@ -94,6 +100,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a wrong username and a wrong password get the one message «اسم المستخدم أو الباسورد غلط.» with data-code err.login_failed"
  },
  {
@@ -120,7 +129,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-01.R1",
@@ -149,6 +161,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead signs in through the same card and gets the team-lead rail of eleven tabs"
  },
  {
@@ -178,6 +193,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second sign-in with the same credentials leaves one rail, not two"
  },
  {
@@ -206,7 +224,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-01.R2",
@@ -235,6 +256,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the field is masked from the first paint: type=password until the eye is pressed"
  },
  {
@@ -264,6 +288,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the eye is a type=button, so pressing it never submits the form"
  },
  {
@@ -292,7 +319,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-01.R2",
@@ -320,6 +350,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team lead's sign-in carries the same masked field"
  },
  {
@@ -348,6 +381,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one toggle per field, so pressing it twice cannot leave a second revealed field"
  },
  {
@@ -390,7 +426,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-02.R1",
@@ -440,6 +479,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one message for both wrong cases, carried by #login-msg with class msg err"
  },
  {
@@ -489,6 +531,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a wrong username and a wrong password get the one message «اسم المستخدم أو الباسورد غلط.» with data-code err.login_failed"
  },
  {
@@ -531,7 +576,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-02.R1",
@@ -580,6 +628,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's wrong password gets the same single form and message"
  },
  {
@@ -623,6 +674,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second wrong attempt leaves the one message node, not two"
  },
  {
@@ -665,7 +719,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-02.R2",
@@ -714,6 +771,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "5 characters is refused before the server is called, 6 is accepted: password.length < 6"
  },
  {
@@ -764,6 +824,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«اكتب اسم المستخدم وباسورد 6 حروف على الأقل.» with data-code err.short_password"
  },
  {
@@ -806,7 +869,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-02.R2",
@@ -855,6 +921,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same six-character floor applies to a team lead's sign-in"
  },
  {
@@ -898,6 +967,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second short attempt leaves the same one message"
  },
  {
@@ -923,7 +995,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-03.R1",
@@ -954,6 +1029,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "«خروج» sits in the avatar menu and is hidden until the avatar is pressed"
  },
  {
@@ -985,6 +1063,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "sign-out is reachable only from the avatar menu: no logout control sits on any screen"
  },
  {
@@ -1010,7 +1091,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-03.R1",
@@ -1042,6 +1126,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead has the same avatar menu and the same logout"
  },
  {
@@ -1068,6 +1155,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "signing out twice leaves one shell, not two"
  },
  {
@@ -1095,7 +1185,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-04.R1",
@@ -1128,6 +1221,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "exactly crm_build, crm_lang and crm_theme survive the sweep (KEEP, app.js:550)"
  },
  {
@@ -1161,6 +1257,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "every other crm* key goes, including crm_drafts and crmtab:<uid>"
  },
  {
@@ -1188,7 +1287,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-04.R1",
@@ -1221,6 +1323,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's sign-out leaves the same three keys"
  },
  {
@@ -1249,6 +1354,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "signing out twice leaves the same three keys"
  },
  {
@@ -1279,7 +1387,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-04.R2",
@@ -1315,6 +1426,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "#seller is emptied: no lead row survives the sign-out"
  },
  {
@@ -1351,6 +1465,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a reload cannot repaint the previous user: the card is up, not the old screen"
  },
  {
@@ -1381,7 +1498,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-04.R2",
@@ -1417,6 +1537,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's #seller is emptied the same way"
  },
  {
@@ -1448,6 +1571,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a reload after sign-out leaves #owner empty too"
  },
  {
@@ -1468,7 +1594,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-05.R1",
@@ -1496,6 +1625,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "active = false is refused after the password check: data-code err.inactive, «الحساب ده مش مفعّل. كلم صاحب الشركة.»"
  },
  {
@@ -1522,6 +1654,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a live account never sees the blocked message"
  },
  {
@@ -1542,7 +1677,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-05.R1",
@@ -1569,6 +1707,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a deactivated team lead is blocked on the same card"
  },
  {
@@ -1590,6 +1731,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second attempt on a disabled account leaves one message and no session"
  },
  {
@@ -1616,7 +1760,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1636,7 +1783,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1656,7 +1806,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1682,7 +1835,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1702,7 +1858,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1728,7 +1887,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the requirement names 7 / 9 / 10 / 16 tabs; the build has SELLER_TABS 7, TL_TABS 11, HOS_TABS 12, OWNER_TABS 16, and A-AUTH-06.R3 records the 12. 9 and 10 are not values the product has, so no boundary value exists to write. | same: a tab count the product does not have cannot be refused or asserted. The requirement's sentence is the stale side. | same: the second role's tab list (head of sales, 12) is not the 10 the requirement names. | same: there is no value here to repeat, only a sentence to correct."
  },
  {
   "code": "A-AUTH-06.R2",
@@ -1759,7 +1921,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-06.R2",
@@ -1790,6 +1955,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the saved tab is crmtab:<uid>; a reload keeps one tab active"
  },
  {
@@ -1821,6 +1989,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a saved key that is not one of this role's tabs is ignored and the role home wins"
  },
  {
@@ -1852,7 +2023,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-06.R2",
@@ -1883,6 +2057,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's saved tab is read from the same key and lands on the team-lead rail"
  },
  {
@@ -1914,6 +2091,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second reload keeps the same single active tab"
  },
  {
@@ -1943,7 +2123,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-07.R1",
@@ -1974,6 +2157,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a live session boots past the card: one rail and the login card hidden"
  },
  {
@@ -2004,6 +2190,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the card is not painted over a session that was read"
  },
  {
@@ -2033,7 +2222,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-07.R1",
@@ -2064,6 +2256,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same restore serves a team lead"
  },
  {
@@ -2095,6 +2290,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two reloads keep one rail"
  },
  {
@@ -2115,7 +2313,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-07.R2",
@@ -2141,6 +2342,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two attempts of 3.5s each, then the card: about seven seconds"
  },
  {
@@ -2167,6 +2371,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the guard only fires while #loading is up, so an unreadable token lands on the card, not a stuck loader"
  },
  {
@@ -2187,7 +2394,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-07.R2",
@@ -2214,6 +2424,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same fallback serves a team lead"
  },
  {
@@ -2235,6 +2448,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second failed boot does not loop: bootTries stops at two, one card"
  },
  {
@@ -2253,7 +2469,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R2",
@@ -2271,7 +2490,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R2",
@@ -2289,7 +2511,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R2",
@@ -2307,7 +2532,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R2",
@@ -2325,7 +2553,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R2",
@@ -2343,7 +2574,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2361,7 +2595,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2379,7 +2616,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2397,7 +2637,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2415,7 +2658,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2433,7 +2679,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2451,7 +2700,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2469,7 +2721,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2487,7 +2742,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2505,7 +2763,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2523,7 +2784,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2541,7 +2805,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2559,7 +2826,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

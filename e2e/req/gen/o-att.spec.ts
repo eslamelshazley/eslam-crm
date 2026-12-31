@@ -34,7 +34,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -56,6 +59,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller with exactly one punch in the period: that punch is their last movement"
  },
  {
@@ -74,7 +80,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -98,7 +107,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -122,6 +134,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same last-movement list as the owner"
  },
  {
@@ -144,6 +159,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "reading the list twice leaves one line per seller and writes no new audit row"
  },
  {
@@ -166,7 +184,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -189,6 +210,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a point saved with radius_m 150 keeps that radius through the edit and through the pause"
  },
  {
@@ -214,6 +238,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a punch inside a paused point's radius is refused and writes no attendance row"
  },
  {
@@ -236,7 +263,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -261,6 +291,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the office-points screen is the owner's: the head of sales' rail has no attendance screen and no office control"
  },
  {
@@ -284,6 +317,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "pausing a point that is already paused leaves it paused, active 0, not deleted"
  },
  {
@@ -301,7 +337,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -322,6 +361,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a punch exactly 2 km from every active point: the boundary the accept names"
  },
  {
@@ -345,6 +387,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a punch outside every active radius is refused with the distance and the radius and writes no attendance row"
  },
  {
@@ -362,7 +407,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -383,6 +431,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller's punch 2 km from every active point writes no attendance row at that distance"
  },
  {
@@ -401,6 +452,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a refused punch retried leaves no attendance row: one row per profile per work_day"
  },
  {
@@ -422,7 +476,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -443,6 +500,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "work_start 10:00: the next 09:15 check-in has late_minutes 0"
  },
  {
@@ -460,7 +520,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -481,7 +544,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -502,6 +568,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same work_start the owner saved"
  },
  {
@@ -523,6 +592,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same 10:00 start twice leaves one settings row and no second change"
  },
  {
@@ -546,7 +618,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -565,7 +640,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -584,7 +662,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -607,7 +688,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -626,7 +710,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -649,7 +736,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -668,7 +758,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -687,7 +780,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -706,7 +802,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -725,7 +824,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -744,7 +846,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -763,7 +868,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -781,7 +889,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -799,7 +910,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -817,7 +931,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -835,7 +952,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -853,7 +973,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -871,7 +994,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -893,7 +1019,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -915,6 +1044,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a 09:15 check-in with work_start still 09:00 keeps the late_minutes written with it when the start moves to 10:00"
  },
  {
@@ -933,7 +1065,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -955,7 +1090,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -979,6 +1117,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same stored day as the owner, unchanged by the later hours"
  },
  {
@@ -1001,6 +1142,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the work hours a second time leaves the past day's lateness and check-in as they were"
  }
 ] as any[];

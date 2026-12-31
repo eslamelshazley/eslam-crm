@@ -37,7 +37,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-01.R1",
@@ -64,6 +67,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "Cairo time — `cairoDay`/`cairoHHMM` carry `timeZone: 'Africa/Cairo'` (app.js:1017-1018), so a 23:30 Cairo meeting lands on its own day; the day keys equal `test_scalar('cal_month',{month})`"
  },
  {
@@ -91,6 +97,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the grid is a read; an empty month paints an empty grid"
  },
  {
@@ -118,7 +127,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-01.R1",
@@ -145,6 +157,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's calendar draws the same month over team scope — `drawCalendar('seller')`"
  },
  {
@@ -172,6 +187,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one dot per event — the grid is rebuilt from `test_scalar('cal_month')`, no duplicate dots"
  },
  {
@@ -198,7 +216,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-01.R2",
@@ -224,6 +245,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "only the visible range is fetched — the request bounds equal `test_scalar('cal_range')`"
  },
  {
@@ -250,6 +274,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: nothing outside the range is requested, so nothing outside it can paint"
  },
  {
@@ -276,7 +303,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-01.R2",
@@ -302,6 +332,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's month fetches the same bounds"
  },
  {
@@ -328,6 +361,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load asks for the same bounds — no event fetched twice"
  },
  {
@@ -348,7 +384,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-02.R1",
@@ -374,6 +413,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the selected day survives the switch — `calWeekStart()` keeps it and `data-view` becomes week"
  },
  {
@@ -400,6 +442,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the switch is a read"
  },
  {
@@ -420,7 +465,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-02.R1",
@@ -446,6 +494,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead switches the same way on the team's calendar"
  },
  {
@@ -467,6 +518,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second switch back to month leaves the same selected day — `data-view` month, same day"
  },
  {
@@ -488,7 +542,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-03.R1",
@@ -510,6 +567,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the lead opens on the tab that owns it — `openCalLead(id)` sets `data-screen` and `data-lead-id` to the lead's own tab"
  },
  {
@@ -532,6 +592,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the open is a read; a lead outside the viewer's scope does not open"
  },
  {
@@ -553,7 +616,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-03.R1",
@@ -575,6 +641,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead opens the same lead from their team's calendar — `crm_scope_ok` team scope"
  },
  {
@@ -597,6 +666,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second open leaves one panel for the same lead — the same `data-lead-id`"
  },
  {
@@ -618,7 +690,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-04.R1",
@@ -645,6 +720,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one month or one week per press, keeping the view — `data-view` unchanged"
  },
  {
@@ -672,6 +750,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the step is a read"
  },
  {
@@ -693,7 +774,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-04.R1",
@@ -720,6 +804,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead steps the same way on the team's calendar"
  },
  {
@@ -742,6 +829,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second next then prev returns the same range — the title and the grid are the same"
  },
  {
@@ -767,7 +857,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-05.R1",
@@ -792,6 +885,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead sees their team plus themselves, the owner sees everyone — the options equal `test_scalar('cal_people',{role})`"
  },
  {
@@ -817,6 +913,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: a seller is not offered the picker at all — the list is built from the viewer's role"
  },
  {
@@ -842,7 +941,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-05.R1",
@@ -867,6 +969,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner's picker lists every seller — `test_scalar('cal_people',{role:'owner'})`"
  },
  {
@@ -892,6 +997,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pick leaves one seller selected — the grid reloads that one person's events"
  },
  {
@@ -915,7 +1023,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-06.R1",
@@ -939,6 +1050,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the saved details render under the event with a held/not-held chip — the values equal `meetings` and the chip follows `meetings.held`"
  },
  {
@@ -963,6 +1077,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the day list is a read; an empty meeting shows no summary"
  },
  {
@@ -986,7 +1103,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-CAL-06.R1",
@@ -1010,6 +1130,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same summary line in the day list — pm 'Meeting and its details [read, own record]' = 1 for T1"
  },
  {
@@ -1034,6 +1157,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one summary per meeting — the list is rebuilt from `meetings`"
  }
 ] as any[];

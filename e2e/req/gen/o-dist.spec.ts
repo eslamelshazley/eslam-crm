@@ -33,7 +33,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -54,6 +57,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a bucket holding one unassigned lead: «اختار الكل» ticks it and the selected count reads 1"
  },
  {
@@ -71,7 +77,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -94,7 +103,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -117,6 +129,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same buckets and counts"
  },
  {
@@ -138,6 +153,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "ticking the same bucket twice leaves the same selected count, not double"
  },
  {
@@ -160,7 +178,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -182,6 +203,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one selected lead: assigning it drops the unassigned count by exactly one"
  },
  {
@@ -200,7 +224,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -222,7 +249,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -246,6 +276,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' assignment lands the same way"
  },
  {
@@ -268,6 +301,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "assigning the same lead to the same seller twice leaves one owner, with a pull added each time"
  },
  {
@@ -285,7 +321,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -306,6 +345,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a returned lead keeps its meeting and its resale link while owner is null, status_code new and callback_at null"
  },
  {
@@ -323,7 +365,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -340,7 +385,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -363,6 +411,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the distribution screen is the owner's: the head of sales has no pool-return control"
  },
  {
@@ -381,6 +432,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "returning the same lead twice leaves owner null and status new, and closes its batch row once"
  },
  {
@@ -398,7 +452,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -419,6 +476,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team of one seller: that seller is the only target the screen lists"
  },
  {
@@ -442,6 +502,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a request for another team's seller is refused"
  },
  {
@@ -459,7 +522,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -480,6 +546,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the owner distributes to any seller, the team lead only inside the team"
  },
  {
@@ -498,6 +567,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "distributing the same leads to the same seller twice leaves one owner and one more pull each"
  },
  {
@@ -523,7 +595,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -546,6 +621,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller with two open batches and 40 owned leads reads as two figures, never one number"
  },
  {
@@ -565,7 +643,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -590,7 +671,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -615,6 +699,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team lead reads the same three figures for their team's sellers"
  },
  {
@@ -638,6 +725,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "reading the load twice returns the same three figures and writes nothing"
  },
  {
@@ -658,7 +748,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -679,6 +772,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "moving one lead to another seller adds exactly one pull to it"
  },
  {
@@ -699,7 +795,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -719,7 +818,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -740,6 +842,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales makes the same move in the same one operation"
  },
  {
@@ -761,6 +866,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "moving the same lead back to the seller it came from leaves one owner and one more pull"
  },
  {
@@ -778,7 +886,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -799,6 +910,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team edge: a lead owned by a seller in another team"
  },
  {
@@ -822,6 +936,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's move outside their team is refused"
  },
  {
@@ -839,7 +956,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -860,6 +980,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales moves anywhere in the company, the owner anywhere"
  },
  {
@@ -878,6 +1001,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a refused move leaves the lead with its one owner and adds no pull"
  },
  {
@@ -898,7 +1024,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -922,6 +1051,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a move of one lead shows its count as 1 before it runs"
  },
  {
@@ -942,7 +1074,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -962,7 +1097,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -988,6 +1126,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team lead sees the count for their own team's leads before the move"
  },
  {
@@ -1009,6 +1150,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same move run twice records its reason once per move and leaves one owner"
  },
  {
@@ -1029,7 +1173,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -1053,6 +1200,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead already held by the target seller: moving it again leaves one owner"
  },
  {
@@ -1079,6 +1229,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a move that would leave one lead with two owners is refused"
  },
  {
@@ -1099,7 +1252,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -1123,6 +1279,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no lead ends with two owners, whichever role moves it"
  },
  {
@@ -1144,6 +1303,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two moves of the same lead leave it with one owner, not two"
  },
  {
@@ -1163,7 +1325,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -1182,7 +1347,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -1201,7 +1369,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -1220,7 +1391,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -1239,7 +1413,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -1258,7 +1435,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1277,7 +1457,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1296,7 +1479,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1315,7 +1501,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1334,7 +1523,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1353,7 +1545,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1372,7 +1567,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1391,7 +1589,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1410,7 +1611,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1429,7 +1633,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1448,7 +1655,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1467,7 +1677,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1486,7 +1699,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

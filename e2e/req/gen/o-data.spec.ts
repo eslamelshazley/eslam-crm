@@ -35,7 +35,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -58,6 +61,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a date filter whose from and to are the same day counts only that day"
  },
  {
@@ -77,7 +83,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -102,7 +111,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -127,6 +139,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same filtered count on the same dates"
  },
  {
@@ -150,6 +165,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "applying the same filter twice leaves the same count and returns to page one"
  },
  {
@@ -168,7 +186,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -190,6 +211,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two filters at once, seller plus DND: the result is their intersection, not the last one applied"
  },
  {
@@ -208,7 +232,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -226,7 +253,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -250,6 +280,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same intersection"
  },
  {
@@ -269,6 +302,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "applying the second filter twice does not drop the first"
  },
  {
@@ -291,7 +327,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -313,6 +352,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a saved set holding every filter, reapplied, returns exactly the rows it was saved with"
  },
  {
@@ -331,7 +373,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -353,7 +398,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -375,6 +423,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a saved set belongs to its user: the head of sales' set does not appear in the owner's list"
  },
  {
@@ -397,6 +448,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same filter set twice under one name leaves one saved_filters row"
  },
  {
@@ -415,7 +469,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -439,6 +496,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "clearing with every filter set returns the unfiltered total: the boundary is no filter at all"
  },
  {
@@ -457,7 +517,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -475,7 +538,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -497,6 +563,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' clear empties their own filter set, not the owner's"
  },
  {
@@ -516,6 +585,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "pressing clear twice leaves the unfiltered table and changes nothing more"
  },
  {
@@ -541,7 +613,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -564,6 +639,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the last page: sorting by last call and paging to the final page keeps the order"
  },
  {
@@ -583,7 +661,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -608,7 +689,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -633,6 +717,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales pages the same order"
  },
  {
@@ -656,6 +743,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "paging to the same page twice shows the same rows"
  },
  {
@@ -674,7 +764,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -692,7 +785,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -710,7 +806,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -728,7 +827,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -750,6 +852,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the column set is per user: the head of sales' reload keeps their own set, not the owner's"
  },
  {
@@ -768,7 +873,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -786,7 +894,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -808,6 +919,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the header row: the file starts EF BB BF and its first line carries «العميل» and «التليفون»"
  },
  {
@@ -826,7 +940,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -844,7 +961,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -866,6 +986,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' export writes its own row naming their scope"
  },
  {
@@ -885,6 +1008,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "exporting the same filter twice writes two audit rows and no lead"
  },
  {
@@ -903,7 +1029,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -925,6 +1054,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead named =cmd is written with a leading quote; +201012345678 and 12345 stay plain numbers"
  },
  {
@@ -947,6 +1079,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "each of = + - @ and a leading tab is neutralised in the cell, so none of them can run as a formula"
  },
  {
@@ -965,7 +1100,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -987,6 +1125,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' export neutralises the same cells"
  },
  {
@@ -1006,6 +1147,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "exporting the same lead twice writes the same neutralised cell both times"
  },
  {
@@ -1028,7 +1172,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -1050,6 +1197,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead whose only attempt is voided exports with 0 calls"
  },
  {
@@ -1068,7 +1218,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -1090,7 +1243,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -1112,6 +1268,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' file counts the same standing attempts"
  },
  {
@@ -1134,6 +1293,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "exporting twice leaves the voided attempt out of both files"
  },
  {
@@ -1159,7 +1321,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -1185,6 +1350,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the first label on a lead that carries none"
  },
  {
@@ -1210,7 +1378,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -1235,7 +1406,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -1263,6 +1437,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales adds a label from the same data row"
  },
  {
@@ -1289,6 +1466,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "adding the same label twice leaves one lead_labels row for that lead and label"
  },
  {
@@ -1312,7 +1492,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -1333,6 +1516,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team of one seller: the table holds that seller's leads only"
  },
  {
@@ -1356,6 +1542,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller filter naming someone outside the team is refused"
  },
  {
@@ -1379,7 +1568,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -1400,6 +1592,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller never reads the team's table, only their own leads"
  },
  {
@@ -1421,6 +1616,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same team filter applied twice returns the same count"
  },
  {
@@ -1440,7 +1638,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1463,6 +1664,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team edge: a lead owned by a seller outside the team is not in the team lead's file"
  },
  {
@@ -1482,7 +1686,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1501,7 +1708,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1524,6 +1734,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team lead's file holds their team only while the owner's holds every team"
  },
  {
@@ -1544,6 +1757,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "exporting the same filter twice writes two audit rows and moves no lead"
  },
  {
@@ -1563,7 +1779,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1586,6 +1805,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a filter matching fewer rows than one page exports all of them, not the page size"
  },
  {
@@ -1605,7 +1827,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1624,7 +1849,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1649,6 +1877,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' filtered export matches their own count on screen"
  },
  {
@@ -1669,6 +1900,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two exports of the same filter record the same row count in the audit row"
  }
 ] as any[];

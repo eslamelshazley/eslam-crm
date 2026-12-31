@@ -43,7 +43,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-01.R1",
@@ -76,6 +79,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "every field of the panel sits in exactly one titled box; no field appears in two"
  },
  {
@@ -109,6 +115,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "no field sits outside a box except the lead's name, its chips and «سجّل»"
  },
  {
@@ -142,7 +151,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-01.R1",
@@ -176,6 +188,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a team lead's lead view carries the same one-box-per-group panel"
  },
  {
@@ -210,6 +225,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a redraw does not add a second copy of a box: one panel open"
  },
  {
@@ -237,7 +255,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-02.R1",
@@ -270,6 +291,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the fixed order holds: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة/الميتنج time, تفاصيل الميتنج, الملاحظة, تاريخ المكالمات"
  },
  {
@@ -303,6 +327,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the order does not follow the stored result, so a box never changes place between two leads"
  },
  {
@@ -330,7 +357,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-02.R1",
@@ -364,6 +394,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the manager's lead view paints the same order"
  },
  {
@@ -392,6 +425,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a redraw paints the boxes once, in the same order"
  },
  {
@@ -419,7 +455,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-04.R1",
@@ -452,6 +491,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "on a phone at 390x844 the next-call or meeting field and «سجّل» both sit inside the first screen"
  },
  {
@@ -486,6 +528,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the save bar is hidden only for a read-only viewer"
  },
  {
@@ -513,7 +558,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-04.R1",
@@ -547,6 +595,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the manager's lead view keeps the same required field and save in view"
  },
  {
@@ -575,6 +626,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "one save bar per panel"
  },
  {
@@ -595,7 +649,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
   "code": "A-UI-05.R1",
@@ -615,7 +672,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
   "code": "A-UI-05.R1",
@@ -635,7 +695,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
   "code": "A-UI-05.R1",
@@ -655,7 +718,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
   "code": "A-UI-05.R1",
@@ -675,7 +741,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
   "code": "A-UI-05.R1",
@@ -695,7 +764,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on."
  },
  {
   "code": "A-UI-06.R1",
@@ -722,7 +794,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-06.R1",
@@ -755,6 +830,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the seller panel, the manager's lead view and the calendar day list carry the same box titles"
  },
  {
@@ -789,6 +867,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a value saved by the seller reads the same in the manager's view"
  },
  {
@@ -816,7 +897,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-06.R1",
@@ -850,6 +934,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the team lead's lead view is one of the three that must agree"
  },
  {
@@ -878,6 +965,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "one title per box: a redraw does not stack a second title"
  },
  {
@@ -898,7 +988,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-07.R1",
@@ -918,7 +1011,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-07.R1",
@@ -938,7 +1034,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-07.R1",
@@ -958,7 +1057,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-07.R1",
@@ -978,7 +1080,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-07.R1",
@@ -998,7 +1103,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-08.R1",
@@ -1029,7 +1137,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-08.R1",
@@ -1061,6 +1172,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a lead with a result, DND and two labels shows its chips together in one container"
  },
  {
@@ -1093,6 +1207,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a row with no labels paints an empty container rather than loose text"
  },
  {
@@ -1124,7 +1241,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-08.R1",
@@ -1157,6 +1277,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the manager's lead list groups the chips the same way"
  },
  {
@@ -1189,6 +1312,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a second draw leaves one container per row"
  },
  {
@@ -1221,7 +1347,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-03.R2",
@@ -1254,6 +1383,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "«جديد» shows three boxes; «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places"
  },
  {
@@ -1287,6 +1419,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the boxes that stay do not move: applyResultVis only toggles hidden"
  },
  {
@@ -1319,7 +1454,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-03.R2",
@@ -1353,6 +1491,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the manager's lead view applies the same rule to the same result"
  },
  {
@@ -1387,6 +1528,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "applying the same result twice leaves the same boxes visible"
  },
  {
@@ -1419,7 +1563,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-03.R3",
@@ -1452,6 +1599,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "the picker stays up on a lead the seller owns, in a batch or not (S-PIPE-22.R2)"
  },
  {
@@ -1485,6 +1635,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "only a read-only viewer hides النتيجة, never the absence of a batch"
  },
  {
@@ -1517,7 +1670,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null
  },
  {
   "code": "A-UI-03.R3",
@@ -1551,6 +1707,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a team lead's lead view keeps the picker up too"
  },
  {
@@ -1585,6 +1744,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": "S",
+  "seed": null,
+  "finding": null,
   "value": "a second redraw keeps one picker"
  }
 ] as any[];

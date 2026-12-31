@@ -38,7 +38,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-04.R1",
@@ -67,6 +70,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a freelancer changed from 2% to a fixed amount leaves an earlier sale's freelancer_term_value as it was"
  },
  {
@@ -98,6 +104,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "editing a recorded sale's freelancer or amount is refused"
  },
  {
@@ -126,7 +135,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-04.R1",
@@ -155,6 +167,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' change follows the same rule"
  },
  {
@@ -184,6 +199,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "changing the term and changing it back leaves every recorded sale's amount as recorded"
  },
  {
@@ -210,7 +228,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-06.R1",
@@ -240,6 +261,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a freelancer whose phone_e164 equals an existing account's phone: the boundary the refusal turns on"
  },
  {
@@ -272,6 +296,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "adding a freelancer with the phone of an existing account is refused"
  },
  {
@@ -298,7 +325,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-06.R1",
@@ -328,6 +358,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales cannot record a user account as a freelancer either"
  },
  {
@@ -355,6 +388,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the refused save leaves no freelancers row and no profiles row for that phone"
  },
  {
@@ -384,7 +420,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-01.R2",
@@ -414,6 +453,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one freelancer on a percentage and another on a fixed amount: term_kind holds each"
  },
  {
@@ -446,6 +488,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a freelancer saved with two terms, or with none, is refused: the register holds one term"
  },
  {
@@ -475,7 +520,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-01.R2",
@@ -505,6 +553,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales adds a freelancer to the same register"
  },
  {
@@ -535,6 +586,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same freelancer twice leaves one freelancers row"
  },
  {
@@ -564,7 +618,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-01.R3",
@@ -594,6 +651,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the role edge the accept names: a team lead and a seller"
  },
  {
@@ -626,6 +686,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's or a seller's save of a freelancer is refused"
  },
  {
@@ -655,7 +718,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-01.R3",
@@ -685,6 +751,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales may add and change one, as the owner does"
  },
  {
@@ -715,6 +784,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "each change leaves one audit row; the same change made twice leaves two rows, one per change"
  },
  {
@@ -736,7 +808,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-02.R2",
@@ -761,6 +836,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead added with a freelancer from the register: freelancer_id set from the register"
  },
  {
@@ -788,6 +866,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a freelancer name not in the register cannot be typed in: refused"
  },
  {
@@ -809,7 +890,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-02.R2",
@@ -834,6 +918,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller picks the freelancer at intake and بيانات الليد shows it read-only"
  },
  {
@@ -856,6 +943,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same lead added once carries one freelancer_id"
  },
  {
@@ -877,7 +967,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-02.R3",
@@ -902,6 +995,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller picks an existing freelancer: freelancer_id set from the register"
  },
  {
@@ -929,6 +1025,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller's attempt to create a freelancer or change a term is refused"
  },
  {
@@ -950,7 +1049,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-02.R3",
@@ -975,6 +1077,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the owner creates the freelancer the seller then picks"
  },
  {
@@ -997,6 +1102,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller picking the same freelancer twice leaves one freelancer_id"
  },
  {
@@ -1018,7 +1126,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-02.R4",
@@ -1043,6 +1154,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead with a recorded sale: the freelancer on it is the boundary where editing stops"
  },
  {
@@ -1070,6 +1184,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "changing the freelancer on a lead that has a sale is refused"
  },
  {
@@ -1091,7 +1208,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-02.R4",
@@ -1116,6 +1236,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the owner cannot change it either: the recorded sale locks the freelancer"
  },
  {
@@ -1138,6 +1261,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a refused edit leaves the sale's freelancer_id as recorded"
  },
  {
@@ -1160,7 +1286,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R2",
@@ -1182,6 +1311,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a freelancer on 2%: freelancer_commission is 2% of the sale, recorded with freelancer_term_kind and freelancer_term_value"
  },
  {
@@ -1200,7 +1332,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R2",
@@ -1222,7 +1357,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R2",
@@ -1244,6 +1382,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same commission on the sale"
  },
  {
@@ -1266,6 +1407,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one sale writes one freelancer_commission: recording the same sale twice leaves one sales row"
  },
  {
@@ -1284,7 +1428,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R3",
@@ -1306,6 +1453,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the closing seller's commission and the split are the same with and without a freelancer"
  },
  {
@@ -1324,7 +1474,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R3",
@@ -1342,7 +1495,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R3",
@@ -1364,6 +1520,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same split"
  },
  {
@@ -1383,6 +1542,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the freelancer's amount is written once per sale, not added again on a re-read"
  },
  {
@@ -1401,7 +1563,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R4",
@@ -1423,6 +1588,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the net left to the company is lower by exactly the freelancer_commission"
  },
  {
@@ -1441,7 +1609,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R4",
@@ -1459,7 +1630,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-03.R4",
@@ -1481,6 +1655,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same figures"
  },
  {
@@ -1500,6 +1677,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same sale's figures do not change on a second read"
  },
  {
@@ -1529,7 +1709,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-05.R2",
@@ -1559,6 +1742,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two closed sales and one payout marked paid: the remaining balance is the difference"
  },
  {
@@ -1588,7 +1774,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-05.R2",
@@ -1617,7 +1806,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-05.R2",
@@ -1649,6 +1841,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same statement"
  },
  {
@@ -1679,6 +1874,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "reading the statement twice leaves the same balance"
  },
  {
@@ -1708,7 +1906,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-05.R3",
@@ -1738,6 +1939,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a payout marked paid: paid_by and paid_at are written on that row"
  },
  {
@@ -1770,6 +1974,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead or a seller cannot open the statement: refused"
  },
  {
@@ -1799,7 +2006,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-FREE-05.R3",
@@ -1831,6 +2041,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the statement and does not mark it"
  },
  {
@@ -1861,6 +2074,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "marking the same payout paid twice leaves one payout row with one paid_at"
  }
 ] as any[];

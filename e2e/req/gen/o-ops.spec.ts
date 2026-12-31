@@ -37,7 +37,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R2",
@@ -65,6 +68,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one quarter: the quarter's test written down with its date, its duration, what was checked and the rows counted after the restore"
  },
  {
@@ -92,7 +98,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R2",
@@ -119,7 +128,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R2",
@@ -149,6 +161,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same restore record"
  },
  {
@@ -177,6 +192,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second run of the same quarter's test leaves one record for that quarter"
  },
  {
@@ -204,7 +222,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R3",
@@ -232,6 +253,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a dump older than the plan's window and within a month: the boundary the requirement names"
  },
  {
@@ -259,7 +283,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R3",
@@ -286,7 +313,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R3",
@@ -316,6 +346,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same dump record"
  },
  {
@@ -344,6 +377,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "two dumps in the same month leave two rows, one per dump, and the older one stays"
  },
  {
@@ -361,7 +397,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R4",
@@ -378,7 +417,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R4",
@@ -395,7 +437,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R4",
@@ -412,7 +457,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R4",
@@ -429,7 +477,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R4",
@@ -446,7 +497,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-02.R1",
@@ -474,7 +528,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-02.R1",
@@ -503,6 +560,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a refused pull and a refused close are faults; a wrong password is only a log line"
  },
  {
@@ -532,6 +592,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a wrong password writes no fault row"
  },
  {
@@ -560,7 +623,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-02.R1",
@@ -591,6 +657,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same management view"
  },
  {
@@ -620,6 +689,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same failed save retried writes one fault per failure, not a copy of the first"
  },
  {
@@ -648,7 +720,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-02.R2",
@@ -677,6 +752,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "three severities: a work-stopping fault reaches the owner and the head of sales at once, a repeated error goes to the day summary, a single refusal is only logged"
  },
  {
@@ -705,7 +783,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-02.R2",
@@ -733,7 +814,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-02.R2",
@@ -762,6 +846,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales is one of the two who hear at once"
  },
  {
@@ -791,6 +878,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the same fault repeated stays one row per occurrence and is summarised once in the day"
  },
  {
@@ -810,7 +900,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-03.R1",
@@ -829,7 +922,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-03.R1",
@@ -848,7 +944,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-03.R1",
@@ -867,7 +966,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-03.R1",
@@ -886,7 +988,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-03.R1",
@@ -905,7 +1010,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R1",
@@ -930,7 +1038,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R1",
@@ -959,6 +1070,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead untouched for 36 months is purged with its attempts and meetings; a lead at 35 months is untouched"
  },
  {
@@ -984,7 +1098,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R1",
@@ -1009,7 +1126,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R1",
@@ -1038,6 +1158,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the retention setting and the purge outcome"
  },
  {
@@ -1064,6 +1187,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second purge pass over the same lead finds nothing and deletes nothing more"
  },
  {
@@ -1084,7 +1210,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R2",
@@ -1108,6 +1237,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller's export holds only their own leads, the narrowest scope the roles allow"
  },
  {
@@ -1134,6 +1266,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead outside the role's scope is refused"
  },
  {
@@ -1154,7 +1289,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R2",
@@ -1178,6 +1316,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's export holds their team's rows only and the log names the scope"
  },
  {
@@ -1199,6 +1340,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "exporting the same filter twice writes two log rows and moves no lead"
  },
  {
@@ -1221,7 +1365,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R3",
@@ -1243,6 +1390,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the record keeps its rows and loses the contact: phone_e164 masked on the live lead"
  },
  {
@@ -1265,6 +1415,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "re-importing the number after the deletion is refused: it is on the suppression list"
  },
  {
@@ -1287,7 +1440,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-04.R3",
@@ -1309,6 +1465,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' deletion follows the same rule"
  },
  {
@@ -1331,6 +1490,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "deleting the same customer twice leaves one anonymised record and one suppression row"
  },
  {
@@ -1355,7 +1517,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R5",
@@ -1383,6 +1548,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the last 7 days: a daily backup listed for each of them"
  },
  {
@@ -1407,7 +1575,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R5",
@@ -1431,7 +1602,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R5",
@@ -1461,6 +1635,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same backup policy card"
  },
  {
@@ -1486,6 +1663,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second read of the dashboard lists the same 7 days"
  },
  {
@@ -1510,7 +1690,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R6",
@@ -1534,7 +1717,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R6",
@@ -1558,7 +1744,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R6",
@@ -1582,7 +1771,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-OPS-01.R6",
@@ -1612,6 +1804,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same runbook card"
  },
  {
@@ -1636,7 +1831,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

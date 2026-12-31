@@ -37,7 +37,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-01.R1",
@@ -65,6 +68,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "three lists with their counts — «طلباتي», «مستنية ردك», «اللي اترد عليها» — equal `test_scalar('requests_by_bucket',{user})`"
  },
  {
@@ -93,6 +99,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: an empty list says so; the pending count is `contact_requests.status = 'pending'` (app.js:988)"
  },
  {
@@ -120,7 +129,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-01.R1",
@@ -148,6 +160,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: a team lead sees the same three lists for the requests they may decide — the request decision rule (S-REQ-02.R1)"
  },
  {
@@ -176,6 +191,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves each request in one list — the buckets are computed, not appended"
  },
  {
@@ -203,7 +221,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -231,6 +252,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one decision per request — `crm_decide_request` refuses a second (`refused:second_decision`, 0172:72) and keeps the first author"
  },
  {
@@ -259,6 +283,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_decide_request` → `refused:second_decision` «That request has already been answered»"
  },
  {
@@ -286,7 +313,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -314,6 +344,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead may decide as a manager, and the second attempt is refused for them too"
  },
  {
@@ -342,6 +375,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second decision leaves `contact_requests.status` and `decided_by` as the first decider left them"
  },
  {
@@ -369,7 +405,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -397,6 +436,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the decision records its author and time — `contact_requests.decided_by`/`decided_at` (0172), and the buttons are gone after it"
  },
  {
@@ -425,6 +467,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the decision writes; a second one is `refused:second_decision`"
  },
  {
@@ -452,7 +497,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -480,6 +528,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same decided request with its author and time"
  },
  {
@@ -508,6 +559,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second decision is refused — `decided_by` still the first decider"
  },
  {
@@ -535,7 +589,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -563,6 +620,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the lister decides whatever their role, plus a team lead, the head of sales or the owner — `canDecide` on the request row (app.js:8346)"
  },
  {
@@ -591,6 +651,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller who is neither the lister nor a manager gets no `[data-rq-ok]` button — the control is not painted (app.js:8346)"
  },
  {
@@ -618,7 +681,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -646,6 +712,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "S: a seller who is not the lister sees no approve button and the decision is refused"
  },
  {
@@ -674,6 +743,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second decision by another manager is refused `refused:second_decision`"
  },
  {
@@ -701,7 +773,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -729,6 +804,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the number is drawn only once `contact_requests.status` reads approved — the unit card reads the request's own state"
  },
  {
@@ -757,6 +835,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: before the decision the number is simply absent; a repeat is `refused:second_decision`"
  },
  {
@@ -784,7 +865,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -812,6 +896,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the number after the yes and not before — the same `status` gate"
  },
  {
@@ -840,6 +927,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second approve is refused — `status` stays approved and the number is drawn once"
  },
  {
@@ -863,7 +953,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -887,6 +980,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the badge equals the pending count — `contact_requests.status = 'pending'` (app.js:988, `markReqBadge`)"
  },
  {
@@ -911,6 +1007,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the badge is a read; zero pending paints no number"
  },
  {
@@ -934,7 +1033,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -958,6 +1060,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's badge counts the requests they may decide — the same query for their scope"
  },
  {
@@ -982,6 +1087,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one badge with the same number"
  },
  {
@@ -1007,7 +1115,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -1031,6 +1142,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the popup shows once per session — `maybeShowReqPopup()` and its stored dismissal"
  },
  {
@@ -1055,6 +1169,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the dismissal is stored, so the popup does not repeat"
  },
  {
@@ -1080,7 +1197,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -1104,6 +1224,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's own session shows it once — the flag is per session"
  },
  {
@@ -1128,6 +1251,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second dismissal leaves it gone — the stored flag stays set"
  }
 ] as any[];

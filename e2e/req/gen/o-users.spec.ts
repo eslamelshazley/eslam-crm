@@ -31,7 +31,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-01.R1",
@@ -53,6 +56,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a password of exactly 6 characters: the boundary the requirement names"
  },
  {
@@ -77,6 +83,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a password of 5 characters is refused"
  },
  {
@@ -98,7 +107,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-01.R1",
@@ -122,6 +134,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -144,6 +159,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "creating the same account twice leaves one profiles row"
  },
  {
@@ -164,7 +182,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-01.R2",
@@ -185,6 +206,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a username already in profiles: the boundary the refusal turns on"
  },
  {
@@ -208,6 +232,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a duplicate username is refused and the message names it"
  },
  {
@@ -228,7 +255,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-01.R2",
@@ -251,6 +281,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -272,6 +305,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the refused create leaves the profiles count unchanged"
  },
  {
@@ -293,7 +329,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R2",
@@ -315,6 +354,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a phone already used by another profile: the boundary the refusal turns on"
  },
  {
@@ -339,6 +381,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a taken phone is refused by name"
  },
  {
@@ -360,7 +405,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R2",
@@ -384,6 +432,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -406,6 +457,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "setting the same password twice leaves one profiles row and the sign-in works once"
  },
  {
@@ -426,7 +480,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R2",
@@ -447,6 +504,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "every lead the account held is unowned and pullable, and its source_seller_id still reads as that account"
  },
  {
@@ -467,7 +527,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R2",
@@ -487,7 +550,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R2",
@@ -510,6 +576,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -531,6 +600,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "deleting the same account twice leaves one marked profile and no second pool return"
  },
  {
@@ -551,7 +623,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R3",
@@ -572,6 +647,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a changed name, role and manager read back on the profile"
  },
  {
@@ -592,7 +670,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R3",
@@ -612,7 +693,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R3",
@@ -635,6 +719,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -656,6 +743,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same name, role and manager twice leaves one profiles row"
  },
  {
@@ -676,7 +766,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R4",
@@ -697,6 +790,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "changing a phone writes one history row holding the old number, the caller and the time"
  },
  {
@@ -717,7 +813,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R4",
@@ -737,7 +836,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-02.R4",
@@ -760,6 +862,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -781,6 +886,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "changing the phone twice leaves two history rows, one per change, and the profile carries the last"
  },
  {
@@ -801,7 +909,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R4",
@@ -822,6 +933,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a non-owner account other than the caller's own: the boundary the delete is allowed at"
  },
  {
@@ -845,6 +959,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "deleting the owner account or the caller's own is refused"
  },
  {
@@ -865,7 +982,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R4",
@@ -888,6 +1008,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -909,6 +1032,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a deleted account cannot sign in again and its username stays held"
  },
  {
@@ -929,7 +1055,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R5",
@@ -950,6 +1079,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a deleted account's attempts and meetings stay as history under the marked account"
  },
  {
@@ -970,7 +1102,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R5",
@@ -990,7 +1125,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-03.R5",
@@ -1011,6 +1149,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same history with the account's state"
  },
  {
@@ -1032,6 +1173,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second read of the reports still shows the same periods' figures"
  },
  {
@@ -1053,7 +1197,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-04.R2",
@@ -1074,6 +1221,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "every user appears under their N+1 on the chart"
  },
  {
@@ -1091,7 +1241,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-04.R2",
@@ -1112,7 +1265,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-04.R2",
@@ -1135,6 +1291,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -1156,6 +1315,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "reading the chart twice leaves the same nesting"
  },
  {
@@ -1177,7 +1339,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-04.R3",
@@ -1198,6 +1363,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a dragged user appears under the new manager after a reload"
  },
  {
@@ -1215,7 +1383,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-04.R3",
@@ -1236,7 +1407,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-04.R3",
@@ -1259,6 +1433,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
@@ -1280,6 +1457,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "dragging the same user to the same manager twice leaves one team_lead_id"
  },
  {
@@ -1301,7 +1481,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R2",
@@ -1323,6 +1506,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an inactive seller's pull: profiles.active false is the boundary the pull is refused at"
  },
  {
@@ -1347,6 +1533,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an inactive seller's pull is refused"
  },
  {
@@ -1368,7 +1557,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R2",
@@ -1392,6 +1584,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team lead still pulls: the inactive account is the one refused"
  },
  {
@@ -1414,6 +1609,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the refused pull retried leaves no new batch and no lead assigned"
  },
  {
@@ -1435,7 +1633,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R3",
@@ -1457,6 +1658,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "their leads stay where they are: owner_id unchanged while the account is inactive"
  },
  {
@@ -1478,7 +1682,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R3",
@@ -1499,7 +1706,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R3",
@@ -1521,6 +1731,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the owner redistributes them while the team lead only reads them"
  },
  {
@@ -1543,6 +1756,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "re-reading the exceptions leaves the same flagged follow-ups"
  },
  {
@@ -1561,7 +1777,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R4",
@@ -1583,6 +1802,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "their past numbers still show, marked active or inactive beside the name"
  },
  {
@@ -1601,7 +1823,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R4",
@@ -1619,7 +1844,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-USERS-05.R4",
@@ -1641,6 +1869,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the owner reads the same rows with the state"
  },
  {
@@ -1660,6 +1891,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "re-reading the report returns the same figures for that period"
  }
 ] as any[];

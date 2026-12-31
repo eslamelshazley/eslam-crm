@@ -38,7 +38,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-01.R1",
@@ -67,6 +70,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one pin per `map_points` row inside Egypt — the pins equal `test_rows('map_points')` and the caption counts them"
  },
  {
@@ -96,6 +102,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the map is a read, and `map_points_read` admits every signed-in user (0167:145)"
  },
  {
@@ -124,7 +133,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-01.R1",
@@ -153,6 +165,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same pins — `map_points_read` is `auth.uid() is not null`"
  },
  {
@@ -182,6 +197,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one pin per row — the list is rebuilt from `map_points`"
  },
  {
@@ -211,7 +229,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-01.R2",
@@ -239,6 +260,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "pressing a name centres the map on that pin — `#kmap[data-lat]` carries the centre it moved to"
  },
  {
@@ -267,6 +291,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the move is a read"
  },
  {
@@ -296,7 +323,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-01.R2",
@@ -324,6 +354,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's map moves the same way — same component, same rows"
  },
  {
@@ -352,6 +385,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second press on the same pin leaves the same centre — `data-lat`/`data-lng` unchanged"
  },
  {
@@ -379,7 +415,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-02.R1",
@@ -407,6 +446,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "every node in the tree opens without an error card — `knowledge_pages.node_key` renders, nested level included"
  },
  {
@@ -435,6 +477,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: a missing node shows an honest empty state, not an error card"
  },
  {
@@ -462,7 +507,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-02.R1",
@@ -490,6 +538,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead opens the same node; the edit is the owner's — pm '0128 kp_update: a seller cannot edit a knowledge page' = 0 for S1"
  },
  {
@@ -518,6 +569,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second open leaves the same page — one render per `node_key`"
  },
  {
@@ -540,7 +594,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-03.R2",
@@ -563,6 +620,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a manager adds a point with a name and coordinates — the `map_points_insert` policy `with check (public.is_staff())` (0167:152)"
  },
  {
@@ -586,6 +646,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller's insert fails the policy — `map_points_insert` is `is_staff()` only"
  },
  {
@@ -608,7 +671,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-03.R2",
@@ -631,6 +697,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "S: the seller has no add control, and a forced insert fails the same `is_staff()` policy (0167:152)"
  },
  {
@@ -654,6 +723,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same name and coordinates adds a second `map_points` row — nothing in the chain dedupes them, and the requirement only asks that the point appears"
  },
  {
@@ -676,7 +748,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-03.R3",
@@ -699,6 +774,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller has no add control: `openPointForm()` is reached only from the manager's map"
  },
  {
@@ -722,6 +800,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the forced insert fails `map_points_insert` (`with check (public.is_staff())`, 0167:152)"
  },
  {
@@ -744,7 +825,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-KNOW-03.R3",
@@ -767,6 +851,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead has the control and the write — `is_staff()` is true for a team lead"
  },
  {
@@ -790,6 +877,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second forced insert is refused the same way — `map_points` unchanged"
  }
 ] as any[];

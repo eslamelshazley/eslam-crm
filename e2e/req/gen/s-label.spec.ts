@@ -37,7 +37,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-01.R1",
@@ -65,6 +68,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "create, rename and delete with the label's kind — one `labels` row created, renamed, then gone (`saveLabel()`, `deleteLabel()`)"
  },
  {
@@ -93,6 +99,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "deleting is a manager's: the labels tab sits on the team-lead and owner rails (TL_TABS/OWNER_TABS, app.js:826-827) and a seller has no such tab"
  },
  {
@@ -120,7 +129,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-01.R1",
@@ -148,6 +160,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: a team lead creates and deletes on the same screen — the labels tab is in TL_TABS (app.js:826)"
  },
  {
@@ -176,6 +191,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second delete finds nothing left to delete — the label row is gone and the leads keep their other labels"
  },
  {
@@ -205,7 +223,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -234,6 +255,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "each label's lead count equals `test_scalar('label_lead_count',{label})`"
  },
  {
@@ -263,6 +287,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the count is a read of `lead_labels`"
  },
  {
@@ -292,7 +319,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -321,6 +351,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same count — the labels screen is theirs (TL_TABS, app.js:826)"
  },
  {
@@ -350,6 +383,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the same count — recomputed from `lead_labels`, never incremented"
  },
  {
@@ -376,7 +412,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -403,6 +442,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one transaction: the label, its `lead_labels` links and its `routing` rows go together or not at all"
  },
  {
@@ -430,6 +472,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the delete writes; the build carries no failure-injection hook (`test_fail_next` is not in it)"
  },
  {
@@ -456,7 +501,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -483,6 +531,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the label and its leads untouched after a failed delete"
  },
  {
@@ -510,6 +561,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second delete after a failure is the same call — the label and its links are still there"
  },
  {
@@ -532,7 +586,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -555,6 +612,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "adding and removing a label on chosen leads moves the label's count by the number changed — `lead_labels` rows, chips repainted"
  },
  {
@@ -578,6 +638,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller is refused the label edit: «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس» (`err.label_edit`, app.js:3684)"
  },
  {
@@ -600,7 +663,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -623,6 +689,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "S: the seller has no add control on the lead, and the forced `test_force('lead_labels','add','seller',<lead>)` is refused with the same sentence"
  },
  {
@@ -646,6 +715,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second add of the same label on the same lead leaves one `lead_labels` row — the pair is unique"
  },
  {
@@ -668,7 +740,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -691,6 +766,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "60/40 splits ten as six and four — `crm_route_by_label` sends each lead to the seller furthest below `share_pct/100 × (total+1)` (0227:254-263)"
  },
  {
@@ -714,6 +792,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the split writes; a lead nobody is eligible for stays in the pool (R5)"
  },
  {
@@ -736,7 +817,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -759,6 +843,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales reads the same split on the routing screen — pm 'Campaign routing settings [read, other record]' = 1 for H, 0 for S1"
  },
  {
@@ -782,6 +869,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second import re-runs the same split — the counts stay six and four, not doubled"
  },
  {
@@ -804,7 +894,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -827,6 +920,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "nobody eligible → the lead stays in the pool, and both the screen and the exception list say why"
  },
  {
@@ -850,6 +946,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal on the lead: it simply stays unowned (`lead_pool`), and the exception list carries the reason"
  },
  {
@@ -872,7 +971,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -895,6 +997,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales reads the same exception list — pm 'Campaign routing settings [read, other record]' = 1 for H"
  },
  {
@@ -918,6 +1023,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second run with nobody eligible leaves the lead in the pool once — no duplicate and no second owner"
  },
  {
@@ -941,7 +1049,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -965,6 +1076,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "label shares and campaign routing are different settings — shares on `routing.share_pct`, campaign routing on the label's mode, priority and cap (O-PIPE-05.R2)"
  },
  {
@@ -989,6 +1103,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "routing refuses `refused:not_my_team` outside the team and `refused:owner_or_tl_only` for a seller; campaign routing belongs to the head of sales and the owner"
  },
  {
@@ -1012,7 +1129,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -1036,6 +1156,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: a team lead changes a label's shares and is refused a campaign's routing settings — pm 'Campaign routing settings [read, own record]' = 1 for T1 (read only)"
  },
  {
@@ -1060,6 +1183,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same shares leaves one `routing` row per label and seller"
  },
  {
@@ -1083,7 +1209,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -1107,6 +1236,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "shares must total 100 — the screen refuses a total of 90 before saving (app.js:9307) and `#share-total` marks it bad (app.js:9279)"
  },
  {
@@ -1131,6 +1263,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "client guard → «المجموع لازم 100% — دلوقتي 90%» (app.js:9307); nothing is saved"
  },
  {
@@ -1154,7 +1289,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -1178,6 +1316,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales saves the shares; a team lead is refused a campaign's routing settings"
  },
  {
@@ -1202,6 +1343,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same 90% total is refused the same way — `routing.share_pct` unchanged"
  },
  {
@@ -1224,7 +1368,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -1247,6 +1394,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an inactive seller is out of the split — `crm_route_by_label` skips a seller who is not active (0227:161-199)"
  },
  {
@@ -1270,6 +1420,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the inactive seller is skipped, never written to"
  },
  {
@@ -1292,7 +1445,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -1315,6 +1471,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same split without the inactive seller — the same routing rows"
  },
  {
@@ -1338,6 +1497,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second import leaves the inactive seller with no lead — `leads.owner_id` never becomes theirs"
  }
 ] as any[];

@@ -30,7 +30,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R2",
@@ -51,6 +54,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the server's own rejection of the call, not a client guard: `pull_batch` raises and the list stays as it was"
  },
  {
@@ -72,6 +78,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`pull_batch` refuses `refused:pool_empty` «البول فاضي، مفيش ليدز متاحة» or `refused:pull_open_batch`; `#toast` carries `err.<code>`"
  },
  {
@@ -92,7 +101,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R2",
@@ -113,6 +125,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: `pull_batch` refuses any non-seller `refused:not_yours`, so the same pull is the seller's alone and no manager screen can run it"
  },
  {
@@ -134,6 +149,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull after the refusal leaves nothing behind: `batches` count unchanged and `batch_leads` unchanged"
  },
  {
@@ -154,7 +172,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R3",
@@ -175,6 +196,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "6 in the pool for a batch size of 10 — `pull_batch` takes `limit v_size` and writes `batches.size = array_length(v_ids,1)`, so 6"
  },
  {
@@ -196,6 +220,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal at 6: `refused:pool_empty` only when the pool holds none (`err.pool_empty`)"
  },
  {
@@ -216,7 +243,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R3",
@@ -237,6 +267,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's pipeline shows the same short batch of 6 — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -258,6 +291,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull is refused `refused:pull_open_batch`: one batch of 6, `batches` count 1"
  },
  {
@@ -278,7 +314,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R4",
@@ -299,6 +338,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one open batch per seller — `select id from public.batches where seller_id = v_me and status = 'open'` (0233)"
  },
  {
@@ -320,6 +362,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`pull_batch` → `refused:pull_open_batch`, toast «اقفل السحبة الأول» (`err.pull_open_batch`, app.js:1842)"
  },
  {
@@ -340,7 +385,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R4",
@@ -361,6 +409,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same open batch and cannot pull for the seller — `pull_batch` refuses a non-seller `refused:not_yours`"
  },
  {
@@ -382,6 +433,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a pull sent anyway leaves one batch: `refused:pull_open_batch`, `batches` count still 1"
  },
  {
@@ -404,7 +458,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-02.R1",
@@ -427,6 +484,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the batch's own count, not the owned count (S-PIPE-04.R2): `#batch-count` reads the open `batch_leads` rows and the header says «سحبة N ليد»"
  },
  {
@@ -450,6 +510,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "with no open batch neither the header nor `#close` paints — `drawList()` only builds the block for an open batch"
  },
  {
@@ -472,7 +535,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-02.R1",
@@ -495,6 +561,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's pipeline shows the same batch header for the seller — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -518,6 +587,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second `drawList()` leaves one header and one `#close` — the block is rebuilt, not appended"
  },
  {
@@ -539,7 +611,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-03.R1",
@@ -561,6 +636,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the close waits for every lead: `close_batch` (0236) raises `close_open_leads` until each lead carries a result or an attempt"
  },
  {
@@ -583,6 +661,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`close_batch` → `refused:close_open_leads` «فيه ليدز لسه ماتعملتش:» with the blocking lead names in the detail (0174, app.js:4010)"
  },
  {
@@ -604,7 +685,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-03.R1",
@@ -626,6 +710,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the closed batch on the seller's pipeline and cannot close it for them — `close_batch` refuses `refused:batch_not_yours`"
  },
  {
@@ -648,6 +735,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second close leaves it closed: `refused:batch_not_open` (`err.batch_not_open`), `batches.status` still closed"
  },
  {
@@ -668,7 +758,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-03.R3",
@@ -689,6 +782,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one transaction: the batch's state, the leads that stay and the leads that return move together (0236), so a failure leaves the batch open"
  },
  {
@@ -710,6 +806,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`close_batch` refuses `refused:close_open_leads` and `refused:batch_not_open`; the build carries no failure-injection hook (`test_fail_next` is nowhere in app.js or the migrations)"
  },
  {
@@ -730,7 +829,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-03.R3",
@@ -751,6 +853,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same batch state after a failed close — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -772,6 +877,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second close after a failure is the same call: `batches.status` open and `batch_leads.closed_at` unchanged"
  },
  {
@@ -793,7 +901,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-04.R2",
@@ -815,6 +926,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "10 batch leads against 40 owned — `#batch-count` reads `test_scalar('batch_count')` and `#owned-count` reads `test_scalar('owned_count')`, two separate queries"
  },
  {
@@ -837,6 +951,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "neither figure is a refusal: with no batch `#batch-count` reads 0 while `#owned-count` keeps the owned total"
  },
  {
@@ -858,7 +975,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-04.R2",
@@ -880,6 +1000,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the seller's owned count on the team screen, not the batch count — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -902,6 +1025,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the two figures as they were — one element each, rebuilt from the queries"
  },
  {
@@ -922,7 +1048,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R1",
@@ -943,6 +1072,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the chip follows `leads.is_dnc` and `leads.dnc_reason`; a blocked lead is out of `lead_pool` (0158), so it shows only where it is owned"
  },
  {
@@ -964,6 +1096,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "ticking is not refused — `crm_set_dnc` writes at once and only fails `refused:lead_not_found` / `refused:not_yours`"
  },
  {
@@ -984,7 +1119,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R1",
@@ -1005,6 +1143,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same DND chip — pm 'DND and the blocked-number list [read, other record]' = 1 for T1"
  },
  {
@@ -1026,6 +1167,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second tick leaves one flag — `crm_set_dnc` sets the same column, `leads.is_dnc` true once"
  },
  {
@@ -1046,7 +1190,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R2",
@@ -1067,6 +1214,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "unmarked while `lead_cil.sent_at` is null, marked once `markCilSent()` sets it"
  },
  {
@@ -1088,6 +1238,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the chip is a state of `lead_cil.sent_at`; a write against a missing lead raises `refused:lead_not_found`"
  },
  {
@@ -1108,7 +1261,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R2",
@@ -1129,6 +1285,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same marked chip — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -1150,6 +1309,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second «CIL اتبعت» leaves one `sent_at` — the same `lead_cil` row is written again, not a second one"
  },
  {
@@ -1170,7 +1332,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R3",
@@ -1191,6 +1356,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`leads.attempt_count`, `last_attempt_at` and `pull_count` on the row — a lead pulled twice reads 2 without opening it"
  },
  {
@@ -1212,6 +1380,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the row paints from the lead's own columns; a lead the seller does not own is out of scope (`crm_scope_ok`)"
  },
  {
@@ -1232,7 +1403,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R3",
@@ -1253,6 +1427,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same three figures on the row — pm 'Attempt and call history [read, own record]' = 1 for T1"
  },
  {
@@ -1274,6 +1451,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the same numbers — the row is repainted from `leads`, never incremented in the DOM"
  },
  {
@@ -1294,7 +1474,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R4",
@@ -1315,6 +1498,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a manager's DND shows at the next load of the tab, not before: `loadSellerTab('batch')` re-reads `leads` and there is no live subscription"
  },
  {
@@ -1336,6 +1522,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the row is re-read; a save on a stale panel raises `refused:stale_save` «حد تاني عدّل الليد» (`err.stale_save`)"
  },
  {
@@ -1356,7 +1545,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-05.R4",
@@ -1377,6 +1569,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the manager who set the DND reads the same `leads.is_dnc` — pm 'DND and the blocked-number list [read, other record]' = 1 for T1"
  },
  {
@@ -1398,6 +1593,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves one row per lead — the list is rebuilt from the tab's own set"
  },
  {
@@ -1418,7 +1616,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R1",
@@ -1439,6 +1640,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "8 seconds — `setTimeout(close, ms || 8000)` (app.js:110); after it `crm_void_attempt` refuses `refused:undo_window` («The undo window has passed»)"
  },
  {
@@ -1460,6 +1664,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a no-answer already recorded in this batch → `refused:second_no_answer` «مردش متسجل على العميل ده خلاص في السحبة دي» (app.js:2730)"
  },
  {
@@ -1480,7 +1687,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R1",
@@ -1501,6 +1711,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the voided attempt as absent — `voided_at` hides it from the list and the count (pm 'Attempt and call history [read, own record]' = 1 for T1)"
  },
  {
@@ -1522,6 +1735,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second «مردش» on the same lead in the same batch is refused `refused:second_no_answer`: `attempts` count 1 for that batch"
  },
  {
@@ -1542,7 +1758,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R2",
@@ -1563,6 +1782,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one no-answer per lead per batch — `crm_mark_no_answer` raises `refused:second_no_answer` (0219); a later batch records a fresh one"
  },
  {
@@ -1584,6 +1806,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_mark_no_answer` → `refused:second_no_answer` (app.js:2730) and `refused:attempt_cap` at the rolling cap «الليد وصل الحد الأقصى للمحاولات»"
  },
  {
@@ -1604,7 +1829,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R2",
@@ -1625,6 +1853,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the one attempt on the lead — pm 'Attempt and call history [read, own record]' = 1 for T1"
  },
  {
@@ -1646,6 +1877,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second tick is refused and the box unticks: `attempts` count still 1 for that batch and `attempt_count` unchanged"
  },
  {
@@ -1663,7 +1897,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1680,7 +1917,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1697,7 +1937,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1714,7 +1957,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1731,7 +1977,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-06.R3",
@@ -1748,7 +1997,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-07.R1",
@@ -1771,7 +2023,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-07.R1",
@@ -1794,6 +2049,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "name, phone and project, case- and space-insensitive — `filterList()` over the loaded page against `test_scalar('list_filter',{q})`"
  },
  {
@@ -1817,6 +2075,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: a query that matches nothing paints the empty state, not an error card"
  },
  {
@@ -1840,7 +2101,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-07.R1",
@@ -1863,6 +2127,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's list filters the same way — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -1886,6 +2153,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second search with the same text leaves the same rows — the filter is recomputed, ids equal `test_scalar('list_filter')`"
  },
  {
@@ -1909,7 +2179,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-09.R1",
@@ -1932,6 +2205,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead needs a campaign-kind label — `labels.kind` (0081) decides the tab, and the ids equal `test_scalar('leads_by_campaign_label')`"
  },
  {
@@ -1955,6 +2231,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: no campaign label, empty state, not an error card"
  },
  {
@@ -1978,7 +2257,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-09.R1",
@@ -2001,6 +2283,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same lead under the campaign tab — pm 'Labels on a lead [read, own record]' = 1 for T1"
  },
  {
@@ -2024,6 +2309,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves one row per lead — ids equal `leads_by_campaign_label`, no duplicate"
  },
  {
@@ -2047,7 +2335,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-10.R1",
@@ -2070,6 +2361,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "future interest is `status_code` future_potential — the ids equal `test_scalar('leads_future_owned')`"
  },
  {
@@ -2093,6 +2387,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal and no error card: an empty account paints `[data-testid=empty-state]`"
  },
  {
@@ -2116,7 +2413,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-10.R1",
@@ -2139,6 +2439,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same future-interest lead — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -2162,6 +2465,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves the same rows — ids equal `leads_future_owned`, no duplicate"
  },
  {
@@ -2183,7 +2489,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-10.R2",
@@ -2205,6 +2514,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the note lives on `leads.future_note` and survives a reload — `saveFutureNote(i)` writes that column"
  },
  {
@@ -2227,6 +2539,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: an empty note saves as empty; a lead the seller does not own raises `refused:not_yours`"
  },
  {
@@ -2248,7 +2563,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-10.R2",
@@ -2270,6 +2588,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same note — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -2292,6 +2613,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one note — `leads.future_note` holds the last value, not two"
  },
  {
@@ -2315,7 +2639,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-11.R1",
@@ -2338,6 +2665,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "most overdue first, then callback — the order equals `test_scalar('follow_order')`"
  },
  {
@@ -2361,6 +2691,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the order is a read; an empty account paints the empty state"
  },
  {
@@ -2384,7 +2717,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-11.R1",
@@ -2407,6 +2743,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's follow-up list orders the same way — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -2430,6 +2769,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves the same order — ids equal `follow_order`"
  },
  {
@@ -2452,7 +2794,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-11.R2",
@@ -2473,6 +2818,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "zero follow-ups — `[data-testid=empty-state]`, not an error card"
  },
  {
@@ -2494,6 +2842,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal and no error card: the empty message is the honest answer"
  },
  {
@@ -2516,7 +2867,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-11.R2",
@@ -2537,6 +2891,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: a team lead whose team has no follow-ups sees the same empty message, not an error"
  },
  {
@@ -2558,6 +2915,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves the same empty state — one `empty-state`, no error card"
  },
  {
@@ -2581,7 +2941,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-11.R3",
@@ -2604,6 +2967,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "three figures — due today, late, coming — equal `test_scalar('follow_counts')`"
  },
  {
@@ -2627,6 +2993,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the figures are counts; an empty account reads three zeros"
  },
  {
@@ -2650,7 +3019,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-11.R3",
@@ -2673,6 +3045,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same three figures for the team — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -2696,6 +3071,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the three figures once — the block is repainted, not appended"
  },
  {
@@ -2719,7 +3097,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-12.R1",
@@ -2742,6 +3123,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "ordered by `meetings.scheduled_at`, unknown times last — the ids equal `test_scalar('meeting_leads')`"
  },
  {
@@ -2765,6 +3149,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: no meetings, empty state"
  },
  {
@@ -2788,7 +3175,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-12.R1",
@@ -2811,6 +3201,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same meeting list — pm 'Meeting and its details [read, own record]' = 1 for T1, 0 for S1 on another seller's"
  },
  {
@@ -2834,6 +3227,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves one row per lead — ids equal `meeting_leads`"
  },
  {
@@ -2854,7 +3250,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-13.R1",
@@ -2875,6 +3274,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`meetings.held = true`, newest first, one row per lead — `test_rows('meetings',{held:true})`"
  },
  {
@@ -2896,6 +3298,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: no held meetings, empty state"
  },
  {
@@ -2916,7 +3321,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-13.R1",
@@ -2937,6 +3345,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same held meetings — pm 'Meeting and its details [read, own record]' = 1 for T1"
  },
  {
@@ -2958,6 +3369,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves one row per lead — the tab reads `meetings` by `lead_id`, no duplicate"
  },
  {
@@ -2979,7 +3393,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3000,7 +3417,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3021,7 +3441,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3042,7 +3465,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3063,7 +3489,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R2",
@@ -3084,7 +3513,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R2",
@@ -3104,7 +3536,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R2",
@@ -3125,6 +3560,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the final-states table (D4): «مش مهتم» returns the lead and blocks the number — a `suppression` row for the phone, which `lead_pool` excludes (0158)"
  },
  {
@@ -3146,6 +3584,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the save is not refused; the number is blocked, and lifting it is refused to a seller: `crm_lift_block` → `refused:seller_cannot_lift` «فك الحظر للإدارة بس»"
  },
  {
@@ -3166,7 +3607,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R2",
@@ -3187,6 +3631,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: lifting the block is the head of sales' or the owner's — `crm_lift_block` refuses a seller `refused:seller_cannot_lift`"
  },
  {
@@ -3208,6 +3655,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of «مش مهتم» leaves one `suppression` row — the phone is blocked once and `leads.owner_id` is already null"
  },
  {
@@ -3228,7 +3678,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R3",
@@ -3249,6 +3702,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the released lead's result resets to جديد (`lead_state.status_code` 'new') and `resale_interests` keeps its row (D6)"
  },
  {
@@ -3270,6 +3726,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the release writes; the manual path `crm_return_to_pool` refuses a non-manager `refused:owner_or_tl_only`"
  },
  {
@@ -3290,7 +3749,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R3",
@@ -3311,6 +3773,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same lead back in the pool with «جديد» — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -3332,6 +3797,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `lead_state` row and one `resale_interests` row — both keyed by `lead_id`"
  },
  {
@@ -3352,7 +3820,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-17.R1",
@@ -3373,6 +3844,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one unworked lead blocks the close — `close_batch` (0236) raises `close_open_leads`; a lead recorded «مردش» counts as worked even after it returned"
  },
  {
@@ -3394,6 +3868,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`close_batch` → `refused:close_open_leads` with the blocking lead names in the detail; `#close-err` lists them (app.js:3995)"
  },
  {
@@ -3414,7 +3891,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-17.R1",
@@ -3435,6 +3915,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same open batch and cannot close it — `close_batch` refuses `refused:batch_not_yours`"
  },
  {
@@ -3456,6 +3939,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second close with the same unworked lead is refused the same way — `batches.status` open and the same names listed"
  },
  {
@@ -3476,7 +3962,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R2",
@@ -3497,6 +3986,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "any seller, including the one who had it — `lead_pool` returns the lead once `pool_clock_at` has passed (0158)"
  },
  {
@@ -3518,6 +4010,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "before the clock passes the lead is not in `lead_pool`, so the pull answers `refused:pool_empty` when nothing else is ready"
  },
  {
@@ -3538,7 +4033,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R2",
@@ -3559,6 +4057,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the returned lead in the pool and can route it — `crm_route_leads` refuses `refused:not_my_team` outside their team"
  },
  {
@@ -3580,6 +4081,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull takes the lead once — `crm_claim_leads` counts it only while `owner_id` differs, `pull_count` +1"
  },
  {
@@ -3603,7 +4107,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-19.R1",
@@ -3627,6 +4134,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one per move: `crm_claim_leads` adds 1 for a pull, a handover or a reassignment, and only where `owner_id` differs (0119:472)"
  },
  {
@@ -3651,6 +4161,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the count is written with the move; a caller who is not staff raises `refused:not_yours`"
  },
  {
@@ -3674,7 +4187,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-19.R1",
@@ -3698,6 +4214,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner reads the same `leads.pull_count` on the data table — pm 'Lead: contact, result, note, callback [read, other record]' = 1 for O"
  },
  {
@@ -3722,6 +4241,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second claim by the same seller leaves the count — `owner_id is distinct from p_to_seller` guards the increment"
  },
  {
@@ -3745,7 +4267,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-19.R2",
@@ -3769,6 +4294,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one column in the six seller tabs, the data table, the distribution screen and the CSV header — `[data-testid=pull-count]`"
  },
  {
@@ -3793,6 +4321,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the column is painted from `leads.pull_count` and the CSV carries the same header (`exportCsv`)"
  },
  {
@@ -3816,7 +4347,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-19.R2",
@@ -3840,6 +4374,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner's data table shows the same number — pm 'Lead: contact, result, note, callback [read, other record]' = 1 for O"
  },
  {
@@ -3864,6 +4401,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one column and the same number — the table is rebuilt, not appended"
  },
  {
@@ -3884,7 +4424,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-20.R1",
@@ -3905,6 +4448,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "3 attempts inside 3 days — `settings.attempt_cap` 3 and `attempt_window_days` 3 (0199), read by `pull_batch` and `crm_save_result`"
  },
  {
@@ -3926,6 +4472,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_save_result` → `refused:attempt_cap` «الليد وصل الحد الأقصى للمحاولات» (`err.attempt_cap`); the lead is then held for `lock_hours` 48"
  },
  {
@@ -3946,7 +4495,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-20.R1",
@@ -3967,6 +4519,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales sets the cap and the cooling through `crm_settings_update` — a seller is refused `refused:not_yours`"
  },
  {
@@ -3988,6 +4543,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a fourth attempt is refused the same way — `attempts` count still 3 in the window and `leads.pool_clock_at` set once"
  },
  {
@@ -4011,7 +4569,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-20.R4",
@@ -4035,6 +4596,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "48 hours — `coalesce(profiles.cooling_hours, settings.lock_hours, 48)`; after it `lead_pool` shows the lead ready with nobody acting"
  },
  {
@@ -4059,6 +4623,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the clock is read, not written; a pull before the clock passes answers `refused:pool_empty` when nothing else is ready"
  },
  {
@@ -4082,7 +4649,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-20.R4",
@@ -4106,6 +4676,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's distribution screen marks the lead ready on the same clock (`leads.pool_clock_at`)"
  },
  {
@@ -4130,6 +4703,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second advance leaves one state — the lead is in the pool once (`lead_pool` returns one row per lead)"
  },
  {
@@ -4153,7 +4729,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-20.R5",
@@ -4177,6 +4756,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "6 ready and 4 cooling — `test_scalar('pool_count')` reads 6 and a pull of 10 opens a batch of 6"
  },
  {
@@ -4201,6 +4783,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal at 6: `refused:pool_empty` only when the ready count is 0"
  },
  {
@@ -4224,7 +4809,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-20.R5",
@@ -4248,6 +4836,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's pool figure reads the same 6 — `lead_pool` is the one source both roles count"
  },
  {
@@ -4272,6 +4863,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the figure at 6 — it is a read of `lead_pool`, not an increment"
  },
  {
@@ -4292,7 +4886,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R3",
@@ -4313,6 +4910,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "twice the team's load — `[data-testid=dist-warn]` shows before the write and the handover is not blocked"
  },
  {
@@ -4334,6 +4934,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the warning is not a refusal: `crm_route_leads` still writes; the hard stop is `refused:over_cap` from `crm_claim_leads`"
  },
  {
@@ -4354,7 +4957,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R3",
@@ -4375,6 +4981,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales routes company-wide — `crm_route_leads` refuses `refused:not_my_team` only for a team lead"
  },
  {
@@ -4396,6 +5005,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second handover of the same lead to the same seller leaves one owner — `crm_claim_leads` counts only where `owner_id` differs"
  },
  {
@@ -4419,7 +5031,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R3",
@@ -4443,6 +5058,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the flag is cleared and `pull_count` +1 through `crm_claim_leads`, which sets `pool_flag = false` and leaves `source_seller_id` alone (D3)"
  },
  {
@@ -4467,6 +5085,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the claim writes; a non-seller caller answers `refused:not_yours`"
  },
  {
@@ -4490,7 +5111,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R3",
@@ -4514,6 +5138,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the lead owned by the pulling seller, the previous seller only in its history — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -4538,6 +5165,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull by the same seller leaves one owner and the same `pull_count` — equal-owner rows are skipped"
  },
  {
@@ -4558,7 +5188,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R5",
@@ -4579,6 +5212,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`leads.pull_count` reads 0 before the first pull and 1 after it — `crm_claim_leads` sets `pull_count = coalesce(pull_count,0)+1` (0119:472)"
  },
  {
@@ -4600,6 +5236,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no session → `refused:not_authenticated`; a non-seller or a disabled account → `refused:not_yours` (0233)"
  },
  {
@@ -4620,7 +5259,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R5",
@@ -4641,6 +5283,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same lead owned by the seller — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1; the pull screen itself is the seller's"
  },
  {
@@ -4662,6 +5307,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second claim by the same seller leaves `pull_count` as it was — `crm_claim_leads` only counts rows where `owner_id is distinct from p_to_seller`"
  },
  {
@@ -4682,7 +5330,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R6",
@@ -4703,6 +5354,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "cooling is `coalesce(profiles.cooling_hours, settings.lock_hours, 48)` hours (0104b); `lead_pool` hides `is_dnc`, a suppressed phone and `pool_clock_at > now()` (0158)"
  },
  {
@@ -4724,6 +5378,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a blocked or cooling lead is filtered out of the pull, not refused: `lead_pool`'s own `where` (0158:34); one that lands anyway is named by `err.pool_blocked`"
  },
  {
@@ -4744,7 +5401,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R6",
@@ -4765,6 +5425,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's pool figure reads the same filtered set — `lead_pool` is the one view every role pulls from"
  },
  {
@@ -4786,6 +5449,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull leaves the same exclusion: the cooling lead is still absent (`pool_clock_at` in the future) and `pull_count` moved once"
  },
  {
@@ -4806,7 +5472,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R7",
@@ -4827,6 +5496,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the load cap — `coalesce(profiles.load_cap, 50)` in `crm_claim_leads` (0119:461); the settings seed carries `load_cap` 50 (0199)"
  },
  {
@@ -4848,6 +5520,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_claim_leads` → `refused:over_cap` «وصلت للحد بتاعك، اقفل شغل الأول» (`err.over_cap`); the pull writes no batch"
  },
  {
@@ -4868,7 +5543,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-01.R7",
@@ -4889,6 +5567,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sets the cap with `crm_set_load_cap` (`refused:load_cap_range` outside 1..1000, `refused:not_my_team` outside their team)"
  },
  {
@@ -4910,6 +5591,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull at the cap leaves nothing new: `refused:over_cap` again, `leads.owner_id` unchanged"
  },
  {
@@ -4933,7 +5617,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-04.R3",
@@ -4956,6 +5643,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "300 rows per page — `sellerState.limit = 300` (app.js:764, 1351) with `[data-testid=load-more]` for the rest; a tab change starts at 300 again"
  },
  {
@@ -4979,6 +5669,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the list pages — the first 300 paint and `load-more` asks for the rest of `test_scalar('batch_union')`"
  },
  {
@@ -5002,7 +5695,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-04.R3",
@@ -5025,6 +5721,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same union through team scope — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -5048,6 +5747,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second `load-more` press leaves no repeated row — rendered ids still equal `test_scalar('batch_union')`"
  },
  {
@@ -5068,7 +5770,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-04.R4",
@@ -5089,6 +5794,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the result picks the tab: interested → follow, meeting_set → meet, future_potential → future (`crm_save_result`, then `loadSellerTab`)"
  },
  {
@@ -5110,6 +5818,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: a lead that reached follow-up, meeting or future interest is simply absent from the batch list"
  },
  {
@@ -5130,7 +5841,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-04.R4",
@@ -5151,6 +5865,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same lead in its own tab, not the batch tab — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -5172,6 +5889,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same result leaves the lead in one tab — one `lead_state` row per `lead_id`"
  },
  {
@@ -5195,7 +5915,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-08.R2",
@@ -5218,6 +5941,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the picker paints only when the list carries a label: no labels, no `[data-testid=label-filter]`"
  },
  {
@@ -5241,6 +5967,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the picker is absent rather than disabled when the list has no labels"
  },
  {
@@ -5264,7 +5993,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-08.R2",
@@ -5287,6 +6019,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's list shows the same picker — pm 'Labels on a lead [read, own record]' = 1 for T1"
  },
  {
@@ -5310,6 +6045,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one picker — the block is repainted, not appended"
  },
  {
@@ -5327,7 +6065,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-08.R3",
@@ -5350,6 +6091,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a pick leaves only that label's leads and «كل الليبلز» restores all — the filtered ids equal `test_scalar('list_by_label')`"
  },
  {
@@ -5373,6 +6117,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: a label with no leads in this list paints the empty state"
  },
  {
@@ -5390,7 +6137,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-08.R3",
@@ -5413,6 +6163,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead filters their team's list by the same label — pm 'Labels on a lead [read, own record]' = 1 for T1, 0 for S1 on another seller's lead"
  },
  {
@@ -5431,6 +6184,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pick of the same label leaves the same rows — ids equal `list_by_label`, and «كل الليبلز» restores the same full set"
  },
  {
@@ -5454,7 +6210,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R4",
@@ -5477,7 +6236,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R4",
@@ -5500,7 +6262,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R4",
@@ -5523,7 +6288,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R4",
@@ -5546,7 +6314,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R4",
@@ -5569,7 +6340,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R5",
@@ -5592,7 +6366,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R5",
@@ -5615,7 +6392,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R5",
@@ -5638,7 +6418,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R5",
@@ -5661,7 +6444,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R5",
@@ -5684,7 +6470,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R5",
@@ -5707,7 +6496,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R6",
@@ -5730,7 +6522,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R6",
@@ -5753,7 +6548,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R6",
@@ -5776,7 +6574,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R6",
@@ -5799,7 +6600,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R6",
@@ -5822,7 +6626,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R6",
@@ -5845,7 +6652,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R7",
@@ -5868,7 +6678,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R7",
@@ -5892,6 +6705,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`leads.logged_by` is forced on insert to the caller's uid — `crm_leads_force_logged_by`, a before-insert trigger (0129:211); an import writes the importer (app.js:6222)"
  },
  {
@@ -5916,6 +6732,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the value is never asked for and never refused: the trigger overwrites whatever the client sends while a session exists, and leaves it as given only where `auth.uid()` is null (service_role)"
  },
  {
@@ -5939,7 +6758,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R7",
@@ -5963,6 +6785,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner reads the same logged-by on the data table — pm 'Lead: contact, result, note, callback [read, other record]' = 1 for O"
  },
  {
@@ -5987,6 +6812,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second insert of the same lead is a new row with the caller's uid again — the trigger sets `logged_by` on insert only, and no update path writes it"
  },
  {
@@ -6010,7 +6838,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R8",
@@ -6034,6 +6865,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "read-only in بيانات الليد: the panel paints «اللي دخّل الليد» from `leads.logged_by` as text with no control (app.js:1674)"
  },
  {
@@ -6058,6 +6892,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "nothing to refuse: the panel sends no write for it, and no update path writes `logged_by` — the only forcing is the before-insert trigger (0129:211), so a direct update could still set it"
  },
  {
@@ -6081,7 +6918,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-14.R8",
@@ -6105,6 +6945,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner's panel shows the same value and offers no control either — the rule is not a role test"
  },
  {
@@ -6129,6 +6972,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves the value — `logged_by` is set at insert and no update path touches it"
  },
  {
@@ -6149,7 +6995,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R5",
@@ -6170,6 +7019,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "follow-up, meeting_set and future_potential keep the lead — `lead_state.status_code` decides the tab and `leads.owner_id` stays"
  },
  {
@@ -6191,6 +7043,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a follow-up with no callback is refused `refused:callback_required` «حدد معاد المكالمة الجاية الأول»; a meeting with no time `refused:meeting_required`"
  },
  {
@@ -6211,7 +7066,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R5",
@@ -6232,6 +7090,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same kept lead in its own tab — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -6253,6 +7114,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save of the same result leaves one `lead_state` row and one `attempts` row for that batch"
  },
  {
@@ -6273,7 +7137,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R6",
@@ -6294,6 +7161,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "جديد, رقم غلط, مش مهتم, بروكر and ريسيل release at the save — `leads.owner_id` null, plus the D4 block where the table names one"
  },
  {
@@ -6315,6 +7185,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal on the release itself; a save from a stale panel raises `refused:stale_save` («حد تاني عدّل الليد») instead of releasing twice"
  },
  {
@@ -6335,7 +7208,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-15.R6",
@@ -6356,6 +7232,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the lead unowned in the pool — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -6377,6 +7256,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves one `attempts` row per batch and one `lead_state` — the lead is not released twice"
  },
  {
@@ -6399,7 +7281,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R3",
@@ -6422,6 +7307,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "10 — `settings.batch_size` default 10 (0156 alter, 0199 seed), clamped 1..50 in `pull_batch`; `batches.size` equals it"
  },
  {
@@ -6445,6 +7333,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the size is read, never asked: no size control on the seller rail, and `crm_set_batch_size` refuses a seller `refused:batch_size_not_yours`"
  },
  {
@@ -6467,7 +7358,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R3",
@@ -6490,6 +7384,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: only the head of sales or the owner changes it — `crm_set_batch_size` `refused:batch_size_not_yours` «Only the head of sales or the owner changes the batch size»"
  },
  {
@@ -6513,6 +7410,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull reads the same size — one `settings` row (id = 1) and `batches.size` 10 each time"
  },
  {
@@ -6535,7 +7435,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R4",
@@ -6558,6 +7461,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no screen and no call for a seller or a team lead: `crm_set_batch_size` is the only writer and it refuses them"
  },
  {
@@ -6581,6 +7487,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_set_batch_size` → `refused:batch_size_not_yours` (0189:549, app.js `err.batch_size_not_yours`)"
  },
  {
@@ -6603,7 +7512,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R4",
@@ -6626,6 +7538,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales changes it and the change lands on `settings.batch_size` within `settings_batch_size_check` 1..50"
  },
  {
@@ -6649,6 +7564,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second refused call leaves `settings.batch_size` as it was — the row is untouched, `updated_by` unchanged"
  },
  {
@@ -6669,7 +7587,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R5",
@@ -6689,7 +7610,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R5",
@@ -6709,7 +7633,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R5",
@@ -6729,7 +7656,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R5",
@@ -6749,7 +7679,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R5",
@@ -6769,7 +7702,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R6",
@@ -6789,7 +7725,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R6",
@@ -6809,7 +7748,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R6",
@@ -6829,7 +7771,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R6",
@@ -6849,7 +7794,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R6",
@@ -6869,7 +7817,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R6",
@@ -6889,7 +7840,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R7",
@@ -6909,7 +7863,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R7",
@@ -6929,7 +7886,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R7",
@@ -6949,7 +7909,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R7",
@@ -6969,7 +7932,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R7",
@@ -6989,7 +7955,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-16.R7",
@@ -7009,7 +7978,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-17.R3",
@@ -7029,7 +8001,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-17.R3",
@@ -7050,6 +8025,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a re-pulled lead starts its second batch at جديد with its own attempts — `batch_leads` per batch, `lead_state` per lead"
  },
  {
@@ -7071,6 +8049,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the second batch is a new `batch_leads` row and the first batch's rows stay where they are"
  },
  {
@@ -7091,7 +8072,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-17.R3",
@@ -7112,6 +8096,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same two groups in the lead's history — pm 'Attempt and call history [read, own record]' = 1 for T1"
  },
  {
@@ -7133,6 +8120,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull into a new batch leaves the first batch's group intact — one `batch_leads` row per batch, no overwrite"
  },
  {
@@ -7153,7 +8143,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-17.R4",
@@ -7174,6 +8167,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "each batch's attempts are their own group — `[data-testid=hist-group]` per batch, newest first"
  },
  {
@@ -7195,6 +8191,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the groups are a read; a lead pulled once has one group"
  },
  {
@@ -7215,7 +8214,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-17.R4",
@@ -7236,6 +8238,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same groups — pm 'Attempt and call history [read, own record]' = 1 for T1"
  },
  {
@@ -7257,6 +8262,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves the same groups — one group per batch and no attempt in two of them"
  },
  {
@@ -7277,7 +8285,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R3",
@@ -7298,6 +8309,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "at once: `leads.owner_id` null and `lead_state.status_code` جديد — `crm_mark_no_answer` releases the lead on the same save"
  },
  {
@@ -7319,6 +8333,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second «مردش» in the same batch → `refused:second_no_answer` (app.js:2730); at the rolling cap `refused:attempt_cap`"
  },
  {
@@ -7339,7 +8356,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R3",
@@ -7360,6 +8380,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the lead unowned and «جديد» in the pool — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -7381,6 +8404,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second tick is refused: the lead is already released, `leads.owner_id` null and `attempts` count 1 for the batch"
  },
  {
@@ -7401,7 +8427,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R4",
@@ -7422,6 +8451,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the no-answer is an `attempts` row carrying that `batch_id`, so `close_batch` does not list the lead as open"
  },
  {
@@ -7443,6 +8475,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the attempt is written; a second one in the same batch is `refused:second_no_answer`"
  },
  {
@@ -7463,7 +8498,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R4",
@@ -7484,6 +8522,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the attempt in the batch's history — pm 'Attempt and call history [read, own record]' = 1 for T1"
  },
  {
@@ -7505,6 +8546,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second «مردش» leaves one attempt for the batch — `refused:second_no_answer`, `attempts` count 1"
  },
  {
@@ -7525,7 +8569,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R5",
@@ -7546,6 +8593,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "cooling is `coalesce(profiles.cooling_hours, settings.lock_hours, 48)` hours (0104b, 0105); the pull skips the lead until `pool_clock_at` passes"
  },
  {
@@ -7567,6 +8617,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "not refused, filtered: `lead_pool`'s `pool_clock_at <= now()` (0158); an empty ready set answers `refused:pool_empty`"
  },
  {
@@ -7587,7 +8640,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-18.R5",
@@ -7608,6 +8664,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the cooling lead out of the ready figure too — the same view feeds the pool count"
  },
  {
@@ -7629,6 +8688,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second pull inside the window leaves the lead out — `pool_clock_at` and `pull_count` both unchanged"
  },
  {
@@ -7649,7 +8711,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R4",
@@ -7670,6 +8735,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one row state from every path: `crm_claim_leads` sets the owner, `pull_count` +1, clears `pool_flag`, sets `pool_clock_at`, and writes no `source` (D3)"
  },
  {
@@ -7691,6 +8759,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_claim_leads` → `refused:over_cap` at the cap, `refused:not_my_team` outside the team, `refused:not_yours` for a non-staff caller"
  },
  {
@@ -7711,7 +8782,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R4",
@@ -7732,6 +8806,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner's data table shows the same single owner — pm 'Lead: contact, result, note, callback [read, other record]' = 1 for O"
  },
  {
@@ -7753,6 +8830,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second claim by the same seller leaves one owner and the same `pull_count` — rows with `owner_id` equal are skipped"
  },
  {
@@ -7773,7 +8853,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R5",
@@ -7794,6 +8877,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no batch-size limit on a handover: `crm_route_by_label` opens no batch (0227, LLD-761) and the lead lands in the seller's own list"
  },
  {
@@ -7815,6 +8901,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_route_leads` → `refused:owner_or_tl_only` for a seller, `refused:route_to_owner` for an owner target, `refused:not_my_team` outside the team"
  },
  {
@@ -7835,7 +8924,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R5",
@@ -7856,6 +8948,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales hands over company-wide — the `not_my_team` test binds a team lead only"
  },
  {
@@ -7877,6 +8972,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second handover of the same leads leaves one owner each and one `pull_count` step — equal-owner rows are skipped"
  },
  {
@@ -7897,7 +8995,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R6",
@@ -7918,6 +9019,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the cap is `coalesce(profiles.load_cap, 50)` — `crm_claim_leads` refuses when `owned + want > cap`"
  },
  {
@@ -7939,6 +9043,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_claim_leads` → `refused:over_cap` «وصلت للحد بتاعك، اقفل شغل الأول» (`err.over_cap`) and nothing moves"
  },
  {
@@ -7959,7 +9066,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R6",
@@ -7980,6 +9090,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales sets the cap with `crm_set_load_cap` (1..1000, `refused:load_cap_range`)"
  },
  {
@@ -8001,6 +9114,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second handover at the cap is refused the same way — `leads.owner_id` and `pull_count` unchanged"
  },
  {
@@ -8021,7 +9137,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R7",
@@ -8042,6 +9161,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no batch: `crm_route_by_label` opens none (0227) and the lead paints in the seller's own list with the same results"
  },
  {
@@ -8063,6 +9185,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the seller works it through the same `crm_save_result`; a stale panel raises `refused:stale_save`"
  },
  {
@@ -8083,7 +9208,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R7",
@@ -8104,6 +9232,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales sees the lead owned by the seller on the data table — pm 'Lead: contact, result, note, callback [read, other record]' = 1 for O and H"
  },
  {
@@ -8125,6 +9256,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second handover leaves one row in the seller's list — the same lead id, no duplicate"
  },
  {
@@ -8145,7 +9279,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R8",
@@ -8166,6 +9303,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the handover adds no batch — `test_scalar('batch_count')` reads the same before and after"
  },
  {
@@ -8187,6 +9327,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the count is a read, and `crm_route_by_label` writes no `batches` row (0227)"
  },
  {
@@ -8207,7 +9350,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-21.R8",
@@ -8228,6 +9374,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the seller's batch count unchanged on the team screen"
  },
  {
@@ -8249,6 +9398,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second handover leaves the same batch count — `batches` rows untouched"
  },
  {
@@ -8272,7 +9424,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R4",
@@ -8296,6 +9451,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the clock starts on entry and restarts on activity: `pool_clock_at = now()` and `private_pool_until = now() + crm_resolve_pool_days(...)`"
  },
  {
@@ -8320,6 +9478,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the clock is written with the claim; `crm_set_pool_days` refuses a value outside 1..365 `refused:pool_days_range`"
  },
  {
@@ -8343,7 +9504,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R4",
@@ -8367,6 +9531,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sets the days per seller — `crm_set_pool_days` refuses `refused:not_my_team` outside their team"
  },
  {
@@ -8391,6 +9558,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second activity leaves one clock — `leads.pool_clock_at` moves forward on the same row"
  },
  {
@@ -8414,7 +9584,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R5",
@@ -8438,6 +9611,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "14 days by default — `settings.pool_days` 14 (0199) through `crm_resolve_pool_days`; `release_stale_leads` returns the lead unowned with `pool_flag`"
  },
  {
@@ -8462,6 +9638,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the release writes; the manual path `crm_return_to_pool` refuses a non-manager `refused:owner_or_tl_only`"
  },
  {
@@ -8485,7 +9664,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R5",
@@ -8509,6 +9691,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the returned lead in the pool carrying the «متاح في البول» flag — the same `leads` row"
  },
  {
@@ -8533,6 +9718,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second sweep leaves one row — the lead is already unowned and `pool_flag` is set once"
  },
  {
@@ -8556,7 +9744,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R6",
@@ -8580,6 +9771,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "14 days default and 21 for one seller — `crm_resolve_pool_days(seller)` reads `profiles.pool_days` then `settings.pool_days` (0119:46)"
  },
  {
@@ -8604,6 +9798,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_set_pool_days` → `refused:pool_days_range` outside 1..365, `refused:unknown_scope` for an unknown scope, `refused:not_my_team`"
  },
  {
@@ -8627,7 +9824,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R6",
@@ -8651,6 +9851,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "H: the head of sales sets the company days (scope 'company', 0188); a team lead is refused `refused:not_my_team` for another team"
  },
  {
@@ -8675,6 +9878,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second set of the same value leaves one row — `profiles.pool_days` holds the last value"
  },
  {
@@ -8698,7 +9904,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R7",
@@ -8722,6 +9931,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one `leads` row: the previous seller rides in the history and `source` is untouched (D3) — `crm_claim_leads` writes `owner_id` only"
  },
  {
@@ -8746,6 +9958,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the return writes the row; a second write of the core fields is refused `refused:lead_fields_locked` by `guard_lead_update`"
  },
  {
@@ -8769,7 +9984,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R7",
@@ -8793,6 +10011,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same single lead with the previous seller in its history — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -8817,6 +10038,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second sweep leaves one lead — the `leads` count is unchanged and there is no second copy"
  },
  {
@@ -8840,7 +10064,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R8",
@@ -8864,6 +10091,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the later of the last activity and the next scheduled date — `lead_pool` keeps a lead with a future `meetings.scheduled_at` out of the pool (0158)"
  },
  {
@@ -8888,6 +10118,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the clock is read; a callback three weeks out keeps the lead with its seller until that date"
  },
  {
@@ -8911,7 +10144,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R8",
@@ -8935,6 +10171,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the lead still with its seller on the team screen — the same `leads` row"
  },
  {
@@ -8959,6 +10198,9 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second sweep leaves the lead with the seller — `leads.owner_id` unchanged while the meeting is in the future"
  },
  {
@@ -8986,7 +10228,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R9",
@@ -9014,6 +10259,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the lead enters the seller's private pool at the save: `crm_add_lead` then `crm_save_result`, with `pool_clock_at` set and the follow-up tab painting it"
  },
  {
@@ -9042,6 +10290,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "`crm_add_lead` → `refused:dup_phone` «That number is already in the database», `refused:bad_phone`, and `refused:callback_required` at the save"
  },
  {
@@ -9069,7 +10320,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R9",
@@ -9097,6 +10351,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the added lead in the team's follow-up list — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -9125,6 +10382,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second add of the same number is refused `refused:dup_phone`: one `leads` row and `owner_id` unchanged"
  },
  {
@@ -9152,7 +10412,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R10",
@@ -9180,6 +10443,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the source is whatever he typed, empty allowed; a blank source reads «إدخال يدوي» — `crm_add_lead` writes `source` as given (D3)"
  },
  {
@@ -9208,6 +10474,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal for an empty source: the field is optional; the add's content refusals are `refused:dup_phone` and `refused:bad_phone`"
  },
  {
@@ -9235,7 +10504,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-PIPE-22.R10",
@@ -9263,6 +10535,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same source on the lead — pm 'Lead: contact, result, note, callback [read, own record]' = 1 for T1"
  },
  {
@@ -9291,6 +10566,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second save leaves the first source — no path writes `source` after the insert (`crm_claim_leads` sets the owner, the count, the flag and the clock only)"
  }
 ] as any[];

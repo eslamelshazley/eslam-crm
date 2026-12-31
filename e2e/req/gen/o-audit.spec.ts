@@ -35,7 +35,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -58,6 +61,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a date filter whose from and to are the same day returns only that day's rows"
  },
  {
@@ -77,7 +83,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -102,7 +111,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -127,6 +139,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead reads the trail of a lead in their team"
  },
  {
@@ -150,6 +165,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "reading the trail twice writes no new lead_events row"
  },
  {
@@ -170,7 +188,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -191,6 +212,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a manager change writes one row with from_value the old manager and to_value the new one"
  },
  {
@@ -214,6 +238,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an admin call made by the head of sales is refused and writes no audit row"
  },
  {
@@ -234,7 +261,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -257,6 +287,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same audit table"
  },
  {
@@ -278,6 +311,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "repeating the same role change leaves one row, not two"
  },
  {
@@ -309,7 +345,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -341,6 +380,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an export with no filter still writes its row with the whole-scope filter summary and the full row count"
  },
  {
@@ -375,6 +417,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "an export whose audit row cannot be written is refused and no file is produced (app.js:4926-4934, logExport before the file)"
  },
  {
@@ -406,7 +451,10 @@ const ROWS = [
    }
   ],
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -438,6 +486,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales' export writes its own row, separate from the owner's"
  },
  {
@@ -470,6 +521,9 @@ const ROWS = [
   ],
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "exporting the same filter twice writes two rows, one per export, and changes no lead"
  },
  {
@@ -489,7 +543,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -508,7 +565,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -527,7 +587,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -546,7 +609,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -565,7 +631,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -584,7 +653,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -605,7 +677,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -627,6 +702,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the batch size changed from 10 to 8: one row holding from_value 10 and to_value 8"
  },
  {
@@ -648,7 +726,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -669,7 +750,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -693,6 +777,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same settings log as the owner"
  },
  {
@@ -715,6 +802,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same setting value twice leaves one log row for that change"
  },
  {
@@ -738,7 +828,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -762,6 +855,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the last field the list names, the percentage split: a change from 60 to 70 leaves from_value 60 and to_value 70"
  },
  {
@@ -786,6 +882,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a change to a field the list does not name (the project) leaves no audit row"
  },
  {
@@ -809,7 +908,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -833,6 +935,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a seller's own change to the result writes the row with their id and the manager reads it"
  },
  {
@@ -857,6 +962,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "saving the same value twice leaves no second row for a field that did not change"
  },
  {
@@ -881,7 +989,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -905,6 +1016,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead at 35 months still holds its rows; at 36 months the purge takes them with it"
  },
  {
@@ -929,6 +1043,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the purge is refused while the lead has a sale: the sale row keeps the lead and its rows"
  },
  {
@@ -953,7 +1070,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "H",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -979,6 +1099,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the head of sales reads the same rows before the purge"
  },
  {
@@ -1003,6 +1126,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "H",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second purge pass over the same lead finds nothing left and deletes nothing more"
  }
 ] as any[];

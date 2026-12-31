@@ -38,7 +38,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -67,6 +70,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the badge equals the unread count (`notifications.read_at is null`, app.js:988) and the rows are newest first, equal to `test_rows('notifications',{user_id})`"
  },
  {
@@ -96,6 +102,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the list is a read of the viewer's own rows (`notifications.user_id`)"
  },
  {
@@ -124,7 +133,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -153,6 +165,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads their own list and badge — the same query scoped to `user_id`"
  },
  {
@@ -182,6 +197,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second load leaves the same rows — one row per notification, no duplicate"
  },
  {
@@ -209,7 +227,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -237,6 +258,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the target decides the screen — `notifications.target_type` for lead, request, broadcast and calendar"
  },
  {
@@ -265,6 +289,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the route is a read; a target the viewer cannot open leaves them on the list"
  },
  {
@@ -292,7 +319,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -320,6 +350,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's notification routes the same way — the same `target_type` mapping"
  },
  {
@@ -348,6 +381,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second tap leaves the same screen — one `data-screen` value"
  },
  {
@@ -375,7 +411,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -403,6 +442,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "every unread row is marked — `notifications.read_at` set for all of the viewer's rows and the badge drops"
  },
  {
@@ -431,6 +473,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the update writes the viewer's own rows"
  },
  {
@@ -458,7 +503,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -486,6 +534,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead marks their own list read; the seller's rows are untouched (`user_id`)"
  },
  {
@@ -514,6 +565,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second press leaves `read_at` as it was and the badge still gone — the update is idempotent"
  },
  {
@@ -544,7 +598,10 @@ const ROWS = [
    }
   ],
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -574,6 +631,9 @@ const ROWS = [
   ],
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "8 seller events — `SELLER_EVENTS` (app.js:11621) and `MANAGER_EVENTS` (11622); the switches equal `test_scalar('notif_events',{role})`"
  },
  {
@@ -604,6 +664,9 @@ const ROWS = [
   ],
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the list is a read per role, and an event the role cannot receive is not offered"
  },
  {
@@ -634,7 +697,10 @@ const ROWS = [
    }
   ],
   "secondRole": "O",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -664,6 +730,9 @@ const ROWS = [
   ],
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "O: the owner's list is the manager set plus the owner-only events, never fewer than the head of sales' — `MANAGER_EVENTS` plus additions (app.js:11622)"
  },
  {
@@ -694,6 +763,9 @@ const ROWS = [
   ],
   "secondRole": "O",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one switch per event — no duplicate row for the same event"
  },
  {
@@ -721,7 +793,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -749,6 +824,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "each switch saves at once to `notification_settings.push` and reverts if the write fails"
  },
  {
@@ -777,6 +855,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the write is the user's own row; a failed write reverts the switch and shows `err.<code>`"
  },
  {
@@ -804,7 +885,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -832,6 +916,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's own switches are theirs; the owner's defaults are the separate `set-notif-default` block (app.js:12020)"
  },
  {
@@ -860,6 +947,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second toggle leaves one `notification_settings` row for the event — the same row is written again"
  },
  {
@@ -890,7 +980,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -920,6 +1013,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "each event carries who receives it, its priority and whether it needs an action — `test_scalar('notif_meta',{event})`; the priority list is app.js:11643"
  },
  {
@@ -950,6 +1046,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the metadata is a read"
  },
  {
@@ -980,7 +1079,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -1010,6 +1112,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead reads the same metadata for their own list"
  },
  {
@@ -1040,6 +1145,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second render leaves one metadata block per event"
  },
  {
@@ -1067,7 +1175,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -1095,6 +1206,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a `push_subscriptions` row with endpoint, p256dh and auth for the user"
  },
  {
@@ -1123,6 +1237,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the subscribe writes; the three failure states are messages, not refusals (R2)"
  },
  {
@@ -1150,7 +1267,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -1178,6 +1298,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's own device registers its own row — `push_subscriptions.user_id`"
  },
  {
@@ -1206,6 +1329,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second enable leaves one subscription for the same endpoint — the same row is written again"
  },
  {
@@ -1233,7 +1359,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -1261,6 +1390,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "three states, each with its own message: unsupported, denied, not-configured — `[data-t=push-state]` carries `data-state` (app.js:12032)"
  },
  {
@@ -1289,6 +1421,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: each state paints its own message instead of failing silently (`data-state`)"
  },
  {
@@ -1316,7 +1451,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -1344,6 +1482,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead sees the same three messages on their own screen"
  },
  {
@@ -1372,6 +1513,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second check leaves one state on the tag — `data-state` is replaced, not appended"
  },
  {
@@ -1395,7 +1539,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -1419,6 +1566,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "once per event at the event time — `startReminders()` polls every 45s (`checkMeetings`, app.js:11463) and the reminded marks hold it"
  },
  {
@@ -1443,6 +1593,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the popup is a client read of the due list"
  },
  {
@@ -1466,7 +1619,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -1490,6 +1646,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's own reminders fire on their own device — the marks are per device"
  },
  {
@@ -1514,6 +1673,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second tick does not fire the same event again — the reminded mark holds it"
  },
  {
@@ -1541,7 +1703,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1569,6 +1734,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the choice lives on the account, not the device — `notification_settings.push` per user and event"
  },
  {
@@ -1597,6 +1765,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the write is the user's own row"
  },
  {
@@ -1624,7 +1795,10 @@ const ROWS = [
    }
   ],
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1652,6 +1826,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: another device signs in and reads the same `notification_settings` row for that account"
  },
  {
@@ -1680,6 +1857,9 @@ const ROWS = [
   ],
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second toggle off leaves one row — `push` false once"
  },
  {
@@ -1707,7 +1887,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1735,6 +1918,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a new account starts on the role default — `set-notif-default` per event and role (app.js:12020), and the account's own `notification_settings` row is written from it"
  },
  {
@@ -1763,6 +1949,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: the owner writes the defaults; a seller has only their own switches, not the defaults block"
  },
  {
@@ -1790,7 +1979,10 @@ const ROWS = [
    }
   ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1818,6 +2010,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "S: the seller has no default control and sees only their own switches"
  },
  {
@@ -1846,6 +2041,9 @@ const ROWS = [
   ],
   "secondRole": null,
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second default change leaves one default per event and role — the same row is written again"
  },
  {
@@ -1869,7 +2067,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1893,6 +2094,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the window is 15 minutes before to 60 minutes after — `now + 15 * 60000` and `now - 60 * 60000` (app.js:11396-11397)"
  },
  {
@@ -1917,6 +2121,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: a window that passed while the tab was closed produces nothing on reopen — the stated behaviour"
  },
  {
@@ -1940,7 +2147,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1964,6 +2174,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's device behaves the same — the window is computed from the device clock"
  },
  {
@@ -1988,6 +2201,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second reopen leaves no popup for the same passed window — nothing is queued"
  },
  {
@@ -2011,7 +2227,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -2035,6 +2254,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the snooze and the reminded marks live in `localStorage` on the device"
  },
  {
@@ -2059,6 +2281,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "no refusal: a snoozed reminder is the one past time that does fire, because it was asked for"
  },
  {
@@ -2082,7 +2307,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -2106,6 +2334,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "T: the team lead's marks are their own — the same `localStorage` on their device"
  },
  {
@@ -2130,6 +2361,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a second reload leaves the same marks — one entry per event"
  }
 ] as any[];

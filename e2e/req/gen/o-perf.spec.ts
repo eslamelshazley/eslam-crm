@@ -30,7 +30,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -50,7 +53,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -70,7 +76,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -90,7 +99,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -110,7 +122,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -130,7 +145,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -151,7 +169,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -176,6 +197,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "25,000 leads and 50 sellers: every list pages and the last page is reachable"
  },
  {
@@ -197,7 +221,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -218,7 +245,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -245,6 +275,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the team lead's lists page the same way"
  },
  {
@@ -267,6 +300,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "loading the same last page twice shows the same rows"
  },
  {
@@ -290,7 +326,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -314,6 +353,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a pool of one lead and two simultaneous pulls: one seller holds it and the other is refused"
  },
  {
@@ -340,6 +382,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the losing pull is refused"
  },
  {
@@ -363,7 +408,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -387,6 +435,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "one batch holds the lead, never two, whichever seller loses the pull"
  },
  {
@@ -411,6 +462,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the lead keeps one owner and one batch holds it, not two"
  },
  {
@@ -434,7 +488,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -458,6 +515,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a lead changed by someone else one second earlier: the save is refused and the newer value stands"
  },
  {
@@ -484,6 +544,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the stale save is refused with a message and the other user's value is kept"
  },
  {
@@ -507,7 +570,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "S",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -531,6 +597,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the seller holding the stale panel is the one refused"
  },
  {
@@ -555,6 +624,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "S",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "the retry with the newer value lands once and leaves one lead_state row"
  },
  {
@@ -575,7 +647,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -599,6 +674,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a save on a dead connection keeps the panel and the typed note and writes nothing half-way"
  },
  {
@@ -623,6 +701,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a failed batch close leaves the batch open"
  },
  {
@@ -643,7 +724,10 @@ const ROWS = [
   "setup": null,
   "steps": null,
   "secondRole": "T",
-  "panelOpened": false
+  "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -667,6 +751,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a team lead's failed close leaves the batch open too"
  },
  {
@@ -688,6 +775,9 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
+  "primaryRole": null,
+  "seed": null,
+  "finding": null,
   "value": "a retry after the failure lands the save once, not twice"
  }
 ] as any[];

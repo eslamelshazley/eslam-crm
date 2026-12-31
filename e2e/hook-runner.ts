@@ -20,6 +20,24 @@ const ALIAS: Record<string, string> = JSON.parse(
 
 export const HOOKS = ALIAS;
 
+/* what the running case seeded, so the file's afterEach can undo it: a fixture that outlives
+   its case is a row the next case reads without knowing who made it. */
+let PENDING_FIXTURES: Array<{ fn: string; args: Record<string, unknown> }> = [];
+
+export async function resetFixtures(page: Page): Promise<void> {
+  const made = PENDING_FIXTURES;
+  PENDING_FIXTURES = [];
+  if (!made.length || page.isClosed()) return;
+  for (const m of made) {
+    const resetName = m.fn.replace(/^test_seed_/, 'test_reset_');
+    if (resetName === m.fn) continue;
+    try {
+      const lead = m.args && (m.args as any).lead_id;
+      await raw(page, resetName, lead ? { p_lead: lead } : {});
+    } catch { /* the fixture's own reset refused or was never reached; the next seed replaces it */ }
+  }
+}
+
 function real(sel: string): string {
   return ALIAS[sel] || sel;
 }
@@ -40,8 +58,16 @@ export type HookRow = {
      {press}, {wait}. Not a scripting language - if a row needs a branch, it needs a
      hand-written case, and the generated one should skip rather than pretend. */
   steps?: Array<{ rail?: string; sub?: string; click?: string; type?: { sel: string; text: string }; press?: string; wait?: number; reload?: boolean; ls?: { set: string; value: string } }>;
+  /* the role the primary case signs in as, when the requirement's own roles list is wider than
+     the screen the hook lives on: an A-* row carries S, T, H and O, but its handles may be the
+     seller's panel, and the owner's pipeline paints a different row handle entirely */
+  primaryRole?: string;
   /* the second session a two-role row needs: S, T, H or O */
   secondRole?: string;
+  /* the fixture this row needs, by function name: 'test_seed_kpi_target', or
+     {fn:'test_seed_overdue_callback', args:{}}. It runs before the case signs in, on the account
+     the hooks answer to, so the case asserts a state instead of creating one. */
+  seed?: string | { fn: string; args?: Record<string, unknown> } | Array<string | { fn: string; args?: Record<string, unknown> }>;
   /* the harness already opened the panel for this row (its hook names a panel token), so the
      panel click must not run again - it toggles */
   panelOpened?: boolean;
@@ -174,7 +200,15 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
     test.skip(true, row.skip);
     return;
   }
-  if (!hasSeller()) {
+  /* who the case signs in as, decided before the account check: a row that names its role must
+     not be skipped for lacking an account it never uses. */
+  const roles = row.roles && row.roles.length ? row.roles : (/^O-/.test(row.code) ? ['O'] : ['S']);
+  /* the second-role case IS the second session: it proves the same hook and the same read-back
+     hold for another role, so it signs in as that role rather than as the primary one */
+  const roleForCase = row.kind === 'second-role' && row.secondRole
+    ? row.secondRole
+    : (row.primaryRole || primaryRole(roles));
+  if (roleForCase === 'S' && !hasSeed() && !hasSeller()) {
     test.skip(true, NO_SELLER);
     return;
   }
@@ -184,10 +218,31 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   /* the account the row is read by. A team-lead row cannot be proved on the owner's screen
      (the manager lists are the team lead's) and the owner's rows cannot be proved on a team
      lead's, so the row's own roles decide, and the fallback is the account the hooks accept. */
-  const roles = row.roles && row.roles.length ? row.roles : (/^O-/.test(row.code) ? ['O'] : ['S']);
-  /* the second-role case IS the second session: it proves the same hook and the same read-back
-     hold for another role, so it signs in as that role rather than as the primary one */
-  const roleForCase = row.kind === 'second-role' && row.secondRole ? row.secondRole : primaryRole(roles);
+  /* the state the row needs, made before the case signs in: the fixture answers to the seed
+     account the hooks accept, and a fixture that cannot run is a skip that says so rather than
+     a red that blames the product. */
+  PENDING_FIXTURES = [];
+  if (row.seed) {
+    const list = Array.isArray(row.seed) ? row.seed : [row.seed];
+    try {
+      if (hasSeed()) await loginAsSeed(page);
+      else await login(page, 'seller');
+      const made: Array<{ fn: string; args: Record<string, unknown> }> = [];
+      for (const one of list) {
+        const fn = typeof one === 'string' ? one : String((one as any).fn || '');
+        if (!fn) continue;
+        const args = typeof one === 'string' ? {} : ((one as any).args || {});
+        const out: any = await raw(page, fn, args);
+        const withLead = out && out.lead_id ? { ...args, lead_id: out.lead_id } : args;
+        made.push({ fn, args: withLead });
+      }
+      PENDING_FIXTURES = made;
+    } catch (e) {
+      test.skip(true, 'the fixture this row names did not run: ' + (e instanceof Error ? e.message : String(e)));
+      return;
+    }
+  }
+
   await loginAsRole(page, roleForCase);
 
   /* The batch controls are exclusive: #pull only exists with no batch open, #close only
@@ -370,18 +425,22 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
        pass on a screen that looks identical either way. */
     if (d.ls) {
       const got = await page.evaluate((k) => { try { return localStorage.getItem(k); } catch { return null; } }, String(d.ls));
+      /* the key being gone is a requirement of its own: after a sign-out a draft must not
+         survive, and a toContain against null would throw rather than say so */
+      if (d.expect === 'absent') { expect(got, 'localStorage ' + d.ls + ' is gone for ' + row.code).toBeNull(); return; }
       if (d.expect === 'present') { expect(got, 'localStorage ' + d.ls + ' holds a value for ' + row.code).not.toBeNull(); return; }
       expect(got, 'localStorage ' + d.ls + ' for ' + row.code).toContain(String(d.value || ''));
       return;
     }
     const el = page.locator(d.selector);
+    /* an absence a requirement asks for has to be checked before the "nothing on screen"
+       guard below: zero matches IS the assertion, and the guard would skip it into a gap that
+       reads as work not done */
+    if (d.expect === 'absent') { await expect(el, d.selector + ' is not on screen for ' + row.code).toHaveCount(0); return; }
     const n = await el.count();
     if (!n) { test.skip(true, 'the read back selector is not on screen: ' + d.selector); return; }
     const first = el.first();
     if (d.expect === 'hidden') { await expect(first, d.selector + ' is hidden for ' + row.code).toBeHidden(); return; }
-    /* an absence a requirement asks for: the runner used to skip when a selector matched
-       nothing, so "it is not on screen" could never pass */
-    if (d.expect === 'absent') { await expect(el, d.selector + ' is not on screen for ' + row.code).toHaveCount(0); return; }
     if (d.expect === 'visible' || !d.expect) { await expect(first, d.selector + ' is visible for ' + row.code).toBeVisible(); return; }
     if (d.expect === 'text') { await expect(first, d.selector + ' reads the expected text for ' + row.code).toHaveText(new RegExp(String(d.value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); return; }
     if (d.expect === 'attr') { await expect(first, d.selector + ' carries ' + d.name + ' for ' + row.code).toHaveAttribute(String(d.name), new RegExp(String(d.value))); return; }

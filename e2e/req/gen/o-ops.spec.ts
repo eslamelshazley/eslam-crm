@@ -8,7 +8,7 @@
    build they ship with. If a row reads "hook not in the build", the selector it names was
    not in the app when this was generated, and a newer build may already carry it. */
 import { test } from '../../fixtures';
-import { runHookCase, HOOKS } from '../../hook-runner';
+import { runHookCase, resetFixtures, HOOKS } from '../../hook-runner';
 import { reset } from '../../hooks';
 
 const ROWS = [
@@ -26,6 +26,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: a quarterly restore record exists for the database, both buckets, the rules and the roles",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -43,6 +45,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -60,6 +64,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -77,6 +83,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: a quarterly restore record exists for the database, both buckets, the rules and the roles",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -94,6 +102,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -111,6 +121,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -128,6 +140,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: a dump exists that is older than the plan's window, within a month",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -145,6 +159,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -162,6 +178,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -179,6 +197,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: a dump exists that is older than the plan's window, within a month",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -196,6 +216,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -213,6 +235,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -230,6 +254,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -247,6 +273,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -264,6 +292,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -281,6 +311,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -298,6 +330,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -315,6 +349,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=ops-buckets]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -333,6 +369,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -351,6 +389,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -369,6 +409,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -387,6 +429,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -405,6 +449,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -423,6 +469,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -441,6 +489,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -459,6 +509,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -477,6 +529,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -495,6 +549,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -513,6 +569,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -531,6 +589,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -550,6 +610,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -569,6 +631,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -588,6 +652,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -607,6 +673,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -626,6 +694,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -645,6 +715,8 @@ const ROWS = [
   "skip": "hook not in the build: [data-testid=set-office]",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -663,6 +735,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -681,6 +755,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -699,6 +775,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -717,6 +795,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -735,6 +815,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -753,6 +835,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -773,6 +857,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -793,6 +879,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-04.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -813,6 +901,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-04.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -833,6 +923,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -853,6 +945,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-04.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -873,6 +967,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R2",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -895,6 +991,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -913,6 +1011,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-04.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -931,6 +1031,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-04.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -953,6 +1055,8 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -971,6 +1075,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-04.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -989,6 +1095,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R3",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1006,6 +1114,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1023,6 +1133,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-01.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1040,6 +1152,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-01.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1057,6 +1171,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1074,6 +1190,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-01.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1091,6 +1209,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R5",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1108,6 +1228,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1125,6 +1247,8 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-OPS-01.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1142,6 +1266,8 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OPS-01.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1159,6 +1285,8 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1176,6 +1304,8 @@ const ROWS = [
   "skip": "the hook names no second role for O-OPS-01.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  },
@@ -1193,6 +1323,8 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R6",
   "setup": null,
   "steps": null,
+  "seed": null,
+  "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
  }
@@ -1206,6 +1338,8 @@ test.describe('O-OPS · Operations, retention and privacy (generated)', () => {
     /* clean up only what this case seeded, and always leave the account as it was found */
     if ((page as any).__seededLead) { try { await reset(page, 'lead_private_pool'); } catch { /* not signed in */ } }
     if ((page as any).__seededBatch) { try { await reset(page, 'batch_open'); } catch { /* not signed in */ } }
+    /* and the fixtures the row named, whether the case passed or died on an assertion */
+    await resetFixtures(page);
   });
 
   for (const row of ROWS) {

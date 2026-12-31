@@ -9739,6 +9739,12 @@ function normalizePhone(raw) {
 
 function leadAddFields(prefix) {
   const p = prefix || 'nl';
+  /* the testids are literal strings, not built from the prefix: a case points at a string, and
+     a check of the build has to be able to read the same string the case will type. The two
+     callers are the pipeline popup ('la') and the intake dialog ('nl'). */
+  const TID = p === 'la'
+    ? { phone: 'la-phone', project: 'la-project', go: 'la-go', out: 'la-err' }
+    : { phone: 'nl-phone', project: 'nl-project', go: 'nl-go', out: 'nl-err' };
   /* 0606: الليبل والسيلز بيتخفوا لو مفيش حاجة تختار منها، بدل قايمة فاضية */
   const addLabels = (ownerState.labels || []);
   const addSellers = (ownerState.sellers || []).filter((s) => s.role_code !== 'owner' && s.role_code !== 'head_of_sales');
@@ -9746,10 +9752,10 @@ function leadAddFields(prefix) {
 
       <div class="row">
         <div><label for="${p}-name">الاسم</label><input id="${p}-name" data-f="lead_name" data-testid="box-lead" placeholder="أحمد محمد"></div>
-        <div><label for="${p}-phone">الموبايل</label><input id="${p}-phone" type="tel" inputmode="tel" placeholder="01..." autocapitalize="none"></div>
+        <div><label for="${p}-phone">الموبايل</label><input id="${p}-phone" data-testid="${TID.phone}" type="tel" inputmode="tel" placeholder="01..." autocapitalize="none"></div>
       </div>
       <div class="row">
-        <div><label for="${p}-project">المشروع</label><input id="${p}-project" list="${p}-projects" placeholder="مثال: بالم هيلز"><datalist id="${p}-projects"></datalist></div>
+        <div><label for="${p}-project">المشروع</label><input id="${p}-project" data-testid="${TID.project}" list="${p}-projects" placeholder="مثال: بالم هيلز"><datalist id="${p}-projects"></datalist></div>
         ${addLabels.length ? `<div><label for="${p}-label">الليبل</label>
           <select id="${p}-label"><option value="">بدون ليبل</option>${addLabels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
         </div>` : ''}
@@ -9757,8 +9763,8 @@ function leadAddFields(prefix) {
       ${addSellers.length ? `<label for="${p}-seller">السيلز</label>
       <select id="${p}-seller"><option value="">بدون سيلز</option>${addSellers.map((s) => `<option value="${s.id}">${esc(s.full_name || s.username || '')}</option>`).join('')}</select>` : ''}
       ${(window.CRM_FREE ? window.CRM_FREE.freelancerSelectHtml(p) : '')}
-      <button class="primary" id="${p}-go">أضف العميل</button>
-      <p id="${p}-out" class="msg" data-t="err" hidden></p>
+      <button class="primary" id="${p}-go" data-testid="${TID.go}">أضف العميل</button>
+      <p id="${p}-out" data-testid="${TID.out}" class="msg" data-t="err" hidden></p>
 `;
 }
 

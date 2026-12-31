@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:31:18.095Z",
+  "generated_at": "2026-12-31T13:34:16.588Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -26,8 +26,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2505,
     "cases_mapped": 2505,
-    "cases_runnable": 635,
-    "cases_skipped_at_collection": 1870,
+    "cases_runnable": 637,
+    "cases_skipped_at_collection": 1868,
     "orphan_cases": 0,
     "harness_cases": 0,
     "cases_for_unknown_requirement": 0,
@@ -4425,42 +4425,42 @@
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-06.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=toast-undo]",
+          "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-06.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=toast-undo]",
+          "skip": "the hook names no boundary value for S-PIPE-06.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-06.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=toast-undo]",
+          "skip": "the hook names no refusal path for S-PIPE-06.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-06.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=toast-undo]",
+          "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-06.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=toast-undo]",
+          "skip": "the hook names no second role for S-PIPE-06.R3",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-06.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=toast-undo]",
+          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-06.R3",
           "source": "generated"
         },
         {
@@ -4485,9 +4485,9 @@
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-07.R1 · happy · recorded gap",
+          "name": "S-PIPE-07.R1 · happy",
           "kind": "happy",
-          "skip": "named query not in the hook layer: list_filter",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -4506,9 +4506,9 @@
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
-          "name": "S-PIPE-07.R1 · read-back · recorded gap",
+          "name": "S-PIPE-07.R1 · read-back",
           "kind": "read-back",
-          "skip": "named query not in the hook layer: list_filter",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -5141,42 +5141,42 @@
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: The lead appears in the list at once.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no boundary value for S-PIPE-14.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no refusal path for S-PIPE-14.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: The lead appears in the list at once.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no second role for S-PIPE-14.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R4",
           "source": "generated"
         },
         {
@@ -5203,42 +5203,42 @@
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: A result set in the same action lands the lead in the right tab with the clock running.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R5 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no boundary value for S-PIPE-14.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no refusal path for S-PIPE-14.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: A result set in the same action lands the lead in the right tab with the clock running.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R5 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no second role for S-PIPE-14.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R5",
           "source": "generated"
         },
         {
@@ -5265,42 +5265,42 @@
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: Its source shows what the user typed, and an empty source is accepted.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R6 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no boundary value for S-PIPE-14.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R6 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no refusal path for S-PIPE-14.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: Its source shows what the user typed, and an empty source is accepted.",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R6 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook names no second role for S-PIPE-14.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: #ac-name, #ac-phone",
+          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R6",
           "source": "generated"
         },
         {
@@ -5327,42 +5327,42 @@
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: `leads` count unchanged; `[data-testid=la-err]` text «موجود بالفعل»",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: #ac-phone",
+          "skip": "the hook names no boundary value for S-PIPE-14.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: #ac-phone",
+          "skip": "the hook names no refusal path for S-PIPE-14.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: #ac-phone",
+          "skip": "the read back is prose, not a machine-checkable read: `leads` count unchanged; `[data-testid=la-err]` text «موجود بالفعل»",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: #ac-phone",
+          "skip": "the hook names no second role for S-PIPE-14.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/s-pipe.spec.ts",
           "name": "S-PIPE-14.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: #ac-phone",
+          "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R2",
           "source": "generated"
         },
         {
@@ -10356,42 +10356,42 @@
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
@@ -10432,42 +10432,42 @@
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R5 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R5 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
@@ -10494,42 +10494,42 @@
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R6 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R6 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R6 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
           "file": "req/gen/s-deal.spec.ts",
           "name": "S-DEAL-02.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+          "skip": "hook not in the build: [data-testid=deals-row]",
           "source": "generated"
         },
         {
@@ -13719,7 +13719,7 @@
           "file": "req/gen/s-know.spec.ts",
           "name": "S-KNOW-03.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "the hook names no second role for S-KNOW-03.R3",
+          "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused.",
           "source": "generated"
         },
         {
@@ -18360,42 +18360,42 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-06.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "named query not in the hook layer: team_leads_data",
+          "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-06.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "the hook names no boundary value for O-DATA-06.R1",
+          "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-06.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "the hook names no refusal path for O-DATA-06.R1",
+          "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-06.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "named query not in the hook layer: team_leads_data",
+          "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-06.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "the hook names no second role for O-DATA-06.R1",
+          "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry",
           "source": "generated"
         },
         {
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-06.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the hook does not say what a second identical action should leave behind for O-DATA-06.R1",
+          "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry",
           "source": "generated"
         },
         {
@@ -24596,37 +24596,37 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-06.R1 · happy · recorded gap",
       "requirement": "O-DATA-06.R1",
-      "skip": "named query not in the hook layer: team_leads_data"
+      "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-06.R1 · boundary · recorded gap",
       "requirement": "O-DATA-06.R1",
-      "skip": "the hook names no boundary value for O-DATA-06.R1"
+      "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-06.R1 · refusal · recorded gap",
       "requirement": "O-DATA-06.R1",
-      "skip": "the hook names no refusal path for O-DATA-06.R1"
+      "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-06.R1 · read-back · recorded gap",
       "requirement": "O-DATA-06.R1",
-      "skip": "named query not in the hook layer: team_leads_data"
+      "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-06.R1 · second-role · recorded gap",
       "requirement": "O-DATA-06.R1",
-      "skip": "the hook names no second role for O-DATA-06.R1"
+      "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-06.R1 · idempotence · recorded gap",
       "requirement": "O-DATA-06.R1",
-      "skip": "the hook does not say what a second identical action should leave behind for O-DATA-06.R1"
+      "skip": "unrendered: the team lead's data table paints plain tr rows with no row handle; [data-row] is the seller's lead row, so the hook names an element this screen does not carry"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -28844,109 +28844,109 @@
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R4 · happy · recorded gap",
       "requirement": "S-DEAL-02.R4",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R4 · boundary · recorded gap",
       "requirement": "S-DEAL-02.R4",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R4 · refusal · recorded gap",
       "requirement": "S-DEAL-02.R4",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R4 · read-back · recorded gap",
       "requirement": "S-DEAL-02.R4",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R4 · second-role · recorded gap",
       "requirement": "S-DEAL-02.R4",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R4 · idempotence · recorded gap",
       "requirement": "S-DEAL-02.R4",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R5 · happy · recorded gap",
       "requirement": "S-DEAL-02.R5",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R5 · boundary · recorded gap",
       "requirement": "S-DEAL-02.R5",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R5 · refusal · recorded gap",
       "requirement": "S-DEAL-02.R5",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R5 · read-back · recorded gap",
       "requirement": "S-DEAL-02.R5",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R5 · second-role · recorded gap",
       "requirement": "S-DEAL-02.R5",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R5 · idempotence · recorded gap",
       "requirement": "S-DEAL-02.R5",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R6 · happy · recorded gap",
       "requirement": "S-DEAL-02.R6",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R6 · boundary · recorded gap",
       "requirement": "S-DEAL-02.R6",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R6 · refusal · recorded gap",
       "requirement": "S-DEAL-02.R6",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R6 · read-back · recorded gap",
       "requirement": "S-DEAL-02.R6",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R6 · second-role · recorded gap",
       "requirement": "S-DEAL-02.R6",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-deal.spec.ts",
       "name": "S-DEAL-02.R6 · idempotence · recorded gap",
       "requirement": "S-DEAL-02.R6",
-      "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]"
+      "skip": "hook not in the build: [data-testid=deals-row]"
     },
     {
       "file": "req/gen/s-know.spec.ts",
@@ -29120,7 +29120,7 @@
       "file": "req/gen/s-know.spec.ts",
       "name": "S-KNOW-03.R3 · second-role · recorded gap",
       "requirement": "S-KNOW-03.R3",
-      "skip": "the hook names no second role for S-KNOW-03.R3"
+      "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused."
     },
     {
       "file": "req/gen/s-know.spec.ts",
@@ -31832,43 +31832,43 @@
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-06.R3 · happy · recorded gap",
       "requirement": "S-PIPE-06.R3",
-      "skip": "hook not in the build: [data-testid=toast-undo]"
+      "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-06.R3 · boundary · recorded gap",
       "requirement": "S-PIPE-06.R3",
-      "skip": "hook not in the build: [data-testid=toast-undo]"
+      "skip": "the hook names no boundary value for S-PIPE-06.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-06.R3 · refusal · recorded gap",
       "requirement": "S-PIPE-06.R3",
-      "skip": "hook not in the build: [data-testid=toast-undo]"
+      "skip": "the hook names no refusal path for S-PIPE-06.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-06.R3 · read-back · recorded gap",
       "requirement": "S-PIPE-06.R3",
-      "skip": "hook not in the build: [data-testid=toast-undo]"
+      "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-06.R3 · second-role · recorded gap",
       "requirement": "S-PIPE-06.R3",
-      "skip": "hook not in the build: [data-testid=toast-undo]"
+      "skip": "the hook names no second role for S-PIPE-06.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-06.R3 · idempotence · recorded gap",
       "requirement": "S-PIPE-06.R3",
-      "skip": "hook not in the build: [data-testid=toast-undo]"
+      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-06.R3"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-07.R1 · happy · recorded gap",
+      "name": "S-PIPE-07.R1 · happy",
       "requirement": "S-PIPE-07.R1",
-      "skip": "named query not in the hook layer: list_filter"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -31884,9 +31884,9 @@
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
-      "name": "S-PIPE-07.R1 · read-back · recorded gap",
+      "name": "S-PIPE-07.R1 · read-back",
       "requirement": "S-PIPE-07.R1",
-      "skip": "named query not in the hook layer: list_filter"
+      "skip": null
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32192,37 +32192,37 @@
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R2 · happy · recorded gap",
       "requirement": "S-PIPE-14.R2",
-      "skip": "hook not in the build: #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: `leads` count unchanged; `[data-testid=la-err]` text «موجود بالفعل»"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R2 · boundary · recorded gap",
       "requirement": "S-PIPE-14.R2",
-      "skip": "hook not in the build: #ac-phone"
+      "skip": "the hook names no boundary value for S-PIPE-14.R2"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R2 · refusal · recorded gap",
       "requirement": "S-PIPE-14.R2",
-      "skip": "hook not in the build: #ac-phone"
+      "skip": "the hook names no refusal path for S-PIPE-14.R2"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R2 · read-back · recorded gap",
       "requirement": "S-PIPE-14.R2",
-      "skip": "hook not in the build: #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: `leads` count unchanged; `[data-testid=la-err]` text «موجود بالفعل»"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R2 · second-role · recorded gap",
       "requirement": "S-PIPE-14.R2",
-      "skip": "hook not in the build: #ac-phone"
+      "skip": "the hook names no second role for S-PIPE-14.R2"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R2 · idempotence · recorded gap",
       "requirement": "S-PIPE-14.R2",
-      "skip": "hook not in the build: #ac-phone"
+      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R2"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
@@ -32876,109 +32876,109 @@
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R4 · happy · recorded gap",
       "requirement": "S-PIPE-14.R4",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: The lead appears in the list at once."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R4 · boundary · recorded gap",
       "requirement": "S-PIPE-14.R4",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no boundary value for S-PIPE-14.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R4 · refusal · recorded gap",
       "requirement": "S-PIPE-14.R4",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no refusal path for S-PIPE-14.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R4 · read-back · recorded gap",
       "requirement": "S-PIPE-14.R4",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: The lead appears in the list at once."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R4 · second-role · recorded gap",
       "requirement": "S-PIPE-14.R4",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no second role for S-PIPE-14.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R4 · idempotence · recorded gap",
       "requirement": "S-PIPE-14.R4",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R4"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R5 · happy · recorded gap",
       "requirement": "S-PIPE-14.R5",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: A result set in the same action lands the lead in the right tab with the clock running."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R5 · boundary · recorded gap",
       "requirement": "S-PIPE-14.R5",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no boundary value for S-PIPE-14.R5"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R5 · refusal · recorded gap",
       "requirement": "S-PIPE-14.R5",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no refusal path for S-PIPE-14.R5"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R5 · read-back · recorded gap",
       "requirement": "S-PIPE-14.R5",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: A result set in the same action lands the lead in the right tab with the clock running."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R5 · second-role · recorded gap",
       "requirement": "S-PIPE-14.R5",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no second role for S-PIPE-14.R5"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R5 · idempotence · recorded gap",
       "requirement": "S-PIPE-14.R5",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R5"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R6 · happy · recorded gap",
       "requirement": "S-PIPE-14.R6",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: Its source shows what the user typed, and an empty source is accepted."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R6 · boundary · recorded gap",
       "requirement": "S-PIPE-14.R6",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no boundary value for S-PIPE-14.R6"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R6 · refusal · recorded gap",
       "requirement": "S-PIPE-14.R6",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no refusal path for S-PIPE-14.R6"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R6 · read-back · recorded gap",
       "requirement": "S-PIPE-14.R6",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the read back is prose, not a machine-checkable read: Its source shows what the user typed, and an empty source is accepted."
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R6 · second-role · recorded gap",
       "requirement": "S-PIPE-14.R6",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook names no second role for S-PIPE-14.R6"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",
       "name": "S-PIPE-14.R6 · idempotence · recorded gap",
       "requirement": "S-PIPE-14.R6",
-      "skip": "hook not in the build: #ac-name, #ac-phone"
+      "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-14.R6"
     },
     {
       "file": "req/gen/s-pipe.spec.ts",

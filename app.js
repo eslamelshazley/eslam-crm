@@ -5556,6 +5556,18 @@ function chunkIds(arr, n) {
   return out;
 }
 
+/* O-PIPE-02.R1 / O-PIPE-03.R1: how late a row is, in hours and minutes, so a manager reads the
+   delay itself instead of working it out from two times on a phone screen. */
+function lateFor(iso) {
+  const t = iso ? new Date(iso).getTime() : 0;
+  if (!t) return '';
+  const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (mins < 60) return cdWords(Math.max(1, mins), 'min');
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return cdWords(h, 'hr') + (m ? ' ' + cdWords(m, 'min') : '');
+}
+
 /* ---------- الليدز (ادمن): الباتش، الفولو اب، الميتنج ---------- */
 
 async function drawLeadsAdminBatch(body) {
@@ -5578,7 +5590,7 @@ async function drawLeadsAdminBatch(body) {
     const isOpen = (b.state || '') !== 'closed';
     const hoursOpen = b.opened_at ? (Date.now() - new Date(b.opened_at).getTime()) / 3600000 : 0;
     const tooOld = isOpen && hoursOpen > ageH;
-    return `<tr data-ref="${esc(b.batch_id)}" data-act="expand-batch">
+    return `<tr data-ref="${esc(b.batch_id)}" data-act="expand-batch" data-testid="mp-batch-row">
       <td class="dname" data-t="batch-seller"><b>${esc(b.seller_name || names.get(b.seller_id) || '—')}</b></td>
       <td class="num" data-t="batch-size">${b.size || 0}</td>
       <td class="num" data-t="batch-worked">${b.worked || 0}</td>
@@ -5586,6 +5598,7 @@ async function drawLeadsAdminBatch(body) {
       <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
       <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>
+      <td><button class="ghost small" type="button" data-act="expand-batch">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
@@ -5594,7 +5607,7 @@ async function drawLeadsAdminBatch(body) {
     <p class="muted">السحبات في نطاقك: الحجم، والليدز اللي اشتغل عليها، وفاضل كام لسه، وحالة كل سحبة.</p>
     ${error ? `<p class="msg err">${esc(error.message)}</p>` : (rowsB.length ? `<div class="dbar"><div class="tag"><b>${rowsB.length}</b> سحبة</div></div>
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>السيلز</th><th>الحجم</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th></tr></thead>
+        <thead><tr><th>السيلز</th><th>الحجم</th><th>اشتغل</th><th>فاضل</th><th>الحالة</th><th>اتفتحت</th><th>اتقفلت</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش سحبات</p>')}
     ${moreRowsHtml('batches', rowsB.length)}
@@ -5607,10 +5620,10 @@ async function drawLeadsAdminBatch(body) {
     if (next && next.classList.contains('batch-expand')) { next.remove(); return; }
     const det = document.createElement('tr');
     det.className = 'batch-expand';
-    det.innerHTML = `<td colspan="7" class="muted">بيجيب ليدز السحبة…</td>`;
+    det.innerHTML = `<td colspan="8" class="muted">بيجيب ليدز السحبة…</td>`;
     row.after(det);
     const { data: links, error: lerr } = await sb.from('batch_leads').select('lead_id, closed_at').eq('batch_id', id);
-    if (lerr) { det.innerHTML = `<td colspan="7" class="msg err">${esc(lerr.message)}</td>`; return; }
+    if (lerr) { det.innerHTML = `<td colspan="8" class="msg err">${esc(lerr.message)}</td>`; return; }
     const lids = (links || []).map((x) => x.lead_id);
     let leads = [];
     for (const part of chunkIds(lids, 100)) {
@@ -5619,7 +5632,7 @@ async function drawLeadsAdminBatch(body) {
     }
     const byId = new Map(leads.map((l) => [l.id, l]));
     const closed = new Set((links || []).filter((x) => x.closed_at).map((x) => x.lead_id));
-    det.innerHTML = `<td colspan="7">${lids.length
+    det.innerHTML = `<td colspan="8">${lids.length
       ? `<ul class="plain">${lids.map((lid) => {
         const l = byId.get(lid) || {};
         return `<li class="item" data-lead="${esc(lid)}"><b>${esc(l.full_name || 'بدون اسم')}</b> · ${esc(l.phone_e164 || '')}${closed.has(lid) ? '' : ' · <span class="chip mini">مفتوح</span>'}</li>`;
@@ -5664,12 +5677,12 @@ async function drawLeadsAdminFollow(body) {
   });
   const rowsHtml = rows.map(({ l, st }) => {
     const late = st.callback_at && new Date(st.callback_at).getTime() < now;
-    return `<tr data-lead="${esc(l.id)}">
+    return `<tr data-lead="${esc(l.id)}" data-testid="mp-follow-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b>${l.is_dnc ? '<span class="chip mini dnc">DND</span>' : ''}</td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(l.owner_id) || '—')}${sellerStateBadge(l.owner_id)}</td>
       <td>${esc(l.project || '—')}</td>
-      <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(cdText(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
+      <td>${st.callback_at ? (late ? `<span class="chip mini dnc" data-chip="late">${esc(fmtDate(st.callback_at))} · ${esc(tr('متأخر'))} ${esc(lateFor(st.callback_at))}</span>` : esc(fmtDate(st.callback_at))) : '—'}</td>
       <td class="num">${l.attempt_count || 0}</td>
       <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
       <td>${esc(String(st.note || '').slice(0, 120) || '—')}</td>
@@ -5693,46 +5706,58 @@ async function drawLeadsAdminFollow(body) {
 }
 
 async function drawLeadsAdminMeet(body) {
+  await loadStatuses();
   const people = leadScopePeople();
   const ids = people.map((p) => p.id);
   const names = new Map(people.map((p) => [p.id, p.full_name || p.username || '']));
   let mt = [];
   if (ids.length) {
     const { data } = await sb.from('meetings')
-      .select('id, lead_id, seller_id, scheduled_at, held, result')
+      .select('id, lead_id, seller_id, scheduled_at, held, kind')
       .in('seller_id', ids).gte('scheduled_at', daysAgo(14))
       .order('scheduled_at', { ascending: true }).limit(adminCap.meet);
     mt = data || [];
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
   const leadById = new Map();
+  const stateBy = new Map();
   for (const part of chunkIds(leadIds, 100)) {
     const { data: ls } = await sb.from('leads').select('id, full_name, phone_e164, project').in('id', part);
     (ls || []).forEach((l) => leadById.set(l.id, l));
+    /* O-PIPE-03.R1: the result on the row is the lead's saved result, not the meeting's own
+       blob, so a result changed after the meeting still shows on the meeting's row */
+    const { data: sts } = await sb.from('lead_state').select('lead_id, status_code').in('lead_id', part);
+    (sts || []).forEach((s) => stateBy.set(s.lead_id, s));
   }
+  const stName = (c) => ((statuses.find((x) => x.code === c) || {}).name_ar || '—');
   const now = Date.now();
   const rowsHtml = mt.map((m) => {
     const l = leadById.get(m.lead_id) || {};
+    const st = stateBy.get(m.lead_id) || {};
     const when = m.scheduled_at ? new Date(m.scheduled_at).getTime() : 0;
+    /* O-PIPE-03.R1: a meeting whose time passed and was not marked held is the one a manager
+       chases, so it carries the late chip and the delay beside the held state */
     const late = !m.held && when && when < now;
-    return `<tr>
+    return `<tr data-lead="${esc(m.lead_id || '')}" data-testid="mp-meet-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
-      <td>${esc(names.get(m.seller_id) || '—')}</td>
+      <td>${esc(names.get(m.seller_id) || '—')}${sellerStateBadge(m.seller_id)}</td>
       <td>${esc(l.project || '—')}</td>
-      <td><span class="chip mini${m.held ? ' ok' : (late ? ' dnc' : '')}">${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</span></td>
-      <td>${m.held ? 'اتعمل' : (late ? 'متأخر' : 'جاي')}</td>
-      <td>${esc(m.result || '—')}</td>
+      <td>${m.scheduled_at ? esc(fmtDate(m.scheduled_at)) : '—'}</td>
+      <td>${esc(m.kind === 'visit' ? 'زيارة' : (m.kind === 'online' ? 'مكالمة' : '—'))}</td>
+      <td><span class="chip mini${m.held ? ' ok' : ''}" data-chip="held">${m.held ? 'تم' : 'لسه'}</span>${late ? `<span class="chip mini dnc" data-chip="late">${esc(tr('متأخر'))} · ${esc(lateFor(m.scheduled_at))}</span>` : ''}</td>
+      <td>${esc(st.status_code ? stName(st.status_code) : '—')}</td>
+      <td><button class="ghost small" type="button" data-open-lead="${esc(m.lead_id || '')}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
 
   body.innerHTML = `<div class="card" data-sub="meeting">
     <h2>الميتنج</h2>
-    <p class="muted">ميتنجات الفريق من آخر أسبوعين والجاي، مرتبة بالميعاد.</p>
+    <p class="muted">ميتنجات الفريق من آخر أسبوعين والجاي، مرتبة بالميعاد، ومعاها النتيجة المسجّلة وحالة الميتنج.</p>
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج</div></div>
       ${searchRowHtml('meet-search', 'meet-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>الميعاد</th><th>الحالة</th><th>النتيجة</th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>الميعاد</th><th>النوع</th><th>الحالة</th><th>النتيجة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات في الفترة دي.</p>'}
     ${moreRowsHtml('meet', mt.length)}
@@ -5755,14 +5780,20 @@ async function drawLeadsAdminDone(body) {
   }
   const leadIds = Array.from(new Set(mt.map((m) => m.lead_id).filter(Boolean)));
   const leadById = new Map();
+  const saleBy = new Map();
   for (const part of chunkIds(leadIds, 100)) {
     const { data: ls } = await sb.from('leads').select('id, full_name, phone_e164, project').in('id', part);
     (ls || []).forEach((l) => leadById.set(l.id, l));
+    /* O-PIPE-04.R1: the amount a held meeting produced; a sale voided after the meeting
+       leaves the row standing and the money off it */
+    const { data: sl } = await sb.from('sales').select('lead_id, amount, voided_by').in('lead_id', part);
+    (sl || []).forEach((x) => { if (!x.voided_by) saleBy.set(x.lead_id, x); });
   }
   const rowsHtml = mt.map((m) => {
     const l = leadById.get(m.lead_id) || {};
     const x = meetExtras(m);
-    return `<tr>
+    const sale = saleBy.get(m.lead_id);
+    return `<tr data-lead="${esc(m.lead_id || '')}" data-testid="mp-done-row">
       <td class="dname"><b>${esc(l.full_name || 'بدون اسم')}</b></td>
       <td class="dphone">${esc(l.phone_e164 || '')}</td>
       <td>${esc(names.get(m.seller_id) || '—')}</td>
@@ -5773,6 +5804,7 @@ async function drawLeadsAdminDone(body) {
         `<div data-mrow="what"><b>${esc(tr('إيه'))}</b> · ${esc(tr('المشروع'))}: ${esc(x.proj || '—')} · ${esc(tr('المكان'))}: ${esc(meetPlaceName(x.pl) || '—')}</div>`,
         `<div data-mrow="outcome"><b>${esc(tr('النتيجة'))}</b> · ${esc(tr('الدايركت سيلز'))}: ${esc(x.ds || '—')} · ${esc(tr('الفيدباك'))}: ${esc(x.fb || '—')}</div>`,
       ].join('')}</td>
+      <td class="num">${sale ? esc(fmtMoney(sale.amount)) : ''}</td>
       <td><button class="ghost small" type="button" data-open-lead="${esc(m.lead_id)}">${esc(tr('افتح'))}</button></td>
     </tr>`;
   }).join('');
@@ -5783,7 +5815,7 @@ async function drawLeadsAdminDone(body) {
     ${mt.length ? `<div class="dbar"><div class="tag"><b>${mt.length}</b> ميتنج تم</div></div>
       ${searchRowHtml('done-search', 'done-search-count', 'دوّر بالاسم أو التليفون أو المشروع')}
       <div class="dwrap"><table class="dtable">
-        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th><th></th></tr></thead>
+        <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>ميعاد الميتنج</th><th>التفاصيل</th><th>البيعة</th><th></th></tr></thead>
         <tbody>${rowsHtml}</tbody></table></div>`
       : '<p class="muted">مفيش ميتنجات اتعملت في الفترة دي.</p>'}
     ${moreRowsHtml('done', mt.length)}
@@ -6224,7 +6256,7 @@ async function drawLongTermAdmin(body) {
         <div class="dbar"><div class="tag"><b>${rows.length}</b> ليد</div></div>
         <div class="dwrap">
           <table class="dtable">
-            <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>المنطقة</th><th>البادجت</th><th>آخر مكالمة</th><th>محاولات</th><th>متابعة في</th><th>الحالة</th><th>نوت</th></tr></thead>
+            <thead><tr><th>العميل</th><th>التليفون</th><th>السيلز</th><th>المشروع</th><th>المنطقة</th><th>البادجت</th><th>آخر مكالمة</th><th>محاولات</th><th>متابعة في</th><th>الحالة</th><th>نوت</th><th></th></tr></thead>
             <tbody>
               ${rows.map((l, i) => `
                 <tr>
@@ -6236,11 +6268,12 @@ async function drawLongTermAdmin(body) {
                   <td>${esc(BUD_TXT(l.state) || '—')}</td>
                   <td>${l.last_attempt_at ? esc(fmtDate(l.last_attempt_at)) : '—'}</td>
                   <td class="num">${l.attempt_count || 0}</td>
-                  <td>${canEdit ? `<input type="date" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}</td>
-                  <td>${canEdit ? `<select data-lt-status="${i}">
+                  <td>${canEdit ? `<input type="date" data-f="when" data-lt-date="${i}" value="${l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : ''}">` : (l.state.callback_at ? esc(fmtDate(l.state.callback_at)) : '—')}${l.state.callback_at && new Date(l.state.callback_at).getTime() < Date.now() ? ` <span class="chip mini dnc" data-chip="passed">${esc(tr('فات'))}</span>` : ''}</td>
+                  <td>${canEdit ? `<select data-f="status" data-lt-status="${i}">
                     ${statuses.map((s) => `<option value="${s.code}"${s.code === 'future_potential' ? ' selected' : ''}>${esc(statusName(s))}</option>`).join('')}
                   </select>` : esc((statuses.find((s) => s.code === (l.state.status_code || '')) || {}).name_ar || '—')}</td>
-                  <td class="dnote">${canEdit ? `<textarea rows="2" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>` : esc(l.future_note || '—')}</td>
+                  <td class="dnote">${canEdit ? `<textarea rows="2" data-f="note" data-lt-note="${i}" placeholder="اكتب نوت">${esc(l.future_note || '')}</textarea>` : esc(l.future_note || '—')}</td>
+                  <td>${canEdit ? `<button class="ghost small" type="button" data-open-lead="${esc(l.id)}" data-testid="mp-future-edit">${esc(tr('تعديل'))}</button>` : ''}</td>
                 </tr>`).join('')}
             </tbody>
           </table>

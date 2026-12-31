@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-31T11:28:04.023Z",
+  "generated_at": "2026-12-31T11:28:14.091Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 220,
-    "partial": 131,
+    "covered": 123,
+    "partial": 228,
     "none": 0,
-    "not_testable": 8,
-    "blocked": 123,
+    "not_testable": 5,
+    "blocked": 223,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2388,
-    "cases_mapped": 2383,
-    "cases_runnable": 408,
-    "cases_skipped_at_collection": 1975,
+    "cases_total": 2253,
+    "cases_mapped": 2248,
+    "cases_runnable": 280,
+    "cases_skipped_at_collection": 1968,
     "orphan_cases": 0,
     "harness_cases": 5,
     "cases_for_unknown_requirement": 0,
@@ -27,16 +27,16 @@
     "dynamic_titles": 0,
     "blocked_by_reason": [
       {
-        "reason": "hook not in the build",
-        "requirements": 67
+        "reason": "the read back is prose, not a machine-checkable read",
+        "requirements": 111
       },
       {
-        "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 49
+        "reason": "hook not in the build",
+        "requirements": 99
       },
       {
         "reason": "named query not in the hook layer",
-        "requirements": 5
+        "requirements": 11
       },
       {
         "reason": "unrendered",
@@ -638,9 +638,9 @@
       "area": "A-AUTH",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
@@ -683,13 +683,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-04.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-auth.spec.ts",
-          "name": "A-AUTH-04.R2-a · signing out empties both screens and a reload cannot repaint them",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -700,9 +693,9 @@
       "area": "A-AUTH",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
@@ -745,13 +738,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-05.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-auth.spec.ts",
-          "name": "A-AUTH-05.R1-a · an account with active = false cannot get past the login card",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -859,9 +845,9 @@
       "area": "A-AUTH",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
@@ -904,13 +890,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-06.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-auth.spec.ts",
-          "name": "A-AUTH-06.R2-a · a reload keeps the last tab and a first sign-in opens the pipeline",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -1011,9 +990,9 @@
       "area": "A-AUTH",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-auth.spec.ts",
@@ -1056,13 +1035,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-auth.spec.ts",
-          "name": "A-AUTH-07.R2-a · when the session cannot be read at boot the login card comes up instead of a blank screen",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -2455,13 +2427,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-01.R1-a · every field of a follow-up panel sits in exactly one titled box",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -2524,13 +2489,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-02.R1-a · a follow-up lead and a meeting lead paint their shared boxes in one order",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -2590,13 +2548,6 @@
         {
           "file": "req/p1-lead-panel.spec.ts",
           "name": "A-UI-03.R2-a · the box set follows the stored result alone, and the others hide in place",
-          "kind": null,
-          "skip": null,
-          "source": "written"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-03.R2-a · جديد shows three boxes and فولو adds الاهتمام و CIL والمتابعة in their places",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -2676,13 +2627,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-03.R3-a · a lead the seller added outside any batch still offers the result picker",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -2752,13 +2696,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-04.R1-a · the follow-up time and سجّل sit inside the first screen with no scrolling",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -2769,9 +2706,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2814,13 +2751,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-UI-05.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-05.R1-a · a held meeting shows who, what and the outcome in that order, feedback last",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -2831,9 +2761,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2876,13 +2806,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-UI-06.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-06.R1-a · a manager screen carries the same box titles, in the same order, as the seller panel",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -2893,9 +2816,9 @@
       "area": "A-UI",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/a-ui.spec.ts",
@@ -2938,13 +2861,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=box][data-empty=1]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-07.R1-a · a follow-up lead with nothing saved keeps الاهتمام on screen with a dash per empty field",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -3000,13 +2916,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-UI-08.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-a-ui.spec.ts",
-          "name": "A-UI-08.R1-a · the row keeps its state chips together in the name cell",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -3989,9 +3898,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4034,13 +3943,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=row-chip-cil]",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-05.R2 · the CIL chip sits unmarked before the CIL is sent and marked after",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -4237,9 +4139,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4282,13 +4184,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-06.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-06.R2 · a second «مردش» in the same batch is refused and writes nothing",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -4299,9 +4194,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4344,13 +4239,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=toast-undo]",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-06.R3 · the undo belongs to the seller whose attempt it is",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -4695,13 +4583,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-10.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-10.R2 · a note on a future-interest lead is still there when the tab is reopened",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -5063,9 +4944,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5108,13 +4989,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #ac-name, #ac-phone",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-14.R5 · the add-client popup takes a result in the same action (measures a gap)",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -5125,9 +4999,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5170,13 +5044,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #ac-name, #ac-phone",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-14.R6 · the source is a field the user fills, and an empty one is accepted (measures a gap)",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -5480,13 +5347,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R6",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-15.R6 · any result outside the three that keep a lead releases it at the save",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -5604,13 +5464,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-15.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-15.R3 · a released lead comes back at «جديد» for the next holder",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -5800,9 +5653,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5845,13 +5698,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-16.R6 · a batch already open keeps the size it opened with",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -5862,9 +5708,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -5907,13 +5753,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=set-batch-size]",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-16.R7 · the change is in the settings log with who made it and when",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -6279,13 +6118,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-18.R5 · a no-answer sets the cooling clock that keeps the lead out of pulls",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -6413,9 +6245,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -6458,13 +6290,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-19.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-19.R2 · the pull count shows on the row and agrees with the table",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -6977,9 +6802,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -7022,13 +6847,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R4",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-22.R4 · the private-pool clock starts when the lead enters the pool and restarts on activity",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7146,13 +6964,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-22.R6 · the period resolves to 14 days and follows the setting",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7163,9 +6974,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -7208,13 +7019,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R7",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-22.R7 · the lead that leaves is one row, its history names the seller it left, its source is untouched",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7280,9 +7084,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -7325,13 +7129,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R9",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-22.R9 · a lead the seller adds himself enters his own list with the follow-up result",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7342,9 +7139,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -7387,13 +7184,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-22.R10",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-pipeline.spec.ts",
-          "name": "S-PIPE-22.R10 · the source is whatever was typed, and an empty one is accepted",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7514,9 +7304,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7559,13 +7349,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-02.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-02.R1 · «جديد» shows the note box alone",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7576,9 +7359,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7621,13 +7404,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-03.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-03.R2 · «مش مهتم» shows the note box only",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7638,9 +7414,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7683,13 +7459,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-03.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-03.R3 · saving «مش مهتم» blocks the number with the result as its reason",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7700,9 +7469,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7745,13 +7514,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-04.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-04.R1 · a follow-up shows the budget, payment, type, area, CIL, note and next call",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7886,9 +7648,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -7931,13 +7693,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R5",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-05.R5 · the meeting row is created by the same save as the result",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -7993,13 +7748,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-05.R2 · a held meeting keeps its details box and unlocks its fields",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8010,9 +7758,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8055,13 +7803,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-05.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-05.R3 · a new meeting time updates the one meeting instead of making a second",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8117,13 +7858,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-06.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-06.R1 · «اهتمام مستقبلي» shows the note box and keeps the lead reachable with no batch",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8134,9 +7868,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8179,13 +7913,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-07.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-07.R1 · «ريسيل» offers the new-unit button and opens the unit form with the lead attached",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8196,9 +7923,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8241,13 +7968,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-08.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-08.R1 · «رقم غلط» shows the note box only",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8258,9 +7978,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8303,13 +8023,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-09.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-09.R2 · «بروكر» is offered in the picker and its chip shows on the row",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8320,9 +8033,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8365,13 +8078,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-09.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-09.R3 · saving «بروكر» blocks the number and returns the lead to the general pool",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8382,9 +8088,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8427,13 +8133,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-10.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-10.R1 · a save the server refuses writes nothing",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8506,9 +8205,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8551,13 +8250,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-11.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-11.R1 · the down-payment picker belongs to تقسيط, and its detail box to «أخرى»",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8613,13 +8305,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-11.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-11.R2 · the band, the payment and the down payment come back on the lead",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8675,13 +8360,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-12.R1 · the CIL answer is recorded per lead and comes back after a reload",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8692,9 +8370,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -8737,13 +8415,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-12.R3 · a yes answer offers the prefilled mail, the photo control and the sent button",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8799,13 +8470,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-12.R4",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-12.R4 · «CIL اتبعت» marks the row chip",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -8861,13 +8525,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-13.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-13.R1 · the call history is newest first and leaves out a voided attempt",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9064,9 +8721,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9109,13 +8766,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-14.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-14.R2 · a blocked lead is not in the pool a pull reads",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9171,13 +8821,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-15.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-15.R1 · the call button carries the lead\\'s +20 number",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9188,9 +8831,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9233,13 +8876,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=wa-]",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-15.R4 · pressing اتصال or واتساب writes nothing",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9250,9 +8886,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9295,13 +8931,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=wa-]",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-15.R5 · the attempt carries the channel of the last button pressed",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9312,9 +8941,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9357,13 +8986,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=wa-]",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-16.R1 · WhatsApp opens wa.me for the lead\\'s number in a new tab",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9491,9 +9113,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9536,13 +9158,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-18.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-18.R3 · a developer roleplay is saved per lead and reads back under its author",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9553,9 +9168,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9598,13 +9213,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-18.R4",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-18.R4 · a shared roleplay is seen by the agent it was shared with",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9787,9 +9395,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9832,13 +9440,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-20.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-20.R1 · «رقم غلط» blocks the number so it is never handed out again",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9894,13 +9495,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-21.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wa-lead.spec.ts",
-          "name": "S-LEAD-21.R1 · each result produces the state the final-states table names",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -9911,9 +9505,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -9956,13 +9550,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-deal.spec.ts",
-          "name": "S-DEAL-01.R1-a · a held-meeting lead records exactly one sale and a second one is refused",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         },
         {
           "file": "tests/43-free.spec.ts",
@@ -10032,13 +9619,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/wc-s-deal.spec.ts",
-          "name": "S-DEAL-01.R3-a · the commission on a sale is its amount times the share stored on that sale",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -10049,9 +9629,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -10094,13 +9674,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R4",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-deal.spec.ts",
-          "name": "S-DEAL-01.R4-a · the owner sets a split alone, it takes effect, and a seller is refused",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         },
         {
           "file": "tests/43-free.spec.ts",
@@ -10172,13 +9745,6 @@
           "source": "written"
         },
         {
-          "file": "req/wc-s-deal.spec.ts",
-          "name": "S-DEAL-02.R4-a · the closed-deals table lists a sale once and a correction changes that same record",
-          "kind": null,
-          "skip": null,
-          "source": "written"
-        },
-        {
           "file": "tests/43-free.spec.ts",
           "name": "S-DEAL-02.R4 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش",
           "kind": null,
@@ -10194,9 +9760,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -10239,13 +9805,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-deal.spec.ts",
-          "name": "S-DEAL-02.R5-a · the source seller is shown on the sale and cannot be changed from the tab",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -10256,9 +9815,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -10301,13 +9860,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-deal.spec.ts",
-          "name": "S-DEAL-02.R6-a · the split is editable by the owner and read-only for a seller, and a change is recorded",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -10318,9 +9870,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -10363,13 +9915,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-02.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-deal.spec.ts",
-          "name": "S-DEAL-02.R2-a · a seller sees the split and cannot change it, a head of sales can",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         },
         {
           "file": "tests/43-free.spec.ts",
@@ -11522,9 +11067,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -11567,13 +11112,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-row]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-01.R1-a · the list carries code, price, size, rooms, finishing and status, newest first, and the count matches the rows",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -11584,9 +11122,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -11629,13 +11167,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-filter]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-01.R2-a · choosing متاح shows only available units and the inventory figure stays",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -11646,9 +11177,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -11691,13 +11222,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-save]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-02.R4-a · a unit saved from the resale screen appears at the top of the list with its code",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -11708,9 +11232,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -11753,13 +11277,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-save]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-02.R5-a · a seller saves the same form from the lead\\'s ريسيل result and has no resale tab",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -11770,9 +11287,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -11815,13 +11332,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-photo]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-02.R2-a · a photo uploaded with the unit shows on its card",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -11832,9 +11342,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -11877,13 +11387,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-save]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-02.R3-a · two units saved at the same moment get two different codes from the server",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -11894,9 +11397,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -11939,13 +11442,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-03.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-03.R1-a · a unit saved from a lead shows that lead on its card",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -11956,9 +11452,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -12001,13 +11497,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=req-decide]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-04.R1-a · a decided request leaves the pending list carrying who decided it and when",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -12018,9 +11507,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -12063,13 +11552,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-status]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-05.R1-a · a unit set to متباع leaves the متاح filter",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -12080,9 +11562,9 @@
       "area": "S-RESALE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-resale.spec.ts",
@@ -12125,13 +11607,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=unit-remaining]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-resale.spec.ts",
-          "name": "S-RESALE-06.R1-a · the remaining amount follows the price with no manual edit",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -12527,9 +12002,9 @@
       "area": "S-BCAST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-bcast.spec.ts",
@@ -12572,20 +12047,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=bcast-people]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-bcast.spec.ts",
-          "name": "S-BCAST-01.R3-a · an empty message is refused with the app\\'s own sentence and nothing is sent",
-          "kind": null,
-          "skip": null,
-          "source": "written"
-        },
-        {
-          "file": "req/wc-s-bcast.spec.ts",
-          "name": "S-BCAST-01.R3-b · picking nobody leaves the send disabled and writes nothing",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -12596,9 +12057,9 @@
       "area": "S-BCAST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-bcast.spec.ts",
@@ -12641,13 +12102,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=bcast-people]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-bcast.spec.ts",
-          "name": "S-BCAST-01.R4-a · the owner\\'s recipient list is every active person but the sender",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -12703,13 +12157,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-bcast.spec.ts",
-          "name": "S-BCAST-01.R2-a · one recipient row per person, and the recipient sees it once",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -12720,9 +12167,9 @@
       "area": "S-BCAST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-bcast.spec.ts",
@@ -12765,13 +12212,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=bcast-read]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-bcast.spec.ts",
-          "name": "S-BCAST-02.R1-a · the sender sees who has read it, and a recipient opening it counts",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -12782,9 +12222,9 @@
       "area": "S-BCAST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/s-bcast.spec.ts",
@@ -12827,13 +12267,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=bcast-badge]",
           "source": "generated"
-        },
-        {
-          "file": "req/wc-s-bcast.spec.ts",
-          "name": "S-BCAST-03.R1-a · the broadcasts tab is badged with the unread count and reading clears it",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -15612,13 +15045,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/p22-ops-data-trail.spec.ts",
-          "name": "O-AUDIT-01.R3 · سجل الليد بيعرض التغيير بالشخص والوقت، والفلاتر بتضيّقه",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -15794,9 +15220,9 @@
       "area": "O-AUDIT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-audit.spec.ts",
@@ -15839,13 +15265,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=admin-audit-export]",
           "source": "generated"
-        },
-        {
-          "file": "req/p19-audit-and-ops.spec.ts",
-          "name": "O-AUDIT-03.R1 · التصدير بيتسجل بوقته وبملفه وعدده",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -15856,9 +15275,9 @@
       "area": "O-AUDIT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-audit.spec.ts",
@@ -15901,13 +15320,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=dist-log]",
           "source": "generated"
-        },
-        {
-          "file": "req/p19-audit-and-ops.spec.ts",
-          "name": "O-AUDIT-04.R1 · التحويل بيتسجل في سجل التوزيع بسبب وبعدد",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -15963,13 +15375,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-05.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p19-audit-and-ops.spec.ts",
-          "name": "O-AUDIT-05.R1 · تغيير الإعدادات بيكتب صف بالقيمة القديمة والجديدة",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -15981,8 +15386,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "not-testable",
-      "reason": "The Supabase dashboard, not the app: a daily backup for each of the last 7 days and a project that does not pause after a week of nobody signing in. It is read on supabase.com with the owner's dashboard login, and no browser case can assert a billing plan or a pause. The app's own half of O-OPS-01 (the dump and its log) is O-OPS-01.R3, which has a case.",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -16036,8 +15441,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "not-testable",
-      "reason": "docs/ops-runbook.md: the name of who restores and how long it takes. It is a markdown file in this repository, and a case that read the file and passed would be measuring the file rather than a restore.",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -16091,8 +15496,8 @@
       "inJson": true,
       "inSuite": true,
       "status": "partial",
-      "state": "not-testable",
-      "reason": "A full restore drill on a second Supabase project: the database, both photo buckets, the access rules and the roles, then the relationships checked and the custom passwords reset. The app has no screen for it, the drill needs a separate project and a service key, and the record it asks for is written by hand in docs/ops-runbook.md. Its two bucket halves are node scripts (tools/export-buckets.mjs and tools/restore-buckets.mjs) run from a shell, not browser cases. A case that clicked something and called it a restore would be worse than no case.",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -16145,9 +15550,9 @@
       "area": "O-OPS",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -16190,13 +15595,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/p19-audit-and-ops.spec.ts",
-          "name": "O-OPS-01.R3 · «اعمل نسخة دلوقتي» بيكتب صف في backup_jobs والشاشة بتقريه",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -16207,9 +15605,9 @@
       "area": "O-OPS",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
@@ -16252,13 +15650,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=ops-buckets]",
           "source": "generated"
-        },
-        {
-          "file": "req/p19-audit-and-ops.spec.ts",
-          "name": "O-OPS-01.R4 · الباكِتات بتتصدّر بأمرها، والصف بيقول كده",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -16269,58 +15660,51 @@
       "area": "O-OPS",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no boundary value for O-OPS-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no refusal path for O-OPS-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no second role for O-OPS-02.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p22-ops-data-trail.spec.ts",
-          "name": "O-OPS-02.R1 · إغلاق باتش مرفوض بيتسجل في الأخطاء بوقته وباللي عمله وبخطورته",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -16331,58 +15715,51 @@
       "area": "O-OPS",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no boundary value for O-OPS-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no refusal path for O-OPS-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook names no second role for O-OPS-02.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-02.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=fault-row]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p22-ops-data-trail.spec.ts",
-          "name": "O-OPS-02.R2 · الخطأ الواقف بيوصل للمالك والهيد، وسطر الدخول الغلط بيفضل سطر",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -16440,13 +15817,6 @@
           "source": "generated"
         },
         {
-          "file": "req/p19-audit-and-ops.spec.ts",
-          "name": "O-OPS-03.R1 · إعدادات الشركة في مكان واحد: مواعيد العمل ونقاط المكتب وافتراضيات الإشعارات",
-          "kind": null,
-          "skip": null,
-          "source": "written"
-        },
-        {
           "file": "req/p2-viewport-and-ledger.spec.ts",
           "name": "O-OPS-03.R1-a · 0110 and 0114 are recorded and 0076 and 0079 are not",
           "kind": null,
@@ -16464,48 +15834,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook names no boundary value for O-OPS-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook names no refusal path for O-OPS-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook names no second role for O-OPS-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=ops-purge]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1",
           "source": "generated"
         }
       ]
@@ -16675,7 +16045,7 @@
         },
         {
           "file": "req/stress.spec.ts",
-          "name": "O-PERF-01.R1 · the four numbers, on the profile the requirement names",
+          "name": "O-PERF-01.R1 · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -16909,9 +16279,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -16954,13 +16324,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DATA-01.R1 · العدّاد هو عدد نتيجة الاستعلام مش عدد الصفحة",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -16971,9 +16334,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17016,13 +16379,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DATA-01.R2 · الفلاتر بتتجمع، مش آخر واحد بيلغي اللي قبله",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17088,9 +16444,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17133,13 +16489,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DATA-02.R2 · «مسح الفلاتر» بيرجع الجدول من غير فلاتر في ضغطة",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17150,9 +16499,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17195,13 +16544,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DATA-03.R1 · الترتيب بيفضل مع تغيير الصفحة",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17212,9 +16554,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17257,13 +16599,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p22-ops-data-trail.spec.ts",
-          "name": "O-DATA-03.R2 · الأعمدة اللي اختارها المستخدم بتفضل بعد إعادة التحميل",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17336,9 +16671,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17381,13 +16716,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p22-ops-data-trail.spec.ts",
-          "name": "O-DATA-04.R2 · خلية بتبدأ بـ = مبتتنفذش كمعادلة في الملف",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17453,9 +16781,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17498,13 +16826,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R5",
           "source": "generated"
-        },
-        {
-          "file": "req/p23-team-lead.spec.ts",
-          "name": "O-DATA-04.R5 · تصدير التيم ليدر فيه صفوف فريقه بس",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17515,9 +16836,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17560,13 +16881,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R6",
           "source": "generated"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DATA-04.R6 · التصدير المفلوتر بعدد اللي على الشاشة، مش بعدد الصفحة",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17577,9 +16891,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17622,13 +16936,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-05.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p22-ops-data-trail.spec.ts",
-          "name": "O-DATA-05.R1 · ليبل من صف في الجدول بيتحط على الليد والصف بيترسم",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17639,9 +16946,9 @@
       "area": "O-DATA",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
@@ -17684,13 +16991,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DATA-06.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p23-team-lead.spec.ts",
-          "name": "O-DATA-06.R1 · جدول البيانات عند التيم ليدر فريقه بس، وقايمة السيلز زيها",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17746,13 +17046,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-01.R1 · اللستة بتتحفظ بالاسم والبائع والسعر والنوع، والليبل بيتحط على ليدزها",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17763,58 +17056,51 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook names no boundary value for O-IMPORT-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook names no refusal path for O-IMPORT-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook names no second role for O-IMPORT-01.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-01.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-newlabel]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-01.R2 · ليبل جديد من جوّه الفورم بيتعلم على الاستيراد ده",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17825,9 +17111,9 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
@@ -17870,13 +17156,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-02.R1 · الملف بيتقرا، وكل عمود بينزل على حقل أو تجاهل، والمابنج هو اللي بيستورد",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17887,9 +17166,9 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
@@ -17932,13 +17211,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-02.R2 · من غير عمود موبايل الاستيراد بيترفض ومفيش حاجة بتتكتب",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -17994,13 +17266,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-02.R3 · الأرقام بتتظبط قبل فحص التكرار، والرقم الغلط بيتعد ومش بيتستورد",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18011,58 +17276,51 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no boundary value for O-IMPORT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no refusal path for O-IMPORT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no second role for O-IMPORT-03.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-03.R1 · السطور الملزوقة بتستورد بنفس القواعد، وليبل السطر بيتحط على الليد",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18073,58 +17331,51 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no boundary value for O-IMPORT-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no refusal path for O-IMPORT-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook names no second role for O-IMPORT-03.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-paste]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-03.R2 · رقم موجود في الداتابيز بيتشال ويتعد تحت المكرر، ومفيش ليد تاني",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18135,58 +17386,51 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook names no boundary value for O-IMPORT-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook names no refusal path for O-IMPORT-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook names no second role for O-IMPORT-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-03.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=imp-report]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-03.R5 · الفئات الخمسة بتجمع على عدد السطور بالظبط، ومفيش سطر بيتعد مرتين",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18203,52 +17447,45 @@
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
-          "name": "O-IMPORT-04.R1 · happy · recorded gap",
+          "name": "O-IMPORT-04.R1 · happy",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook names no boundary value for O-IMPORT-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook names no refusal path for O-IMPORT-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
-          "name": "O-IMPORT-04.R1 · read-back · recorded gap",
+          "name": "O-IMPORT-04.R1 · read-back",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": null,
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook names no second role for O-IMPORT-04.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-04.R1 · المالك بيضيف عميل بإيده بسيلز وليبل، والليد بيبان في بايبلاين السيلز",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18259,58 +17496,51 @@
       "area": "O-IMPORT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no boundary value for O-IMPORT-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no refusal path for O-IMPORT-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no second role for O-IMPORT-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p16-import.spec.ts",
-          "name": "O-IMPORT-05.R1 · تقرير اللستة بيعد اللي جابه كل مصدر، وتكلفة البيعة بتقسم السعر على البيعات",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18323,48 +17553,48 @@
       "inSuite": true,
       "status": "partial",
       "state": "blocked",
-      "reason": "hook not in the build",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no boundary value for O-IMPORT-05.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no refusal path for O-IMPORT-05.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook names no second role for O-IMPORT-05.R2",
           "source": "generated"
         },
         {
           "file": "req/gen/o-import.spec.ts",
           "name": "O-IMPORT-05.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=list-report]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2",
           "source": "generated"
         }
       ]
@@ -18376,9 +17606,9 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
@@ -18421,13 +17651,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DIST-01.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-01.R1 · البول معروض في باكِتات، كل باكِت بعدده، و«اختار الكل» بيعلّم المعروض",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18483,13 +17706,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-02.R1 · تحويل ليدز من البول لسيلز في خطوة واحدة، وعدّاد البول بينقص",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18500,9 +17716,9 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
@@ -18545,13 +17761,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-02.R2 · الرجوع للبول بيفضي المالك والحالة والمتابعة ويقفل صف الباتش",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18562,58 +17771,51 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no boundary value for O-DIST-03.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no refusal path for O-DIST-03.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no second role for O-DIST-03.R4",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-03.R4 · التحويل بين السيلز بينقل الليد وبيزود سحبة",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18624,58 +17826,51 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no boundary value for O-DIST-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no refusal path for O-DIST-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook names no second role for O-DIST-03.R5",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reassign]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5",
           "source": "generated"
-        },
-        {
-          "file": "req/p23-team-lead.spec.ts",
-          "name": "O-DIST-03.R5 · التيم ليدر ميقدرش ينقل ليد لسيلز بره فريقه",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18686,58 +17881,51 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no boundary value for O-DIST-03.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no refusal path for O-DIST-03.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no second role for O-DIST-03.R6",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-03.R6 · العدد بيظهر قبل الحركة والسبب مطلوب ومتسجل",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18748,58 +17936,51 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no boundary value for O-DIST-03.R7",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no refusal path for O-DIST-03.R7",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook names no second role for O-DIST-03.R7",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-03.R7 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-reason]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-03.R7 · مفيش ليد بينتهي بمالكين",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18810,9 +17991,9 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
@@ -18855,13 +18036,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-DIST-04.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p23-team-lead.spec.ts",
-          "name": "O-DIST-04.R1 · شاشة التوزيع بتاعة التيم ليدر فيها سيلز فريقه بس، والتحويل لغيرهم مرفوض",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18872,58 +18046,51 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "named query not in the hook layer: seller_load",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook names no boundary value for O-DIST-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook names no refusal path for O-DIST-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "named query not in the hook layer: seller_load",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook names no second role for O-DIST-05.R1",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-05.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dist-load]",
+          "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-05.R1 · شغل كل سيلز معروض بتلات أرقام منفصلة، مش رقم واحد",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18934,9 +18101,9 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
@@ -18979,13 +18146,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=dist-cap]",
           "source": "generated"
-        },
-        {
-          "file": "req/p23-team-lead.spec.ts",
-          "name": "O-DIST-06.R2 · التيم ليدر بيرفع سقف سيلز واحد، والتحويل اللي بعده بيعدي",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -18996,9 +18156,9 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
@@ -19041,13 +18201,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=dist-cap]",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-06.R3 · السقف بيتحدد لكل سيلز لوحده، والرقم المعروض هو سقفه",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -19058,9 +18211,9 @@
       "area": "O-DIST",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
@@ -19103,13 +18256,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=dist-cap]",
           "source": "generated"
-        },
-        {
-          "file": "req/p17-distribution.spec.ts",
-          "name": "O-DIST-06.R4 · سيلز على السقف مبياخدش ليدز من التحويل",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -19120,58 +18266,51 @@
       "area": "O-DND",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R3 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DND-01.R3 · الرقم المحظور بيبان في اللستة بسببه واللي حظره ووقته",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -19182,58 +18321,51 @@
       "area": "O-DND",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
         },
         {
           "file": "req/gen/o-dnd.spec.ts",
           "name": "O-DND-01.R4 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=dnd-row]",
+          "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
           "source": "generated"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DND-01.R4 · الحظر الغلط بيتشال من اللستة والليد بيرجع مش محظور",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -19296,13 +18428,6 @@
           "kind": null,
           "skip": null,
           "source": "written"
-        },
-        {
-          "file": "req/p20-data-and-dnd.spec.ts",
-          "name": "O-DND-01.R2 · السيلز مالوش طريقة يشيل حظر، والمحاولة القسرية بترجع والبلوك واقف",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -19358,13 +18483,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p21-freelancer-clauses.spec.ts",
-          "name": "O-FREE-01.R2 · السجل فيه فريلانسر بنسبة وآخر بمبلغ ثابت",
-          "kind": null,
-          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
-          "source": "written"
         }
       ]
     },
@@ -19544,13 +18662,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/p21-freelancer-clauses.spec.ts",
-          "name": "O-FREE-02.R3 · السيلز بيختار فريلانسر من السجل وميقدرش يعمل واحد",
-          "kind": null,
-          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
-          "source": "written"
         }
       ]
     },
@@ -19606,13 +18717,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R4",
           "source": "generated"
-        },
-        {
-          "file": "req/p21-freelancer-clauses.spec.ts",
-          "name": "O-FREE-02.R4 · الفريلانسر على الليد بيتقفل بعد ما تتحفظ بيعة",
-          "kind": null,
-          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
-          "source": "written"
         }
       ]
     },
@@ -19785,13 +18889,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R4",
           "source": "generated"
-        },
-        {
-          "file": "req/p21-freelancer-clauses.spec.ts",
-          "name": "O-FREE-03.R4 · الباقي للشركة بينقص بمقدار عمولة الفريلانسر بالظبط",
-          "kind": null,
-          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
-          "source": "written"
         }
       ]
     },
@@ -19971,13 +19068,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R3",
           "source": "generated"
-        },
-        {
-          "file": "req/p21-freelancer-clauses.spec.ts",
-          "name": "O-FREE-05.R3 · تعليم المستخلص مدفوع بيسجل اللي علمه ووقته، والسيلز ميفتحش الشاشة",
-          "kind": null,
-          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
-          "source": "written"
         }
       ]
     },
@@ -20765,9 +19855,9 @@
       "area": "O-ATT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "hook not in the build",
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
@@ -20810,13 +19900,6 @@
           "kind": "idempotence",
           "skip": "hook not in the build: .att-table tbody tr",
           "source": "generated"
-        },
-        {
-          "file": "req/p18-attendance.spec.ts",
-          "name": "O-ATT-01.R3 · سجل الحضور بيعد المتأخر من مواعيد العمل وقت البصمة، وتغيير المواعيد بعدها مبيغيرش اليوم",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -20882,9 +19965,9 @@
       "area": "O-ATT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "named query not in the hook layer",
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
@@ -20927,13 +20010,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-ATT-01.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p18-attendance.spec.ts",
-          "name": "O-ATT-01.R2 · آخر حركة لكل سيلز بتعرض آخر بصمة ليه",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -20989,13 +20065,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p18-attendance.spec.ts",
-          "name": "O-ATT-02.R1 · نقطة مكتب بتتعمل وتتعدل وتتوقف وتتحذف بنصف قطرها",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -21006,9 +20075,9 @@
       "area": "O-ATT",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-att.spec.ts",
@@ -21051,13 +20120,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R2",
           "source": "generated"
-        },
-        {
-          "file": "req/p18-attendance.spec.ts",
-          "name": "O-ATT-02.R2 · البصمة بره كل نقطة شغالة بتترفض ومعاها المسافة",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -21113,13 +20175,6 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-ATT-03.R1",
           "source": "generated"
-        },
-        {
-          "file": "req/p18-attendance.spec.ts",
-          "name": "O-ATT-03.R1 · مواعيد العمل بتتحفظ وبتبقى هي المرجع لبصمات اليوم اللي بعدها",
-          "kind": null,
-          "skip": null,
-          "source": "written"
         }
       ]
     },
@@ -23963,181 +23018,181 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · happy · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "named query not in the hook layer: seller_load"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · boundary · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook names no boundary value for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · refusal · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook names no refusal path for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · read-back · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "named query not in the hook layer: seller_load"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · second-role · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook names no second role for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-05.R1 · idempotence · recorded gap",
       "requirement": "O-DIST-05.R1",
-      "skip": "hook not in the build: [data-testid=dist-load]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · happy · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · boundary · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no boundary value for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · refusal · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no refusal path for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · read-back · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · second-role · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no second role for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R4 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R4",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · happy · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · boundary · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no boundary value for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · refusal · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no refusal path for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · read-back · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · second-role · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook names no second role for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R5 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R5",
-      "skip": "hook not in the build: [data-testid=dist-reassign]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · happy · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · boundary · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no boundary value for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · refusal · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no refusal path for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · read-back · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · second-role · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no second role for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R6 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R6",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · happy · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · boundary · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no boundary value for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · refusal · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no refusal path for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · read-back · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners."
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · second-role · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook names no second role for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-03.R7 · idempotence · recorded gap",
       "requirement": "O-DIST-03.R7",
-      "skip": "hook not in the build: [data-testid=dist-reason]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24287,73 +23342,73 @@
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · happy · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · boundary · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · refusal · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · read-back · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · second-role · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R3 · idempotence · recorded gap",
       "requirement": "O-DND-01.R3",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · happy · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · boundary · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · refusal · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · read-back · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · second-role · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-dnd.spec.ts",
       "name": "O-DND-01.R4 · idempotence · recorded gap",
       "requirement": "O-DND-01.R4",
-      "skip": "hook not in the build: [data-testid=dnd-row]"
+      "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr"
     },
     {
       "file": "req/gen/o-free.spec.ts",
@@ -24827,37 +23882,37 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · happy · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · boundary · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook names no boundary value for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · refusal · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook names no refusal path for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · read-back · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · second-role · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook names no second role for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-01.R2 · idempotence · recorded gap",
       "requirement": "O-IMPORT-01.R2",
-      "skip": "hook not in the build: [data-testid=imp-newlabel]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
@@ -24971,217 +24026,217 @@
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · happy · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · boundary · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no boundary value for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no refusal path for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · read-back · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · second-role · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no second role for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R1 · idempotence · recorded gap",
       "requirement": "O-IMPORT-03.R1",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · happy · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · boundary · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no boundary value for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · refusal · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no refusal path for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · read-back · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · second-role · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook names no second role for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R2 · idempotence · recorded gap",
       "requirement": "O-IMPORT-03.R2",
-      "skip": "hook not in the build: [data-testid=imp-paste]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · happy · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · boundary · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook names no boundary value for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · refusal · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook names no refusal path for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · read-back · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · second-role · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook names no second role for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-03.R5 · idempotence · recorded gap",
       "requirement": "O-IMPORT-03.R5",
-      "skip": "hook not in the build: [data-testid=imp-report]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5"
     },
     {
       "file": "req/gen/o-import.spec.ts",
-      "name": "O-IMPORT-04.R1 · happy · recorded gap",
+      "name": "O-IMPORT-04.R1 · happy",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": null
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · boundary · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook names no boundary value for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook names no refusal path for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
-      "name": "O-IMPORT-04.R1 · read-back · recorded gap",
+      "name": "O-IMPORT-04.R1 · read-back",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": null
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · second-role · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook names no second role for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-04.R1 · idempotence · recorded gap",
       "requirement": "O-IMPORT-04.R1",
-      "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · happy · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · boundary · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no boundary value for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · refusal · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no refusal path for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · read-back · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · second-role · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no second role for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R1 · idempotence · recorded gap",
       "requirement": "O-IMPORT-05.R1",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · happy · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · boundary · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no boundary value for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · refusal · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no refusal path for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · read-back · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · second-role · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook names no second role for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-import.spec.ts",
       "name": "O-IMPORT-05.R2 · idempotence · recorded gap",
       "requirement": "O-IMPORT-05.R2",
-      "skip": "hook not in the build: [data-testid=list-report]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2"
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -25691,73 +24746,73 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · happy · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · boundary · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no boundary value for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · refusal · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no refusal path for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · read-back · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · second-role · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no second role for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R1 · idempotence · recorded gap",
       "requirement": "O-OPS-02.R1",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · happy · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · boundary · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no boundary value for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · refusal · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no refusal path for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · read-back · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · second-role · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook names no second role for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-02.R2 · idempotence · recorded gap",
       "requirement": "O-OPS-02.R2",
-      "skip": "hook not in the build: [data-testid=fault-row]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -25799,37 +24854,37 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · happy · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · boundary · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook names no boundary value for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · refusal · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook names no refusal path for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · read-back · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · second-role · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook names no second role for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-04.R1 · idempotence · recorded gap",
       "requirement": "O-OPS-04.R1",
-      "skip": "hook not in the build: [data-testid=ops-purge]"
+      "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -34244,195 +33299,15 @@
       "skip": null
     },
     {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-01.R1 · اللستة بتتحفظ بالاسم والبائع والسعر والنوع، والليبل بيتحط على ليدزها",
-      "requirement": "O-IMPORT-01.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-01.R2 · ليبل جديد من جوّه الفورم بيتعلم على الاستيراد ده",
-      "requirement": "O-IMPORT-01.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-02.R1 · الملف بيتقرا، وكل عمود بينزل على حقل أو تجاهل، والمابنج هو اللي بيستورد",
-      "requirement": "O-IMPORT-02.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-02.R2 · من غير عمود موبايل الاستيراد بيترفض ومفيش حاجة بتتكتب",
-      "requirement": "O-IMPORT-02.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-02.R3 · الأرقام بتتظبط قبل فحص التكرار، والرقم الغلط بيتعد ومش بيتستورد",
-      "requirement": "O-IMPORT-02.R3",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-03.R1 · السطور الملزوقة بتستورد بنفس القواعد، وليبل السطر بيتحط على الليد",
-      "requirement": "O-IMPORT-03.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-03.R2 · رقم موجود في الداتابيز بيتشال ويتعد تحت المكرر، ومفيش ليد تاني",
-      "requirement": "O-IMPORT-03.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-03.R5 · الفئات الخمسة بتجمع على عدد السطور بالظبط، ومفيش سطر بيتعد مرتين",
-      "requirement": "O-IMPORT-03.R5",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-04.R1 · المالك بيضيف عميل بإيده بسيلز وليبل، والليد بيبان في بايبلاين السيلز",
-      "requirement": "O-IMPORT-04.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p16-import.spec.ts",
-      "name": "O-IMPORT-05.R1 · تقرير اللستة بيعد اللي جابه كل مصدر، وتكلفة البيعة بتقسم السعر على البيعات",
-      "requirement": "O-IMPORT-05.R1",
-      "skip": null
-    },
-    {
       "file": "req/p17-assign-cap.spec.ts",
       "name": "S-PIPE-21.R6 · a seller at their cap is handed nothing, and the lead stays put",
       "requirement": "S-PIPE-21.R6",
       "skip": null
     },
     {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-01.R1 · البول معروض في باكِتات، كل باكِت بعدده، و«اختار الكل» بيعلّم المعروض",
-      "requirement": "O-DIST-01.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-02.R1 · تحويل ليدز من البول لسيلز في خطوة واحدة، وعدّاد البول بينقص",
-      "requirement": "O-DIST-02.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-02.R2 · الرجوع للبول بيفضي المالك والحالة والمتابعة ويقفل صف الباتش",
-      "requirement": "O-DIST-02.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-03.R4 · التحويل بين السيلز بينقل الليد وبيزود سحبة",
-      "requirement": "O-DIST-03.R4",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-03.R6 · العدد بيظهر قبل الحركة والسبب مطلوب ومتسجل",
-      "requirement": "O-DIST-03.R6",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-03.R7 · مفيش ليد بينتهي بمالكين",
-      "requirement": "O-DIST-03.R7",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-05.R1 · شغل كل سيلز معروض بتلات أرقام منفصلة، مش رقم واحد",
-      "requirement": "O-DIST-05.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-06.R3 · السقف بيتحدد لكل سيلز لوحده، والرقم المعروض هو سقفه",
-      "requirement": "O-DIST-06.R3",
-      "skip": null
-    },
-    {
-      "file": "req/p17-distribution.spec.ts",
-      "name": "O-DIST-06.R4 · سيلز على السقف مبياخدش ليدز من التحويل",
-      "requirement": "O-DIST-06.R4",
-      "skip": null
-    },
-    {
-      "file": "req/p18-attendance.spec.ts",
-      "name": "O-ATT-02.R1 · نقطة مكتب بتتعمل وتتعدل وتتوقف وتتحذف بنصف قطرها",
-      "requirement": "O-ATT-02.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p18-attendance.spec.ts",
-      "name": "O-ATT-02.R2 · البصمة بره كل نقطة شغالة بتترفض ومعاها المسافة",
-      "requirement": "O-ATT-02.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p18-attendance.spec.ts",
-      "name": "O-ATT-01.R3 · سجل الحضور بيعد المتأخر من مواعيد العمل وقت البصمة، وتغيير المواعيد بعدها مبيغيرش اليوم",
-      "requirement": "O-ATT-01.R3",
-      "skip": null
-    },
-    {
-      "file": "req/p18-attendance.spec.ts",
-      "name": "O-ATT-01.R2 · آخر حركة لكل سيلز بتعرض آخر بصمة ليه",
-      "requirement": "O-ATT-01.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p18-attendance.spec.ts",
-      "name": "O-ATT-03.R1 · مواعيد العمل بتتحفظ وبتبقى هي المرجع لبصمات اليوم اللي بعدها",
-      "requirement": "O-ATT-03.R1",
-      "skip": null
-    },
-    {
       "file": "req/p18-pool-days.spec.ts",
       "name": "S-PIPE-22.R6 · the period is set per seller, refused outside its range, and it is what the clock uses",
       "requirement": "S-PIPE-22.R6",
-      "skip": null
-    },
-    {
-      "file": "req/p19-audit-and-ops.spec.ts",
-      "name": "O-AUDIT-03.R1 · التصدير بيتسجل بوقته وبملفه وعدده",
-      "requirement": "O-AUDIT-03.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p19-audit-and-ops.spec.ts",
-      "name": "O-AUDIT-04.R1 · التحويل بيتسجل في سجل التوزيع بسبب وبعدد",
-      "requirement": "O-AUDIT-04.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p19-audit-and-ops.spec.ts",
-      "name": "O-AUDIT-05.R1 · تغيير الإعدادات بيكتب صف بالقيمة القديمة والجديدة",
-      "requirement": "O-AUDIT-05.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p19-audit-and-ops.spec.ts",
-      "name": "O-OPS-01.R3 · «اعمل نسخة دلوقتي» بيكتب صف في backup_jobs والشاشة بتقريه",
-      "requirement": "O-OPS-01.R3",
-      "skip": null
-    },
-    {
-      "file": "req/p19-audit-and-ops.spec.ts",
-      "name": "O-OPS-01.R4 · الباكِتات بتتصدّر بأمرها، والصف بيقول كده",
-      "requirement": "O-OPS-01.R4",
-      "skip": null
-    },
-    {
-      "file": "req/p19-audit-and-ops.spec.ts",
-      "name": "O-OPS-03.R1 · إعدادات الشركة في مكان واحد: مواعيد العمل ونقاط المكتب وافتراضيات الإشعارات",
-      "requirement": "O-OPS-03.R1",
       "skip": null
     },
     {
@@ -34475,150 +33350,6 @@
       "file": "req/p2-viewport-and-ledger.spec.ts",
       "name": "O-OPS-03.R1-a · 0110 and 0114 are recorded and 0076 and 0079 are not",
       "requirement": "O-OPS-03.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DATA-01.R1 · العدّاد هو عدد نتيجة الاستعلام مش عدد الصفحة",
-      "requirement": "O-DATA-01.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DATA-01.R2 · الفلاتر بتتجمع، مش آخر واحد بيلغي اللي قبله",
-      "requirement": "O-DATA-01.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DATA-02.R2 · «مسح الفلاتر» بيرجع الجدول من غير فلاتر في ضغطة",
-      "requirement": "O-DATA-02.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DATA-03.R1 · الترتيب بيفضل مع تغيير الصفحة",
-      "requirement": "O-DATA-03.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DATA-04.R6 · التصدير المفلوتر بعدد اللي على الشاشة، مش بعدد الصفحة",
-      "requirement": "O-DATA-04.R6",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DND-01.R3 · الرقم المحظور بيبان في اللستة بسببه واللي حظره ووقته",
-      "requirement": "O-DND-01.R3",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DND-01.R4 · الحظر الغلط بيتشال من اللستة والليد بيرجع مش محظور",
-      "requirement": "O-DND-01.R4",
-      "skip": null
-    },
-    {
-      "file": "req/p20-data-and-dnd.spec.ts",
-      "name": "O-DND-01.R2 · السيلز مالوش طريقة يشيل حظر، والمحاولة القسرية بترجع والبلوك واقف",
-      "requirement": "O-DND-01.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p21-freelancer-clauses.spec.ts",
-      "name": "O-FREE-01.R2 · السجل فيه فريلانسر بنسبة وآخر بمبلغ ثابت",
-      "requirement": "O-FREE-01.R2",
-      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
-    },
-    {
-      "file": "req/p21-freelancer-clauses.spec.ts",
-      "name": "O-FREE-02.R3 · السيلز بيختار فريلانسر من السجل وميقدرش يعمل واحد",
-      "requirement": "O-FREE-02.R3",
-      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
-    },
-    {
-      "file": "req/p21-freelancer-clauses.spec.ts",
-      "name": "O-FREE-02.R4 · الفريلانسر على الليد بيتقفل بعد ما تتحفظ بيعة",
-      "requirement": "O-FREE-02.R4",
-      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
-    },
-    {
-      "file": "req/p21-freelancer-clauses.spec.ts",
-      "name": "O-FREE-03.R4 · الباقي للشركة بينقص بمقدار عمولة الفريلانسر بالظبط",
-      "requirement": "O-FREE-03.R4",
-      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
-    },
-    {
-      "file": "req/p21-freelancer-clauses.spec.ts",
-      "name": "O-FREE-05.R3 · تعليم المستخلص مدفوع بيسجل اللي علمه ووقته، والسيلز ميفتحش الشاشة",
-      "requirement": "O-FREE-05.R3",
-      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
-    },
-    {
-      "file": "req/p22-ops-data-trail.spec.ts",
-      "name": "O-OPS-02.R1 · إغلاق باتش مرفوض بيتسجل في الأخطاء بوقته وباللي عمله وبخطورته",
-      "requirement": "O-OPS-02.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p22-ops-data-trail.spec.ts",
-      "name": "O-OPS-02.R2 · الخطأ الواقف بيوصل للمالك والهيد، وسطر الدخول الغلط بيفضل سطر",
-      "requirement": "O-OPS-02.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p22-ops-data-trail.spec.ts",
-      "name": "O-DATA-03.R2 · الأعمدة اللي اختارها المستخدم بتفضل بعد إعادة التحميل",
-      "requirement": "O-DATA-03.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p22-ops-data-trail.spec.ts",
-      "name": "O-DATA-04.R2 · خلية بتبدأ بـ = مبتتنفذش كمعادلة في الملف",
-      "requirement": "O-DATA-04.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p22-ops-data-trail.spec.ts",
-      "name": "O-DATA-05.R1 · ليبل من صف في الجدول بيتحط على الليد والصف بيترسم",
-      "requirement": "O-DATA-05.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p22-ops-data-trail.spec.ts",
-      "name": "O-AUDIT-01.R3 · سجل الليد بيعرض التغيير بالشخص والوقت، والفلاتر بتضيّقه",
-      "requirement": "O-AUDIT-01.R3",
-      "skip": null
-    },
-    {
-      "file": "req/p23-team-lead.spec.ts",
-      "name": "O-DIST-03.R5 · التيم ليدر ميقدرش ينقل ليد لسيلز بره فريقه",
-      "requirement": "O-DIST-03.R5",
-      "skip": null
-    },
-    {
-      "file": "req/p23-team-lead.spec.ts",
-      "name": "O-DIST-04.R1 · شاشة التوزيع بتاعة التيم ليدر فيها سيلز فريقه بس، والتحويل لغيرهم مرفوض",
-      "requirement": "O-DIST-04.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p23-team-lead.spec.ts",
-      "name": "O-DIST-06.R2 · التيم ليدر بيرفع سقف سيلز واحد، والتحويل اللي بعده بيعدي",
-      "requirement": "O-DIST-06.R2",
-      "skip": null
-    },
-    {
-      "file": "req/p23-team-lead.spec.ts",
-      "name": "O-DATA-06.R1 · جدول البيانات عند التيم ليدر فريقه بس، وقايمة السيلز زيها",
-      "requirement": "O-DATA-06.R1",
-      "skip": null
-    },
-    {
-      "file": "req/p23-team-lead.spec.ts",
-      "name": "O-DATA-04.R5 · تصدير التيم ليدر فيه صفوف فريقه بس",
-      "requirement": "O-DATA-04.R5",
       "skip": null
     },
     {
@@ -34809,494 +33540,8 @@
     },
     {
       "file": "req/stress.spec.ts",
-      "name": "O-PERF-01.R1 · the four numbers, on the profile the requirement names",
+      "name": "O-PERF-01.R1 · 50 sellers, 25,000 leads, 25 concurrent users, low-end Android on 3G",
       "requirement": "O-PERF-01.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-02.R1 · «جديد» shows the note box alone",
-      "requirement": "S-LEAD-02.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-03.R2 · «مش مهتم» shows the note box only",
-      "requirement": "S-LEAD-03.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-03.R3 · saving «مش مهتم» blocks the number with the result as its reason",
-      "requirement": "S-LEAD-03.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-04.R1 · a follow-up shows the budget, payment, type, area, CIL, note and next call",
-      "requirement": "S-LEAD-04.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-05.R5 · the meeting row is created by the same save as the result",
-      "requirement": "S-LEAD-05.R5",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-05.R2 · a held meeting keeps its details box and unlocks its fields",
-      "requirement": "S-LEAD-05.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-05.R3 · a new meeting time updates the one meeting instead of making a second",
-      "requirement": "S-LEAD-05.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-06.R1 · «اهتمام مستقبلي» shows the note box and keeps the lead reachable with no batch",
-      "requirement": "S-LEAD-06.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-07.R1 · «ريسيل» offers the new-unit button and opens the unit form with the lead attached",
-      "requirement": "S-LEAD-07.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-08.R1 · «رقم غلط» shows the note box only",
-      "requirement": "S-LEAD-08.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-09.R2 · «بروكر» is offered in the picker and its chip shows on the row",
-      "requirement": "S-LEAD-09.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-09.R3 · saving «بروكر» blocks the number and returns the lead to the general pool",
-      "requirement": "S-LEAD-09.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-10.R1 · a save the server refuses writes nothing",
-      "requirement": "S-LEAD-10.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-11.R1 · the down-payment picker belongs to تقسيط, and its detail box to «أخرى»",
-      "requirement": "S-LEAD-11.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-11.R2 · the band, the payment and the down payment come back on the lead",
-      "requirement": "S-LEAD-11.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-12.R1 · the CIL answer is recorded per lead and comes back after a reload",
-      "requirement": "S-LEAD-12.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-12.R3 · a yes answer offers the prefilled mail, the photo control and the sent button",
-      "requirement": "S-LEAD-12.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-12.R4 · «CIL اتبعت» marks the row chip",
-      "requirement": "S-LEAD-12.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-13.R1 · the call history is newest first and leaves out a voided attempt",
-      "requirement": "S-LEAD-13.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-14.R2 · a blocked lead is not in the pool a pull reads",
-      "requirement": "S-LEAD-14.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-15.R1 · the call button carries the lead\\'s +20 number",
-      "requirement": "S-LEAD-15.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-15.R4 · pressing اتصال or واتساب writes nothing",
-      "requirement": "S-LEAD-15.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-15.R5 · the attempt carries the channel of the last button pressed",
-      "requirement": "S-LEAD-15.R5",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-16.R1 · WhatsApp opens wa.me for the lead\\'s number in a new tab",
-      "requirement": "S-LEAD-16.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-18.R3 · a developer roleplay is saved per lead and reads back under its author",
-      "requirement": "S-LEAD-18.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-18.R4 · a shared roleplay is seen by the agent it was shared with",
-      "requirement": "S-LEAD-18.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-20.R1 · «رقم غلط» blocks the number so it is never handed out again",
-      "requirement": "S-LEAD-20.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-lead.spec.ts",
-      "name": "S-LEAD-21.R1 · each result produces the state the final-states table names",
-      "requirement": "S-LEAD-21.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-05.R2 · the CIL chip sits unmarked before the CIL is sent and marked after",
-      "requirement": "S-PIPE-05.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-06.R2 · a second «مردش» in the same batch is refused and writes nothing",
-      "requirement": "S-PIPE-06.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-06.R3 · the undo belongs to the seller whose attempt it is",
-      "requirement": "S-PIPE-06.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-10.R2 · a note on a future-interest lead is still there when the tab is reopened",
-      "requirement": "S-PIPE-10.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-14.R5 · the add-client popup takes a result in the same action (measures a gap)",
-      "requirement": "S-PIPE-14.R5",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-14.R6 · the source is a field the user fills, and an empty one is accepted (measures a gap)",
-      "requirement": "S-PIPE-14.R6",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-15.R6 · any result outside the three that keep a lead releases it at the save",
-      "requirement": "S-PIPE-15.R6",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-15.R3 · a released lead comes back at «جديد» for the next holder",
-      "requirement": "S-PIPE-15.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-16.R6 · a batch already open keeps the size it opened with",
-      "requirement": "S-PIPE-16.R6",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-16.R7 · the change is in the settings log with who made it and when",
-      "requirement": "S-PIPE-16.R7",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-18.R5 · a no-answer sets the cooling clock that keeps the lead out of pulls",
-      "requirement": "S-PIPE-18.R5",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-19.R2 · the pull count shows on the row and agrees with the table",
-      "requirement": "S-PIPE-19.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-22.R4 · the private-pool clock starts when the lead enters the pool and restarts on activity",
-      "requirement": "S-PIPE-22.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-22.R6 · the period resolves to 14 days and follows the setting",
-      "requirement": "S-PIPE-22.R6",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-22.R7 · the lead that leaves is one row, its history names the seller it left, its source is untouched",
-      "requirement": "S-PIPE-22.R7",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-22.R9 · a lead the seller adds himself enters his own list with the follow-up result",
-      "requirement": "S-PIPE-22.R9",
-      "skip": null
-    },
-    {
-      "file": "req/wa-pipeline.spec.ts",
-      "name": "S-PIPE-22.R10 · the source is whatever was typed, and an empty one is accepted",
-      "requirement": "S-PIPE-22.R10",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-auth.spec.ts",
-      "name": "A-AUTH-04.R2-a · signing out empties both screens and a reload cannot repaint them",
-      "requirement": "A-AUTH-04.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-auth.spec.ts",
-      "name": "A-AUTH-05.R1-a · an account with active = false cannot get past the login card",
-      "requirement": "A-AUTH-05.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-auth.spec.ts",
-      "name": "A-AUTH-06.R2-a · a reload keeps the last tab and a first sign-in opens the pipeline",
-      "requirement": "A-AUTH-06.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-auth.spec.ts",
-      "name": "A-AUTH-07.R2-a · when the session cannot be read at boot the login card comes up instead of a blank screen",
-      "requirement": "A-AUTH-07.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-01.R1-a · every field of a follow-up panel sits in exactly one titled box",
-      "requirement": "A-UI-01.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-02.R1-a · a follow-up lead and a meeting lead paint their shared boxes in one order",
-      "requirement": "A-UI-02.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-03.R2-a · جديد shows three boxes and فولو adds الاهتمام و CIL والمتابعة in their places",
-      "requirement": "A-UI-03.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-03.R3-a · a lead the seller added outside any batch still offers the result picker",
-      "requirement": "A-UI-03.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-04.R1-a · the follow-up time and سجّل sit inside the first screen with no scrolling",
-      "requirement": "A-UI-04.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-05.R1-a · a held meeting shows who, what and the outcome in that order, feedback last",
-      "requirement": "A-UI-05.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-06.R1-a · a manager screen carries the same box titles, in the same order, as the seller panel",
-      "requirement": "A-UI-06.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-07.R1-a · a follow-up lead with nothing saved keeps الاهتمام on screen with a dash per empty field",
-      "requirement": "A-UI-07.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-a-ui.spec.ts",
-      "name": "A-UI-08.R1-a · the row keeps its state chips together in the name cell",
-      "requirement": "A-UI-08.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-bcast.spec.ts",
-      "name": "S-BCAST-01.R3-a · an empty message is refused with the app\\'s own sentence and nothing is sent",
-      "requirement": "S-BCAST-01.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-bcast.spec.ts",
-      "name": "S-BCAST-01.R3-b · picking nobody leaves the send disabled and writes nothing",
-      "requirement": "S-BCAST-01.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-bcast.spec.ts",
-      "name": "S-BCAST-01.R4-a · the owner\\'s recipient list is every active person but the sender",
-      "requirement": "S-BCAST-01.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-bcast.spec.ts",
-      "name": "S-BCAST-01.R2-a · one recipient row per person, and the recipient sees it once",
-      "requirement": "S-BCAST-01.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-bcast.spec.ts",
-      "name": "S-BCAST-02.R1-a · the sender sees who has read it, and a recipient opening it counts",
-      "requirement": "S-BCAST-02.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-bcast.spec.ts",
-      "name": "S-BCAST-03.R1-a · the broadcasts tab is badged with the unread count and reading clears it",
-      "requirement": "S-BCAST-03.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-deal.spec.ts",
-      "name": "S-DEAL-01.R1-a · a held-meeting lead records exactly one sale and a second one is refused",
-      "requirement": "S-DEAL-01.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-deal.spec.ts",
-      "name": "S-DEAL-01.R3-a · the commission on a sale is its amount times the share stored on that sale",
-      "requirement": "S-DEAL-01.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-deal.spec.ts",
-      "name": "S-DEAL-01.R4-a · the owner sets a split alone, it takes effect, and a seller is refused",
-      "requirement": "S-DEAL-01.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-deal.spec.ts",
-      "name": "S-DEAL-02.R2-a · a seller sees the split and cannot change it, a head of sales can",
-      "requirement": "S-DEAL-02.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-deal.spec.ts",
-      "name": "S-DEAL-02.R4-a · the closed-deals table lists a sale once and a correction changes that same record",
-      "requirement": "S-DEAL-02.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-deal.spec.ts",
-      "name": "S-DEAL-02.R5-a · the source seller is shown on the sale and cannot be changed from the tab",
-      "requirement": "S-DEAL-02.R5",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-deal.spec.ts",
-      "name": "S-DEAL-02.R6-a · the split is editable by the owner and read-only for a seller, and a change is recorded",
-      "requirement": "S-DEAL-02.R6",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-01.R1-a · the list carries code, price, size, rooms, finishing and status, newest first, and the count matches the rows",
-      "requirement": "S-RESALE-01.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-01.R2-a · choosing متاح shows only available units and the inventory figure stays",
-      "requirement": "S-RESALE-01.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-02.R4-a · a unit saved from the resale screen appears at the top of the list with its code",
-      "requirement": "S-RESALE-02.R4",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-02.R5-a · a seller saves the same form from the lead\\'s ريسيل result and has no resale tab",
-      "requirement": "S-RESALE-02.R5",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-02.R3-a · two units saved at the same moment get two different codes from the server",
-      "requirement": "S-RESALE-02.R3",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-02.R2-a · a photo uploaded with the unit shows on its card",
-      "requirement": "S-RESALE-02.R2",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-03.R1-a · a unit saved from a lead shows that lead on its card",
-      "requirement": "S-RESALE-03.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-04.R1-a · a decided request leaves the pending list carrying who decided it and when",
-      "requirement": "S-RESALE-04.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-05.R1-a · a unit set to متباع leaves the متاح filter",
-      "requirement": "S-RESALE-05.R1",
-      "skip": null
-    },
-    {
-      "file": "req/wc-s-resale.spec.ts",
-      "name": "S-RESALE-06.R1-a · the remaining amount follows the price with no manual edit",
-      "requirement": "S-RESALE-06.R1",
       "skip": null
     },
     {

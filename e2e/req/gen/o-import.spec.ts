@@ -118,66 +118,66 @@ const ROWS = [
   "code": "O-IMPORT-01.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=imp-newlabel]"
+   "#ci-lbl-add"
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-newlabel]",
+  "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null
  },
  {
   "code": "O-IMPORT-01.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=imp-newlabel]"
+   "#ci-lbl-add"
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-newlabel]",
+  "skip": "the hook names no boundary value for O-IMPORT-01.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-01.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=imp-newlabel]"
+   "#ci-lbl-add"
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-newlabel]",
+  "skip": "the hook names no refusal path for O-IMPORT-01.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-01.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=imp-newlabel]"
+   "#ci-lbl-add"
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-newlabel]",
+  "skip": "the read back is prose, not a machine-checkable read: `labels` row created; the form stays open with the label selected",
   "setup": null
  },
  {
   "code": "O-IMPORT-01.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=imp-newlabel]"
+   "#ci-lbl-add"
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-newlabel]",
+  "skip": "the hook names no second role for O-IMPORT-01.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-01.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=imp-newlabel]"
+   "#ci-lbl-add"
   ],
   "call": "`createLabel()` inside the form",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-newlabel]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2",
   "setup": null
  },
  {
@@ -396,408 +396,428 @@ const ROWS = [
   "code": "O-IMPORT-03.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook names no boundary value for O-IMPORT-03.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook names no refusal path for O-IMPORT-03.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the read back is prose, not a machine-checkable read: same rules as the file path; `lists` and `leads` rows written",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook names no second role for O-IMPORT-03.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()` from pasted lines",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook names no boundary value for O-IMPORT-03.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook names no refusal path for O-IMPORT-03.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the read back is prose, not a machine-checkable read: skipped and counted under the duplicate category; no second lead",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook names no second role for O-IMPORT-03.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=imp-paste]"
+   "#ci-imp-text"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-paste]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R5",
   "kind": "happy",
   "hook": [
-   "[data-testid=imp-report]"
+   "#ci-imp-out"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-report]",
+  "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R5",
   "kind": "boundary",
   "hook": [
-   "[data-testid=imp-report]"
+   "#ci-imp-out"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-report]",
+  "skip": "the hook names no boundary value for O-IMPORT-03.R5",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R5",
   "kind": "refusal",
   "hook": [
-   "[data-testid=imp-report]"
+   "#ci-imp-out"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-report]",
+  "skip": "the hook names no refusal path for O-IMPORT-03.R5",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R5",
   "kind": "read-back",
   "hook": [
-   "[data-testid=imp-report]"
+   "#ci-imp-out"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-report]",
+  "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R5",
   "kind": "second-role",
   "hook": [
-   "[data-testid=imp-report]"
+   "#ci-imp-out"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-report]",
+  "skip": "the hook names no second role for O-IMPORT-03.R5",
   "setup": null
  },
  {
   "code": "O-IMPORT-03.R5",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=imp-report]"
+   "#ci-imp-out"
   ],
   "call": "`importRows()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=imp-report]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5",
   "setup": null
  },
  {
   "code": "O-IMPORT-04.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=own-add]",
-   "[data-testid=own-seller]",
-   "[data-testid=own-labels]"
+   "#ci-ac-go",
+   "#ci-ac-seller",
+   "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-IMPORT-04.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=own-add]",
-   "[data-testid=own-seller]",
-   "[data-testid=own-labels]"
+   "#ci-ac-go",
+   "#ci-ac-seller",
+   "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+  "skip": "the hook names no boundary value for O-IMPORT-04.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-04.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=own-add]",
-   "[data-testid=own-seller]",
-   "[data-testid=own-labels]"
+   "#ci-ac-go",
+   "#ci-ac-seller",
+   "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+  "skip": "the hook names no refusal path for O-IMPORT-04.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-04.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=own-add]",
-   "[data-testid=own-seller]",
-   "[data-testid=own-labels]"
+   "#ci-ac-go",
+   "#ci-ac-seller",
+   "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-IMPORT-04.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=own-add]",
-   "[data-testid=own-seller]",
-   "[data-testid=own-labels]"
+   "#ci-ac-go",
+   "#ci-ac-seller",
+   "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+  "skip": "the hook names no second role for O-IMPORT-04.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-04.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=own-add]",
-   "[data-testid=own-seller]",
-   "[data-testid=own-labels]"
+   "#ci-ac-go",
+   "#ci-ac-seller",
+   "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=own-add], [data-testid=own-seller], [data-testid=own-labels]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook names no boundary value for O-IMPORT-05.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook names no refusal path for O-IMPORT-05.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the read back is prose, not a machine-checkable read: imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook names no second role for O-IMPORT-05.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook names no boundary value for O-IMPORT-05.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook names no refusal path for O-IMPORT-05.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the read back is prose, not a machine-checkable read: answered, interested, meetings and sales per hundred leads",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook names no second role for O-IMPORT-05.R2",
   "setup": null
  },
  {
   "code": "O-IMPORT-05.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=list-report]"
+   "[data-testid=intake-perf]",
+   "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=list-report]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2",
   "setup": null
  }
 ] as any[];

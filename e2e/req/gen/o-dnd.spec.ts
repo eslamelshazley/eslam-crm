@@ -82,144 +82,144 @@ const ROWS = [
   "code": "O-DND-01.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  },
  {
   "code": "O-DND-01.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dnd-row]",
+   "[data-testid=intake-dnd] tbody tr",
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=dnd-row]",
+  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
   "setup": null
  }
 ] as any[];

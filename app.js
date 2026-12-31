@@ -9711,26 +9711,12 @@ function leadAddFields(prefix) {
       </div>
       <div class="row">
         <div><label for="${p}-project">المشروع</label><input id="${p}-project" list="${p}-projects" placeholder="مثال: بالم هيلز"><datalist id="${p}-projects"></datalist></div>
-        <div><label for="${p}-area">المنطقة</label><input id="${p}-area" placeholder="الشيخ زايد / بالم هيلز"></div>
-      </div>
-      <div class="row">
-        <div><label for="${p}-type">نوع الوحدة</label><input id="${p}-type" placeholder="شقة / فيلا / مكتب"></div>
-        <div><label for="${p}-budget">البادجت</label>
-          <select id="${p}-budget"><option value="">${TT('مش محدد')}</option>${BUDGETS.map(([v, t]) => `<option value="${v}">${TT(t)}</option>`).join('')}</select>
-        </div>
-      </div>
-      <div class="row">
-        <div><label for="${p}-pay">الدفع</label>
-          <select id="${p}-pay"><option value="">مش محدد</option>${PAYS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
-        </div>
         ${addLabels.length ? `<div><label for="${p}-label">الليبل</label>
           <select id="${p}-label"><option value="">بدون ليبل</option>${addLabels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
         </div>` : ''}
       </div>
       ${addSellers.length ? `<label for="${p}-seller">السيلز</label>
       <select id="${p}-seller"><option value="">بدون سيلز</option>${addSellers.map((s) => `<option value="${s.id}">${esc(s.full_name || s.username || '')}</option>`).join('')}</select>` : ''}
-      <label for="${p}-note">ملاحظة</label>
-      <input id="${p}-note" placeholder="اختياري">
       ${(window.CRM_FREE ? window.CRM_FREE.freelancerSelectHtml(p) : '')}
       <button class="primary" id="${p}-go">أضف العميل</button>
       <p id="${p}-out" class="msg" data-t="err" hidden></p>
@@ -9937,23 +9923,20 @@ ${leadAddFields('nl')}
   let wbPick = 0;
   let fileName = '';
   const impState = { headers: [], rows: [], map: {} };
-  const IMP_FIELDS = [['', 'تجاهل'], ['name', 'الاسم'], ['phone', 'الموبايل'], ['project', 'المشروع'], ['area', 'المنطقة'], ['type', 'نوع الوحدة'], ['budget', 'البادجت'], ['pay', 'الدفع'], ['label', 'الليبل'], ['note', 'ملاحظة']];
+  /* the interest, budget, payment, unit-type and note block belongs to crm_save_result alone,
+     so the import neither maps it nor carries it: a file that still has those columns loads
+     its name, phone, project and label and ignores the rest. */
+  const IMP_FIELDS = [['', 'تجاهل'], ['name', 'الاسم'], ['phone', 'الموبايل'], ['project', 'المشروع'], ['label', 'الليبل']];
   // Checked before the loose list: a header like "Request (Type - Delivery - Budget - Location)"
   // must land on the note, not on type or budget, and "Client Number" must land on the phone.
   const IMP_STRONG = [
-    ['note', /(request|inquir|enquir|complain|comment|remark|feedback|ملاحظ|استفسار|استعلام|طلب|شكوى|تعليق)/i],
     ['phone', /(phone|mobile|mobi|tel|msisdn|whatsapp|number|num\.?\b|موبايل|محمول|تليفون|هاتف|جوال|رقم)/i],
   ];
   const IMP_GUESS = [
     ['phone', /(phone|mobile|tel|msisdn|موبايل|محمول|تليفون|هاتف|رقم|جوال)/i],
     ['name', /(name|client|lead|اسم|عميل)/i],
     ['project', /(project|compound|مشروع|كمبوند)/i],
-    ['area', /(area|district|region|منطقة|منطقه|حي)/i],
-    ['type', /(type|نوع)/i],
-    ['budget', /(budget|price|ميزانيه|ميزانية|بادجت|سعر)/i],
-    ['pay', /(pay|cash|install|دفع|تقسيط|كاش)/i],
     ['label', /(label|tag|list|ليبل|تاج|لستة|لسته)/i],
-    ['note', /(note|comment|remark|ملاحظة|ملاحظه|ملاحظات|تعليق)/i],
   ];
 
   const splitRow = (line) => {

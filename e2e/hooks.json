@@ -3344,7 +3344,12 @@
   "code": "O-PIPE-05.R1",
   "hook": "`#camp-up-go`, `[data-testid=camp-label]`",
   "call": "`campParseLines()` then import",
-  "readback": "`lists` row and its leads; duplicates and blocked numbers dropped and counted"
+  "readback": "`lists` row and its leads; duplicates and blocked numbers dropped and counted",
+  "secondRole": "T",
+  "boundary": {"value": "a pasted campaign list with one duplicate and one blocked number: both dropped and both counted", "rb": {"table": "lists", "column": "row_count"}},
+  "refusal": {"value": "a blocked number in a campaign list is dropped, not imported", "rb": {"table": "suppression", "column": "phone_e164"}},
+  "second_role": {"value": "the team lead imports into a campaign the same way", "rb": {"table": "lists", "column": "kind"}},
+  "idempotence": {"value": "importing the same campaign list twice leaves one lead per phone", "rb": {"table": "leads", "column": "phone_e164"}}
  },
  {
   "area": "O-PIPE",
@@ -3364,7 +3369,12 @@
   "code": "O-PIPE-05.R3",
   "hook": "`#camp-route-sel` as a team lead",
   "call": "`crm_route_leads`",
-  "readback": "owner set inside the team; the campaign's `labels.auto`, `dist_mode` and `routing` unchanged"
+  "readback": "owner set inside the team; the campaign's `labels.auto`, `dist_mode` and `routing` unchanged",
+  "secondRole": "H",
+  "boundary": {"value": "a team lead hands campaign leads to their own team: owner set inside the team and one pull each", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "a hand-over to a seller outside the team is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales hands the same campaign out across teams", "rb": {"table": "leads", "column": "owner_id"}},
+  "idempotence": {"value": "the hand-over leaves the campaign's routing as it was: labels.auto, dist_mode and dist_seller_id unchanged", "rb": {"table": "labels", "column": "dist_mode"}}
  },
  {
   "area": "O-PIPE",
@@ -3372,7 +3382,11 @@
   "code": "O-PIPE-05.R4",
   "hook": "`#camp-report`",
   "call": "`drawLeadsAdminCampaign()`",
-  "readback": "leads, handed out, left, attempts, answers, interested and meetings equal `test_scalar('campaign_report',{list})`"
+  "readback": "leads, handed out, left, attempts, answers, interested and meetings equal `test_scalar('campaign_report',{list})`",
+  "secondRole": "T",
+  "boundary": {"value": "a campaign with every lead handed out: left reads 0, not blank", "rb": {"table": "lists", "column": "row_count"}},
+  "second_role": {"value": "the team lead reads the same campaign figures for their team", "rb": {"dom": {"selector": "#camp-report", "expect": "visible"}}},
+  "idempotence": {"value": "reading the report twice returns the same counts", "rb": {"table": "lists", "column": "row_count"}}
  },
  {
   "area": "O-PIPE",
@@ -3392,7 +3406,12 @@
   "code": "O-PIPE-07.R1",
   "hook": "`[data-testid=lead-row]` as a team lead",
   "call": "`drawLeadsAdminFollow()`",
-  "readback": "visible ids equal `test_scalar('team_leads',{team})` with contact, result, note, attempts, follow-ups and meetings"
+  "readback": "visible ids equal `test_scalar('team_leads',{team})` with contact, result, note, attempts, follow-ups and meetings",
+  "secondRole": "H",
+  "boundary": {"value": "a team lead's list equals their team's leads with contact, result, note, attempts and dates", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "a lead outside the team is refused when asked for by id", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales reads the same rows across teams", "rb": {"dom": {"selector": "[data-testid=lead-row]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the same list twice returns the same ids", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-PIPE",
@@ -3421,7 +3440,11 @@
   "code": "O-OVER-01.R1",
   "hook": "`[data-testid=ov-figure]`",
   "call": "`drawOverview()`",
-  "readback": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures"
+  "readback": "pool, week calls, qualified and week meetings equal `test_scalar('overview',{week})` on M1, M4 and M5; batch and owned counts shown as two figures",
+  "secondRole": "H",
+  "boundary": {"value": "the four figures for the same week match the KPI screen, and the batch and owned counts stay two figures", "rb": {"table": "batches", "column": "opened_at"}},
+  "second_role": {"value": "the head of sales reads the same four figures", "rb": {"dom": {"selector": "[data-testid=ov-figure]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the dashboard twice returns the same four figures", "rb": {"table": "batches", "column": "id"}}
  },
  {
   "area": "O-OVER",
@@ -3429,7 +3452,11 @@
   "code": "O-OVER-01.R2",
   "hook": "`[data-testid=ov-recent]`",
   "call": "`drawOverview()`",
-  "readback": "five newest leads by `leads.entered_at`; each row opens the data screen"
+  "readback": "five newest leads by `leads.entered_at`; each row opens the data screen",
+  "secondRole": "H",
+  "boundary": {"value": "the fifth lead: the list holds five and no more", "rb": {"table": "leads", "column": "entered_at"}},
+  "second_role": {"value": "the head of sales reads the same five newest", "rb": {"dom": {"selector": "[data-testid=ov-recent]", "expect": "visible"}}},
+  "idempotence": {"value": "a reload shows the same five by entered_at", "rb": {"table": "leads", "column": "entered_at"}}
  },
  {
   "area": "O-OVER",
@@ -3437,7 +3464,11 @@
   "code": "O-OVER-01.R3",
   "hook": "`[data-testid=ov-rollup]`",
   "call": "`drawOverview()`",
-  "readback": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum"
+  "readback": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+  "secondRole": "T",
+  "boundary": {"value": "a lead held by sellers in two teams counts once in the company roll-up and once in each team row", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the team lead reads their own row of the roll-up", "rb": {"dom": {"selector": "[data-testid=ov-rollup]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the roll-up twice returns the same distinct company figure", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-OVER",
@@ -3445,7 +3476,11 @@
   "code": "O-OVER-01.R4",
   "hook": "`[data-testid=ov-pool-age]`",
   "call": "`drawOverview()`",
-  "readback": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
+  "readback": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates",
+  "secondRole": "H",
+  "boundary": {"value": "a lead sitting in the pool for nine days shows nine days, counted on its own dates", "rb": {"table": "leads", "column": "pool_entered_at"}},
+  "second_role": {"value": "the head of sales reads the same waiting times", "rb": {"dom": {"selector": "[data-testid=ov-pool-age]", "expect": "visible"}}},
+  "idempotence": {"value": "reading twice leaves the counts on the leads' own dates, not on the screen's load time", "rb": {"table": "leads", "column": "pool_clock_at"}}
  },
  {
   "area": "O-OVER",
@@ -3453,7 +3488,11 @@
   "code": "O-OVER-03.R1",
   "hook": "`[data-testid=exc-row]`",
   "call": "`drawOverview()`",
-  "readback": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled"
+  "readback": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled",
+  "secondRole": "T",
+  "boundary": {"value": "an empty case says it is empty rather than disappearing from the five", "rb": {"table": "leads", "column": "next_action_at"}},
+  "second_role": {"value": "the team lead reads the same five cases for their team", "rb": {"dom": {"selector": "[data-testid=exc-row]", "expect": "visible"}}},
+  "idempotence": {"value": "reading twice returns the same counts and writes nothing", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-KPI",
@@ -3461,7 +3500,11 @@
   "code": "O-KPI-01.R1",
   "hook": "`[data-testid=kpi-range]`",
   "call": "`drawKpi({from,to})`",
-  "readback": "the range bounds equal `test_scalar('kpi_bounds',{preset})` in Cairo; today starts at Cairo midnight"
+  "readback": "the range bounds equal `test_scalar('kpi_bounds',{preset})` in Cairo; today starts at Cairo midnight",
+  "secondRole": "H",
+  "boundary": {"value": "a one-day range from and to the same Cairo date counts only that day; the 7-day window is the 168 hours before now", "rb": {"table": "batches", "column": "opened_at"}},
+  "second_role": {"value": "the head of sales reads the same range bounds", "rb": {"dom": {"selector": "[data-testid=kpi-range]", "expect": "visible"}}},
+  "idempotence": {"value": "re-selecting the same range returns the same counts", "rb": {"table": "batches", "column": "opened_at"}}
  },
  {
   "area": "O-KPI",
@@ -3469,7 +3512,11 @@
   "code": "O-KPI-01.R3",
   "hook": "`[data-testid=admin-kpi-total]`, `[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
-  "readback": "the company figure is distinct leads, not a sum: `test_scalar('distinct_leads',{company})`; the team and seller rows are their own column"
+  "readback": "the company figure is distinct leads, not a sum: `test_scalar('distinct_leads',{company})`; the team and seller rows are their own column",
+  "secondRole": "H",
+  "boundary": {"value": "a lead held by two sellers appears in both seller rows and once in the company total", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the head of sales reads the same distinct company figure", "rb": {"dom": {"selector": "[data-testid=admin-kpi-total]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the total twice returns the same distinct count, never a sum of the rows", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-KPI",
@@ -3477,7 +3524,11 @@
   "code": "O-KPI-02.R1",
   "hook": "`[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
-  "readback": "batches, distinct leads, answered, qualified, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})`"
+  "readback": "batches, distinct leads, answered, qualified, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})`",
+  "secondRole": "H",
+  "boundary": {"value": "a lead with only a «مردش» attempt counts as called and not answered; a lead answered «رقم غلط» raises answered and not qualified", "rb": {"table": "attempts", "column": "outcome"}},
+  "second_role": {"value": "the head of sales reads the same seller row", "rb": {"dom": {"selector": "[data-testid=admin-kpi-row]", "expect": "visible"}}},
+  "idempotence": {"value": "the same range read twice returns the same columns", "rb": {"table": "attempts", "column": "outcome"}}
  },
  {
   "area": "O-KPI",
@@ -3485,7 +3536,11 @@
   "code": "O-KPI-02.R2",
   "hook": "`[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
-  "readback": "voided attempts absent from every figure; a no-answer lead counted called and not answered"
+  "readback": "voided attempts absent from every figure; a no-answer lead counted called and not answered",
+  "secondRole": "H",
+  "boundary": {"value": "a «مردش» lead raises calls and not answered", "rb": {"table": "attempts", "column": "outcome"}},
+  "second_role": {"value": "the head of sales reads the same count", "rb": {"dom": {"selector": "[data-testid=admin-kpi-row]", "expect": "visible"}}},
+  "idempotence": {"value": "re-reading the range leaves the no-answer count as it was", "rb": {"table": "attempts", "column": "outcome"}}
  },
  {
   "area": "O-KPI",
@@ -3493,7 +3548,11 @@
   "code": "O-KPI-03.R1",
   "hook": "`[data-testid=funnel-step]`",
   "call": "`drawKpi()`",
-  "readback": "the six steps and five rates equal `test_scalar('funnel',{range})`; no rate mixes two ranges"
+  "readback": "the six steps and five rates equal `test_scalar('funnel',{range})`; no rate mixes two ranges",
+  "secondRole": "T",
+  "boundary": {"value": "each rate equals the two counts beside it divided, and one range moves every count and every rate together", "rb": {"table": "meetings", "column": "scheduled_at"}},
+  "second_role": {"value": "the team lead reads the same funnel for their team", "rb": {"dom": {"selector": "[data-testid=funnel-step]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the funnel twice returns the same six steps and five rates", "rb": {"table": "meetings", "column": "id"}}
  },
  {
   "area": "O-KPI",
@@ -3501,7 +3560,11 @@
   "code": "O-KPI-03.R2",
   "hook": "`[data-testid=mix-row]`",
   "call": "`drawKpi()`",
-  "readback": "result mix per seller equals `test_scalar('result_mix',{seller,range})`"
+  "readback": "result mix per seller equals `test_scalar('result_mix',{seller,range})`",
+  "secondRole": "H",
+  "boundary": {"value": "a seller's row shows the count of each result it recorded in the period", "rb": {"table": "attempts", "column": "outcome"}},
+  "second_role": {"value": "the head of sales reads the same mix", "rb": {"dom": {"selector": "[data-testid=mix-row]", "expect": "visible"}}},
+  "idempotence": {"value": "the mix does not double on a second read", "rb": {"table": "attempts", "column": "outcome"}}
  },
  {
   "area": "O-KPI",
@@ -3509,7 +3572,11 @@
   "code": "O-KPI-05.R1",
   "hook": "`[data-testid=admin-kpi-row]` as a team lead",
   "call": "`drawKpi()`",
-  "readback": "per-seller batches, distinct leads, answered, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})` for the team"
+  "readback": "per-seller batches, distinct leads, answered, follow-ups and meetings equal `test_scalar('kpi_seller',{seller,range})` for the team",
+  "secondRole": "H",
+  "boundary": {"value": "a team of one seller: the row equals the company screen's row for that seller on the same range", "rb": {"table": "batches", "column": "seller_id"}},
+  "second_role": {"value": "the head of sales reads the same seller row on the company screen", "rb": {"dom": {"selector": "[data-testid=admin-kpi-row]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the team screen twice returns the same figures", "rb": {"table": "batches", "column": "seller_id"}}
  },
  {
   "area": "O-KPI",
@@ -3517,7 +3584,11 @@
   "code": "O-KPI-05.R2",
   "hook": "`[data-testid=admin-kpi-pool]`, `[data-testid=admin-kpi-row] [data-col=open-batch-leads]` as a team lead",
   "call": "`drawKpi()`",
-  "readback": "pool size and each seller's open-batch count equal `test_scalar('tl_state',{team})`"
+  "readback": "pool size and each seller's open-batch count equal `test_scalar('tl_state',{team})`",
+  "secondRole": "O",
+  "boundary": {"value": "a seller with no open batch reads 0, not blank", "rb": {"table": "batches", "column": "status"}},
+  "second_role": {"value": "the owner reads the same pool count beside the rows", "rb": {"dom": {"selector": "[data-testid=admin-kpi-pool]", "expect": "visible"}}},
+  "idempotence": {"value": "reading twice leaves the pool count the same", "rb": {"table": "batches", "column": "status"}}
  },
  {
   "area": "O-KPI",
@@ -3525,7 +3596,11 @@
   "code": "O-KPI-05.R3",
   "hook": "`[data-testid=admin-kpi-row]` for an inactive seller",
   "call": "`drawKpi()`",
-  "readback": "the period's figures stay with the seller's state: `test_scalar('kpi_seller')` returns the row with its figures and `profiles.active` says the state"
+  "readback": "the period's figures stay with the seller's state: `test_scalar('kpi_seller')` returns the row with its figures and `profiles.active` says the state",
+  "secondRole": "H",
+  "boundary": {"value": "a seller deactivated mid-month still shows that month's numbers with the «موقوف» mark", "rb": {"table": "profiles", "column": "active"}},
+  "second_role": {"value": "the head of sales reads the same row with its state", "rb": {"table": "profiles", "column": "active"}},
+  "idempotence": {"value": "the figures do not change when the seller is deactivated again", "rb": {"table": "profiles", "column": "active"}}
  },
  {
   "area": "O-KPI",
@@ -3533,7 +3608,11 @@
   "code": "O-KPI-06.R1",
   "hook": "`[data-testid=kpi-target]`, `[data-testid=kpi-actual]`",
   "call": "`saveTarget()`, `drawKpi()`",
-  "readback": "`targets` row; actual and share met equal `test_scalar('target_actual',{seller,month})`"
+  "readback": "`targets` row; actual and share met equal `test_scalar('target_actual',{seller,month})`",
+  "secondRole": "H",
+  "boundary": {"value": "a target of 40 meetings against 32 actual shows 80%", "rb": {"table": "targets", "column": "target_value"}},
+  "second_role": {"value": "the head of sales reads the same target and actual", "rb": {"table": "targets", "column": "metric"}},
+  "idempotence": {"value": "saving the same monthly target twice leaves one targets row for that seller and month", "rb": {"table": "targets", "column": "period_month"}}
  },
  {
   "area": "O-KPI",
@@ -3541,7 +3620,11 @@
   "code": "O-KPI-06.R2",
   "hook": "`[data-testid=admin-compare]`",
   "call": "`drawKpi({compare})`",
-  "readback": "both sides equal the same definitions and range: `test_scalar('kpi_seller')` called once for each side"
+  "readback": "both sides equal the same definitions and range: `test_scalar('kpi_seller')` called once for each side",
+  "secondRole": "T",
+  "boundary": {"value": "two months side by side: the same figure reads the same in both columns", "rb": {"table": "batches", "column": "opened_at"}},
+  "second_role": {"value": "the team lead compares their team on the same definitions", "rb": {"dom": {"selector": "[data-testid=admin-compare]", "expect": "visible"}}},
+  "idempotence": {"value": "repeating the same comparison returns the same two sides", "rb": {"table": "batches", "column": "opened_at"}}
  },
  {
   "area": "O-AUDIT",
@@ -3561,7 +3644,11 @@
   "code": "O-AUDIT-01.R2",
   "hook": "`[data-testid=lead-audit]`",
   "call": "`drawLeadAudit(lead,{person,from,to})`",
-  "readback": "rows newest first; the filter by person and date returns `test_rows('lead_events',{...})`"
+  "readback": "rows newest first; the filter by person and date returns `test_rows('lead_events',{...})`",
+  "secondRole": "T",
+  "boundary": {"value": "a date filter whose from and to are the same day returns only that day's rows", "rb": {"table": "lead_events", "column": "at"}},
+  "second_role": {"value": "a team lead reads the trail of a lead in their team", "rb": {"dom": {"selector": "[data-testid=lead-audit]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the trail twice writes no new lead_events row", "rb": {"table": "lead_events", "column": "event_type"}}
  },
  {
   "area": "O-AUDIT",
@@ -3573,7 +3660,12 @@
   "rb": {
    "table": "audit_log",
    "column": "actor_id"
-  }
+  },
+  "secondRole": "H",
+  "boundary": {"value": "a manager change writes one row with from_value the old manager and to_value the new one", "rb": {"table": "audit_log", "column": "detail"}},
+  "refusal": {"value": "an admin call made by the head of sales is refused and writes no audit row", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales reads the same audit table", "rb": {"dom": {"selector": "[data-testid=admin-audit]", "expect": "visible"}}},
+  "idempotence": {"value": "repeating the same role change leaves one row, not two", "rb": {"table": "audit_log", "column": "entity_id"}}
  },
  {
   "area": "O-AUDIT",
@@ -3581,7 +3673,11 @@
   "code": "O-AUDIT-03.R1",
   "hook": "`[data-testid=admin-audit]`",
   "call": "`exportCsv()`",
-  "readback": "one log row with who, when and the filter set or range used"
+  "readback": "one log row with who, when and the filter set or range used",
+  "secondRole": "H",
+  "boundary": {"value": "an export with no filter still writes its row with the whole-scope filter summary and the full row count", "rb": {"table": "audit_log", "column": "detail"}},
+  "second_role": {"value": "the head of sales' export writes its own row, separate from the owner's", "rb": {"table": "audit_log", "column": "actor_id"}},
+  "idempotence": {"value": "exporting the same filter twice writes two rows, one per export, and changes no lead", "rb": {"table": "audit_log", "column": "action"}}
  },
  {
   "area": "O-AUDIT",
@@ -3601,7 +3697,11 @@
   "rb": {
    "table": "audit_log",
    "column": "actor_id"
-  }
+  },
+  "secondRole": "H",
+  "boundary": {"value": "the batch size changed from 10 to 8: one row holding from_value 10 and to_value 8", "rb": {"table": "audit_log", "column": "detail"}},
+  "second_role": {"value": "the head of sales reads the same settings log as the owner", "rb": {"dom": {"selector": "[data-testid=settings-log]", "expect": "visible"}}},
+  "idempotence": {"value": "saving the same setting value twice leaves one log row for that change", "rb": {"table": "audit_log", "column": "entity_id"}}
  },
  {
   "area": "O-OPS",
@@ -3621,7 +3721,12 @@
   "code": "O-OPS-01.R2",
   "hook": "`[data-testid=ops-restore-test]`",
   "call": "`test_scalar('restore_test')`",
-  "readback": "a quarterly restore record exists for the database, both buckets, the rules and the roles"
+  "readback": "a quarterly restore record exists for the database, both buckets, the rules and the roles",
+  "steps": [{"rail": "tools"}, {"click": "[data-tool=backup]"}],
+  "secondRole": "H",
+  "boundary": {"value": "one quarter: the quarter's test written down with its date, its duration, what was checked and the rows counted after the restore", "rb": {"table": "backup_jobs", "column": "total_rows"}},
+  "second_role": {"value": "the head of sales reads the same restore record", "rb": {"dom": {"selector": "[data-testid=ops-backup]", "expect": "visible"}}},
+  "idempotence": {"value": "a second run of the same quarter's test leaves one record for that quarter", "rb": {"table": "backup_jobs", "column": "kind"}}
  },
  {
   "area": "O-OPS",
@@ -3629,7 +3734,12 @@
   "code": "O-OPS-01.R3",
   "hook": "`[data-testid=ops-dump]`",
   "call": "`test_scalar('dump_age')`",
-  "readback": "a dump exists that is older than the plan's window, within a month"
+  "readback": "a dump exists that is older than the plan's window, within a month",
+  "steps": [{"rail": "tools"}, {"click": "[data-tool=backup]"}],
+  "secondRole": "H",
+  "boundary": {"value": "a dump older than the plan's window and within a month: the boundary the requirement names", "rb": {"table": "backup_jobs", "column": "created_at"}},
+  "second_role": {"value": "the head of sales reads the same dump record", "rb": {"dom": {"selector": "[data-testid=ops-backup]", "expect": "visible"}}},
+  "idempotence": {"value": "two dumps in the same month leave two rows, one per dump, and the older one stays", "rb": {"table": "backup_jobs", "column": "id"}}
  },
  {
   "area": "O-OPS",
@@ -3645,7 +3755,13 @@
   "code": "O-OPS-02.R1",
   "hook": "`[data-testid=admin-fault-row]`",
   "call": "`test_fail_next('crm_save_result')`",
-  "readback": "one fault row with what failed, for whom, when and severity; a wrong password writes no fault"
+  "readback": "one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
+  "steps": [{"rail": "tools"}, {"click": "[data-tool=admin]"}],
+  "secondRole": "H",
+  "boundary": {"value": "a refused pull and a refused close are faults; a wrong password is only a log line", "rb": {"table": "ops_faults", "column": "kind"}},
+  "refusal": {"value": "a wrong password writes no fault row", "rb": {"table": "ops_faults", "column": "kind"}},
+  "second_role": {"value": "the head of sales reads the same management view", "rb": {"dom": {"selector": "[data-testid=admin-fault-row]", "expect": "visible"}}},
+  "idempotence": {"value": "the same failed save retried writes one fault per failure, not a copy of the first", "rb": {"table": "ops_faults", "column": "id"}}
  },
  {
   "area": "O-OPS",
@@ -3653,7 +3769,12 @@
   "code": "O-OPS-02.R2",
   "hook": "`[data-testid=admin-fault-row]`",
   "call": "the same faults at three severities",
-  "readback": "a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only"
+  "readback": "a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
+  "steps": [{"rail": "tools"}, {"click": "[data-tool=admin]"}],
+  "secondRole": "H",
+  "boundary": {"value": "three severities: a work-stopping fault reaches the owner and the head of sales at once, a repeated error goes to the day summary, a single refusal is only logged", "rb": {"table": "ops_faults", "column": "severity"}},
+  "second_role": {"value": "the head of sales is one of the two who hear at once", "rb": {"table": "ops_faults", "column": "severity"}},
+  "idempotence": {"value": "the same fault repeated stays one row per occurrence and is summarised once in the day", "rb": {"table": "ops_faults", "column": "id"}}
  },
  {
   "area": "O-OPS",
@@ -3669,7 +3790,12 @@
   "code": "O-OPS-04.R1",
   "hook": "`[data-testid=admin-ops-retention]`",
   "call": "`test_advance_clock('37 months')` then the purge job",
-  "readback": "the lead, its attempts, meetings, details and audit rows are gone in one pass"
+  "readback": "the lead, its attempts, meetings, details and audit rows are gone in one pass",
+  "steps": [{"rail": "tools"}, {"click": "[data-tool=admin]"}],
+  "secondRole": "H",
+  "boundary": {"value": "a lead untouched for 36 months is purged with its attempts and meetings; a lead at 35 months is untouched", "rb": {"table": "leads", "column": "last_attempt_at"}},
+  "second_role": {"value": "the head of sales reads the retention setting and the purge outcome", "rb": {"table": "retention_policy", "column": "keep_months"}},
+  "idempotence": {"value": "a second purge pass over the same lead finds nothing and deletes nothing more", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-OPS",
@@ -3677,7 +3803,12 @@
   "code": "O-OPS-04.R2",
   "hook": "`[data-testid=export]` as a seller",
   "call": "`exportCsv()`",
-  "readback": "the file holds only the rows the role may see; the export log records the scope"
+  "readback": "the file holds only the rows the role may see; the export log records the scope",
+  "secondRole": "T",
+  "boundary": {"value": "a seller's export holds only their own leads, the narrowest scope the roles allow", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "a lead outside the role's scope is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "a team lead's export holds their team's rows only and the log names the scope", "rb": {"table": "audit_log", "column": "action"}},
+  "idempotence": {"value": "exporting the same filter twice writes two log rows and moves no lead", "rb": {"table": "audit_log", "column": "action"}}
  },
  {
   "area": "O-OPS",
@@ -3685,7 +3816,12 @@
   "code": "O-OPS-04.R3",
   "hook": "`[data-testid=data-delete]`",
   "call": "`deleteCustomer(lead)`",
-  "readback": "the record keeps its rows and loses the contact: `leads.phone_e164` is masked on the live lead"
+  "readback": "the record keeps its rows and loses the contact: `leads.phone_e164` is masked on the live lead",
+  "secondRole": "H",
+  "boundary": {"value": "the record keeps its rows and loses the contact: phone_e164 masked on the live lead", "rb": {"table": "leads", "column": "phone_e164"}},
+  "refusal": {"value": "re-importing the number after the deletion is refused: it is on the suppression list", "rb": {"table": "suppression", "column": "phone_e164"}},
+  "second_role": {"value": "the head of sales' deletion follows the same rule", "rb": {"table": "leads", "column": "full_name"}},
+  "idempotence": {"value": "deleting the same customer twice leaves one anonymised record and one suppression row", "rb": {"table": "suppression", "column": "phone_e164"}}
  },
  {
   "area": "O-PERF",
@@ -3701,7 +3837,11 @@
   "code": "O-PERF-01.R2",
   "hook": "`[data-testid=lead-row]`, `[data-testid=load-more]`",
   "call": "`test_seed('volume_25k_50sellers')`",
-  "readback": "every list pages; no fixed ceiling; the last page is reachable"
+  "readback": "every list pages; no fixed ceiling; the last page is reachable",
+  "secondRole": "T",
+  "boundary": {"value": "25,000 leads and 50 sellers: every list pages and the last page is reachable", "rb": {"table": "leads", "column": "id"}},
+  "second_role": {"value": "the team lead's lists page the same way", "rb": {"dom": {"selector": "[data-testid=load-more]", "expect": "visible"}}},
+  "idempotence": {"value": "loading the same last page twice shows the same rows", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-PERF",
@@ -3709,7 +3849,12 @@
   "code": "O-PERF-02.R1",
   "hook": "`#pull` twice at the same moment for two sellers",
   "call": "`test_seed('concurrent_pull')`",
-  "readback": "the lead has one owner; one of the two batches does not hold it"
+  "readback": "the lead has one owner; one of the two batches does not hold it",
+  "secondRole": "S",
+  "boundary": {"value": "a pool of one lead and two simultaneous pulls: one seller holds it and the other is refused", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "the losing pull is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "one batch holds the lead, never two, whichever seller loses the pull", "rb": {"table": "batch_leads", "column": "lead_id"}},
+  "idempotence": {"value": "the lead keeps one owner and one batch holds it, not two", "rb": {"table": "batch_leads", "column": "lead_id"}}
  },
  {
   "area": "O-PERF",
@@ -3717,7 +3862,12 @@
   "code": "O-PERF-03.R1",
   "hook": "`#save-<i>` after another user changed the lead",
   "call": "`crm_save_result`",
-  "readback": "the save is refused and the newer value stands in `lead_state`"
+  "readback": "the save is refused and the newer value stands in `lead_state`",
+  "secondRole": "S",
+  "boundary": {"value": "a lead changed by someone else one second earlier: the save is refused and the newer value stands", "rb": {"table": "lead_state", "column": "updated_at"}},
+  "refusal": {"value": "the stale save is refused with a message and the other user's value is kept", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the seller holding the stale panel is the one refused", "rb": {"table": "lead_state", "column": "updated_by"}},
+  "idempotence": {"value": "the retry with the newer value lands once and leaves one lead_state row", "rb": {"table": "lead_state", "column": "lead_id"}}
  },
  {
   "area": "O-PERF",
@@ -3725,7 +3875,12 @@
   "code": "O-PERF-04.R1",
   "hook": "`#save-<i>`",
   "call": "`crm_save_result` with `test_fail_next`, then offline",
-  "readback": "typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open"
+  "readback": "typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
+  "secondRole": "T",
+  "boundary": {"value": "a save on a dead connection keeps the panel and the typed note and writes nothing half-way", "rb": {"table": "lead_state", "column": "note"}},
+  "refusal": {"value": "a failed batch close leaves the batch open", "rb": {"table": "batches", "column": "closed_at"}},
+  "second_role": {"value": "a team lead's failed close leaves the batch open too", "rb": {"table": "batches", "column": "status"}},
+  "idempotence": {"value": "a retry after the failure lands the save once, not twice", "rb": {"table": "lead_state", "column": "updated_at"}}
  },
  {
   "area": "O-DATA",
@@ -3733,7 +3888,11 @@
   "code": "O-DATA-01.R1",
   "hook": "`#d-frows`, `[data-testid=admin-data-count]`",
   "call": "`dataQuery()`",
-  "readback": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name"
+  "readback": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name",
+  "secondRole": "H",
+  "boundary": {"value": "a date filter whose from and to are the same day counts only that day", "rb": {"table": "leads", "column": "entered_at"}},
+  "second_role": {"value": "the head of sales reads the same filtered count on the same dates", "rb": {"dom": {"selector": "[data-testid=admin-data-count]", "expect": "visible"}}},
+  "idempotence": {"value": "applying the same filter twice leaves the same count and returns to page one", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-DATA",
@@ -3741,7 +3900,11 @@
   "code": "O-DATA-01.R2",
   "hook": "`#d-frows` twice",
   "call": "`dataQuery()`",
-  "readback": "the result equals the intersection of the two filters, not the last one"
+  "readback": "the result equals the intersection of the two filters, not the last one",
+  "secondRole": "H",
+  "boundary": {"value": "two filters at once, seller plus DND: the result is their intersection, not the last one applied", "rb": {"table": "leads", "column": "is_dnc"}},
+  "second_role": {"value": "the head of sales reads the same intersection", "rb": {"dom": {"selector": "#d-frows", "expect": "visible"}}},
+  "idempotence": {"value": "applying the second filter twice does not drop the first", "rb": {"table": "leads", "column": "owner_id"}}
  },
  {
   "area": "O-DATA",
@@ -3749,7 +3912,11 @@
   "code": "O-DATA-02.R1",
   "hook": "`#d-saved`",
   "call": "`saveFilter()`, `applySnapshot()`",
-  "readback": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected."
+  "readback": "`saved_filters.payload` and the reapplied result set match exactly The screen applies its filters on change: there is no apply control and none is expected.",
+  "secondRole": "H",
+  "boundary": {"value": "a saved set holding every filter, reapplied, returns exactly the rows it was saved with", "rb": {"table": "saved_filters", "column": "payload"}},
+  "second_role": {"value": "a saved set belongs to its user: the head of sales' set does not appear in the owner's list", "rb": {"table": "saved_filters", "column": "user_id"}},
+  "idempotence": {"value": "saving the same filter set twice under one name leaves one saved_filters row", "rb": {"table": "saved_filters", "column": "name"}}
  },
  {
   "area": "O-DATA",
@@ -3757,7 +3924,11 @@
   "code": "O-DATA-02.R2",
   "hook": "`#d-clear`",
   "call": "`resetFilterValue()`",
-  "readback": "no filter set; the count equals the unfiltered total"
+  "readback": "no filter set; the count equals the unfiltered total",
+  "secondRole": "H",
+  "boundary": {"value": "clearing with every filter set returns the unfiltered total: the boundary is no filter at all", "rb": {"dom": {"selector": "[data-testid=admin-data-count]", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales' clear empties their own filter set, not the owner's", "rb": {"table": "saved_filters", "column": "user_id"}},
+  "idempotence": {"value": "pressing clear twice leaves the unfiltered table and changes nothing more", "rb": {"dom": {"selector": "[data-testid=admin-data-count]", "expect": "visible"}}}
  },
  {
   "area": "O-DATA",
@@ -3765,7 +3936,11 @@
   "code": "O-DATA-03.R1",
   "hook": "`[data-testid=sort]`, `#d-next`",
   "call": "`dataQuery({sort,page})`",
-  "readback": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page"
+  "readback": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page",
+  "secondRole": "H",
+  "boundary": {"value": "the last page: sorting by last call and paging to the final page keeps the order", "rb": {"table": "leads", "column": "last_attempt_at"}},
+  "second_role": {"value": "the head of sales pages the same order", "rb": {"dom": {"selector": "#d-next", "expect": "visible"}}},
+  "idempotence": {"value": "paging to the same page twice shows the same rows", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-DATA",
@@ -3773,7 +3948,9 @@
   "code": "O-DATA-03.R2",
   "hook": "`#d-cols`",
   "call": "`saveCols()`",
-  "readback": "`localStorage['cols:<uid>']` and the restored columns after reload"
+  "readback": "`localStorage['cols:<uid>']` and the restored columns after reload",
+  "secondRole": "H",
+  "second_role": {"value": "the column set is per user: the head of sales' reload keeps their own set, not the owner's", "rb": {"table": "profiles", "column": "id"}}
  },
  {
   "area": "O-DATA",
@@ -3781,7 +3958,11 @@
   "code": "O-DATA-04.R1",
   "hook": "`[data-testid=export]`",
   "call": "`exportCsv()`",
-  "readback": "file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row"
+  "readback": "file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
+  "secondRole": "H",
+  "boundary": {"value": "the header row: the file starts EF BB BF and its first line carries «العميل» and «التليفون»", "rb": {"table": "audit_log", "column": "action"}},
+  "second_role": {"value": "the head of sales' export writes its own row naming their scope", "rb": {"table": "audit_log", "column": "actor_id"}},
+  "idempotence": {"value": "exporting the same filter twice writes two audit rows and no lead", "rb": {"table": "audit_log", "column": "action"}}
  },
  {
   "area": "O-DATA",
@@ -3789,7 +3970,12 @@
   "code": "O-DATA-04.R2",
   "hook": "`[data-testid=export]` with a lead named `=cmd`",
   "call": "`csvCell()`",
-  "readback": "the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched"
+  "readback": "the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
+  "secondRole": "H",
+  "boundary": {"value": "a lead named =cmd is written with a leading quote; +201012345678 and 12345 stay plain numbers", "rb": {"table": "leads", "column": "full_name"}},
+  "refusal": {"value": "each of = + - @ and a leading tab is neutralised in the cell, so none of them can run as a formula", "rb": {"table": "leads", "column": "full_name"}},
+  "second_role": {"value": "the head of sales' export neutralises the same cells", "rb": {"table": "audit_log", "column": "action"}},
+  "idempotence": {"value": "exporting the same lead twice writes the same neutralised cell both times", "rb": {"table": "leads", "column": "full_name"}}
  },
  {
   "area": "O-DATA",
@@ -3797,7 +3983,11 @@
   "code": "O-DATA-04.R3",
   "hook": "`[data-testid=export]`",
   "call": "`exportCsv()`",
-  "readback": "the file's attempt counts equal the screen: `attempts.voided_at` null rows per lead"
+  "readback": "the file's attempt counts equal the screen: `attempts.voided_at` null rows per lead",
+  "secondRole": "H",
+  "boundary": {"value": "a lead whose only attempt is voided exports with 0 calls", "rb": {"table": "attempts", "column": "voided_at"}},
+  "second_role": {"value": "the head of sales' file counts the same standing attempts", "rb": {"table": "attempts", "column": "voided_at"}},
+  "idempotence": {"value": "exporting twice leaves the voided attempt out of both files", "rb": {"table": "attempts", "column": "voided_at"}}
  },
  {
   "area": "O-DATA",
@@ -3817,7 +4007,11 @@
   "code": "O-DATA-05.R1",
   "hook": "`[data-lblrow]`",
   "call": "`openLblPickerFor(lead)`",
-  "readback": "`lead_labels` row added; the row repaints"
+  "readback": "`lead_labels` row added; the row repaints",
+  "secondRole": "H",
+  "boundary": {"value": "the first label on a lead that carries none", "rb": {"table": "lead_labels", "column": "label_id"}},
+  "second_role": {"value": "the head of sales adds a label from the same data row", "rb": {"dom": {"selector": "[data-lblrow]", "expect": "visible"}}},
+  "idempotence": {"value": "adding the same label twice leaves one lead_labels row for that lead and label", "rb": {"table": "lead_labels", "column": "added_at"}}
  },
  {
   "area": "O-DATA",
@@ -3825,7 +4019,12 @@
   "code": "O-DATA-06.R1",
   "hook": "`[data-row]` as a team lead",
   "call": "`dataQuery()`",
-  "readback": "ids equal `test_scalar('team_leads_data',{team})` with the same filters, sort, paging and export"
+  "readback": "ids equal `test_scalar('team_leads_data',{team})` with the same filters, sort, paging and export",
+  "secondRole": "S",
+  "boundary": {"value": "a team of one seller: the table holds that seller's leads only", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "a seller filter naming someone outside the team is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "a seller never reads the team's table, only their own leads", "rb": {"table": "leads", "column": "owner_id"}},
+  "idempotence": {"value": "the same team filter applied twice returns the same count", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-IMPORT",
@@ -3837,7 +4036,11 @@
   "rb": {
    "table": "lists",
    "column": "name_ar"
-  }
+  },
+  "secondRole": "H",
+  "boundary": {"value": "a list with no price: price stays null and the list still saves with its name, vendor and kind", "rb": {"table": "lists", "column": "price"}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "[data-testid=imp-name]", "expect": "absent"}}},
+  "idempotence": {"value": "attaching the same label twice to one lead leaves one lead_labels row", "rb": {"table": "lead_labels", "column": "label_id"}}
  },
  {
   "area": "O-IMPORT",
@@ -3845,7 +4048,11 @@
   "code": "O-IMPORT-01.R2",
   "hook": "`#ci-lbl-add`",
   "call": "`createLabel()` inside the form",
-  "readback": "`labels` row created; the form stays open with the label selected"
+  "readback": "`labels` row created; the form stays open with the label selected",
+  "secondRole": "H",
+  "boundary": {"value": "a label created inside the form is ticked and applied to this import", "rb": {"table": "labels", "column": "name"}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "#ci-lbl-add", "expect": "absent"}}},
+  "idempotence": {"value": "creating the same label twice leaves one labels row", "rb": {"table": "labels", "column": "name"}}
  },
  {
   "area": "O-IMPORT",
@@ -3853,7 +4060,11 @@
   "code": "O-IMPORT-02.R1",
   "hook": "`[data-testid=imp-file]`, `[data-testid=imp-map]`",
   "call": "`readWorkbook()`",
-  "readback": "sheets offered; every column mapped to a field or Ignore; the imported row count"
+  "readback": "sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "secondRole": "H",
+  "boundary": {"value": "a three-column sheet: name, phone and project mapped, every other column Ignore", "rb": {"table": "lists", "column": "row_count"}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "[data-testid=imp-file]", "expect": "absent"}}},
+  "idempotence": {"value": "reading the same file twice offers the same sheets and maps the same columns", "rb": {"table": "lists", "column": "row_count"}}
  },
  {
   "area": "O-IMPORT",
@@ -3861,7 +4072,12 @@
   "code": "O-IMPORT-02.R2",
   "hook": "`[data-testid=imp-map]` with no phone",
   "call": "`importRows()`",
-  "readback": "refused; `leads` count unchanged"
+  "readback": "refused; `leads` count unchanged",
+  "secondRole": "H",
+  "boundary": {"value": "no phone column mapped: the boundary the refusal turns on", "rb": {"table": "lists", "column": "row_count"}},
+  "refusal": {"value": "an import with no phone column mapped is refused and nothing is written", "rb": {"dom": {"selector": "#toast", "expect": "text", "value": "ظبط عمود الموبايل الأول"}}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "[data-testid=imp-map]", "expect": "absent"}}},
+  "idempotence": {"value": "the refused import retried leaves the leads count unchanged", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-IMPORT",
@@ -3869,7 +4085,12 @@
   "code": "O-IMPORT-02.R3",
   "hook": "`[data-testid=imp-file]` with mixed phone forms",
   "call": "`normalizePhone()` per row",
-  "readback": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported"
+  "readback": "`leads.phone_e164` in +20 form or with its own country code; bad numbers counted and not imported",
+  "secondRole": "H",
+  "boundary": {"value": "01012345678, 00201012345678 and +201012345678 import as one lead in +20 form; +447700900123 keeps its own country code", "rb": {"table": "leads", "column": "phone_e164"}},
+  "refusal": {"value": "12345 fails the check and is refused and counted as a bad number, not imported", "rb": {"table": "leads", "column": "phone_e164"}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "[data-testid=imp-file]", "expect": "absent"}}},
+  "idempotence": {"value": "the three written forms of one number leave one lead, not three", "rb": {"table": "leads", "column": "phone_e164"}}
  },
  {
   "area": "O-IMPORT",
@@ -3877,7 +4098,11 @@
   "code": "O-IMPORT-03.R1",
   "hook": "`#ci-imp-text`",
   "call": "`importRows()` from pasted lines",
-  "readback": "same rules as the file path; `lists` and `leads` rows written"
+  "readback": "same rules as the file path; `lists` and `leads` rows written",
+  "secondRole": "H",
+  "boundary": {"value": "one pasted line with comma-separated fields becomes one lead with its mapped fields", "rb": {"table": "leads", "column": "id"}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "#ci-imp-text", "expect": "absent"}}},
+  "idempotence": {"value": "pasting the same line twice leaves one lead for that phone", "rb": {"table": "leads", "column": "phone_e164"}}
  },
  {
   "area": "O-IMPORT",
@@ -3885,7 +4110,12 @@
   "code": "O-IMPORT-03.R2",
   "hook": "`#ci-imp-text` with a known phone",
   "call": "`importRows()`",
-  "readback": "skipped and counted under the duplicate category; no second lead"
+  "readback": "skipped and counted under the duplicate category; no second lead",
+  "secondRole": "H",
+  "boundary": {"value": "a phone already in the database, written in another form, still matches after normalisation", "rb": {"table": "leads", "column": "phone_e164"}},
+  "refusal": {"value": "a phone on the suppression list is skipped and not imported", "rb": {"table": "suppression", "column": "phone_e164"}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "#ci-imp-text", "expect": "absent"}}},
+  "idempotence": {"value": "importing the same file twice adds no second lead for any phone", "rb": {"table": "leads", "column": "phone_e164"}}
  },
  {
   "area": "O-IMPORT",
@@ -3893,7 +4123,12 @@
   "code": "O-IMPORT-03.R5",
   "hook": "`#ci-imp-out`",
   "call": "`importRows()`",
-  "readback": "the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate"
+  "readback": "the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
+  "secondRole": "H",
+  "boundary": {"value": "a file whose rows are all good reports added = rows read with the other four at zero", "rb": {"table": "lists", "column": "row_count"}},
+  "refusal": {"value": "a row that is both a duplicate and a bad number is counted once, as duplicate, and writes no lead", "rb": {"table": "leads", "column": "phone_e164"}},
+  "second_role": {"value": "only the owner imports: the head of sales' rail has no import screen", "rb": {"dom": {"selector": "#ci-imp-out", "expect": "absent"}}},
+  "idempotence": {"value": "importing the same file twice reports the same five counts, every row now a duplicate", "rb": {"table": "lists", "column": "row_count"}}
  },
  {
   "area": "O-IMPORT",
@@ -3901,7 +4136,11 @@
   "code": "O-IMPORT-04.R1",
   "hook": "`#ci-ac-go`, `#ci-ac-seller`, `[data-implbl]`",
   "call": "`addClient()` as the owner",
-  "readback": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner"
+  "readback": "`leads.owner_id` is the chosen seller; `lead_labels` written; `leads.logged_by` is the owner",
+  "secondRole": "S",
+  "boundary": {"value": "a lead created with a seller and one label: owner_id is the chosen seller and logged_by the owner", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "only the owner imports: a seller's rail has no import screen", "rb": {"dom": {"selector": "#ci-ac-go", "expect": "absent"}}},
+  "idempotence": {"value": "saving the same lead twice leaves one leads row", "rb": {"table": "leads", "column": "phone_e164"}}
  },
  {
   "area": "O-IMPORT",
@@ -3909,7 +4148,11 @@
   "code": "O-IMPORT-05.R1",
   "hook": "`[data-testid=intake-perf]``, ``[data-testid=intake-perf-table]`",
   "call": "`test_scalar('list_report',{list})`",
-  "readback": "imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source"
+  "readback": "imported, called, answered, meetings, held and sales, with cost per sale, attributed to the lead's source",
+  "secondRole": "H",
+  "boundary": {"value": "a list with no sale yet: cost per sale has no divisor, the boundary the report has to hold", "rb": {"table": "lists", "column": "price"}},
+  "second_role": {"value": "the head of sales reads the same report", "rb": {"dom": {"selector": "[data-testid=intake-perf-table]", "expect": "visible"}}},
+  "idempotence": {"value": "a sale of a lead that changed sellers counts once, to its source", "rb": {"table": "sales", "column": "source_seller_id"}}
  },
  {
   "area": "O-IMPORT",
@@ -3917,7 +4160,11 @@
   "code": "O-IMPORT-05.R2",
   "hook": "`[data-testid=intake-perf]``, ``[data-testid=intake-perf-table]`",
   "call": "`test_scalar('list_rates',{list})`",
-  "readback": "the counts and the per-hundred figures equal `test_scalar('intake_perf',{list})`"
+  "readback": "the counts and the per-hundred figures equal `test_scalar('intake_perf',{list})`",
+  "secondRole": "H",
+  "boundary": {"value": "two lists of the same size: the one with more answers ranks higher, on answers and not on rows imported", "rb": {"table": "lists", "column": "row_count"}},
+  "second_role": {"value": "the head of sales reads the same rates", "rb": {"dom": {"selector": "[data-testid=intake-perf]", "expect": "visible"}}},
+  "idempotence": {"value": "the rates do not move on a second read of the same range", "rb": {"table": "lists", "column": "row_count"}}
  },
  {
   "area": "O-DIST",
@@ -3925,7 +4172,11 @@
   "code": "O-DIST-01.R1",
   "hook": "`[data-testid=dist-bucket]`",
   "call": "`drawDist()`",
-  "readback": "bucket counts equal `test_scalar('dist_buckets')`; select all and select some both work"
+  "readback": "bucket counts equal `test_scalar('dist_buckets')`; select all and select some both work",
+  "secondRole": "H",
+  "boundary": {"value": "a bucket holding one unassigned lead: «اختار الكل» ticks it and the selected count reads 1", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the head of sales reads the same buckets and counts", "rb": {"dom": {"selector": "[data-testid=dist-bucket]", "expect": "visible"}}},
+  "idempotence": {"value": "ticking the same bucket twice leaves the same selected count, not double", "rb": {"table": "leads", "column": "owner_id"}}
  },
  {
   "area": "O-DIST",
@@ -3933,7 +4184,11 @@
   "code": "O-DIST-02.R1",
   "hook": "`[data-testid=dist-assign]`, `[data-testid=dist-seller]`",
   "call": "`crm_route_leads`",
-  "readback": "`leads.owner_id` for every selected lead; `pull_count` +1 each"
+  "readback": "`leads.owner_id` for every selected lead; `pull_count` +1 each",
+  "secondRole": "H",
+  "boundary": {"value": "one selected lead: assigning it drops the unassigned count by exactly one", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the head of sales' assignment lands the same way", "rb": {"dom": {"selector": "[data-testid=dist-assign]", "expect": "visible"}}},
+  "idempotence": {"value": "assigning the same lead to the same seller twice leaves one owner, with a pull added each time", "rb": {"table": "leads", "column": "owner_id"}}
  },
  {
   "area": "O-DIST",
@@ -3941,7 +4196,11 @@
   "code": "O-DIST-02.R2",
   "hook": "`[data-testid=pool-return]`",
   "call": "`crm_return_to_pool`",
-  "readback": "owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept"
+  "readback": "owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
+  "secondRole": "H",
+  "boundary": {"value": "a returned lead keeps its meeting and its resale link while owner is null, status_code new and callback_at null", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the distribution screen is the owner's: the head of sales has no pool-return control", "rb": {"dom": {"selector": "[data-testid=pool-return]", "expect": "absent"}}},
+  "idempotence": {"value": "returning the same lead twice leaves owner null and status new, and closes its batch row once", "rb": {"table": "batch_leads", "column": "closed_at"}}
  },
  {
   "area": "O-DIST",
@@ -3973,7 +4232,12 @@
   "code": "O-DIST-04.R1",
   "hook": "`[data-testid=dist-assign]` as a team lead",
   "call": "`crm_route_leads`",
-  "readback": "only sellers in the team appear as targets; `test_force` on another team refused"
+  "readback": "only sellers in the team appear as targets; `test_force` on another team refused",
+  "secondRole": "O",
+  "boundary": {"value": "a team of one seller: that seller is the only target the screen lists", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "a request for another team's seller is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the owner distributes to any seller, the team lead only inside the team", "rb": {"table": "leads", "column": "owner_id"}},
+  "idempotence": {"value": "distributing the same leads to the same seller twice leaves one owner and one more pull each", "rb": {"table": "leads", "column": "pull_count"}}
  },
  {
   "area": "O-DIST",
@@ -3981,7 +4245,11 @@
   "code": "O-DIST-05.R1",
   "hook": "`[data-testid=intake-workload]`",
   "call": "`drawDist()`",
-  "readback": "owned leads, open batches and late follow-ups as three figures equal `test_scalar('seller_load',{seller})`"
+  "readback": "owned leads, open batches and late follow-ups as three figures equal `test_scalar('seller_load',{seller})`",
+  "secondRole": "T",
+  "boundary": {"value": "a seller with two open batches and 40 owned leads reads as two figures, never one number", "rb": {"table": "batches", "column": "status"}},
+  "second_role": {"value": "the team lead reads the same three figures for their team's sellers", "rb": {"dom": {"selector": "[data-testid=intake-workload]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the load twice returns the same three figures and writes nothing", "rb": {"table": "batches", "column": "id"}}
  },
  {
   "area": "O-DIST",
@@ -4014,7 +4282,12 @@
   "code": "O-DND-01.R2",
   "hook": "`[data-cilift]` as a seller",
   "call": "`liftBlock(phone)`",
-  "readback": "control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands"
+  "readback": "control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
+  "secondRole": "T",
+  "boundary": {"value": "a blocked phone: the block stands until a manager lifts it", "rb": {"table": "suppression", "column": "phone_e164"}},
+  "refusal": {"value": "a seller's forced lift of a block is refused and the suppression row stays", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the block stands after a team lead's attempt: only a manager lifts it", "rb": {"table": "suppression", "column": "blocked_by"}},
+  "idempotence": {"value": "the refused lift retried leaves one suppression row and no unblock", "rb": {"table": "suppression", "column": "blocked_by"}}
  },
  {
   "area": "O-FREE",
@@ -4060,7 +4333,13 @@
   "code": "O-FREE-04.R1",
   "hook": "`[data-testid=free-term]` changed after a sale",
   "call": "`saveFreelancer()`",
-  "readback": "the recorded sale keeps its term and amount; a later sale uses the new term"
+  "readback": "the recorded sale keeps its term and amount; a later sale uses the new term",
+  "steps": [{"rail": "leads"}, {"wait": 1200}, {"click": "[data-sub=freelancers]"}],
+  "secondRole": "H",
+  "boundary": {"value": "a freelancer changed from 2% to a fixed amount leaves an earlier sale's freelancer_term_value as it was", "rb": {"table": "sales", "column": "freelancer_term_value"}},
+  "refusal": {"value": "editing a recorded sale's freelancer or amount is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales' change follows the same rule", "rb": {"table": "sales", "column": "freelancer_commission"}},
+  "idempotence": {"value": "changing the term and changing it back leaves every recorded sale's amount as recorded", "rb": {"table": "sales", "column": "freelancer_commission"}}
  },
  {
   "area": "O-FREE",
@@ -4080,7 +4359,13 @@
   "code": "O-FREE-06.R1",
   "hook": "`[data-testid=free-save]`, then `[data-testid=login-user]` with that phone",
   "call": "`saveFreelancer()`; sign-in attempt",
-  "readback": "no `profiles` row and no auth user for a freelancer; sign-in refused"
+  "readback": "no `profiles` row and no auth user for a freelancer; sign-in refused",
+  "steps": [{"rail": "leads"}, {"wait": 1200}, {"click": "[data-sub=freelancers]"}],
+  "secondRole": "H",
+  "boundary": {"value": "a freelancer whose phone_e164 equals an existing account's phone: the boundary the refusal turns on", "rb": {"table": "freelancers", "column": "phone_e164"}},
+  "refusal": {"value": "adding a freelancer with the phone of an existing account is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales cannot record a user account as a freelancer either", "rb": {"table": "freelancers", "column": "phone_e164"}},
+  "idempotence": {"value": "the refused save leaves no freelancers row and no profiles row for that phone", "rb": {"table": "profiles", "column": "phone_e164"}}
  },
  {
   "area": "O-USERS",
@@ -4088,7 +4373,12 @@
   "code": "O-USERS-01.R1",
   "hook": "`[data-act=new]`, `[data-testid=user-role]`",
   "call": "`invokeAdmin('create')`",
-  "readback": "`profiles` row with a unique username, role and `active=true`; auth user created"
+  "readback": "`profiles` row with a unique username, role and `active=true`; auth user created",
+  "secondRole": "H",
+  "boundary": {"value": "a password of exactly 6 characters: the boundary the requirement names", "rb": {"table": "profiles", "column": "username"}},
+  "refusal": {"value": "a password of 5 characters is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-act=new]", "expect": "absent"}}},
+  "idempotence": {"value": "creating the same account twice leaves one profiles row", "rb": {"table": "profiles", "column": "username"}}
  },
  {
   "area": "O-USERS",
@@ -4096,7 +4386,12 @@
   "code": "O-USERS-01.R2",
   "hook": "`[data-act=new]` with a taken username",
   "call": "`invokeAdmin('create')`",
-  "readback": "refused; the message names the username; `profiles` count unchanged"
+  "readback": "refused; the message names the username; `profiles` count unchanged",
+  "secondRole": "H",
+  "boundary": {"value": "a username already in profiles: the boundary the refusal turns on", "rb": {"table": "profiles", "column": "username"}},
+  "refusal": {"value": "a duplicate username is refused and the message names it", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-act=new]", "expect": "absent"}}},
+  "idempotence": {"value": "the refused create leaves the profiles count unchanged", "rb": {"table": "profiles", "column": "id"}}
  },
  {
   "area": "O-USERS",
@@ -4116,7 +4411,12 @@
   "code": "O-USERS-02.R2",
   "hook": "`[data-testid=user-pass]`, `[data-testid=user-phone]`",
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
-  "readback": "sign-in with the new password; a phone already in use refused"
+  "readback": "sign-in with the new password; a phone already in use refused",
+  "secondRole": "H",
+  "boundary": {"value": "a phone already used by another profile: the boundary the refusal turns on", "rb": {"table": "profiles", "column": "phone_e164"}},
+  "refusal": {"value": "a taken phone is refused by name", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-testid=user-pass]", "expect": "absent"}}},
+  "idempotence": {"value": "setting the same password twice leaves one profiles row and the sign-in works once", "rb": {"table": "profiles", "column": "id"}}
  },
  {
   "area": "O-USERS",
@@ -4136,7 +4436,11 @@
   "code": "O-USERS-03.R2",
   "hook": "`[data-testid=user-del]`",
   "call": "`invokeAdmin('delete')`",
-  "readback": "that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged"
+  "readback": "that account's leads have `owner_id` null; `batches` and `roleplays` kept; `source_seller_id` unchanged",
+  "secondRole": "H",
+  "boundary": {"value": "every lead the account held is unowned and pullable, and its source_seller_id still reads as that account", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-testid=user-del]", "expect": "absent"}}},
+  "idempotence": {"value": "deleting the same account twice leaves one marked profile and no second pool return", "rb": {"table": "profiles", "column": "deleted_at"}}
  },
  {
   "area": "O-USERS",
@@ -4181,7 +4485,11 @@
   "code": "O-ATT-01.R2",
   "hook": "`[data-att-last=\"1\"]`",
   "call": "`drawAttendance()`",
-  "readback": "the last movement per seller equals `test_scalar('last_punch',{seller})`"
+  "readback": "the last movement per seller equals `test_scalar('last_punch',{seller})`",
+  "secondRole": "H",
+  "boundary": {"value": "a seller with exactly one punch in the period: that punch is their last movement", "rb": {"table": "attendance", "column": "check_in_at"}},
+  "second_role": {"value": "the head of sales reads the same last-movement list as the owner", "rb": {"dom": {"selector": "[data-att-last=\"1\"]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the list twice leaves one line per seller and writes no new audit row", "rb": {"table": "attendance", "column": "profile_id"}}
  },
  {
   "area": "O-ATT",
@@ -4193,7 +4501,12 @@
   "rb": {
    "table": "office_points",
    "column": "radius_m"
-  }
+  },
+  "secondRole": "H",
+  "boundary": {"value": "a point saved with radius_m 150 keeps that radius through the edit and through the pause", "rb": {"table": "office_points", "column": "radius_m"}},
+  "refusal": {"value": "a punch inside a paused point's radius is refused and writes no attendance row", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the office-points screen is the owner's: the head of sales' rail has no attendance screen and no office control", "rb": {"dom": {"selector": "[data-testid=office-save]", "expect": "absent"}}},
+  "idempotence": {"value": "pausing a point that is already paused leaves it paused, active 0, not deleted", "rb": {"table": "office_points", "column": "active"}}
  },
  {
   "area": "O-ATT",
@@ -4201,7 +4514,12 @@
   "code": "O-ATT-02.R2",
   "hook": "`#punch` from a far location",
   "call": "`crm_attendance_punch`",
-  "readback": "refused with the distance; no `attendance` row"
+  "readback": "refused with the distance; no `attendance` row",
+  "secondRole": "S",
+  "boundary": {"value": "a punch exactly 2 km from every active point: the boundary the accept names", "rb": {"table": "attendance", "column": "distance_m"}},
+  "refusal": {"value": "a punch outside every active radius is refused with the distance and the radius and writes no attendance row", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "a seller's punch 2 km from every active point writes no attendance row at that distance", "rb": {"table": "attendance", "column": "distance_m"}},
+  "idempotence": {"value": "a refused punch retried leaves no attendance row: one row per profile per work_day", "rb": {"table": "attendance", "column": "work_day"}}
  },
  {
   "area": "O-ATT",
@@ -4209,7 +4527,11 @@
   "code": "O-ATT-03.R1",
   "hook": "`#att-save`",
   "call": "`saveSettings()`",
-  "readback": "`settings.work_start` and `work_end`; a past punch keeps the lateness it was written with"
+  "readback": "`settings.work_start` and `work_end`; a past punch keeps the lateness it was written with",
+  "secondRole": "H",
+  "boundary": {"value": "work_start 10:00: the next 09:15 check-in has late_minutes 0", "rb": {"table": "settings", "column": "work_start"}},
+  "second_role": {"value": "the head of sales reads the same work_start the owner saved", "rb": {"table": "settings", "column": "work_start"}},
+  "idempotence": {"value": "saving the same 10:00 start twice leaves one settings row and no second change", "rb": {"table": "settings", "column": "updated_at"}}
  },
  {
   "area": "O-ATT",
@@ -5887,7 +6209,12 @@
   "call": "`campAutoRoute()`",
   "readback": "the mode the campaign card saved is the label's: `labels.dist_mode`",
   "from": "atomic-split",
-  "parent": "O-PIPE-05.R2"
+  "parent": "O-PIPE-05.R2",
+  "secondRole": "H",
+  "boundary": {"value": "round robin in priority order up to each seller's cap: the seller at their cap is skipped", "rb": {"table": "labels", "column": "dist_mode"}},
+  "refusal": {"value": "a lead is not routed to a seller at their load cap", "rb": {"table": "profiles", "column": "load_cap"}},
+  "second_role": {"value": "the head of sales sets the mode; the team lead does not", "rb": {"table": "labels", "column": "dist_mode"}},
+  "idempotence": {"value": "turning the same mode on twice leaves one mode on the label", "rb": {"table": "labels", "column": "auto"}}
  },
  {
   "area": "O-PIPE",
@@ -5897,7 +6224,12 @@
   "call": "`campAutoRoute()`",
   "readback": "the mode, the priority and the caps stay with the head of sales and the owner: `labels.dist_mode` is unchanged after a team lead tries",
   "from": "atomic-split",
-  "parent": "O-PIPE-05.R2"
+  "parent": "O-PIPE-05.R2",
+  "secondRole": "H",
+  "boundary": {"value": "a team lead sees no control that changes the mode, the priority or a cap", "rb": {"table": "labels", "column": "dist_mode"}},
+  "refusal": {"value": "a team lead's forced change of the mode is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales may change the mode the team lead may not", "rb": {"table": "labels", "column": "dist_mode"}},
+  "idempotence": {"value": "after a team lead tries twice the label's dist_mode is unchanged", "rb": {"table": "labels", "column": "dist_mode"}}
  },
  {
   "area": "O-PIPE",
@@ -5907,7 +6239,11 @@
   "call": "`saveFutureLead()`",
   "readback": "the team lead's list equals `test_scalar('team_leads',{team})`, limited to their scope",
   "from": "atomic-split",
-  "parent": "O-PIPE-06.R1"
+  "parent": "O-PIPE-06.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a team lead's list equals the head of sales' list limited to their scope", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the head of sales reads the whole list", "rb": {"dom": {"selector": "[data-testid=mp-future-edit]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the list twice returns the same ids", "rb": {"table": "leads", "column": "id"}}
  },
  {
   "area": "O-PIPE",
@@ -5923,7 +6259,12 @@
    "expect": "attr",
    "name": "data-code",
    "value": "refused"
-  }
+  },
+  "secondRole": "O",
+  "boundary": {"value": "the head of sales changes status, date and note, and the seller sees it", "rb": {"table": "lead_state", "column": "status_code"}},
+  "refusal": {"value": "a team lead's change of the status, the date or the note is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the owner edits as the head of sales does", "rb": {"table": "lead_state", "column": "callback_at"}},
+  "idempotence": {"value": "saving the same status twice leaves one lead_state row and one audit row for the change", "rb": {"table": "lead_state", "column": "lead_id"}}
  },
  {
   "area": "O-PIPE",
@@ -5967,7 +6308,12 @@
   "rb": {
    "table": "audit_log",
    "column": "from_value"
-  }
+  },
+  "secondRole": "S",
+  "boundary": {"value": "the last field the list names, the percentage split: a change from 60 to 70 leaves from_value 60 and to_value 70", "rb": {"table": "lead_events", "column": "from_value"}},
+  "refusal": {"value": "a change to a field the list does not name (the project) leaves no audit row", "rb": {"table": "lead_events", "column": "field"}},
+  "second_role": {"value": "a seller's own change to the result writes the row with their id and the manager reads it", "rb": {"table": "audit_log", "column": "actor_id"}},
+  "idempotence": {"value": "saving the same value twice leaves no second row for a field that did not change", "rb": {"table": "audit_log", "column": "entity_id"}}
  },
  {
   "area": "O-AUDIT",
@@ -5977,7 +6323,12 @@
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "readback": "the lead's rows go with it: `lead_events.lead_id` before the purge, and the refusal refused:has_sale when it has a sale",
   "from": "atomic-split",
-  "parent": "O-AUDIT-01.R1"
+  "parent": "O-AUDIT-01.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a lead at 35 months still holds its rows; at 36 months the purge takes them with it", "rb": {"table": "lead_events", "column": "lead_id"}},
+  "refusal": {"value": "the purge is refused while the lead has a sale: the sale row keeps the lead and its rows", "rb": {"table": "sales", "column": "lead_id"}},
+  "second_role": {"value": "the head of sales reads the same rows before the purge", "rb": {"dom": {"selector": "[data-testid=lead-audit]", "expect": "visible"}}},
+  "idempotence": {"value": "a second purge pass over the same lead finds nothing left and deletes nothing more", "rb": {"table": "lead_events", "column": "id"}}
  },
  {
   "area": "O-OPS",
@@ -5987,7 +6338,12 @@
   "call": "`test_scalar('backup_policy')`",
   "readback": "The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "from": "atomic-split",
-  "parent": "O-OPS-01.R1"
+  "parent": "O-OPS-01.R1",
+  "steps": [{"rail": "tools"}, {"click": "[data-tool=backup]"}],
+  "secondRole": "H",
+  "boundary": {"value": "the last 7 days: a daily backup listed for each of them", "rb": {"table": "backup_jobs", "column": "status"}},
+  "second_role": {"value": "the head of sales reads the same backup policy card", "rb": {"dom": {"selector": "[data-testid=ops-backup]", "expect": "visible"}}},
+  "idempotence": {"value": "a second read of the dashboard lists the same 7 days", "rb": {"table": "backup_jobs", "column": "created_at"}}
  },
  {
   "area": "O-OPS",
@@ -5997,7 +6353,10 @@
   "call": "`test_scalar('backup_policy')`",
   "readback": "The runbook names who restores and how long it takes.",
   "from": "atomic-split",
-  "parent": "O-OPS-01.R1"
+  "parent": "O-OPS-01.R1",
+  "steps": [{"rail": "tools"}, {"click": "[data-tool=backup]"}],
+  "secondRole": "H",
+  "second_role": {"value": "the head of sales reads the same runbook card", "rb": {"dom": {"selector": "[data-testid=ops-backup]", "expect": "visible"}}}
  },
  {
   "area": "O-DATA",
@@ -6007,7 +6366,11 @@
   "call": "`fetchAllDataRows()`",
   "readback": "A team lead's export holds their team's rows only.",
   "from": "atomic-split",
-  "parent": "O-DATA-04.R4"
+  "parent": "O-DATA-04.R4",
+  "secondRole": "T",
+  "boundary": {"value": "the team edge: a lead owned by a seller outside the team is not in the team lead's file", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the team lead's file holds their team only while the owner's holds every team", "rb": {"table": "audit_log", "column": "action"}},
+  "idempotence": {"value": "exporting the same filter twice writes two audit rows and moves no lead", "rb": {"table": "audit_log", "column": "action"}}
  },
  {
   "area": "O-DATA",
@@ -6017,7 +6380,11 @@
   "call": "`fetchAllDataRows()`",
   "readback": "A filtered export matches the count on screen.",
   "from": "atomic-split",
-  "parent": "O-DATA-04.R4"
+  "parent": "O-DATA-04.R4",
+  "secondRole": "H",
+  "boundary": {"value": "a filter matching fewer rows than one page exports all of them, not the page size", "rb": {"table": "leads", "column": "id"}},
+  "second_role": {"value": "the head of sales' filtered export matches their own count on screen", "rb": {"dom": {"selector": "[data-testid=export]", "expect": "visible"}}},
+  "idempotence": {"value": "two exports of the same filter record the same row count in the audit row", "rb": {"table": "audit_log", "column": "detail"}}
  },
  {
   "area": "O-DIST",
@@ -6027,7 +6394,11 @@
   "call": "`assign_lead` per selected lead",
   "readback": "A move reassigns the leads and adds one pull to each.",
   "from": "atomic-split",
-  "parent": "O-DIST-03.R1"
+  "parent": "O-DIST-03.R1",
+  "secondRole": "H",
+  "boundary": {"value": "moving one lead to another seller adds exactly one pull to it", "rb": {"table": "leads", "column": "pull_count"}},
+  "second_role": {"value": "the head of sales makes the same move in the same one operation", "rb": {"table": "leads", "column": "owner_id"}},
+  "idempotence": {"value": "moving the same lead back to the seller it came from leaves one owner and one more pull", "rb": {"table": "leads", "column": "owner_id"}}
  },
  {
   "area": "O-DIST",
@@ -6037,7 +6408,12 @@
   "call": "`assign_lead` per selected lead",
   "readback": "A team lead's move outside their team is refused.",
   "from": "atomic-split",
-  "parent": "O-DIST-03.R1"
+  "parent": "O-DIST-03.R1",
+  "secondRole": "H",
+  "boundary": {"value": "the team edge: a lead owned by a seller in another team", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "a team lead's move outside their team is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales moves anywhere in the company, the owner anywhere", "rb": {"table": "leads", "column": "owner_id"}},
+  "idempotence": {"value": "a refused move leaves the lead with its one owner and adds no pull", "rb": {"table": "leads", "column": "pull_count"}}
  },
  {
   "area": "O-DIST",
@@ -6047,7 +6423,11 @@
   "call": "`assign_lead`",
   "readback": "The move shows its count first and records the reason.",
   "from": "atomic-split",
-  "parent": "O-DIST-03.R2"
+  "parent": "O-DIST-03.R2",
+  "secondRole": "T",
+  "boundary": {"value": "a move of one lead shows its count as 1 before it runs", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the team lead sees the count for their own team's leads before the move", "rb": {"dom": {"selector": "[data-testid=dist-count]", "expect": "visible"}}},
+  "idempotence": {"value": "the same move run twice records its reason once per move and leaves one owner", "rb": {"table": "leads", "column": "owner_id"}}
  },
  {
   "area": "O-DIST",
@@ -6057,7 +6437,12 @@
   "call": "`assign_lead`",
   "readback": "No lead ends with two owners.",
   "from": "atomic-split",
-  "parent": "O-DIST-03.R2"
+  "parent": "O-DIST-03.R2",
+  "secondRole": "H",
+  "boundary": {"value": "a lead already held by the target seller: moving it again leaves one owner", "rb": {"table": "leads", "column": "owner_id"}},
+  "refusal": {"value": "a move that would leave one lead with two owners is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "no lead ends with two owners, whichever role moves it", "rb": {"table": "leads", "column": "owner_id"}},
+  "idempotence": {"value": "two moves of the same lead leave it with one owner, not two", "rb": {"table": "leads", "column": "owner_id"}}
  },
  {
   "area": "O-DIST",
@@ -6121,7 +6506,13 @@
   "rb": {
    "table": "freelancers",
    "column": "term"
-  }
+  },
+  "steps": [{"rail": "leads"}, {"wait": 1200}, {"click": "[data-sub=freelancers]"}],
+  "secondRole": "H",
+  "boundary": {"value": "one freelancer on a percentage and another on a fixed amount: term_kind holds each", "rb": {"table": "freelancers", "column": "term_kind"}},
+  "refusal": {"value": "a freelancer saved with two terms, or with none, is refused: the register holds one term", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales adds a freelancer to the same register", "rb": {"table": "freelancers", "column": "term_value"}},
+  "idempotence": {"value": "saving the same freelancer twice leaves one freelancers row", "rb": {"table": "freelancers", "column": "phone_e164"}}
  },
  {
   "area": "O-FREE",
@@ -6131,7 +6522,13 @@
   "call": "`saveFreelancer()`",
   "readback": "A team lead and a seller are refused, and each change leaves an audit row.",
   "from": "atomic-split",
-  "parent": "O-FREE-01.R1"
+  "parent": "O-FREE-01.R1",
+  "steps": [{"rail": "leads"}, {"wait": 1200}, {"click": "[data-sub=freelancers]"}],
+  "secondRole": "H",
+  "boundary": {"value": "the role edge the accept names: a team lead and a seller", "rb": {"table": "audit_log", "column": "actor_id"}},
+  "refusal": {"value": "a team lead's or a seller's save of a freelancer is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales may add and change one, as the owner does", "rb": {"table": "freelancers", "column": "id"}},
+  "idempotence": {"value": "each change leaves one audit row; the same change made twice leaves two rows, one per change", "rb": {"table": "audit_log", "column": "entity_id"}}
  },
  {
   "area": "O-FREE",
@@ -6141,7 +6538,12 @@
   "call": "`addClient()`",
   "readback": "A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "from": "atomic-split",
-  "parent": "O-FREE-02.R1"
+  "parent": "O-FREE-02.R1",
+  "secondRole": "S",
+  "boundary": {"value": "a lead added with a freelancer from the register: freelancer_id set from the register", "rb": {"table": "leads", "column": "freelancer_id"}},
+  "refusal": {"value": "a freelancer name not in the register cannot be typed in: refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "a seller picks the freelancer at intake and بيانات الليد shows it read-only", "rb": {"table": "leads", "column": "freelancer_id"}},
+  "idempotence": {"value": "the same lead added once carries one freelancer_id", "rb": {"table": "leads", "column": "freelancer_id"}}
  },
  {
   "area": "O-FREE",
@@ -6151,7 +6553,12 @@
   "call": "`addClient()`",
   "readback": "A seller picks an existing freelancer and is refused a new one.",
   "from": "atomic-split",
-  "parent": "O-FREE-02.R1"
+  "parent": "O-FREE-02.R1",
+  "secondRole": "O",
+  "boundary": {"value": "a seller picks an existing freelancer: freelancer_id set from the register", "rb": {"table": "leads", "column": "freelancer_id"}},
+  "refusal": {"value": "a seller's attempt to create a freelancer or change a term is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the owner creates the freelancer the seller then picks", "rb": {"table": "freelancers", "column": "term_value"}},
+  "idempotence": {"value": "a seller picking the same freelancer twice leaves one freelancer_id", "rb": {"table": "leads", "column": "freelancer_id"}}
  },
  {
   "area": "O-FREE",
@@ -6161,7 +6568,12 @@
   "call": "`addClient()`",
   "readback": "The freelancer cannot be altered once a sale is recorded.",
   "from": "atomic-split",
-  "parent": "O-FREE-02.R1"
+  "parent": "O-FREE-02.R1",
+  "secondRole": "O",
+  "boundary": {"value": "a lead with a recorded sale: the freelancer on it is the boundary where editing stops", "rb": {"table": "sales", "column": "lead_id"}},
+  "refusal": {"value": "changing the freelancer on a lead that has a sale is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the owner cannot change it either: the recorded sale locks the freelancer", "rb": {"table": "sales", "column": "freelancer_id"}},
+  "idempotence": {"value": "a refused edit leaves the sale's freelancer_id as recorded", "rb": {"table": "sales", "column": "freelancer_id"}}
  },
  {
   "area": "O-FREE",
@@ -6172,7 +6584,11 @@
   "readback": "`sales.freelancer_commission` computed from the recorded term in the same transaction; `seller_commission` and the split unchanged",
   "from": "atomic-split",
   "parent": "O-FREE-03.R1",
-  "repointed_from": "O-FREE-03.R1"
+  "repointed_from": "O-FREE-03.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a freelancer on 2%: freelancer_commission is 2% of the sale, recorded with freelancer_term_kind and freelancer_term_value", "rb": {"table": "sales", "column": "freelancer_commission"}},
+  "second_role": {"value": "the head of sales reads the same commission on the sale", "rb": {"table": "sales", "column": "freelancer_commission"}},
+  "idempotence": {"value": "one sale writes one freelancer_commission: recording the same sale twice leaves one sales row", "rb": {"table": "sales", "column": "lead_id"}}
  },
  {
   "area": "O-FREE",
@@ -6182,7 +6598,11 @@
   "call": "`createSale()`",
   "readback": "The seller's own share is the same as it would be without a freelancer.",
   "from": "atomic-split",
-  "parent": "O-FREE-03.R1"
+  "parent": "O-FREE-03.R1",
+  "secondRole": "H",
+  "boundary": {"value": "the closing seller's commission and the split are the same with and without a freelancer", "rb": {"table": "sales", "column": "commission_closing"}},
+  "second_role": {"value": "the head of sales reads the same split", "rb": {"table": "sales", "column": "split_pct_closing"}},
+  "idempotence": {"value": "the freelancer's amount is written once per sale, not added again on a re-read", "rb": {"table": "sales", "column": "freelancer_commission"}}
  },
  {
   "area": "O-FREE",
@@ -6192,7 +6612,11 @@
   "call": "`createSale()`",
   "readback": "The net left to the company is lower by exactly the freelancer's amount.",
   "from": "atomic-split",
-  "parent": "O-FREE-03.R1"
+  "parent": "O-FREE-03.R1",
+  "secondRole": "H",
+  "boundary": {"value": "the net left to the company is lower by exactly the freelancer_commission", "rb": {"table": "sales", "column": "freelancer_commission"}},
+  "second_role": {"value": "the head of sales reads the same figures", "rb": {"table": "sales", "column": "amount"}},
+  "idempotence": {"value": "the same sale's figures do not change on a second read", "rb": {"table": "sales", "column": "amount"}}
  },
  {
   "area": "O-FREE",
@@ -6202,7 +6626,12 @@
   "call": "`drawFreeStatement()`, `markPaid()`",
   "readback": "A freelancer with two closed sales and one payout marked shows the remaining balance.",
   "from": "atomic-split",
-  "parent": "O-FREE-05.R1"
+  "parent": "O-FREE-05.R1",
+  "steps": [{"rail": "leads"}, {"wait": 1200}, {"click": "[data-sub=freelancers]"}],
+  "secondRole": "H",
+  "boundary": {"value": "two closed sales and one payout marked paid: the remaining balance is the difference", "rb": {"table": "freelancer_payouts", "column": "amount"}},
+  "second_role": {"value": "the head of sales reads the same statement", "rb": {"dom": {"selector": "[data-testid=free-statement]", "expect": "visible"}}},
+  "idempotence": {"value": "reading the statement twice leaves the same balance", "rb": {"table": "freelancer_payouts", "column": "amount"}}
  },
  {
   "area": "O-FREE",
@@ -6212,7 +6641,13 @@
   "call": "`drawFreeStatement()`, `markPaid()`",
   "readback": "A payout marked paid records the owner and the time, and a team lead or a seller cannot open the screen.",
   "from": "atomic-split",
-  "parent": "O-FREE-05.R1"
+  "parent": "O-FREE-05.R1",
+  "steps": [{"rail": "leads"}, {"wait": 1200}, {"click": "[data-sub=freelancers]"}],
+  "secondRole": "H",
+  "boundary": {"value": "a payout marked paid: paid_by and paid_at are written on that row", "rb": {"table": "freelancer_payouts", "column": "paid_at"}},
+  "refusal": {"value": "a team lead or a seller cannot open the statement: refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the head of sales reads the statement and does not mark it", "rb": {"dom": {"selector": "[data-testid=free-statement]", "expect": "visible"}}},
+  "idempotence": {"value": "marking the same payout paid twice leaves one payout row with one paid_at", "rb": {"table": "freelancer_payouts", "column": "paid_at"}}
  },
  {
   "area": "O-USERS",
@@ -6222,7 +6657,11 @@
   "call": "`invokeAdmin('update')`",
   "readback": "A changed name, role and manager read back on the profile.",
   "from": "atomic-split",
-  "parent": "O-USERS-02.R1"
+  "parent": "O-USERS-02.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a changed name, role and manager read back on the profile", "rb": {"table": "profiles", "column": "role_code"}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-testid=user-save]", "expect": "absent"}}},
+  "idempotence": {"value": "saving the same name, role and manager twice leaves one profiles row", "rb": {"table": "profiles", "column": "id"}}
  },
  {
   "area": "O-USERS",
@@ -6232,7 +6671,11 @@
   "call": "`invokeAdmin('update')`",
   "readback": "Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
   "from": "atomic-split",
-  "parent": "O-USERS-02.R1"
+  "parent": "O-USERS-02.R1",
+  "secondRole": "H",
+  "boundary": {"value": "changing a phone writes one history row holding the old number, the caller and the time", "rb": {"table": "profile_phone_history", "column": "phone_e164"}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-testid=user-save]", "expect": "absent"}}},
+  "idempotence": {"value": "changing the phone twice leaves two history rows, one per change, and the profile carries the last", "rb": {"table": "profile_phone_history", "column": "replaced_at"}}
  },
  {
   "area": "O-USERS",
@@ -6242,7 +6685,12 @@
   "call": "`invokeAdmin('delete')`",
   "readback": "A deleted account cannot sign in, and a new user cannot take its username.",
   "from": "atomic-split",
-  "parent": "O-USERS-03.R1"
+  "parent": "O-USERS-03.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a non-owner account other than the caller's own: the boundary the delete is allowed at", "rb": {"table": "profiles", "column": "deleted_at"}},
+  "refusal": {"value": "deleting the owner account or the caller's own is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-testid=user-del]", "expect": "absent"}}},
+  "idempotence": {"value": "a deleted account cannot sign in again and its username stays held", "rb": {"table": "profiles", "column": "username"}}
  },
  {
   "area": "O-USERS",
@@ -6252,7 +6700,11 @@
   "call": "`invokeAdmin('delete')`",
   "readback": "Its attempts and meetings still read with its name, and its numbers still show in the reports for the periods it worked.",
   "from": "atomic-split",
-  "parent": "O-USERS-03.R1"
+  "parent": "O-USERS-03.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a deleted account's attempts and meetings stay as history under the marked account", "rb": {"table": "attempts", "column": "seller_id"}},
+  "second_role": {"value": "the head of sales reads the same history with the account's state", "rb": {"table": "profiles", "column": "active"}},
+  "idempotence": {"value": "a second read of the reports still shows the same periods' figures", "rb": {"table": "attempts", "column": "seller_id"}}
  },
  {
   "area": "O-USERS",
@@ -6262,7 +6714,11 @@
   "call": "drag then `saveManager()`",
   "readback": "every user sits under their manager: `profiles.team_lead_id` against the chart's own `data-org` nesting",
   "from": "atomic-split",
-  "parent": "O-USERS-04.R1"
+  "parent": "O-USERS-04.R1",
+  "secondRole": "H",
+  "boundary": {"value": "every user appears under their N+1 on the chart", "rb": {"table": "profiles", "column": "team_lead_id"}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-testid=org-node]", "expect": "absent"}}},
+  "idempotence": {"value": "reading the chart twice leaves the same nesting", "rb": {"table": "profiles", "column": "team_lead_id"}}
  },
  {
   "area": "O-USERS",
@@ -6272,7 +6728,11 @@
   "call": "drag then `saveManager()`",
   "readback": "after the drag and a reload, `profiles.team_lead_id` is the new manager",
   "from": "atomic-split",
-  "parent": "O-USERS-04.R1"
+  "parent": "O-USERS-04.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a dragged user appears under the new manager after a reload", "rb": {"table": "profiles", "column": "team_lead_id"}},
+  "second_role": {"value": "the users screen is the owner's: the head of sales' rail has none", "rb": {"dom": {"selector": "[data-testid=org-node]", "expect": "absent"}}},
+  "idempotence": {"value": "dragging the same user to the same manager twice leaves one team_lead_id", "rb": {"table": "profiles", "column": "team_lead_id"}}
  },
  {
   "area": "O-USERS",
@@ -6282,7 +6742,12 @@
   "call": "`pull_batch`",
   "readback": "An inactive seller pulls nothing.",
   "from": "atomic-split",
-  "parent": "O-USERS-05.R1"
+  "parent": "O-USERS-05.R1",
+  "secondRole": "O",
+  "boundary": {"value": "an inactive seller's pull: profiles.active false is the boundary the pull is refused at", "rb": {"table": "profiles", "column": "active"}},
+  "refusal": {"value": "an inactive seller's pull is refused", "rb": {"dom": {"selector": "#toast", "expect": "visible"}}},
+  "second_role": {"value": "the team lead still pulls: the inactive account is the one refused", "rb": {"dom": {"selector": "#pull", "expect": "visible"}}},
+  "idempotence": {"value": "the refused pull retried leaves no new batch and no lead assigned", "rb": {"table": "batches", "column": "id"}}
  },
  {
   "area": "O-USERS",
@@ -6292,7 +6757,11 @@
   "call": "`pull_batch`",
   "readback": "Their leads stay with them, and their late follow-ups appear in the exception list.",
   "from": "atomic-split",
-  "parent": "O-USERS-05.R1"
+  "parent": "O-USERS-05.R1",
+  "secondRole": "O",
+  "boundary": {"value": "their leads stay where they are: owner_id unchanged while the account is inactive", "rb": {"table": "leads", "column": "owner_id"}},
+  "second_role": {"value": "the owner redistributes them while the team lead only reads them", "rb": {"table": "leads", "column": "owner_id"}},
+  "idempotence": {"value": "re-reading the exceptions leaves the same flagged follow-ups", "rb": {"table": "leads", "column": "next_action_at"}}
  },
  {
   "area": "O-USERS",
@@ -6302,7 +6771,11 @@
   "call": "`pull_batch`",
   "readback": "Their past numbers still show.",
   "from": "atomic-split",
-  "parent": "O-USERS-05.R1"
+  "parent": "O-USERS-05.R1",
+  "secondRole": "O",
+  "boundary": {"value": "their past numbers still show, marked active or inactive beside the name", "rb": {"table": "profiles", "column": "active"}},
+  "second_role": {"value": "the owner reads the same rows with the state", "rb": {"table": "profiles", "column": "active"}},
+  "idempotence": {"value": "re-reading the report returns the same figures for that period", "rb": {"table": "attempts", "column": "seller_id"}}
  },
  {
   "area": "O-ATT",
@@ -6322,6 +6795,10 @@
   "call": "`drawAttendance({from,to})`",
   "readback": "the day's row does not change: `attendance.work_day` and `attendance.check_in_at`",
   "from": "atomic-split",
-  "parent": "O-ATT-01.R1"
+  "parent": "O-ATT-01.R1",
+  "secondRole": "H",
+  "boundary": {"value": "a 09:15 check-in with work_start still 09:00 keeps the late_minutes written with it when the start moves to 10:00", "rb": {"table": "attendance", "column": "late_minutes"}},
+  "second_role": {"value": "the head of sales reads the same stored day as the owner, unchanged by the later hours", "rb": {"dom": {"selector": "[data-testid=att-row]", "expect": "visible"}}},
+  "idempotence": {"value": "saving the work hours a second time leaves the past day's lateness and check-in as they were", "rb": {"table": "attendance", "column": "check_in_at"}}
  }
 ]

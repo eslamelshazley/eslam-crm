@@ -248,13 +248,12 @@
 
   /* the pool, on the same rule pull_batch and the app's overview use: unowned,
      not DND, not a QA test lead, and not inside a cooling window */
-  function poolRule(q) {
-    return q.is('owner_id', null)
-      .eq('is_dnc', false)
-      .not('full_name', 'ilike', 'QA %')
-      .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso());
-  }
-  function poolCount() { return countOf('leads', poolRule); }
+  /* D-POOL-02: the pool is the lead_pool view, the set pull_batch hands out, so the
+     screen and a pull read the same leads. The view carries every condition the rule
+     used to spell out here, and one it did not: suppression, open batches and future
+     meetings. */
+  function poolRule(q) { return q; }
+  function poolCount() { return countOf('lead_pool', poolRule); }
 
   /* the sellers this user may read: their team for a team lead, everyone else
      for the head of sales and the owner. A team lead reads himself too. */
@@ -426,7 +425,7 @@
   async function loadPoolAge() {
     var b3 = daysAgo(3), b7 = daysAgo(7), b14 = daysAgo(14), b30 = daysAgo(30);
     var q = function (from, to) {
-      return countOf('leads', function (x) {
+      return countOf('lead_pool', function (x) {
         poolRule(x);
         if (from) x = x.gte('entered_at', from);
         if (to) x = x.lt('entered_at', to);
@@ -435,13 +434,13 @@
     };
     var res = await Promise.all([
       q(b3, null), q(b7, b3), q(b14, b7), q(b30, b14), q(null, b30),
-      countOf('leads', function (x) {
-        return x.is('owner_id', null).eq('is_dnc', false).or('pull_count.is.null,pull_count.eq.0');
+      countOf('lead_pool', function (x) {
+        return x.or('pull_count.is.null,pull_count.eq.0');
       }),
-      countOf('leads', function (x) {
-        return x.is('owner_id', null).eq('is_dnc', false).or('attempt_count.is.null,attempt_count.eq.0');
+      countOf('lead_pool', function (x) {
+        return x.or('attempt_count.is.null,attempt_count.eq.0');
       }),
-      read('leads', 'id, full_name, phone_e164, project, entered_at, pull_count, attempt_count', function (x) {
+      read('lead_pool', 'id, full_name, phone_e164, project, entered_at, pull_count, attempt_count', function (x) {
         return poolRule(x).order('entered_at', { ascending: true });
       }, 10),
       poolAlertDays()

@@ -9131,9 +9131,9 @@ async function drawOverview(body) {
   /* 0636: الليد اللي في فترة تبريد مش في البول — العدّاد والباكِتس بيستبعدوه
      بنفس الشرط اللي pull_batch بيستبعده بيه (pool_clock_at) */
   const nowIso = new Date().toISOString();
-  const poolQ = await sb.from('leads').select('id', { count: 'exact', head: true })
-    .is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %')
-    .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso);
+  /* D-POOL-02: the pool figure is the lead_pool view - the exact set pull_batch hands
+     out - so the tile and a real pull cannot disagree. */
+  const poolQ = await sb.from('lead_pool').select('id', { count: 'exact', head: true });
   const pool = poolQ;
   const [attempts, qualRows, meetings, recentOld] = await Promise.all([
     sb.from('attempts').select('id', { count: 'exact', head: true }).is('voided_at', null).gte('attempted_at', week),

@@ -343,7 +343,11 @@ for (const row of hooks) {
       kind,
       hook: sels,
       call: row.call,
-      rb: skip ? (row.rb && row.rb.table ? row.rb : null) : ((kindRead && kindRead.rb) || rb),
+      /* the screen side rides with the read back whichever way it was derived: a row that names
+         rb.cmp must reach the runner, or the contract is implemented and inert */
+      rb: skip
+        ? (row.rb && row.rb.table ? row.rb : null)
+        : Object.assign({}, (kindRead && kindRead.rb) || rb || {}, (row.rb && row.rb.cmp) ? { cmp: row.rb.cmp } : {}),
       roles: ROLES.get(row.code) || [],
       skip,
       setup: row.setup || null,

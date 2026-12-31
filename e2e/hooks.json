@@ -6729,7 +6729,31 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "rb": {
+   "cmp": {
+    "sel": "[data-testid=admin-over-pool-count]",
+    "take": "number",
+    "field": "count"
+   }
+  },
+  "cmp_more": [
+   {
+    "sel": "[data-testid=admin-over-never-pulled]",
+    "take": "number",
+    "field": "never_pulled"
+   },
+   {
+    "sel": "[data-testid=admin-over-never-called]",
+    "take": "number",
+    "field": "never_called"
+   },
+   {
+    "sel": "[data-testid=admin-over-oldest]",
+    "take": "number",
+    "field": "oldest_days"
+   }
+  ]
  },
  {
   "area": "O-OVER",
@@ -7885,7 +7909,14 @@
    }
   },
   "secondRole": "H",
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "rb": {
+   "cmp": {
+    "sel": "[data-testid=data-count]",
+    "take": "number",
+    "field": "count"
+   }
+  }
  },
  {
   "area": "O-DATA",
@@ -7919,7 +7950,14 @@
   },
   "secondRole": "H",
   "readback_why": "a filtered count equal to another count; needs two filters applied and the two counts compared",
-  "read_strength": "none"
+  "read_strength": "none",
+  "rb": {
+   "cmp": {
+    "sel": "[data-testid=data-count]",
+    "take": "number",
+    "field": "count"
+   }
+  }
  },
  {
   "area": "O-DATA",
@@ -7986,7 +8024,14 @@
   },
   "secondRole": "H",
   "readback_why": "a count before and after «مسح الفلاتر»; the same two-count comparison",
-  "read_strength": "none"
+  "read_strength": "none",
+  "rb": {
+   "cmp": {
+    "sel": "[data-testid=data-count]",
+    "take": "number",
+    "field": "count"
+   }
+  }
  },
  {
   "area": "O-DATA",

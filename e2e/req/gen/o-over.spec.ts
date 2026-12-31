@@ -470,7 +470,12 @@ const ROWS = [
    "args": [
     "pool_age"
    ],
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
+   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates",
+   "cmp": {
+    "sel": "[data-testid=admin-over-pool-count]",
+    "take": "number",
+    "field": "count"
+   }
   },
   "roles": [
    "H",
@@ -494,7 +499,12 @@ const ROWS = [
   "call": "`drawOverview()`",
   "rb": {
    "table": "leads",
-   "column": "pool_entered_at"
+   "column": "pool_entered_at",
+   "cmp": {
+    "sel": "[data-testid=admin-over-pool-count]",
+    "take": "number",
+    "field": "count"
+   }
   },
   "roles": [
    "H",
@@ -543,7 +553,12 @@ const ROWS = [
    "args": [
     "pool_age"
    ],
-   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates"
+   "raw": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates",
+   "cmp": {
+    "sel": "[data-testid=admin-over-pool-count]",
+    "take": "number",
+    "field": "count"
+   }
   },
   "roles": [
    "H",
@@ -569,7 +584,12 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "pool_age"
-   ]
+   ],
+   "cmp": {
+    "sel": "[data-testid=admin-over-pool-count]",
+    "take": "number",
+    "field": "count"
+   }
   },
   "roles": [
    "H",
@@ -594,7 +614,12 @@ const ROWS = [
   "call": "`drawOverview()`",
   "rb": {
    "table": "leads",
-   "column": "pool_clock_at"
+   "column": "pool_clock_at",
+   "cmp": {
+    "sel": "[data-testid=admin-over-pool-count]",
+    "take": "number",
+    "field": "count"
+   }
   },
   "roles": [
    "H",

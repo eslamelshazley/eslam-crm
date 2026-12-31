@@ -895,6 +895,48 @@ document.addEventListener('click', (e) => {
 });
 const isLeadKey = (k) => LEAD_KEYS.indexOf(k) >= 0;
 
+/* O-OPS-04.R3 and O-AUDIT-01.R4: the two privacy actions on the lead panel. They are
+   different operations and each asks before it acts, in place, with the sentence that
+   says which one it is: one masks the customer on a live record and keeps it, the other
+   removes a record past its retention with everything that hangs off it. Both are the
+   owner's and the head of sales' - the same test the functions themselves make. */
+function refreshAfterPrivacy(leadId, gone) {
+  const modal = document.getElementById('lead-modal');
+  if (modal && !modal.hidden) {
+    if (gone) { modal.hidden = true; modal.innerHTML = ''; return; }
+    openLeadPanelForBoss(leadId);
+    return;
+  }
+  const ownerEl = $('owner');
+  if (ownerEl && !ownerEl.hidden) { if (isBossRole()) renderOwnerBody({ force: true }); return; }
+  try { loadSellerTab(sellerState.tab || 'batch'); } catch (_) { /* the next paint catches up */ }
+}
+document.addEventListener('click', (e) => {
+  const er = e.target && e.target.closest ? e.target.closest('[data-erase]') : null;
+  const pg = e.target && e.target.closest ? e.target.closest('[data-purge]') : null;
+  if (!er && !pg) return;
+  if (!isCompanyWide()) return toast(tr('err.not_yours'), true, 'err.not_yours');
+  const btn = er || pg;
+  const id = er ? er.dataset.erase : pg.dataset.purge;
+  if (!id) return;
+  const host = btn.closest('.pbox') || btn.closest('.ldetail') || btn.parentElement;
+  if (er) {
+    inlineConfirm(host, tr('هيتشال اسم العميل ورقمه نهائي ويتحط مكانهم علامة حذف، والليد بيفضل عشان الأرقام ما تتغيرش. الرقم هيتحظر فلو اترفع تاني مش هيدخل. مفيش رجوع.'), tr('امسح بيانات العميل'), async () => {
+      const { error } = await sb.rpc('crm_anonymize_lead', { p_lead_id: id });
+      if (error) return toast(error.message, true);
+      toast(tr('بيانات العميل اتمسحت'));
+      refreshAfterPrivacy(id, false);
+    });
+    return;
+  }
+  inlineConfirm(host, tr('هيتشال الليد ده نهائي مع محاولاته وميتنجزه وسجل التغييرات بتاعه، ومش بيرجع. بيتم بس لو الليد عدّى مدة الاحتفاظ.'), tr('امسح الليد نهائي'), async () => {
+    const { error } = await sb.rpc('crm_purge_lead', { p_lead_id: id });
+    if (error) return toast(error.message, true);
+    toast(tr('الليد اتمسح نهائي'));
+    refreshAfterPrivacy(id, true);
+  });
+});
+
 const ICONS = {
   eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
   bars: '<svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>',
@@ -2327,6 +2369,14 @@ function drawList(hostEl, opts) {
           ${histRows ? `<ul class="plain">${histRows}</ul>` : '<p class="muted">مفيش مكالمات مسجلة</p>'}
         </div>
       </fieldset>
+
+      ${isCompanyWide() ? `<fieldset class="pbox" data-testid="box" id="pbox-privacy-${i}" data-box="privacy">
+        <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('بيانات العميل — إجراءين مختلفين'))}</legend>
+        <p class="muted">${esc(tr('حذف بيانات العميل بيمسح الاسم والرقم ويحط مكانهم علامة حذف، والليد نفسه بيفضل — المحاولات والميتنجز والسجل بتفضل تحته، والأرقام في التقارير ما بتتغيرش، والرقم بيتحظر.'))}</p>
+        <div class="actions"><button class="danger small" type="button" data-erase="${esc(l.id)}" data-testid="data-delete">${esc(tr('حذف بيانات العميل'))}</button></div>
+        <p class="muted">${esc(tr('حذف الليد نهائي بيمسح الليد نفسه مع محاولاته وميتنجزه وسجل التغييرات بتاعه، ومش بيرجع. بيتم بس لليد عدّى مدة الاحتفاظ.'))}</p>
+        <div class="actions"><button class="danger small" type="button" data-purge="${esc(l.id)}" data-testid="lead-purge">${esc(tr('حذف الليد نهائي'))}</button></div>
+      </fieldset>` : ''}
 
     </div>`;
   }).join('');
@@ -5838,10 +5888,16 @@ async function drawLeadsAdminCampaign(body) {
   const stName = (c) => ((statuses.find((x) => x.code === c) || {}).name_ar || 'جديد');
 
   let lbls = [];
-  const q1 = await sb.from('labels').select('id, name, kind, auto').eq('kind', 'campaign').order('name');
+  /* O-PIPE-05.R6: the campaign's own routing mode lives on its label (labels.dist_mode,
+     dist_seller_id, auto), which is what crm_route_by_label reads. Read it with the
+     campaign, and fall back a column at a time so an older database still paints. */
+  const q1 = await sb.from('labels').select('id, name, kind, auto, dist_mode, dist_seller_id').eq('kind', 'campaign').order('name');
   if (q1.error) {
-    const q2 = await sb.from('labels').select('id, name, kind').eq('kind', 'campaign').order('name');
-    lbls = q2.data || [];
+    const q2 = await sb.from('labels').select('id, name, kind, auto').eq('kind', 'campaign').order('name');
+    if (q2.error) {
+      const q3 = await sb.from('labels').select('id, name, kind').eq('kind', 'campaign').order('name');
+      lbls = q3.data || [];
+    } else lbls = q2.data || [];
   } else lbls = q1.data || [];
   const nameOfLabel = new Map(lbls.map((x) => [x.id, x.name]));
   const campIds = lbls.map((x) => x.id);
@@ -5873,6 +5929,13 @@ async function drawLeadsAdminCampaign(body) {
 
   const sellerOpts = people.map((p) => `<option value="${p.id}">${esc(p.full_name || p.username || '')}</option>`).join('');
   const labelOpts = lbls.map((l) => `<option value="${l.id}"${chosenLabel === l.id ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
+  /* O-PIPE-05.R6 / R7: the selected campaign's mode, read the same way the label
+     distribution popup reads it (labelDistMode), and the control that changes it is
+     the head of sales' and the owner's only. A team lead distributes by hand below
+     and gets no control at all; a forced write is refused by trg_labels_split (0152). */
+  const curCamp = lbls.find((l) => l.id === chosenLabel) || null;
+  const campMode = curCamp ? labelDistMode({ auto: curCamp.auto }, curCamp) : 'none';
+  const campModeSeller = (curCamp && curCamp.dist_seller_id) || '';
 
   const rowsHtml = shown.map((l) => `<tr data-lead="${esc(l.id)}" data-testid="mp-lead-row">
       <td class="dbox"><input type="checkbox" data-camp-lead="${l.id}" ${campState.sel.has(l.id) ? 'checked' : ''}></td>
@@ -5903,6 +5966,24 @@ async function drawLeadsAdminCampaign(body) {
         <select id="camp-seller"><option value="">اختار سيلز…</option>${sellerOpts}</select>
       </div>
     </div>
+    ${isCompanyWide() ? `<div class="row" id="camp-mode-row">
+      <div>
+        <label for="camp-mode">توزيع أوتوماتيك</label>
+        <select id="camp-mode" data-testid="camp-mode" data-f="route-mode">
+          <option value="none"${campMode === 'none' ? ' selected' : ''}>مفيش — الليد يفضل في البول</option>
+          <option value="seller"${campMode === 'seller' ? ' selected' : ''}>سيلز معين — ينزل عليه على طول</option>
+          <option value="route"${campMode === 'route' ? ' selected' : ''}>روت بالترتيب — حسب الأولويات والسقوف</option>
+          <option value="share"${campMode === 'share' ? ' selected' : ''}>نسب % — يتقسم بين السيلز بالنسبة</option>
+        </select>
+      </div>
+      <div id="camp-mode-seller-wrap"${campMode === 'seller' ? '' : ' hidden'}>
+        <label for="camp-mode-seller">السيلز</label>
+        <select id="camp-mode-seller"><option value="">اختار سيلز…</option>
+          ${people.map((p) => `<option value="${p.id}"${campModeSeller === p.id ? ' selected' : ''}>${esc(p.full_name || p.username || '')}</option>`).join('')}
+        </select>
+      </div>
+      <div><button class="primary small" type="button" id="camp-mode-save" data-act="camp-mode">حفظ الوضع</button></div>
+    </div>` : ''}
     <div class="actions">
       <button class="primary small" type="button" id="camp-route-sel" data-act="distribute">وزّع المختار</button>
       <button class="ghost small" type="button" id="camp-route-all" data-act="distribute"${unassigned ? '' : ' disabled'}>وزّع الكل غير الموزع</button>
@@ -5963,6 +6044,41 @@ async function drawLeadsAdminCampaign(body) {
     if (!lid) return toast('اختار الكامبين الأول', true);
     openLabelDist(lid, () => renderOwnerBody());
   });
+  /* O-PIPE-05.R6: the campaign's mode, written where crm_route_by_label reads it. The
+     screen hides the control from a team lead and this handler refuses the click anyway,
+     the same way the label popup does; the database refuses it a third time (0152). */
+  const campModeSel = $('camp-mode');
+  if (campModeSel) {
+    campModeSel.addEventListener('change', () => {
+      const w = $('camp-mode-seller-wrap');
+      if (w) w.hidden = campModeSel.value !== 'seller';
+    });
+    const modeSave = $('camp-mode-save');
+    if (modeSave) modeSave.addEventListener('click', async () => {
+      const lid = ($('camp-label') || {}).value || '';
+      if (!lid) return toast('اختار الكامبين الأول', true);
+      if (!isCompanyWide()) return toast(tr('err.split_not_yours'), true, 'err.split_not_yours');
+      const m = campModeSel.value;
+      const sid = m === 'seller' ? ((($('camp-mode-seller') || {}).value) || '') : '';
+      if (m === 'seller' && !sid) return toast('اختار سيلز', true);
+      if (m === 'share') {
+        const { data: rs } = await sb.from('routing').select('share_pct').eq('label_id', lid);
+        const total = (rs || []).reduce((a, r) => a + (Number(r.share_pct) || 0), 0);
+        if (total !== 100) return toast('النسب لازم تكون 100% — ظبطها من «توزيع الليبل»', true);
+      }
+      modeSave.disabled = true;
+      const { error } = await sb.from('labels')
+        .update({ dist_mode: m, dist_seller_id: m === 'seller' ? sid : null, auto: m === 'route' })
+        .eq('id', lid);
+      modeSave.disabled = false;
+      if (error) {
+        if (/split_not_yours|refused/i.test(error.message || '')) return toast(tr('err.split_not_yours'), true, 'err.split_not_yours');
+        return toast(/column|PGRST204/i.test(error.message || '') ? 'محتاج تشغيل ملف توزيع الليبل الأول' : error.message, true);
+      }
+      toast(m === 'none' ? 'التوزيع الأوتوماتيك اتوقف على الكامبين ده' : 'اتحفظ وضع توزيع الكامبين');
+      renderOwnerBody();
+    });
+  }
   const repBtn = $('camp-report');
   if (repBtn) repBtn.addEventListener('click', async () => {
     const lid = $('camp-label') ? $('camp-label').value : '';
@@ -6567,7 +6683,7 @@ function resaleUnitCard(u, ints, i, ctx) {
   const ownerLine = canSeeOwner
     ? `<div class="lt-meta rl-owner">
         <span class="tag ok">صاحب الوحدة: ${esc((ownerInfo && ownerInfo.owner_name) || '—')}</span>
-        ${ownerInfo && ownerInfo.owner_phone ? `<a class="tag" href="tel:${esc(ownerInfo.owner_phone)}">${esc(ownerInfo.owner_phone)}</a>` : ''}
+        ${ownerInfo && ownerInfo.owner_phone ? `<a class="tag" href="tel:${esc(ownerInfo.owner_phone)}" data-testid="req-number">${esc(ownerInfo.owner_phone)}</a>` : ''}
         ${ownerInfo && ownerInfo.owner_note ? `<span class="tag">${esc(ownerInfo.owner_note)}</span>` : ''}
       </div>`
     : (myReq && myReq.status === 'pending')
@@ -7790,6 +7906,18 @@ async function drawKmap() {
     zoomControl: true,
   });
   svState.map = map;
+  /* S-KNOW-01.R2: the centre is Leaflet state, not DOM, so a case could not read it.
+     It is written onto the element the map lives in and kept current on every move:
+     pressing a pin calls setView, which fires move, so data-lat/data-lng follow it. */
+  const writeCentre = () => {
+    try {
+      const c = map.getCenter();
+      el.setAttribute('data-lat', String(c.lat));
+      el.setAttribute('data-lng', String(c.lng));
+    } catch (_) { /* the map was torn down between paints */ }
+  };
+  map.on('move zoomend', writeCentre);
+  writeCentre();
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; OpenStreetMap',

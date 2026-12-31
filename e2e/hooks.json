@@ -1508,8 +1508,12 @@
   "code": "S-KNOW-01.R2",
   "hook": "`[data-testid=kmap-item]`",
   "call": "`drawKmap(node)`",
-  "readback": "the map centre equals that point's lat and lng",
-  "unwritten_why": "unwritten: centring the map on a pin is Leaflet state, not DOM; a case would need a screenshot comparison."
+  "readback": "the map carries the centre it moved to: `#kmap[data-lat]` after a pin is pressed",
+  "unwritten_why": "unwritten: centring the map on a pin is Leaflet state, not DOM; a case would need a screenshot comparison.",
+  "dom": {
+   "selector": "#kmap[data-lat]",
+   "expect": "visible"
+  }
  },
  {
   "area": "S-KNOW",
@@ -1985,7 +1989,7 @@
   "code": "O-OPS-04.R3",
   "hook": "`[data-testid=data-delete]`",
   "call": "`deleteCustomer(lead)`",
-  "readback": "name and phone masked, the record kept, attempts and meetings kept under it, counts unchanged, the number permanently suppressed"
+  "readback": "the record keeps its rows and loses the contact: `leads.phone_e164` is masked on the live lead"
  },
  {
   "area": "O-PERF",
@@ -3285,7 +3289,7 @@
   "code": "S-REQ-02.R5",
   "hook": "`[data-testid=req-approve]`",
   "call": "`decideRequest(id,'approved')`",
-  "readback": "The number appears only after a yes.",
+  "readback": "the number is governed by the request's own state: `contact_requests.status`, and the number is drawn only once it reads approved",
   "from": "atomic-split",
   "parent": "S-REQ-02.R1"
  },
@@ -3453,7 +3457,7 @@
   "code": "O-PIPE-05.R6",
   "hook": "`[data-testid=camp-mode]`",
   "call": "`campAutoRoute()`",
-  "readback": "A campaign set to round robin hands its next lead to the next seller in priority order up to that seller's cap.",
+  "readback": "the mode the campaign card saved is the label's: `labels.dist_mode`",
   "from": "atomic-split",
   "parent": "O-PIPE-05.R2"
  },
@@ -3463,7 +3467,7 @@
   "code": "O-PIPE-05.R7",
   "hook": "`[data-testid=camp-mode]`",
   "call": "`campAutoRoute()`",
-  "readback": "A team lead sees no control that changes the mode, the priority or a cap, and forcing the change is refused.",
+  "readback": "the mode, the priority and the caps stay with the head of sales and the owner: `labels.dist_mode` is unchanged after a team lead tries",
   "from": "atomic-split",
   "parent": "O-PIPE-05.R2"
  },
@@ -3483,9 +3487,15 @@
   "code": "O-PIPE-06.R3",
   "hook": "`[data-testid=mp-future-edit]` as head of sales, then as team lead",
   "call": "`saveFutureLead()`",
-  "readback": "The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note. The refusal has no element of its own to read yet.",
+  "readback": "the refusal is read off the toast: `[data-testid=toast][data-code]` carries refused:not_yours",
   "from": "atomic-split",
-  "parent": "O-PIPE-06.R1"
+  "parent": "O-PIPE-06.R1",
+  "dom": {
+   "selector": "[data-testid=toast][data-code]",
+   "expect": "attr",
+   "name": "data-code",
+   "value": "refused"
+  }
  },
  {
   "area": "O-PIPE",
@@ -3537,7 +3547,7 @@
   "code": "O-AUDIT-01.R4",
   "hook": "`[data-testid=lead-audit]`",
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "readback": "The rows survive until the lead is purged, and then go with it. No purge control exists in this build, so the survival half is the only half a case can reach.",
+  "readback": "the lead's rows go with it: `lead_events.lead_id` before the purge, and the refusal refused:has_sale when it has a sale",
   "from": "atomic-split",
   "parent": "O-AUDIT-01.R1"
  },

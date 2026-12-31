@@ -643,14 +643,18 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "lead_id",
+   "raw": "the lead's rows go with it: `lead_events.lead_id` before the purge, and the refusal refused:has_sale when it has a sale"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it. No purge control exists in this build, so the survival half is the only half a case can reach.",
+  "skip": null,
   "setup": null
  },
  {
@@ -694,14 +698,18 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "lead_id",
+   "raw": "the lead's rows go with it: `lead_events.lead_id` before the purge, and the refusal refused:has_sale when it has a sale"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The rows survive until the lead is purged, and then go with it. No purge control exists in this build, so the survival half is the only half a case can reach.",
+  "skip": null,
   "setup": null
  },
  {

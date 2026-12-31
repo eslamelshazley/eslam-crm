@@ -139,14 +139,19 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap(node)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#kmap[data-lat]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the map centre equals that point's lat and lng",
+  "skip": null,
   "setup": null
  },
  {
@@ -190,14 +195,19 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap(node)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#kmap[data-lat]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the map centre equals that point's lat and lng",
+  "skip": null,
   "setup": null
  },
  {

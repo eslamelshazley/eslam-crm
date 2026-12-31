@@ -739,12 +739,16 @@ const ROWS = [
    "[data-testid=data-delete]"
   ],
   "call": "`deleteCustomer(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164",
+   "raw": "the record keeps its rows and loses the contact: `leads.phone_e164` is masked on the live lead"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=data-delete]",
+  "skip": null,
   "setup": null
  },
  {
@@ -759,7 +763,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=data-delete]",
+  "skip": "the hook names no boundary value for O-OPS-04.R3",
   "setup": null
  },
  {
@@ -774,7 +778,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=data-delete]",
+  "skip": "the hook names no refusal path for O-OPS-04.R3",
   "setup": null
  },
  {
@@ -784,12 +788,16 @@ const ROWS = [
    "[data-testid=data-delete]"
   ],
   "call": "`deleteCustomer(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164",
+   "raw": "the record keeps its rows and loses the contact: `leads.phone_e164` is masked on the live lead"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=data-delete]",
+  "skip": null,
   "setup": null
  },
  {
@@ -804,7 +812,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=data-delete]",
+  "skip": "the hook names no second role for O-OPS-04.R3",
   "setup": null
  },
  {
@@ -819,7 +827,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=data-delete]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R3",
   "setup": null
  },
  {

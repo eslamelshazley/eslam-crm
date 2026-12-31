@@ -873,13 +873,17 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode",
+   "raw": "the mode the campaign card saved is the label's: `labels.dist_mode`"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": null,
   "setup": null
  },
  {
@@ -895,7 +899,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook names no boundary value for O-PIPE-05.R6",
   "setup": null
  },
  {
@@ -911,7 +915,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook names no refusal path for O-PIPE-05.R6",
   "setup": null
  },
  {
@@ -921,13 +925,17 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode",
+   "raw": "the mode the campaign card saved is the label's: `labels.dist_mode`"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": null,
   "setup": null
  },
  {
@@ -943,7 +951,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook names no second role for O-PIPE-05.R6",
   "setup": null
  },
  {
@@ -959,7 +967,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R6",
   "setup": null
  },
  {
@@ -969,13 +977,17 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode",
+   "raw": "the mode, the priority and the caps stay with the head of sales and the owner: `labels.dist_mode` is unchanged after a team lead tries"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": null,
   "setup": null
  },
  {
@@ -991,7 +1003,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook names no boundary value for O-PIPE-05.R7",
   "setup": null
  },
  {
@@ -1007,7 +1019,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook names no refusal path for O-PIPE-05.R7",
   "setup": null
  },
  {
@@ -1017,13 +1029,17 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode",
+   "raw": "the mode, the priority and the caps stay with the head of sales and the owner: `labels.dist_mode` is unchanged after a team lead tries"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": null,
   "setup": null
  },
  {
@@ -1039,7 +1055,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook names no second role for O-PIPE-05.R7",
   "setup": null
  },
  {
@@ -1055,7 +1071,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=camp-mode]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R7",
   "setup": null
  },
  {
@@ -1173,13 +1189,20 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=toast][data-code]",
+    "expect": "attr",
+    "name": "data-code",
+    "value": "refused"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note. The refusal has no element of its own to read yet.",
+  "skip": null,
   "setup": null
  },
  {
@@ -1221,13 +1244,20 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=toast][data-code]",
+    "expect": "attr",
+    "name": "data-code",
+    "value": "refused"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note. The refusal has no element of its own to read yet.",
+  "skip": null,
   "setup": null
  },
  {

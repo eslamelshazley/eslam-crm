@@ -427,14 +427,18 @@ const ROWS = [
    "[data-testid=req-approve]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status",
+   "raw": "the number is governed by the request's own state: `contact_requests.status`, and the number is drawn only once it reads approved"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The number appears only after a yes.",
+  "skip": null,
   "setup": null
  },
  {
@@ -478,14 +482,18 @@ const ROWS = [
    "[data-testid=req-approve]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status",
+   "raw": "the number is governed by the request's own state: `contact_requests.status`, and the number is drawn only once it reads approved"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The number appears only after a yes.",
+  "skip": null,
   "setup": null
  },
  {

@@ -115,18 +115,34 @@ for (const abs of files) {
   }
 
   /* a hand-written file declares its cases as test('...'), test.fixme('...') or test.skip('...').
-     A title concatenated from a variable cannot be read statically: count it, say so. */
+     A title concatenated from a variable cannot be read statically: count it, say so.
+     A case whose body calls test.skip(condition, reason) gates itself at runtime on something the
+     parser cannot evaluate (a module that may not be in this build, an account, a feature flag).
+     The runner applies that skip, so the case is not runnable and must not be counted as if it
+     were: a tool that answers «can this run?» with «yes» because it only read the title is
+     answering a different question. */
   const re = /\btest(\.fixme|\.skip)?\(\s*(['"])((?:\\.|(?!\2)[\s\S])*?)\2/g;
-  for (const m of src.matchAll(re)) {
+  const marks = [...src.matchAll(re)];
+  for (let i = 0; i < marks.length; i++) {
+    const m = marks[i];
     const form = m[1] || '';
     const title = m[3];
     if (title.includes("' +") || title.includes('" +')) { dynamic.push({ file: rel, title }); continue; }
     const code = (title.match(CODE_RE) || [])[1] || null;
+    const body = src.slice(m.index, i + 1 < marks.length ? marks[i + 1].index : src.length);
+    /* A build-presence probe is different from an environment guard. test.skip(!hasSeller()) asks
+       whether this run has an account, which is a configuration fact; test.skip(!(await moduleHere()))
+       asks whether the screen exists in this build, and when it does not the case can never run.
+       Only the second is a skip the map must honour: counting it as runnable is the tool answering
+       «can this run?» from the title alone. */
+    const gate = body.match(/test\.(skip|fixme)\([^;]{0,400}?\bmoduleHere\(/);
+    let skip = form === '.fixme' ? 'marked fixme: not written' : null;
+    if (!skip && gate) skip = 'gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here';
     cases.push({
       file: rel,
       name: title,
       requirement: code,
-      skip: form === '.fixme' ? 'marked fixme: not written' : null,
+      skip,
       source: 'written',
     });
   }

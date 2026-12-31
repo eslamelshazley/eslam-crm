@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-31T11:23:56.029Z",
+  "generated_at": "2026-12-31T11:27:31.989Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 131,
-    "partial": 220,
+    "covered": 122,
+    "partial": 229,
     "none": 0,
     "not_testable": 5,
-    "blocked": 215,
+    "blocked": 224,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
@@ -17,8 +17,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2253,
     "cases_mapped": 2248,
-    "cases_runnable": 288,
-    "cases_skipped_at_collection": 1960,
+    "cases_runnable": 278,
+    "cases_skipped_at_collection": 1970,
     "orphan_cases": 0,
     "harness_cases": 5,
     "cases_for_unknown_requirement": 0,
@@ -32,7 +32,7 @@
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 89
+        "requirements": 98
       },
       {
         "reason": "named query not in the hook layer",
@@ -44,8 +44,8 @@
       }
     ],
     "requirements_with_no_test": [],
-    "requirements_verified": 9,
-    "cases_verified": 10,
+    "requirements_verified": 11,
+    "cases_verified": 12,
     "cases_verified_failed": 2
   },
   "requirements": [
@@ -9505,9 +9505,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -9555,7 +9555,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "S-DEAL-01.R1 — بيعة واحدة للليد، ومفيش حد بيكتب في sales غير الدالة",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -9629,9 +9629,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -9679,7 +9679,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "S-DEAL-01.R4 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -9748,7 +9748,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "S-DEAL-02.R4 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -9870,9 +9870,9 @@
       "area": "S-DEAL",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/s-deal.spec.ts",
@@ -9920,7 +9920,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "S-DEAL-02.R2 — التيم ليدر يشوف النسبة وما يغيرهاش، والهيد أوف سيلز يغيرها",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -18493,9 +18493,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18543,7 +18543,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "O-FREE-01.R3 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -18555,9 +18555,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18605,7 +18605,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "O-FREE-02.R2 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -18782,9 +18782,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18832,7 +18832,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "O-FREE-03.R3 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -18899,9 +18899,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -18949,7 +18949,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "O-FREE-04.R1 — تغيير الشرط بيسري على البيعات الجديدة بس، والبيعة المسجلة ما بتتغيرش",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -18961,9 +18961,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -19011,7 +19011,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "O-FREE-05.R2 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -19078,9 +19078,9 @@
       "area": "O-FREE",
       "inJson": true,
       "inSuite": true,
-      "status": "covered",
-      "state": "covered",
-      "reason": null,
+      "status": "partial",
+      "state": "blocked",
+      "reason": "the read back is prose, not a machine-checkable read",
       "cases": [
         {
           "file": "req/gen/o-free.spec.ts",
@@ -19128,7 +19128,7 @@
           "file": "tests/43-free.spec.ts",
           "name": "O-FREE-06.R1 — فريلانسر برقم حساب مستخدم مرفوض، والفريلانسر مالوش دور ولا دخول",
           "kind": null,
-          "skip": null,
+          "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here",
           "source": "written"
         }
       ]
@@ -33812,61 +33812,61 @@
       "file": "tests/43-free.spec.ts",
       "name": "O-FREE-01.R3 — الهيد أوف سيلز يضيف فريلانسر بنسبة وآخر بمبلغ ثابت، والسيلز مرفوض، وكل تغيير له صف",
       "requirement": "O-FREE-01.R3",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "O-FREE-02.R2 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة",
       "requirement": "O-FREE-02.R2",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "O-FREE-03.R3 — عمولة الفريلانسر مبلغ مستقل، ونصيب اللي قفل ما بيتغيرش، والباقي للشركة بينقص بمقداره",
       "requirement": "O-FREE-03.R3",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "O-FREE-04.R1 — تغيير الشرط بيسري على البيعات الجديدة بس، والبيعة المسجلة ما بتتغيرش",
       "requirement": "O-FREE-04.R1",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "O-FREE-05.R2 — المستخلص: ليدز، بيعات، مستحق، مدفوع، باقي، وتعليم مدفوع",
       "requirement": "O-FREE-05.R2",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "O-FREE-06.R1 — فريلانسر برقم حساب مستخدم مرفوض، والفريلانسر مالوش دور ولا دخول",
       "requirement": "O-FREE-06.R1",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "S-DEAL-01.R1 — بيعة واحدة للليد، ومفيش حد بيكتب في sales غير الدالة",
       "requirement": "S-DEAL-01.R1",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "S-DEAL-01.R4 — النسبة لصاحب الشركة أو الهيد أوف سيلز، وكل تغيير متسجل",
       "requirement": "S-DEAL-01.R4",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "S-DEAL-02.R4 — تصحيح البيعة بيعدل نفس الصف، ومصدر الليد ما بيتغيرش",
       "requirement": "S-DEAL-02.R4",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     },
     {
       "file": "tests/43-free.spec.ts",
       "name": "S-DEAL-02.R2 — التيم ليدر يشوف النسبة وما يغيرهاش، والهيد أوف سيلز يغيرها",
       "requirement": "S-DEAL-02.R2",
-      "skip": null
+      "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
     }
   ],
   "orphans": [],

@@ -1,24 +1,19 @@
 -- ============================================================================
 -- 0208_settings_write_for_the_screen.sql
 --
--- Status: applied on live, 2026-12-31.
+-- Status: applied on live, 2026-12-31, and reversed the same night. Net effect: no policy.
 --
--- A stopgap, and it is meant to come out.
---
+-- The story, because the file has two halves and they cancel.
 -- 0164 dropped settings_write, on the reasoning that crm_settings_update is the only writer
--- and is security definer. The function exists and is granted to authenticated, but no build
--- of app.js calls it: main has zero references and the integration branch has zero, and both
--- write the settings row directly, the integration one in four places. With no write policy
--- on the table those writes changed nothing and reported success. The owner's settings screen
--- was dead on the old build and would have stayed dead on the next one.
+-- and is security definer. No build of app.js called it at the time: both wrote the settings
+-- row directly, so with no write policy the settings screen changed nothing and reported
+-- success. This file was written as a stopgap for that, and the first half below ran at 02:01
+-- on 2026-12-31, giving owner and head of sales an update policy.
+-- The owner ruled within the hour that there are no temporary fixes, and that the real fix is
+-- the app moving its four settings writes onto crm_settings_update, which it now has. The
+-- second half drops the policy again, and that is the state that stands.
 --
--- This puts back the narrowest thing that makes the screen work: update only, owner and head
--- of sales, the two roles the settings screen serves. It grants no insert, no delete and no
--- read the table does not already have.
---
--- Remove it when the four call sites in app.js move to crm_settings_update. Not before, and
--- not without the owner's word: a table with no way in is worse than a policy the design did
--- not plan.
+-- On a rebuilt database both halves run and the result is no policy, which is what live has.
 -- ============================================================================
 
 begin;
@@ -28,5 +23,12 @@ create policy settings_write on public.settings
   for update to authenticated
   using (public.is_company_wide())
   with check (public.is_company_wide());
+
+commit;
+
+-- the owner's ruling, the same night: no temporary fixes
+begin;
+
+drop policy if exists settings_write on public.settings;
 
 commit;

@@ -1172,10 +1172,9 @@ function searchRowHtml(id, countId, ph, dataT) {
 /* 0635: فوق تاب المتابعة — كام ميعاد فات، وكام النهاردة، وكام جاي، من نفس الصفوف
    اللي بتترسم تحتها. اللي مالوش ميعاد بيتحسب لوحده عشان المجموع يفضل مساوي للصفوف. */
 function followCountsHtml(leads) {
-  const dayOf = (d) => {
-    const x = new Date(d);
-    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-  };
+  /* S-PIPE-11: late, today and coming are Cairo days, the same clock the rest of the app
+     groups by, so a phone set to another timezone does not bucket a callback on the wrong day */
+  const dayOf = (d) => cairoDay(d);
   const today = dayOf(Date.now());
   let late = 0; let due = 0; let coming = 0; let none = 0;
   (leads || []).forEach((l) => {
@@ -4191,8 +4190,11 @@ async function paintCal() {
   /* 0645: الكالندر بيفتح على النهارده — يوم متحددش معناه شاشة فاضية لازم
      المستخدم يشغّلها بنفسه عشان تعرفه أي حاجة. بنسيب الاختيار بره الشهر الحالي. */
   if (calState.day == null && view === 'month') {
-    const today = new Date();
-    if (m.getFullYear() === today.getFullYear() && m.getMonth() === today.getMonth()) calState.day = today.getDate();
+    /* S-CAL-01: the day the grid opens on is the Cairo day, the same clock the «today» marker
+       on the same grid uses, so a device a day behind Cairo does not open on the wrong day */
+    const todayK = calKey(new Date());
+    const todayParts = todayK.split('-').map(Number);
+    if (m.getFullYear() === todayParts[0] && m.getMonth() === todayParts[1] - 1) calState.day = todayParts[2];
   }
   const { ev } = await calLoad();
 

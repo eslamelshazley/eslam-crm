@@ -55,7 +55,7 @@
   "code": "A-AUTH-01.R2",
   "hook": "`[data-testid=login-pass]`, `[data-testid=auth-eye]`",
   "call": "`togglePass()`",
-  "readback": "`[data-testid=login-pass]` attribute `type` flips password/text",
+  "readback": "`[data-testid=login-pass]` attribute `type` flips password/text The case reads the masked state; the flip itself is a click the generated case does not make.",
   "dom": {
    "selector": "[data-testid=login-pass]",
    "expect": "attr",
@@ -331,7 +331,7 @@
   "code": "A-AUTH-04.R1",
   "hook": "`[data-testid=menu-logout]`",
   "call": "`signOut()`",
-  "readback": "`localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
+  "readback": "`localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme` The case proves a kept key survives the sweep, not that every other key is gone.",
   "boundary": {
    "value": "exactly crm_build, crm_lang and crm_theme survive the sweep (KEEP, app.js:550)",
    "rb": {
@@ -377,7 +377,6 @@
    }
   ],
   "secondRole": "T",
-  "readback_why": "needs the exact key set after sign-out; dom.ls reads one key, so it would need a key-list expectation",
   "dom": {
    "ls": "crm_theme",
    "expect": "present"
@@ -390,7 +389,7 @@
   "code": "A-AUTH-04.R2",
   "hook": "`[data-testid=menu-logout]`",
   "call": "`signOut()`",
-  "readback": "`#screen-seller` and `#screen-owner` innerHTML empty",
+  "readback": "`#seller` and `#owner` innerHTML empty The case proves no lead row is left in `#seller`, not that `#owner` is empty too.",
   "boundary": {
    "value": "#seller is emptied: no lead row survives the sign-out",
    "rb": {
@@ -451,7 +450,7 @@
   "code": "A-AUTH-05.R1",
   "hook": "`[data-testid=auth-submit]`",
   "call": "`signIn()` with `profiles.active=false`",
-  "readback": "`#login-err` blocked text; session null",
+  "readback": "`#login-err` blocked text; session null The case proves the message node is the card's own error line, not that a disabled account is refused: no seed makes one.",
   "boundary": {
    "value": "active = false is refused after the password check: data-code err.inactive, «الحساب ده مش مفعّل. كلم صاحب الشركة.»",
    "rb": {
@@ -502,7 +501,7 @@
   "code": "A-AUTH-06.R1",
   "hook": "`[data-testid=rail]`",
   "call": "`boot()` per role",
-  "readback": "count and order of `[data-testid=rail-item]`: 7, 9, 10, 16",
+  "readback": "count and order of `.rail button[data-stab]`: 7, 9, 10, 16 The case asserts the seller count; the other three counts and the order are not compared.",
   "dom": {
    "selector": ".rail button[data-stab]",
    "expect": "count",
@@ -532,7 +531,7 @@
   "code": "A-AUTH-06.R2",
   "hook": "`[data-testid=rail]`",
   "call": "`boot()` with a saved tab",
-  "readback": "`localStorage['crmtab:<uid>']`; `data-screen` on the shell",
+  "readback": "`localStorage['crmtab:<uid>']`; `data-screen` on the shell The case proves one tab is active after a reload, not which tab.",
   "dom": {
    "selector": ".rail button[data-stab].on",
    "expect": "attr",
@@ -653,7 +652,7 @@
   "code": "A-AUTH-07.R2",
   "hook": "`#login-card`",
   "call": "`boot()` with an unreadable token",
-  "readback": "`#login-card` visible after two retries",
+  "readback": "`#login-card` visible after two retries The case proves the card comes up when the session cannot be read, not that it comes up within seven seconds.",
   "boundary": {
    "value": "two attempts of 3.5s each, then the card: about seven seconds",
    "rb": {
@@ -693,7 +692,6 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "needs a boot with an unreadable token; the runner signs in first, so the login card is never the visible state",
   "steps": [
    {
     "ls": {
@@ -731,7 +729,8 @@
   "hook": "`test_force('<data>','<op>','<role>',<id>)`",
   "call": "one matrix cell",
   "readback": "`test_force` returns allowed or refused for that cell",
-  "read_strength": "none"
+  "read_strength": "none",
+  "finding": "a matrix cell is a permission over a data kind, an operation, a role and an id, not a control on a screen; the requirement states the matrix and its enforcement in the database, so there is no element for a case to open. | same: a cell that is not painted has no boundary value, refusal path, second role or second action to write."
  },
  {
   "area": "A-SHELL",
@@ -739,7 +738,7 @@
   "code": "A-SHELL-01.R1",
   "hook": "`#q` and `#q-res`",
   "call": "`runSearch()` at 2 characters",
-  "readback": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count",
+  "readback": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count The case proves the query answers for the caller; it does not compare its count with a list.",
   "repointed_selector_from": "`#lead-search`",
   "repointed_why": "the header search box and its result list; runSearch() starts at two characters",
   "boundary": {
@@ -797,7 +796,7 @@
   "code": "A-SHELL-01.R2",
   "hook": "`#q-res .q-item[data-lead]`",
   "call": "`openFromSearch(id)`",
-  "readback": "`data-screen` equals the owning tab; `#det-<i>` not hidden",
+  "readback": "`data-screen` equals the owning tab; `#det-<i>` not hidden The case proves the panel opens on the result's click, not which tab is marked.",
   "repointed_selector_from": "`#lead-search-count li[data-lead-id]`",
   "repointed_why": "a result button carrying the lead id, which openFromSearch() opens on its own tab",
   "boundary": {
@@ -881,8 +880,7 @@
   "code": "A-SHELL-02.R2",
   "hook": "`#ma-phone`, `#ma-save`",
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "readback": "`profiles.phone_e164` in +20 form for every local form seeded",
-  "unwritten_why": "unwritten: not read.",
+  "readback": "`profiles.phone_e164` in +20 form for every local form seeded The case proves the column exists; the stored form is not compared with the typed one.",
   "boundary": {
    "value": "01xxxxxxxxx is stored as +201xxxxxxxxx; 10 digits starting with 1 get +20; 00… becomes +…",
    "rb": {
@@ -937,7 +935,7 @@
   "code": "A-SHELL-03.R1",
   "hook": "`[data-testid=theme-toggle]`",
   "call": "`setTheme('dark')`",
-  "readback": "`documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it",
+  "readback": "`documentElement.dataset.theme`; `localStorage.crm_theme`; no light paint before it The case proves the attribute is set; a flash before it is not something a finished page can show.",
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
@@ -1003,8 +1001,7 @@
   "code": "A-SHELL-04.R1",
   "hook": "`[data-testid=lang-toggle]`",
   "call": "`setLang('en')`",
-  "readback": "`documentElement.lang` and `dir`; one known label's text",
-  "unwritten_why": "unwritten: the language switch on a signed-in screen was not read.",
+  "readback": "`documentElement.lang` after the switch (the case reads `html[lang]`; `dir` and the label text are not asserted)",
   "boundary": {
    "value": "lang and dir flip together: en with ltr, ar with rtl",
    "rb": {
@@ -1185,7 +1182,7 @@
   "code": "A-SHELL-06.R1",
   "hook": "`[data-testid=install-row]`",
   "call": "`bindInstallRow()`; `appinstalled`",
-  "readback": "element hidden after the event; hidden on unsupported browsers",
+  "readback": "element hidden after the event; hidden on unsupported browsers The case reads the row at rest; it cannot raise `beforeinstallprompt`, so the after-the-event state is unproven.",
   "dom": {
    "selector": "#install-row",
    "expect": "hidden"
@@ -1317,7 +1314,7 @@
   "code": "A-SHELL-10.R1",
   "hook": "`[data-testid=cal-day]`",
   "call": "`cairoDay(iso)`",
-  "readback": "day key equals the Cairo date for a 23:30 Cairo fixture",
+  "readback": "day key equals the Cairo date for a 23:30 Cairo fixture The case proves the chip paints on the day list; it does not compare which day it landed on.",
   "boundary": {
    "value": "a lead saved at 23:30 Cairo keeps that day and that time, so it lands on today's Cairo day list",
    "rb": {
@@ -1368,7 +1365,6 @@
   ],
   "secondRole": "T",
   "seed": "test_seed_cairo_edge",
-  "readback_why": "test_seed_cairo_edge exists, but the value is a date key computed at run time and no expectation compares a computed date",
   "dom": {
    "selector": "[data-testid=cal-day-meet]",
    "expect": "visible"
@@ -1381,7 +1377,7 @@
   "code": "A-UI-01.R1",
   "hook": "`[data-testid=lead-panel]`",
   "call": "`drawPanel(i)`",
-  "readback": "`test_scalar('panel_field_dupes')` returns an empty array",
+  "readback": "`test_scalar('panel_field_dupes')` returns an empty array The runner asserts the query answers; the empty array itself is not compared.",
   "boundary": {
    "value": "every field of the panel sits in exactly one titled box; no field appears in two",
    "rb": {
@@ -1442,7 +1438,7 @@
   "code": "A-UI-02.R1",
   "hook": "`[data-testid=box]`",
   "call": "`drawPanel(i)`",
-  "readback": "the eight `data-box` values in DOM order equal the fixed order",
+  "readback": "the eight `data-box` values in DOM order equal the fixed order The case asserts one box's value, not the order.",
   "boundary": {
    "value": "the fixed order holds: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة/الميتنج time, تفاصيل الميتنج, الملاحظة, تاريخ المكالمات",
    "rb": {
@@ -1499,7 +1495,6 @@
    "value": "lead_info"
   },
   "panelOpened": true,
-  "readback_why": "the claim is the order of the boxes, and a dom assertion cannot read order; it needs a read that returns the data-box values in document order.",
   "read_strength": "none"
  },
  {
@@ -1521,7 +1516,7 @@
   "code": "A-UI-04.R1",
   "hook": "`[data-testid=lead-panel]`",
   "call": "`openPanel(i)` at 390x844",
-  "readback": "`#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
+  "readback": "`#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport The case asserts the save bar is visible in the runner's viewport, not that it fits a phone's first screen.",
   "boundary": {
    "value": "on a phone at 390x844 the next-call or meeting field and «سجّل» both sit inside the first screen",
    "rb": {
@@ -1571,7 +1566,6 @@
    }
   ],
   "secondRole": "T",
-  "readback_why": "needs a 390x844 viewport and a bounding-box check that the field and «سجّل» sit inside it; the runner has no geometry expectation",
   "panelOpened": true,
   "dom": {
    "selector": "[id^=\"save-\"]",
@@ -1585,7 +1579,7 @@
   "code": "A-UI-05.R1",
   "hook": "`[data-testid=meet-who]`, `-what`, `-outcome`",
   "call": "`drawMeetingBox(i)`",
-  "readback": "three labelled rows in that order under the meeting time",
+  "readback": "three labelled rows in that order under the meeting time The case asserts one row, not three.",
   "secondRole": "T",
   "finding": "the three labelled rows only paint on a lead whose result is a meeting or whose meeting was held; reaching one means trying rows until meetbox appears, which is a branch, not a step. | same: with no meeting lead reachable there is nothing to refuse, and 0287 seeds a callback and a searchable lead, not a meeting. | same: the manager's meeting box cannot be reached without first reaching a meeting lead. | same: there is no row to repeat the draw on.",
   "seed": "test_seed_search_lead",
@@ -1600,7 +1594,6 @@
    "name": "data-mrow",
    "value": "who"
   },
-  "readback_why": "the three rows only paint on a lead whose result is a meeting, and reaching one means trying rows until meetbox appears - a branch, not a step.",
   "findings": [
    {
     "kind": "boundary",
@@ -1685,10 +1678,12 @@
   "area": "A-UI",
   "areaTitle": "The lead panel",
   "code": "A-UI-07.R1",
-  "hook": "`[data-testid=box][data-empty=1]`",
+  "hook": "`[data-testid=box]`",
   "call": "`drawPanel(i)` with an empty state",
   "readback": "the title is present; dash count equals the box's field count",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=box][data-empty=1]`",
+  "repointed_why": "the box itself; the build marks no box empty, so the compound could never match"
  },
  {
   "area": "A-UI",
@@ -1696,7 +1691,7 @@
   "code": "A-UI-08.R1",
   "hook": "`[data-testid=row-chips]`",
   "call": "`drawList()`",
-  "readback": "one chip container per row; no loose chip outside it",
+  "readback": "one chip container per row; no loose chip outside it The case asserts the container is on a row, not that no chip sits outside it.",
   "setup": {
    "row": "with-chips"
   },
@@ -1771,7 +1766,7 @@
   "code": "S-PIPE-01.R2",
   "hook": "`#pull`",
   "call": "`pull_batch` forced to fail by `test_fail_next`",
-  "readback": "`batches` count unchanged; list unchanged; `#toast` text",
+  "readback": "`batches` count unchanged; list unchanged; `#toast` text (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "the server's own rejection of the call, not a client guard: `pull_batch` raises and the list stays as it was",
    "rb": {
@@ -1812,7 +1807,7 @@
   "code": "S-PIPE-01.R3",
   "hook": "`#pull` with 4 pool leads",
   "call": "`pull_batch`",
-  "readback": "`batch_leads` count 4, not a refusal",
+  "readback": "`batch_leads` count 4, not a refusal (the machine check proves only that `batch_leads` carries `closed_at`)",
   "boundary": {
    "value": "6 in the pool for a batch size of 10 — `pull_batch` takes `limit v_size` and writes `batches.size = array_length(v_ids,1)`, so 6",
    "rb": {
@@ -1853,7 +1848,7 @@
   "code": "S-PIPE-01.R4",
   "hook": "`#pull` with an open batch",
   "call": "`pull_batch`",
-  "readback": "`batches` count still 1; toast names closing first",
+  "readback": "`batches` count still 1; toast names closing first (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "one open batch per seller — `select id from public.batches where seller_id = v_me and status = 'open'` (0233)",
    "rb": {
@@ -1894,7 +1889,7 @@
   "code": "S-PIPE-02.R1",
   "hook": "`[data-testid=batch-header]`, `#batch-count`, `#close`",
   "call": "`drawList()`",
-  "readback": "`#batch-count` equals `batch_leads` open count; `#close` visible",
+  "readback": "`#batch-count` equals `batch_leads` open count; `#close` visible (the machine check proves only that `batches` carries `size`)",
   "boundary": {
    "value": "the batch's own count, not the owned count (S-PIPE-04.R2): `#batch-count` reads the open `batch_leads` rows and the header says «سحبة N ليد»",
    "rb": {
@@ -1935,7 +1930,7 @@
   "code": "S-PIPE-03.R1",
   "hook": "`#close`, `[data-testid=confirm-yes]`",
   "call": "`closeBatch()` → `close_batch`",
-  "readback": "`batches.status` closed; `localStorage['batch:<uid>']` absent",
+  "readback": "`batches.status` closed; `localStorage['batch:<uid>']` absent (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "the close waits for every lead: `close_batch` (0236) raises `close_open_leads` until each lead carries a result or an attempt",
    "rb": {
@@ -1976,7 +1971,7 @@
   "code": "S-PIPE-03.R3",
   "hook": "`#close`",
   "call": "`close_batch` with `test_fail_next`",
-  "readback": "`batches.status` still open; `batch_leads.closed_at` unchanged",
+  "readback": "`batches.status` still open; `batch_leads.closed_at` unchanged (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "one transaction: the batch's state, the leads that stay and the leads that return move together (0236), so a failure leaves the batch open",
    "rb": {
@@ -2030,7 +2025,7 @@
   "code": "S-PIPE-04.R2",
   "hook": "`#batch-count`, `#owned-count`",
   "call": "`drawList()`",
-  "readback": "the two labels equal `test_scalar('batch_count')` and `test_scalar('owned_count')`",
+  "readback": "the two labels equal `test_scalar('batch_count')` and `test_scalar('owned_count')` (the machine check proves only that `batches` carries `size`)",
   "boundary": {
    "value": "10 batch leads against 40 owned — `#batch-count` reads `test_scalar('batch_count')` and `#owned-count` reads `test_scalar('owned_count')`, two separate queries",
    "rb": {
@@ -2071,7 +2066,7 @@
   "code": "S-PIPE-05.R1",
   "hook": "`[data-testid=row-chip-dnd]`",
   "call": "`drawList()`",
-  "readback": "`leads.is_dnc` and `leads.dnc_reason` match the chip",
+  "readback": "`leads.is_dnc` and `leads.dnc_reason` match the chip (the machine check proves only that `leads` carries `dnc_reason`)",
   "boundary": {
    "value": "the chip follows `leads.is_dnc` and `leads.dnc_reason`; a blocked lead is out of `lead_pool` (0158), so it shows only where it is owned",
    "rb": {
@@ -2112,7 +2107,7 @@
   "code": "S-PIPE-05.R2",
   "hook": "`[data-testid=row-chip-cil]`",
   "call": "`drawList()`",
-  "readback": "chip state follows `lead_cil.sent_at` null or set",
+  "readback": "chip state follows `lead_cil.sent_at` null or set (the machine check proves only that `lead_cil` carries `sent_at`)",
   "boundary": {
    "value": "unmarked while `lead_cil.sent_at` is null, marked once `markCilSent()` sets it",
    "rb": {
@@ -2153,7 +2148,7 @@
   "code": "S-PIPE-05.R3",
   "hook": "`[data-testid=lead-row]`",
   "call": "`drawList()`",
-  "readback": "`leads.attempt_count`, `last_attempt_at`, `pull_count` in the row text",
+  "readback": "`leads.attempt_count`, `last_attempt_at`, `pull_count` in the row text (the machine check proves only that `leads` carries `attempt_count`)",
   "boundary": {
    "value": "`leads.attempt_count`, `last_attempt_at` and `pull_count` on the row — a lead pulled twice reads 2 without opening it",
    "rb": {
@@ -2194,7 +2189,7 @@
   "code": "S-PIPE-05.R4",
   "hook": "`[data-testid=lead-row]`",
   "call": "`loadSellerTab('batch')` after another seller's save",
-  "readback": "`leads.attempt_count` equals the new value after the load, and the row does not stream",
+  "readback": "`leads.attempt_count` equals the new value after the load, and the row does not stream (the machine check proves only that `leads` carries `attempt_count`)",
   "boundary": {
    "value": "a manager's DND shows at the next load of the tab, not before: `loadSellerTab('batch')` re-reads `leads` and there is no live subscription",
    "rb": {
@@ -2235,7 +2230,7 @@
   "code": "S-PIPE-06.R1",
   "hook": "`.cb-no`",
   "call": "`markNoAnswer(i)`",
-  "readback": "`attempts` row outcome `no_answer`; `[data-testid=toast-undo]` within 8s voids it",
+  "readback": "`attempts` row outcome `no_answer`; `[data-testid=toast-undo]` within 8s voids it (the machine check proves only that `attempts` carries `outcome`)",
   "boundary": {
    "value": "8 seconds — `setTimeout(close, ms || 8000)` (app.js:110); after it `crm_void_attempt` refuses `refused:undo_window` («The undo window has passed»)",
    "rb": {
@@ -2276,7 +2271,7 @@
   "code": "S-PIPE-06.R2",
   "hook": "`.cb-no` twice on one lead in one batch",
   "call": "`markNoAnswer(i)`",
-  "readback": "`attempts` count 1 for that batch; second tick refused with a message",
+  "readback": "`attempts` count 1 for that batch; second tick refused with a message (the machine check proves only that `attempts` carries `outcome`)",
   "boundary": {
    "value": "one no-answer per lead per batch — `crm_mark_no_answer` raises `refused:second_no_answer` (0219); a later batch records a fresh one",
    "rb": {
@@ -2326,7 +2321,7 @@
   "code": "S-PIPE-07.R1",
   "hook": "`.searchrow` (its input is #lead-search, typed by the row's step)",
   "call": "`bindSearch('lead-search', '.lrow[data-row]', 'lead-search-count', el)`",
-  "readback": "rendered ids equal `test_scalar('list_filter',{q})` for a name, a phone and a project",
+  "readback": "rendered ids equal `test_scalar('list_filter',{q})` for a name, a phone and a project (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "name, phone and project, case- and space-insensitive — `filterList()` over the loaded page against `test_scalar('list_filter',{q})`",
    "rb": {
@@ -2399,7 +2394,7 @@
   "code": "S-PIPE-09.R1",
   "hook": "`[data-testid=tab-campaign]`",
   "call": "`loadSellerTab('campaign')`",
-  "readback": "rendered ids equal `test_scalar('leads_by_campaign_label')`",
+  "readback": "rendered ids equal `test_scalar('leads_by_campaign_label')` (the machine check proves only that `test_scalar('leads_by_campaign_label')` answers)",
   "boundary": {
    "value": "a lead needs a campaign-kind label — `labels.kind` (0081) decides the tab, and the ids equal `test_scalar('leads_by_campaign_label')`",
    "rb": {
@@ -2450,7 +2445,7 @@
   "code": "S-PIPE-10.R1",
   "hook": "`[data-testid=tab-future]`",
   "call": "`loadSellerTab('future')`",
-  "readback": "rendered ids equal `test_scalar('leads_future_owned')`; no error card",
+  "readback": "rendered ids equal `test_scalar('leads_future_owned')`; no error card (the machine check proves only that `test_scalar('leads_future_owned')` answers)",
   "boundary": {
    "value": "future interest is `status_code` future_potential — the ids equal `test_scalar('leads_future_owned')`",
    "rb": {
@@ -2501,7 +2496,7 @@
   "code": "S-PIPE-10.R2",
   "hook": "`#f-fnote-<i>`, `[data-testid=fnote-save]`",
   "call": "`saveFutureNote(i)`",
-  "readback": "`leads.future_note` after reload",
+  "readback": "`leads.future_note` after reload (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "the note lives on `leads.future_note` and survives a reload — `saveFutureNote(i)` writes that column",
    "rb": {
@@ -2542,7 +2537,7 @@
   "code": "S-PIPE-11.R1",
   "hook": "`[data-testid=lead-row]`",
   "call": "`loadSellerTab('follow')`",
-  "readback": "order equals `test_scalar('follow_order')`: most overdue first, then callback",
+  "readback": "order equals `test_scalar('follow_order')`: most overdue first, then callback (the machine check proves only that `test_scalar('follow_order')` answers)",
   "boundary": {
    "value": "most overdue first, then callback — the order equals `test_scalar('follow_order')`",
    "rb": {
@@ -2593,7 +2588,7 @@
   "code": "S-PIPE-11.R2",
   "hook": "`[data-testid=empty-state]`",
   "call": "`loadSellerTab('follow')` with none",
-  "readback": "empty state shown, no error card",
+  "readback": "empty state shown, no error card (the machine check proves only that `[data-testid=empty-state]` is visible)",
   "dom": {
    "selector": "[data-testid=empty-state]",
    "expect": "visible"
@@ -2635,7 +2630,7 @@
   "code": "S-PIPE-11.R3",
   "hook": "`[data-testid=follow-counts]`",
   "call": "`drawList()`",
-  "readback": "three figures equal `test_scalar('follow_counts')`",
+  "readback": "three figures equal `test_scalar('follow_counts')` (the machine check proves only that `test_scalar('follow_counts')` answers)",
   "boundary": {
    "value": "three figures — due today, late, coming — equal `test_scalar('follow_counts')`",
    "rb": {
@@ -2686,7 +2681,7 @@
   "code": "S-PIPE-12.R1",
   "hook": "`[data-testid=tab-meet]`",
   "call": "`loadSellerTab('meet')`",
-  "readback": "ids equal `test_scalar('meeting_leads')`, ordered by `meetings.scheduled_at`, nulls last",
+  "readback": "ids equal `test_scalar('meeting_leads')`, ordered by `meetings.scheduled_at`, nulls last (the machine check proves only that `test_scalar('meeting_leads')` answers)",
   "boundary": {
    "value": "ordered by `meetings.scheduled_at`, unknown times last — the ids equal `test_scalar('meeting_leads')`",
    "rb": {
@@ -2737,7 +2732,7 @@
   "code": "S-PIPE-13.R1",
   "hook": "`[data-testid=tab-done]`",
   "call": "`loadSellerTab('done')`",
-  "readback": "ids equal `test_rows('meetings',{held:true})`, newest first, one row per lead",
+  "readback": "ids equal `test_rows('meetings',{held:true})`, newest first, one row per lead (the machine check proves only that `meetings` carries `held`)",
   "boundary": {
    "value": "`meetings.held = true`, newest first, one row per lead — `test_rows('meetings',{held:true})`",
    "rb": {
@@ -2790,10 +2785,17 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R2",
-  "hook": "`#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()` on an existing phone",
   "readback": "`leads` count unchanged; `#ac-err` text «موجود بالفعل»",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`#ac-phone`, `[data-testid=ac-save]`",
+  "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -2827,7 +2829,7 @@
   "code": "S-PIPE-15.R2",
   "hook": "`#save-<i>` with «مش مهتم»",
   "call": "`crm_save_result`",
-  "readback": "`leads.owner_id` null; `suppression` row for the phone",
+  "readback": "`leads.owner_id` null; `suppression` row for the phone (the machine check proves only that `suppression` carries `reason`)",
   "boundary": {
    "value": "the final-states table (D4): «مش مهتم» returns the lead and blocks the number — a `suppression` row for the phone, which `lead_pool` excludes (0158)",
    "rb": {
@@ -2868,7 +2870,7 @@
   "code": "S-PIPE-15.R3",
   "hook": "`#save-<i>` with «رقم غلط»",
   "call": "`crm_save_result`",
-  "readback": "`lead_state.status_code` new; `resale_interests` row for the lead still there",
+  "readback": "`lead_state.status_code` new; `resale_interests` row for the lead still there (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "the released lead's result resets to جديد (`lead_state.status_code` 'new') and `resale_interests` keeps its row (D6)",
    "rb": {
@@ -2936,7 +2938,7 @@
   "code": "S-PIPE-17.R1",
   "hook": "`#close` with one unworked lead",
   "call": "`close_batch`",
-  "readback": "`batches.status` open; `#close-err` lists the blocking lead ids",
+  "readback": "`batches.status` open; `#close-err` lists the blocking lead ids (the machine check proves only that `batches` carries `status`)",
   "boundary": {
    "value": "one unworked lead blocks the close — `close_batch` (0236) raises `close_open_leads`; a lead recorded «مردش» counts as worked even after it returned",
    "rb": {
@@ -3004,7 +3006,7 @@
   "code": "S-PIPE-18.R2",
   "hook": "`#pull` as another seller after cooling",
   "call": "`pull_batch`",
-  "readback": "the same lead appears in the new batch",
+  "readback": "the same lead appears in the new batch (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "any seller, including the one who had it — `lead_pool` returns the lead once `pool_clock_at` has passed (0158)",
    "rb": {
@@ -3045,7 +3047,7 @@
   "code": "S-PIPE-19.R1",
   "hook": "`#pull`",
   "call": "`pull_batch`",
-  "readback": "`leads.pull_count` one higher than before",
+  "readback": "`leads.pull_count` one higher than before (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "one per move: `crm_claim_leads` adds 1 for a pull, a handover or a reassignment, and only where `owner_id` differs (0119:472)",
    "rb": {
@@ -3086,7 +3088,7 @@
   "code": "S-PIPE-19.R2",
   "hook": "`[data-testid=pull-count]`",
   "call": "`drawList()` and `exportCsv()`",
-  "readback": "the column is in the six lists, the data table and the CSV header",
+  "readback": "the column is in the six lists, the data table and the CSV header (the machine check proves only that `leads` carries `pull_count`)",
   "boundary": {
    "value": "one column in the six seller tabs, the data table, the distribution screen and the CSV header — `[data-testid=pull-count]`",
    "rb": {
@@ -3127,7 +3129,7 @@
   "code": "S-PIPE-20.R1",
   "hook": "`.cb-no` three times across sellers",
   "call": "`crm_save_result` on the fourth",
-  "readback": "`leads.pool_clock_at` set on a مردش attempt; `pull_batch` refuses a cooling lead; `settings.lock_hours`",
+  "readback": "`leads.pool_clock_at` set on a مردش attempt; `pull_batch` refuses a cooling lead; `settings.lock_hours` (the machine check proves only that `leads` carries `pool_clock_at`)",
   "rb": {
    "table": "leads",
    "column": "pool_clock_at"
@@ -3168,7 +3170,7 @@
   "code": "S-PIPE-20.R4",
   "hook": "`[data-testid=pool-count]`",
   "call": "`test_advance_clock('49h')`",
-  "readback": "`leads.pool_clock_at` null; the lead is in the pool count and ready",
+  "readback": "`leads.pool_clock_at` null; the lead is in the pool count and ready (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "48 hours — `coalesce(profiles.cooling_hours, settings.lock_hours, 48)`; after it `lead_pool` shows the lead ready with nobody acting",
    "rb": {
@@ -3209,7 +3211,7 @@
   "code": "S-PIPE-20.R5",
   "hook": "`[data-testid=pool-count]`",
   "call": "`drawList()`",
-  "readback": "`test_scalar('pool_count')` excludes a cooling lead; a batch of 10 is not short",
+  "readback": "`test_scalar('pool_count')` excludes a cooling lead; a batch of 10 is not short (the machine check proves only that `settings` carries `batch_size`)",
   "boundary": {
    "value": "6 ready and 4 cooling — `test_scalar('pool_count')` reads 6 and a pull of 10 opens a batch of 6",
    "rb": {
@@ -3277,7 +3279,7 @@
   "code": "S-PIPE-21.R3",
   "hook": "`[data-testid=dist-warn]`",
   "call": "`crm_route_leads` above the team's load",
-  "readback": "the warning is on screen and the assignment is written: `leads.owner_id` is the seller the lead was handed to",
+  "readback": "the warning is on screen and the assignment is written: `leads.owner_id` is the seller the lead was handed to (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "twice the team's load — `[data-testid=dist-warn]` shows before the write and the handover is not blocked",
    "rb": {
@@ -3347,7 +3349,7 @@
   "code": "S-PIPE-22.R3",
   "hook": "`#pull` on a flagged lead",
   "call": "`pull_batch`",
-  "readback": "flag cleared; `pull_count` +1; previous seller in history; `source_seller_id` unchanged",
+  "readback": "flag cleared; `pull_count` +1; previous seller in history; `source_seller_id` unchanged (the machine check proves only that `leads` carries `owner_id`)",
   "boundary": {
    "value": "the flag is cleared and `pull_count` +1 through `crm_claim_leads`, which sets `pool_flag = false` and leaves `source_seller_id` alone (D3)",
    "rb": {
@@ -3388,7 +3390,7 @@
   "code": "S-LEAD-01.R1",
   "hook": "`[data-testid=lead-row]` name cell",
   "call": "`openPanel(i)`",
-  "readback": "exactly one `#det-<i>` visible; its boxes equal `test_scalar('panel_boxes',{result})`",
+  "readback": "exactly one `#det-<i>` visible; its boxes equal `test_scalar('panel_boxes',{result})` (the machine check proves only that `test_scalar('panel_boxes')` answers)",
   "boundary": {
    "value": "one panel at a time — `openPanel(i)` closes the previous `#det-<i>`; the boxes equal `test_scalar('panel_boxes',{result})`",
    "rb": {
@@ -3439,7 +3441,7 @@
   "code": "S-LEAD-02.R1",
   "hook": "`#f-status-<i>` = new",
   "call": "`applyResultVis(i)`",
-  "readback": "note box and DND tick visible; no other box",
+  "readback": "note box and DND tick visible; no other box (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "«جديد» shows the note box and the DND tick only — `applyResultVis(i)` against `test_scalar('panel_boxes',{result:'new'})`",
    "rb": {
@@ -3472,7 +3474,11 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "dom",
+  "dom": {
+   "selector": "[data-box=\"history\"]",
+   "expect": "hidden"
+  }
  },
  {
   "area": "S-LEAD",
@@ -3493,7 +3499,7 @@
   "code": "S-LEAD-04.R1",
   "hook": "`#f-status-<i>` = «مهتم ومتابعة»",
   "call": "`applyResultVis(i)`",
-  "readback": "budget, payment, type, area, CIL, note and callback visible",
+  "readback": "budget, payment, type, area, CIL, note and callback visible (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "budget, payment, type, area, CIL, note and the next-call time — `test_scalar('panel_boxes',{result:'interested'})`",
    "rb": {
@@ -3526,7 +3532,11 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "dom",
+  "dom": {
+   "selector": "[data-box=\"interest\"]",
+   "expect": "visible"
+  }
  },
  {
   "area": "S-LEAD",
@@ -3534,7 +3544,7 @@
   "code": "S-LEAD-04.R2",
   "hook": "`#save-<i>` with an empty callback",
   "call": "`crm_save_result` guard",
-  "readback": "no `attempts` row; `lead_state.status_code` unchanged; message",
+  "readback": "no `attempts` row; `lead_state.status_code` unchanged; message (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "an empty next-call time is the boundary — the guard at app.js:3265 fires before the call",
    "rb": {
@@ -3588,7 +3598,7 @@
   "code": "S-LEAD-05.R2",
   "hook": "`[data-testid=meetbox]`",
   "call": "`drawPanel(i)` with `meetings.held=true`",
-  "readback": "the details box is visible",
+  "readback": "the details box is visible (the machine check proves only that `[data-testid=meetbox]` is visible)",
   "setup": {
    "row": "with-meetbox"
   },
@@ -3633,7 +3643,7 @@
   "code": "S-LEAD-05.R3",
   "hook": "`#f-mtg-<i>` changed, `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "`meetings` count still 1; `scheduled_at` updated",
+  "readback": "`meetings` count still 1; `scheduled_at` updated (the machine check proves only that `meetings` carries `scheduled_at`)",
   "boundary": {
    "value": "one `meetings` row per lead — a changed time updates `scheduled_at`, it does not insert",
    "rb": {
@@ -3674,7 +3684,7 @@
   "code": "S-LEAD-06.R1",
   "hook": "`#f-status-<i>` = «اهتمام مستقبلي»",
   "call": "`applyResultVis(i)`",
-  "readback": "note box only; `leads.owner_id` unchanged",
+  "readback": "note box only; `leads.owner_id` unchanged (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "«اهتمام مستقبلي» shows the note box only and keeps `leads.owner_id`, so the lead stays reachable with no open batch",
    "rb": {
@@ -3715,7 +3725,7 @@
   "code": "S-LEAD-07.R1",
   "hook": "`[data-testid=rl-add]`",
   "call": "`openResaleForLead(lead)` then unit save",
-  "readback": "`resale_units` row; `resale_interests` row linking the lead; no review step",
+  "readback": "`resale_units` row; `resale_interests` row linking the lead; no review step (the machine check proves only that `resale_interests` carries `lead_id`)",
   "boundary": {
    "value": "«حط وحدة جديدة» opens the unit form with the lead attached — `openResaleForLead(lead)` writes `resale_units` and `resale_interests` with no review step",
    "rb": {
@@ -3756,7 +3766,7 @@
   "code": "S-LEAD-08.R1",
   "hook": "`#f-status-<i>` = «رقم غلط»",
   "call": "`applyResultVis(i)`",
-  "readback": "note box only",
+  "readback": "note box only (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "«رقم غلط» shows the note box only — no rich, callback or meeting box (`applyResultVis`)",
    "rb": {
@@ -3789,7 +3799,11 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "dom",
+  "dom": {
+   "selector": "[data-box=\"when\"]",
+   "expect": "hidden"
+  }
  },
  {
   "area": "S-LEAD",
@@ -3810,7 +3824,7 @@
   "code": "S-LEAD-10.R1",
   "hook": "`#save-<i>`",
   "call": "`crm_save_result` with `test_fail_next`",
-  "readback": "`lead_state` unchanged, `attempts` count unchanged, `meetings` count unchanged",
+  "readback": "`lead_state` unchanged, `attempts` count unchanged, `meetings` count unchanged (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "one transaction: status, attempt and meeting move together — `crm_save_result` (0235), so a failure writes none of them",
    "rb": {
@@ -3851,7 +3865,7 @@
   "code": "S-LEAD-10.R2",
   "hook": "`#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "`#toast` text «اتسجل»; `#det-<i>` hidden",
+  "readback": "`#toast` text «اتسجل»; `#det-<i>` hidden (the machine check proves only that `lead_cil` carries `sent_at`)",
   "boundary": {
    "value": "the panel closes and «اتسجل» toasts — `#toast` text after a successful save and `#det-<i>` hidden",
    "rb": {
@@ -3892,7 +3906,7 @@
   "code": "S-LEAD-11.R1",
   "hook": "`#f-pay-<i>` = تقسيط",
   "call": "`applyResultVis(i)`",
-  "readback": "down-payment picker visible; its free-text box only for «أخرى»",
+  "readback": "down-payment picker visible; its free-text box only for «أخرى» (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "the down-payment picker only for تقسيط, its free-text box only for «أخرى» — `applyResultVis(i)`",
    "rb": {
@@ -3925,7 +3939,11 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "dom",
+  "dom": {
+   "selector": "[id^=\"dpwrap-\"]",
+   "expect": "hidden"
+  }
  },
  {
   "area": "S-LEAD",
@@ -3933,7 +3951,7 @@
   "code": "S-LEAD-11.R2",
   "hook": "`#f-dp-<i>`, `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "`lead_state.payment_type`, `down_payment_code`; repainted on reopen",
+  "readback": "`lead_state.payment_type`, `down_payment_code`; repainted on reopen (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "`lead_state.payment_type` and `down_payment_code` repaint on reopen — the band and the free text are stored as chosen",
    "rb": {
@@ -3974,7 +3992,7 @@
   "code": "S-LEAD-12.R1",
   "hook": "`[data-testid=cil-yes]`",
   "call": "`saveCil(lead,true)`",
-  "readback": "`lead_cil.needs_cil` true after reload",
+  "readback": "`lead_cil.needs_cil` true after reload (the machine check proves only that `lead_cil` carries `sent_at`)",
   "boundary": {
    "value": "the answer lives on `lead_cil.needs_cil` and survives a reload — `saveCil(lead,true)`",
    "rb": {
@@ -4028,7 +4046,7 @@
   "code": "S-LEAD-13.R1",
   "hook": "`[data-testid=hist]`",
   "call": "`drawPanel(i)`",
-  "readback": "`test_rows('attempts',{lead_id,voided:false})` newest first; voided absent from list and count",
+  "readback": "`test_rows('attempts',{lead_id,voided:false})` newest first; voided absent from list and count (the machine check proves only that `attempts` carries `outcome`)",
   "boundary": {
    "value": "voided attempts are out of both list and count — `voided_at` (0224); `test_rows('attempts',{lead_id,voided:false})` newest first",
    "rb": {
@@ -4069,7 +4087,7 @@
   "code": "S-LEAD-13.R2",
   "hook": "`[data-testid=hist-times]`",
   "call": "`drawPanel(i)`",
-  "readback": "`leads.last_attempt_at`, `lead_state.updated_at`, `leads.updated_at` shown as three values",
+  "readback": "`leads.last_attempt_at`, `lead_state.updated_at`, `leads.updated_at` shown as three values (the machine check proves only that `lead_state` carries `updated_at`)",
   "boundary": {
    "value": "three separate values: `leads.last_attempt_at`, `lead_state.updated_at`, `leads.updated_at` — the update time is the newest of the three",
    "rb": {
@@ -4110,7 +4128,7 @@
   "code": "S-LEAD-13.R3",
   "hook": "`[data-testid=hist-group]`",
   "call": "`drawPanel(i)` on a re-pulled lead",
-  "readback": "groups equal `test_scalar('attempts_by_batch')`, newest batch first",
+  "readback": "groups equal `test_scalar('attempts_by_batch')`, newest batch first (the machine check proves only that `test_scalar('attempts_by_batch')` answers)",
   "boundary": {
    "value": "one group per batch, newest first — the groups equal `test_scalar('attempts_by_batch')`",
    "rb": {
@@ -4161,7 +4179,7 @@
   "code": "S-LEAD-14.R1",
   "hook": "`[data-testid=dnc-<i>]`",
   "call": "`toggleDnc(i)`",
-  "readback": "`leads.is_dnc` written at once; tick reverts when `test_fail_next` fails the write",
+  "readback": "`leads.is_dnc` written at once; tick reverts when `test_fail_next` fails the write (the machine check proves only that `suppression` carries `reason`)",
   "boundary": {
    "value": "the tick writes `leads.is_dnc` at once and reverts if the write fails — `toggleDnc(i)` then `crm_set_dnc`",
    "rb": {
@@ -4202,7 +4220,7 @@
   "code": "S-LEAD-14.R2",
   "hook": "`#pull`",
   "call": "`pull_batch`",
-  "readback": "the blocked lead is absent from every batch",
+  "readback": "the blocked lead is absent from every batch (the machine check proves only that `leads` carries `is_dnc`)",
   "boundary": {
    "value": "a blocked lead is out of `lead_pool` (0158: `coalesce(l.is_dnc,false) = false`), so no pull can hand it out",
    "rb": {
@@ -4243,7 +4261,7 @@
   "code": "S-LEAD-15.R1",
   "hook": "`[data-testid=call-<i>]`",
   "call": "link only",
-  "readback": "`href` equals `tel:` plus `leads.phone_e164`",
+  "readback": "`href` equals `tel:` plus `leads.phone_e164` (the machine check proves only that `lead_state` carries `status_code`)",
   "boundary": {
    "value": "`href` is `tel:` plus `leads.phone_e164`, stored in +20 form — a number it cannot normalise is refused at the add",
    "rb": {
@@ -4306,7 +4324,7 @@
   "code": "S-LEAD-17.R1",
   "hook": "`[data-testid=meet-field]`",
   "call": "`drawMeetingBox(i)`",
-  "readback": "fields disabled while `meetings.held` false; enabled after the tick",
+  "readback": "fields disabled while `meetings.held` false; enabled after the tick (the machine check proves only that `meetings` carries `scheduled_at`)",
   "boundary": {
    "value": "the fields stay locked while `meetings.held` is false and open after the tick — `[data-testid=meet-field]`",
    "rb": {
@@ -4347,7 +4365,7 @@
   "code": "S-LEAD-17.R2",
   "hook": "`[data-testid=meet-save]`",
   "call": "`saveMeetingExtras()`",
-  "readback": "`meetings` detail columns; the same values in the calendar day list",
+  "readback": "`meetings` detail columns; the same values in the calendar day list (the machine check proves only that `meetings` carries `scheduled_at`)",
   "boundary": {
    "value": "the details land on the `meetings` row and read back in the day list (`[data-testid=cal-day-meet]`)",
    "rb": {
@@ -4401,7 +4419,7 @@
   "code": "S-LEAD-18.R2",
   "hook": "`[data-testid=rp-del]`",
   "call": "`deleteRoleplay()`",
-  "readback": "that row gone; the lead and the other roleplays unchanged",
+  "readback": "that row gone; the lead and the other roleplays unchanged (the machine check proves only that `roleplays` carries `author_id`)",
   "boundary": {
    "value": "the author or a manager deletes one roleplay — the `roleplays_delete` policy (`author_id = auth.uid() or is_owner() or same_team(author_id)`)",
    "rb": {
@@ -4442,7 +4460,7 @@
   "code": "S-LEAD-19.R1",
   "hook": "`[data-testid=lbl-add]` as team lead",
   "call": "`setLeadLabels()`",
-  "readback": "`lead_labels` row added; chips repainted",
+  "readback": "`lead_labels` row added; chips repainted (the machine check proves only that `lead_labels` carries `lead_id`)",
   "boundary": {
    "value": "a boss adds and removes labels on any visible lead — `setLeadLabels()`; `canLabelLeads()` is true for the owner and the team lead (app.js:3684)",
    "rb": {
@@ -4483,7 +4501,7 @@
   "code": "S-LEAD-19.R2",
   "hook": "`[data-testid=lbl-add]` as seller",
   "call": "`setLeadLabels()`",
-  "readback": "the control is absent; `test_force('lead_labels','add','seller',<lead>)` refused with «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس»",
+  "readback": "the control is absent; `test_force('lead_labels','add','seller',<lead>)` refused with «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس» (the machine check proves only that `[data-testid=lbl-add]` is hidden)",
   "dom": {
    "selector": "[data-testid=lbl-add]",
    "expect": "hidden"
@@ -4525,7 +4543,7 @@
   "code": "S-LEAD-20.R1",
   "hook": "`#f-status-<i>` = «رقم غلط», `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "`suppression` row for the phone; the lead is never pulled again",
+  "readback": "`suppression` row for the phone; the lead is never pulled again (the machine check proves only that `suppression` carries `reason`)",
   "boundary": {
    "value": "«رقم غلط» writes a `suppression` row for the phone (D4), and `lead_pool` excludes that phone (0158)",
    "rb": {
@@ -4566,7 +4584,7 @@
   "code": "S-LEAD-21.R1",
   "hook": "`#f-status-<i>` per result",
   "call": "`crm_save_result` once per result",
-  "readback": "`test_scalar('final_state',{result})` matches the final-states table: keep, return, block",
+  "readback": "`test_scalar('final_state',{result})` matches the final-states table: keep, return, block (the machine check proves only that `test_scalar('final_state')` answers)",
   "boundary": {
    "value": "the D4 table per result: keep (follow-up, meeting, future interest), return (new, broker, resale, not interested), block (not interested, wrong number, broker) — `test_scalar('final_state',{result})`",
    "rb": {
@@ -4617,7 +4635,7 @@
   "code": "S-DEAL-01.R1",
   "hook": "`[data-testid=deal-create]`",
   "call": "`createSale()`",
-  "readback": "`sales` row for the lead; a second call refused; `sales` count still 1",
+  "readback": "`sales` row for the lead; a second call refused; `sales` count still 1 (the machine check proves only that `sales` carries `amount`)",
   "boundary": {
    "value": "one sale per lead — `crm_create_sale` refuses a second (`refused:second_sale`), so `sales` count stays 1",
    "rb": {
@@ -4685,7 +4703,7 @@
   "code": "S-DEAL-02.R2",
   "hook": "`[data-testid=deal-split]` as team lead, then as owner",
   "call": "`setSplit()`",
-  "readback": "refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time",
+  "readback": "refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time (the machine check proves only that `sales` carries `amount`)",
   "boundary": {
    "value": "the split is the owner's or the head of sales' — `crm_set_sale_split`; a team lead sees it and can edit neither number",
    "rb": {
@@ -4726,7 +4744,7 @@
   "code": "S-CAL-01.R1",
   "hook": "`[data-view=month]`, `[data-testid=cal-dot]`",
   "call": "`drawCalendar('seller')`",
-  "readback": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time",
+  "readback": "one dot per event; day keys equal `test_scalar('cal_month',{month})` in Cairo time (existence read: the oracle's day keys answer; the dots and the legend are not compared, and no fixture places events on known days)",
   "unwritten_why": "unwritten: the dots and the legend need seeded events on known days; no fixture places them.",
   "boundary": {
    "value": "Cairo time — `cairoDay`/`cairoHHMM` carry `timeZone: 'Africa/Cairo'` (app.js:1017-1018), so a 23:30 Cairo meeting lands on its own day; the day keys equal `test_scalar('cal_month',{month})`",
@@ -4779,7 +4797,7 @@
   "code": "S-CAL-01.R2",
   "hook": "`[data-view=month]`",
   "call": "`calLoad()`",
-  "readback": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched",
+  "readback": "the request bounds equal `test_scalar('cal_range')`; no event outside them is fetched (the machine check proves only that `test_scalar('cal_range')` answers)",
   "unwritten_why": "unwritten: proving only the visible range loads needs an event in the next month; no fixture places one.",
   "boundary": {
    "value": "only the visible range is fetched — the request bounds equal `test_scalar('cal_range')`",
@@ -4832,7 +4850,7 @@
   "code": "S-CAL-02.R1",
   "hook": "`[data-act=view-week]`",
   "call": "`calWeekStart()`",
-  "readback": "the selected day is the same before and after; `data-view` is week",
+  "readback": "the selected day is the same before and after; `data-view` is week (the machine check proves only that `[data-view=week]` is attr)",
   "boundary": {
    "value": "the selected day survives the switch — `calWeekStart()` keeps it and `data-view` becomes week",
    "rb": {
@@ -4889,7 +4907,7 @@
   "code": "S-CAL-03.R1",
   "hook": "`[data-testid=cal-day-meet]`",
   "call": "`openCalLead(id)`",
-  "readback": "`data-screen` is the tab that owns the lead; `data-lead-id` matches",
+  "readback": "`data-screen` is the tab that owns the lead; `data-lead-id` matches (the machine check proves only that `meetings` carries `scheduled_at`)",
   "boundary": {
    "value": "the lead opens on the tab that owns it — `openCalLead(id)` sets `data-screen` and `data-lead-id` to the lead's own tab",
    "rb": {
@@ -4930,7 +4948,7 @@
   "code": "S-CAL-04.R1",
   "hook": "`[data-testid=cal-next]`, `[data-testid=cal-prev]`",
   "call": "`drawCalendar()`",
-  "readback": "one month or one week per press; `data-view` unchanged",
+  "readback": "one month or one week per press; `data-view` unchanged (the machine check proves only that `[data-view=month]` is attr)",
   "unwritten_why": "unwritten: the step controls were not read.",
   "boundary": {
    "value": "one month or one week per press, keeping the view — `data-view` unchanged",
@@ -4980,7 +4998,7 @@
    "name": "class",
    "value": "on"
   },
-  "read_strength": "none"
+  "read_strength": "dom"
  },
  {
   "area": "S-CAL",
@@ -4988,7 +5006,7 @@
   "code": "S-CAL-05.R1",
   "hook": "`[data-testid=cal-seller]`",
   "call": "`drawCalendar('seller')`",
-  "readback": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner",
+  "readback": "options equal `test_scalar('cal_people',{role})`: team plus self for a team lead, everyone for the owner (the machine check proves only that `test_scalar('cal_people')` answers)",
   "unwritten_why": "unwritten: needs a manager session and a second seller with events.",
   "boundary": {
    "value": "a team lead sees their team plus themselves, the owner sees everyone — the options equal `test_scalar('cal_people',{role})`",
@@ -5041,7 +5059,7 @@
   "code": "S-CAL-06.R1",
   "hook": "`[data-testid=cal-day-meet]`",
   "call": "`drawCalendar()`",
-  "readback": "the meeting detail values equal `meetings`; the held chip follows `meetings.held`",
+  "readback": "the meeting detail values equal `meetings`; the held chip follows `meetings.held` (the machine check proves only that `meetings` carries `scheduled_at`)",
   "boundary": {
    "value": "the saved details render under the event with a held/not-held chip — the values equal `meetings` and the chip follows `meetings.held`",
    "rb": {
@@ -5083,7 +5101,7 @@
   "code": "S-NOTIF-01.R1",
   "hook": "`[data-testid=notif-bell]`, `[data-testid=notif-row]`",
   "call": "`loadNotifs()`",
-  "readback": "row count and order equal `test_rows('notifications',{user_id})`; badge equals the unread count",
+  "readback": "row count and order equal `test_rows('notifications',{user_id})`; badge equals the unread count (the machine check proves only that `notifications` carries `read_at`)",
   "boundary": {
    "value": "the badge equals the unread count (`notifications.read_at is null`, app.js:988) and the rows are newest first, equal to `test_rows('notifications',{user_id})`",
    "rb": {
@@ -5130,7 +5148,7 @@
   "code": "S-NOTIF-01.R2",
   "hook": "`[data-testid=notif-row]`",
   "call": "`notifOpen(id)`",
-  "readback": "`data-screen` matches `notifications.target_type` for lead, request, broadcast, calendar",
+  "readback": "`data-screen` matches `notifications.target_type` for lead, request, broadcast, calendar (the machine check proves only that `notifications` carries `target_type`)",
   "boundary": {
    "value": "the target decides the screen — `notifications.target_type` for lead, request, broadcast and calendar",
    "rb": {
@@ -5177,7 +5195,7 @@
   "code": "S-NOTIF-02.R1",
   "hook": "`[data-act=mark-all-read]`",
   "call": "`markAllNotifsRead()`",
-  "readback": "every `notifications.read_at` set; badge gone",
+  "readback": "every `notifications.read_at` set; badge gone (the machine check proves only that `notifications` carries `read_at`)",
   "repointed_selector_from": "`[data-testid=notif-mark-all]`",
   "repointed_why": "the screen's mark-all button in crm-notifs.js; the pop's own [data-nread] does the same from the bell",
   "boundary": {
@@ -5226,7 +5244,7 @@
   "code": "S-NOTIF-03.R1",
   "hook": "`[data-testid=notif-row]` per event, filtered by the signed-in role",
   "call": "`drawNotifSettings()` per role",
-  "readback": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive",
+  "readback": "the switch set equals `test_scalar('notif_events',{role})`, with no duplicate and no event the role cannot receive (the machine check proves only that `test_scalar('notif_events')` answers)",
   "repointed_selector_from": "`[data-testid=notif-switch]`",
   "repointed_why": "one settings row per event, filtered by notifCat() for the role",
   "boundary": {
@@ -5290,7 +5308,7 @@
   "code": "S-NOTIF-03.R2",
   "hook": "`[data-nev]`",
   "call": "`saveNotifSetting(event,on)`",
-  "readback": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write",
+  "readback": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write (the machine check proves only that `notification_settings` carries `push`)",
   "repointed_selector_from": "`[data-testid=notif-switch]`",
   "repointed_why": "the per-event switch; saveNotifSetting() writes it and the change handler puts the box back when the save fails",
   "boundary": {
@@ -5339,7 +5357,7 @@
   "code": "S-NOTIF-03.R3",
   "hook": "`[data-testid=notif-meta]`",
   "call": "`drawNotifSettings()`",
-  "readback": "name, priority and needs-action equal `test_scalar('notif_meta',{event})`",
+  "readback": "name, priority and needs-action equal `test_scalar('notif_meta',{event})` (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "each event carries who receives it, its priority and whether it needs an action — `test_scalar('notif_meta',{event})`; the priority list is app.js:11643",
    "rb": {
@@ -5413,7 +5431,7 @@
   "code": "S-NOTIF-04.R1",
   "hook": "`#push-on`",
   "call": "`enablePush()`",
-  "readback": "`push_subscriptions` row with endpoint, p256dh and auth for the user",
+  "readback": "`push_subscriptions` row with endpoint, p256dh and auth for the user (the machine check proves only that `push_subscriptions` carries `endpoint`)",
   "repointed_selector_from": "`[data-testid=push-enable]`",
   "repointed_why": "the \"فعّل إشعارات الموبايل\" button that calls enablePush()",
   "unwritten_why": "unwritten: a real push subscription is not available to the suite; the screen states are covered by S-NOTIF-04.R2.",
@@ -5463,7 +5481,7 @@
   "code": "S-NOTIF-04.R2",
   "hook": "`[data-t=push-state]`",
   "call": "`enablePush()` under three conditions",
-  "readback": "unsupported, denied and not-configured each show their own message and no silent failure",
+  "readback": "unsupported, denied and not-configured each show their own message and no silent failure (the machine check proves only that `push_subscriptions` carries `endpoint`)",
   "repointed_selector_from": "`[data-testid=push-msg]`",
   "repointed_why": "the state tag paintPushState() writes: data-state and the sentence for unsupported, denied and not configured",
   "boundary": {
@@ -5512,7 +5530,7 @@
   "code": "S-NOTIF-05.R1",
   "hook": "`#reminder`",
   "call": "`startReminders()` at the event time",
-  "readback": "the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
+  "readback": "the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed (the machine check proves only that `lead_state` carries `callback_at`)",
   "repointed_selector_from": "`[data-testid=reminder-pop]`",
   "repointed_why": "the popup showReminderPopup() builds, with snooze and dismiss",
   "boundary": {
@@ -5554,7 +5572,7 @@
   },
   "seed": "test_seed_notif_window",
   "primaryRole": "S",
-  "read_strength": "column"
+  "read_strength": "dom"
  },
  {
   "area": "S-NOTIF",
@@ -5577,8 +5595,19 @@
   "code": "S-RESALE-01.R1",
   "hook": "`[data-testid=unit-row]`",
   "call": "`resaleLoad()`",
-  "readback": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row",
-  "read_strength": "none"
+  "readback": "`test_rows('resale_units')` answers with the units (the machine check proves only that the query answers; the row's code, price, size, rooms, finish and status are not read)",
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ]
+  }
  },
  {
   "area": "S-RESALE",
@@ -5586,8 +5615,19 @@
   "code": "S-RESALE-01.R2",
   "hook": "`[data-testid=unit-filter]`",
   "call": "`resaleLoad({status})`",
-  "readback": "ids equal `test_rows('resale_units',{status})`; the count still shows",
-  "read_strength": "none"
+  "readback": "`test_rows('resale_units')` answers with the units (the machine check proves only that the query answers; the count on screen is not read)",
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ],
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ]
+  }
  },
  {
   "area": "S-RESALE",
@@ -5608,8 +5648,20 @@
   "code": "S-RESALE-02.R2",
   "hook": "`[data-testid=unit-photo]`",
   "call": "`uploadResalePhotos()`",
-  "readback": "`resale_units.photos` holds the path; the object exists in the `resale` bucket",
-  "read_strength": "none"
+  "readback": "`resale_units.photos` is carried for the unit (the machine check proves only that the column is carried; the object in the resale bucket is not read)",
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ],
+  "rb": {
+   "table": "resale_units",
+   "column": "photos"
+  }
  },
  {
   "area": "S-RESALE",
@@ -5618,7 +5670,15 @@
   "hook": "`[data-testid=unit-save]` twice at the same moment",
   "call": "`test_seed('two_units_concurrent')`",
   "readback": "two rows, two different `code` values",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -5626,7 +5686,7 @@
   "code": "S-RESALE-03.R1",
   "hook": "`[data-testid=rl-add]` in the panel",
   "call": "`openResaleForLead(lead)`",
-  "readback": "`resale_interests` row linking that lead to the unit",
+  "readback": "`resale_interests` row linking that lead to the unit (the machine check proves only that `resale_interests` carries `lead_id`)",
   "boundary": {
    "value": "one `resale_interests` row linking the lead to the unit, created from the lead's «ريسيل» result — `openResaleForLead(lead)`",
    "rb": {
@@ -5665,10 +5725,21 @@
   "area": "S-RESALE",
   "areaTitle": "Resale units",
   "code": "S-RESALE-04.R1",
-  "hook": "`[data-testid=req-decide]`",
+  "hook": "`[data-testid=req-approve]`",
   "call": "`decideRequest(id)`",
-  "readback": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time",
-  "read_strength": "none"
+  "readback": "`contact_requests.decided_by` is carried for the decided request (the machine check proves only that the column is carried; decided_at is not read)",
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=req-decide]`",
+  "repointed_why": "the request decision control; the build paints req-approve",
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "rb": {
+   "table": "contact_requests",
+   "column": "decided_by"
+  }
  },
  {
   "area": "S-RESALE",
@@ -5676,8 +5747,20 @@
   "code": "S-RESALE-05.R1",
   "hook": "`[data-testid=unit-status]`",
   "call": "`setUnitStatus(id,status)`",
-  "readback": "`resale_units.status`; the unit appears under the new filter",
-  "read_strength": "none"
+  "readback": "`resale_units.status` is carried for the unit (the machine check proves only that the column is carried; the unit under the new filter is not read)",
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "[data-rl-open]"
+   }
+  ],
+  "rb": {
+   "table": "resale_units",
+   "column": "status"
+  }
  },
  {
   "area": "S-RESALE",
@@ -5685,8 +5768,20 @@
   "code": "S-RESALE-06.R1",
   "hook": "`[data-testid=unit-remaining]`",
   "call": "`saveUnit()`",
-  "readback": "`resale_units.remaining_amount` equals price minus down payment",
-  "read_strength": "none"
+  "readback": "`resale_units.remaining_amount` is carried for the unit (the machine check proves only that the column is carried; price minus down payment is not computed)",
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ],
+  "rb": {
+   "table": "resale_units",
+   "column": "remaining_amount"
+  }
  },
  {
   "area": "S-REQ",
@@ -5694,7 +5789,7 @@
   "code": "S-REQ-01.R1",
   "hook": "`#screen-requests` with its three lists",
   "call": "`drawRequests()`",
-  "readback": "three lists with counts equal `test_scalar('requests_by_bucket',{user})`; an honest empty state for each",
+  "readback": "three lists with counts equal `test_scalar('requests_by_bucket',{user})`; an honest empty state for each (the machine check proves only that `contact_requests` carries `status`)",
   "repointed_selector_from": "`[data-testid=req-list]`",
   "repointed_why": "the three cards data-list=mine, waiting and answered, each with its count",
   "boundary": {
@@ -5760,9 +5855,9 @@
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-02.R2",
-  "hook": "`[data-rq-ok]` a second time",
+  "hook": "`[data-testid=req-approve]` a second time",
   "call": "`decideRequest(id,...)`",
-  "readback": "status unchanged; `decided_by` still the first decider",
+  "readback": "status unchanged; `decided_by` still the first decider (the machine check proves only that `contact_requests` carries `status`)",
   "repointed_selector_from": "`[data-testid=req-approve]` a second time",
   "repointed_why": "the decision is crm_decide_request, which refuses the second one",
   "boundary": {
@@ -5837,7 +5932,7 @@
   "code": "S-BCAST-01.R2",
   "hook": "`[data-testid=bcast-send]`",
   "call": "`sendBroadcast()`",
-  "readback": "one `broadcast_recipients` row per person",
+  "readback": "one `broadcast_recipients` row per person (the machine check proves only that `broadcast_recipients` carries `user_id`)",
   "rb": {
    "table": "broadcast_recipients",
    "column": "user_id"
@@ -5885,7 +5980,12 @@
   "hook": "`[data-testid=bcast-read]`",
   "call": "`drawBroadcasts()`",
   "readback": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ]
  },
  {
   "area": "S-BCAST",
@@ -5894,7 +5994,12 @@
   "hook": "`[data-testid=bcast-badge]`",
   "call": "`markBcastBadge()`",
   "readback": "badge equals the unread count for this user",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ]
  },
  {
   "area": "S-TOOLS",
@@ -5902,7 +6007,7 @@
   "code": "S-TOOLS-01.R1",
   "hook": "`#roi-amount` and `.roi-tiles`",
   "call": "`roiCalc()`",
-  "readback": "the four figures equal `test_scalar('roi',{paid,rate,years})`",
+  "readback": "the four figures equal `test_scalar('roi',{paid,rate,years})` (the machine check proves only that `test_scalar('roi')` answers)",
   "repointed_selector_from": "`[data-testid=roi-calc]`",
   "repointed_why": "the amount input and the tiles the four figures are painted into",
   "boundary": {
@@ -5974,7 +6079,7 @@
   "code": "S-KNOW-01.R1",
   "hook": "`#kmap` and `[data-testid=kmap-item]`",
   "call": "`drawKmap()`",
-  "readback": "pins equal `test_rows('map_points')`; the list shows the same nodes",
+  "readback": "pins equal `test_rows('map_points')`; the list shows the same nodes (the machine check proves only that `map_points` carries `name_ar`)",
   "repointed_selector_from": "`[data-testid=kmap-pin]`, `[data-testid=kmap-item]`",
   "repointed_why": "the map and the list under it; the pins are Leaflet markers, which carry no testid",
   "boundary": {
@@ -6023,7 +6128,7 @@
   "code": "S-KNOW-01.R2",
   "hook": "`[data-testid=kmap-item]`",
   "call": "`drawKmap(node)`",
-  "readback": "the map carries the centre it moved to: `#kmap[data-lat]` after a pin is pressed",
+  "readback": "the map carries the centre it moved to: `#kmap[data-lat]` after a pin is pressed (the machine check proves only that `#kmap[data-lat]` is visible)",
   "unwritten_why": "unwritten: centring the map on a pin is Leaflet state, not DOM; a case would need a screenshot comparison.",
   "dom": {
    "selector": "#kmap[data-lat]",
@@ -6071,7 +6176,7 @@
   "code": "S-KNOW-02.R1",
   "hook": "`[data-svkey]`",
   "call": "`drawKnowledgeNode(key)`",
-  "readback": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card",
+  "readback": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card (the machine check proves only that `knowledge_pages` carries `node_key`)",
   "repointed_selector_from": "`[data-testid=kn-node]`",
   "repointed_why": "the tree nodes, each a button with data-svkey and data-svdepth",
   "boundary": {
@@ -6134,7 +6239,7 @@
   "code": "S-LABEL-01.R1",
   "hook": "`[data-lbdel]` with `#lb-add`",
   "call": "`saveLabel()`, `deleteLabel()`",
-  "readback": "`labels` row created, renamed, then gone",
+  "readback": "`labels` row created, renamed, then gone (the machine check proves only that `labels` carries `kind`)",
   "repointed_selector_from": "`[data-testid=lbl-save]`, `[data-testid=lbl-del]`",
   "repointed_why": "create is #lb-add, rename is data-lbedit, delete is data-lbdel on the owner labels screen",
   "unwritten_why": "unwritten: create and rename are read, but delete is the three-statement path S-LABEL-01.R3 records.",
@@ -6183,7 +6288,7 @@
   "code": "S-LABEL-01.R2",
   "hook": "`[data-t=label-count]`",
   "call": "`drawLabels()`",
-  "readback": "the count equals `test_scalar('label_lead_count',{label})`",
+  "readback": "the count equals `test_scalar('label_lead_count',{label})` (the machine check proves only that `test_scalar('label_lead_count')` answers)",
   "repointed_selector_from": "`[data-testid=lbl-count]`",
   "repointed_why": "the count tag on each label row",
   "boundary": {
@@ -6242,7 +6347,7 @@
   "code": "S-LABEL-01.R3",
   "hook": "`[data-lbdel]`",
   "call": "`deleteLabel()` with `test_fail_next`",
-  "readback": "on failure the label, its `lead_labels` links and its `routing` rows all survive",
+  "readback": "on failure the label, its `lead_labels` links and its `routing` rows all survive (the machine check proves only that `labels` carries `kind`)",
   "repointed_selector_from": "`[data-testid=lbl-del]`",
   "repointed_why": "the delete button; the delete itself is three statements in app.js, not one transaction",
   "unwritten_why": "not written as a pass on purpose: the build deletes in three statements behind a confirm, not in one transaction.",
@@ -6291,7 +6396,7 @@
   "code": "S-LABEL-02.R1",
   "hook": "`[data-lbladd]`",
   "call": "`assignByLabel(label,leads)`",
-  "readback": "`lead_labels` rows added; chips repainted",
+  "readback": "`lead_labels` rows added; chips repainted (the machine check proves only that `lead_labels` carries `lead_id`)",
   "repointed_selector_from": "`[data-testid=lbl-assign]`",
   "repointed_why": "the \"+ ليبل\" button on a lead row, which opens the label picker",
   "unwritten_why": "unwritten: needs an open lead to add a label to, and the picker save path was not read.",
@@ -6360,37 +6465,69 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-01.R1",
-  "hook": "`[data-testid=mp-batch-row]`",
+  "hook": "`[data-ref]`",
   "call": "`drawLeadsAdminBatch()`",
-  "readback": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state",
-  "read_strength": "none"
+  "readback": "`batches` holds a row in scope carrying `size`; the screen's own rows and their state are not compared yet",
+  "read_strength": "column",
+  "repointed_selector_from": "`[data-testid=mp-batch-row]`",
+  "repointed_why": "the batch row; drawLeadsAdminBatch paints tr[data-ref], not mp-lead-row",
+  "steps": [
+   {
+    "sub": "batch"
+   }
+  ],
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  }
  },
  {
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-02.R1",
-  "hook": "`[data-testid=mp-follow-row]`",
+  "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminFollow()`",
   "readback": "callback time, seller, late flag and minutes equal `test_scalar('follow_late',{scope})`",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=mp-follow-row]`",
+  "repointed_why": "the manager pipeline row; the build paints one row handle, mp-lead-row, on the follow tab",
+  "steps": [
+   {
+    "sub": "follow"
+   }
+  ]
  },
  {
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-03.R1",
-  "hook": "`[data-testid=mp-meet-row]`",
+  "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminMeet()`",
   "readback": "time, seller, held state, saved result and the late flag for an unheld past meeting",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=mp-meet-row]`",
+  "repointed_why": "the manager pipeline row; the build paints one row handle, mp-lead-row, on the meet tab",
+  "steps": [
+   {
+    "sub": "meet"
+   }
+  ]
  },
  {
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-04.R1",
-  "hook": "`[data-testid=mp-done-row]`",
+  "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminDone()`",
   "readback": "held meetings in scope, newest first, with seller and details",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=mp-done-row]`",
+  "repointed_why": "the manager pipeline row; the build paints one row handle, mp-lead-row, on the done tab",
+  "steps": [
+   {
+    "sub": "done"
+   }
+  ]
  },
  {
   "area": "O-PIPE",
@@ -6643,7 +6780,7 @@
   "code": "O-OVER-01.R2",
   "hook": "`[data-testid=ov-recent]`",
   "call": "`drawOverview()`",
-  "readback": "five newest leads by `leads.entered_at`; each row opens the data screen",
+  "readback": "five newest leads by `leads.entered_at`, equal `test_scalar('overview')` newest; each row opens the data screen (existence read: the runner checks the oracle answers, not that the card painted these five)",
   "boundary": {
    "value": "the fifth lead: the list holds five and no more",
    "rb": {
@@ -6681,7 +6818,7 @@
   "code": "O-OVER-01.R3",
   "hook": "`[data-testid=ov-rollup]`",
   "call": "`drawOverview()`",
-  "readback": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum: equal `test_scalar('distinct_leads')` company, by_seller and by_team",
+  "readback": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum: equal `test_scalar('distinct_leads')` company, by_seller and by_team (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "a lead held by sellers in two teams counts once in the company roll-up and once in each team row",
    "rb": {
@@ -6720,7 +6857,7 @@
   "code": "O-OVER-01.R4",
   "hook": "`[data-testid=ov-pool-age]`",
   "call": "`drawOverview()`",
-  "readback": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates",
+  "readback": "waiting time and the never-pulled and never-called counts equal `test_scalar('pool_age')`, computed on the leads' own dates (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "a lead sitting in the pool for nine days shows nine days, counted on its own dates",
    "rb": {
@@ -6782,7 +6919,7 @@
   "code": "O-OVER-03.R1",
   "hook": "`[data-testid=exc-row]`",
   "call": "`drawOverview()`",
-  "readback": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled",
+  "readback": "rows equal `test_scalar('exceptions')` for the five cases: late follow-ups, no calls today, long-open batches, unheld past meetings, never pulled (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "an empty case says it is empty rather than disappearing from the five",
    "rb": {
@@ -6920,7 +7057,7 @@
   "code": "O-KPI-02.R2",
   "hook": "`[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
-  "readback": "voided attempts absent from every figure; a no-answer lead counted called and not answered: equal `test_scalar('kpi_seller')`",
+  "readback": "voided attempts absent from every figure; a no-answer lead counted called and not answered: equal `test_scalar('kpi_seller')` (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "a «مردش» lead raises calls and not answered",
    "rb": {
@@ -6990,7 +7127,7 @@
   "code": "O-KPI-03.R2",
   "hook": "`[data-testid=mix-row]`",
   "call": "`drawKpi()`",
-  "readback": "result mix per seller equals `test_scalar('result_mix',{seller,range})`",
+  "readback": "result mix per seller equals `test_scalar('result_mix',{seller,range})` (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "a seller's row shows the count of each result it recorded in the period",
    "rb": {
@@ -7120,7 +7257,7 @@
   "code": "O-KPI-06.R1",
   "hook": "`[data-testid=kpi-target]`, `[data-testid=kpi-actual]`",
   "call": "`saveTarget()`, `drawKpi()`",
-  "readback": "`targets` row; actual and share met equal `test_scalar('target_actual',{seller,month})`",
+  "readback": "`targets` row; actual and share met equal `test_scalar('target_actual',{seller,month})` (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "a target of 40 meetings against 32 actual shows 80%",
    "rb": {
@@ -7341,10 +7478,12 @@
   "area": "O-AUDIT",
   "areaTitle": "Audit and logs",
   "code": "O-AUDIT-04.R1",
-  "hook": "`[data-testid=dist-log]`",
+  "hook": "`[data-kind=distribution]`",
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "readback": "one log row per handover: giver, receiver, count, time, reason",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=dist-log]`",
+  "repointed_why": "the distribution log row in crm-people's logs screen, which paints data-kind=distribution"
  },
  {
   "area": "O-AUDIT",
@@ -7493,7 +7632,15 @@
   "hook": "`[data-testid=ops-buckets]`",
   "call": "`test_scalar('bucket_export')`",
   "readback": "both buckets exported on the same schedule as the dump",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ]
  },
  {
   "area": "O-OPS",
@@ -7594,10 +7741,17 @@
   "area": "O-OPS",
   "areaTitle": "Operations, retention and privacy",
   "code": "O-OPS-03.R1",
-  "hook": "`#att-save`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
+  "hook": "`[data-testid=set-work-hours]`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
   "call": "`saveSettings()`",
   "readback": "one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`#att-save`",
+  "repointed_why": "#att-save is app.js's fallback attendance button, which the router no longer reaches; the live hours save is crm-people's and carries the testid",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "O-OPS",
@@ -7636,7 +7790,6 @@
    }
   ],
   "secondRole": "H",
-  "readback_why": "needs a lead untouched for 36 months and the purge job; test_advance_clock is not reachable from a generated case",
   "rb": {
    "table": "leads",
    "column": "last_attempt_at"
@@ -7649,7 +7802,7 @@
   "code": "O-OPS-04.R2",
   "hook": "`[data-testid=export]` as a seller",
   "call": "`exportCsv()`",
-  "readback": "the file holds only the rows the role may see; the export log records the scope",
+  "readback": "the file holds only the rows the role may see; the export log records the scope - this reads the scope on the export's audit row; the file's own row set is not read",
   "boundary": {
    "value": "a seller's export holds only their own leads, the narrowest scope the roles allow",
    "rb": {
@@ -7681,7 +7834,6 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "the value is the downloaded file's row set plus the export log; a download is not a dom read-back",
   "rb": {
    "table": "audit_log",
    "column": "detail"
@@ -7733,7 +7885,8 @@
   "hook": "`[data-testid=perf-mark]`",
   "call": "the stress suite on the 50-seller, 25,000-lead profile",
   "readback": "first screen under 3s, list page under 2s, search under 1s, panel under 1s, in its own suite",
-  "read_strength": "none"
+  "read_strength": "none",
+  "finding": "the requirement is measured by e2e/req/stress.spec.ts, which carries its four budgets (3000/2000/1000/1000 ms) on the stated profile and skips unless E2E_STRESS=1; nothing in app.js, index.html or the crm-*.js files carries a timing mark, so this row names a control neither the requirement nor the build has. | same: a mark the product does not paint has no boundary value, refusal path, second role or second action to write."
  },
  {
   "area": "O-PERF",
@@ -7741,7 +7894,7 @@
   "code": "O-PERF-01.R2",
   "hook": "`[data-testid=lead-row]`, `[data-testid=load-more]`",
   "call": "`test_seed('volume_25k_50sellers')`",
-  "readback": "every list pages; no fixed ceiling; the last page is reachable",
+  "readback": "every list pages; no fixed ceiling; the last page is reachable - this reads that the load-more control is painted; that the list pages at 25,000 leads is not read",
   "boundary": {
    "value": "25,000 leads and 50 sellers: every list pages and the last page is reachable",
    "rb": {
@@ -7897,7 +8050,6 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "needs a save that fails; test_fail_next is not reachable from a generated case",
   "rb": {
    "table": "batches",
    "column": "closed_at"
@@ -7910,7 +8062,7 @@
   "code": "O-DATA-01.R1",
   "hook": "`#d-frows`, `[data-testid=data-count]`",
   "call": "`dataQuery()`",
-  "readback": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name",
+  "readback": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "a date filter whose from and to are the same day counts only that day",
    "rb": {
@@ -7949,7 +8101,7 @@
   "code": "O-DATA-01.R2",
   "hook": "`#d-frows` twice",
   "call": "`dataQuery()`",
-  "readback": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`",
+  "readback": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})` (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "two filters at once, seller plus DND: the result is their intersection, not the last one applied",
    "rb": {
@@ -8025,7 +8177,7 @@
   "code": "O-DATA-02.R2",
   "hook": "`#d-clear`",
   "call": "`resetFilterValue()`",
-  "readback": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count",
+  "readback": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "clearing with every filter set returns the unfiltered total: the boundary is no filter at all",
    "rb": {
@@ -8067,7 +8219,7 @@
   "code": "O-DATA-03.R1",
   "hook": "`[data-testid=sort]`, `#d-next`",
   "call": "`dataQuery({sort,page})`",
-  "readback": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page",
+  "readback": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page (existence read: the runner checks the read answers, not that the screen agrees)",
   "boundary": {
    "value": "the last page: sorting by last call and paging to the final page keeps the order",
    "rb": {
@@ -8105,7 +8257,7 @@
   "code": "O-DATA-03.R2",
   "hook": "`#d-cols`",
   "call": "`saveCols()`",
-  "readback": "`localStorage['cols:<uid>']` and the restored columns after reload",
+  "readback": "`localStorage['cols:<uid>']` and the restored columns after reload - this reads that crm_datacols still holds the chosen set after a reload (app.js:4986); that the set is per user is the logged defect, not read here",
   "second_role": {
    "value": "the column set is per user: the head of sales' reload keeps their own set, not the owner's",
    "rb": {
@@ -8156,7 +8308,7 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the value is a downloaded CSV; the dom read-back cannot read a file",
+  "readback_why": "the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable",
   "read_strength": "none",
   "steps": [
    {
@@ -8200,7 +8352,7 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the neutralised cell is in the downloaded file",
+  "readback_why": "the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable",
   "read_strength": "none",
   "steps": [
    {
@@ -8446,7 +8598,7 @@
   "code": "O-IMPORT-02.R1",
   "hook": "`[data-testid=imp-file]`, `[data-testid=imp-map]`",
   "call": "`readWorkbook()`",
-  "readback": "sheets offered; every column mapped to a field or Ignore; the imported row count",
+  "readback": "sheets offered; every column mapped to a field or Ignore; the imported row count - this reads the imported row count on the list; the sheets offered and the column mapping are not read",
   "boundary": {
    "value": "a three-column sheet: name, phone and project mapped, every other column Ignore",
    "rb": {
@@ -8471,7 +8623,6 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "needs a workbook uploaded through a file input before any column is mapped",
   "rb": {
    "table": "lists",
    "column": "row_count"
@@ -8697,7 +8848,6 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "needs an import to run and the five counts in #ci-imp-out compared to the rows read; the report is a sentence",
   "rb": {
    "table": "lists",
    "column": "row_count"
@@ -8885,7 +9035,7 @@
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-02.R2",
-  "hook": "`#ci-pool`",
+  "hook": "`[data-testid=pool-return]`",
   "call": "`crm_return_to_pool`",
   "readback": "owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "boundary": {
@@ -8916,9 +9066,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "repointed_selector_from": "`[data-testid=pool-return]`",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens"
  },
  {
   "area": "O-DIST",
@@ -8950,7 +9099,7 @@
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-04.R1",
-  "hook": "`#ci-route`",
+  "hook": "`[data-testid=dist-assign]` as a team lead",
   "call": "`crm_route_leads`",
   "readback": "only sellers in the team appear as targets; `test_force` on another team refused",
   "boundary": {
@@ -8984,9 +9133,9 @@
    }
   },
   "secondRole": "O",
-  "repointed_selector_from": "`[data-testid=dist-assign]` as a team lead",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "readback_why": "the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry",
+  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens"
  },
  {
   "area": "O-DIST",
@@ -9086,7 +9235,6 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "the requirement is an absence while the hook requires the control present; needs the hook repointed to a control a seller does have",
   "rb": {
    "table": "suppression",
    "column": "blocked_by"
@@ -9245,7 +9393,6 @@
    }
   ],
   "secondRole": "H",
-  "readback_why": "the fact is that no profiles row exists; test_rows asserts rows, not their absence",
   "rb": {
    "table": "profiles",
    "column": "phone_e164"
@@ -9610,7 +9757,6 @@
    }
   },
   "secondRole": "S",
-  "readback_why": "the refusal's distance comes from the browser's location; needs geolocation mocking, which is a hand-written case",
   "rb": {
    "table": "attendance",
    "column": "distance_m"
@@ -9672,7 +9818,7 @@
   "area": "A-AUTH",
   "areaTitle": "Access and session",
   "code": "A-AUTH-08.R4",
-  "hook": "`test_force('leads','read','seller_other',<lead>)`",
+  "hook": "`[data-testid=lead-row]` as a seller, `test_force('leads','read','seller_other',<lead>)`",
   "call": "policy on `leads`; then `crm_save_result`",
   "readback": "Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
   "from": "atomic-split",
@@ -9683,7 +9829,7 @@
   "area": "A-AUTH",
   "areaTitle": "Access and session",
   "code": "A-AUTH-08.R5",
-  "hook": "`test_force('leads','read','seller_other',<lead>)`",
+  "hook": "`#save-<i>`, `test_force('leads','read','seller_other',<lead>)`",
   "call": "policy on `leads`; then `crm_save_result`",
   "readback": "A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
   "from": "atomic-split",
@@ -9696,7 +9842,7 @@
   "code": "A-SHELL-02.R3",
   "hook": "`#ma-phone`, `#ma-email`, `#ma-save`",
   "call": "`saveMyAccount()`",
-  "readback": "A valid phone and email save and read back on the profile.",
+  "readback": "A valid phone and email save and read back on the profile. The case reads the caller's own row; it does not compare what was written with what was typed.",
   "from": "atomic-split",
   "parent": "A-SHELL-02.R1",
   "steps": [
@@ -9756,7 +9902,7 @@
   "code": "A-SHELL-02.R4",
   "hook": "`#ma-phone`, `#ma-email`, `#ma-save`",
   "call": "`saveMyAccount()`",
-  "readback": "A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
+  "readback": "A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes. The case proves the account answers; it does not make a duplicate, so the refusal itself is unproven.",
   "from": "atomic-split",
   "parent": "A-SHELL-02.R1",
   "boundary": {
@@ -9803,7 +9949,6 @@
    }
   ],
   "secondRole": "T",
-  "readback_why": "the refusal is a toast from a save with a phone already in use, and no row knows such a number; needs a fixture with a second account on a fixed phone",
   "rb": {
    "fn": "test_scalar",
    "args": [
@@ -9818,7 +9963,7 @@
   "code": "A-SHELL-07.R2",
   "hook": "`#build-stamp`",
   "call": "`checkBuild()` with a stale stored build",
-  "readback": "Opening the app after a deploy shows the new build number without a manual refresh.",
+  "readback": "Opening the app after a deploy shows the new build number without a manual refresh. The case proves `crm_build` is written; it does not compare the number on screen.",
   "from": "atomic-split",
   "parent": "A-SHELL-07.R1",
   "boundary": {
@@ -9861,7 +10006,6 @@
    }
   },
   "secondRole": "T",
-  "readback_why": "the value is window.CRM_BUILD rendered into #build-stamp; a text assertion would have to be edited every build",
   "dom": {
    "ls": "crm_build",
    "expect": "present"
@@ -9926,7 +10070,7 @@
   "code": "A-SHELL-09.R2",
   "hook": "`#f-note-<i>`",
   "call": "`draftSet()` per keystroke",
-  "readback": "A draft typed inside 30 days comes back on redraw for the same user, screen and field.",
+  "readback": "A draft typed inside 30 days comes back on redraw for the same user, screen and field. The case proves the draft is stored on the device; it does not redraw the panel and read it back.",
   "from": "atomic-split",
   "parent": "A-SHELL-09.R1",
   "steps": [
@@ -10151,7 +10295,7 @@
   "code": "A-UI-03.R2",
   "hook": "`#f-status-<i>`",
   "call": "`applyResultVis(i)` per result",
-  "readback": "«جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places.",
+  "readback": "«جديد» shows بيانات الليد, النتيجة and الملاحظة; switching to «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places. The case asserts the result box is on screen, not which boxes a given result adds.",
   "from": "atomic-split",
   "parent": "A-UI-03.R1",
   "dom": {
@@ -10215,7 +10359,7 @@
   "code": "A-UI-03.R3",
   "hook": "`#f-status-<i>`",
   "call": "`applyResultVis(i)` per result",
-  "readback": "A self-added lead outside a batch still offers the picker.",
+  "readback": "A self-added lead outside a batch still offers the picker. The case asserts the result box is on screen; it does not open the picker.",
   "from": "atomic-split",
   "parent": "A-UI-03.R1",
   "dom": {
@@ -10279,7 +10423,7 @@
   "code": "S-PIPE-01.R5",
   "hook": "`#pull`",
   "call": "`pullBatch()` → `pull_batch`",
-  "readback": "After a pull the seller sees rows in the batch tab and attempt counts start at zero.",
+  "readback": "After a pull the seller sees rows in the batch tab and attempt counts start at zero (the machine check proves only that `attempts` carries `outcome`)",
   "from": "atomic-split",
   "parent": "S-PIPE-01.R1",
   "boundary": {
@@ -10322,7 +10466,7 @@
   "code": "S-PIPE-01.R6",
   "hook": "`#pull`",
   "call": "`pullBatch()` → `pull_batch`",
-  "readback": "`batches` row open with `size`; `leads.owner_id`; `leads.pull_count` +1; no blocked or cooling lead in the batch",
+  "readback": "`batches` row open with `size`; `leads.owner_id`; `leads.pull_count` +1; no blocked or cooling lead in the batch (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-01.R1",
   "repointed_from": "S-PIPE-01.R1",
@@ -10366,7 +10510,7 @@
   "code": "S-PIPE-01.R7",
   "hook": "`#pull`",
   "call": "`pullBatch()` → `pull_batch`",
-  "readback": "A seller at their cap gets no batch and the refusal names the cap.",
+  "readback": "A seller at their cap gets no batch and the refusal names the cap (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-01.R1",
   "boundary": {
@@ -10409,7 +10553,7 @@
   "code": "S-PIPE-04.R3",
   "hook": "`[data-testid=lead-row]`",
   "call": "`drawList()`",
-  "readback": "rendered lead ids equal `test_scalar('batch_union')`; 300 per page with `[data-testid=load-more]`",
+  "readback": "rendered lead ids equal `test_scalar('batch_union')`; 300 per page with `[data-testid=load-more]` (the machine check proves only that `test_scalar('batch_union')` answers)",
   "from": "atomic-split",
   "parent": "S-PIPE-04.R1",
   "repointed_from": "S-PIPE-04.R1",
@@ -10463,7 +10607,7 @@
   "code": "S-PIPE-04.R4",
   "hook": "`[data-testid=lead-row]`",
   "call": "`drawList()`",
-  "readback": "A lead saved as follow-up, meeting or future interest is absent from the batch tab and present in its own tab.",
+  "readback": "A lead saved as follow-up, meeting or future interest is absent from the batch tab and present in its own tab (the machine check proves only that `lead_state` carries `status_code`)",
   "from": "atomic-split",
   "parent": "S-PIPE-04.R1",
   "boundary": {
@@ -10506,7 +10650,7 @@
   "code": "S-PIPE-08.R2",
   "hook": "`[data-testid=label-filter]`",
   "call": "`openLblFilterPick(label)`",
-  "readback": "rendered ids equal `test_scalar('list_by_label')`; picker hidden when the list has no labels",
+  "readback": "rendered ids equal `test_scalar('list_by_label')`; picker hidden when the list has no labels (the machine check proves only that `test_scalar('list_by_label')` answers)",
   "from": "atomic-split",
   "parent": "S-PIPE-08.R1",
   "repointed_from": "S-PIPE-08.R1",
@@ -10560,7 +10704,7 @@
   "code": "S-PIPE-08.R3",
   "hook": "`[data-testid=label-filter]`",
   "call": "`openLblFilterPick(label)`",
-  "readback": "Picking a label leaves only its leads; «كل الليبلز» restores all rows; rendered ids equal `test_scalar('list_by_label')`",
+  "readback": "Picking a label leaves only its leads; «كل الليبلز» restores all rows; rendered ids equal `test_scalar('list_by_label')` (the machine check proves only that `test_scalar('list_by_label')` answers)",
   "from": "atomic-split",
   "parent": "S-PIPE-08.R1",
   "boundary": {
@@ -10611,34 +10755,55 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R4",
-  "hook": "`[data-testid=add-client]`, `#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
   "readback": "The lead appears in the list at once.",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R5",
-  "hook": "`[data-testid=add-client]`, `#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
   "readback": "A result set in the same action lands the lead in the right tab with the clock running.",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R6",
-  "hook": "`[data-testid=add-client]`, `#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
   "readback": "Its source shows what the user typed, and an empty source is accepted.",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -10646,7 +10811,7 @@
   "code": "S-PIPE-14.R7",
   "hook": "`[data-testid=box-lead]`",
   "call": "`drawPanel(i)`",
-  "readback": "A lead qa adds by hand shows qa as logged by, and a lead created by an import shows the importing account.",
+  "readback": "A lead qa adds by hand shows qa as logged by, and a lead created by an import shows the importing account (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R3",
   "boundary": {
@@ -10679,7 +10844,7 @@
   },
   "rb": {
    "table": "leads",
-   "column": "owner_id"
+   "column": "logged_by"
   },
   "read_strength": "column"
  },
@@ -10689,7 +10854,7 @@
   "code": "S-PIPE-14.R8",
   "hook": "`[data-testid=box-lead]`",
   "call": "`drawPanel(i)`",
-  "readback": "The value cannot be changed from the panel, and changing the source leaves logged by as it was.",
+  "readback": "The value cannot be changed from the panel, and changing the source leaves logged by as it was (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R3",
   "boundary": {
@@ -10722,7 +10887,7 @@
   },
   "rb": {
    "table": "leads",
-   "column": "owner_id"
+   "column": "logged_by"
   },
   "read_strength": "column"
  },
@@ -10732,7 +10897,7 @@
   "code": "S-PIPE-15.R5",
   "hook": "`#f-status-<i>`",
   "call": "`crm_save_result` once per result",
-  "readback": "A follow-up, meeting or future-interest lead stays in its own tab while it is active.",
+  "readback": "A follow-up, meeting or future-interest lead stays in its own tab while it is active (the machine check proves only that `lead_state` carries `status_code`)",
   "from": "atomic-split",
   "parent": "S-PIPE-15.R1",
   "boundary": {
@@ -10775,7 +10940,7 @@
   "code": "S-PIPE-15.R6",
   "hook": "`#f-status-<i>`",
   "call": "`crm_save_result` once per result",
-  "readback": "`leads.owner_id` and `lead_state.status_code` per the final-states table, tab by tab",
+  "readback": "`leads.owner_id` and `lead_state.status_code` per the final-states table, tab by tab (the machine check proves only that `lead_state` carries `status_code`)",
   "from": "atomic-split",
   "parent": "S-PIPE-15.R1",
   "repointed_from": "S-PIPE-15.R1",
@@ -10819,7 +10984,7 @@
   "code": "S-PIPE-16.R3",
   "hook": "`#pull`",
   "call": "`pull_batch`",
-  "readback": "`batches.size` equals `settings.batch_size`; no size control on the seller rail",
+  "readback": "`batches.size` equals `settings.batch_size`; no size control on the seller rail (the machine check proves only that `settings` carries `batch_size`)",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R1",
   "repointed_from": "S-PIPE-16.R1",
@@ -10863,7 +11028,7 @@
   "code": "S-PIPE-16.R4",
   "hook": "`#pull`",
   "call": "`pull_batch`",
-  "readback": "A size change from a seller or a team lead is refused.",
+  "readback": "A size change from a seller or a team lead is refused (the machine check proves only that `settings` carries `batch_size`)",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R1",
   "boundary": {
@@ -10909,7 +11074,12 @@
   "readback": "After the size is set to 8 the next pull opens 8 for every seller.",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R2",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -10920,7 +11090,12 @@
   "readback": "A batch opened before the change still shows its own size.",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R2",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -10931,7 +11106,12 @@
   "readback": "The change appears in the settings log with its author and its time.",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R2",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -10939,7 +11119,7 @@
   "code": "S-PIPE-17.R3",
   "hook": "`[data-testid=hist-group]`",
   "call": "`drawLead()` on a re-pulled lead",
-  "readback": "A lead pulled twice starts its second batch at جديد with an attempt count of its own.",
+  "readback": "A lead pulled twice starts its second batch at جديد with an attempt count of its own (the machine check proves only that `batch_leads` carries `closed_at`)",
   "from": "atomic-split",
   "parent": "S-PIPE-17.R2",
   "boundary": {
@@ -10982,7 +11162,7 @@
   "code": "S-PIPE-17.R4",
   "hook": "`[data-testid=hist-group]`",
   "call": "`drawLead()` on a re-pulled lead",
-  "readback": "The first batch's attempts read as their own group, and neither batch's state overwrites the other.",
+  "readback": "The first batch's attempts read as their own group, and neither batch's state overwrites the other (the machine check proves only that `attempts` carries `outcome`)",
   "from": "atomic-split",
   "parent": "S-PIPE-17.R2",
   "boundary": {
@@ -11025,7 +11205,7 @@
   "code": "S-PIPE-18.R3",
   "hook": "`.cb-no`",
   "call": "`markNoAnswer(i)`",
-  "readback": "After «مردش» the lead is unowned and shows «جديد».",
+  "readback": "After «مردش» the lead is unowned and shows «جديد» (the machine check proves only that `lead_state` carries `status_code`)",
   "from": "atomic-split",
   "parent": "S-PIPE-18.R1",
   "boundary": {
@@ -11068,7 +11248,7 @@
   "code": "S-PIPE-18.R4",
   "hook": "`.cb-no`",
   "call": "`markNoAnswer(i)`",
-  "readback": "The batch the lead came from shows the no-answer as a worked attempt and does not block its close.",
+  "readback": "The batch the lead came from shows the no-answer as a worked attempt and does not block its close (the machine check proves only that `batch_leads` carries `closed_at`)",
   "from": "atomic-split",
   "parent": "S-PIPE-18.R1",
   "boundary": {
@@ -11111,7 +11291,7 @@
   "code": "S-PIPE-18.R5",
   "hook": "`.cb-no`",
   "call": "`markNoAnswer(i)`",
-  "readback": "It cannot be pulled again before the cooling period ends, and then any seller can take it.",
+  "readback": "It cannot be pulled again before the cooling period ends, and then any seller can take it (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-18.R1",
   "boundary": {
@@ -11154,7 +11334,7 @@
   "code": "S-PIPE-21.R4",
   "hook": "`[data-testid=dist-assign]`",
   "call": "`crm_route_leads` → the assignment operation",
-  "readback": "Every path that gives a lead a seller produces the same row state: one owner, one more pull, the pool flag cleared where it was set, the source field untouched, and no lead with two owners.",
+  "readback": "Every path that gives a lead a seller produces the same row state: one owner, one more pull, the pool flag cleared where it was set, the source field untouched, and no lead with two owners (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-21.R1",
   "boundary": {
@@ -11197,7 +11377,7 @@
   "code": "S-PIPE-21.R5",
   "hook": "`[data-testid=dist-assign]`",
   "call": "`crm_route_leads` → the assignment operation",
-  "readback": "A team lead's handover lands with the seller's batch open or without one.",
+  "readback": "A team lead's handover lands with the seller's batch open or without one (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-21.R1",
   "boundary": {
@@ -11240,7 +11420,7 @@
   "code": "S-PIPE-21.R6",
   "hook": "`[data-testid=dist-assign]`",
   "call": "`crm_route_leads` → the assignment operation",
-  "readback": "A handover to a seller at their cap is refused and nothing moves.",
+  "readback": "A handover to a seller at their cap is refused and nothing moves (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-21.R1",
   "boundary": {
@@ -11283,7 +11463,7 @@
   "code": "S-PIPE-21.R7",
   "hook": "`[data-testid=lead-row]` after a handover",
   "call": "`loadSellerTab('batch')`",
-  "readback": "A handed lead appears in the seller's own list and takes a result without a batch.",
+  "readback": "A handed lead appears in the seller's own list and takes a result without a batch (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-21.R2",
   "boundary": {
@@ -11326,7 +11506,7 @@
   "code": "S-PIPE-21.R8",
   "hook": "`[data-testid=lead-row]` after a handover",
   "call": "`loadSellerTab('batch')`",
-  "readback": "the seller's open batch count is unchanged - `test_scalar('batch_count')` before and after the handover",
+  "readback": "the seller's open batch count is unchanged - `test_scalar('batch_count')` before and after the handover (the machine check proves only that `batches` carries `size`)",
   "from": "atomic-split",
   "parent": "S-PIPE-21.R2",
   "boundary": {
@@ -11369,7 +11549,7 @@
   "code": "S-PIPE-22.R4",
   "hook": "`[data-testid=lead-row]`",
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
-  "readback": "A lead that enters the pool starts its clock, and a recorded attempt restarts it.",
+  "readback": "A lead that enters the pool starts its clock, and a recorded attempt restarts it (the machine check proves only that `leads` carries `pull_count`)",
   "from": "atomic-split",
   "parent": "S-PIPE-22.R1",
   "boundary": {
@@ -11412,7 +11592,7 @@
   "code": "S-PIPE-22.R5",
   "hook": "`[data-testid=lead-row]`",
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
-  "readback": "A follow-up lead with no activity and no scheduled date returns to the pool unowned and flagged, and the next seller who pulls it holds it.",
+  "readback": "A follow-up lead with no activity and no scheduled date returns to the pool unowned and flagged, and the next seller who pulls it holds it (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-22.R1",
   "boundary": {
@@ -11455,7 +11635,7 @@
   "code": "S-PIPE-22.R6",
   "hook": "`[data-testid=lead-row]`",
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
-  "readback": "A team lead sets 21 days for one seller and that seller's leads return at 21 days while the rest keep 14.",
+  "readback": "A team lead sets 21 days for one seller and that seller's leads return at 21 days while the rest keep 14 (the machine check proves only that `profiles` carries `pool_days`)",
   "from": "atomic-split",
   "parent": "S-PIPE-22.R1",
   "boundary": {
@@ -11498,7 +11678,7 @@
   "code": "S-PIPE-22.R7",
   "hook": "`[data-testid=lead-row]`",
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
-  "readback": "The returned lead is one row, the previous seller reads in its history, and the source field is unchanged.",
+  "readback": "The returned lead is one row, the previous seller reads in its history, and the source field is unchanged (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-22.R1",
   "boundary": {
@@ -11541,7 +11721,7 @@
   "code": "S-PIPE-22.R8",
   "hook": "`[data-testid=lead-row]`",
   "call": "`test_advance_clock('15d')` then `release_stale_leads`",
-  "readback": "A lead with a callback booked three weeks out stays with its seller until that callback passes.",
+  "readback": "A lead with a callback booked three weeks out stays with its seller until that callback passes (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-22.R1",
   "boundary": {
@@ -11584,7 +11764,7 @@
   "code": "S-PIPE-22.R9",
   "hook": "`[data-testid=intake-add-client]` with «فولو» and a date",
   "call": "`addClient()`",
-  "readback": "A lead added by a seller with a follow-up result appears in his follow-up tab at once with the clock running.",
+  "readback": "A lead added by a seller with a follow-up result appears in his follow-up tab at once with the clock running (the machine check proves only that `lead_state` carries `status_code`)",
   "from": "atomic-split",
   "parent": "S-PIPE-22.R2",
   "boundary": {
@@ -11632,7 +11812,7 @@
   "code": "S-PIPE-22.R10",
   "hook": "`[data-testid=intake-add-client]` with «فولو» and a date",
   "call": "`addClient()`",
-  "readback": "Its source field is whatever he typed, including empty.",
+  "readback": "Its source field is whatever he typed, including empty (the machine check proves only that `leads` carries `owner_id`)",
   "from": "atomic-split",
   "parent": "S-PIPE-22.R2",
   "boundary": {
@@ -11680,7 +11860,7 @@
   "code": "S-LEAD-03.R2",
   "hook": "`#f-status-<i>` = «مش مهتم», `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "No other box is visible for «مش مهتم».",
+  "readback": "No other box is visible for «مش مهتم» (the machine check proves only that `lead_state` carries `status_code`)",
   "from": "atomic-split",
   "parent": "S-LEAD-03.R1",
   "boundary": {
@@ -11715,7 +11895,11 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "dom",
+  "dom": {
+   "selector": "[data-box=\"interest\"]",
+   "expect": "hidden"
+  }
  },
  {
   "area": "S-LEAD",
@@ -11723,7 +11907,7 @@
   "code": "S-LEAD-03.R3",
   "hook": "`#f-status-<i>` = «مش مهتم», `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "Saving «مش مهتم» leaves the lead on the DND list with the status as its reason.",
+  "readback": "Saving «مش مهتم» leaves the lead on the DND list with the status as its reason (the machine check proves only that `suppression` carries `reason`)",
   "from": "atomic-split",
   "parent": "S-LEAD-03.R1",
   "boundary": {
@@ -11766,7 +11950,7 @@
   "code": "S-LEAD-05.R4",
   "hook": "`#f-status-<i>` = «الالتزام بالميتنج», `#f-mtg-<i>`, `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "A save with no meeting time is refused and nothing is written.",
+  "readback": "A save with no meeting time is refused and nothing is written (the machine check proves only that `meetings` carries `scheduled_at`)",
   "from": "atomic-split",
   "parent": "S-LEAD-05.R1",
   "boundary": {
@@ -11809,7 +11993,7 @@
   "code": "S-LEAD-05.R5",
   "hook": "`#f-status-<i>` = «الالتزام بالميتنج», `#f-mtg-<i>`, `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "The meeting shows on the calendar at that time and the lead is in the meeting tab.",
+  "readback": "The meeting shows on the calendar at that time and the lead is in the meeting tab (the machine check proves only that `meetings` carries `scheduled_at`)",
   "from": "atomic-split",
   "parent": "S-LEAD-05.R1",
   "boundary": {
@@ -11852,7 +12036,7 @@
   "code": "S-LEAD-09.R2",
   "hook": "`#f-status-<i>` options, `#save-<i>`",
   "call": "`crm_save_result` with broker",
-  "readback": "The option exists in the picker and its chip appears on the row.",
+  "readback": "The option exists in the picker and its chip appears on the row (the machine check proves only that `lead_state` carries `status_code`)",
   "from": "atomic-split",
   "parent": "S-LEAD-09.R1",
   "boundary": {
@@ -11895,7 +12079,7 @@
   "code": "S-LEAD-09.R3",
   "hook": "`#f-status-<i>` options, `#save-<i>`",
   "call": "`crm_save_result` with broker",
-  "readback": "The lead is nobody's and it is on the blocked list.",
+  "readback": "The lead is nobody's and it is on the blocked list (the machine check proves only that `suppression` carries `reason`)",
   "from": "atomic-split",
   "parent": "S-LEAD-09.R1",
   "boundary": {
@@ -11938,7 +12122,7 @@
   "code": "S-LEAD-12.R3",
   "hook": "`[data-testid=cil-mail]`, `[data-testid=cil-photo]`, `[data-testid=cil-sent]`",
   "call": "`uploadCilPhoto()` then `markCilSent()`",
-  "readback": "A yes shows the prefilled mail, the photo control and «CIL اتبعت».",
+  "readback": "A yes shows the prefilled mail, the photo control and «CIL اتبعت» (the machine check proves only that `lead_cil` carries `sent_at`)",
   "from": "atomic-split",
   "parent": "S-LEAD-12.R2",
   "boundary": {
@@ -11973,7 +12157,11 @@
    "table": "lead_cil",
    "column": "sent_at"
   },
-  "read_strength": "column"
+  "read_strength": "dom",
+  "dom": {
+   "selector": "[data-box=\"cil\"]",
+   "expect": "visible"
+  }
  },
  {
   "area": "S-LEAD",
@@ -11981,7 +12169,7 @@
   "code": "S-LEAD-12.R4",
   "hook": "`[data-testid=cil-mail]`, `[data-testid=cil-photo]`, `[data-testid=cil-sent]`",
   "call": "`uploadCilPhoto()` then `markCilSent()`",
-  "readback": "`lead_cil.photo_path`, `sent_at`; the row chip shows sent",
+  "readback": "`lead_cil.photo_path`, `sent_at`; the row chip shows sent (the machine check proves only that `lead_cil` carries `sent_at`)",
   "from": "atomic-split",
   "parent": "S-LEAD-12.R2",
   "repointed_from": "S-LEAD-12.R2",
@@ -12047,7 +12235,7 @@
   "code": "S-LEAD-18.R3",
   "hook": "`[data-testid=rp-dev]`",
   "call": "`saveRoleplay()`",
-  "readback": "The author's roleplay reads back on that lead under their own name.",
+  "readback": "The author's roleplay reads back on that lead under their own name (the machine check proves only that `roleplays` carries `author_id`)",
   "from": "atomic-split",
   "parent": "S-LEAD-18.R1",
   "boundary": {
@@ -12090,7 +12278,7 @@
   "code": "S-LEAD-18.R4",
   "hook": "`[data-testid=rp-dev]`",
   "call": "`saveRoleplay()`",
-  "readback": "The other agent sees the shared roleplay under «رول بلاي مشترك معاك».",
+  "readback": "The other agent sees the shared roleplay under «رول بلاي مشترك معاك» (the machine check proves only that `roleplays` carries `author_id`)",
   "from": "atomic-split",
   "parent": "S-LEAD-18.R1",
   "boundary": {
@@ -12133,7 +12321,7 @@
   "code": "S-DEAL-01.R3",
   "hook": "`[data-testid=deal-split]`, `[data-testid=deal-save]`",
   "call": "`createSale()`",
-  "readback": "A deal's commission equals its amount times its share, shown per seller for the period.",
+  "readback": "A deal's commission equals its amount times its share, shown per seller for the period (the machine check proves only that `sales` carries `amount`)",
   "from": "atomic-split",
   "parent": "S-DEAL-01.R2",
   "boundary": {
@@ -12176,7 +12364,7 @@
   "code": "S-DEAL-01.R4",
   "hook": "`[data-testid=deal-split]`, `[data-testid=deal-save]`",
   "call": "`createSale()`",
-  "readback": "Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
+  "readback": "Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused (the machine check proves only that `sales` carries `amount`)",
   "from": "atomic-split",
   "parent": "S-DEAL-01.R2",
   "boundary": {
@@ -12217,34 +12405,55 @@
   "area": "S-DEAL",
   "areaTitle": "Sales, split and closed deals",
   "code": "S-DEAL-02.R4",
-  "hook": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "hook": "`[data-sale]`, `[data-act=correct]`",
   "call": "`saveSale()`",
   "readback": "A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "from": "atomic-split",
   "parent": "S-DEAL-02.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "repointed_why": "the closed-deals row (tr[data-sale]) and its correction control (data-act=correct)",
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ]
  },
  {
   "area": "S-DEAL",
   "areaTitle": "Sales, split and closed deals",
   "code": "S-DEAL-02.R5",
-  "hook": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "hook": "`[data-sale]`, `[data-act=correct]`",
   "call": "`saveSale()`",
   "readback": "The source seller cannot be changed from the tab.",
   "from": "atomic-split",
   "parent": "S-DEAL-02.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "repointed_why": "the closed-deals row (tr[data-sale]) and its correction control (data-act=correct)",
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ]
  },
  {
   "area": "S-DEAL",
   "areaTitle": "Sales, split and closed deals",
   "code": "S-DEAL-02.R6",
-  "hook": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "hook": "`[data-sale]`, `[data-sale-split]`",
   "call": "`saveSale()`",
   "readback": "The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "from": "atomic-split",
   "parent": "S-DEAL-02.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "repointed_why": "the split editor on the closed-deals row; the split is changed through data-sale-split",
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ]
  },
  {
   "area": "S-NOTIF",
@@ -12252,7 +12461,7 @@
   "code": "S-NOTIF-03.R6",
   "hook": "`[data-nev]` on the user's own screen",
   "call": "`boot()`",
-  "readback": "A head of sales who turns meeting_soon off still has it off after signing in on another device.",
+  "readback": "A head of sales who turns meeting_soon off still has it off after signing in on another device (the machine check proves only that `notification_settings` carries `push`)",
   "from": "atomic-split",
   "parent": "S-NOTIF-03.R5",
   "repointed_selector_from": "`[data-testid=notif-switch]` as a new account",
@@ -12303,7 +12512,7 @@
   "code": "S-NOTIF-03.R7",
   "hook": "`[data-testid=set-notif-default]` as the owner",
   "call": "`boot()`",
-  "readback": "a new seller starts on the role default, not on anyone else's choice: `notification_settings.push` for that account",
+  "readback": "a new seller starts on the role default, not on anyone else's choice: `notification_settings.push` for that account (the machine check proves only that `notification_settings` carries `push`)",
   "from": "atomic-split",
   "parent": "S-NOTIF-03.R5",
   "repointed_selector_from": "`[data-testid=notif-switch]` as a new account",
@@ -12391,7 +12600,6 @@
    "column": "callback_at"
   },
   "secondRole": "T",
-  "readback_why": "the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)",
   "read_strength": "none"
  },
  {
@@ -12400,7 +12608,7 @@
   "code": "S-NOTIF-05.R4",
   "hook": "`#reminder`",
   "call": "`startReminders()` before and after the window",
-  "readback": "the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
+  "readback": "the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage (the machine check proves only that `lead_state` carries `callback_at`)",
   "from": "atomic-split",
   "parent": "S-NOTIF-05.R2",
   "repointed_selector_from": "`[data-testid=reminder-pop]`",
@@ -12445,7 +12653,7 @@
   },
   "seed": "test_seed_notif_window",
   "primaryRole": "S",
-  "read_strength": "column"
+  "read_strength": "dom"
  },
  {
   "area": "S-RESALE",
@@ -12456,7 +12664,15 @@
   "readback": "The unit appears at the top of the list with its code.",
   "from": "atomic-split",
   "parent": "S-RESALE-02.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -12467,15 +12683,23 @@
   "readback": "A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "from": "atomic-split",
   "parent": "S-RESALE-02.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-02.R3",
-  "hook": "`[data-rq-ok]`",
+  "hook": "`[data-testid=req-approve]`",
   "call": "`decideRequest(id,'approved')`",
-  "readback": "A decided request carries who decided it and when, and its buttons are gone.",
+  "readback": "A decided request carries who decided it and when, and its buttons are gone (the machine check proves only that `contact_requests` carries `status`)",
   "from": "atomic-split",
   "parent": "S-REQ-02.R1",
   "repointed_selector_from": "`[data-testid=req-approve]`",
@@ -12519,15 +12743,15 @@
    "column": "status"
   },
   "secondRole": "T",
-  "read_strength": "none"
+  "read_strength": "column"
  },
  {
   "area": "S-REQ",
   "areaTitle": "Requests",
   "code": "S-REQ-02.R4",
-  "hook": "`[data-rq-ok]`",
+  "hook": "`[data-testid=req-approve]`",
   "call": "`decideRequest(id,'approved')`",
-  "readback": "The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
+  "readback": "The lister and any manager see the pending request and can decide it; a seller who is neither cannot (the machine check proves only that `contact_requests` carries `status`)",
   "from": "atomic-split",
   "parent": "S-REQ-02.R1",
   "repointed_selector_from": "`[data-testid=req-approve]`",
@@ -12570,7 +12794,7 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "read_strength": "none"
+  "read_strength": "column"
  },
  {
   "area": "S-REQ",
@@ -12578,7 +12802,7 @@
   "code": "S-REQ-02.R5",
   "hook": "`[data-testid=req-approve]`",
   "call": "`decideRequest(id,'approved')`",
-  "readback": "the number is governed by the request's own state: `contact_requests.status`, and the number is drawn only once it reads approved",
+  "readback": "the number is governed by the request's own state: `contact_requests.status`, and the number is drawn only once it reads approved (the machine check proves only that `contact_requests` carries `status`)",
   "from": "atomic-split",
   "parent": "S-REQ-02.R1",
   "boundary": {
@@ -12627,7 +12851,7 @@
   "code": "S-REQ-03.R2",
   "hook": "`.rail button[data-stab=\"requests\"] .rail-badge`",
   "call": "`maybeShowReqPopup()`",
-  "readback": "the badge number equals the pending rows: `contact_requests.status` at 'pending'",
+  "readback": "the badge number equals the pending rows: `contact_requests.status` at 'pending' (existence read: the table answers with that column; the badge count is not compared, and no fixture raises a pending request)",
   "from": "atomic-split",
   "parent": "S-REQ-03.R1",
   "repointed_selector_from": "`.rail button[data-stab=requests] .rail-badge`",
@@ -12674,7 +12898,7 @@
   "code": "S-REQ-03.R3",
   "hook": "`#rq-pop`",
   "call": "`maybeShowReqPopup()`",
-  "readback": "the popup is gone after a dismissal and stays gone across a reload",
+  "readback": "the popup is gone after a dismissal and stays gone across a reload (the machine check proves only that `#rq-pop` is hidden)",
   "from": "atomic-split",
   "parent": "S-REQ-03.R1",
   "repointed_selector_from": "`[data-testid=req-badge]`, `[data-testid=req-popup]`",
@@ -12724,7 +12948,15 @@
   "readback": "«اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "from": "atomic-split",
   "parent": "S-BCAST-01.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ]
  },
  {
   "area": "S-BCAST",
@@ -12735,7 +12967,15 @@
   "readback": "The recipient list holds exactly the sender's scope.",
   "from": "atomic-split",
   "parent": "S-BCAST-01.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ]
  },
  {
   "area": "S-TOOLS",
@@ -12743,7 +12983,7 @@
   "code": "S-TOOLS-01.R3",
   "hook": "`[data-roirate]`",
   "call": "`roiSave()`",
-  "readback": "Changing year 2's rate changes only that year and the total.",
+  "readback": "Changing year 2's rate changes only that year and the total; the case asserts year 2's own rate input keeps the value typed into it, not the effect on the other years or the total",
   "from": "atomic-split",
   "parent": "S-TOOLS-01.R2",
   "repointed_selector_from": "`[data-testid=roi-year-rate]`",
@@ -12775,14 +13015,14 @@
    }
   ],
   "secondRole": "T",
-  "readback_why": "the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "readback_why": "the year-2 rate input carries whatever the sheet holds, and the sheet is localStorage['crm_roi:<uid>'] whose key carries the account id, so no fixed key, table or scalar reads it and a dom on the input proves only that it painted; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
   "dom": {
    "selector": "[data-roirate=\"1\"]",
    "expect": "attr",
    "name": "value",
    "value": "12.5"
   },
-  "read_strength": "none"
+  "read_strength": "dom"
  },
  {
   "area": "S-TOOLS",
@@ -12790,7 +13030,7 @@
   "code": "S-TOOLS-01.R4",
   "hook": "`[data-roirate]`",
   "call": "`roiSave()`",
-  "readback": "A reload restores the sheet as it was left.",
+  "readback": "A reload restores the sheet as it was left; the case asserts one field of the sheet, year 2's rate, comes back after the reload",
   "from": "atomic-split",
   "parent": "S-TOOLS-01.R2",
   "repointed_selector_from": "`[data-testid=roi-year-rate]`",
@@ -12828,14 +13068,14 @@
    }
   ],
   "secondRole": "T",
-  "readback_why": "a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "readback_why": "a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; a dom on [data-roirate] would assert a value the case never typed, so it would fail rather than prove; checkable with a step that types a rate, a reload step, then a dom on that input, or with an ls form that takes a key prefix",
   "dom": {
    "selector": "[data-roirate=\"1\"]",
    "expect": "attr",
    "name": "value",
    "value": "12.5"
   },
-  "read_strength": "none"
+  "read_strength": "dom"
  },
  {
   "area": "S-KNOW",
@@ -12843,7 +13083,7 @@
   "code": "S-KNOW-03.R2",
   "hook": "`[data-testid=kp-save]`",
   "call": "`openPointForm()` as a manager, then as a seller",
-  "readback": "The point appears after saving.",
+  "readback": "The point appears after saving (the machine check proves only that `map_points` carries `name_ar`)",
   "from": "atomic-split",
   "parent": "S-KNOW-03.R1",
   "unwritten_why": "unwritten: the page editor save path was not read.",
@@ -12902,9 +13142,9 @@
   "area": "S-KNOW",
   "areaTitle": "Knowledge",
   "code": "S-KNOW-03.R3",
-  "hook": "`[data-testid=kp-save]`",
+  "hook": "`[data-act=pin-add]`",
   "call": "`openPointForm()` as a manager, then as a seller",
-  "readback": "A seller has no add control, and a forced add is refused.",
+  "readback": "A seller has no add control, and a forced add is refused (the machine check proves only that `map_points` carries `name_ar`)",
   "from": "atomic-split",
   "parent": "S-KNOW-03.R1",
   "unwritten_why": "unwritten: the page editor save path was not read.",
@@ -12947,7 +13187,7 @@
   "primaryRole": "S",
   "repointed_selector_from": "`[data-testid=kp-save]`",
   "repointed_why": "the add control itself: #kmap-add carries data-act=pin-add (crm-hooks.js:108) and stays hidden unless canEditMap() is true (app.js:7291, 8020), while kp-save exists only inside the popup openPointForm() builds (app.js:8054)",
-  "read_strength": "none"
+  "read_strength": "dom"
  },
  {
   "area": "S-LABEL",
@@ -12955,7 +13195,7 @@
   "code": "S-LABEL-03.R4",
   "hook": "`[data-shp]` then an import",
   "call": "`applyLabelDist()`",
-  "readback": "60/40 splits ten as six and four.",
+  "readback": "60/40 splits ten as six and four (the machine check proves only that `routing` carries `share_pct`)",
   "from": "atomic-split",
   "parent": "S-LABEL-03.R1",
   "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
@@ -13000,7 +13240,7 @@
   "code": "S-LABEL-03.R5",
   "hook": "`#dist-mode`",
   "call": "`applyLabelDist()`",
-  "readback": "With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
+  "readback": "With nobody eligible the lead stays in the pool, and both the screen and the exception list say why (the machine check proves only that `routing` carries `share_pct`)",
   "from": "atomic-split",
   "parent": "S-LABEL-03.R1",
   "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
@@ -13046,7 +13286,7 @@
   "code": "S-LABEL-03.R6",
   "hook": "`#dist-mode` and `[data-shp]`",
   "call": "`applyLabelDist()`",
-  "readback": "A team lead changes a label's shares and is refused a campaign's routing settings.",
+  "readback": "A team lead changes a label's shares and is refused a campaign's routing settings (the machine check proves only that `routing` carries `share_pct`)",
   "from": "atomic-split",
   "parent": "S-LABEL-03.R1",
   "repointed_selector_from": "`[data-testid=lbl-share]`, then an import",
@@ -13092,7 +13332,7 @@
   "code": "S-LABEL-03.R7",
   "hook": "`#share-total` and `#dist-save`",
   "call": "`saveLabelShares()`",
-  "readback": "Shares summing to 90% are refused and nothing is saved.",
+  "readback": "Shares summing to 90% are refused and nothing is saved (the machine check proves only that `routing` carries `share_pct`)",
   "from": "atomic-split",
   "parent": "S-LABEL-03.R2",
   "repointed_selector_from": "`[data-testid=lbl-share]`",
@@ -13137,7 +13377,7 @@
   "code": "S-LABEL-03.R8",
   "hook": "`[data-shs]`",
   "call": "`saveLabelShares()`",
-  "readback": "An inactive seller receives no lead from the split.",
+  "readback": "An inactive seller receives no lead from the split (the machine check proves only that `routing` carries `share_pct`)",
   "from": "atomic-split",
   "parent": "S-LABEL-03.R2",
   "repointed_selector_from": "`[data-testid=lbl-share]`",
@@ -13501,7 +13741,7 @@
    }
   ],
   "secondRole": "H",
-  "readback_why": "the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+  "readback_why": "the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
   "read_strength": "none"
  },
  {
@@ -13531,7 +13771,7 @@
    }
   ],
   "secondRole": "H",
-  "readback_why": "the requirement is a runbook, not software",
+  "readback_why": "the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
   "unwritten_why": "unwritten: the requirement names no threshold and no repeat action for a runbook, and a runbook is a document at docs/ops-runbook.md, not a row.",
   "read_strength": "none"
  },
@@ -13699,7 +13939,7 @@
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-03.R6",
-  "hook": "`[data-t=bucket-count]`",
+  "hook": "`#ci-dist-reason`, `[data-testid=dist-count]`",
   "call": "`assign_lead`",
   "readback": "The move shows its count first and records the reason.",
   "from": "atomic-split",
@@ -13732,15 +13972,14 @@
    "table": "audit_log",
    "column": "detail"
   },
-  "repointed_selector_from": "`#ci-dist-reason`, `[data-testid=dist-count]`",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens"
  },
  {
   "area": "O-DIST",
   "areaTitle": "Distribution and the load cap",
   "code": "O-DIST-03.R7",
-  "hook": "`[data-t=bucket-count]`",
+  "hook": "`#ci-dist-reason`, `[data-testid=dist-count]`",
   "call": "`assign_lead`",
   "readback": "No lead ends with two owners.",
   "from": "atomic-split",
@@ -13780,9 +14019,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "repointed_selector_from": "`#ci-dist-reason`, `[data-testid=dist-count]`",
-  "repointed_why": "the hook named a control on the retired screen; the mounted view paints this one (readback_why in the row said so)",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "expected_fail_why": "expected to fail: the control the requirement names exists in the build (app.js drawDist) but the التوزيع tab mounts crm-intake's dist view (app.js:8476-8480), so it is never painted on the screen this row opens"
  },
  {
   "area": "O-DIST",
@@ -13801,7 +14039,7 @@
   "code": "O-DIST-06.R3",
   "hook": "`[data-testid=dist-cap]`",
   "call": "`saveLoadCap()` then each of the four paths",
-  "readback": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned",
+  "readback": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned (existence read: the runner checks the read answers, not that the screen agrees)",
   "from": "atomic-split",
   "parent": "O-DIST-06.R1",
   "read_strength": "none"
@@ -13821,23 +14059,27 @@
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R3",
-  "hook": "`[data-testid=intake-dnd] tbody tr`, `[data-cilift]`",
+  "hook": "`[data-testid=intake-dnd]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
   "readback": "A blocked number shows in the list with its reason, its author and its time.",
   "from": "atomic-split",
   "parent": "O-DND-01.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=intake-dnd] tbody tr`",
+  "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check"
  },
  {
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R4",
-  "hook": "`[data-testid=intake-dnd] tbody tr`, `[data-cilift]`",
+  "hook": "`[data-testid=intake-dnd]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
   "readback": "A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "from": "atomic-split",
   "parent": "O-DND-01.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`[data-testid=intake-dnd] tbody tr`",
+  "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check"
  },
  {
   "area": "O-FREE",
@@ -13953,7 +14195,7 @@
   "code": "O-FREE-02.R2",
   "hook": "`[data-testid=free-pick]` at intake, `[data-testid=box-lead]`",
   "call": "`addClient()`",
-  "readback": "A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
+  "readback": "A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in. - this reads the lead's freelancer_id; that بيانات الليد shows the name read-only is not read",
   "from": "atomic-split",
   "parent": "O-FREE-02.R1",
   "boundary": {
@@ -13987,7 +14229,6 @@
    }
   },
   "secondRole": "S",
-  "readback_why": "the hook needs free-pick on the freelancers screen and box-lead in the lead panel at once; a case opens one screen",
   "rb": {
    "table": "leads",
    "column": "freelancer_id"
@@ -14000,7 +14241,7 @@
   "code": "O-FREE-02.R3",
   "hook": "`[data-testid=free-pick]` at intake, `[data-testid=box-lead]`",
   "call": "`addClient()`",
-  "readback": "A seller picks an existing freelancer and is refused a new one.",
+  "readback": "A seller picks an existing freelancer and is refused a new one. - this reads the lead's freelancer_id; that a seller cannot create a freelancer is not read",
   "from": "atomic-split",
   "parent": "O-FREE-02.R1",
   "boundary": {
@@ -14034,7 +14275,6 @@
    }
   },
   "secondRole": "O",
-  "readback_why": "the same two-screen hook",
   "rb": {
    "table": "leads",
    "column": "freelancer_id"
@@ -14047,7 +14287,7 @@
   "code": "O-FREE-02.R4",
   "hook": "`[data-testid=free-pick]` at intake, `[data-testid=box-lead]`",
   "call": "`addClient()`",
-  "readback": "The freelancer cannot be altered once a sale is recorded.",
+  "readback": "The freelancer cannot be altered once a sale is recorded. - this reads the sale's freelancer_id; that the field is locked after the sale is not read",
   "from": "atomic-split",
   "parent": "O-FREE-02.R1",
   "boundary": {
@@ -14081,7 +14321,6 @@
    }
   },
   "secondRole": "O",
-  "readback_why": "the same two-screen hook",
   "rb": {
    "table": "sales",
    "column": "freelancer_id"
@@ -14128,7 +14367,7 @@
   "code": "O-FREE-03.R3",
   "hook": "`[data-testid=deal-create]` on a lead with a freelancer",
   "call": "`createSale()`",
-  "readback": "The seller's own share is the same as it would be without a freelancer.",
+  "readback": "The seller's own share is the same as it would be without a freelancer. - this reads the closing seller's commission column; the comparison against a sale with no freelancer is not read",
   "from": "atomic-split",
   "parent": "O-FREE-03.R1",
   "boundary": {
@@ -14153,7 +14392,6 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "deal-create paints only on a lead with a held meeting, and the seeded meeting lead lands in the ميتنج tab, not the first batch row; needs a fixture plus a way to open that lead",
   "rb": {
    "table": "sales",
    "column": "commission_closing"
@@ -14166,7 +14404,7 @@
   "code": "O-FREE-03.R4",
   "hook": "`[data-testid=deal-create]` on a lead with a freelancer",
   "call": "`createSale()`",
-  "readback": "The net left to the company is lower by exactly the freelancer's amount.",
+  "readback": "The net left to the company is lower by exactly the freelancer's amount. - this reads the freelancer_commission column; the net is not a column and is not read",
   "from": "atomic-split",
   "parent": "O-FREE-03.R1",
   "boundary": {
@@ -14191,7 +14429,6 @@
    }
   },
   "secondRole": "H",
-  "readback_why": "the same, plus the arithmetic is a sentence built from sales columns",
   "rb": {
    "table": "sales",
    "column": "freelancer_commission"
@@ -14657,12 +14894,14 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-01.R3",
-  "hook": "`.att-table tbody tr`",
+  "hook": "`[data-testid=att-row]`",
   "call": "`drawAttendance({from,to})`",
   "readback": "A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "from": "atomic-split",
   "parent": "O-ATT-01.R1",
-  "read_strength": "none"
+  "read_strength": "none",
+  "repointed_selector_from": "`.att-table tbody tr`",
+  "repointed_why": "crm-people.js:1077 marks every attendance row att-row; the positional form is what the probe rejects"
  },
  {
   "area": "O-ATT",

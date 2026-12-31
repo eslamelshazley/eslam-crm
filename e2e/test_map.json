@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:48:21.094Z",
+  "generated_at": "2026-12-31T15:18:18.750Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -16652,7 +16652,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R5 · happy · recorded gap",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
           "source": "generated"
         },
         {
@@ -16673,7 +16673,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R5 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
           "source": "generated"
         },
         {
@@ -16687,7 +16687,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R5 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
           "source": "generated"
         }
       ]
@@ -16707,7 +16707,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R6 · happy · recorded gap",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
           "source": "generated"
         },
         {
@@ -16728,7 +16728,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R6 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
           "source": "generated"
         },
         {
@@ -16742,7 +16742,7 @@
           "file": "req/gen/o-ops.spec.ts",
           "name": "O-OPS-01.R6 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
+          "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
           "source": "generated"
         }
       ]
@@ -17995,7 +17995,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
+          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable",
           "source": "generated"
         },
         {
@@ -18016,7 +18016,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
+          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable",
           "source": "generated"
         },
         {
@@ -18030,7 +18030,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
+          "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable",
           "source": "generated"
         },
         {
@@ -18057,7 +18057,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R2 · happy · recorded gap",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
+          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable",
           "source": "generated"
         },
         {
@@ -18078,7 +18078,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R2 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
+          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable",
           "source": "generated"
         },
         {
@@ -18092,7 +18092,7 @@
           "file": "req/gen/o-data.spec.ts",
           "name": "O-DATA-04.R2 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
+          "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable",
           "source": "generated"
         },
         {
@@ -19531,7 +19531,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-04.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+          "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry",
           "source": "generated"
         },
         {
@@ -19552,7 +19552,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-04.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+          "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry",
           "source": "generated"
         },
         {
@@ -19566,7 +19566,7 @@
           "file": "req/gen/o-dist.spec.ts",
           "name": "O-DIST-04.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+          "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry",
           "source": "generated"
         },
         {
@@ -24452,7 +24452,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R1 · happy · recorded gap",
       "requirement": "O-DATA-04.R1",
-      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file"
+      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24470,7 +24470,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R1 · read-back · recorded gap",
       "requirement": "O-DATA-04.R1",
-      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file"
+      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24482,13 +24482,13 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R1 · idempotence · recorded gap",
       "requirement": "O-DATA-04.R1",
-      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file"
+      "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable"
     },
     {
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R2 · happy · recorded gap",
       "requirement": "O-DATA-04.R2",
-      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file"
+      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24506,7 +24506,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R2 · read-back · recorded gap",
       "requirement": "O-DATA-04.R2",
-      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file"
+      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24518,7 +24518,7 @@
       "file": "req/gen/o-data.spec.ts",
       "name": "O-DATA-04.R2 · idempotence · recorded gap",
       "requirement": "O-DATA-04.R2",
-      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file"
+      "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable"
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24812,7 +24812,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-04.R1 · happy · recorded gap",
       "requirement": "O-DIST-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused"
+      "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24830,7 +24830,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-04.R1 · read-back · recorded gap",
       "requirement": "O-DIST-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused"
+      "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -24842,7 +24842,7 @@
       "file": "req/gen/o-dist.spec.ts",
       "name": "O-DIST-04.R1 · idempotence · recorded gap",
       "requirement": "O-DIST-04.R1",
-      "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused"
+      "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry"
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -26792,7 +26792,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R5 · happy · recorded gap",
       "requirement": "O-OPS-01.R5",
-      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26810,7 +26810,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R5 · read-back · recorded gap",
       "requirement": "O-OPS-01.R5",
-      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26822,13 +26822,13 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R5 · idempotence · recorded gap",
       "requirement": "O-OPS-01.R5",
-      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R6 · happy · recorded gap",
       "requirement": "O-OPS-01.R6",
-      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26846,7 +26846,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R6 · read-back · recorded gap",
       "requirement": "O-OPS-01.R6",
-      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable"
     },
     {
       "file": "req/gen/o-ops.spec.ts",
@@ -26858,7 +26858,7 @@
       "file": "req/gen/o-ops.spec.ts",
       "name": "O-OPS-01.R6 · idempotence · recorded gap",
       "requirement": "O-OPS-01.R6",
-      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software"
+      "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable"
     },
     {
       "file": "req/gen/o-over.spec.ts",

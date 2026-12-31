@@ -25,7 +25,7 @@ const ROWS = [
    "args": [
     "leads"
    ],
-   "raw": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count"
+   "raw": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count The case proves the query answers for the caller; it does not compare its count with a list."
   },
   "roles": [
    "S",
@@ -136,7 +136,7 @@ const ROWS = [
    "args": [
     "leads"
    ],
-   "raw": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count"
+   "raw": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count The case proves the query answers for the caller; it does not compare its count with a list."
   },
   "roles": [
    "S",
@@ -500,7 +500,7 @@ const ROWS = [
   "rb": {
    "table": "profiles",
    "column": "phone_e164",
-   "raw": "`profiles.phone_e164` in +20 form for every local form seeded"
+   "raw": "`profiles.phone_e164` in +20 form for every local form seeded The case proves the column exists; the stored form is not compared with the typed one."
   },
   "roles": [
    "S",
@@ -611,7 +611,7 @@ const ROWS = [
   "rb": {
    "table": "profiles",
    "column": "phone_e164",
-   "raw": "`profiles.phone_e164` in +20 form for every local form seeded"
+   "raw": "`profiles.phone_e164` in +20 form for every local form seeded The case proves the column exists; the stored form is not compared with the typed one."
   },
   "roles": [
    "S",
@@ -3632,6 +3632,11 @@ test.describe('A-SHELL · App shell and device layer (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

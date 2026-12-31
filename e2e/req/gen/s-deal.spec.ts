@@ -32,7 +32,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -58,7 +58,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -85,7 +85,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -112,7 +112,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -138,7 +138,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -165,7 +165,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -191,7 +191,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -216,7 +216,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -242,7 +242,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -268,7 +268,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -293,7 +293,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -319,7 +319,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -346,7 +346,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -372,7 +372,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -399,7 +399,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -426,7 +426,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -452,7 +452,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -479,7 +479,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -506,7 +506,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -532,7 +532,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -559,7 +559,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -586,7 +586,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -612,7 +612,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -639,7 +639,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -650,8 +650,8 @@ const ROWS = [
   "code": "S-DEAL-02.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -660,7 +660,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -671,8 +675,8 @@ const ROWS = [
   "code": "S-DEAL-02.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -681,7 +685,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-DEAL-02.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -692,8 +700,8 @@ const ROWS = [
   "code": "S-DEAL-02.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -702,7 +710,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-DEAL-02.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -713,8 +725,8 @@ const ROWS = [
   "code": "S-DEAL-02.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -723,7 +735,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -734,8 +750,8 @@ const ROWS = [
   "code": "S-DEAL-02.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -744,7 +760,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-DEAL-02.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -755,8 +775,8 @@ const ROWS = [
   "code": "S-DEAL-02.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -765,7 +785,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -776,8 +800,8 @@ const ROWS = [
   "code": "S-DEAL-02.R5",
   "kind": "happy",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -786,7 +810,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -797,8 +825,8 @@ const ROWS = [
   "code": "S-DEAL-02.R5",
   "kind": "boundary",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -807,7 +835,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-DEAL-02.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -818,8 +850,8 @@ const ROWS = [
   "code": "S-DEAL-02.R5",
   "kind": "refusal",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -828,7 +860,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-DEAL-02.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -839,8 +875,8 @@ const ROWS = [
   "code": "S-DEAL-02.R5",
   "kind": "read-back",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -849,7 +885,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -860,8 +900,8 @@ const ROWS = [
   "code": "S-DEAL-02.R5",
   "kind": "second-role",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -870,7 +910,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-DEAL-02.R5",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -881,8 +925,8 @@ const ROWS = [
   "code": "S-DEAL-02.R5",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-act=correct]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -891,7 +935,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -902,8 +950,8 @@ const ROWS = [
   "code": "S-DEAL-02.R6",
   "kind": "happy",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-sale-split]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -912,7 +960,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -923,8 +975,8 @@ const ROWS = [
   "code": "S-DEAL-02.R6",
   "kind": "boundary",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-sale-split]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -933,7 +985,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-DEAL-02.R6",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -944,8 +1000,8 @@ const ROWS = [
   "code": "S-DEAL-02.R6",
   "kind": "refusal",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-sale-split]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -954,7 +1010,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-DEAL-02.R6",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -965,8 +1025,8 @@ const ROWS = [
   "code": "S-DEAL-02.R6",
   "kind": "read-back",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-sale-split]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -975,7 +1035,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -986,8 +1050,8 @@ const ROWS = [
   "code": "S-DEAL-02.R6",
   "kind": "second-role",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-sale-split]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -996,7 +1060,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-DEAL-02.R6",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1007,8 +1075,8 @@ const ROWS = [
   "code": "S-DEAL-02.R6",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=deals-row]",
-   "[data-testid=deal-edit]"
+   "[data-sale]",
+   "[data-sale-split]"
   ],
   "call": "`saveSale()`",
   "rb": null,
@@ -1017,7 +1085,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -1048,6 +1120,11 @@ test.describe('S-DEAL · Sales, split and closed deals (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

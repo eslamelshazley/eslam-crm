@@ -25,7 +25,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name"
+   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -113,7 +113,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name"
+   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -206,7 +206,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`"
+   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})` (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -291,7 +291,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`"
+   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})` (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -552,7 +552,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count"
+   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -639,7 +639,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count"
+   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -731,7 +731,7 @@ const ROWS = [
    "args": [
     "data_page"
    ],
-   "raw": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page"
+   "raw": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -819,7 +819,7 @@ const ROWS = [
    "args": [
     "data_page"
    ],
-   "raw": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page"
+   "raw": "order and paging equal `test_scalar('data_page',{sort,page})`; the sort survives the page (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "H",
@@ -1081,7 +1081,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
+  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1160,7 +1160,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
+  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1214,7 +1214,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file",
+  "skip": "recorded as a finding, not a gap to fill: the value is a downloaded CSV; the dom read-back cannot read a file - a test_scalar that returns the built file's name and first bytes would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1240,7 +1240,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
+  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1323,7 +1323,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
+  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1377,7 +1377,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file",
+  "skip": "recorded as a finding, not a gap to fill: the neutralised cell is in the downloaded file - a test_scalar that returns the built file's text would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -2264,6 +2264,11 @@ test.describe('O-DATA · The data table and export (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

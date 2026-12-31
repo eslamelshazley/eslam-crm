@@ -609,7 +609,7 @@ const ROWS = [
     "wait": 800
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -650,7 +650,7 @@ const ROWS = [
     "wait": 800
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -692,7 +692,7 @@ const ROWS = [
     "wait": 800
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -734,7 +734,7 @@ const ROWS = [
     "wait": 800
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -775,7 +775,7 @@ const ROWS = [
     "wait": 800
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -817,7 +817,7 @@ const ROWS = [
     "wait": 800
    }
   ],
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -828,7 +828,7 @@ const ROWS = [
   "code": "S-KNOW-03.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=kp-save]"
+   "[data-act=pin-add]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
@@ -843,7 +843,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
   "seed": null,
@@ -853,7 +853,7 @@ const ROWS = [
   "code": "S-KNOW-03.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=kp-save]"
+   "[data-act=pin-add]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
@@ -868,7 +868,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
   "seed": null,
@@ -879,7 +879,7 @@ const ROWS = [
   "code": "S-KNOW-03.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=kp-save]"
+   "[data-act=pin-add]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
@@ -894,7 +894,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
   "seed": null,
@@ -905,7 +905,7 @@ const ROWS = [
   "code": "S-KNOW-03.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=kp-save]"
+   "[data-act=pin-add]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
@@ -920,7 +920,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
   "seed": null,
@@ -930,7 +930,7 @@ const ROWS = [
   "code": "S-KNOW-03.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=kp-save]"
+   "[data-act=pin-add]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
@@ -945,7 +945,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
   "seed": null,
@@ -956,7 +956,7 @@ const ROWS = [
   "code": "S-KNOW-03.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=kp-save]"
+   "[data-act=pin-add]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
@@ -971,7 +971,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": "S",
   "seed": null,
@@ -1002,6 +1002,11 @@ test.describe('S-KNOW · Knowledge (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

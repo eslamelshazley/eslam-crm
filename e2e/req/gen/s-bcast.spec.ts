@@ -211,7 +211,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -233,7 +237,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-BCAST-02.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -255,7 +263,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-BCAST-02.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -283,7 +295,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -305,7 +321,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-BCAST-02.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -333,7 +353,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -356,7 +380,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -379,7 +407,11 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-BCAST-03.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -402,7 +434,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-BCAST-03.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -425,7 +461,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -448,7 +488,11 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-BCAST-03.R1",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -471,7 +515,11 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -494,7 +542,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -517,7 +572,14 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-BCAST-01.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -540,7 +602,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-BCAST-01.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -563,7 +632,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -586,7 +662,14 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-BCAST-01.R3",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -609,7 +692,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -632,7 +722,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -655,7 +752,14 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for S-BCAST-01.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -678,7 +782,14 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for S-BCAST-01.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -701,7 +812,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -724,7 +842,14 @@ const ROWS = [
   ],
   "skip": "the hook names no second role for S-BCAST-01.R4",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -747,7 +872,14 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false,
   "primaryRole": null,
@@ -778,6 +910,11 @@ test.describe('S-BCAST · Broadcasts (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

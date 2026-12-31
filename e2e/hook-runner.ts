@@ -112,6 +112,11 @@ async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Pr
         const railBtn = page.locator('.rail button[data-stab="' + st.rail + '"]').first();
         await railBtn.waitFor({ state: 'visible', timeout: 20_000 });
         await railBtn.click();
+        /* the pane repaints after the click and its controls arrive with the data behind them:
+           measuring the selector immediately after the click found 0 of them at 900ms on a
+           screen that paints them, which read as a missing control */
+        await page.waitForTimeout(400);
+        await page.waitForFunction(() => (window as any).__crmBooted !== false, null, { timeout: 15_000 }).catch(() => {});
         await page.waitForTimeout(900);
         continue;
       }
@@ -472,9 +477,15 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
      empty list the assertion below would compare nothing to nothing and report green for a case
      that never looked for anything. */
   expect(row.hook.length, 'the row names at least one selector: ' + row.code).toBeGreaterThan(0);
+  /* the screen may still be painting when the row's own steps have finished, so the check waits
+     for the selectors rather than sampling once: a single sample calls a slow screen a missing
+     control, which is the fault that put eighteen rows in front of him as failures */
+  const wanted = row.hook.map(real);
+  await page.waitForFunction((sels) => sels.every((s: string) => document.querySelectorAll(s).length > 0),
+    wanted, { timeout: 8_000 }).catch(() => {});
   const found = await page.evaluate((sels) => {
     return sels.map((s) => ({ sel: s, n: document.querySelectorAll(s).length }));
-  }, row.hook.map(real));
+  }, wanted);
   const absent = found.filter((f) => f.n === 0).map((f) => f.sel);
   expect(absent, 'every selector in the hook is on screen: ' + row.hook.join(', ')).toEqual([]);
 
@@ -535,7 +546,7 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
     if (rb.fn === 'test_scalar') {
       /* the oracle is called with the arguments the row names, not an empty object: an
          unfiltered answer against a filtered screen reads exactly like a product defect */
-      const args = (rb.cmp && rb.cmp.args) || {};
+      const args = (rb.cmp && rb.cmp.args) || rb.args_obj || {};
       const res = await raw(page, 'test_scalar', { p_key: a[0], p_args: args });
       expect(res.status, 'test_scalar(' + a[0] + ') answers for ' + row.code).toBeLessThan(300);
       expect(res.body, 'test_scalar(' + a[0] + ') returns something for ' + row.code).not.toBeNull();

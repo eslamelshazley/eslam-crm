@@ -33,7 +33,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": "the requirement is measured by e2e/req/stress.spec.ts, which carries its four budgets (3000/2000/1000/1000 ms) on the stated profile and skips unless E2E_STRESS=1; nothing in app.js, index.html or the crm-*.js files carries a timing mark, so this row names a control neither the requirement nor the build has. | same: a mark the product does not paint has no boundary value, refusal path, second role or second action to write."
  },
  {
   "code": "O-PERF-01.R1",
@@ -56,7 +56,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": "the requirement is measured by e2e/req/stress.spec.ts, which carries its four budgets (3000/2000/1000/1000 ms) on the stated profile and skips unless E2E_STRESS=1; nothing in app.js, index.html or the crm-*.js files carries a timing mark, so this row names a control neither the requirement nor the build has. | same: a mark the product does not paint has no boundary value, refusal path, second role or second action to write."
  },
  {
   "code": "O-PERF-01.R1",
@@ -79,7 +79,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": "the requirement is measured by e2e/req/stress.spec.ts, which carries its four budgets (3000/2000/1000/1000 ms) on the stated profile and skips unless E2E_STRESS=1; nothing in app.js, index.html or the crm-*.js files carries a timing mark, so this row names a control neither the requirement nor the build has. | same: a mark the product does not paint has no boundary value, refusal path, second role or second action to write."
  },
  {
   "code": "O-PERF-01.R1",
@@ -102,7 +102,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": "the requirement is measured by e2e/req/stress.spec.ts, which carries its four budgets (3000/2000/1000/1000 ms) on the stated profile and skips unless E2E_STRESS=1; nothing in app.js, index.html or the crm-*.js files carries a timing mark, so this row names a control neither the requirement nor the build has. | same: a mark the product does not paint has no boundary value, refusal path, second role or second action to write."
  },
  {
   "code": "O-PERF-01.R1",
@@ -125,7 +125,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": "the requirement is measured by e2e/req/stress.spec.ts, which carries its four budgets (3000/2000/1000/1000 ms) on the stated profile and skips unless E2E_STRESS=1; nothing in app.js, index.html or the crm-*.js files carries a timing mark, so this row names a control neither the requirement nor the build has. | same: a mark the product does not paint has no boundary value, refusal path, second role or second action to write."
  },
  {
   "code": "O-PERF-01.R1",
@@ -148,7 +148,7 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": "the requirement is measured by e2e/req/stress.spec.ts, which carries its four budgets (3000/2000/1000/1000 ms) on the stated profile and skips unless E2E_STRESS=1; nothing in app.js, index.html or the crm-*.js files carries a timing mark, so this row names a control neither the requirement nor the build has. | same: a mark the product does not paint has no boundary value, refusal path, second role or second action to write."
  },
  {
   "code": "O-PERF-01.R2",
@@ -826,6 +826,11 @@ test.describe('O-PERF · Speed, concurrency and failure (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

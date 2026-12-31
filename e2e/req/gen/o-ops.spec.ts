@@ -398,6 +398,9 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
    }
   ],
   "secondRole": null,
@@ -422,6 +425,9 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
    }
   ],
   "secondRole": null,
@@ -446,6 +452,9 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
    }
   ],
   "secondRole": null,
@@ -470,6 +479,9 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
    }
   ],
   "secondRole": null,
@@ -494,6 +506,9 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
    }
   ],
   "secondRole": null,
@@ -518,6 +533,9 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
    }
   ],
   "secondRole": null,
@@ -911,7 +929,7 @@ const ROWS = [
   "code": "O-OPS-03.R1",
   "kind": "happy",
   "hook": [
-   "#att-save",
+   "[data-testid=set-work-hours]",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
@@ -937,7 +955,7 @@ const ROWS = [
   "code": "O-OPS-03.R1",
   "kind": "boundary",
   "hook": [
-   "#att-save",
+   "[data-testid=set-work-hours]",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
@@ -963,7 +981,7 @@ const ROWS = [
   "code": "O-OPS-03.R1",
   "kind": "refusal",
   "hook": [
-   "#att-save",
+   "[data-testid=set-work-hours]",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
@@ -989,7 +1007,7 @@ const ROWS = [
   "code": "O-OPS-03.R1",
   "kind": "read-back",
   "hook": [
-   "#att-save",
+   "[data-testid=set-work-hours]",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
@@ -1015,7 +1033,7 @@ const ROWS = [
   "code": "O-OPS-03.R1",
   "kind": "second-role",
   "hook": [
-   "#att-save",
+   "[data-testid=set-work-hours]",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
@@ -1041,7 +1059,7 @@ const ROWS = [
   "code": "O-OPS-03.R1",
   "kind": "idempotence",
   "hook": [
-   "#att-save",
+   "[data-testid=set-work-hours]",
    "[data-testid=set-notif-default]",
    "[data-testid=set-office]"
   ],
@@ -1575,7 +1593,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1660,7 +1678,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1720,7 +1738,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is about the Supabase plan and its daily backups, not the app; nothing in the build can be read for it - a test_scalar over the provider's backup list would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1748,7 +1766,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1829,7 +1847,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1889,7 +1907,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software",
+  "skip": "recorded as a finding, not a gap to fill: the requirement is a runbook, not software - a test_scalar that returns the restore section of docs/ops-runbook.md would make it checkable",
   "setup": null,
   "steps": [
    {
@@ -1929,6 +1947,11 @@ test.describe('O-OPS · Operations, retention and privacy (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

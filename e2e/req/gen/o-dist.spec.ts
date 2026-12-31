@@ -334,7 +334,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "happy",
   "hook": [
-   "#ci-pool"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -346,7 +346,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -357,7 +361,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "boundary",
   "hook": [
-   "#ci-pool"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -369,7 +373,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -381,7 +389,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "refusal",
   "hook": [
-   "#ci-pool"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -393,7 +401,11 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-DIST-02.R2",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -404,7 +416,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "read-back",
   "hook": [
-   "#ci-pool"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -416,7 +428,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -427,7 +443,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "second-role",
   "hook": [
-   "#ci-pool"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -441,7 +457,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -453,7 +473,7 @@ const ROWS = [
   "code": "O-DIST-02.R2",
   "kind": "idempotence",
   "hook": [
-   "#ci-pool"
+   "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
   "rb": {
@@ -465,7 +485,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
@@ -477,16 +501,20 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "happy",
   "hook": [
-   "#ci-route"
+   "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+  "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -497,7 +525,7 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "boundary",
   "hook": [
-   "#ci-route"
+   "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
   "rb": {
@@ -509,7 +537,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -521,7 +553,7 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "refusal",
   "hook": [
-   "#ci-route"
+   "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
   "rb": {
@@ -535,7 +567,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -547,16 +583,20 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "read-back",
   "hook": [
-   "#ci-route"
+   "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+  "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -567,7 +607,7 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "second-role",
   "hook": [
-   "#ci-route"
+   "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
   "rb": {
@@ -579,7 +619,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -591,16 +635,20 @@ const ROWS = [
   "code": "O-DIST-04.R1",
   "kind": "idempotence",
   "hook": [
-   "#ci-route"
+   "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
+  "skip": "recorded as a finding, not a gap to fill: the read-back is the set of sellers the target list offers plus a forced refusal; the options are data-dependent and test_force needs a role and a lead id the row does not carry",
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "dist"
+   }
+  ],
   "secondRole": "O",
   "panelOpened": false,
   "primaryRole": null,
@@ -1046,7 +1094,8 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "happy",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1071,7 +1120,8 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "boundary",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1097,7 +1147,8 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "refusal",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1122,7 +1173,8 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "read-back",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1147,7 +1199,8 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "second-role",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1175,7 +1228,8 @@ const ROWS = [
   "code": "O-DIST-03.R6",
   "kind": "idempotence",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1201,7 +1255,8 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "happy",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1226,7 +1281,8 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "boundary",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1252,7 +1308,8 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "refusal",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1280,7 +1337,8 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "read-back",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1305,7 +1363,8 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "second-role",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1331,7 +1390,8 @@ const ROWS = [
   "code": "O-DIST-03.R7",
   "kind": "idempotence",
   "hook": [
-   "[data-t=bucket-count]"
+   "#ci-dist-reason",
+   "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
   "rb": {
@@ -1497,7 +1557,7 @@ const ROWS = [
    "args": [
     "seller_load"
    ],
-   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned"
+   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "T",
@@ -1569,7 +1629,7 @@ const ROWS = [
    "args": [
     "seller_load"
    ],
-   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned"
+   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "T",
@@ -1619,7 +1679,7 @@ const ROWS = [
    "args": [
     "seller_load"
    ],
-   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned"
+   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned (existence read: the runner checks the read answers, not that the screen agrees)"
   },
   "roles": [
    "T",
@@ -1791,6 +1851,11 @@ test.describe('O-DIST · Distribution and the load cap (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

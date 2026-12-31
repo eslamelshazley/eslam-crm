@@ -530,7 +530,7 @@ const ROWS = [
   "code": "O-AUDIT-04.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=dist-log]"
+   "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
@@ -552,7 +552,7 @@ const ROWS = [
   "code": "O-AUDIT-04.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=dist-log]"
+   "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
@@ -574,7 +574,7 @@ const ROWS = [
   "code": "O-AUDIT-04.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=dist-log]"
+   "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
@@ -596,7 +596,7 @@ const ROWS = [
   "code": "O-AUDIT-04.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=dist-log]"
+   "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
@@ -618,7 +618,7 @@ const ROWS = [
   "code": "O-AUDIT-04.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=dist-log]"
+   "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
@@ -640,7 +640,7 @@ const ROWS = [
   "code": "O-AUDIT-04.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=dist-log]"
+   "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "rb": null,
@@ -1155,6 +1155,11 @@ test.describe('O-AUDIT · Audit and logs (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

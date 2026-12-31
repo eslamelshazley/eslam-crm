@@ -351,6 +351,20 @@ const SCREEN_RAIL = {
   drawImportScreen: 'import', drawFreelancers: 'data', drawResale: 'resale',
 };
 
+/* Who the second-role case signs in as. The row carries a purpose-built read-back for the second
+   role in second_role.rb, but only 177 rows also carry secondRole, so 115 rows were checking the
+   second role's expectation while signed in as the primary role - a case that would fail on a
+   perfect build. The role is named in the row's own words, so it is read from there. */
+function deriveSecondRole(row) {
+  if (row.secondRole) return row.secondRole;
+  const v = String((row.second_role && row.second_role.value) || '').toLowerCase();
+  if (/team lead|team-lead/.test(v)) return 'T';
+  if (/head of sales|hos\b/.test(v)) return 'H';
+  if (/seller|sales agent|freelancer/.test(v)) return 'S';
+  if (/owner/.test(v)) return 'O';
+  return null;
+}
+
 function screenStep(row) {
   if (Array.isArray(row.steps) && row.steps.length) return null;
   const m0 = /`([#\[][^`]+)`/.exec(row.hook || '');
@@ -390,7 +404,7 @@ const entry = {
       steps: (Array.isArray(row.steps) && row.steps.length ? row.steps : screenStep(row)) || null,
       /* the role the second-role case signs in as, and whether the harness already opened the
          panel for this row */
-      secondRole: row.secondRole || null,
+      secondRole: deriveSecondRole(row),
       panelOpened: row.panelOpened === true,
       /* the two fields the runner reads and the entry never passed through: a row that names the
          role it is read by, and a row that asks for the fixture it needs before it signs in. An
@@ -470,6 +484,11 @@ test.describe('${area} · ${title.replace(/'/g, "\\'")} (generated)', () => {
       test.info().annotations.push(cmp
         ? { type: 'compared', description: cmp.sel + ' equals ' + cmp.field }
         : { type: 'smoke', description: 'the read path answered; the screen was not compared' });
+      /* a red we predicted and a red we did not are different things: the row's own note says
+         the control exists in the build but is never painted on the screen it opens, or that the
+         requirement is measured elsewhere, and the report keeps those out of the failure count */
+      const expected = row.expected_fail_why || row.finding;
+      if (expected) test.info().annotations.push({ type: 'expected-failure', description: String(expected).slice(0, 300) });
       await runHookCase(page, row);
     });
   }

@@ -24,6 +24,22 @@ def key(r):
     return r.get('code') or r.get('id')
 
 
+def strength(v):
+    """How much a read-back proves. A dom with an expectation beats a table read, which beats a
+    scalar that only proves the endpoint answered, which beats nothing at all. Used to settle a
+    conflict: when the tree and the patch disagree on a read-back, the stronger one wins, because
+    keeping the weaker turns a real assertion into a green that means nothing."""
+    if not isinstance(v, dict):
+        return 0
+    if isinstance(v.get('dom'), dict):
+        return 3 if v['dom'].get('expect') else 1
+    if v.get('table') and v.get('column'):
+        return 2
+    if v.get('fn'):
+        return 2 if v.get('cmp') else 1
+    return 0
+
+
 def main(pairs):
     doc = json.load(open(HOOKS))
     tree = {key(r): r for r in load(doc)}
@@ -67,8 +83,12 @@ def main(pairs):
                     else:
                         added += 1
                 elif tgt.get(f) not in EMPTY and v not in EMPTY and tgt.get(f) != v:
-                    conflicts += 1
-                    report.append((k, 'conflict on ' + f, 0, 0, 0))
+                    if strength(v) > strength(tgt.get(f)):
+                        tgt[f] = v
+                        report.append((k, 'conflict on ' + f + ': patch is stronger, taken', 0, 0, 0))
+                    else:
+                        conflicts += 1
+                        report.append((k, 'conflict on ' + f + ': tree kept', 0, 0, 0))
         report.append((os.path.basename(pf), 'ok', changed, added, conflicts))
     json.dump(doc, open(HOOKS, 'w'), ensure_ascii=False, indent=1)
     for row in report:

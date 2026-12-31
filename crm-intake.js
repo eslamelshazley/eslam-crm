@@ -2038,6 +2038,12 @@
       (or.data || []).forEach(function (o) { owners[o.unit_id] = o; });
     }
 
+    /* D-REQ-01: an approval releases the owner's number for that unit, and it stays
+       released - a later request on the same unit that was declined must not put the
+       number back behind "hidden until approval". */
+    var approvedUnits = {};
+    rows.forEach(function (x) { if (x.status === 'approved') approvedUnits[x.unit_id] = true; });
+
     var mine = rows.filter(function (x) { return x.requester_id === S.me.id; });
     var waiting = rows.filter(function (x) { return x.status === 'pending' && (boss() || x.lister_id === S.me.id); });
     var answered = rows.filter(function (x) { return x.status !== 'pending'; });
@@ -2045,8 +2051,9 @@
     var item = function (x, canDecide) {
       var u = units[x.unit_id] || {};
       var ow = owners[x.unit_id] || {};
-      var approved = x.status === 'approved';
-      /* the owner's number is released by a yes and by nothing else */
+      var approved = x.status === 'approved' || approvedUnits[x.unit_id] === true;
+      /* the owner's number is released by a yes and by nothing else - and a yes already
+         given for this unit keeps it released */
       var phone = approved ? (ow.owner_phone || '—') : T('مخفي لحد الموافقة');
       return '<li class="item">' +
         '<div class="ci-unit-head"><b>' + esc(u.title || '—') + '</b>' +

@@ -1145,7 +1145,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_notif_window",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1167,7 +1167,7 @@ const ROWS = [
   "skip": "the hook names no boundary value for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_notif_window",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1189,7 +1189,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_notif_window",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1211,7 +1211,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_notif_window",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1233,7 +1233,7 @@ const ROWS = [
   "skip": "the hook names no second role for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_notif_window",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1255,7 +1255,7 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_notif_window",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false

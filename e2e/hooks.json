@@ -138,7 +138,8 @@
     "call": "`openFromSearch(id)`",
     "readback": "`data-screen` equals the owning tab; `#det-<i>` not hidden",
     "repointed_selector_from": "`#lead-search-count li[data-lead-id]`",
-    "repointed_why": "a result button carrying the lead id, which openFromSearch() opens on its own tab"
+    "repointed_why": "a result button carrying the lead id, which openFromSearch() opens on its own tab",
+    "seed": "test_seed_search_lead"
   },
   {
     "area": "A-SHELL",
@@ -246,7 +247,8 @@
     "code": "A-SHELL-10.R1",
     "hook": "`[data-testid=cal-day]`",
     "call": "`cairoDay(iso)`",
-    "readback": "day key equals the Cairo date for a 23:30 Cairo fixture"
+    "readback": "day key equals the Cairo date for a 23:30 Cairo fixture",
+    "seed": "test_seed_cairo_edge"
   },
   {
     "area": "A-UI",
@@ -1298,7 +1300,8 @@
     "call": "`startReminders()` at the event time",
     "readback": "the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
     "repointed_selector_from": "`[data-testid=reminder-pop]`",
-    "repointed_why": "the popup showReminderPopup() builds, with snooze and dismiss"
+    "repointed_why": "the popup showReminderPopup() builds, with snooze and dismiss",
+    "seed": "test_seed_notif_window"
   },
   {
     "area": "S-NOTIF",

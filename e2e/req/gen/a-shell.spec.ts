@@ -179,7 +179,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -201,7 +201,7 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-SHELL-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -223,7 +223,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-SHELL-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -245,7 +245,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -267,7 +267,7 @@ const ROWS = [
   "skip": "the hook names no second role for A-SHELL-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -289,7 +289,7 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-01.R2",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_search_lead",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1243,7 +1243,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_cairo_edge",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1265,7 +1265,7 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-SHELL-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_cairo_edge",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1287,7 +1287,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-SHELL-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_cairo_edge",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1309,7 +1309,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_cairo_edge",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1331,7 +1331,7 @@ const ROWS = [
   "skip": "the hook names no second role for A-SHELL-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_cairo_edge",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false
@@ -1353,7 +1353,7 @@ const ROWS = [
   "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-10.R1",
   "setup": null,
   "steps": null,
-  "seed": null,
+  "seed": "test_seed_cairo_edge",
   "primaryRole": null,
   "secondRole": null,
   "panelOpened": false

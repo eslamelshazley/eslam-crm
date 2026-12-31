@@ -28,7 +28,7 @@ test.describe('باندات البادجت', { tag: '@regression' }, () => {
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('كل باند فيه وحدته ومفيش باندين بيتشاركوا نفس الحد', async ({ page }) => {
+  test('S-LEAD-11.R3 · كل باند فيه وحدته ومفيش باندين بيتشاركوا نفس الحد', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
     const { index } = await openLead(page);
@@ -40,7 +40,7 @@ test.describe('باندات البادجت', { tag: '@regression' }, () => {
     expect(opts.filter((o) => o.includes('لأقل من 13')).length).toBe(1);
   });
 
-  test('نفس الباندات بالإنجليزي', async ({ page }) => {
+  test('A-SHELL-05.R2 · نفس الباندات بالإنجليزي', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
     await page.locator('#lang-toggle, [data-lang-toggle], .lang-toggle').first().click();

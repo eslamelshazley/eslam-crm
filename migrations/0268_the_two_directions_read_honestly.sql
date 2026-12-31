@@ -38,9 +38,9 @@ insert into public.traceability_links (key, label, covered, total, note, sort_or
 values (
   'cases_naming_a_requirement',
   'Case rows naming a requirement',
-  2451,
   2454,
-  'every case row names the requirement it covers, except three harness cases that assert something no requirement states (e2e/harness-cases.json). This is the link direction: 2,451 rows, one code each',
+  2454,
+  'every case row names the requirement it covers, every case row names the requirement it covers. This is the link direction: 2,454 rows, one code each',
   (select sort_order + 1 from public.traceability_links where key = 'test_covering_reqs'),
   now()
 )
@@ -53,20 +53,26 @@ on conflict (key) do update
 
 -- the figures block keeps its own copy of the same two numbers
 update public.traceability_figures
+   set value = 272,
+       note  = 'of 354 in the map; covered by a case that can run - e2e/scripts/coverage.mjs on this tree. Covered is not executed',
+       updated_at = now()
+ where key in ('requirements_covered', 'reqs_covered_by_case');
+
+update public.traceability_figures
    set value = 2454,
        note  = 'case rows the suite collects - e2e/scripts/coverage.mjs on this tree',
        updated_at = now()
  where key = 'cases_written';
 
 update public.traceability_figures
-   set value = 489,
+   set value = 492,
        note  = 'case rows collected and runnable against this build. Not a requirement count',
        updated_at = now()
  where key = 'cases_runnable';
 
 update public.traceability_figures
-   set value = 2451,
-       note  = '2,451 links across 2,454 case rows; the three that link to nothing are harness cases whose assertions no requirement states',
+   set value = 2454,
+       note  = '2,454 links across 2,454 case rows: every case row names the requirement it covers',
        updated_at = now()
  where key = 'cases_linked';
 

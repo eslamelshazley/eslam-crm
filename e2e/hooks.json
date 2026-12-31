@@ -304,7 +304,7 @@
   "area": "A-UI",
   "areaTitle": "The lead panel",
   "code": "A-UI-07.R1",
-  "hook": "`[data-testid=box][data-empty=1]`",
+  "hook": "`[data-testid=box]`",
   "call": "`drawPanel(i)` with an empty state",
   "readback": "the title is present; dash count equals the box's field count"
  },
@@ -567,9 +567,14 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R2",
-  "hook": "`#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()` on an existing phone",
-  "readback": "`leads` count unchanged; `#ac-err` text «موجود بالفعل»"
+  "readback": "`leads` count unchanged; `#ac-err` text «موجود بالفعل»",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -1320,7 +1325,12 @@
   "code": "S-RESALE-01.R1",
   "hook": "`[data-testid=unit-row]`",
   "call": "`resaleLoad()`",
-  "readback": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row"
+  "readback": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row",
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -1328,7 +1338,12 @@
   "code": "S-RESALE-01.R2",
   "hook": "`[data-testid=unit-filter]`",
   "call": "`resaleLoad({status})`",
-  "readback": "ids equal `test_rows('resale_units',{status})`; the count still shows"
+  "readback": "ids equal `test_rows('resale_units',{status})`; the count still shows",
+  "steps": [
+   {
+    "rail": "resale"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -1348,7 +1363,15 @@
   "code": "S-RESALE-02.R2",
   "hook": "`[data-testid=unit-photo]`",
   "call": "`uploadResalePhotos()`",
-  "readback": "`resale_units.photos` holds the path; the object exists in the `resale` bucket"
+  "readback": "`resale_units.photos` holds the path; the object exists in the `resale` bucket",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -1356,7 +1379,15 @@
   "code": "S-RESALE-02.R3",
   "hook": "`[data-testid=unit-save]` twice at the same moment",
   "call": "`test_seed('two_units_concurrent')`",
-  "readback": "two rows, two different `code` values"
+  "readback": "two rows, two different `code` values",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -1370,9 +1401,14 @@
   "area": "S-RESALE",
   "areaTitle": "Resale units",
   "code": "S-RESALE-04.R1",
-  "hook": "`[data-testid=req-decide]`",
+  "hook": "`[data-testid=req-approve]`",
   "call": "`decideRequest(id)`",
-  "readback": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time"
+  "readback": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time",
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -1380,7 +1416,15 @@
   "code": "S-RESALE-05.R1",
   "hook": "`[data-testid=unit-status]`",
   "call": "`setUnitStatus(id,status)`",
-  "readback": "`resale_units.status`; the unit appears under the new filter"
+  "readback": "`resale_units.status`; the unit appears under the new filter",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "[data-rl-open]"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -1388,7 +1432,15 @@
   "code": "S-RESALE-06.R1",
   "hook": "`[data-testid=unit-remaining]`",
   "call": "`saveUnit()`",
-  "readback": "`resale_units.remaining_amount` equals price minus down payment"
+  "readback": "`resale_units.remaining_amount` equals price minus down payment",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-REQ",
@@ -1465,7 +1517,12 @@
   "code": "S-BCAST-02.R1",
   "hook": "`[data-testid=bcast-read]`",
   "call": "`drawBroadcasts()`",
-  "readback": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`"
+  "readback": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`",
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ]
  },
  {
   "area": "S-BCAST",
@@ -1473,7 +1530,12 @@
   "code": "S-BCAST-03.R1",
   "hook": "`[data-testid=bcast-badge]`",
   "call": "`markBcastBadge()`",
-  "readback": "badge equals the unread count for this user"
+  "readback": "badge equals the unread count for this user",
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ]
  },
  {
   "area": "S-TOOLS",
@@ -1624,33 +1686,53 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-01.R1",
-  "hook": "`[data-testid=mp-batch-row]`",
+  "hook": "`[data-ref]`",
   "call": "`drawLeadsAdminBatch()`",
-  "readback": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state"
+  "readback": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state",
+  "steps": [
+   {
+    "sub": "batch"
+   }
+  ]
  },
  {
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-02.R1",
-  "hook": "`[data-testid=mp-follow-row]`",
+  "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminFollow()`",
-  "readback": "callback time, seller, late flag and minutes equal `test_scalar('follow_late',{scope})`"
+  "readback": "callback time, seller, late flag and minutes equal `test_scalar('follow_late',{scope})`",
+  "steps": [
+   {
+    "sub": "follow"
+   }
+  ]
  },
  {
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-03.R1",
-  "hook": "`[data-testid=mp-meet-row]`",
+  "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminMeet()`",
-  "readback": "time, seller, held state, saved result and the late flag for an unheld past meeting"
+  "readback": "time, seller, held state, saved result and the late flag for an unheld past meeting",
+  "steps": [
+   {
+    "sub": "meet"
+   }
+  ]
  },
  {
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-04.R1",
-  "hook": "`[data-testid=mp-done-row]`",
+  "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminDone()`",
-  "readback": "held meetings in scope, newest first, with seller and details"
+  "readback": "held meetings in scope, newest first, with seller and details",
+  "steps": [
+   {
+    "sub": "done"
+   }
+  ]
  },
  {
   "area": "O-PIPE",
@@ -1901,7 +1983,7 @@
   "area": "O-AUDIT",
   "areaTitle": "Audit and logs",
   "code": "O-AUDIT-04.R1",
-  "hook": "`[data-testid=dist-log]`",
+  "hook": "`[data-kind=distribution]`",
   "call": "`crm_route_leads`, `crm_return_to_pool`",
   "readback": "one log row per handover: giver, receiver, count, time, reason"
  },
@@ -1951,7 +2033,15 @@
   "code": "O-OPS-01.R4",
   "hook": "`[data-testid=ops-buckets]`",
   "call": "`test_scalar('bucket_export')`",
-  "readback": "both buckets exported on the same schedule as the dump"
+  "readback": "both buckets exported on the same schedule as the dump",
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ]
  },
  {
   "area": "O-OPS",
@@ -1973,9 +2063,14 @@
   "area": "O-OPS",
   "areaTitle": "Operations, retention and privacy",
   "code": "O-OPS-03.R1",
-  "hook": "`#att-save`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
+  "hook": "`[data-testid=set-work-hours]`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
   "call": "`saveSettings()`",
-  "readback": "one `settings` row holds work hours, holidays, office points and the notification defaults per event and role"
+  "readback": "one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "O-OPS",
@@ -2547,7 +2642,7 @@
   "area": "A-AUTH",
   "areaTitle": "Access and session",
   "code": "A-AUTH-08.R4",
-  "hook": "`test_force('leads','read','seller_other',<lead>)`",
+  "hook": "`[data-testid=lead-row]` as a seller, `test_force('leads','read','seller_other',<lead>)`",
   "call": "policy on `leads`; then `crm_save_result`",
   "readback": "Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
   "from": "atomic-split",
@@ -2557,7 +2652,7 @@
   "area": "A-AUTH",
   "areaTitle": "Access and session",
   "code": "A-AUTH-08.R5",
-  "hook": "`test_force('leads','read','seller_other',<lead>)`",
+  "hook": "`#save-<i>`, `test_force('leads','read','seller_other',<lead>)`",
   "call": "policy on `leads`; then `crm_save_result`",
   "readback": "A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
   "from": "atomic-split",
@@ -2740,31 +2835,46 @@
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R4",
-  "hook": "`[data-testid=add-client]`, `#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
   "readback": "The lead appears in the list at once.",
   "from": "atomic-split",
-  "parent": "S-PIPE-14.R1"
+  "parent": "S-PIPE-14.R1",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R5",
-  "hook": "`[data-testid=add-client]`, `#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
   "readback": "A result set in the same action lands the lead in the right tab with the clock running.",
   "from": "atomic-split",
-  "parent": "S-PIPE-14.R1"
+  "parent": "S-PIPE-14.R1",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
   "areaTitle": "Lead pool, batches and pipeline",
   "code": "S-PIPE-14.R6",
-  "hook": "`[data-testid=add-client]`, `#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
+  "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
   "readback": "Its source shows what the user typed, and an empty source is accepted.",
   "from": "atomic-split",
-  "parent": "S-PIPE-14.R1"
+  "parent": "S-PIPE-14.R1",
+  "steps": [
+   {
+    "click": "[data-testid=add-client]"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -2836,7 +2946,12 @@
   "call": "`saveSettings()`",
   "readback": "After the size is set to 8 the next pull opens 8 for every seller.",
   "from": "atomic-split",
-  "parent": "S-PIPE-16.R2"
+  "parent": "S-PIPE-16.R2",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -2846,7 +2961,12 @@
   "call": "`saveSettings()`",
   "readback": "A batch opened before the change still shows its own size.",
   "from": "atomic-split",
-  "parent": "S-PIPE-16.R2"
+  "parent": "S-PIPE-16.R2",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -2856,7 +2976,12 @@
   "call": "`saveSettings()`",
   "readback": "The change appears in the settings log with its author and its time.",
   "from": "atomic-split",
-  "parent": "S-PIPE-16.R2"
+  "parent": "S-PIPE-16.R2",
+  "steps": [
+   {
+    "rail": "attendance"
+   }
+  ]
  },
  {
   "area": "S-PIPE",
@@ -3173,31 +3298,46 @@
   "area": "S-DEAL",
   "areaTitle": "Sales, split and closed deals",
   "code": "S-DEAL-02.R4",
-  "hook": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "hook": "`[data-sale]`, `[data-act=correct]`",
   "call": "`saveSale()`",
   "readback": "A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "from": "atomic-split",
-  "parent": "S-DEAL-02.R1"
+  "parent": "S-DEAL-02.R1",
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ]
  },
  {
   "area": "S-DEAL",
   "areaTitle": "Sales, split and closed deals",
   "code": "S-DEAL-02.R5",
-  "hook": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "hook": "`[data-sale]`, `[data-act=correct]`",
   "call": "`saveSale()`",
   "readback": "The source seller cannot be changed from the tab.",
   "from": "atomic-split",
-  "parent": "S-DEAL-02.R1"
+  "parent": "S-DEAL-02.R1",
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ]
  },
  {
   "area": "S-DEAL",
   "areaTitle": "Sales, split and closed deals",
   "code": "S-DEAL-02.R6",
-  "hook": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
+  "hook": "`[data-sale]`, `[data-sale-split]`",
   "call": "`saveSale()`",
   "readback": "The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "from": "atomic-split",
-  "parent": "S-DEAL-02.R1"
+  "parent": "S-DEAL-02.R1",
+  "steps": [
+   {
+    "sub": "closed"
+   }
+  ]
  },
  {
   "area": "S-NOTIF",
@@ -3255,7 +3395,15 @@
   "call": "`openResaleForLead()` and the manager form",
   "readback": "The unit appears at the top of the list with its code.",
   "from": "atomic-split",
-  "parent": "S-RESALE-02.R1"
+  "parent": "S-RESALE-02.R1",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-RESALE",
@@ -3265,7 +3413,15 @@
   "call": "`openResaleForLead()` and the manager form",
   "readback": "A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "from": "atomic-split",
-  "parent": "S-RESALE-02.R1"
+  "parent": "S-RESALE-02.R1",
+  "steps": [
+   {
+    "rail": "resale"
+   },
+   {
+    "click": "#rl-new"
+   }
+  ]
  },
  {
   "area": "S-REQ",
@@ -3341,7 +3497,15 @@
   "call": "`sendBroadcast()`",
   "readback": "«اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "from": "atomic-split",
-  "parent": "S-BCAST-01.R1"
+  "parent": "S-BCAST-01.R1",
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ]
  },
  {
   "area": "S-BCAST",
@@ -3351,7 +3515,15 @@
   "call": "`sendBroadcast()`",
   "readback": "The recipient list holds exactly the sender's scope.",
   "from": "atomic-split",
-  "parent": "S-BCAST-01.R1"
+  "parent": "S-BCAST-01.R1",
+  "steps": [
+   {
+    "rail": "bcast"
+   },
+   {
+    "click": "[data-bcmode=pick]"
+   }
+  ]
  },
  {
   "area": "S-TOOLS",
@@ -3675,7 +3847,7 @@
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R3",
-  "hook": "`[data-testid=intake-dnd] tbody tr`, `[data-cilift]`",
+  "hook": "`[data-testid=intake-dnd]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
   "readback": "A blocked number shows in the list with its reason, its author and its time.",
   "from": "atomic-split",
@@ -3685,7 +3857,7 @@
   "area": "O-DND",
   "areaTitle": "Blocked numbers",
   "code": "O-DND-01.R4",
-  "hook": "`[data-testid=intake-dnd] tbody tr`, `[data-cilift]`",
+  "hook": "`[data-testid=intake-dnd]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
   "readback": "A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "from": "atomic-split",
@@ -3890,7 +4062,7 @@
   "area": "O-ATT",
   "areaTitle": "Attendance",
   "code": "O-ATT-01.R3",
-  "hook": "`.att-table tbody tr`",
+  "hook": "`[data-testid=att-row]`",
   "call": "`drawAttendance({from,to})`",
   "readback": "A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
   "from": "atomic-split",

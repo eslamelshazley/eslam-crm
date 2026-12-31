@@ -1660,13 +1660,21 @@
     html += card('الإعدادات', tableHtml(['إعداد', 'القيمة'], setRows, 'admin-ops-settings'));
 
     var jobs = [];
+    var jobsRefused = false;
     try {
       var jr = await sb.from('backup_jobs').select('id, created_at, kind, total_rows, checksum, file_name, file_bytes, status').order('created_at', { ascending: false }).limit(10);
+      /* D-BACKUP-01: the backups belong to the owner. A head of sales read this card as
+         "no data", which is the screen saying the backups do not exist rather than that
+         this role cannot see them. */
+      if (jr.error) jobsRefused = true;
+      else if (S.role !== 'owner') jobsRefused = true;
       jobs = (jr.data || []).map(function (j) {
         return [dt(j.created_at), j.kind, num(j.total_rows), num(j.file_bytes), String(j.checksum || '').slice(0, 12), j.file_name || '', j.status || ''];
       });
-    } catch (e) {}
-    html += card('النسخ الاحتياطي', tableHtml(['الوقت', 'نوع', 'الصفوف', 'الحجم', 'البصمة', 'ملف', 'الحالة'], jobs, 'admin-ops-backup'));
+    } catch (e) { jobsRefused = true; }
+    html += jobsRefused
+      ? card('النسخ الاحتياطي', '<p class="muted" data-testid="admin-ops-backup-denied">' + T('النسخ الاحتياطي متاح للمالك بس — دورك مش بيشوفها.') + '</p>')
+      : card('النسخ الاحتياطي', tableHtml(['الوقت', 'نوع', 'الصفوف', 'الحجم', 'البصمة', 'ملف', 'الحالة'], jobs, 'admin-ops-backup'));
 
     var faultRows = [];
     try {

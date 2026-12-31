@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-31T11:40:14.056Z",
+  "generated_at": "2026-12-31T11:41:11.389Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 223,
-    "partial": 128,
+    "covered": 227,
+    "partial": 124,
     "none": 0,
     "not_testable": 18,
-    "blocked": 110,
+    "blocked": 106,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2398,
-    "cases_mapped": 2393,
-    "cases_runnable": 419,
+    "cases_total": 2402,
+    "cases_mapped": 2397,
+    "cases_runnable": 423,
     "cases_skipped_at_collection": 1974,
     "orphan_cases": 0,
     "harness_cases": 5,
@@ -32,7 +32,7 @@
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 39
+        "requirements": 35
       },
       {
         "reason": "named query not in the hook layer",
@@ -16759,9 +16759,9 @@
       "area": "O-PERF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
@@ -16804,6 +16804,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/p21-perf.spec.ts",
+          "name": "O-PERF-01.R2 · a list asks for a bounded page and offers the next one",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -16814,9 +16821,9 @@
       "area": "O-PERF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
@@ -16859,6 +16866,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-PERF-02.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p21-perf.spec.ts",
+          "name": "O-PERF-02.R1 · two claims started together leave the lead with one seller",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -16869,9 +16883,9 @@
       "area": "O-PERF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
@@ -16914,6 +16928,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-PERF-03.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p21-perf.spec.ts",
+          "name": "O-PERF-03.R1 · a save carrying an older timestamp is refused and the newer value stands",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -16924,9 +16945,9 @@
       "area": "O-PERF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-perf.spec.ts",
@@ -16969,6 +16990,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-PERF-04.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/p21-perf.spec.ts",
+          "name": "O-PERF-04.R1 · a failed save keeps what was typed and says so",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -34642,6 +34670,30 @@
       "name": "O-FREE-05.R3 · تعليم المستخلص مدفوع بيسجل اللي علمه ووقته، والسيلز ميفتحش الشاشة",
       "requirement": "O-FREE-05.R3",
       "skip": "gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here"
+    },
+    {
+      "file": "req/p21-perf.spec.ts",
+      "name": "O-PERF-01.R2 · a list asks for a bounded page and offers the next one",
+      "requirement": "O-PERF-01.R2",
+      "skip": null
+    },
+    {
+      "file": "req/p21-perf.spec.ts",
+      "name": "O-PERF-02.R1 · two claims started together leave the lead with one seller",
+      "requirement": "O-PERF-02.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p21-perf.spec.ts",
+      "name": "O-PERF-03.R1 · a save carrying an older timestamp is refused and the newer value stands",
+      "requirement": "O-PERF-03.R1",
+      "skip": null
+    },
+    {
+      "file": "req/p21-perf.spec.ts",
+      "name": "O-PERF-04.R1 · a failed save keeps what was typed and says so",
+      "requirement": "O-PERF-04.R1",
+      "skip": null
     },
     {
       "file": "req/p22-ops-data-trail.spec.ts",

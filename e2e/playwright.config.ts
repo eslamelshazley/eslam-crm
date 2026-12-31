@@ -16,6 +16,10 @@ for (const envName of ['.env', '.env.hos']) {
 const BASE_URL = process.env.E2E_BASE_URL || 'https://eslam-crm.vercel.app';
 
 export default defineConfig({
+  /* the rows the oracle's table read-backs stand on, seeded once before the run and removed
+     after it. Without this a read-back on an empty table goes red for the harness's reason. */
+  globalSetup: require.resolve('./global-seed.ts'),
+  globalTeardown: require.resolve('./global-reset.ts'),
   /* Any spec anywhere under e2e/ runs, in whatever folder it was dropped. */
   testDir: './',
   testMatch: '**/*.spec.ts',

@@ -216,6 +216,9 @@ function present(raw) {
 function deriveRb(row) {
   if (row.rb && row.rb.table && row.rb.column) return { rb: row.rb, why: null };
   if (row.dom && row.dom.selector) return { rb: { dom: row.dom }, why: null };
+  /* a device value is a read-back in its own right: it needs no selector, and a row made to
+     carry a dummy one reads later as asserting an element it never looks at */
+  if (row.dom && row.dom.ls) return { rb: { dom: row.dom }, why: null };
   const text = String(row.readback || '');
 
   const sc = text.match(/test_scalar\(\s*'([a-z0-9_]+)'/);

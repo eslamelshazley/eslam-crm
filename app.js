@@ -2396,7 +2396,6 @@ function drawList(hostEl, opts) {
       <div class="lcounts" data-testid="list-counts">
         <span class="tag" data-testid="batch-count-box">${esc(tr('السحبة'))} <b id="batch-count" data-testid="batch-count" data-t="batch-count">${esc(tr('مفيش ليدز'))}</b></span>
         <span class="tag" data-testid="owned-count-box">${esc(tr('كل ليدزك'))} <b id="owned-count" data-testid="owned-count" data-t="owned-count">${esc(tr('مفيش ليدز'))}</b></span>
-        <span class="tag" data-testid="pool-count-box" title="${esc(tr('جاهز للسحب'))}">${esc(tr('في البول'))} <b id="pool-count" data-t="pool-count">—</b></span>
         <span class="tag">${tab === 'batch' ? 'سحبة ' + leads.length + ' ليد' : (tab === 'follow' ? 'متابعة · ' + leads.length : (tab === 'done' ? 'ميتنج تم · ' + leads.length : (tab === 'campaign' ? 'كامبين · ' + leads.length : 'ميتنج · ' + leads.length)))}</span>
         ${leads.length >= (sellerState.limit || 300)
           ? `<button type="button" class="ghost small" id="load-more" data-act="load-more" data-testid="load-more">${esc(tr('هات 300 كمان'))}</button>`
@@ -2425,18 +2424,9 @@ function drawList(hostEl, opts) {
   /* 0691: S-PIPE-20 — the pool figure on the seller's screen, read with the same three
      conditions the overview and pull_batch use: unowned, not DND, not a QA row, and its
      cooling clock either absent or already passed. Cooling leads are not counted. */
-  (async () => {
-    const pEl = $('pool-count');
-    if (!pEl) return;
-    try {
-      /* D-POOL-03: the seller's own pool figure read leads directly, and row-level
-         security hides unowned leads from a seller, so it always painted 0 while the
-         pull could hand out 72. It reads lead_pool now, the same view the pull draws
-         from and the same number the owner's screens show. */
-      const { count } = await sb.from('lead_pool').select('id', { count: 'exact', head: true });
-      pEl.textContent = count == null ? '—' : String(count);
-    } catch (_) { pEl.textContent = '—'; }
-  })();
+  /* D-POOL-04: a seller no longer sees how many leads sit in the company pool at all -
+     his rule. What he sees is his own batch: how many it holds and how many are left.
+     The owner and the head of sales keep the pool figure on their own screens. */
 
   (async () => {
     const bEl = $('batch-count');

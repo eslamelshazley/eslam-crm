@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-31T11:49:09.248Z",
+  "generated_at": "2026-12-31T11:49:27.717Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 255,
-    "partial": 96,
+    "covered": 256,
+    "partial": 95,
     "none": 0,
     "not_testable": 8,
-    "blocked": 88,
+    "blocked": 87,
     "no_hook": 0,
     "reqs_only_in_suite": 1,
     "suite_only_ids": [
@@ -19,9 +19,9 @@
       "S-NOTIF-05.R2"
     ],
     "reqs_only_in_json": 0,
-    "cases_total": 2437,
-    "cases_mapped": 2431,
-    "cases_runnable": 458,
+    "cases_total": 2438,
+    "cases_mapped": 2432,
+    "cases_runnable": 459,
     "cases_skipped_at_collection": 1973,
     "orphan_cases": 0,
     "harness_cases": 5,
@@ -32,7 +32,7 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 45
+        "requirements": 44
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
@@ -13940,9 +13940,9 @@
       "area": "S-LABEL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-label.spec.ts",
@@ -13985,6 +13985,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=lbl-share]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-LABEL-03.R6-a · a team lead gets the shares and not the label\\'s mode",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -34761,6 +34768,12 @@
       "file": "req/h5-labels-knowledge-tools.spec.ts",
       "name": "S-LABEL-03.R8-a · a seller who is switched off is not offered in the split",
       "requirement": "S-LABEL-03.R8",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-LABEL-03.R6-a · a team lead gets the shares and not the label\\'s mode",
+      "requirement": "S-LABEL-03.R6",
       "skip": null
     },
     {

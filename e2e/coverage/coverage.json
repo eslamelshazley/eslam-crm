@@ -1,11 +1,11 @@
 {
   "reqs_total": 351,
   "reqs_in_json": 351,
-  "covered": 255,
-  "partial": 96,
+  "covered": 256,
+  "partial": 95,
   "none": 0,
   "not_testable": 8,
-  "blocked": 88,
+  "blocked": 87,
   "no_hook": 0,
   "reqs_only_in_suite": 1,
   "suite_only_ids": [
@@ -15,9 +15,9 @@
     "S-NOTIF-05.R2"
   ],
   "reqs_only_in_json": 0,
-  "cases_total": 2437,
-  "cases_mapped": 2431,
-  "cases_runnable": 458,
+  "cases_total": 2438,
+  "cases_mapped": 2432,
+  "cases_runnable": 459,
   "cases_skipped_at_collection": 1973,
   "orphan_cases": 0,
   "harness_cases": 5,
@@ -28,7 +28,7 @@
   "blocked_by_reason": [
     {
       "reason": "hook not in the build",
-      "requirements": 45
+      "requirements": 44
     },
     {
       "reason": "the read back is prose, not a machine-checkable read",

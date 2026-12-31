@@ -84,6 +84,22 @@ if (fs.existsSync(registerFile)) {
   }
 }
 
+/* the requirements deferred to a later phase: the stress rows and the restore drill. They are
+   neither covered nor untestable, and a reader who saw them counted as "not testable" would be
+   told something untrue about the product - deferred is a decision, untestable is a limit. */
+const scopeFile = path.join(E2E, 'out-of-scope.json');
+let DEFERRED = {};
+if (fs.existsSync(scopeFile)) {
+  const raw = readJson(scopeFile, 'out-of-scope.json');
+  for (const [code, reason] of Object.entries(raw)) {
+    if (typeof reason !== 'string' || reason.trim().length < 25) {
+      die('out-of-scope.json: ' + code + ' has no usable reason. Say why it is deferred, not that it is hard.');
+    }
+    if (!REQ_IDS.has(code)) die('out-of-scope.json: ' + code + ' is not in the requirement set');
+    DEFERRED[code] = reason;
+  }
+}
+
 /* ---------- the case files ---------- */
 
 const SKIP_DIRS = new Set(['node_modules', 'e2e-report', 'test-results', 'playwright-report', 'coverage', '.git']);
@@ -199,7 +215,10 @@ for (const r of REQS) {
   else status = 'none';
 
   let state = status === 'covered' ? 'covered' : status === 'partial' ? 'blocked' : 'none';
-  if (state !== 'covered' && REGISTER[r.id]) state = 'not-testable';
+  /* deferred first: a row in the out-of-scope bucket is not counted as untestable even when it
+     has no runnable case, because the reason is a decision about the phase, not the product */
+  if (DEFERRED[r.id]) state = 'out-of-scope';
+  else if (state !== 'covered' && REGISTER[r.id]) state = 'not-testable';
   if (state === 'none' && !HOOK_CODES.has(r.id)) state = 'no-hook';
 
   if (state === 'blocked') {
@@ -218,7 +237,9 @@ for (const r of REQS) {
     inSuite: mine.length > 0,
     status,
     state,
-    reason: state === 'not-testable' ? REGISTER[r.id] : (state === 'blocked' ? reasonOf(mine[0].skip) : null),
+    reason: state === 'out-of-scope' ? DEFERRED[r.id]
+      : state === 'not-testable' ? REGISTER[r.id]
+      : (state === 'blocked' ? reasonOf(mine[0].skip) : null),
     cases: mine.map((c) => ({ file: c.file, name: c.name, kind: c.kind || null, skip: c.skip, source: c.source })),
   });
 }
@@ -259,10 +280,14 @@ const orphans = cases.filter((c) => !c.requirement && !harness.includes(c));
 const counts = {
   reqs_total: REQS.length,
   reqs_in_json: REQS.length,
-  covered: out.filter((r) => r.status === 'covered').length,
+  /* counted by state, not by status: a deferred row has a runnable case and is still not part
+     of this phase, and counting it twice is how a bucket total stops adding up */
+  covered: out.filter((r) => r.state === 'covered').length,
   partial: out.filter((r) => r.status === 'partial').length,
-  none: out.filter((r) => r.status === 'none').length,
+  none: out.filter((r) => r.state === 'none').length,
   not_testable: out.filter((r) => r.state === 'not-testable').length,
+  out_of_scope: out.filter((r) => r.state === 'out-of-scope').length,
+  out_of_scope_ids: out.filter((r) => r.state === 'out-of-scope').map((r) => r.id).sort(),
   /* blocked and not-testable are the two halves of the page's "partial": a requirement either
      has cases that cannot run, or it is deliberately outside this suite. Never both. */
   blocked: out.filter((r) => r.state === 'blocked').length,
@@ -384,9 +409,10 @@ if (CHECK) {
   fs.writeFileSync(jsonFile, JSON.stringify(map.counts, null, 2) + '\n');
   fs.writeFileSync(mdFile, md.join('\n') + '\n');
   console.log('coverage: ' + counts.reqs_total + ' requirements · covered ' + counts.covered + ' · blocked ' +
-    counts.blocked + ' · not-testable ' + counts.not_testable + ' · none ' + counts.none + ' · no-hook ' + counts.no_hook +
-    ' (covered + blocked + not-testable + none = ' +
-    (counts.covered + counts.blocked + counts.not_testable + counts.none) + ')');
+    counts.blocked + ' · not-testable ' + counts.not_testable + ' · out-of-scope ' + counts.out_of_scope +
+    ' · none ' + counts.none + ' · no-hook ' + counts.no_hook +
+    ' (covered + blocked + not-testable + out-of-scope + none = ' +
+    (counts.covered + counts.blocked + counts.not_testable + counts.out_of_scope + counts.none) + ')');
   console.log('coverage: ' + counts.cases_total + ' case rows · ' + counts.cases_mapped + ' name a surviving requirement (' +
     counts.cases_runnable + ' runnable) · ' + counts.cases_naming_a_retired_id + ' name a retired id · ' +
     counts.cases_naming_no_requirement + ' name no requirement (' + counts.harness_cases + ' harness, ' + counts.orphan_cases + ' unregistered)');

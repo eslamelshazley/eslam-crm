@@ -33,6 +33,11 @@ test.describe('S-LABEL-03.R5 · no seller is eligible', () => {
     const label = await seedLabel(page);
     test.skip(!label, 'the no-seller label fixture is not in this database yet (0274)');
 
+    /* the fixture switched a real seller off so that nobody could be eligible. Whatever this
+       case does next, that has to be undone: a seller left deactivated is the one thing in the
+       suite that would not clean up after itself, and on a shared database the next case reads
+       it as a product fault. */
+    try {
     await login(page, 'owner');
 
     /* a lead in the general pool with nobody on it: the state distribution starts from */
@@ -57,5 +62,13 @@ test.describe('S-LABEL-03.R5 · no seller is eligible', () => {
     await page.waitForTimeout(2000);
     const row = page.locator('[data-lbname="' + label!.label_id + '"], [data-testid=dist-mode]').first();
     expect(await row.count(), 'the labels screen still shows the label').toBeGreaterThan(0);
+    } finally {
+      /* the reset removes the label and switches the seller back on; it refuses anything its
+         own seed did not make, so it cannot touch a real one */
+      const cleaned = await raw(page, 'test_reset_label_no_seller', { p_label: label!.label_id });
+      expect(cleaned.status, 'the label fixture is undone').toBeLessThan(300);
+      const seller = (await restRows(page, 'profiles?select=active&id=eq.' + label!.seller_id))[0];
+      expect(seller && seller.active, 'and the seller it switched off is active again').toBe(true);
+    }
   });
 });

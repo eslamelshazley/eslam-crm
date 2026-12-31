@@ -1,0 +1,8 @@
+{
+ "O-PERF-01.R1": "Out of scope for this phase: the profile and its speed targets are measured under load, and stress is deferred by the owner's word. It joins the stress rows in the deferred bucket rather than the untestable one.",
+ "O-PERF-01.R2": "Out of scope for this phase: the 25,000-lead, 50-seller load test is a stress run, deferred by the owner's word.",
+ "O-PERF-02.R1": "Out of scope for this phase: the double-assignment race is a stress run, deferred by the owner's word.",
+ "O-PERF-03.R1": "Out of scope for this phase: the pull speed target is a stress measurement, deferred by the owner's word.",
+ "O-PERF-04.R1": "Out of scope for this phase: the batch-open speed target is a stress measurement, deferred by the owner's word.",
+ "O-OPS-01.R2": "Out of scope for this phase: the quarterly restore drill needs a second project and a service key, and the owner deferred it with the stress runs. It is not untestable - it is deferred, and the page says which."
+}

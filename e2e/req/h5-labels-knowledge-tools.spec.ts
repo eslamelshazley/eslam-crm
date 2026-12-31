@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures';
 import { REQUIREMENTS, resolveCode } from '../requirements';
-import { hasSeller, hasOwner, NO_SELLER, login, openRail } from '../helpers';
+import { hasSeller, hasOwner, NO_SELLER, login, logout, gotoLogin, openRail } from '../helpers';
 import { rows } from '../hooks';
 
 /* H5 — Labels, knowledge and tools. Five cases per requirement, named with its code plus
@@ -287,6 +287,57 @@ test.describe('H5 · label distribution', () => {
     for (const p of off as any[]) {
       expect(offered, 'الحساب المتقفل ' + (p.username || p.id) + ' مش في التقسيم').not.toContain(String(p.id));
     }
+    await page.click('#dist-cancel');
+  });
+});
+
+/* ---- written 31 December 2026: S-LABEL-03.R6, the team lead's half ----
+   A team lead is the one role with no test identity, so migration 0264 adds
+   test.test_create_team_lead(username, password) to make one. Whoever provisions it runs that
+   function once with a password of their choosing and puts the same two values in .env as
+   E2E_TL_USERNAME and E2E_TL_PASSWORD; without them this case skips and says why.
+   What the dialog does for that role, read before writing: the mode picker and the seller picker
+   are hidden, the share list is the team lead's own team, and a save writes routing rows with no
+   priority and no cap and leaves labels.dist_mode alone. A non-100 total is refused as it is for
+   everyone. Written against the build; not run. */
+
+const TL = { user: process.env.E2E_TL_USERNAME || '', pass: process.env.E2E_TL_PASSWORD || '' };
+const NO_TL = 'E2E_TL_USERNAME and E2E_TL_PASSWORD are not set (run test.test_create_team_lead once and put the pair in .env)';
+
+test.describe('H5 · label distribution for a team lead', () => {
+  test('S-LABEL-03.R6-a · a team lead gets the shares and not the label\'s mode', async ({ page }) => {
+    test.skip(!(TL.user && TL.pass), NO_TL);
+    await gotoLogin(page);
+    await page.fill('#username', TL.user);
+    await page.fill('#password', TL.pass);
+    await page.click('#login-form button[type=submit]');
+    await expect(page.locator('#login-form'), 'التيم ليدر دخل').toBeHidden({ timeout: 30_000 });
+    await openRail(page, 'labels');
+    await expect(page.locator('#screen-labels')).toBeVisible({ timeout: 20_000 });
+    const labels = await rows(page, 'labels', {} as any);
+    test.skip(!(labels || []).length, 'مفيش ليبلز في القاعدة');
+    const lbl = (labels as any[])[0];
+    const wasMode = lbl.dist_mode || 'none';
+    await page.locator('[data-ldist="' + lbl.id + '"]').first().click();
+    await expect(page.locator('#distovl')).toBeVisible({ timeout: 20_000 });
+    /* the label's own mode is the head of sales' and the owner's, so this role never sees it */
+    await expect(page.locator('#dist-mode'), 'التيم ليدر مش بيشوف اختيار الوضع').toBeHidden();
+    await expect(page.locator('#dist-seller'), 'ولا اختيار سيلز معين').toBeHidden();
+    const boxes = page.locator('#distovl [data-shs]');
+    test.skip(!(await boxes.count()), 'التيم ليدر ملوش سيلز في القايمة');
+    const ids = await boxes.evaluateAll((els) => els.map((e) => e.getAttribute('data-shs')));
+    const beforeShares = await rows(page, 'routing', { label_id: lbl.id } as any);
+    /* a total that is not 100 is refused for this role too, which is the one save this case can
+       make without leaving a share behind: a team lead cannot uncheck a seller afterwards, and
+       the suite has no way to delete a routing row */
+    await boxes.first().check();
+    await page.fill('[data-shp="' + ids[0] + '"]', '90');
+    await page.click('#dist-save');
+    await expect(page.locator('#toast'), 'المجموع الناقص مرفوض').toContainText('100');
+    const after = ((await rows(page, 'labels', {} as any)) || []).find((l: any) => String(l.id) === String(lbl.id)) || {};
+    expect(after.dist_mode || 'none', 'وضع الليبل ما اتلمسش').toBe(wasMode);
+    const afterShares = await rows(page, 'routing', { label_id: lbl.id } as any);
+    expect((afterShares as any[]).length, 'مفيش صف نسب اتكتب من الرفض').toBe((beforeShares as any[]).length);
     await page.click('#dist-cancel');
   });
 });

@@ -42,3 +42,17 @@ touches; a case that changes state another case depends on belongs here with its
   The exception is deliberate and is the point of S-NOTIF-05.R4: a snoozed reminder does fire for
   a past time, because he asked to be reminded again. It looks like a contradiction of the rule
   above and is not one.
+
+## The team lead
+
+- **Migration 0264** adds `test.test_create_team_lead(username, password)`. It writes rows only: an
+  auth user the app's sign-in accepts (email is `username@crm.local`) and a profile with
+  `role_code='team_lead'`. It refuses to run twice on the same username, so it cannot quietly
+  change the password of an account a case depends on. The password is a parameter and is in no
+  file; whoever provisions the account runs the function once and puts the pair in `.env` as
+  `E2E_TL_USERNAME` and `E2E_TL_PASSWORD`. Until then S-LABEL-03.R6-a skips and says so.
+- **S-LABEL-03.R6-a does not perform the team-lead write.** It proves the mode and seller pickers
+  are hidden from that role and that a non-100 total is refused with nothing written. The write
+  itself is proven by S-LABEL-03.R4-a as the owner, because a team lead's share save cannot be
+  undone from inside the suite: unchecking every seller is refused, and there is no delete hook
+  for a routing row. A case that wrote one would leave a share on a real label for good.

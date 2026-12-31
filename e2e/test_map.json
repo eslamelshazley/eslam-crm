@@ -1,34 +1,38 @@
 {
-  "generated_at": "2026-12-31T11:44:32.554Z",
+  "generated_at": "2026-12-31T11:46:18.697Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 249,
-    "partial": 102,
+    "covered": 255,
+    "partial": 96,
     "none": 0,
     "not_testable": 8,
-    "blocked": 94,
+    "blocked": 88,
     "no_hook": 0,
-    "reqs_only_in_suite": 0,
-    "suite_only_ids": [],
-    "retired_ids_still_named": [],
+    "reqs_only_in_suite": 1,
+    "suite_only_ids": [
+      "S-NOTIF-05.R2"
+    ],
+    "retired_ids_still_named": [
+      "S-NOTIF-05.R2"
+    ],
     "reqs_only_in_json": 0,
-    "cases_total": 2430,
-    "cases_mapped": 2425,
-    "cases_runnable": 452,
+    "cases_total": 2437,
+    "cases_mapped": 2431,
+    "cases_runnable": 458,
     "cases_skipped_at_collection": 1973,
     "orphan_cases": 0,
     "harness_cases": 5,
-    "cases_for_unknown_requirement": 0,
-    "cases_naming_a_retired_id": 0,
+    "cases_for_unknown_requirement": 1,
+    "cases_naming_a_retired_id": 1,
     "cases_naming_no_requirement": 0,
     "dynamic_titles": 0,
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 51
+        "requirements": 45
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
@@ -11588,9 +11592,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -11633,6 +11637,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=reminder-pop]",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-05.R1-a · a meeting inside the window pops once, with snooze and dismiss",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -11643,9 +11654,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -11688,6 +11699,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=reminder-pop]",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-05.R3-a · a time that passed while the tab was closed is not shown when it opens",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -11698,9 +11716,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -11743,6 +11761,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=reminder-pop]",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-05.R4-a · a snoozed reminder returns when the snooze runs out, and the mark survives a reload",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13798,9 +13823,9 @@
       "area": "S-LABEL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-label.spec.ts",
@@ -13843,6 +13868,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=lbl-share]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-LABEL-03.R4-a · a share split saves one routing row per seller with its percentage",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13963,9 +13995,9 @@
       "area": "S-LABEL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-label.spec.ts",
@@ -14008,6 +14040,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=lbl-share]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-LABEL-03.R7-a · a split that adds up to ninety percent is refused and nothing is saved",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -14018,9 +14057,9 @@
       "area": "S-LABEL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-label.spec.ts",
@@ -14063,6 +14102,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=lbl-share]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-LABEL-03.R8-a · a seller who is switched off is not offered in the split",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -34628,6 +34674,30 @@
       "skip": null
     },
     {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-05.R1-a · a meeting inside the window pops once, with snooze and dismiss",
+      "requirement": "S-NOTIF-05.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-05.R2-a · a meeting more than fifteen minutes away does not pop yet",
+      "requirement": "S-NOTIF-05.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-05.R3-a · a time that passed while the tab was closed is not shown when it opens",
+      "requirement": "S-NOTIF-05.R3",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-05.R4-a · a snoozed reminder returns when the snooze runs out, and the mark survives a reload",
+      "requirement": "S-NOTIF-05.R4",
+      "skip": null
+    },
+    {
       "file": "req/h4-resale-and-team.spec.ts",
       "name": "S-REQ-01.R1-a · the three lists each carry their own count and their own rows",
       "requirement": "S-REQ-01.R1",
@@ -34673,6 +34743,24 @@
       "file": "req/h5-labels-knowledge-tools.spec.ts",
       "name": "S-KNOW-01.R1-a · the map pins and the list under it count the same areas and projects",
       "requirement": "S-KNOW-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-LABEL-03.R4-a · a share split saves one routing row per seller with its percentage",
+      "requirement": "S-LABEL-03.R4",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-LABEL-03.R7-a · a split that adds up to ninety percent is refused and nothing is saved",
+      "requirement": "S-LABEL-03.R7",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-LABEL-03.R8-a · a seller who is switched off is not offered in the split",
+      "requirement": "S-LABEL-03.R8",
       "skip": null
     },
     {
@@ -36198,6 +36286,13 @@
       "why": "Asserts that choosing future interest opens the when box and that its date saves. The requirement set says the opposite for this result: S-LEAD-06.R1 and the sub-feature's own done text are note-only for اهتمام مستقبلي. The app keeps the when box (app.js 2074 and 2965), so the case asserts a behaviour no requirement carries and the requirement needs the owner's ruling rather than a link from here."
     }
   ],
-  "unknown_requirement_cases": [],
+  "unknown_requirement_cases": [
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-05.R2-a · a meeting more than fifteen minutes away does not pop yet",
+      "requirement": "S-NOTIF-05.R2",
+      "retired": true
+    }
+  ],
   "dynamic_titles": []
 }

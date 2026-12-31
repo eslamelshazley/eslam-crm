@@ -1,7 +1,11 @@
 -- ============================================================================
--- 0263_a_reminder_can_be_seeded_due.sql
--- Status: not applied to live by this branch. Numbered 0263 by the writer on 31 December 2026
---   (the ledger's highest is 0262).
+-- 0267_a_reminder_can_be_seeded_due.sql
+-- Status: not applied to live by this branch. Written as 0263 on 31 December 2026 on the belief
+--   that the ledger's 0262 was the highest number in play; renumbered to 0267 before applying,
+--   because 0263, 0265 and 0266 are already in this tree and 0263 is applied to live (the figures
+--   file of that number). The ledger itself still ends at 0259 - the figures files went in through
+--   the dashboard editor, which does not write to it - so the next free number is the highest of
+--   the two chains, not the highest in the ledger alone.
 -- What it does: adds two test-only functions so the reminder cases have a fixture at all.
 --   test.test_seed_reminder(p_minutes) puts a meeting on the caller at now() + p_minutes
 --   minutes, with its lead and its lead_state, and returns the ids. test.test_reset_reminder

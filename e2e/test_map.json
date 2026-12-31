@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:01:27.348Z",
+  "generated_at": "2026-12-31T12:03:12.020Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -20,11 +20,11 @@
     ],
     "reqs_only_in_json": 0,
     "cases_total": 2454,
-    "cases_mapped": 2448,
-    "cases_runnable": 487,
+    "cases_mapped": 2450,
+    "cases_runnable": 489,
     "cases_skipped_at_collection": 1961,
     "orphan_cases": 0,
-    "harness_cases": 5,
+    "harness_cases": 3,
     "cases_for_unknown_requirement": 1,
     "cases_naming_a_retired_id": 1,
     "cases_naming_no_requirement": 0,
@@ -3706,6 +3706,13 @@
         {
           "file": "tests/03-batch.spec.ts",
           "name": "S-PIPE-02.R1 · الباتش المفتوح بيوريّ عدد الليدز وزر القفل",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/09-hos.spec.ts",
+          "name": "S-PIPE-02.R1 · من غير سحبة خاصة",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -7907,6 +7914,13 @@
         {
           "file": "req/wa-lead.spec.ts",
           "name": "S-LEAD-04.R1 · a follow-up shows the budget, payment, type, area, CIL, note and next call",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "tests/12-future-date.spec.ts",
+          "name": "S-LEAD-04.R1 · اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -36306,8 +36320,8 @@
     },
     {
       "file": "tests/09-hos.spec.ts",
-      "name": "من غير سحبة خاصة",
-      "requirement": null,
+      "name": "S-PIPE-02.R1 · من غير سحبة خاصة",
+      "requirement": "S-PIPE-02.R1",
       "skip": null
     },
     {
@@ -36336,8 +36350,8 @@
     },
     {
       "file": "tests/12-future-date.spec.ts",
-      "name": "اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ",
-      "requirement": null,
+      "name": "S-LEAD-04.R1 · اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ",
+      "requirement": "S-LEAD-04.R1",
       "skip": null
     },
     {
@@ -36487,11 +36501,6 @@
       "why": "Asserts that the data table and the KPI screen render for a head of sales: rows above zero on the data table and a KPI body carrying text. The row count is whatever the account happens to hold, so the case does not check the company-wide read the permission matrix gives that role (A-AUTH-08.R2), and no requirement states the screen-level condition the case actually asserts."
     },
     {
-      "file": "tests/09-hos.spec.ts",
-      "name": "من غير سحبة خاصة",
-      "why": "Asserts that a head of sales has no open batch: no close control and at most one pull control. No requirement says which roles may hold a batch. The permission matrix has no batch row, and S-PIPE-01.R5 and S-PIPE-02.R1 are written for the seller, so there is nothing to point this at without inventing a rule."
-    },
-    {
       "file": "tests/11-budget.spec.ts",
       "name": "كل باند فيه وحدته ومفيش باندين بيتشاركوا نفس الحد",
       "why": "Asserts the five budget bands and that no boundary is shared by two of them. No requirement states the band list or its boundaries: S-LEAD-11.R2 covers storing and repainting the chosen band, and the field inventory in A-UI-01.R1 names the budget band as a field of the الاهتمام box without listing its values."
@@ -36500,11 +36509,6 @@
       "file": "tests/11-budget.spec.ts",
       "name": "نفس الباندات بالإنجليزي",
       "why": "The English half of the pair above: the same five band labels, through the dictionary. The band list itself is stated by no requirement, and the dictionary half is A-SHELL-04.R1's subject, which has its own cases in 08-language, so this case is not that requirement's either."
-    },
-    {
-      "file": "tests/12-future-date.spec.ts",
-      "name": "اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ",
-      "why": "Asserts that choosing future interest opens the when box and that its date saves. The requirement set says the opposite for this result: S-LEAD-06.R1 and the sub-feature's own done text are note-only for اهتمام مستقبلي. The app keeps the when box (app.js 2074 and 2965), so the case asserts a behaviour no requirement carries and the requirement needs the owner's ruling rather than a link from here."
     }
   ],
   "unknown_requirement_cases": [

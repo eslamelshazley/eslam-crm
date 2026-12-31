@@ -11,7 +11,7 @@ test.describe('الاهتمام المستقبلي بيسأل عن الميعا�
     test.skip(!hasSeller(), NO_SELLER);
   });
 
-  test('اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ', async ({ page }) => {
+  test('S-LEAD-04.R1 · اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ', async ({ page }) => {
     await login(page, 'seller');
     if (!(await hasReachableLeads(page))) test.skip(true, NO_LEADS);
     const { index, row } = await openLead(page);

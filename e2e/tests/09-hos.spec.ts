@@ -36,7 +36,7 @@ test.describe('هيد أوف سيلز', { tag: '@regression' }, () => {
       .toBeGreaterThan(200);
   });
 
-  test('من غير سحبة خاصة', async ({ page }) => {
+  test('S-PIPE-02.R1 · من غير سحبة خاصة', async ({ page }) => {
     await login(page, 'hos');
     await openRail(page, 'leads');
     await page.waitForTimeout(2500);

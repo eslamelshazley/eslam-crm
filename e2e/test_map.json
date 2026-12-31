@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:39:29.293Z",
+  "generated_at": "2026-12-31T11:39:47.696Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -17,8 +17,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2398,
     "cases_mapped": 2393,
-    "cases_runnable": 420,
-    "cases_skipped_at_collection": 1973,
+    "cases_runnable": 419,
+    "cases_skipped_at_collection": 1974,
     "orphan_cases": 0,
     "harness_cases": 5,
     "cases_for_unknown_requirement": 0,
@@ -7432,9 +7432,9 @@
         },
         {
           "file": "req/p20-source-field.spec.ts",
-          "name": "S-PIPE-22.R10 · a lead added with no source carries none",
+          "name": "S-PIPE-22.R10 · a lead added with no source carries none (open reading: the build writes «إدخال يدوي»)",
           "kind": null,
-          "skip": null,
+          "skip": "marked fixme: not written",
           "source": "written"
         },
         {
@@ -34609,9 +34609,9 @@
     },
     {
       "file": "req/p20-source-field.spec.ts",
-      "name": "S-PIPE-22.R10 · a lead added with no source carries none",
+      "name": "S-PIPE-22.R10 · a lead added with no source carries none (open reading: the build writes «إدخال يدوي»)",
       "requirement": "S-PIPE-22.R10",
-      "skip": null
+      "skip": "marked fixme: not written"
     },
     {
       "file": "req/p21-freelancer-clauses.spec.ts",

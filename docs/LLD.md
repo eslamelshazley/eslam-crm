@@ -46,7 +46,7 @@ The HLD left 19 decisions open in its section 11. All 19 are decided here, none 
 ### 1.2 Decisions the HLD did not list
 | # | Decision | Why |
 | --- | --- | --- |
-| X1 | The rail is a module home, not a screen. Each role's tab count is exactly what `A-AUTH-06.R1` names (seller 7, team lead 10, head of sales 12, owner 16), and the surfaces a role needs beyond those tabs are sub-tabs inside the module that owns the data. Section 5.1 lists every surface and its home per role. | `A-AUTH-06.R1` fixes four counts and the target adds six surfaces (closed deals, distribution for a team lead, the team data table, freelancers, audit, company settings). Growing the rail past the stated counts would fail the requirement; a sub-tab is the pattern the app already uses inside the pipeline. |
+| X1 | The rail is a module home, not a screen. Each role's tab count is exactly what `A-AUTH-06.R1` names (seller 7, team lead 9, head of sales 10, owner 16), and the surfaces a role needs beyond those tabs are sub-tabs inside the module that owns the data. Section 5.1 lists every surface and its home per role. | `A-AUTH-06.R1` fixes four counts and the target adds six surfaces (closed deals, distribution for a team lead, the team data table, freelancers, audit, company settings). Growing the rail past the stated counts would fail the requirement; a sub-tab is the pattern the app already uses inside the pipeline. |
 | X2 | Test ids are declared, not discovered: every element a case touches carries `data-t="<slug>"`, every screen carries `id="screen-<module>"`, every lead row carries `data-lead="<uuid>"`, and every refusal toast carries `data-code="err.<code>"`. Section 7 is written against these. | The current suite fails because it drove the UI through helper functions that lost the element. A declared id makes a case one flow: select, act, read back. |
 | X3 | Money is `numeric(14,2)` in EGP; percentages are `numeric(5,2)`; no float anywhere in a money path. | `S-DEAL-01.R3`, `S-DEAL-01.R4` (was `S-DEAL-01.R2`) and `O-FREE-03.R2`, `O-FREE-03.R3`, `O-FREE-03.R4` (was `O-FREE-03.R1`) compute money five ways from one amount. A float would make the five figures disagree by a piaster. |
 | X4 | Every `timestamptz` is stored in UTC and rendered in `Africa/Cairo` by two helpers only (`fmtCairo`, `dayKeyCairo`). A day a report groups by is a stored `date` written at the moment of the fact (`attendance.work_day`, `sales.sale_date`, `targets.period_month`). | `A-SHELL-10.R1` and `O-ATT-01.R3`, `O-ATT-01.R4` (was `O-ATT-01.R1`) require a past day not to change when a setting changes. A stored date cannot move; a derived one can. |
@@ -1855,9 +1855,9 @@ The batch tab is never called empty while the batch still holds leads: when ever
 
 ### 6.7 Notifications (`S-NOTIF-01` to `S-NOTIF-05`)
 1. `trg_notif_lead` writes a notice when a lead is assigned outside a pull and one when a lead is taken away, and writes nothing for a pull (`S-NOTIF-01.R1`, `sql/54`).
-2. A request, a broadcast, a label change and a meeting soon write through `notif_write` (`S-NOTIF-01.R1`).
+2. Six of the nine codes the HLD fixes have a writer: `lead_new` and `lead_moved` through `trg_notif_lead` (0134:135, 0134:139), and `request_waiting`, `request_reply`, `broadcast` and `label_change` through `notif_write` (0133:494, 0133:496, 0133:454, 0133:479). `meeting_soon`, `reminder_due` and `batch_open` have no writer in the tree (`S-NOTIF-01.R1`).
 3. The bell and the rail badge read the unread count; «علّم الكل مقروء» writes `read_at` (`S-NOTIF-01.R1`, `S-NOTIF-02.R1`).
-4. Each role's switch list is a filter over `notification_events`, and the owner's list is the manager set plus the owner events (`S-NOTIF-03.R1`).
+4. Each role's switch list is a filter over `notification_events`, and the event set is the nine codes the HLD fixes: eight name the seller, nine name the team lead, nine the head of sales and nine the owner, because `request_reply` names the requester rather than a role and `batch_open` does not name the seller (`S-NOTIF-03.R1`).
 5. A switch saves on the account immediately and reverts on failure (`S-NOTIF-03.R2`, `S-NOTIF-03.R6`, `S-NOTIF-03.R7` (was `S-NOTIF-03.R5`)).
 6. The push sender reads `notifications` where `pushed_at is null`, joins `push_subscriptions` and `notification_settings`, sends, and stamps `pushed_at` (`S-NOTIF-04.R1`, `S-NOTIF-04.R2`).
 
@@ -2049,7 +2049,7 @@ Spec files: `20-auth`, `21-shell`, `22-ui`, `23-pipe`, `24-lead`, `25-deal`, `26
 | `S-NOTIF-01.R1` | `#screen-notifs li`, `#bell-badge`, `nav.rail [data-tab="notifications"] .badge` | three notices, one read | newest first, the badge equals the unread count on both, and drops as they are read |
 | `S-NOTIF-01.R2` | `#screen-notifs li[data-target]` | tap a request notice | the requests tab opens |
 | `S-NOTIF-02.R1` | `[data-act="mark-all-read"]` | click | badge gone, `db.notifications.read_at` set on every row |
-| `S-NOTIF-03.R1` | `#notif-settings [data-event]` | open as each role | seller and team lead 8 events, the head of sales the manager set, the owner that set plus the owner events, no repeat |
+| `S-NOTIF-03.R1` | `#notif-settings [data-event]` | open as each role | seller 8 events, team lead 9, head of sales 9, owner 9, the same set for the head of sales and the owner, no repeat |
 | `S-NOTIF-03.R2` | `[data-event] input` | a switch whose write fails | error shown, switch back to its old state |
 | `S-NOTIF-03.R3` | `[data-event]` | open the list | each row carries recipient, priority and whether it needs an action |
 | `S-NOTIF-03.R6`, `S-NOTIF-03.R7` (was `S-NOTIF-03.R5`) | `[data-event] input` | turn one off, sign in on another device | still off; a new account starts on its role default |
@@ -2310,7 +2310,7 @@ Distribution and reassignment, so a team lead still cannot move leads; the repor
 | Reports and KPIs | `crm_kpi_seller`, `crm_kpi_company`, `crm_kpi_funnel`, `crm_kpi_mix`, `crm_overview`, `crm_exceptions`, the campaign report, the list report, the source report, the team screen, targets and the comparison | `O-OVER-01`, `O-OVER-03`, `O-KPI-01` to `O-KPI-06`, `O-PIPE-05.R4`, `O-IMPORT-05`, `O-KPI-05` |
 | The data table | `crm_data_page`, keyset paging, every filter combined, the team lead's table, the export with its log, the blocked-numbers sub-tab and its lift | `O-DATA-01` to `O-DATA-06`, `O-DND-01.R3`, `O-DND-01.R4` (was `O-DND-01.R1`), `O-DND-01.R2` |
 | The four logs | `audit_log`, the field triggers on the lead, the account, the export, the distribution and the settings writers, the four read surfaces, the lead trail with old and new | `O-AUDIT-01` to `O-AUDIT-05` |
-| Notification settings | `notification_events`, the per-role defaults in `settings`, the owner's set built by adding, the push sender | `S-NOTIF-03.R1`, `S-NOTIF-03.R3`, `S-NOTIF-03.R6`, `S-NOTIF-03.R7` (was `S-NOTIF-03.R5`), `S-NOTIF-04`, `O-OPS-03.R1` |
+| Notification settings | `notification_events`, the per-role defaults in `settings`, the nine codes and the sets they name, the push sender | `S-NOTIF-03.R1`, `S-NOTIF-03.R3`, `S-NOTIF-03.R6`, `S-NOTIF-03.R7` (was `S-NOTIF-03.R5`), `S-NOTIF-04`, `O-OPS-03.R1` |
 | Ops | the retention policy and the purge, the anonymise path, the fault log and its routing, the attendance columns, the freelancer statement and payout | `O-OPS-02`, `O-OPS-04`, `O-ATT-01`, `O-FREE-05.R2`, `O-FREE-05.R3` (was `O-FREE-05.R1`), `D7` |
 | The drop | `81_drop_retired_columns.sql`, deployed alone at least one release later | `S-PIPE-20.R4`, decision 17 |
 

@@ -1,6 +1,9 @@
 -- ============================================================================
--- 0226_test_seed_satisfies_the_rules.sql
--- Status: not applied (prepared on branch unskip-cases, 31 December 2026)
+-- 0260_test_seed_satisfies_the_rules.sql
+-- Status: not applied to live by this branch. Numbered 0260 by the deploy agent on 31 December
+--   2026: it was written as 0226, which collides with a number already in the ledger. The rule
+--   now in the runbook is that a new migration takes the next free number above the ledger's
+--   highest, not the next number in the branch it was written on.
 -- What it does: makes two seed scenarios legal again, so the cases that depend on them can run
 -- at all. Both are the test layer failing a rule the product itself enforces, not the product
 -- being wrong.

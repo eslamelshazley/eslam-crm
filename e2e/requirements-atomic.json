@@ -488,6 +488,43 @@
    "decision": "Yes, and the clock runs from the later of the last activity and the scheduled date. A lead with a callback three weeks out is not returned before that callback, and a lead with no scheduled date falls back to its last activity.",
    "decided": "30 December 2026",
    "changed": "S-PIPE-22.R1 states the clock as the later of the two, and D2 defines activity the same way. A lead can now be held by a booked date without an attempt, so the pool count and the exception list read the scheduled date when they decide whether a lead is stale."
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "S-PIPE-22.R10"
+   ],
+   "decision": "«إدخال يدوي» is intended: it says he typed the lead in himself, not that someone sent it to him, so it does not violate «adding the lead does not imply a source». The case asserts the default.",
+   "was": "open reading"
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1"
+   ],
+   "decision": "The audit table itself is the answer: the requirement is about the work being visible, not about a button. The hook points at #admin-audit and no control is invented.",
+   "was": "open reading"
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "O-KPI-02.R2"
+   ],
+   "decision": "The M1 half is out of scope: attempts.voided_at is a leftover column with nothing writing it, and no void path will be built for an attempt - an attempt is a call log, not money, which is why sales and payouts have void paths and attempts do not. The row keeps M3.",
+   "was": "half of the sentence unreachable"
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "O-USERS-05.R4"
+   ],
+   "decision": "No new marker: the account state the build already returns (crm_kpi_seller returns state active|inactive next to full_name) is what shows in the team report. The case asserts that.",
+   "was": "open reading"
   }
  ],
  "aliases": {
@@ -6568,7 +6605,7 @@
    "parent": "S-PIPE-22.R2",
    "part": "2 of 2",
    "must": "Keep the source a field he fills as he likes, naming whoever he wants or nobody: adding the lead does not imply it, and D3 fixes it only once it is written.",
-   "accept": "Its source field is whatever he typed, including empty.",
+   "accept": "A lead added with no source carries «إدخال يدوي», which says he typed it in himself and names nobody; a source he typed is kept exactly and does not move once written.",
    "note": "split from S-PIPE-22.R2 on 30 December 2026; clause 2 of 2, taken from the original text",
    "verdict": {
     "atomic": true,
@@ -10353,8 +10390,8 @@
    "newlyAdded": null,
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Leave voided attempts out of every count (M1), and count a no-answer lead as called but not answered (M3).",
-   "accept": "A voided attempt changes no figure on the screen; a «مردش» lead raises calls and not answered.",
+   "must": "Count a no-answer lead as called but not answered (M3).",
+   "accept": "A «مردش» lead raises calls and not answered.",
    "cites": [
     "M1",
     "M3"
@@ -10668,7 +10705,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Record every account change: the role, the manager, disable, enable, the phone and the password reset, with who made it and when.",
+   "must": "The audit screen shows who read or changed what, with the account named on every row; the audit table itself is the control the requirement is about, and no per-row button is required.",
    "accept": "Changing a role or a manager writes one row naming the person, the old value and the new one.",
    "cites": [],
    "verdict": {
@@ -10694,7 +10731,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Record every export: who ran it, when, and which filters or range it covered.",
+   "must": "Every export and every print writes an audit row naming the scope, the filters and the row count, read on the audit table; the table itself is the control, and no per-row button is required.",
    "accept": "An export by a manager appears in the log with its date and its filter summary.",
    "cites": [],
    "verdict": {
@@ -13046,7 +13083,7 @@
    ],
    "parent": "O-USERS-05.R1",
    "part": "3 of 3",
-   "must": "Keep their period's numbers in the team reports, marked with the account's current state, instead of dropping them.",
+   "must": "Keep their period's numbers in the team reports, marked with the account state the build already returns (active or inactive) next to the name, instead of dropping them.",
    "accept": "Their past numbers still show.",
    "note": "split from O-USERS-05.R1 on 30 December 2026; clause 3 of 3, taken from the original text",
    "verdict": {

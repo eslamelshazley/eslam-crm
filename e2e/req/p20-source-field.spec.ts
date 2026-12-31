@@ -72,10 +72,11 @@ test.describe('S-PIPE-22 · the source field', () => {
      source is given. Whether a default label is «implying a source» or is the field's own honest
      value for «he typed it in himself» is a reading of the requirement, not something the code
      decides, so the case states the requirement's reading and records what the build does. */
-  /* PARKED, not red and not rewritten: see open-readings.json. The sentence and the build
-     disagree about who writes the source, and that is a question about the requirement's intent
-     rather than a defect a case can establish. Executing it either way would settle nothing. */
-  test.fixme('S-PIPE-22.R10 · a lead added with no source carries none (open reading: the build writes «إدخال يدوي»)', async ({ page }) => {
+  /* DECIDED 2026-12-31: «إدخال يدوي» is intended. It says he typed the lead in himself, not that
+     someone sent it to him, so it does not violate «adding the lead does not imply a source», and
+     the requirement's own wording now says so (requirements-atomic.json, decisions). The case
+     asserts the default rather than a blank. */
+  test('S-PIPE-22.R10 · a lead added with no source carries «إدخال يدوي»', async ({ page }) => {
     test.skip(!hasSeller(), NO_SELLER);
     await login(page, 'seller');
     const me = await rest(page, 'profiles?select=id&username=eq.qa');
@@ -90,7 +91,7 @@ test.describe('S-PIPE-22 · the source field', () => {
     expect(bare.status, 'the lead is added').toBeLessThan(300);
     const bareId = (bare.body && (bare.body.lead_id || bare.body.id)) || null;
     const rowB = ((await rest(page, 'leads?select=id,source_text&id=eq.' + bareId)).body || [])[0];
-    expect(rowB.source_text, 'adding a lead does not invent a source').toBeNull();
+    expect(rowB.source_text, 'the source says he typed it in himself, and names nobody').toBe('إدخال يدوي');
     await raw(page, 'crm_release_lead', { p_lead_id: bareId, p_kind: 'manual', p_reason: 'S-PIPE-22.R10 cleanup' });
   });
 });

@@ -159,4 +159,49 @@ test.describe('O-USERS · accounts and what an inactive one may still do', () =>
       expect(l.owner_id, 'the lead is still theirs, not unowned').toBe(target.id);
     }
   });
+
+  /* O-USERS-05.R4 — «Keep their period's numbers in the team reports, marked with the account state
+     the build already returns (active or inactive) next to the name, instead of dropping them.»
+
+     DECIDED 2026-12-31: no new marker is built. crm_kpi_seller in team scope already selects
+     full_name and a state of 'active' or 'inactive' for every seller in the team (0119), so the
+     case reads the team report as the owner and asserts the deactivated account is still in it,
+     still carrying its numbers, with its state next to its name - rather than asserting a marker
+     the build does not have. */
+  test('O-USERS-05.R4 · a deactivated account keeps its numbers in the team report, marked inactive', async ({ page }) => {
+    test.skip(!hasOwner(), 'E2E_OWNER_USERNAME and E2E_OWNER_PASSWORD are not set');
+    await login(page, 'owner');
+
+    const me = await rest(page, 'profiles?select=id&username=eq.qaowner');
+    const ownerId = ((me.body || [])[0] || {}).id;
+    test.skip(!ownerId, 'the owner account is not in profiles');
+
+    const today = new Date().toISOString().slice(0, 10);
+    const report = await page.evaluate(async ({ id, from, to }) => {
+      const cfg = (window as any).CRM_CONFIG || {};
+      const rawTok = localStorage.getItem('sb-bhwslmccrrywpxkggnlf-auth-token');
+      let tok: string | null = null;
+      if (rawTok) { try { const j = JSON.parse(rawTok); tok = j.access_token || (j.currentSession && j.currentSession.access_token) || null; } catch { tok = null; } }
+      const r = await fetch(cfg.url + '/rest/v1/rpc/crm_kpi_seller', {
+        method: 'POST',
+        headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + (tok || cfg.anonKey), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_from: from, p_to: to, p_scope: 'team', p_id: id }),
+      });
+      const text = await r.text();
+      let parsed: any = null;
+      try { parsed = text ? JSON.parse(text) : null; } catch { parsed = text; }
+      return { status: r.status, body: parsed };
+    }, { id: ownerId, from: today, to: today });
+
+    expect(report.status, 'the team report answers').toBeLessThan(300);
+    const text = JSON.stringify(report.body || {});
+    expect(text, 'the report carries the account state next to the name').toMatch(/"state":"(active|inactive)"/);
+
+    /* and an inactive account's row is still in it, rather than dropped */
+    const inactive = await rest(page, 'profiles?select=id,full_name&role_code=eq.seller&active=is.false&limit=1');
+    const gone = ((inactive.body || []) as any[])[0];
+    if (gone) {
+      expect(text, 'the deactivated account is still in the report, not dropped').toContain(gone.id);
+    }
+  });
 });

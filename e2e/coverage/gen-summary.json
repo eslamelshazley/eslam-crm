@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:42:36.411Z",
+  "generated_at": "2026-12-31T11:48:29.500Z",
   "hooks_rows": 402,
   "requirements_in_set": 351,
   "retired_in_set": 56,
@@ -24,7 +24,7 @@
     "req/gen/a-shell.spec.ts (unchanged)",
     "req/gen/a-ui.spec.ts (unchanged)",
     "req/gen/o-att.spec.ts (unchanged)",
-    "req/gen/o-audit.spec.ts (unchanged)",
+    "req/gen/o-audit.spec.ts",
     "req/gen/o-data.spec.ts (unchanged)",
     "req/gen/o-dist.spec.ts (unchanged)",
     "req/gen/o-dnd.spec.ts (unchanged)",

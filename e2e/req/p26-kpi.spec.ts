@@ -34,11 +34,12 @@ function num(v: any): number {
 
    The M3 half is driven and asserted: the case records «مردش» on a lead it just added and reads the
    seller's KPI for today before and after - called goes up by one, answered does not.
-   The M1 half cannot be set up by this suite and the row says so rather than narrowing quietly:
-   attempts carries voided_at and the app reads it everywhere (app.js:1239, 2116, 4067), but nothing
-   in the migrations or the app writes it - there is no void path for an attempt, only for a sale
-   (0100, 0101) and a payout (0112, 0113). Until something can void an attempt, a case asserting
-   that voided attempts are excluded would be asserting a state it cannot create. */
+   The M1 half is out of scope by decision (2026-12-31, requirements-atomic.json decisions): an
+   attempt is a call log, not money, so it gets no void path - which is why sales (0100, 0101) and
+   payouts (0112, 0113) have one and attempts do not. attempts.voided_at is a leftover column that
+   nothing writes; the app still filters on it in three places (app.js:1239, 2116, 4067), which is
+   harmless while it is always null. The row's sentence now covers M3 only, and that is what this
+   case asserts. */
 test.describe('O-KPI-02 · what the counts leave out', () => {
   test('O-KPI-02.R2 · a no-answer lead counts as called and not as answered', async ({ page }) => {
     test.skip(!hasSeller(), NO_SELLER);

@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-31T11:42:36.479Z",
+  "generated_at": "2026-12-31T11:48:30.965Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 234,
-    "partial": 117,
+    "covered": 235,
+    "partial": 116,
     "none": 0,
     "not_testable": 18,
-    "blocked": 99,
+    "blocked": 98,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2410,
-    "cases_mapped": 2405,
-    "cases_runnable": 431,
-    "cases_skipped_at_collection": 1974,
+    "cases_total": 2411,
+    "cases_mapped": 2406,
+    "cases_runnable": 433,
+    "cases_skipped_at_collection": 1973,
     "orphan_cases": 0,
     "harness_cases": 5,
     "cases_for_unknown_requirement": 0,
@@ -32,7 +32,7 @@
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 28
+        "requirements": 27
       },
       {
         "reason": "named query not in the hook layer",
@@ -7432,9 +7432,9 @@
         },
         {
           "file": "req/p20-source-field.spec.ts",
-          "name": "S-PIPE-22.R10 · a lead added with no source carries none (open reading: the build writes «إدخال يدوي»)",
+          "name": "S-PIPE-22.R10 · a lead added with no source carries «إدخال يدوي»",
           "kind": null,
-          "skip": "marked fixme: not written",
+          "skip": null,
           "source": "written"
         },
         {
@@ -15838,42 +15838,42 @@
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=admin-audit-account]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=admin-audit-account]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=admin-audit-account]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=admin-audit-account]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=admin-audit-account]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-02.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=admin-audit-account]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         }
       ]
@@ -15893,42 +15893,42 @@
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · happy · recorded gap",
           "kind": "happy",
-          "skip": "hook not in the build: [data-testid=admin-audit-export]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · boundary · recorded gap",
           "kind": "boundary",
-          "skip": "hook not in the build: [data-testid=admin-audit-export]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · refusal · recorded gap",
           "kind": "refusal",
-          "skip": "hook not in the build: [data-testid=admin-audit-export]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · read-back · recorded gap",
           "kind": "read-back",
-          "skip": "hook not in the build: [data-testid=admin-audit-export]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · second-role · recorded gap",
           "kind": "second-role",
-          "skip": "hook not in the build: [data-testid=admin-audit-export]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
           "file": "req/gen/o-audit.spec.ts",
           "name": "O-AUDIT-03.R1 · idempotence · recorded gap",
           "kind": "idempotence",
-          "skip": "hook not in the build: [data-testid=admin-audit-export]",
+          "skip": "hook not in the build: #admin-audit",
           "source": "generated"
         },
         {
@@ -20864,9 +20864,9 @@
       "area": "O-USERS",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-users.spec.ts",
@@ -20909,6 +20909,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R4",
           "source": "generated"
+        },
+        {
+          "file": "req/p25-users.spec.ts",
+          "name": "O-USERS-05.R4 · a deactivated account keeps its numbers in the team report, marked inactive",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -23289,73 +23296,73 @@
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · happy · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-account]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · boundary · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-account]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · refusal · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-account]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · read-back · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-account]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · second-role · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-account]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-02.R1 · idempotence · recorded gap",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-account]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · happy · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-export]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · boundary · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-export]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · refusal · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-export]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · read-back · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-export]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · second-role · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-export]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
       "name": "O-AUDIT-03.R1 · idempotence · recorded gap",
       "requirement": "O-AUDIT-03.R1",
-      "skip": "hook not in the build: [data-testid=admin-audit-export]"
+      "skip": "hook not in the build: #admin-audit"
     },
     {
       "file": "req/gen/o-audit.spec.ts",
@@ -34693,9 +34700,9 @@
     },
     {
       "file": "req/p20-source-field.spec.ts",
-      "name": "S-PIPE-22.R10 · a lead added with no source carries none (open reading: the build writes «إدخال يدوي»)",
+      "name": "S-PIPE-22.R10 · a lead added with no source carries «إدخال يدوي»",
       "requirement": "S-PIPE-22.R10",
-      "skip": "marked fixme: not written"
+      "skip": null
     },
     {
       "file": "req/p21-freelancer-clauses.spec.ts",
@@ -34857,6 +34864,12 @@
       "file": "req/p25-users.spec.ts",
       "name": "O-USERS-05.R3 · a deactivated seller keeps the leads they held",
       "requirement": "O-USERS-05.R3",
+      "skip": null
+    },
+    {
+      "file": "req/p25-users.spec.ts",
+      "name": "O-USERS-05.R4 · a deactivated account keeps its numbers in the team report, marked inactive",
+      "requirement": "O-USERS-05.R4",
       "skip": null
     },
     {

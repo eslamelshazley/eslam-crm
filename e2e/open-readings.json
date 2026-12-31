@@ -1,38 +1,41 @@
 {
  "what": "Rows where the requirement's sentence and the build disagree about who does what, and the disagreement is a reading of the requirement rather than a defect a case can establish. An entry here is not a pass and not a failure: it is a question for whoever owns the requirement's intent, with both sides written out so it can be settled in one line. Nothing is executed to settle one of these.",
- "readings": [
-  {
-   "code": "S-PIPE-22.R10",
-   "sentence": "Keep the source a field he fills as he likes, naming whoever he wants or nobody: adding the lead does not imply it, and D3 fixes it only once it is written.",
-   "build": "crm_add_lead with no source writes source_text = «إدخال يدوي» (manual entry).",
-   "settled_half": "A source that is typed is kept exactly, and saving a result on the lead does not rewrite it. That half has a passing case (req/p20-source-field.spec.ts) and is in the verified register.",
-   "question": "Is «إدخال يدوي» the field's honest value for a lead typed in by hand, or is it the product implying a source the sentence says adding a lead must not imply?",
-   "if_intended": "The parked case is rewritten to assert «إدخال يدوي» and the row closes.",
-   "if_not": "It is a product change, and the row stays open against the build rather than against the test."
-  },
-  {
-   "code": "O-AUDIT-02.R1",
-   "sentence": "The audit screen shows who read or changed what, with the account named on every row.",
-   "build": "crm-admin.js:1496 passes 'admin-audit-account' to the audit table renderer as a cell value, not an attribute. The table itself is #admin-audit; no control carries that testid, so a hook that names it points at nothing.",
-   "settled_half": "Nothing is settled by a case yet; the row is blocked on the hook.",
-   "question": "Is the audit table itself the thing the requirement means, or was a per-row account control meant to exist and was never built?",
-   "if_intended": "The hook points at #admin-audit and the row closes on linking.",
-   "if_not": "It is a product gap, and the row stays blocked with that reason."
-  },
-  {
-   "code": "O-AUDIT-03.R1",
-   "sentence": "Every export and every print writes an audit row naming the scope, the filters and the row count.",
-   "build": "crm-admin.js:1501 and :1521 pass 'admin-audit-export' and 'admin-audit-dist' to the same renderer as cell values, and :1527 passes 'admin-audit-settings'. None of the three is an attribute anywhere in the build.",
-   "settled_half": "The audit rows themselves are written by crm_audit_write; what is missing is a control a case can address.",
-   "question": "Same as O-AUDIT-02.R1: is the table the answer, or was a control meant to exist?",
-   "if_intended": "The hook points at #admin-audit and the row closes on linking.",
-   "if_not": "It stays blocked and is his to decide."
-  }
- ],
+ "readings": [],
  "harness_notes": [
   "The local stack does not survive a pause of this environment: postgres, postgrest and the gateway all go, and bash /workspace/harness/up.sh has to be re-run before any spec. It comes back clean (index 200, rest 200).",
   "lead_status has eleven codes: broker, future_potential, has_resale, interested, lost, meeting_set, new, no_answer, not_interested, won, wrong_number. The follow-up result is «interested», not follow_up; the foreign key refuses anything else.",
   "profiles carries check (username ~ '^[a-z0-9._-]{3,32}$') named profiles_username_format, and the qa account's username is two characters. Any product function that updates that profile row (crm_set_load_cap, crm_set_pool_days, and anything else writing profiles) fails on the constraint rather than on the rule under test. Cases that exercise those functions should aim at a real seller.",
   "The test hooks answer only to the qa account, so a case that needs to read the database while a different role is signed in has to go through PostgREST with the page's own token. Two cases carry a small rest() helper for this (req/p17, req/p18)."
+ ],
+ "decided": [
+  {
+   "at": "2026-12-31",
+   "codes": [
+    "S-PIPE-22.R10"
+   ],
+   "decision": "«إدخال يدوي» is intended. The case asserts it and the row closes."
+  },
+  {
+   "at": "2026-12-31",
+   "codes": [
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1"
+   ],
+   "decision": "The audit table is the answer. The hook points at #admin-audit and both rows close on linking."
+  },
+  {
+   "at": "2026-12-31",
+   "codes": [
+    "O-KPI-02.R2"
+   ],
+   "decision": "The voided-attempt half is out of scope; the column is vestigial and no void path will be built. The row keeps the M3 half."
+  },
+  {
+   "at": "2026-12-31",
+   "codes": [
+    "O-USERS-05.R4"
+   ],
+   "decision": "The account state the build already returns is the marker. A case asserts it."
+  }
  ]
 }

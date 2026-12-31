@@ -43,6 +43,21 @@ function readJson(file, what) {
   try { return JSON.parse(text); } catch (e) { die(what + ' is not valid JSON: ' + e.message); }
 }
 
+/* ---------- the build, read only to answer one question ----------
+   A case that gates itself on a probe is not runnable only when the thing it probes for is absent
+   from the build. Reading the build here is what lets the map tell "cannot run" apart from "did
+   not run in the session that was tried", which is the distinction the freelancer rows needed. */
+const APP_ROOT = path.resolve(E2E, '..');
+let BUILD = '';
+try {
+  const files = ['app.js', 'index.html', 'i18n.js', 'config.js'].concat(
+    fs.readdirSync(APP_ROOT).filter((f) => /^crm-.*\.js$/.test(f)));
+  for (const f of files) {
+    const p = path.join(APP_ROOT, f);
+    if (fs.existsSync(p)) BUILD += fs.readFileSync(p, 'utf8');
+  }
+} catch { BUILD = ''; }
+
 /* ---------- the requirement set ---------- */
 
 const reqSet = readJson(path.join(E2E, 'requirements-atomic.json'), 'requirements-atomic.json');
@@ -137,7 +152,13 @@ for (const abs of files) {
        «can this run?» from the title alone. */
     const gate = body.match(/test\.(skip|fixme)\([^;]{0,400}?\bmoduleHere\(/);
     let skip = form === '.fixme' ? 'marked fixme: not written' : null;
-    if (!skip && gate) skip = 'gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here';
+    /* A probe is only a reason not to run when the thing it probes for is absent from the build.
+       moduleHere() looks for the marker the module mounts; if the build carries that marker the
+       gate can be satisfied and the case is runnable. Reading the probe against the build is the
+       difference between "this cannot run" and "this did not run in the session I tried". */
+    const probeMarkers = [...src.matchAll(/\[data-([a-z-]+)=["']([^"']+)["']\]/g)].map((m) => m[1] + '="' + m[2] + '"');
+    const probeSatisfiable = BUILD.includes('data-crmfree') || probeMarkers.some((m) => BUILD.includes(m));
+    if (!skip && gate && !probeSatisfiable) skip = 'gated on a screen this build does not have (moduleHere probe inside the case), so it does not run here';
     cases.push({
       file: rel,
       name: title,

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:20:35.027Z",
+  "generated_at": "2026-12-31T12:21:37.036Z",
   "hooks_rows": 402,
   "requirements_in_set": 354,
   "retired_in_set": 56,
@@ -23,7 +23,7 @@
     "req/gen/a-auth.spec.ts (unchanged)",
     "req/gen/a-shell.spec.ts (unchanged)",
     "req/gen/a-ui.spec.ts (unchanged)",
-    "req/gen/o-att.spec.ts",
+    "req/gen/o-att.spec.ts (unchanged)",
     "req/gen/o-audit.spec.ts (unchanged)",
     "req/gen/o-data.spec.ts (unchanged)",
     "req/gen/o-dist.spec.ts (unchanged)",
@@ -43,7 +43,7 @@
     "req/gen/s-label.spec.ts (unchanged)",
     "req/gen/s-lead.spec.ts (unchanged)",
     "req/gen/s-notif.spec.ts (unchanged)",
-    "req/gen/s-pipe.spec.ts",
+    "req/gen/s-pipe.spec.ts (unchanged)",
     "req/gen/s-req.spec.ts (unchanged)",
     "req/gen/s-resale.spec.ts (unchanged)",
     "req/gen/s-tools.spec.ts (unchanged)"

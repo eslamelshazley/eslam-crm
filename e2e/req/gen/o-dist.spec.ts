@@ -32,7 +32,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -42,15 +42,19 @@ const ROWS = [
    "[data-testid=dist-bucket]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a bucket holding one unassigned lead: «اختار الكل» ticks it and the selected count reads 1"
  },
  {
   "code": "O-DIST-01.R1",
@@ -66,7 +70,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DIST-01.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -89,7 +93,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -99,15 +103,21 @@ const ROWS = [
    "[data-testid=dist-bucket]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-bucket]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same buckets and counts"
  },
  {
   "code": "O-DIST-01.R1",
@@ -116,15 +126,19 @@ const ROWS = [
    "[data-testid=dist-bucket]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "ticking the same bucket twice leaves the same selected count, not double"
  },
  {
   "code": "O-DIST-02.R1",
@@ -145,7 +159,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -156,15 +170,19 @@ const ROWS = [
    "[data-testid=dist-seller]"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "one selected lead: assigning it drops the unassigned count by exactly one"
  },
  {
   "code": "O-DIST-02.R1",
@@ -181,7 +199,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DIST-02.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -203,7 +221,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -214,15 +232,21 @@ const ROWS = [
    "[data-testid=dist-seller]"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-assign]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' assignment lands the same way"
  },
  {
   "code": "O-DIST-02.R1",
@@ -232,15 +256,19 @@ const ROWS = [
    "[data-testid=dist-seller]"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "assigning the same lead to the same seller twice leaves one owner, with a pull added each time"
  },
  {
   "code": "O-DIST-02.R2",
@@ -256,7 +284,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -266,15 +294,19 @@ const ROWS = [
    "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a returned lead keeps its meeting and its resale link while owner is null, status_code new and callback_at null"
  },
  {
   "code": "O-DIST-02.R2",
@@ -290,7 +322,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DIST-02.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -307,7 +339,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -317,15 +349,21 @@ const ROWS = [
    "[data-testid=pool-return]"
   ],
   "call": "`crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=pool-return]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the distribution screen is the owner's: the head of sales has no pool-return control"
  },
  {
   "code": "O-DIST-02.R2",
@@ -338,11 +376,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R2",
+  "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "returning the same lead twice leaves owner null and status new, and closes its batch row once"
  },
  {
   "code": "O-DIST-04.R1",
@@ -358,7 +397,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -368,15 +407,19 @@ const ROWS = [
    "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no boundary value for O-DIST-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a team of one seller: that seller is the only target the screen lists"
  },
  {
   "code": "O-DIST-04.R1",
@@ -385,15 +428,21 @@ const ROWS = [
    "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no refusal path for O-DIST-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a request for another team's seller is refused"
  },
  {
   "code": "O-DIST-04.R1",
@@ -409,7 +458,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -419,15 +468,19 @@ const ROWS = [
    "[data-testid=dist-assign]"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no second role for O-DIST-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the owner distributes to any seller, the team lead only inside the team"
  },
  {
   "code": "O-DIST-04.R1",
@@ -440,11 +493,12 @@ const ROWS = [
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-04.R1",
+  "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "distributing the same leads to the same seller twice leaves one owner and one more pull each"
  },
  {
   "code": "O-DIST-05.R1",
@@ -468,7 +522,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -478,17 +532,21 @@ const ROWS = [
    "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "status"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a seller with two open batches and 40 owned leads reads as two figures, never one number"
  },
  {
   "code": "O-DIST-05.R1",
@@ -506,7 +564,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DIST-05.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -531,7 +589,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -541,17 +599,23 @@ const ROWS = [
    "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=intake-workload]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead reads the same three figures for their team's sellers"
  },
  {
   "code": "O-DIST-05.R1",
@@ -560,17 +624,21 @@ const ROWS = [
    "[data-testid=intake-workload]"
   ],
   "call": "`drawDist()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "reading the load twice returns the same three figures and writes nothing"
  },
  {
   "code": "O-DIST-03.R4",
@@ -589,7 +657,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -606,11 +674,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "moving one lead to another seller adds exactly one pull to it"
  },
  {
   "code": "O-DIST-03.R4",
@@ -629,7 +698,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DIST-03.R4",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -649,7 +718,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -661,16 +730,17 @@ const ROWS = [
   "call": "`assign_lead` per selected lead",
   "rb": {
    "table": "leads",
-   "column": "pull_count"
+   "column": "owner_id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales makes the same move in the same one operation"
  },
  {
   "code": "O-DIST-03.R4",
@@ -681,16 +751,17 @@ const ROWS = [
   "call": "`assign_lead` per selected lead",
   "rb": {
    "table": "leads",
-   "column": "pull_count"
+   "column": "owner_id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "moving the same lead back to the seller it came from leaves one owner and one more pull"
  },
  {
   "code": "O-DIST-03.R5",
@@ -706,7 +777,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -716,15 +787,19 @@ const ROWS = [
    "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the team edge: a lead owned by a seller in another team"
  },
  {
   "code": "O-DIST-03.R5",
@@ -733,15 +808,21 @@ const ROWS = [
    "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead's move outside their team is refused"
  },
  {
   "code": "O-DIST-03.R5",
@@ -757,7 +838,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -767,15 +848,19 @@ const ROWS = [
    "#ci-route"
   ],
   "call": "`assign_lead` per selected lead",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales moves anywhere in the company, the owner anywhere"
  },
  {
   "code": "O-DIST-03.R5",
@@ -788,11 +873,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a refused move leaves the lead with its one owner and adds no pull"
  },
  {
   "code": "O-DIST-03.R6",
@@ -811,7 +897,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -822,17 +908,21 @@ const ROWS = [
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-03.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a move of one lead shows its count as 1 before it runs"
  },
  {
   "code": "O-DIST-03.R6",
@@ -851,7 +941,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DIST-03.R6",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -871,7 +961,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -882,17 +972,23 @@ const ROWS = [
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=dist-count]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-03.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead sees the count for their own team's leads before the move"
  },
  {
   "code": "O-DIST-03.R6",
@@ -908,11 +1004,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6",
+  "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same move run twice records its reason once per move and leaves one owner"
  },
  {
   "code": "O-DIST-03.R7",
@@ -931,7 +1028,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -942,17 +1039,21 @@ const ROWS = [
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DIST-03.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead already held by the target seller: moving it again leaves one owner"
  },
  {
   "code": "O-DIST-03.R7",
@@ -962,17 +1063,23 @@ const ROWS = [
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DIST-03.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a move that would leave one lead with two owners is refused"
  },
  {
   "code": "O-DIST-03.R7",
@@ -991,7 +1098,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1002,17 +1109,21 @@ const ROWS = [
    "[data-testid=dist-count]"
   ],
   "call": "`assign_lead`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DIST-03.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "no lead ends with two owners, whichever role moves it"
  },
  {
   "code": "O-DIST-03.R7",
@@ -1028,11 +1139,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7",
+  "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "two moves of the same lead leave it with one owner, not two"
  },
  {
   "code": "O-DIST-06.R2",
@@ -1142,7 +1254,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-06.R2",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead raises that one seller to 60 and the next handover goes through.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1256,7 +1368,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-06.R3",
+  "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1370,7 +1482,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DIST-06.R4",
+  "skip": "the read back is prose, not a machine-checkable read: A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
   "setup": null,
   "steps": null,
   "secondRole": null,

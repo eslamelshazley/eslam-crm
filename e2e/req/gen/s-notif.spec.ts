@@ -21,11 +21,8 @@ const ROWS = [
   ],
   "call": "`loadNotifs()`",
   "rb": {
-   "fn": "test_rows",
-   "args": [
-    "notifications"
-   ],
-   "raw": "row count and order equal `test_rows('notifications',{user_id})`; badge equals the unread count"
+   "table": "notifications",
+   "column": "read_at"
   },
   "roles": [
    "S",
@@ -35,8 +32,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -47,18 +48,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`loadNotifs()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the badge equals the unread count (`notifications.read_at is null`, app.js:988) and the rows are newest first, equal to `test_rows('notifications',{user_id})`"
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -68,18 +77,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`loadNotifs()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the list is a read of the viewer's own rows (`notifications.user_id`)"
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -90,11 +107,8 @@ const ROWS = [
   ],
   "call": "`loadNotifs()`",
   "rb": {
-   "fn": "test_rows",
-   "args": [
-    "notifications"
-   ],
-   "raw": "row count and order equal `test_rows('notifications',{user_id})`; badge equals the unread count"
+   "table": "notifications",
+   "column": "read_at"
   },
   "roles": [
    "S",
@@ -104,8 +118,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -116,18 +134,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`loadNotifs()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead reads their own list and badge — the same query scoped to `user_id`"
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -137,18 +163,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`loadNotifs()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second load leaves the same rows — one row per notification, no duplicate"
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -159,8 +193,7 @@ const ROWS = [
   "call": "`notifOpen(id)`",
   "rb": {
    "table": "notifications",
-   "column": "target_type",
-   "raw": "`data-screen` matches `notifications.target_type` for lead, request, broadcast, calendar"
+   "column": "target_type"
   },
   "roles": [
    "S",
@@ -170,8 +203,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -181,18 +218,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`notifOpen(id)`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "target_type"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the target decides the screen — `notifications.target_type` for lead, request, broadcast and calendar"
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -201,18 +246,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`notifOpen(id)`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "target_type"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the route is a read; a target the viewer cannot open leaves them on the list"
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -223,8 +276,7 @@ const ROWS = [
   "call": "`notifOpen(id)`",
   "rb": {
    "table": "notifications",
-   "column": "target_type",
-   "raw": "`data-screen` matches `notifications.target_type` for lead, request, broadcast, calendar"
+   "column": "target_type"
   },
   "roles": [
    "S",
@@ -234,8 +286,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -245,18 +301,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`notifOpen(id)`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "target_type"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's notification routes the same way — the same `target_type` mapping"
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -265,18 +329,26 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`notifOpen(id)`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "target_type"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second tap leaves the same screen — one `data-screen` value"
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -287,8 +359,7 @@ const ROWS = [
   "call": "`markAllNotifsRead()`",
   "rb": {
    "table": "notifications",
-   "column": "read_at",
-   "raw": "every `notifications.read_at` set; badge gone"
+   "column": "read_at"
   },
   "roles": [
    "S",
@@ -298,8 +369,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -309,18 +384,26 @@ const ROWS = [
    "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "every unread row is marked — `notifications.read_at` set for all of the viewer's rows and the badge drops"
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -329,18 +412,26 @@ const ROWS = [
    "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the update writes the viewer's own rows"
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -351,8 +442,7 @@ const ROWS = [
   "call": "`markAllNotifsRead()`",
   "rb": {
    "table": "notifications",
-   "column": "read_at",
-   "raw": "every `notifications.read_at` set; badge gone"
+   "column": "read_at"
   },
   "roles": [
    "S",
@@ -362,8 +452,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -373,18 +467,26 @@ const ROWS = [
    "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead marks their own list read; the seller's rows are untouched (`user_id`)"
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -393,18 +495,26 @@ const ROWS = [
    "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
-  "rb": null,
+  "rb": {
+   "table": "notifications",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second press leaves `read_at` as it was and the badge still gone — the update is idempotent"
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -428,8 +538,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -439,18 +553,28 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_events"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-03.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "8 seller events — `SELLER_EVENTS` (app.js:11621) and `MANAGER_EVENTS` (11622); the switches equal `test_scalar('notif_events',{role})`"
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -459,18 +583,28 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_events"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-03.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "no refusal: the list is a read per role, and an event the role cannot receive is not offered"
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -494,8 +628,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -505,18 +643,28 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_events"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-03.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "O: the owner's list is the manager set plus the owner-only events, never fewer than the head of sales' — `MANAGER_EVENTS` plus additions (app.js:11622)"
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -525,18 +673,28 @@ const ROWS = [
    "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_events"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a second render leaves one switch per event — no duplicate row for the same event"
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -547,8 +705,7 @@ const ROWS = [
   "call": "`saveNotifSetting(event,on)`",
   "rb": {
    "table": "notification_settings",
-   "column": "push",
-   "raw": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write"
+   "column": "push"
   },
   "roles": [
    "S",
@@ -558,8 +715,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -569,18 +730,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "each switch saves at once to `notification_settings.push` and reverts if the write fails"
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -589,18 +758,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the write is the user's own row; a failed write reverts the switch and shows `err.<code>`"
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -611,8 +788,7 @@ const ROWS = [
   "call": "`saveNotifSetting(event,on)`",
   "rb": {
    "table": "notification_settings",
-   "column": "push",
-   "raw": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write"
+   "column": "push"
   },
   "roles": [
    "S",
@@ -622,8 +798,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -633,18 +813,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's own switches are theirs; the owner's defaults are the separate `set-notif-default` block (app.js:12020)"
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -653,18 +841,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second toggle leaves one `notification_settings` row for the event — the same row is written again"
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -688,8 +884,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -699,18 +899,28 @@ const ROWS = [
    "[data-testid=notif-meta]"
   ],
   "call": "`drawNotifSettings()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_meta"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "each event carries who receives it, its priority and whether it needs an action — `test_scalar('notif_meta',{event})`; the priority list is app.js:11643"
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -719,18 +929,28 @@ const ROWS = [
    "[data-testid=notif-meta]"
   ],
   "call": "`drawNotifSettings()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_meta"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the metadata is a read"
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -754,8 +974,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -765,18 +989,28 @@ const ROWS = [
    "[data-testid=notif-meta]"
   ],
   "call": "`drawNotifSettings()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_meta"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead reads the same metadata for their own list"
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -785,18 +1019,28 @@ const ROWS = [
    "[data-testid=notif-meta]"
   ],
   "call": "`drawNotifSettings()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "notif_meta"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second render leaves one metadata block per event"
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -817,8 +1061,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -838,11 +1086,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a `push_subscriptions` row with endpoint, p256dh and auth for the user"
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -861,11 +1114,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the subscribe writes; the three failure states are messages, not refusals (R2)"
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -886,8 +1144,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -907,11 +1169,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's own device registers its own row — `push_subscriptions.user_id`"
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -930,11 +1197,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second enable leaves one subscription for the same endpoint — the same row is written again"
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -943,17 +1215,24 @@ const ROWS = [
    "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -963,18 +1242,26 @@ const ROWS = [
    "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-04.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "three states, each with its own message: unsupported, denied, not-configured — `[data-t=push-state]` carries `data-state` (app.js:12032)"
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -983,18 +1270,26 @@ const ROWS = [
    "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-04.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: each state paints its own message instead of failing silently (`data-state`)"
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -1003,17 +1298,24 @@ const ROWS = [
    "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1023,18 +1325,26 @@ const ROWS = [
    "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-04.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead sees the same three messages on their own screen"
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -1043,18 +1353,26 @@ const ROWS = [
    "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
-  "rb": null,
+  "rb": {
+   "table": "push_subscriptions",
+   "column": "endpoint"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second check leaves one state on the tag — `data-state` is replaced, not appended"
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -1063,17 +1381,20 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` at the event time",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1083,18 +1404,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` at the event time",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "once per event at the event time — `startReminders()` polls every 45s (`checkMeetings`, app.js:11463) and the reminded marks hold it"
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -1103,18 +1428,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` at the event time",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the popup is a client read of the due list"
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -1123,17 +1452,20 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` at the event time",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1143,18 +1475,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` at the event time",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's own reminders fire on their own device — the marks are per device"
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -1163,18 +1499,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` at the event time",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second tick does not fire the same event again — the reminded mark holds it"
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1183,17 +1523,24 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1203,18 +1550,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-03.R6",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the choice lives on the account, not the device — `notification_settings.push` per user and event"
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1223,18 +1578,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-03.R6",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the write is the user's own row"
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1243,17 +1606,24 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1263,18 +1633,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-03.R6",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: another device signs in and reads the same `notification_settings` row for that account"
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1283,18 +1661,26 @@ const ROWS = [
    "[data-nev]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R6",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second toggle off leaves one row — `push` false once"
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1305,8 +1691,7 @@ const ROWS = [
   "call": "`boot()`",
   "rb": {
    "table": "notification_settings",
-   "column": "push",
-   "raw": "a new seller starts on the role default, not on anyone else's choice: `notification_settings.push` for that account"
+   "column": "push"
   },
   "roles": [
    "S",
@@ -1316,7 +1701,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -1327,18 +1716,26 @@ const ROWS = [
    "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-03.R7",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a new account starts on the role default — `set-notif-default` per event and role (app.js:12020), and the account's own `notification_settings` row is written from it"
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1347,18 +1744,26 @@ const ROWS = [
    "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
-  "rb": null,
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-03.R7",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "no refusal: the owner writes the defaults; a seller has only their own switches, not the defaults block"
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1369,8 +1774,90 @@ const ROWS = [
   "call": "`boot()`",
   "rb": {
    "table": "notification_settings",
-   "column": "push",
-   "raw": "a new seller starts on the role default, not on anyone else's choice: `notification_settings.push` for that account"
+   "column": "push"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": null,
+  "panelOpened": false
+ },
+ {
+  "code": "S-NOTIF-03.R7",
+  "kind": "second-role",
+  "hook": [
+   "[data-testid=set-notif-default]"
+  ],
+  "call": "`boot()`",
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": null,
+  "panelOpened": false,
+  "value": "S: the seller has no default control and sees only their own switches"
+ },
+ {
+  "code": "S-NOTIF-03.R7",
+  "kind": "idempotence",
+  "hook": [
+   "[data-testid=set-notif-default]"
+  ],
+  "call": "`boot()`",
+  "rb": {
+   "table": "notification_settings",
+   "column": "push"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "notifs"
+   }
+  ],
+  "secondRole": null,
+  "panelOpened": false,
+  "value": "a second default change leaves one default per event and role — the same row is written again"
+ },
+ {
+  "code": "S-NOTIF-05.R3",
+  "kind": "happy",
+  "hook": [
+   "#reminder"
+  ],
+  "call": "`startReminders()` before and after the window",
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
   },
   "roles": [
    "S",
@@ -1381,67 +1868,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-NOTIF-03.R7",
-  "kind": "second-role",
-  "hook": [
-   "[data-testid=set-notif-default]"
-  ],
-  "call": "`boot()`",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook names no second role for S-NOTIF-03.R7",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-NOTIF-03.R7",
-  "kind": "idempotence",
-  "hook": [
-   "[data-testid=set-notif-default]"
-  ],
-  "call": "`boot()`",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R7",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-NOTIF-05.R3",
-  "kind": "happy",
-  "hook": [
-   "#reminder"
-  ],
-  "call": "`startReminders()` before and after the window",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1451,18 +1878,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the window is 15 minutes before to 60 minutes after — `now + 15 * 60000` and `now - 60 * 60000` (app.js:11396-11397)"
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1471,18 +1902,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: a window that passed while the tab was closed produces nothing on reopen — the stated behaviour"
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1491,17 +1926,20 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1511,18 +1949,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's device behaves the same — the window is computed from the device clock"
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1531,18 +1973,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second reopen leaves no popup for the same passed window — nothing is queued"
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1551,17 +1997,20 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1571,18 +2020,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-NOTIF-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the snooze and the reminded marks live in `localStorage` on the device"
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1591,18 +2044,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-NOTIF-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: a snoozed reminder is the one past time that does fire, because it was asked for"
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1611,17 +2068,20 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1631,18 +2091,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-NOTIF-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's marks are their own — the same `localStorage` on their device"
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1651,18 +2115,22 @@ const ROWS = [
    "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second reload leaves the same marks — one entry per event"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

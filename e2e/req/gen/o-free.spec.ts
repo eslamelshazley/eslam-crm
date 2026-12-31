@@ -37,7 +37,7 @@ const ROWS = [
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -55,7 +55,7 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -65,8 +65,9 @@ const ROWS = [
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a freelancer changed from 2% to a fixed amount leaves an earlier sale's freelancer_term_value as it was"
  },
  {
   "code": "O-FREE-04.R1",
@@ -76,14 +77,16 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": {
-   "table": "sales",
-   "column": "freelancer_term_value"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -93,8 +96,9 @@ const ROWS = [
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "editing a recorded sale's freelancer or amount is refused"
  },
  {
   "code": "O-FREE-04.R1",
@@ -121,7 +125,7 @@ const ROWS = [
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -133,13 +137,13 @@ const ROWS = [
   "call": "`saveFreelancer()`",
   "rb": {
    "table": "sales",
-   "column": "freelancer_term_value"
+   "column": "freelancer_commission"
   },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -149,8 +153,9 @@ const ROWS = [
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' change follows the same rule"
  },
  {
   "code": "O-FREE-04.R1",
@@ -161,13 +166,13 @@ const ROWS = [
   "call": "`saveFreelancer()`",
   "rb": {
    "table": "sales",
-   "column": "freelancer_term_value"
+   "column": "freelancer_commission"
   },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-04.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -177,8 +182,9 @@ const ROWS = [
     "click": "[data-crmfree=freelancers]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "changing the term and changing it back leaves every recorded sale's amount as recorded"
  },
  {
   "code": "O-FREE-06.R1",
@@ -195,8 +201,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -207,16 +220,27 @@ const ROWS = [
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "phone_e164"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-06.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a freelancer whose phone_e164 equals an existing account's phone: the boundary the refusal turns on"
  },
  {
   "code": "O-FREE-06.R1",
@@ -226,16 +250,29 @@ const ROWS = [
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-06.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "adding a freelancer with the phone of an existing account is refused"
  },
  {
   "code": "O-FREE-06.R1",
@@ -252,8 +289,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -264,16 +308,27 @@ const ROWS = [
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "phone_e164"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-06.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales cannot record a user account as a freelancer either"
  },
  {
   "code": "O-FREE-06.R1",
@@ -288,11 +343,19 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-06.R1",
+  "skip": "the read back is prose, not a machine-checkable read: no `profiles` row and no auth user for a freelancer; sign-in refused",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the refused save leaves no freelancers row and no profiles row for that phone"
  },
  {
   "code": "O-FREE-01.R2",
@@ -312,8 +375,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -326,17 +396,25 @@ const ROWS = [
   "call": "`saveFreelancer()`",
   "rb": {
    "table": "freelancers",
-   "column": "term"
+   "column": "term_kind"
   },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "one freelancer on a percentage and another on a fixed amount: term_kind holds each"
  },
  {
   "code": "O-FREE-01.R2",
@@ -347,18 +425,28 @@ const ROWS = [
   ],
   "call": "`saveFreelancer()`",
   "rb": {
-   "table": "freelancers",
-   "column": "term"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a freelancer saved with two terms, or with none, is refused: the register holds one term"
  },
  {
   "code": "O-FREE-01.R2",
@@ -378,8 +466,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -392,17 +487,25 @@ const ROWS = [
   "call": "`saveFreelancer()`",
   "rb": {
    "table": "freelancers",
-   "column": "term"
+   "column": "term_value"
   },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales adds a freelancer to the same register"
  },
  {
   "code": "O-FREE-01.R2",
@@ -414,17 +517,25 @@ const ROWS = [
   "call": "`saveFreelancer()`",
   "rb": {
    "table": "freelancers",
-   "column": "term"
+   "column": "phone_e164"
   },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "saving the same freelancer twice leaves one freelancers row"
  },
  {
   "code": "O-FREE-01.R3",
@@ -434,15 +545,25 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -453,16 +574,27 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the role edge the accept names: a team lead and a seller"
  },
  {
   "code": "O-FREE-01.R3",
@@ -472,16 +604,29 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead's or a seller's save of a freelancer is refused"
  },
  {
   "code": "O-FREE-01.R3",
@@ -491,15 +636,25 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead and a seller are refused, and each change leaves an audit row.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -510,16 +665,27 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "id"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales may add and change one, as the owner does"
  },
  {
   "code": "O-FREE-01.R3",
@@ -529,16 +695,27 @@ const ROWS = [
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "entity_id"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "each change leaves one audit row; the same change made twice leaves two rows, one per change"
  },
  {
   "code": "O-FREE-02.R2",
@@ -558,7 +735,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -569,18 +746,22 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-FREE-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a lead added with a freelancer from the register: freelancer_id set from the register"
  },
  {
   "code": "O-FREE-02.R2",
@@ -590,18 +771,24 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-FREE-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a freelancer name not in the register cannot be typed in: refused"
  },
  {
   "code": "O-FREE-02.R2",
@@ -621,7 +808,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -632,18 +819,22 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-FREE-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a seller picks the freelancer at intake and بيانات الليد shows it read-only"
  },
  {
   "code": "O-FREE-02.R2",
@@ -660,11 +851,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R2",
+  "skip": "the read back is prose, not a machine-checkable read: A lead added with a freelancer shows that name in بيانات الليد, and a name not in the register cannot be typed in.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "the same lead added once carries one freelancer_id"
  },
  {
   "code": "O-FREE-02.R3",
@@ -684,7 +876,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -695,18 +887,22 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-FREE-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a seller picks an existing freelancer: freelancer_id set from the register"
  },
  {
   "code": "O-FREE-02.R3",
@@ -716,18 +912,24 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-FREE-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a seller's attempt to create a freelancer or change a term is refused"
  },
  {
   "code": "O-FREE-02.R3",
@@ -747,7 +949,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -758,18 +960,22 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancers",
+   "column": "term_value"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-FREE-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the owner creates the freelancer the seller then picks"
  },
  {
   "code": "O-FREE-02.R3",
@@ -786,11 +992,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R3",
+  "skip": "the read back is prose, not a machine-checkable read: A seller picks an existing freelancer and is refused a new one.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a seller picking the same freelancer twice leaves one freelancer_id"
  },
  {
   "code": "O-FREE-02.R4",
@@ -810,7 +1017,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -821,18 +1028,22 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-FREE-02.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a lead with a recorded sale: the freelancer on it is the boundary where editing stops"
  },
  {
   "code": "O-FREE-02.R4",
@@ -842,18 +1053,24 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-FREE-02.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "changing the freelancer on a lead that has a sale is refused"
  },
  {
   "code": "O-FREE-02.R4",
@@ -873,7 +1090,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -884,18 +1101,22 @@ const ROWS = [
    "[data-testid=box-lead]"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-FREE-02.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the owner cannot change it either: the recorded sale locks the freelancer"
  },
  {
   "code": "O-FREE-02.R4",
@@ -912,11 +1133,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-02.R4",
+  "skip": "the read back is prose, not a machine-checkable read: The freelancer cannot be altered once a sale is recorded.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a refused edit leaves the sale's freelancer_id as recorded"
  },
  {
   "code": "O-FREE-03.R2",
@@ -937,7 +1159,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -947,16 +1169,20 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_commission"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a freelancer on 2%: freelancer_commission is 2% of the sale, recorded with freelancer_term_kind and freelancer_term_value"
  },
  {
   "code": "O-FREE-03.R2",
@@ -973,7 +1199,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-03.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -995,7 +1221,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1005,16 +1231,20 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_commission"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same commission on the sale"
  },
  {
   "code": "O-FREE-03.R2",
@@ -1023,16 +1253,20 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "lead_id"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "one sale writes one freelancer_commission: recording the same sale twice leaves one sales row"
  },
  {
   "code": "O-FREE-03.R3",
@@ -1049,7 +1283,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1059,16 +1293,20 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "commission_closing"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the closing seller's commission and the split are the same with and without a freelancer"
  },
  {
   "code": "O-FREE-03.R3",
@@ -1085,7 +1323,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-03.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1103,7 +1341,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1113,16 +1351,20 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "split_pct_closing"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same split"
  },
  {
   "code": "O-FREE-03.R3",
@@ -1136,11 +1378,12 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R3",
+  "skip": "the read back is prose, not a machine-checkable read: The seller's own share is the same as it would be without a freelancer.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the freelancer's amount is written once per sale, not added again on a re-read"
  },
  {
   "code": "O-FREE-03.R4",
@@ -1157,7 +1400,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1167,16 +1410,20 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "freelancer_commission"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the net left to the company is lower by exactly the freelancer_commission"
  },
  {
   "code": "O-FREE-03.R4",
@@ -1193,7 +1440,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-FREE-03.R4",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1211,7 +1458,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1221,16 +1468,20 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same figures"
  },
  {
   "code": "O-FREE-03.R4",
@@ -1244,11 +1495,12 @@ const ROWS = [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-03.R4",
+  "skip": "the read back is prose, not a machine-checkable read: The net left to the company is lower by exactly the freelancer's amount.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the same sale's figures do not change on a second read"
  },
  {
   "code": "O-FREE-05.R2",
@@ -1258,15 +1510,25 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "amount"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A freelancer with two closed sales and one payout marked shows the remaining balance.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1277,16 +1539,27 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "amount"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-05.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "two closed sales and one payout marked paid: the remaining balance is the difference"
  },
  {
   "code": "O-FREE-05.R2",
@@ -1296,15 +1569,25 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "amount"
+  },
   "roles": [
    "O",
    "H"
   ],
   "skip": "the hook names no refusal path for O-FREE-05.R2",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1315,15 +1598,25 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "amount"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A freelancer with two closed sales and one payout marked shows the remaining balance.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1334,16 +1627,29 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=free-statement]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-05.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same statement"
  },
  {
   "code": "O-FREE-05.R2",
@@ -1353,16 +1659,27 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "amount"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the statement twice leaves the same balance"
  },
  {
   "code": "O-FREE-05.R3",
@@ -1372,15 +1689,25 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "paid_by"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A payout marked paid records the owner and the time, and a team lead or a seller cannot open the screen.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1391,16 +1718,27 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "paid_at"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no boundary value for O-FREE-05.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a payout marked paid: paid_by and paid_at are written on that row"
  },
  {
   "code": "O-FREE-05.R3",
@@ -1410,16 +1748,29 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no refusal path for O-FREE-05.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead or a seller cannot open the statement: refused"
  },
  {
   "code": "O-FREE-05.R3",
@@ -1429,15 +1780,25 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "paid_by"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A payout marked paid records the owner and the time, and a team lead or a seller cannot open the screen.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1448,16 +1809,29 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=free-statement]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook names no second role for O-FREE-05.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the statement and does not mark it"
  },
  {
   "code": "O-FREE-05.R3",
@@ -1467,16 +1841,27 @@ const ROWS = [
    "[data-testid=free-paid]"
   ],
   "call": "`drawFreeStatement()`, `markPaid()`",
-  "rb": null,
+  "rb": {
+   "table": "freelancer_payouts",
+   "column": "paid_at"
+  },
   "roles": [
    "O",
    "H"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-FREE-05.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "data"
+   },
+   {
+    "click": "[data-crmfree=freelancers]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "marking the same payout paid twice leaves one payout row with one paid_at"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

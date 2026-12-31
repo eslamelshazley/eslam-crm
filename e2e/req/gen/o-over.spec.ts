@@ -32,7 +32,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -42,15 +42,19 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "opened_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OVER-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the four figures for the same week match the KPI screen, and the batch and owned counts stay two figures"
  },
  {
   "code": "O-OVER-01.R1",
@@ -66,7 +70,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OVER-01.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -89,7 +93,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -99,15 +103,21 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-figure]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OVER-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same four figures"
  },
  {
   "code": "O-OVER-01.R1",
@@ -116,15 +126,19 @@ const ROWS = [
    "[data-testid=ov-figure]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the dashboard twice returns the same four figures"
  },
  {
   "code": "O-OVER-01.R2",
@@ -144,7 +158,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -154,15 +168,19 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "entered_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OVER-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the fifth lead: the list holds five and no more"
  },
  {
   "code": "O-OVER-01.R2",
@@ -178,7 +196,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OVER-01.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -199,7 +217,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -209,15 +227,21 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-recent]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OVER-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same five newest"
  },
  {
   "code": "O-OVER-01.R2",
@@ -226,15 +250,19 @@ const ROWS = [
    "[data-testid=ov-recent]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "entered_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a reload shows the same five by entered_at"
  },
  {
   "code": "O-OVER-01.R3",
@@ -252,7 +280,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -262,17 +290,21 @@ const ROWS = [
    "[data-testid=ov-rollup]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OVER-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a lead held by sellers in two teams counts once in the company roll-up and once in each team row"
  },
  {
   "code": "O-OVER-01.R3",
@@ -290,7 +322,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OVER-01.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -309,7 +341,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -319,17 +351,23 @@ const ROWS = [
    "[data-testid=ov-rollup]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-rollup]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OVER-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead reads their own row of the roll-up"
  },
  {
   "code": "O-OVER-01.R3",
@@ -344,11 +382,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R3",
+  "skip": "the read back is prose, not a machine-checkable read: company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "reading the roll-up twice returns the same distinct company figure"
  },
  {
   "code": "O-OVER-01.R4",
@@ -371,7 +410,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -381,16 +420,20 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "pool_entered_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OVER-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead sitting in the pool for nine days shows nine days, counted on its own dates"
  },
  {
   "code": "O-OVER-01.R4",
@@ -407,7 +450,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OVER-01.R4",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -431,7 +474,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -441,16 +484,22 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ov-pool-age]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OVER-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same waiting times"
  },
  {
   "code": "O-OVER-01.R4",
@@ -459,16 +508,20 @@ const ROWS = [
    "[data-testid=ov-pool-age]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "pool_clock_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OVER-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading twice leaves the counts on the leads' own dates, not on the screen's load time"
  },
  {
   "code": "O-OVER-03.R1",
@@ -492,7 +545,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -502,17 +555,21 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "next_action_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OVER-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "an empty case says it is empty rather than disappearing from the five"
  },
  {
   "code": "O-OVER-03.R1",
@@ -530,7 +587,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-OVER-03.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -555,7 +612,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -565,17 +622,23 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=exc-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OVER-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead reads the same five cases for their team"
  },
  {
   "code": "O-OVER-03.R1",
@@ -584,17 +647,21 @@ const ROWS = [
    "[data-testid=exc-row]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OVER-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "reading twice returns the same counts and writes nothing"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

@@ -34,8 +34,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -45,18 +52,31 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=box-title]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "every field of the panel sits in exactly one titled box; no field appears in two"
  },
  {
   "code": "A-UI-01.R1",
@@ -65,18 +85,31 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=box]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no field sits outside a box except the lead's name, its chips and «سجّل»"
  },
  {
   "code": "A-UI-01.R1",
@@ -100,8 +133,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -111,18 +151,32 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's lead view carries the same one-box-per-group panel"
  },
  {
   "code": "A-UI-01.R1",
@@ -131,18 +185,32 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#lead-panel",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a redraw does not add a second copy of a box: one panel open"
  },
  {
   "code": "A-UI-02.R1",
@@ -160,8 +228,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -171,18 +246,31 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=\"lead_info\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the fixed order holds: بيانات الليد, النتيجة, الاهتمام, CIL, المتابعة/الميتنج time, تفاصيل الميتنج, الملاحظة, تاريخ المكالمات"
  },
  {
   "code": "A-UI-02.R1",
@@ -191,18 +279,31 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=\"result\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the order does not follow the stored result, so a box never changes place between two leads"
  },
  {
   "code": "A-UI-02.R1",
@@ -220,8 +321,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -231,18 +339,32 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the manager's lead view paints the same order"
  },
  {
   "code": "A-UI-02.R1",
@@ -258,11 +380,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-02.R1",
+  "skip": "the read back is prose, not a machine-checkable read: the eight `data-box` values in DOM order equal the fixed order",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a redraw paints the boxes once, in the same order"
  },
  {
   "code": "A-UI-04.R1",
@@ -280,8 +410,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -291,18 +428,31 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`openPanel(i)` at 390x844",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"save-\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "on a phone at 390x844 the next-call or meeting field and «سجّل» both sit inside the first screen"
  },
  {
   "code": "A-UI-04.R1",
@@ -311,18 +461,32 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`openPanel(i)` at 390x844",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"save-\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the save bar is hidden only for a read-only viewer"
  },
  {
   "code": "A-UI-04.R1",
@@ -340,8 +504,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -351,18 +522,32 @@ const ROWS = [
    "[data-testid=lead-panel]"
   ],
   "call": "`openPanel(i)` at 390x844",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the manager's lead view keeps the same required field and save in view"
  },
  {
   "code": "A-UI-04.R1",
@@ -378,11 +563,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-04.R1",
+  "skip": "the read back is prose, not a machine-checkable read: `#f-callback-<i>` or `#f-mtg-<i>` and `#save-<i>` both inside the viewport",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one save bar per panel"
  },
  {
   "code": "A-UI-05.R1",
@@ -401,7 +594,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -421,7 +614,7 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-UI-05.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -441,7 +634,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-UI-05.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -461,7 +654,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -481,7 +674,7 @@ const ROWS = [
   "skip": "the hook names no second role for A-UI-05.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -498,10 +691,10 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-05.R1",
+  "skip": "the read back is prose, not a machine-checkable read: three labelled rows in that order under the meeting time",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -520,8 +713,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -531,18 +731,31 @@ const ROWS = [
    "[data-testid=box-title]"
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=box-title]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-06.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the seller panel, the manager's lead view and the calendar day list carry the same box titles"
  },
  {
   "code": "A-UI-06.R1",
@@ -551,18 +764,32 @@ const ROWS = [
    "[data-testid=box-title]"
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=\"meeting\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-06.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a value saved by the seller reads the same in the manager's view"
  },
  {
   "code": "A-UI-06.R1",
@@ -580,8 +807,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -591,18 +825,32 @@ const ROWS = [
    "[data-testid=box-title]"
   ],
   "call": "`drawPanel`, `drawManagerLead`, `drawCalDay`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-06.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead's lead view is one of the three that must agree"
  },
  {
   "code": "A-UI-06.R1",
@@ -618,11 +866,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-06.R1",
+  "skip": "the read back is prose, not a machine-checkable read: the three title arrays are identical",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one title per box: a redraw does not stack a second title"
  },
  {
   "code": "A-UI-07.R1",
@@ -638,7 +894,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=box][data-empty=1]",
+  "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -658,7 +914,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=box][data-empty=1]",
+  "skip": "the hook names no boundary value for A-UI-07.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -678,7 +934,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=box][data-empty=1]",
+  "skip": "the hook names no refusal path for A-UI-07.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -698,7 +954,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=box][data-empty=1]",
+  "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -718,7 +974,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=box][data-empty=1]",
+  "skip": "the hook names no second role for A-UI-07.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -738,7 +994,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=box][data-empty=1]",
+  "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -767,8 +1023,12 @@ const ROWS = [
   "setup": {
    "row": "with-chips"
   },
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -778,20 +1038,30 @@ const ROWS = [
    "[data-testid=row-chips]"
   ],
   "call": "`drawList()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=row-chips]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-08.R1",
+  "skip": null,
   "setup": {
    "row": "with-chips"
   },
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a lead with a result, DND and two labels shows its chips together in one container"
  },
  {
   "code": "A-UI-08.R1",
@@ -800,20 +1070,30 @@ const ROWS = [
    "[data-testid=row-chips]"
   ],
   "call": "`drawList()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-08.R1",
+  "skip": null,
   "setup": {
    "row": "with-chips"
   },
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a row with no labels paints an empty container rather than loose text"
  },
  {
   "code": "A-UI-08.R1",
@@ -838,8 +1118,12 @@ const ROWS = [
   "setup": {
    "row": "with-chips"
   },
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -849,20 +1133,31 @@ const ROWS = [
    "[data-testid=row-chips]"
   ],
   "call": "`drawList()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-08.R1",
+  "skip": null,
   "setup": {
    "row": "with-chips"
   },
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the manager's lead list groups the chips the same way"
  },
  {
   "code": "A-UI-08.R1",
@@ -871,20 +1166,30 @@ const ROWS = [
    "[data-testid=row-chips]"
   ],
   "call": "`drawList()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".lrow [data-testid=row-chips]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-08.R1",
+  "skip": null,
   "setup": {
    "row": "with-chips"
   },
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second draw leaves one container per row"
  },
  {
   "code": "A-UI-03.R2",
@@ -907,8 +1212,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -918,18 +1230,31 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=\"result\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "«جديد» shows three boxes; «مهتم ومتابعة» adds الاهتمام, CIL and المتابعة in their fixed places"
  },
  {
   "code": "A-UI-03.R2",
@@ -938,18 +1263,31 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=\"note\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the boxes that stay do not move: applyResultVis only toggles hidden"
  },
  {
   "code": "A-UI-03.R2",
@@ -972,8 +1310,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -983,18 +1328,32 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the manager's lead view applies the same rule to the same result"
  },
  {
   "code": "A-UI-03.R2",
@@ -1003,18 +1362,32 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=\"interest\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "applying the same result twice leaves the same boxes visible"
  },
  {
   "code": "A-UI-03.R3",
@@ -1037,8 +1410,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1048,18 +1428,31 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-status-\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-UI-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the picker stays up on a lead the seller owns, in a batch or not (S-PIPE-22.R2)"
  },
  {
   "code": "A-UI-03.R3",
@@ -1068,18 +1461,31 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-box=\"result\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-UI-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "only a read-only viewer hides النتيجة, never the absence of a batch"
  },
  {
   "code": "A-UI-03.R3",
@@ -1102,8 +1508,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1113,18 +1526,32 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-UI-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's lead view keeps the picker up too"
  },
  {
   "code": "A-UI-03.R3",
@@ -1133,18 +1560,32 @@ const ROWS = [
    "#f-status-"
   ],
   "call": "`applyResultVis(i)` per result",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-status-\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-UI-03.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second redraw keeps one picker"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

@@ -126,13 +126,19 @@ const ROWS = [
    "[data-testid=unit-row]"
   ],
   "call": "`resaleLoad()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ],
+   "raw": "ids and order equal `test_rows('resale_units',{}, 'created_at desc')`; code, price, size, rooms, finish and status in the row"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -252,13 +258,19 @@ const ROWS = [
    "[data-testid=unit-filter]"
   ],
   "call": "`resaleLoad({status})`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "resale_units"
+   ],
+   "raw": "ids equal `test_rows('resale_units',{status})`; the count still shows"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -374,13 +386,17 @@ const ROWS = [
    "[data-testid=unit-photo]"
   ],
   "call": "`uploadResalePhotos()`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "photos",
+   "raw": "`resale_units.photos` holds the path; the object exists in the `resale` bucket"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -500,7 +516,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R3",
+  "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -513,14 +529,17 @@ const ROWS = [
    "[data-testid=rl-add]"
   ],
   "call": "`openResaleForLead(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_interests",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -533,18 +552,22 @@ const ROWS = [
    "[data-testid=rl-add]"
   ],
   "call": "`openResaleForLead(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_interests",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-RESALE-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "one `resale_interests` row linking the lead to the unit, created from the lead's «ريسيل» result — `openResaleForLead(lead)`"
  },
  {
   "code": "S-RESALE-03.R1",
@@ -553,18 +576,22 @@ const ROWS = [
    "[data-testid=rl-add]"
   ],
   "call": "`openResaleForLead(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_interests",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "no refusal for a seller: the unit saves from inside the lead with no review step; a missing unit field raises `refused:deal_field_required`"
  },
  {
   "code": "S-RESALE-03.R1",
@@ -573,14 +600,17 @@ const ROWS = [
    "[data-testid=rl-add]"
   ],
   "call": "`openResaleForLead(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_interests",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -593,18 +623,22 @@ const ROWS = [
    "[data-testid=rl-add]"
   ],
   "call": "`openResaleForLead(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_interests",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-RESALE-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "H: the head of sales reads the unit card carrying that lead — pm 'Resale unit [read, other record]' = 1 for H, 0 for S1 on another seller's"
  },
  {
   "code": "S-RESALE-03.R1",
@@ -613,18 +647,22 @@ const ROWS = [
    "[data-testid=rl-add]"
   ],
   "call": "`openResaleForLead(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_interests",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second save leaves one `resale_interests` link for the lead and the unit — the link survives the lead changing hands (D6)"
  },
  {
   "code": "S-RESALE-04.R1",
@@ -633,14 +671,18 @@ const ROWS = [
    "[data-testid=req-decide]"
   ],
   "call": "`decideRequest(id)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status",
+   "raw": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=req-decide]",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -660,7 +702,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=req-decide]",
+  "skip": "the hook names no boundary value for S-RESALE-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -680,7 +722,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=req-decide]",
+  "skip": "the hook names no refusal path for S-RESALE-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -693,14 +735,18 @@ const ROWS = [
    "[data-testid=req-decide]"
   ],
   "call": "`decideRequest(id)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status",
+   "raw": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=req-decide]",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -720,7 +766,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=req-decide]",
+  "skip": "the hook names no second role for S-RESALE-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -733,14 +779,18 @@ const ROWS = [
    "[data-testid=req-decide]"
   ],
   "call": "`decideRequest(id)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status",
+   "raw": "`contact_requests.status`, `decided_by`, `decided_at`; the decision is recorded with its author and time"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=req-decide]",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -856,13 +906,17 @@ const ROWS = [
    "[data-testid=unit-status]"
   ],
   "call": "`setUnitStatus(id,status)`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "status",
+   "raw": "`resale_units.status`; the unit appears under the new filter"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -978,13 +1032,17 @@ const ROWS = [
    "[data-testid=unit-remaining]"
   ],
   "call": "`saveUnit()`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "remaining_amount",
+   "raw": "`resale_units.remaining_amount` equals price minus down payment"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1104,7 +1162,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R4",
+  "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1224,7 +1282,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-02.R5",
+  "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
   "setup": null,
   "steps": null,
   "secondRole": null,

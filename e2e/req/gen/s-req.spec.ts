@@ -20,11 +20,8 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": {
-   "fn": "test_scalar",
-   "args": [
-    "requests_by_bucket"
-   ],
-   "raw": "three lists with counts equal `test_scalar('requests_by_bucket',{user})`; an honest empty state for each"
+   "table": "contact_requests",
+   "column": "status"
   },
   "roles": [
    "S",
@@ -34,8 +31,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -45,18 +46,26 @@ const ROWS = [
    "#screen-requests"
   ],
   "call": "`drawRequests()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-REQ-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "three lists with their counts — «طلباتي», «مستنية ردك», «اللي اترد عليها» — equal `test_scalar('requests_by_bucket',{user})`"
  },
  {
   "code": "S-REQ-01.R1",
@@ -65,18 +74,26 @@ const ROWS = [
    "#screen-requests"
   ],
   "call": "`drawRequests()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-REQ-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: an empty list says so; the pending count is `contact_requests.status = 'pending'` (app.js:988)"
  },
  {
   "code": "S-REQ-01.R1",
@@ -86,11 +103,8 @@ const ROWS = [
   ],
   "call": "`drawRequests()`",
   "rb": {
-   "fn": "test_scalar",
-   "args": [
-    "requests_by_bucket"
-   ],
-   "raw": "three lists with counts equal `test_scalar('requests_by_bucket',{user})`; an honest empty state for each"
+   "table": "contact_requests",
+   "column": "status"
   },
   "roles": [
    "S",
@@ -100,8 +114,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -111,18 +129,26 @@ const ROWS = [
    "#screen-requests"
   ],
   "call": "`drawRequests()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-REQ-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: a team lead sees the same three lists for the requests they may decide — the request decision rule (S-REQ-02.R1)"
  },
  {
   "code": "S-REQ-01.R1",
@@ -131,18 +157,26 @@ const ROWS = [
    "#screen-requests"
   ],
   "call": "`drawRequests()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second render leaves each request in one list — the buckets are computed, not appended"
  },
  {
   "code": "S-REQ-02.R2",
@@ -151,17 +185,24 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -171,18 +212,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-REQ-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one decision per request — `crm_decide_request` refuses a second (`refused:second_decision`, 0172:72) and keeps the first author"
  },
  {
   "code": "S-REQ-02.R2",
@@ -191,18 +240,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-REQ-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "`crm_decide_request` → `refused:second_decision` «That request has already been answered»"
  },
  {
   "code": "S-REQ-02.R2",
@@ -211,17 +268,24 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -231,18 +295,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-REQ-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead may decide as a manager, and the second attempt is refused for them too"
  },
  {
   "code": "S-REQ-02.R2",
@@ -251,18 +323,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second decision leaves `contact_requests.status` and `decided_by` as the first decider left them"
  },
  {
   "code": "S-REQ-02.R3",
@@ -271,17 +351,24 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -291,18 +378,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-REQ-02.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the decision records its author and time — `contact_requests.decided_by`/`decided_at` (0172), and the buttons are gone after it"
  },
  {
   "code": "S-REQ-02.R3",
@@ -311,18 +406,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-REQ-02.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the decision writes; a second one is `refused:second_decision`"
  },
  {
   "code": "S-REQ-02.R3",
@@ -331,17 +434,24 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -351,18 +461,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-REQ-02.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead reads the same decided request with its author and time"
  },
  {
   "code": "S-REQ-02.R3",
@@ -371,18 +489,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second decision is refused — `decided_by` still the first decider"
  },
  {
   "code": "S-REQ-02.R4",
@@ -391,16 +517,23 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -411,18 +544,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-REQ-02.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "the lister decides whatever their role, plus a team lead, the head of sales or the owner — `canDecide` on the request row (app.js:8346)"
  },
  {
   "code": "S-REQ-02.R4",
@@ -431,18 +572,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-REQ-02.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a seller who is neither the lister nor a manager gets no `[data-rq-ok]` button — the control is not painted (app.js:8346)"
  },
  {
   "code": "S-REQ-02.R4",
@@ -451,16 +600,23 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -471,18 +627,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-REQ-02.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "S: a seller who is not the lister sees no approve button and the decision is refused"
  },
  {
   "code": "S-REQ-02.R4",
@@ -491,18 +655,26 @@ const ROWS = [
    "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second decision by another manager is refused `refused:second_decision`"
  },
  {
   "code": "S-REQ-02.R5",
@@ -513,8 +685,7 @@ const ROWS = [
   "call": "`decideRequest(id,'approved')`",
   "rb": {
    "table": "contact_requests",
-   "column": "status",
-   "raw": "the number is governed by the request's own state: `contact_requests.status`, and the number is drawn only once it reads approved"
+   "column": "status"
   },
   "roles": [
    "S",
@@ -524,8 +695,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -535,18 +710,26 @@ const ROWS = [
    "[data-testid=req-approve]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-REQ-02.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the number is drawn only once `contact_requests.status` reads approved — the unit card reads the request's own state"
  },
  {
   "code": "S-REQ-02.R5",
@@ -555,18 +738,26 @@ const ROWS = [
    "[data-testid=req-approve]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-REQ-02.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: before the decision the number is simply absent; a repeat is `refused:second_decision`"
  },
  {
   "code": "S-REQ-02.R5",
@@ -577,8 +768,7 @@ const ROWS = [
   "call": "`decideRequest(id,'approved')`",
   "rb": {
    "table": "contact_requests",
-   "column": "status",
-   "raw": "the number is governed by the request's own state: `contact_requests.status`, and the number is drawn only once it reads approved"
+   "column": "status"
   },
   "roles": [
    "S",
@@ -588,8 +778,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -599,18 +793,26 @@ const ROWS = [
    "[data-testid=req-approve]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-REQ-02.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead sees the number after the yes and not before — the same `status` gate"
  },
  {
   "code": "S-REQ-02.R5",
@@ -619,18 +821,26 @@ const ROWS = [
    "[data-testid=req-approve]"
   ],
   "call": "`decideRequest(id,'approved')`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "requests"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second approve is refused — `status` stays approved and the number is drawn once"
  },
  {
   "code": "S-REQ-03.R2",
@@ -641,8 +851,7 @@ const ROWS = [
   "call": "`maybeShowReqPopup()`",
   "rb": {
    "table": "contact_requests",
-   "column": "status",
-   "raw": "the badge number equals the pending rows: `contact_requests.status` at 'pending'"
+   "column": "status"
   },
   "roles": [
    "S",
@@ -653,7 +862,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -663,18 +872,22 @@ const ROWS = [
    ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-REQ-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the badge equals the pending count — `contact_requests.status = 'pending'` (app.js:988, `markReqBadge`)"
  },
  {
   "code": "S-REQ-03.R2",
@@ -683,18 +896,22 @@ const ROWS = [
    ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-REQ-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the badge is a read; zero pending paints no number"
  },
  {
   "code": "S-REQ-03.R2",
@@ -705,8 +922,7 @@ const ROWS = [
   "call": "`maybeShowReqPopup()`",
   "rb": {
    "table": "contact_requests",
-   "column": "status",
-   "raw": "the badge number equals the pending rows: `contact_requests.status` at 'pending'"
+   "column": "status"
   },
   "roles": [
    "S",
@@ -717,7 +933,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -727,18 +943,22 @@ const ROWS = [
    ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-REQ-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's badge counts the requests they may decide — the same query for their scope"
  },
  {
   "code": "S-REQ-03.R2",
@@ -747,18 +967,22 @@ const ROWS = [
    ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second render leaves one badge with the same number"
  },
  {
   "code": "S-REQ-03.R3",
@@ -782,7 +1006,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -792,18 +1016,22 @@ const ROWS = [
    "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-REQ-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the popup shows once per session — `maybeShowReqPopup()` and its stored dismissal"
  },
  {
   "code": "S-REQ-03.R3",
@@ -812,18 +1040,22 @@ const ROWS = [
    "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-REQ-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the dismissal is stored, so the popup does not repeat"
  },
  {
   "code": "S-REQ-03.R3",
@@ -847,7 +1079,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -857,18 +1089,22 @@ const ROWS = [
    "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-REQ-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's own session shows it once — the flag is per session"
  },
  {
   "code": "S-REQ-03.R3",
@@ -877,18 +1113,22 @@ const ROWS = [
    "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
-  "rb": null,
+  "rb": {
+   "table": "contact_requests",
+   "column": "status"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second dismissal leaves it gone — the stored flag stays set"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

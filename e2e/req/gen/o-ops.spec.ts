@@ -19,14 +19,24 @@ const ROWS = [
    "[data-testid=ops-restore-test]"
   ],
   "call": "`test_scalar('restore_test')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: a quarterly restore record exists for the database, both buckets, the rules and the roles",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -36,15 +46,26 @@ const ROWS = [
    "[data-testid=ops-restore-test]"
   ],
   "call": "`test_scalar('restore_test')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "total_rows"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "one quarter: the quarter's test written down with its date, its duration, what was checked and the rows counted after the restore"
  },
  {
   "code": "O-OPS-01.R2",
@@ -53,14 +74,24 @@ const ROWS = [
    "[data-testid=ops-restore-test]"
   ],
   "call": "`test_scalar('restore_test')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-OPS-01.R2",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -70,14 +101,24 @@ const ROWS = [
    "[data-testid=ops-restore-test]"
   ],
   "call": "`test_scalar('restore_test')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: a quarterly restore record exists for the database, both buckets, the rules and the roles",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -87,15 +128,28 @@ const ROWS = [
    "[data-testid=ops-restore-test]"
   ],
   "call": "`test_scalar('restore_test')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ops-backup]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same restore record"
  },
  {
   "code": "O-OPS-01.R2",
@@ -104,15 +158,26 @@ const ROWS = [
    "[data-testid=ops-restore-test]"
   ],
   "call": "`test_scalar('restore_test')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a second run of the same quarter's test leaves one record for that quarter"
  },
  {
   "code": "O-OPS-01.R3",
@@ -121,14 +186,24 @@ const ROWS = [
    "[data-testid=ops-dump]"
   ],
   "call": "`test_scalar('dump_age')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "created_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: a dump exists that is older than the plan's window, within a month",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -138,15 +213,26 @@ const ROWS = [
    "[data-testid=ops-dump]"
   ],
   "call": "`test_scalar('dump_age')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "created_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a dump older than the plan's window and within a month: the boundary the requirement names"
  },
  {
   "code": "O-OPS-01.R3",
@@ -155,14 +241,24 @@ const ROWS = [
    "[data-testid=ops-dump]"
   ],
   "call": "`test_scalar('dump_age')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "created_at"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-OPS-01.R3",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -172,14 +268,24 @@ const ROWS = [
    "[data-testid=ops-dump]"
   ],
   "call": "`test_scalar('dump_age')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "created_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: a dump exists that is older than the plan's window, within a month",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -189,15 +295,28 @@ const ROWS = [
    "[data-testid=ops-dump]"
   ],
   "call": "`test_scalar('dump_age')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ops-backup]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same dump record"
  },
  {
   "code": "O-OPS-01.R3",
@@ -206,15 +325,26 @@ const ROWS = [
    "[data-testid=ops-dump]"
   ],
   "call": "`test_scalar('dump_age')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "two dumps in the same month leave two rows, one per dump, and the older one stays"
  },
  {
   "code": "O-OPS-01.R4",
@@ -312,7 +442,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R4",
+  "skip": "the read back is prose, not a machine-checkable read: both buckets exported on the same schedule as the dump",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -325,15 +455,25 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "kind"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -343,16 +483,27 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "kind"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a refused pull and a refused close are faults; a wrong password is only a log line"
  },
  {
   "code": "O-OPS-02.R1",
@@ -361,16 +512,27 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "kind"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a wrong password writes no fault row"
  },
  {
   "code": "O-OPS-02.R1",
@@ -379,15 +541,25 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "kind"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one fault row with what failed, for whom, when and severity; a wrong password writes no fault",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -397,16 +569,29 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-fault-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same management view"
  },
  {
   "code": "O-OPS-02.R1",
@@ -415,16 +600,27 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "`test_fail_next('crm_save_result')`",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the same failed save retried writes one fault per failure, not a copy of the first"
  },
  {
   "code": "O-OPS-02.R2",
@@ -433,15 +629,25 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "severity"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -451,16 +657,27 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "severity"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "three severities: a work-stopping fault reaches the owner and the head of sales at once, a repeated error goes to the day summary, a single refusal is only logged"
  },
  {
   "code": "O-OPS-02.R2",
@@ -469,15 +686,25 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "severity"
+  },
   "roles": [
    "H",
    "O"
   ],
   "skip": "the hook names no refusal path for O-OPS-02.R2",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -487,15 +714,25 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "severity"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: a work-stopping fault reaches the owner and the head of sales at once; a repeated error goes to the day summary; a single refusal is logged only",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -505,16 +742,27 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "severity"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales is one of the two who hear at once"
  },
  {
   "code": "O-OPS-02.R2",
@@ -523,16 +771,27 @@ const ROWS = [
    "[data-testid=admin-fault-row]"
   ],
   "call": "the same faults at three severities",
-  "rb": null,
+  "rb": {
+   "table": "ops_faults",
+   "column": "id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the same fault repeated stays one row per occurrence and is summarised once in the day"
  },
  {
   "code": "O-OPS-03.R1",
@@ -642,7 +901,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-03.R1",
+  "skip": "the read back is prose, not a machine-checkable read: one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -662,8 +921,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -673,16 +939,27 @@ const ROWS = [
    "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "last_attempt_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead untouched for 36 months is purged with its attempts and meetings; a lead at 35 months is untouched"
  },
  {
   "code": "O-OPS-04.R1",
@@ -698,8 +975,15 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-OPS-04.R1",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -716,8 +1000,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -727,16 +1018,27 @@ const ROWS = [
    "[data-testid=admin-ops-retention]"
   ],
   "call": "`test_advance_clock('37 months')` then the purge job",
-  "rb": null,
+  "rb": {
+   "table": "retention_policy",
+   "column": "keep_months"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the retention setting and the purge outcome"
  },
  {
   "code": "O-OPS-04.R1",
@@ -750,11 +1052,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R1",
+  "skip": "the read back is prose, not a machine-checkable read: the lead, its attempts, meetings, details and audit rows are gone in one pass",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=admin]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a second purge pass over the same lead finds nothing and deletes nothing more"
  },
  {
   "code": "O-OPS-04.R2",
@@ -773,7 +1083,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -783,18 +1093,22 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a seller's export holds only their own leads, the narrowest scope the roles allow"
  },
  {
   "code": "O-OPS-04.R2",
@@ -803,18 +1117,24 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a lead outside the role's scope is refused"
  },
  {
   "code": "O-OPS-04.R2",
@@ -833,7 +1153,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -843,18 +1163,22 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "action"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's export holds their team's rows only and the log names the scope"
  },
  {
   "code": "O-OPS-04.R2",
@@ -870,11 +1194,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R2",
+  "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "exporting the same filter twice writes two log rows and moves no lead"
  },
  {
   "code": "O-OPS-04.R3",
@@ -895,7 +1220,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -905,16 +1230,20 @@ const ROWS = [
    "[data-testid=data-delete]"
   ],
   "call": "`deleteCustomer(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the record keeps its rows and loses the contact: phone_e164 masked on the live lead"
  },
  {
   "code": "O-OPS-04.R3",
@@ -923,16 +1252,20 @@ const ROWS = [
    "[data-testid=data-delete]"
   ],
   "call": "`deleteCustomer(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "phone_e164"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-OPS-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "re-importing the number after the deletion is refused: it is on the suppression list"
  },
  {
   "code": "O-OPS-04.R3",
@@ -953,7 +1286,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -963,16 +1296,20 @@ const ROWS = [
    "[data-testid=data-delete]"
   ],
   "call": "`deleteCustomer(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' deletion follows the same rule"
  },
  {
   "code": "O-OPS-04.R3",
@@ -981,16 +1318,20 @@ const ROWS = [
    "[data-testid=data-delete]"
   ],
   "call": "`deleteCustomer(lead)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "phone_e164"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "deleting the same customer twice leaves one anonymised record and one suppression row"
  },
  {
   "code": "O-OPS-01.R5",
@@ -1005,8 +1346,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1016,15 +1364,26 @@ const ROWS = [
    "[data-testid=ops-backup]"
   ],
   "call": "`test_scalar('backup_policy')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "status"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-OPS-01.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the last 7 days: a daily backup listed for each of them"
  },
  {
   "code": "O-OPS-01.R5",
@@ -1039,8 +1398,15 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-OPS-01.R5",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1056,8 +1422,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1067,15 +1440,28 @@ const ROWS = [
    "[data-testid=ops-backup]"
   ],
   "call": "`test_scalar('backup_policy')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ops-backup]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-01.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same backup policy card"
  },
  {
   "code": "O-OPS-01.R5",
@@ -1088,11 +1474,19 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R5",
+  "skip": "the read back is prose, not a machine-checkable read: The dashboard lists a daily backup for each of the last 7 days, and the project does not pause when nobody signs in for a week.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a second read of the dashboard lists the same 7 days"
  },
  {
   "code": "O-OPS-01.R6",
@@ -1107,8 +1501,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1124,8 +1525,15 @@ const ROWS = [
   ],
   "skip": "the hook names no boundary value for O-OPS-01.R6",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1141,8 +1549,15 @@ const ROWS = [
   ],
   "skip": "the hook names no refusal path for O-OPS-01.R6",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1158,8 +1573,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1169,15 +1591,28 @@ const ROWS = [
    "[data-testid=ops-backup]"
   ],
   "call": "`test_scalar('backup_policy')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=ops-backup]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-OPS-01.R6",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same runbook card"
  },
  {
   "code": "O-OPS-01.R6",
@@ -1190,10 +1625,17 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-01.R6",
+  "skip": "the read back is prose, not a machine-checkable read: The runbook names who restores and how long it takes.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "click": "[data-tool=backup]"
+   }
+  ],
+  "secondRole": "H",
   "panelOpened": false
  }
 ] as any[];

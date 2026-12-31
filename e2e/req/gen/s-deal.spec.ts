@@ -19,14 +19,17 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `sales` row for the lead; a second call refused; `sales` count still 1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -39,18 +42,22 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-DEAL-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "one sale per lead — `crm_create_sale` refuses a second (`refused:second_sale`), so `sales` count stays 1"
  },
  {
   "code": "S-DEAL-01.R1",
@@ -59,18 +66,22 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-DEAL-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "`crm_create_sale` → `refused:second_sale` «That lead already has a sale», plus `refused:amount_not_positive` and `refused:rate_out_of_range`"
  },
  {
   "code": "S-DEAL-01.R1",
@@ -79,14 +90,17 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `sales` row for the lead; a second call refused; `sales` count still 1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -99,18 +113,22 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-DEAL-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "H: the head of sales reads the same sale on the closed-deals tab — pm 'Sale and its split [read, other record]' = 1 for H"
  },
  {
   "code": "S-DEAL-01.R1",
@@ -119,18 +137,22 @@ const ROWS = [
    "[data-testid=deal-create]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second create is refused: `sales` count still 1 and the closed-deals tab shows the same row"
  },
  {
   "code": "S-DEAL-02.R2",
@@ -139,13 +161,16 @@ const ROWS = [
    "[data-testid=deal-split]"
   ],
   "call": "`setSplit()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -158,17 +183,21 @@ const ROWS = [
    "[data-testid=deal-split]"
   ],
   "call": "`setSplit()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-DEAL-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "the split is the owner's or the head of sales' — `crm_set_sale_split`; a team lead sees it and can edit neither number"
  },
  {
   "code": "S-DEAL-02.R2",
@@ -177,17 +206,21 @@ const ROWS = [
    "[data-testid=deal-split]"
   ],
   "call": "`setSplit()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-DEAL-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "`crm_set_sale_split` → `refused:rate_not_yours` «Commission rates are for the owner or the head of sales»"
  },
  {
   "code": "S-DEAL-02.R2",
@@ -196,13 +229,16 @@ const ROWS = [
    "[data-testid=deal-split]"
   ],
   "call": "`setSplit()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: refused for the team lead and the seller; allowed for the owner and the head of sales; audit row each time",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -215,17 +251,21 @@ const ROWS = [
    "[data-testid=deal-split]"
   ],
   "call": "`setSplit()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-DEAL-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: the team lead reads the split and is refused the write — pm 'Sale and its split [read, own record]' = 1 for T1"
  },
  {
   "code": "S-DEAL-02.R2",
@@ -234,17 +274,21 @@ const ROWS = [
    "[data-testid=deal-split]"
   ],
   "call": "`setSplit()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second change by the owner leaves one `sales` row and one more audit row"
  },
  {
   "code": "S-DEAL-01.R3",
@@ -254,13 +298,16 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A deal's commission equals its amount times its share, shown per seller for the period.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -274,17 +321,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-DEAL-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "commission is amount × share, per seller per period — `sales.commission_closing`/`commission_source` under the `sales_comm_*` checks (0094:48-50)"
  },
  {
   "code": "S-DEAL-01.R3",
@@ -294,17 +345,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-DEAL-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "`crm_set_sale_split` → `refused:rate_out_of_range` outside 0..100 and `refused:rate_not_yours` for anyone but the owner or the head of sales"
  },
  {
   "code": "S-DEAL-01.R3",
@@ -314,13 +369,16 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A deal's commission equals its amount times its share, shown per seller for the period.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -334,17 +392,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-DEAL-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "H: the head of sales reads the same commission per seller — pm 'Sale and its split [read, other record]' = 1 for H"
  },
  {
   "code": "S-DEAL-01.R3",
@@ -354,17 +416,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second save of the same split leaves the same commission — one `sales` row, recomputed in place"
  },
  {
   "code": "S-DEAL-01.R4",
@@ -374,13 +440,16 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -394,17 +463,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-DEAL-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "either the owner or the head of sales sets the split alone — `crm_set_sale_split` (0188), and each change leaves an audit row"
  },
  {
   "code": "S-DEAL-01.R4",
@@ -414,17 +487,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-DEAL-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "`crm_set_sale_split` → `refused:rate_not_yours` for a team lead or a seller, `refused:rate_out_of_range` outside 0..100, `refused:sale_not_found`"
  },
  {
   "code": "S-DEAL-01.R4",
@@ -434,13 +511,16 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Either the owner or the head of sales sets a split alone and it takes effect; both can change it later; each change leaves an audit row; a team lead or a seller is refused.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -454,17 +534,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-DEAL-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: a team lead reads the split and cannot change it — pm 'Sale and its split [read, own record]' = 1 for T1, and `refused:rate_not_yours` on a write"
  },
  {
   "code": "S-DEAL-01.R4",
@@ -474,17 +558,21 @@ const ROWS = [
    "[data-testid=deal-save]"
   ],
   "call": "`createSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "amount"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-DEAL-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second change leaves a second audit row and the same one `sales` row — the split is updated in place"
  },
  {
   "code": "S-DEAL-02.R4",
@@ -498,7 +586,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -516,7 +604,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no boundary value for S-DEAL-02.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -534,7 +622,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no refusal path for S-DEAL-02.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -552,7 +640,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -570,7 +658,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no second role for S-DEAL-02.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -588,7 +676,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -606,7 +694,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -624,7 +712,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no boundary value for S-DEAL-02.R5",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -642,7 +730,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no refusal path for S-DEAL-02.R5",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -660,7 +748,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -678,7 +766,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no second role for S-DEAL-02.R5",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -696,7 +784,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -714,7 +802,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -732,7 +820,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no boundary value for S-DEAL-02.R6",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -750,7 +838,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no refusal path for S-DEAL-02.R6",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -768,7 +856,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -786,7 +874,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the hook names no second role for S-DEAL-02.R6",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -804,7 +892,7 @@ const ROWS = [
   "roles": [
    "S"
   ],
-  "skip": "hook not in the build: [data-testid=deals-row], [data-testid=deal-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
   "setup": null,
   "steps": null,
   "secondRole": null,

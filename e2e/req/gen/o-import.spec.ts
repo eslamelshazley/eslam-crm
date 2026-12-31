@@ -32,7 +32,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -47,16 +47,17 @@ const ROWS = [
   "call": "`drawImport()` upload",
   "rb": {
    "table": "lists",
-   "column": "name_ar"
+   "column": "price"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a list with no price: price stays null and the list still saves with its name, vendor and kind"
  },
  {
   "code": "O-IMPORT-01.R1",
@@ -78,7 +79,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-01.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -101,7 +102,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -115,17 +116,20 @@ const ROWS = [
   ],
   "call": "`drawImport()` upload",
   "rb": {
-   "table": "lists",
-   "column": "name_ar"
+   "dom": {
+    "selector": "[data-testid=imp-name]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-01.R1",
@@ -138,17 +142,18 @@ const ROWS = [
   ],
   "call": "`drawImport()` upload",
   "rb": {
-   "table": "lists",
-   "column": "name_ar"
+   "table": "lead_labels",
+   "column": "label_id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "attaching the same label twice to one lead leaves one lead_labels row"
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -174,7 +179,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -191,7 +196,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -201,8 +206,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a label created inside the form is ticked and applied to this import"
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -212,13 +218,15 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": {
-   "table": "labels",
-   "column": "name"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -228,8 +236,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a label with no name is refused: «اكتب اسم الليبل» (crm-intake.js:1007)"
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -255,7 +264,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -266,13 +275,15 @@ const ROWS = [
   ],
   "call": "`createLabel()` inside the form",
   "rb": {
-   "table": "labels",
-   "column": "name"
+   "dom": {
+    "selector": "#ci-lbl-add",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -282,8 +293,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-01.R2",
@@ -299,7 +311,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -309,8 +321,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "creating the same label twice leaves one labels row"
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -327,7 +340,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -338,15 +351,19 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`readWorkbook()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a three-column sheet: name, phone and project mapped, every other column Ignore"
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -363,7 +380,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-02.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -381,7 +398,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -392,15 +409,21 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`readWorkbook()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=imp-file]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-02.R1",
@@ -414,11 +437,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R1",
+  "skip": "the read back is prose, not a machine-checkable read: sheets offered; every column mapped to a field or Ignore; the imported row count",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the same file twice offers the same sheets and maps the same columns"
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -434,7 +458,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -444,15 +468,19 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "no phone column mapped: the boundary the refusal turns on"
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -461,15 +489,22 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "text",
+    "value": "ظبط عمود الموبايل الأول"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "an import with no phone column mapped is refused and nothing is written"
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -485,7 +520,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -495,15 +530,21 @@ const ROWS = [
    "[data-testid=imp-map]"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=imp-map]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-02.R2",
@@ -516,11 +557,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R2",
+  "skip": "the read back is prose, not a machine-checkable read: refused; `leads` count unchanged",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the refused import retried leaves the leads count unchanged"
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -540,7 +582,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -550,15 +592,19 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "01012345678, 00201012345678 and +201012345678 import as one lead in +20 form; +447700900123 keeps its own country code"
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -567,15 +613,19 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "12345 fails the check and is refused and counted as a bad number, not imported"
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -595,7 +645,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -605,15 +655,21 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=imp-file]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-02.R3",
@@ -622,15 +678,19 @@ const ROWS = [
    "[data-testid=imp-file]"
   ],
   "call": "`normalizePhone()` per row",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the three written forms of one number leave one lead, not three"
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -656,7 +716,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -668,12 +728,12 @@ const ROWS = [
   "call": "`importRows()` from pasted lines",
   "rb": {
    "table": "leads",
-   "column": "list_id"
+   "column": "id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -683,8 +743,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "one pasted line with comma-separated fields becomes one lead with its mapped fields"
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -710,7 +771,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -737,7 +798,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -748,13 +809,15 @@ const ROWS = [
   ],
   "call": "`importRows()` from pasted lines",
   "rb": {
-   "table": "leads",
-   "column": "list_id"
+   "dom": {
+    "selector": "#ci-imp-text",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -764,8 +827,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-03.R1",
@@ -776,12 +840,12 @@ const ROWS = [
   "call": "`importRows()` from pasted lines",
   "rb": {
    "table": "leads",
-   "column": "list_id"
+   "column": "phone_e164"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -791,8 +855,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "pasting the same line twice leaves one lead for that phone"
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -818,7 +883,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -835,7 +900,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-03.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -845,8 +910,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a phone already in the database, written in another form, still matches after normalisation"
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -856,13 +922,13 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": {
-   "table": "leads",
+   "table": "suppression",
    "column": "phone_e164"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-03.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -872,8 +938,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a phone on the suppression list is skipped and not imported"
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -899,7 +966,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -910,13 +977,15 @@ const ROWS = [
   ],
   "call": "`importRows()`",
   "rb": {
-   "table": "leads",
-   "column": "phone_e164"
+   "dom": {
+    "selector": "#ci-imp-text",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-03.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -926,8 +995,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-03.R2",
@@ -943,7 +1013,7 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -953,8 +1023,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "importing the same file twice adds no second lead for any phone"
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -970,7 +1041,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -980,15 +1051,19 @@ const ROWS = [
    "#ci-imp-out"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a file whose rows are all good reports added = rows read with the other four at zero"
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -997,15 +1072,19 @@ const ROWS = [
    "#ci-imp-out"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-IMPORT-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a row that is both a duplicate and a bad number is counted once, as duplicate, and writes no lead"
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -1021,7 +1100,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1031,15 +1110,21 @@ const ROWS = [
    "#ci-imp-out"
   ],
   "call": "`importRows()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#ci-imp-out",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "only the owner imports: the head of sales' rail has no import screen"
  },
  {
   "code": "O-IMPORT-03.R5",
@@ -1052,11 +1137,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-03.R5",
+  "skip": "the read back is prose, not a machine-checkable read: the five categories sum exactly to the rows read, with no overlap; a duplicate that is also a bad number counted once, as duplicate",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "importing the same file twice reports the same five counts, every row now a duplicate"
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -1078,7 +1164,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -1090,15 +1176,19 @@ const ROWS = [
    "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a lead created with a seller and one label: owner_id is the chosen seller and logged_by the owner"
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -1116,7 +1206,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-04.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -1139,7 +1229,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -1151,15 +1241,21 @@ const ROWS = [
    "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#ci-ac-go",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "only the owner imports: a seller's rail has no import screen"
  },
  {
   "code": "O-IMPORT-04.R1",
@@ -1170,15 +1266,19 @@ const ROWS = [
    "[data-implbl]"
   ],
   "call": "`addClient()` as the owner",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "saving the same lead twice leaves one leads row"
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -1206,7 +1306,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1225,7 +1325,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1235,8 +1335,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a list with no sale yet: cost per sale has no divisor, the boundary the report has to hold"
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -1264,7 +1365,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1293,7 +1394,7 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1305,14 +1406,16 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": {
-   "table": "lists",
-   "column": "price"
+   "dom": {
+    "selector": "[data-testid=intake-perf-table]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1322,8 +1425,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same report"
  },
  {
   "code": "O-IMPORT-05.R1",
@@ -1334,14 +1438,14 @@ const ROWS = [
   ],
   "call": "`test_scalar('list_report',{list})`",
   "rb": {
-   "table": "lists",
-   "column": "price"
+   "table": "sales",
+   "column": "source_seller_id"
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1351,8 +1455,9 @@ const ROWS = [
     "click": "[data-tool=intake]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a sale of a lead that changed sellers counts once, to its source"
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1376,7 +1481,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1387,16 +1492,20 @@ const ROWS = [
    "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-IMPORT-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "two lists of the same size: the one with more answers ranks higher, on answers and not on rows imported"
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1414,7 +1523,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-IMPORT-05.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1439,7 +1548,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1450,16 +1559,22 @@ const ROWS = [
    "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=intake-perf]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-IMPORT-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same rates"
  },
  {
   "code": "O-IMPORT-05.R2",
@@ -1469,16 +1584,20 @@ const ROWS = [
    "[data-testid=intake-perf-table]"
   ],
   "call": "`test_scalar('list_rates',{list})`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-IMPORT-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the rates do not move on a second read of the same range"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

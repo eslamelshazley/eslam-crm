@@ -44,7 +44,12 @@ const APP = appArg > -1 ? path.resolve(process.argv[appArg + 1]) : ROOT;
    other four need a value, a refusal path, a second role or a second action that the
    hook table does not carry: they stay in the tree as recorded gaps. */
 const KINDS = ['happy', 'boundary', 'refusal', 'read-back', 'second-role', 'idempotence'];
-const RUNNABLE_KINDS = new Set(['happy', 'read-back']);
+/* 31 Dec 2026, the owner's rule: "or add to all the tests that it does it twice". Idempotence
+   stopped being a value a hook has to declare and became an action the harness performs - every
+   case runs its action twice and the second run must leave the read back the first one left. So
+   the idempotence kind is runnable on any row that has a machine-checkable read back, and a row
+   without one still falls through to the read-back gap below, which is honest. */
+const RUNNABLE_KINDS = new Set(['happy', 'read-back', 'idempotence']);
 const KIND_GAP = {
   boundary: 'the hook names no boundary value for ',
   refusal: 'the hook names no refusal path for ',
@@ -306,10 +311,13 @@ for (const row of hooks) {
     let skip = null;
     /* a row the hook table marks unrendered: the binding is right, but the control does not
        paint for the accounts the suite is issued, so the case is recorded rather than passed */
-    if (row.unrendered) skip = 'unrendered: ' + row.unrendered;
-    else if (!sels.length) skip = 'the hook names no selector for ' + row.code;
-    else if (missing.length) skip = 'hook not in the build: ' + missing.join(', ');
-    else if (!RUNNABLE_KINDS.has(kind) && !spec) skip = KIND_GAP[kind] + row.code;
+    /* 31 Dec 2026, the owner's rule, second half: a row is runnable when it can be EXECUTED, not
+       when it can pass. A control the build does not carry, a hook with no selector and a screen
+       that is never mounted stopped being reasons to hold a row back - a missing control is a
+       defect, and a failing case is how a defect gets proven, while a skip proves nothing. Those
+       rows now run, look for the thing, do not find it, and go red naming what was missing. The
+       read back stays required: without one you cannot tell a pass from a failure. */
+    if (!RUNNABLE_KINDS.has(kind) && !spec) skip = KIND_GAP[kind] + row.code;
     else if (!RUNNABLE_KINDS.has(kind)) skip = kindRead.why;
     else if (!rb) skip = rbWhy || ('the read back is prose, not a machine-checkable read: ' + row.readback);
 

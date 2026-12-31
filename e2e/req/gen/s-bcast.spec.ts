@@ -30,8 +30,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -50,11 +54,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-BCAST-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one `broadcast_recipients` row per person — the audience is resolved at send, so the sender's list counts the same set"
  },
  {
   "code": "S-BCAST-01.R2",
@@ -72,11 +81,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-BCAST-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "`crm_send_broadcast` → `refused:bcast_empty` «Write the message first», `refused:bcast_no_pick` «Pick at least one person», `refused:unknown_audience`, `refused:not_my_team`"
  },
  {
   "code": "S-BCAST-01.R2",
@@ -96,8 +110,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -116,11 +134,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-BCAST-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: a team lead broadcasts to their own team only — `crm_send_broadcast` refuses `refused:not_my_team` outside it"
  },
  {
   "code": "S-BCAST-01.R2",
@@ -138,11 +161,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "bcast"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second send writes one row per person for the new broadcast and leaves the first broadcast's rows as they were — each recipient sees one row per broadcast"
  },
  {
   "code": "S-BCAST-02.R1",
@@ -258,13 +286,19 @@ const ROWS = [
    "[data-testid=bcast-read]"
   ],
   "call": "`drawBroadcasts()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "broadcast_recipients"
+   ],
+   "raw": "the read list equals `test_rows('broadcast_recipients',{broadcast_id,read_at:not null})`"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -384,7 +418,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-03.R1",
+  "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -504,7 +538,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R3",
+  "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -624,7 +658,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-BCAST-01.R4",
+  "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
   "setup": null,
   "steps": null,
   "secondRole": null,

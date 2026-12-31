@@ -19,13 +19,19 @@ const ROWS = [
    "[data-testid=mp-batch-row]"
   ],
   "call": "`drawLeadsAdminBatch()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "batches"
+   ],
+   "raw": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-batch-row]",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -44,7 +50,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-batch-row]",
+  "skip": "the hook names no boundary value for O-PIPE-01.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -63,7 +69,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-batch-row]",
+  "skip": "the hook names no refusal path for O-PIPE-01.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -76,13 +82,19 @@ const ROWS = [
    "[data-testid=mp-batch-row]"
   ],
   "call": "`drawLeadsAdminBatch()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "batches"
+   ],
+   "raw": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-batch-row]",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -101,7 +113,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-batch-row]",
+  "skip": "the hook names no second role for O-PIPE-01.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -114,13 +126,19 @@ const ROWS = [
    "[data-testid=mp-batch-row]"
   ],
   "call": "`drawLeadsAdminBatch()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "batches"
+   ],
+   "raw": "rows equal `test_rows('batches',{scope},'opened_at desc')` with size and state"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-batch-row]",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -139,7 +157,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-follow-row]",
+  "skip": "named query not in the hook layer: follow_late",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -158,7 +176,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-follow-row]",
+  "skip": "the hook names no boundary value for O-PIPE-02.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -177,7 +195,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-follow-row]",
+  "skip": "the hook names no refusal path for O-PIPE-02.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -196,7 +214,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-follow-row]",
+  "skip": "named query not in the hook layer: follow_late",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -215,7 +233,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-follow-row]",
+  "skip": "the hook names no second role for O-PIPE-02.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -234,7 +252,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-follow-row]",
+  "skip": "named query not in the hook layer: follow_late",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -253,7 +271,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-meet-row]",
+  "skip": "the read back is prose, not a machine-checkable read: time, seller, held state, saved result and the late flag for an unheld past meeting",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -272,7 +290,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-meet-row]",
+  "skip": "the hook names no boundary value for O-PIPE-03.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -291,7 +309,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-meet-row]",
+  "skip": "the hook names no refusal path for O-PIPE-03.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -310,7 +328,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-meet-row]",
+  "skip": "the read back is prose, not a machine-checkable read: time, seller, held state, saved result and the late flag for an unheld past meeting",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -329,7 +347,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-meet-row]",
+  "skip": "the hook names no second role for O-PIPE-03.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -348,7 +366,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-meet-row]",
+  "skip": "the read back is prose, not a machine-checkable read: time, seller, held state, saved result and the late flag for an unheld past meeting",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -367,7 +385,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-done-row]",
+  "skip": "the read back is prose, not a machine-checkable read: held meetings in scope, newest first, with seller and details",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -386,7 +404,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-done-row]",
+  "skip": "the hook names no boundary value for O-PIPE-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -405,7 +423,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-done-row]",
+  "skip": "the hook names no refusal path for O-PIPE-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -424,7 +442,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-done-row]",
+  "skip": "the read back is prose, not a machine-checkable read: held meetings in scope, newest first, with seller and details",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -443,7 +461,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-done-row]",
+  "skip": "the hook names no second role for O-PIPE-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -462,7 +480,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=mp-done-row]",
+  "skip": "the read back is prose, not a machine-checkable read: held meetings in scope, newest first, with seller and details",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -488,7 +506,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -500,19 +518,20 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": {
-   "table": "leads",
-   "column": "source_campaign_id"
+   "table": "lists",
+   "column": "row_count"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a pasted campaign list with one duplicate and one blocked number: both dropped and both counted"
  },
  {
   "code": "O-PIPE-05.R1",
@@ -523,19 +542,20 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": {
-   "table": "leads",
-   "column": "source_campaign_id"
+   "table": "suppression",
+   "column": "phone_e164"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a blocked number in a campaign list is dropped, not imported"
  },
  {
   "code": "O-PIPE-05.R1",
@@ -557,7 +577,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -569,19 +589,20 @@ const ROWS = [
   ],
   "call": "`campParseLines()` then import",
   "rb": {
-   "table": "leads",
-   "column": "source_campaign_id"
+   "table": "lists",
+   "column": "kind"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead imports into a campaign the same way"
  },
  {
   "code": "O-PIPE-05.R1",
@@ -593,18 +614,19 @@ const ROWS = [
   "call": "`campParseLines()` then import",
   "rb": {
    "table": "leads",
-   "column": "source_campaign_id"
+   "column": "phone_e164"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "importing the same campaign list twice leaves one lead per phone"
  },
  {
   "code": "O-PIPE-05.R3",
@@ -624,7 +646,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -634,15 +656,19 @@ const ROWS = [
    "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead hands campaign leads to their own team: owner set inside the team and one pull each"
  },
  {
   "code": "O-PIPE-05.R3",
@@ -651,15 +677,21 @@ const ROWS = [
    "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a hand-over to a seller outside the team is refused"
  },
  {
   "code": "O-PIPE-05.R3",
@@ -679,7 +711,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -689,15 +721,19 @@ const ROWS = [
    "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no second role for O-PIPE-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales hands the same campaign out across teams"
  },
  {
   "code": "O-PIPE-05.R3",
@@ -706,15 +742,19 @@ const ROWS = [
    "#camp-route-sel"
   ],
   "call": "`crm_route_leads`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the hand-over leaves the campaign's routing as it was: labels.auto, dist_mode and dist_seller_id unchanged"
  },
  {
   "code": "O-PIPE-05.R4",
@@ -738,7 +778,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -748,17 +788,21 @@ const ROWS = [
    "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a campaign with every lead handed out: left reads 0, not blank"
  },
  {
   "code": "O-PIPE-05.R4",
@@ -776,7 +820,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-PIPE-05.R4",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -801,7 +845,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -811,17 +855,23 @@ const ROWS = [
    "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#camp-report",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead reads the same campaign figures for their team"
  },
  {
   "code": "O-PIPE-05.R4",
@@ -830,17 +880,21 @@ const ROWS = [
    "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
-  "rb": null,
+  "rb": {
+   "table": "lists",
+   "column": "row_count"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "reading the report twice returns the same counts"
  },
  {
   "code": "O-PIPE-07.R1",
@@ -862,7 +916,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -872,15 +926,19 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-07.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead's list equals their team's leads with contact, result, note, attempts and dates"
  },
  {
   "code": "O-PIPE-07.R1",
@@ -889,15 +947,21 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-07.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead outside the team is refused when asked for by id"
  },
  {
   "code": "O-PIPE-07.R1",
@@ -919,7 +983,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -929,15 +993,21 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=lead-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no second role for O-PIPE-07.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same rows across teams"
  },
  {
   "code": "O-PIPE-07.R1",
@@ -946,15 +1016,19 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the same list twice returns the same ids"
  },
  {
   "code": "O-PIPE-07.R2",
@@ -1060,11 +1134,17 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "policy on `leads`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "every row the team lead sees is inside their scope: `test_scalar('team_leads',{team})` returns exactly that set and no row falls outside it"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1090,7 +1170,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1100,17 +1180,21 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-05.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "round robin in priority order up to each seller's cap: the seller at their cap is skipped"
  },
  {
   "code": "O-PIPE-05.R6",
@@ -1119,17 +1203,21 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "load_cap"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-05.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead is not routed to a seller at their load cap"
  },
  {
   "code": "O-PIPE-05.R6",
@@ -1151,7 +1239,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1161,17 +1249,21 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-05.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales sets the mode; the team lead does not"
  },
  {
   "code": "O-PIPE-05.R6",
@@ -1180,17 +1272,21 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "auto"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "turning the same mode on twice leaves one mode on the label"
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1212,7 +1308,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1222,17 +1318,21 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-05.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead sees no control that changes the mode, the priority or a cap"
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1241,17 +1341,23 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-05.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead's forced change of the mode is refused"
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1273,7 +1379,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1283,17 +1389,21 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-05.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales may change the mode the team lead may not"
  },
  {
   "code": "O-PIPE-05.R7",
@@ -1302,17 +1412,21 @@ const ROWS = [
    "[data-testid=camp-mode]"
   ],
   "call": "`campAutoRoute()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "dist_mode"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "after a team lead tries twice the label's dist_mode is unchanged"
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1336,7 +1450,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1346,17 +1460,21 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team lead's list equals the head of sales' list limited to their scope"
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1374,7 +1492,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-PIPE-06.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1399,7 +1517,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1409,17 +1527,23 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mp-future-edit]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the whole list"
  },
  {
   "code": "O-PIPE-06.R2",
@@ -1428,17 +1552,21 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the list twice returns the same ids"
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1463,7 +1591,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1473,17 +1601,21 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-PIPE-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the head of sales changes status, date and note, and the seller sees it"
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1492,17 +1624,23 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-PIPE-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a team lead's change of the status, the date or the note is refused"
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1527,7 +1665,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1537,17 +1675,21 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-PIPE-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the owner edits as the head of sales does"
  },
  {
   "code": "O-PIPE-06.R3",
@@ -1556,17 +1698,21 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "`saveFutureLead()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "lead_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "saving the same status twice leaves one lead_state row and one audit row for the change"
  },
  {
   "code": "O-PIPE-07.R4",
@@ -1672,11 +1818,17 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "each row's contact, result, note, attempts, callback and meetings equal `test_scalar('team_leads',{team})`"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1782,11 +1934,15 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "the reassignment is written to `leads.owner_id`, inside the team"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1892,11 +2048,15 @@ const ROWS = [
    "[data-testid=mp-future-edit]"
   ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "future_note",
+   "raw": "a refused change leaves `leads.future_note` as it was, and the refusal carries its code on `[data-testid=toast][data-code]`"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,

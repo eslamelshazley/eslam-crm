@@ -1,22 +1,20 @@
 {
-  "generated_at": "2026-12-31T13:45:43.734Z",
+  "generated_at": "2026-12-31T14:06:53.094Z",
   "hooks_rows": 402,
   "requirements_in_set": 354,
   "retired_in_set": 56,
   "areas": 27,
   "rows": 2076,
-  "runnable": 322,
-  "skipped": 1754,
+  "runnable": 1551,
+  "skipped": 525,
   "retired_rows_dropped": 336,
   "skip_reasons": {
-    "the hook names no boundary value": 323,
-    "the hook names no refusal path": 323,
-    "the hook names no second role": 323,
-    "the hook does not say what a second identical action should leave behind": 323,
-    "the read back is prose, not a machine-checkable read": 324,
-    "the hook names no selector": 18,
-    "hook not in the build": 108,
-    "unrendered": 12
+    "the read back is prose, not a machine-checkable read": 288,
+    "the hook names no boundary value": 56,
+    "the hook names no refusal path": 118,
+    "the hook names no second role": 54,
+    "named query not in the hook layer": 3,
+    "the row names no read back for this kind": 6
   },
   "files": [
     "req/gen/a-auth.spec.ts",

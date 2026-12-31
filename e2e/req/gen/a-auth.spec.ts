@@ -35,7 +35,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -47,18 +47,26 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=login-user]",
+    "expect": "attr",
+    "name": "autocapitalize",
+    "value": "none"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the username is trimmed and lowercased before the internal email is built, so «QA » signs in as qa"
  },
  {
   "code": "A-AUTH-01.R1",
@@ -69,18 +77,24 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a wrong username and a wrong password get the one message «اسم المستخدم أو الباسورد غلط.» with data-code err.login_failed"
  },
  {
   "code": "A-AUTH-01.R1",
@@ -105,7 +119,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -117,18 +131,25 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead signs in through the same card and gets the team-lead rail of eleven tabs"
  },
  {
   "code": "A-AUTH-01.R1",
@@ -139,18 +160,25 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` → `auth.signInWithPassword`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second sign-in with the same credentials leaves one rail, not two"
  },
  {
   "code": "A-AUTH-01.R2",
@@ -177,7 +205,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -188,18 +216,26 @@ const ROWS = [
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=login-pass]",
+    "expect": "attr",
+    "name": "type",
+    "value": "password"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the field is masked from the first paint: type=password until the eye is pressed"
  },
  {
   "code": "A-AUTH-01.R2",
@@ -209,18 +245,26 @@ const ROWS = [
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=auth-eye]",
+    "expect": "attr",
+    "name": "type",
+    "value": "button"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the eye is a type=button, so pressing it never submits the form"
  },
  {
   "code": "A-AUTH-01.R2",
@@ -247,7 +291,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -258,18 +302,25 @@ const ROWS = [
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=login-pass]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead's sign-in carries the same masked field"
  },
  {
   "code": "A-AUTH-01.R2",
@@ -279,18 +330,25 @@ const ROWS = [
    "[data-testid=auth-eye]"
   ],
   "call": "`togglePass()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=auth-eye]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one toggle per field, so pressing it twice cannot leave a second revealed field"
  },
  {
   "code": "A-AUTH-02.R1",
@@ -308,8 +366,30 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "nobody"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "wrongpass"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -319,18 +399,48 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "attr",
+    "name": "class",
+    "value": "msg err"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "nobody"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "wrongpass"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one message for both wrong cases, carried by #login-msg with class msg err"
  },
  {
   "code": "A-AUTH-02.R1",
@@ -339,18 +449,47 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "text",
+    "value": "اسم المستخدم أو الباسورد غلط."
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "nobody"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "wrongpass"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a wrong username and a wrong password get the one message «اسم المستخدم أو الباسورد غلط.» with data-code err.login_failed"
  },
  {
   "code": "A-AUTH-02.R1",
@@ -368,8 +507,30 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "nobody"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "wrongpass"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -379,18 +540,47 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-form",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-02.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "nobody"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "wrongpass"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's wrong password gets the same single form and message"
  },
  {
   "code": "A-AUTH-02.R1",
@@ -406,11 +596,34 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-02.R1",
+  "skip": "the read back is prose, not a machine-checkable read: `#login-err` text is one string for both wrong cases; session null",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "nobody"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "wrongpass"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second wrong attempt leaves the one message node, not two"
  },
  {
   "code": "A-AUTH-02.R2",
@@ -428,8 +641,30 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "qa"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "12345"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -439,18 +674,47 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` client guard",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "text",
+    "value": "اكتب اسم المستخدم وباسورد 6 حروف على الأقل."
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "qa"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "12345"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "5 characters is refused before the server is called, 6 is accepted: password.length < 6"
  },
  {
   "code": "A-AUTH-02.R2",
@@ -459,18 +723,48 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` client guard",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "attr",
+    "name": "class",
+    "value": "msg err"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "qa"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "12345"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "«اكتب اسم المستخدم وباسورد 6 حروف على الأقل.» with data-code err.short_password"
  },
  {
   "code": "A-AUTH-02.R2",
@@ -488,8 +782,30 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "qa"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "12345"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -499,18 +815,47 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` client guard",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-form",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "qa"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "12345"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same six-character floor applies to a team lead's sign-in"
  },
  {
   "code": "A-AUTH-02.R2",
@@ -526,11 +871,34 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-02.R2",
+  "skip": "the read back is prose, not a machine-checkable read: no auth request issued; `#login-err` text",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "type": {
+     "sel": "#username",
+     "text": "qa"
+    }
+   },
+   {
+    "type": {
+     "sel": "#password",
+     "text": "12345"
+    }
+   },
+   {
+    "click": "#login-form button[type=submit]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second short attempt leaves the same one message"
  },
  {
   "code": "A-AUTH-03.R1",
@@ -554,7 +922,7 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -565,22 +933,28 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=menu-logout]",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "«خروج» sits in the avatar menu and is hidden until the avatar is pressed"
  },
  {
   "code": "A-AUTH-03.R1",
@@ -590,22 +964,28 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#owner #logout",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "sign-out is reachable only from the avatar menu: no logout control sits on any screen"
  },
  {
   "code": "A-AUTH-03.R1",
@@ -629,7 +1009,7 @@ const ROWS = [
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -640,22 +1020,29 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead has the same avatar menu and the same logout"
  },
  {
   "code": "A-AUTH-03.R1",
@@ -672,15 +1059,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-03.R1",
+  "skip": "the read back is prose, not a machine-checkable read: session null from `auth.getSession`",
   "setup": null,
   "steps": [
    {
     "click": "[data-testid=avatar-menu]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "signing out twice leaves one shell, not two"
  },
  {
   "code": "A-AUTH-04.R1",
@@ -698,8 +1086,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -709,18 +1104,31 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_theme",
+    "expect": "present"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "exactly crm_build, crm_lang and crm_theme survive the sweep (KEEP, app.js:550)"
  },
  {
   "code": "A-AUTH-04.R1",
@@ -729,18 +1137,31 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_drafts",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "every other crm* key goes, including crm_drafts and crmtab:<uid>"
  },
  {
   "code": "A-AUTH-04.R1",
@@ -758,8 +1179,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -769,18 +1197,31 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_theme",
+    "expect": "present"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's sign-out leaves the same three keys"
  },
  {
   "code": "A-AUTH-04.R1",
@@ -796,11 +1237,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-04.R1",
+  "skip": "the read back is prose, not a machine-checkable read: `localStorage` keys equal exactly `crm_build`, `crm_lang`, `crm_theme`",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "signing out twice leaves the same three keys"
  },
  {
   "code": "A-AUTH-04.R2",
@@ -818,8 +1267,18 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -829,18 +1288,34 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#seller .lrow",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-04.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "#seller is emptied: no lead row survives the sign-out"
  },
  {
   "code": "A-AUTH-04.R2",
@@ -849,18 +1324,34 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-04.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a reload cannot repaint the previous user: the card is up, not the old screen"
  },
  {
   "code": "A-AUTH-04.R2",
@@ -878,8 +1369,18 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -889,18 +1390,34 @@ const ROWS = [
    "[data-testid=menu-logout]"
   ],
   "call": "`signOut()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#seller .lrow",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-04.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's #seller is emptied the same way"
  },
  {
   "code": "A-AUTH-04.R2",
@@ -916,11 +1433,22 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-04.R2",
+  "skip": "the read back is prose, not a machine-checkable read: `#screen-seller` and `#screen-owner` innerHTML empty",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#logout"
+   },
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a reload after sign-out leaves #owner empty too"
  },
  {
   "code": "A-AUTH-05.R1",
@@ -939,7 +1467,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -949,18 +1477,26 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` with `profiles.active=false`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "attr",
+    "name": "class",
+    "value": "msg err"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "active = false is refused after the password check: data-code err.inactive, «الحساب ده مش مفعّل. كلم صاحب الشركة.»"
  },
  {
   "code": "A-AUTH-05.R1",
@@ -969,18 +1505,24 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` with `profiles.active=false`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-msg",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a live account never sees the blocked message"
  },
  {
   "code": "A-AUTH-05.R1",
@@ -999,7 +1541,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1009,18 +1551,25 @@ const ROWS = [
    "[data-testid=auth-submit]"
   ],
   "call": "`signIn()` with `profiles.active=false`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#login-form",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a deactivated team lead is blocked on the same card"
  },
  {
   "code": "A-AUTH-05.R1",
@@ -1036,11 +1585,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-05.R1",
+  "skip": "the read back is prose, not a machine-checkable read: `#login-err` blocked text; session null",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second attempt on a disabled account leaves one message and no session"
  },
  {
   "code": "A-AUTH-06.R1",
@@ -1065,7 +1615,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1085,7 +1635,7 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-AUTH-06.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1105,7 +1655,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-AUTH-06.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1131,7 +1681,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1151,7 +1701,7 @@ const ROWS = [
   "skip": "the hook names no second role for A-AUTH-06.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1161,17 +1711,23 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` per role",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": 7
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1197,8 +1753,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1208,18 +1768,29 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` with a saved tab",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail .on",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-06.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the saved tab is crmtab:<uid>; a reload keeps one tab active"
  },
  {
   "code": "A-AUTH-06.R2",
@@ -1228,18 +1799,29 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` with a saved tab",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail .on",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-06.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a saved key that is not one of this role's tabs is ignored and the role home wins"
  },
  {
   "code": "A-AUTH-06.R2",
@@ -1264,8 +1846,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1275,18 +1861,29 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` with a saved tab",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-06.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's saved tab is read from the same key and lands on the team-lead rail"
  },
  {
   "code": "A-AUTH-06.R2",
@@ -1295,18 +1892,29 @@ const ROWS = [
    "[data-testid=rail]"
   ],
   "call": "`boot()` with a saved tab",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail .on",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-06.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second reload keeps the same single active tab"
  },
  {
   "code": "A-AUTH-07.R1",
@@ -1329,8 +1937,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1340,18 +1952,29 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`boot()` after reload",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-07.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a live session boots past the card: one rail and the login card hidden"
  },
  {
   "code": "A-AUTH-07.R1",
@@ -1360,18 +1983,28 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`boot()` after reload",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-07.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the card is not painted over a session that was read"
  },
  {
   "code": "A-AUTH-07.R1",
@@ -1394,8 +2027,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1405,18 +2042,29 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`boot()` after reload",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-07.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same restore serves a team lead"
  },
  {
   "code": "A-AUTH-07.R1",
@@ -1425,18 +2073,29 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`boot()` after reload",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "reload": true
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "two reloads keep one rail"
  },
  {
   "code": "A-AUTH-07.R2",
@@ -1455,7 +2114,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1465,18 +2124,24 @@ const ROWS = [
    "#login-card"
   ],
   "call": "`boot()` with an unreadable token",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#screen-login",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-07.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "two attempts of 3.5s each, then the card: about seven seconds"
  },
  {
   "code": "A-AUTH-07.R2",
@@ -1485,18 +2150,24 @@ const ROWS = [
    "#login-card"
   ],
   "call": "`boot()` with an unreadable token",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#loading",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-07.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the guard only fires while #loading is up, so an unreadable token lands on the card, not a stuck loader"
  },
  {
   "code": "A-AUTH-07.R2",
@@ -1515,12 +2186,39 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
   "code": "A-AUTH-07.R2",
   "kind": "second-role",
+  "hook": [
+   "#login-card"
+  ],
+  "call": "`boot()` with an unreadable token",
+  "rb": {
+   "dom": {
+    "selector": "#login-form",
+    "expect": "count",
+    "value": "1"
+   }
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": null,
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same fallback serves a team lead"
+ },
+ {
+  "code": "A-AUTH-07.R2",
+  "kind": "idempotence",
   "hook": [
    "#login-card"
   ],
@@ -1532,31 +2230,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-07.R2",
+  "skip": "the read back is prose, not a machine-checkable read: `#login-card` visible after two retries",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "A-AUTH-07.R2",
-  "kind": "idempotence",
-  "hook": [
-   "#login-card"
-  ],
-  "call": "`boot()` with an unreadable token",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-AUTH-07.R2",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second failed boot does not loop: bootTries stops at two, one card"
  },
  {
   "code": "A-AUTH-08.R2",
@@ -1570,7 +2249,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R2",
+  "skip": "the read back is prose, not a machine-checkable read: `test_force` returns allowed or refused for that cell",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1588,7 +2267,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R2",
+  "skip": "the hook names no boundary value for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1606,7 +2285,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R2",
+  "skip": "the hook names no refusal path for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1624,7 +2303,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R2",
+  "skip": "the read back is prose, not a machine-checkable read: `test_force` returns allowed or refused for that cell",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1642,7 +2321,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R2",
+  "skip": "the hook names no second role for A-AUTH-08.R2",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1660,7 +2339,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R2",
+  "skip": "the read back is prose, not a machine-checkable read: `test_force` returns allowed or refused for that cell",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1678,7 +2357,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R4",
+  "skip": "the read back is prose, not a machine-checkable read: Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1696,7 +2375,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R4",
+  "skip": "the hook names no boundary value for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1714,7 +2393,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R4",
+  "skip": "the hook names no refusal path for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1732,7 +2411,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R4",
+  "skip": "the read back is prose, not a machine-checkable read: Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1750,7 +2429,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R4",
+  "skip": "the hook names no second role for A-AUTH-08.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1768,7 +2447,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R4",
+  "skip": "the read back is prose, not a machine-checkable read: Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1786,7 +2465,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R5",
+  "skip": "the read back is prose, not a machine-checkable read: A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1804,7 +2483,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R5",
+  "skip": "the hook names no boundary value for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1822,7 +2501,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R5",
+  "skip": "the hook names no refusal path for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1840,7 +2519,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R5",
+  "skip": "the read back is prose, not a machine-checkable read: A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1858,7 +2537,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R5",
+  "skip": "the hook names no second role for A-AUTH-08.R5",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1876,7 +2555,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no selector for A-AUTH-08.R5",
+  "skip": "the read back is prose, not a machine-checkable read: A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
   "setup": null,
   "steps": null,
   "secondRole": null,

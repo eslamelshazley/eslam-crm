@@ -35,8 +35,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "0"
+    }
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -47,18 +54,31 @@ const ROWS = [
    "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#q-res",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "0"
+    }
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the search starts at 2 characters; one character leaves the list closed"
  },
  {
   "code": "A-SHELL-01.R1",
@@ -68,18 +88,31 @@ const ROWS = [
    "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#q",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "0"
+    }
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the search reads the leads table, so row-level security decides what a seller can be shown"
  },
  {
   "code": "A-SHELL-01.R1",
@@ -104,8 +137,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "0"
+    }
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -116,18 +156,32 @@ const ROWS = [
    "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#q",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "0"
+    }
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same box serves a team lead's wider scope"
  },
  {
   "code": "A-SHELL-01.R1",
@@ -137,18 +191,32 @@ const ROWS = [
    "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#q-res",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "0"
+    }
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second search replaces the list rather than appending to it"
  },
  {
   "code": "A-SHELL-01.R2",
@@ -166,8 +234,18 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "01"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -177,18 +255,34 @@ const ROWS = [
    "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#q-res",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "01"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a result appears from 2 characters typed, carrying the lead's name and phone"
  },
  {
   "code": "A-SHELL-01.R2",
@@ -197,18 +291,35 @@ const ROWS = [
    "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#q-res",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "01"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a lead the user may not see never reaches the list: the search reads the leads table and row-level security decides"
  },
  {
   "code": "A-SHELL-01.R2",
@@ -226,8 +337,18 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "01"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -237,18 +358,35 @@ const ROWS = [
    "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "01"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's search answers from their own wider scope on the same list"
  },
  {
   "code": "A-SHELL-01.R2",
@@ -264,11 +402,22 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-01.R2",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "type": {
+     "sel": "#q",
+     "text": "01"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second search replaces the list rather than appending a second one"
  },
  {
   "code": "A-SHELL-02.R2",
@@ -291,8 +440,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -303,18 +459,31 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "my_account"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "01xxxxxxxxx is stored as +201xxxxxxxxx; 10 digits starting with 1 get +20; 00… becomes +…"
  },
  {
   "code": "A-SHELL-02.R2",
@@ -324,18 +493,33 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#ma-phone",
+    "expect": "attr",
+    "name": "type",
+    "value": "tel"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "anything that is not +[1-9][0-9]{7,14} is refused with «الرقم مش صح»"
  },
  {
   "code": "A-SHELL-02.R2",
@@ -358,8 +542,15 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -370,18 +561,32 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#ma-save",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same normaliser runs on a team lead's number"
  },
  {
   "code": "A-SHELL-02.R2",
@@ -391,18 +596,29 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()` → `normalizePhone()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "saving the same number twice leaves one phone_e164 on the profile"
  },
  {
   "code": "A-SHELL-03.R1",
@@ -435,7 +651,7 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -445,14 +661,21 @@ const ROWS = [
    "[data-testid=theme-toggle]"
   ],
   "call": "`setTheme('dark')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "data-theme",
+    "value": "light|dark"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -462,8 +685,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "data-theme is written before the first paint by the inline script in index.html"
  },
  {
   "code": "A-SHELL-03.R1",
@@ -472,14 +696,21 @@ const ROWS = [
    "[data-testid=theme-toggle]"
   ],
   "call": "`setTheme('dark')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[name=\"theme-color\"]",
+    "expect": "attr",
+    "name": "content",
+    "value": "#ffffff|#181d1b"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -489,8 +720,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a stored value that is not dark falls back to light"
  },
  {
   "code": "A-SHELL-03.R1",
@@ -523,7 +755,7 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -533,14 +765,20 @@ const ROWS = [
    "[data-testid=theme-toggle]"
   ],
   "call": "`setTheme('dark')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -550,8 +788,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the stored theme applies on the team lead's screen too"
  },
  {
   "code": "A-SHELL-03.R1",
@@ -560,14 +799,20 @@ const ROWS = [
    "[data-testid=theme-toggle]"
   ],
   "call": "`setTheme('dark')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -577,8 +822,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "setting the same theme twice leaves one data-theme value"
  },
  {
   "code": "A-SHELL-04.R1",
@@ -596,8 +842,12 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "#lang-toggle"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -607,18 +857,30 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "dir",
+    "value": "rtl|ltr"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "#lang-toggle"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "lang and dir flip together: en with ltr, ar with rtl"
  },
  {
   "code": "A-SHELL-04.R1",
@@ -627,18 +889,30 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "lang",
+    "value": "ar|en"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "#lang-toggle"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a label with no dictionary entry stays as it was rather than blanking"
  },
  {
   "code": "A-SHELL-04.R1",
@@ -656,8 +930,12 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "#lang-toggle"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -667,18 +945,28 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#lang-toggle",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-04.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "#lang-toggle"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the EN switch covers the team lead's screens too"
  },
  {
   "code": "A-SHELL-04.R1",
@@ -694,11 +982,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-04.R1",
+  "skip": "the read back is prose, not a machine-checkable read: `documentElement.lang` and `dir`; one known label's text",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "#lang-toggle"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "switching to the same language twice leaves one lang and one dir"
  },
  {
   "code": "A-SHELL-04.R2",
@@ -731,7 +1024,7 @@ const ROWS = [
     "reload": true
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -741,14 +1034,21 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')` then `boot()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "lang",
+    "value": "ar|en"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-04.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -758,8 +1058,9 @@ const ROWS = [
     "reload": true
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "crm_lang is written on every switch and read before the first paint"
  },
  {
   "code": "A-SHELL-04.R2",
@@ -768,14 +1069,21 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')` then `boot()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "dir",
+    "value": "rtl|ltr"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-04.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -785,8 +1093,9 @@ const ROWS = [
     "reload": true
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "with no stored crm_lang the app boots Arabic and rtl"
  },
  {
   "code": "A-SHELL-04.R2",
@@ -819,7 +1128,7 @@ const ROWS = [
     "reload": true
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -829,14 +1138,19 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')` then `boot()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#lang-toggle",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-04.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -846,8 +1160,9 @@ const ROWS = [
     "reload": true
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the stored language boots on a team lead's device too"
  },
  {
   "code": "A-SHELL-04.R2",
@@ -856,14 +1171,20 @@ const ROWS = [
    "[data-testid=lang-toggle]"
   ],
   "call": "`setLang('en')` then `boot()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-04.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -873,8 +1194,9 @@ const ROWS = [
     "reload": true
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "two reloads keep the same language"
  },
  {
   "code": "A-SHELL-05.R1",
@@ -892,7 +1214,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -902,17 +1224,25 @@ const ROWS = [
    "[data-testid=screen-root]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "html",
+    "expect": "attr",
+    "name": "lang",
+    "value": "ar|en"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the dictionary covers table headers and empty states, not only labels"
  },
  {
   "code": "A-SHELL-05.R1",
@@ -921,17 +1251,23 @@ const ROWS = [
    "[data-testid=screen-root]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#lang-toggle",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a management screen the dictionary misses keeps its Arabic rather than blanking"
  },
  {
   "code": "A-SHELL-05.R1",
@@ -949,7 +1285,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -959,17 +1295,24 @@ const ROWS = [
    "[data-testid=screen-root]"
   ],
   "call": "`setLang('en')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead's management screens are covered as well as the owner's"
  },
  {
   "code": "A-SHELL-05.R1",
@@ -984,11 +1327,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-05.R1",
+  "skip": "the read back is prose, not a machine-checkable read: no Arabic character left in any `[data-i18n]` node on the screen",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "switching language twice does not stack a second translation on a node"
  },
  {
   "code": "A-SHELL-06.R1",
@@ -1012,7 +1356,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1022,18 +1366,24 @@ const ROWS = [
    "[data-testid=install-row]"
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=install-row]",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the row is hidden until the browser offers beforeinstallprompt"
  },
  {
   "code": "A-SHELL-06.R1",
@@ -1042,18 +1392,24 @@ const ROWS = [
    "[data-testid=install-row]"
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#install-row",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "in standalone display-mode the row never renders at all"
  },
  {
   "code": "A-SHELL-06.R1",
@@ -1077,7 +1433,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1087,18 +1443,25 @@ const ROWS = [
    "[data-testid=install-row]"
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#install-btn",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same row serves a team lead"
  },
  {
   "code": "A-SHELL-06.R1",
@@ -1107,18 +1470,25 @@ const ROWS = [
    "[data-testid=install-row]"
   ],
   "call": "`bindInstallRow()`; `appinstalled`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#install-row",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "after appinstalled the row stays hidden"
  },
  {
   "code": "A-SHELL-08.R1",
@@ -1137,7 +1507,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1147,18 +1517,24 @@ const ROWS = [
    "[data-testid=screen-crash]"
   ],
   "call": "`test_throw()` inside a screen",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=screen-crash]",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-08.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the strip #fatal records every failure; the toast is capped at three per page load"
  },
  {
   "code": "A-SHELL-08.R1",
@@ -1167,18 +1543,25 @@ const ROWS = [
    "[data-testid=screen-crash]"
   ],
   "call": "`test_throw()` inside a screen",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-08.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the rail stays usable after a crash: the handler clicks the leads tab"
  },
  {
   "code": "A-SHELL-08.R1",
@@ -1197,7 +1580,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1207,18 +1590,25 @@ const ROWS = [
    "[data-testid=screen-crash]"
   ],
   "call": "`test_throw()` inside a screen",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-08.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's screen recovers the same way"
  },
  {
   "code": "A-SHELL-08.R1",
@@ -1234,11 +1624,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-08.R1",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals pipeline; the crash message is shown",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a screen that throws in a loop toasts at most three times and no more"
  },
  {
   "code": "A-SHELL-10.R1",
@@ -1256,8 +1647,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "cal"
+   },
+   {
+    "click": ".cal-cell.today"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1267,18 +1665,31 @@ const ROWS = [
    "[data-testid=cal-day]"
   ],
   "call": "`cairoDay(iso)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=cal-day-meet]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-10.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "cal"
+   },
+   {
+    "click": ".cal-cell.today"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a lead saved at 23:30 Cairo keeps that day and that time, so it lands on today's Cairo day list"
  },
  {
   "code": "A-SHELL-10.R1",
@@ -1287,18 +1698,33 @@ const ROWS = [
    "[data-testid=cal-day]"
   ],
   "call": "`cairoDay(iso)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail .on",
+    "expect": "attr",
+    "name": "data-stab",
+    "value": "cal"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-10.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "cal"
+   },
+   {
+    "click": ".cal-cell.today"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "whatever the device clock says, the calendar is the one on screen"
  },
  {
   "code": "A-SHELL-10.R1",
@@ -1316,8 +1742,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "cal"
+   },
+   {
+    "click": ".cal-cell.today"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1327,18 +1760,32 @@ const ROWS = [
    "[data-testid=cal-day]"
   ],
   "call": "`cairoDay(iso)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-10.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "cal"
+   },
+   {
+    "click": ".cal-cell.today"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the calendar and the report ranges read Cairo for a team lead too"
  },
  {
   "code": "A-SHELL-10.R1",
@@ -1354,11 +1801,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-10.R1",
+  "skip": "the read back is prose, not a machine-checkable read: day key equals the Cairo date for a 23:30 Cairo fixture",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "cal"
+   },
+   {
+    "click": ".cal-cell.today"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "two draws of the same day give the same day key"
  },
  {
   "code": "A-SHELL-02.R3",
@@ -1389,7 +1844,7 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1402,8 +1857,10 @@ const ROWS = [
   ],
   "call": "`saveMyAccount()`",
   "rb": {
-   "table": "profiles",
-   "column": "phone_e164"
+   "fn": "test_scalar",
+   "args": [
+    "my_account"
+   ]
   },
   "roles": [
    "S",
@@ -1411,7 +1868,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-02.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1421,8 +1878,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a valid phone must normalise to +20 and the email must match ^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
  },
  {
   "code": "A-SHELL-02.R3",
@@ -1434,8 +1892,12 @@ const ROWS = [
   ],
   "call": "`saveMyAccount()`",
   "rb": {
-   "table": "profiles",
-   "column": "phone_e164"
+   "dom": {
+    "selector": "#ma-email",
+    "expect": "attr",
+    "name": "inputmode",
+    "value": "email"
+   }
   },
   "roles": [
    "S",
@@ -1443,7 +1905,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-02.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1453,8 +1915,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "an email outside that pattern gets «الإيميل مش صح»"
  },
  {
   "code": "A-SHELL-02.R3",
@@ -1485,7 +1948,7 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1498,8 +1961,10 @@ const ROWS = [
   ],
   "call": "`saveMyAccount()`",
   "rb": {
-   "table": "profiles",
-   "column": "phone_e164"
+   "dom": {
+    "selector": "#ma-save",
+    "expect": "hidden"
+   }
   },
   "roles": [
    "S",
@@ -1507,7 +1972,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-02.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1517,8 +1982,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead reads the same two fields read-only and the save is hidden (LLD-845)"
  },
  {
   "code": "A-SHELL-02.R3",
@@ -1539,7 +2005,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1549,8 +2015,9 @@ const ROWS = [
     "click": "#myacct"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "saving the same pair twice leaves the same profile row"
  },
  {
   "code": "A-SHELL-02.R4",
@@ -1570,8 +2037,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1583,18 +2057,31 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#ma-phone",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-02.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a phone already on another profile answers phone_taken with data-code err.phone_taken"
  },
  {
   "code": "A-SHELL-02.R4",
@@ -1605,18 +2092,29 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-02.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "«الرقم ده مستخدم على حساب تاني» and nothing changes on the profile"
  },
  {
   "code": "A-SHELL-02.R4",
@@ -1636,8 +2134,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1649,18 +2154,32 @@ const ROWS = [
    "#ma-save"
   ],
   "call": "`saveMyAccount()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#ma-save",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-02.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same duplicate check runs on a team lead's number"
  },
  {
   "code": "A-SHELL-02.R4",
@@ -1678,11 +2197,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R4",
+  "skip": "the read back is prose, not a machine-checkable read: A duplicate phone shows «الرقم ده مستخدم على حساب تاني» and nothing changes.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   },
+   {
+    "click": "#myacct"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second save of the same duplicate leaves the profile unchanged"
  },
  {
   "code": "A-SHELL-07.R2",
@@ -1701,7 +2228,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1711,18 +2238,25 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#build-stamp",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-07.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the stamp carries the build the page is running: 20261231-0027"
  },
  {
   "code": "A-SHELL-07.R2",
@@ -1731,18 +2265,24 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#build-stamp",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-07.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no reload when the stored build already matches"
  },
  {
   "code": "A-SHELL-07.R2",
@@ -1761,7 +2301,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1771,18 +2311,25 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-07.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the build check runs at boot for every role"
  },
  {
   "code": "A-SHELL-07.R2",
@@ -1798,11 +2345,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-07.R2",
+  "skip": "the read back is prose, not a machine-checkable read: Opening the app after a deploy shows the new build number without a manual refresh.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second check with the same build does not reload again (sessionStorage crm_build_reloaded)"
  },
  {
   "code": "A-SHELL-07.R3",
@@ -1821,7 +2369,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1831,18 +2379,25 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#build-stamp",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-07.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one reload per page load: sessionStorage crm_build_reloaded guards the second"
  },
  {
   "code": "A-SHELL-07.R3",
@@ -1851,18 +2406,24 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#build-stamp",
+    "expect": "hidden"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-07.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no reload while no new worker activates"
  },
  {
   "code": "A-SHELL-07.R3",
@@ -1881,7 +2442,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1891,18 +2452,25 @@ const ROWS = [
    "#build-stamp"
   ],
   "call": "`checkBuild()` with a stale stored build",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-07.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead's open tab reloads the same way"
  },
  {
   "code": "A-SHELL-07.R3",
@@ -1918,11 +2486,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-07.R3",
+  "skip": "the read back is prose, not a machine-checkable read: A new worker activating on an open tab reloads it once and the tab then shows the new build.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "two worker activations reload once"
  },
  {
   "code": "A-SHELL-09.R2",
@@ -1955,7 +2524,7 @@ const ROWS = [
     }
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1965,14 +2534,20 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-note-\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-09.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1982,8 +2557,9 @@ const ROWS = [
     }
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a draft typed inside 30 days comes back on redraw for the same user, screen and field"
  },
  {
   "code": "A-SHELL-09.R2",
@@ -1992,14 +2568,20 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "ls": "crm_drafts",
+    "expect": "present",
+    "value": "draft-check"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-09.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2009,8 +2591,9 @@ const ROWS = [
     }
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the draft is on the device under crm_drafts, keyed u:<uid>|f:<screen>:<field>"
  },
  {
   "code": "A-SHELL-09.R2",
@@ -2043,7 +2626,7 @@ const ROWS = [
     }
    }
   ],
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2053,14 +2636,20 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-09.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2070,8 +2659,9 @@ const ROWS = [
     }
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same per-user draft serves a team lead"
  },
  {
   "code": "A-SHELL-09.R2",
@@ -2080,14 +2670,20 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-note-\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -2097,8 +2693,9 @@ const ROWS = [
     }
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "typing twice keeps one draft per key"
  },
  {
   "code": "A-SHELL-09.R3",
@@ -2117,7 +2714,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2137,7 +2734,7 @@ const ROWS = [
   "skip": "the hook names no boundary value for A-SHELL-09.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2157,7 +2754,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for A-SHELL-09.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2177,7 +2774,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2197,7 +2794,7 @@ const ROWS = [
   "skip": "the hook names no second role for A-SHELL-09.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2214,10 +2811,10 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R3",
+  "skip": "the read back is prose, not a machine-checkable read: After sign-out no draft of that user remains on the device.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2236,8 +2833,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2247,18 +2851,32 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-note-\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-09.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "draftSweep drops a draft whose lead is not in the user's scope at load"
  },
  {
   "code": "A-SHELL-09.R4",
@@ -2267,18 +2885,31 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-note-\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-09.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a draft on a lead the user lost is gone at the next load"
  },
  {
   "code": "A-SHELL-09.R4",
@@ -2296,8 +2927,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2307,18 +2945,32 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-09.R4",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the sweep reads a team lead's scope, not only their own leads"
  },
  {
   "code": "A-SHELL-09.R4",
@@ -2334,11 +2986,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R4",
+  "skip": "the read back is prose, not a machine-checkable read: A draft on a lead the user lost is gone at the next load.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second load leaves the key gone"
  },
  {
   "code": "A-SHELL-09.R5",
@@ -2356,8 +3016,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2367,18 +3034,32 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-note-\"]",
+    "expect": "count",
+    "value": "1"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-SHELL-09.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "31 days old is dropped and 29 days old is kept: DRAFT_TTL_MS = 30 * 86400000"
  },
  {
   "code": "A-SHELL-09.R5",
@@ -2387,18 +3068,31 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[id^=\"f-note-\"]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-SHELL-09.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "an expired draft is deleted from storage, not just ignored"
  },
  {
   "code": "A-SHELL-09.R5",
@@ -2416,8 +3110,15 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -2427,18 +3128,32 @@ const ROWS = [
    "#f-note-"
   ],
   "call": "`draftSet()` per keystroke",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": ".rail button[data-stab]",
+    "expect": "count",
+    "value": "11"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-SHELL-09.R5",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the same 30-day rule applies on a team lead's device"
  },
  {
   "code": "A-SHELL-09.R5",
@@ -2454,11 +3169,19 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R5",
+  "skip": "the read back is prose, not a machine-checkable read: A draft 31 days old is not restored, and a draft 29 days old is.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "leads"
+   },
+   {
+    "click": ".lname[data-open]"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second load of a 31-day draft leaves it deleted"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

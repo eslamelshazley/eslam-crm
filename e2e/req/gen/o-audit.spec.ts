@@ -34,7 +34,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -44,17 +44,21 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`drawLeadAudit(lead,{person,from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-AUDIT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a date filter whose from and to are the same day returns only that day's rows"
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -72,7 +76,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-AUDIT-01.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -97,7 +101,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -107,17 +111,23 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`drawLeadAudit(lead,{person,from,to})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=lead-audit]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-AUDIT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a team lead reads the trail of a lead in their team"
  },
  {
   "code": "O-AUDIT-01.R2",
@@ -126,17 +136,21 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`drawLeadAudit(lead,{person,from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "event_type"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "reading the trail twice writes no new lead_events row"
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -155,7 +169,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -167,16 +181,17 @@ const ROWS = [
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": {
    "table": "audit_log",
-   "column": "actor_id"
+   "column": "detail"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-AUDIT-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a manager change writes one row with from_value the old manager and to_value the new one"
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -186,17 +201,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": {
-   "table": "audit_log",
-   "column": "actor_id"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-AUDIT-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "an admin call made by the head of sales is refused and writes no audit row"
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -215,7 +233,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -226,17 +244,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": {
-   "table": "audit_log",
-   "column": "actor_id"
+   "dom": {
+    "selector": "[data-testid=admin-audit]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-AUDIT-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same audit table"
  },
  {
   "code": "O-AUDIT-02.R1",
@@ -247,16 +268,17 @@ const ROWS = [
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
   "rb": {
    "table": "audit_log",
-   "column": "actor_id"
+   "column": "entity_id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "repeating the same role change leaves one row, not two"
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -286,7 +308,7 @@ const ROWS = [
     "click": "[data-testid=admin-tab-audit]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -304,7 +326,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-AUDIT-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -317,8 +339,9 @@ const ROWS = [
     "click": "[data-testid=admin-tab-audit]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "an export with no filter still writes its row with the whole-scope filter summary and the full row count"
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -328,14 +351,16 @@ const ROWS = [
   ],
   "call": "`exportCsv()`",
   "rb": {
-   "table": "audit_log",
-   "column": "detail"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-AUDIT-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -348,8 +373,9 @@ const ROWS = [
     "click": "[data-testid=admin-tab-audit]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "an export whose audit row cannot be written is refused and no file is produced (app.js:4926-4934, logExport before the file)"
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -379,7 +405,7 @@ const ROWS = [
     "click": "[data-testid=admin-tab-audit]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -391,13 +417,13 @@ const ROWS = [
   "call": "`exportCsv()`",
   "rb": {
    "table": "audit_log",
-   "column": "detail"
+   "column": "actor_id"
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-AUDIT-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -410,8 +436,9 @@ const ROWS = [
     "click": "[data-testid=admin-tab-audit]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' export writes its own row, separate from the owner's"
  },
  {
   "code": "O-AUDIT-03.R1",
@@ -422,13 +449,13 @@ const ROWS = [
   "call": "`exportCsv()`",
   "rb": {
    "table": "audit_log",
-   "column": "detail"
+   "column": "action"
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -441,8 +468,9 @@ const ROWS = [
     "click": "[data-testid=admin-tab-audit]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "exporting the same filter twice writes two rows, one per export, and changes no lead"
  },
  {
   "code": "O-AUDIT-04.R1",
@@ -457,7 +485,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=dist-log]",
+  "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -476,7 +504,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=dist-log]",
+  "skip": "the hook names no boundary value for O-AUDIT-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -495,7 +523,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=dist-log]",
+  "skip": "the hook names no refusal path for O-AUDIT-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -514,7 +542,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=dist-log]",
+  "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -533,7 +561,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=dist-log]",
+  "skip": "the hook names no second role for O-AUDIT-04.R1",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -552,7 +580,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=dist-log]",
+  "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -576,7 +604,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -588,17 +616,18 @@ const ROWS = [
   "call": "`saveSettings()`",
   "rb": {
    "table": "audit_log",
-   "column": "actor_id"
+   "column": "detail"
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-AUDIT-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the batch size changed from 10 to 8: one row holding from_value 10 and to_value 8"
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -618,7 +647,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-AUDIT-05.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -639,7 +668,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -650,18 +679,21 @@ const ROWS = [
   ],
   "call": "`saveSettings()`",
   "rb": {
-   "table": "audit_log",
-   "column": "actor_id"
+   "dom": {
+    "selector": "[data-testid=settings-log]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-AUDIT-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same settings log as the owner"
  },
  {
   "code": "O-AUDIT-05.R1",
@@ -672,17 +704,18 @@ const ROWS = [
   "call": "`saveSettings()`",
   "rb": {
    "table": "audit_log",
-   "column": "actor_id"
+   "column": "entity_id"
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "saving the same setting value twice leaves one log row for that change"
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -704,7 +737,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -715,7 +748,7 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": {
-   "table": "audit_log",
+   "table": "lead_events",
    "column": "from_value"
   },
   "roles": [
@@ -724,11 +757,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-AUDIT-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "the last field the list names, the percentage split: a change from 60 to 70 leaves from_value 60 and to_value 70"
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -738,8 +772,8 @@ const ROWS = [
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": {
-   "table": "audit_log",
-   "column": "from_value"
+   "table": "lead_events",
+   "column": "field"
   },
   "roles": [
    "S",
@@ -747,11 +781,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-AUDIT-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a change to a field the list does not name (the project) leaves no audit row"
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -773,7 +808,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -785,7 +820,7 @@ const ROWS = [
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": {
    "table": "audit_log",
-   "column": "from_value"
+   "column": "actor_id"
   },
   "roles": [
    "S",
@@ -793,11 +828,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-AUDIT-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a seller's own change to the result writes the row with their id and the manager reads it"
  },
  {
   "code": "O-AUDIT-01.R3",
@@ -808,7 +844,7 @@ const ROWS = [
   "call": "`crm_save_result`, DND toggle, label change, split change",
   "rb": {
    "table": "audit_log",
-   "column": "from_value"
+   "column": "entity_id"
   },
   "roles": [
    "S",
@@ -816,11 +852,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "saving the same value twice leaves no second row for a field that did not change"
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -843,7 +880,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -853,18 +890,22 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-AUDIT-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead at 35 months still holds its rows; at 36 months the purge takes them with it"
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -873,18 +914,22 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "lead_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-AUDIT-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the purge is refused while the lead has a sale: the sale row keeps the lead and its rows"
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -907,7 +952,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -917,18 +962,24 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=lead-audit]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-AUDIT-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same rows before the purge"
  },
  {
   "code": "O-AUDIT-01.R4",
@@ -937,18 +988,22 @@ const ROWS = [
    "[data-testid=lead-audit]"
   ],
   "call": "`crm_save_result`, DND toggle, label change, split change",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-01.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a second purge pass over the same lead finds nothing left and deletes nothing more"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

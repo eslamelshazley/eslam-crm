@@ -404,12 +404,30 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   /* 0. the last mile: whatever this row says it takes to reach the control */
   if (row.steps && row.steps.length) await replaySteps(page, row.steps);
 
-  /* 1. the hook is on screen */
+  /* 1. the hook is on screen. A row that names no selector is a failure, not a pass: with an
+     empty list the assertion below would compare nothing to nothing and report green for a case
+     that never looked for anything. */
+  expect(row.hook.length, 'the row names at least one selector: ' + row.code).toBeGreaterThan(0);
   const found = await page.evaluate((sels) => {
     return sels.map((s) => ({ sel: s, n: document.querySelectorAll(s).length }));
   }, row.hook.map(real));
   const absent = found.filter((f) => f.n === 0).map((f) => f.sel);
   expect(absent, 'every selector in the hook is on screen: ' + row.hook.join(', ')).toEqual([]);
+
+  /* 2. the same action again, and the same state afterwards.
+     The owner's rule of 31 Dec 2026: every case runs its action twice and the second run must
+     leave what the first one left - a doubled row, a second audit entry, a counter that moved
+     twice is a defect, not a gap. This is a snapshot of the row's own read back before and after
+     the repeat, so it proves the read back is stable and nothing else: a second run that changes
+     something the row does not read is still missed, and the report says so. */
+  if (row.kind === 'idempotence') {
+    const before = await readBackSnapshot(page, row);
+    if (row.steps && row.steps.length) await replaySteps(page, row.steps);
+    await page.waitForTimeout(600);
+    const after = await readBackSnapshot(page, row);
+    expect(after, 'the second run leaves the same state the first one left for ' + row.code)
+      .toEqual(before);
+  }
 
   /* 2. the read back, from the database */
   const rb = row.rb;
@@ -474,4 +492,42 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
     return;
   }
   test.skip(true, 'the read back names no table for ' + row.code + ': ' + JSON.stringify(rb));
+}
+
+/* What a row asserts, captured as one comparable value: the element's count, text and the
+   attributes the read back names, or the answer an oracle function gives, or the rows a table
+   holds. Used only by the idempotence kind, which compares the snapshot before and after the
+   action is performed a second time. */
+async function readBackSnapshot(page: Page, row: HookRow): Promise<unknown> {
+  const rb: any = row.rb;
+  if (!rb) return null;
+  if (rb.dom) {
+    const d = rb.dom;
+    if (d.ls) {
+      return page.evaluate((k) => { try { return localStorage.getItem(k); } catch { return null; } }, String(d.ls));
+    }
+    return page.evaluate((sel) => {
+      const els = Array.from(document.querySelectorAll(sel));
+      return {
+        count: els.length,
+        text: els.length ? (els[0].textContent || '').trim().slice(0, 200) : null,
+        attrs: els.length ? Array.from(els[0].attributes).map((a) => a.name + '=' + a.value).sort() : [],
+      };
+    }, String(d.selector));
+  }
+  if (rb.fn === 'test_scalar') {
+    const a = (rb.args || []).map((x: string) => String(x).trim());
+    const res = await raw(page, 'test_scalar', { p_key: a[0], p_args: {} });
+    return { status: res.status, body: res.body };
+  }
+  if (rb.fn === 'test_rows' && (rb.args || [])[0]) {
+    const a = (rb.args || []).map((x: string) => String(x).trim());
+    const res = await raw(page, 'test_rows', { p_tbl: a[0], p_where: {}, p_order: null, p_limit: 5 });
+    return { status: res.status, n: Array.isArray(res.body) ? res.body.length : null, body: res.body };
+  }
+  if (rb.table) {
+    const res = await raw(page, 'test_rows', { p_tbl: rb.table, p_where: {}, p_order: null, p_limit: 5 });
+    return { status: res.status, n: Array.isArray(res.body) ? res.body.length : null, body: res.body };
+  }
+  return null;
 }

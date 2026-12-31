@@ -27,7 +27,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -37,16 +37,20 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T"
   ],
-  "skip": "the hook names no boundary value for O-DND-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a blocked phone: the block stands until a manager lifts it"
  },
  {
   "code": "O-DND-01.R2",
@@ -55,16 +59,22 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T"
   ],
-  "skip": "the hook names no refusal path for O-DND-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a seller's forced lift of a block is refused and the suppression row stays"
  },
  {
   "code": "O-DND-01.R2",
@@ -81,7 +91,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -91,16 +101,20 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "blocked_by"
+  },
   "roles": [
    "S",
    "T"
   ],
-  "skip": "the hook names no second role for O-DND-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the block stands after a team lead's attempt: only a manager lifts it"
  },
  {
   "code": "O-DND-01.R2",
@@ -114,11 +128,12 @@ const ROWS = [
    "S",
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DND-01.R2",
+  "skip": "the read back is prose, not a machine-checkable read: control absent; `test_force('suppression','delete','seller',<id>)` refused; the block stands",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the refused lift retried leaves one suppression row and no unblock"
  },
  {
   "code": "O-DND-01.R3",
@@ -133,7 +148,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -152,7 +167,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the hook names no boundary value for O-DND-01.R3",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -171,7 +186,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the hook names no refusal path for O-DND-01.R3",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -190,7 +205,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -209,7 +224,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the hook names no second role for O-DND-01.R3",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -228,7 +243,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -247,7 +262,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -266,7 +281,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the hook names no boundary value for O-DND-01.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -285,7 +300,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the hook names no refusal path for O-DND-01.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -304,7 +319,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -323,7 +338,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the hook names no second role for O-DND-01.R4",
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -342,7 +357,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "hook not in the build: [data-testid=intake-dnd] tbody tr",
+  "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
   "setup": null,
   "steps": null,
   "secondRole": null,

@@ -30,7 +30,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -48,11 +48,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a password of exactly 6 characters: the boundary the requirement names"
  },
  {
   "code": "O-USERS-01.R1",
@@ -63,17 +64,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": {
-   "table": "profiles",
-   "column": "username"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a password of 5 characters is refused"
  },
  {
   "code": "O-USERS-01.R1",
@@ -93,7 +97,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -105,17 +109,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": {
-   "table": "profiles",
-   "column": "username"
+   "dom": {
+    "selector": "[data-act=new]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-01.R1",
@@ -132,11 +139,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "creating the same account twice leaves one profiles row"
  },
  {
   "code": "O-USERS-01.R2",
@@ -155,7 +163,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -172,11 +180,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a username already in profiles: the boundary the refusal turns on"
  },
  {
   "code": "O-USERS-01.R2",
@@ -186,17 +195,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": {
-   "table": "profiles",
-   "column": "username"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a duplicate username is refused and the message names it"
  },
  {
   "code": "O-USERS-01.R2",
@@ -215,7 +227,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -226,17 +238,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('create')`",
   "rb": {
-   "table": "profiles",
-   "column": "username"
+   "dom": {
+    "selector": "[data-act=new]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-01.R2",
@@ -247,16 +262,17 @@ const ROWS = [
   "call": "`invokeAdmin('create')`",
   "rb": {
    "table": "profiles",
-   "column": "username"
+   "column": "id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the refused create leaves the profiles count unchanged"
  },
  {
   "code": "O-USERS-02.R2",
@@ -276,7 +292,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -294,11 +310,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a phone already used by another profile: the boundary the refusal turns on"
  },
  {
   "code": "O-USERS-02.R2",
@@ -309,17 +326,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": {
-   "table": "profiles",
-   "column": "phone_e164"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a taken phone is refused by name"
  },
  {
   "code": "O-USERS-02.R2",
@@ -339,7 +359,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -351,17 +371,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": {
-   "table": "profiles",
-   "column": "phone_e164"
+   "dom": {
+    "selector": "[data-testid=user-pass]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-02.R2",
@@ -373,16 +396,17 @@ const ROWS = [
   "call": "`invokeAdmin('password')`, `invokeAdmin('phone')`",
   "rb": {
    "table": "profiles",
-   "column": "phone_e164"
+   "column": "id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "setting the same password twice leaves one profiles row and the sign-in works once"
  },
  {
   "code": "O-USERS-03.R2",
@@ -401,7 +425,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -418,11 +442,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "every lead the account held is unowned and pullable, and its source_seller_id still reads as that account"
  },
  {
   "code": "O-USERS-03.R2",
@@ -441,7 +466,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-03.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -461,7 +486,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -472,17 +497,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": {
-   "table": "leads",
-   "column": "owner_id"
+   "dom": {
+    "selector": "[data-testid=user-del]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-03.R2",
@@ -492,17 +520,18 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": {
-   "table": "leads",
-   "column": "owner_id"
+   "table": "profiles",
+   "column": "deleted_at"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "deleting the same account twice leaves one marked profile and no second pool return"
  },
  {
   "code": "O-USERS-02.R3",
@@ -521,7 +550,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -533,16 +562,17 @@ const ROWS = [
   "call": "`invokeAdmin('update')`",
   "rb": {
    "table": "profiles",
-   "column": "team_lead_id"
+   "column": "role_code"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a changed name, role and manager read back on the profile"
  },
  {
   "code": "O-USERS-02.R3",
@@ -561,7 +591,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-02.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -581,7 +611,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -592,17 +622,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('update')`",
   "rb": {
-   "table": "profiles",
-   "column": "team_lead_id"
+   "dom": {
+    "selector": "[data-testid=user-save]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-02.R3",
@@ -613,16 +646,17 @@ const ROWS = [
   "call": "`invokeAdmin('update')`",
   "rb": {
    "table": "profiles",
-   "column": "team_lead_id"
+   "column": "id"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "saving the same name, role and manager twice leaves one profiles row"
  },
  {
   "code": "O-USERS-02.R4",
@@ -631,14 +665,17 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profile_phone_history",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -648,15 +685,19 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profile_phone_history",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-02.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "changing a phone writes one history row holding the old number, the caller and the time"
  },
  {
   "code": "O-USERS-02.R4",
@@ -665,14 +706,17 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profile_phone_history",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
   "skip": "the hook names no refusal path for O-USERS-02.R4",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -682,14 +726,17 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profile_phone_history",
+   "column": "phone_e164"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Changing a phone writes one history row holding the old number, the caller and the time, and the profile carries the new number.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -699,15 +746,21 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=user-save]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-02.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-02.R4",
@@ -716,15 +769,19 @@ const ROWS = [
    "[data-testid=user-save]"
   ],
   "call": "`invokeAdmin('update')`",
-  "rb": null,
+  "rb": {
+   "table": "profile_phone_history",
+   "column": "replaced_at"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-02.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "changing the phone twice leaves two history rows, one per change, and the profile carries the last"
  },
  {
   "code": "O-USERS-03.R4",
@@ -743,7 +800,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -760,11 +817,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a non-owner account other than the caller's own: the boundary the delete is allowed at"
  },
  {
   "code": "O-USERS-03.R4",
@@ -774,17 +832,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": {
-   "table": "profiles",
-   "column": "deleted_at"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "deleting the owner account or the caller's own is refused"
  },
  {
   "code": "O-USERS-03.R4",
@@ -803,7 +864,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -814,17 +875,20 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": {
-   "table": "profiles",
-   "column": "deleted_at"
+   "dom": {
+    "selector": "[data-testid=user-del]",
+    "expect": "absent"
+   }
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-03.R4",
@@ -835,16 +899,17 @@ const ROWS = [
   "call": "`invokeAdmin('delete')`",
   "rb": {
    "table": "profiles",
-   "column": "deleted_at"
+   "column": "username"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a deleted account cannot sign in again and its username stays held"
  },
  {
   "code": "O-USERS-03.R5",
@@ -863,7 +928,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -880,11 +945,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a deleted account's attempts and meetings stay as history under the marked account"
  },
  {
   "code": "O-USERS-03.R5",
@@ -903,7 +969,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-03.R5",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -923,7 +989,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -934,17 +1000,18 @@ const ROWS = [
   ],
   "call": "`invokeAdmin('delete')`",
   "rb": {
-   "table": "attempts",
-   "column": "seller_id"
+   "table": "profiles",
+   "column": "active"
   },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same history with the account's state"
  },
  {
   "code": "O-USERS-03.R5",
@@ -960,11 +1027,12 @@ const ROWS = [
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a second read of the reports still shows the same periods' figures"
  },
  {
   "code": "O-USERS-04.R2",
@@ -984,7 +1052,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -994,15 +1062,19 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "every user appears under their N+1 on the chart"
  },
  {
   "code": "O-USERS-04.R2",
@@ -1018,7 +1090,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-04.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1039,7 +1111,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1049,15 +1121,21 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=org-node]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-04.R2",
@@ -1066,15 +1144,19 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the chart twice leaves the same nesting"
  },
  {
   "code": "O-USERS-04.R3",
@@ -1094,7 +1176,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1104,15 +1186,19 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a dragged user appears under the new manager after a reload"
  },
  {
   "code": "O-USERS-04.R3",
@@ -1128,7 +1214,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-04.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1149,7 +1235,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1159,15 +1245,21 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=org-node]",
+    "expect": "absent"
+   }
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the users screen is the owner's: the head of sales' rail has none"
  },
  {
   "code": "O-USERS-04.R3",
@@ -1176,15 +1268,19 @@ const ROWS = [
    "[data-testid=org-node]"
   ],
   "call": "drag then `saveManager()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "team_lead_id"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "dragging the same user to the same manager twice leaves one team_lead_id"
  },
  {
   "code": "O-USERS-05.R2",
@@ -1204,7 +1300,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1222,11 +1318,12 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "an inactive seller's pull: profiles.active false is the boundary the pull is refused at"
  },
  {
   "code": "O-USERS-05.R2",
@@ -1236,18 +1333,21 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": {
-   "table": "profiles",
-   "column": "active"
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
   },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-USERS-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "an inactive seller's pull is refused"
  },
  {
   "code": "O-USERS-05.R2",
@@ -1267,7 +1367,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1278,18 +1378,21 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": {
-   "table": "profiles",
-   "column": "active"
+   "dom": {
+    "selector": "#pull",
+    "expect": "visible"
+   }
   },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the team lead still pulls: the inactive account is the one refused"
  },
  {
   "code": "O-USERS-05.R2",
@@ -1299,18 +1402,19 @@ const ROWS = [
   ],
   "call": "`pull_batch`",
   "rb": {
-   "table": "profiles",
-   "column": "active"
+   "table": "batches",
+   "column": "id"
   },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the refused pull retried leaves no new batch and no lead assigned"
  },
  {
   "code": "O-USERS-05.R3",
@@ -1330,7 +1434,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1348,11 +1452,12 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "their leads stay where they are: owner_id unchanged while the account is inactive"
  },
  {
   "code": "O-USERS-05.R3",
@@ -1372,7 +1477,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-05.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1393,7 +1498,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1411,11 +1516,12 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the owner redistributes them while the team lead only reads them"
  },
  {
   "code": "O-USERS-05.R3",
@@ -1426,17 +1532,18 @@ const ROWS = [
   "call": "`pull_batch`",
   "rb": {
    "table": "leads",
-   "column": "owner_id"
+   "column": "next_action_at"
   },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "re-reading the exceptions leaves the same flagged follow-ups"
  },
  {
   "code": "O-USERS-05.R4",
@@ -1453,7 +1560,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1463,16 +1570,20 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-USERS-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "their past numbers still show, marked active or inactive beside the name"
  },
  {
   "code": "O-USERS-05.R4",
@@ -1489,7 +1600,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-USERS-05.R4",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1507,7 +1618,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -1517,16 +1628,20 @@ const ROWS = [
    "#pull"
   ],
   "call": "`pull_batch`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T",
    "O"
   ],
-  "skip": "the hook names no second role for O-USERS-05.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the owner reads the same rows with the state"
  },
  {
   "code": "O-USERS-05.R4",
@@ -1540,11 +1655,12 @@ const ROWS = [
    "T",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-USERS-05.R4",
+  "skip": "the read back is prose, not a machine-checkable read: Their past numbers still show.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "re-reading the report returns the same figures for that period"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

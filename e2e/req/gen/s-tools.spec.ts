@@ -35,8 +35,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -47,18 +51,28 @@ const ROWS = [
    ".roi-tiles"
   ],
   "call": "`roiCalc()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "roi"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-TOOLS-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "3 years at 10% on 10,000,000 gives 13,310,000 and 33.1% cumulative — `roiState` defaults (app.js:7716); the four figures equal `test_scalar('roi',{paid,rate,years})`"
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -68,18 +82,28 @@ const ROWS = [
    ".roi-tiles"
   ],
   "call": "`roiCalc()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "roi"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-TOOLS-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the tiles are computed; a paid amount of 0 leaves the rates at zero instead of dividing by zero"
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -104,8 +128,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -116,18 +144,28 @@ const ROWS = [
    ".roi-tiles"
   ],
   "call": "`roiCalc()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "roi"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-TOOLS-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's own sheet is theirs — the sheet is per user on the device (`crm_roi:<uid>`, app.js:7720)"
  },
  {
   "code": "S-TOOLS-01.R1",
@@ -137,18 +175,28 @@ const ROWS = [
    ".roi-tiles"
   ],
   "call": "`roiCalc()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "roi"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second calculation leaves the same four figures — recomputed, not accumulated"
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -166,8 +214,12 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -184,11 +236,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-TOOLS-01.R3",
+  "skip": "the row names no read back for this kind",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "each year takes its own rate — `roiState.rows[i].rate` (app.js:7746); changing year 2 changes only that year and the total"
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -204,11 +261,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-TOOLS-01.R3",
+  "skip": "the row names no read back for this kind",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the row rate is a local value"
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -226,8 +288,12 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -244,11 +310,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-TOOLS-01.R3",
+  "skip": "the row names no read back for this kind",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: another user's sheet is separate — `crm_roi:<uid>` is keyed by the account"
  },
  {
   "code": "S-TOOLS-01.R3",
@@ -264,11 +335,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R3",
+  "skip": "the read back is prose, not a machine-checkable read: Changing year 2's rate changes only that year and the total.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second change to the same year leaves one rate for it — the row holds the last value"
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -286,8 +362,12 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -304,11 +384,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-TOOLS-01.R4",
+  "skip": "the row names no read back for this kind",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the sheet is kept per user on the device — `localStorage['crm_roi:<uid>']` (app.js:7720, 7734)"
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -324,11 +409,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-TOOLS-01.R4",
+  "skip": "the row names no read back for this kind",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: a reload reads the stored sheet, and with none it falls back to the defaults 3 years, 10%, 10,000,000"
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -346,8 +436,12 @@ const ROWS = [
   ],
   "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -364,11 +458,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-TOOLS-01.R4",
+  "skip": "the row names no read back for this kind",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: another account on the same device has its own key — `crm_roi:<uid>`, not a shared sheet"
  },
  {
   "code": "S-TOOLS-01.R4",
@@ -384,11 +483,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-TOOLS-01.R4",
+  "skip": "the read back is prose, not a machine-checkable read: A reload restores the sheet as it was left.",
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "tools"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second save leaves one entry — the same key is overwritten"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

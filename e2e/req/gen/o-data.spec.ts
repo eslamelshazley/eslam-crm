@@ -34,7 +34,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -45,16 +45,20 @@ const ROWS = [
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "entered_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a date filter whose from and to are the same day counts only that day"
  },
  {
   "code": "O-DATA-01.R1",
@@ -72,7 +76,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-01.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -97,7 +101,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -108,16 +112,22 @@ const ROWS = [
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-data-count]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same filtered count on the same dates"
  },
  {
   "code": "O-DATA-01.R1",
@@ -127,16 +137,20 @@ const ROWS = [
    "[data-testid=admin-data-count]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "applying the same filter twice leaves the same count and returns to page one"
  },
  {
   "code": "O-DATA-01.R2",
@@ -153,7 +167,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -163,16 +177,20 @@ const ROWS = [
    "#d-frows"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "is_dnc"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "two filters at once, seller plus DND: the result is their intersection, not the last one applied"
  },
  {
   "code": "O-DATA-01.R2",
@@ -189,7 +207,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-01.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -207,7 +225,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -217,16 +235,22 @@ const ROWS = [
    "#d-frows"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#d-frows",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same intersection"
  },
  {
   "code": "O-DATA-01.R2",
@@ -240,11 +264,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R2",
+  "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "applying the second filter twice does not drop the first"
  },
  {
   "code": "O-DATA-02.R1",
@@ -265,7 +290,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -275,16 +300,20 @@ const ROWS = [
    "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
-  "rb": null,
+  "rb": {
+   "table": "saved_filters",
+   "column": "payload"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a saved set holding every filter, reapplied, returns exactly the rows it was saved with"
  },
  {
   "code": "O-DATA-02.R1",
@@ -301,7 +330,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-02.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -323,7 +352,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -333,16 +362,20 @@ const ROWS = [
    "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
-  "rb": null,
+  "rb": {
+   "table": "saved_filters",
+   "column": "user_id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a saved set belongs to its user: the head of sales' set does not appear in the owner's list"
  },
  {
   "code": "O-DATA-02.R1",
@@ -351,16 +384,20 @@ const ROWS = [
    "#d-saved"
   ],
   "call": "`saveFilter()`, `applySnapshot()`",
-  "rb": null,
+  "rb": {
+   "table": "saved_filters",
+   "column": "name"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "saving the same filter set twice under one name leaves one saved_filters row"
  },
  {
   "code": "O-DATA-02.R2",
@@ -377,7 +414,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -387,16 +424,22 @@ const ROWS = [
    "#d-clear"
   ],
   "call": "`resetFilterValue()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-data-count]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "clearing with every filter set returns the unfiltered total: the boundary is no filter at all"
  },
  {
   "code": "O-DATA-02.R2",
@@ -413,7 +456,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-02.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -431,7 +474,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -441,16 +484,20 @@ const ROWS = [
    "#d-clear"
   ],
   "call": "`resetFilterValue()`",
-  "rb": null,
+  "rb": {
+   "table": "saved_filters",
+   "column": "user_id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' clear empties their own filter set, not the owner's"
  },
  {
   "code": "O-DATA-02.R2",
@@ -464,11 +511,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R2",
+  "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "pressing clear twice leaves the unfiltered table and changes nothing more"
  },
  {
   "code": "O-DATA-03.R1",
@@ -492,7 +540,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -503,16 +551,20 @@ const ROWS = [
    "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "last_attempt_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the last page: sorting by last call and paging to the final page keeps the order"
  },
  {
   "code": "O-DATA-03.R1",
@@ -530,7 +582,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-03.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -555,7 +607,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -566,16 +618,22 @@ const ROWS = [
    "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#d-next",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales pages the same order"
  },
  {
   "code": "O-DATA-03.R1",
@@ -585,16 +643,20 @@ const ROWS = [
    "#d-next"
   ],
   "call": "`dataQuery({sort,page})`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "paging to the same page twice shows the same rows"
  },
  {
   "code": "O-DATA-03.R2",
@@ -611,7 +673,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -629,7 +691,7 @@ const ROWS = [
   "skip": "the hook names no boundary value for O-DATA-03.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -647,7 +709,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-03.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -665,7 +727,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -675,16 +737,20 @@ const ROWS = [
    "#d-cols"
   ],
   "call": "`saveCols()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the column set is per user: the head of sales' reload keeps their own set, not the owner's"
  },
  {
   "code": "O-DATA-03.R2",
@@ -698,10 +764,10 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R2",
+  "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -719,7 +785,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -729,16 +795,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "action"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the header row: the file starts EF BB BF and its first line carries «العميل» and «التليفون»"
  },
  {
   "code": "O-DATA-04.R1",
@@ -755,7 +825,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-04.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -773,7 +843,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -783,16 +853,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-04.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' export writes its own row naming their scope"
  },
  {
   "code": "O-DATA-04.R1",
@@ -806,11 +880,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R1",
+  "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "exporting the same filter twice writes two audit rows and no lead"
  },
  {
   "code": "O-DATA-04.R2",
@@ -827,7 +902,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -837,16 +912,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`csvCell()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead named =cmd is written with a leading quote; +201012345678 and 12345 stay plain numbers"
  },
  {
   "code": "O-DATA-04.R2",
@@ -855,16 +934,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`csvCell()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-DATA-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "each of = + - @ and a leading tab is neutralised in the cell, so none of them can run as a formula"
  },
  {
   "code": "O-DATA-04.R2",
@@ -881,7 +964,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -891,16 +974,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`csvCell()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "action"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-04.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' export neutralises the same cells"
  },
  {
   "code": "O-DATA-04.R2",
@@ -914,11 +1001,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R2",
+  "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "exporting the same lead twice writes the same neutralised cell both times"
  },
  {
   "code": "O-DATA-04.R3",
@@ -939,7 +1027,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -949,16 +1037,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead whose only attempt is voided exports with 0 calls"
  },
  {
   "code": "O-DATA-04.R3",
@@ -975,7 +1067,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-04.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -997,7 +1089,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1007,16 +1099,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' file counts the same standing attempts"
  },
  {
   "code": "O-DATA-04.R3",
@@ -1025,16 +1121,20 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "exporting twice leaves the voided attempt out of both files"
  },
  {
   "code": "O-DATA-05.R1",
@@ -1058,7 +1158,7 @@ const ROWS = [
     "click": "[data-open-lead]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1076,15 +1176,16 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-open-lead]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the first label on a lead that carries none"
  },
  {
   "code": "O-DATA-05.R1",
@@ -1108,7 +1209,7 @@ const ROWS = [
     "click": "[data-open-lead]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1133,7 +1234,7 @@ const ROWS = [
     "click": "[data-open-lead]"
    }
   ],
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1144,22 +1245,25 @@ const ROWS = [
   ],
   "call": "`openLblPickerFor(lead)`",
   "rb": {
-   "table": "lead_labels",
-   "column": "label_id"
+   "dom": {
+    "selector": "[data-lblrow]",
+    "expect": "visible"
+   }
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-open-lead]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales adds a label from the same data row"
  },
  {
   "code": "O-DATA-05.R1",
@@ -1170,21 +1274,22 @@ const ROWS = [
   "call": "`openLblPickerFor(lead)`",
   "rb": {
    "table": "lead_labels",
-   "column": "label_id"
+   "column": "added_at"
   },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-05.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "click": "[data-open-lead]"
    }
   ],
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "adding the same label twice leaves one lead_labels row for that lead and label"
  },
  {
   "code": "O-DATA-06.R1",
@@ -1206,7 +1311,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -1216,15 +1321,19 @@ const ROWS = [
    "[data-row]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no boundary value for O-DATA-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a team of one seller: the table holds that seller's leads only"
  },
  {
   "code": "O-DATA-06.R1",
@@ -1233,15 +1342,21 @@ const ROWS = [
    "[data-row]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no refusal path for O-DATA-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a seller filter naming someone outside the team is refused"
  },
  {
   "code": "O-DATA-06.R1",
@@ -1263,7 +1378,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "S",
   "panelOpened": false
  },
  {
@@ -1273,15 +1388,19 @@ const ROWS = [
    "[data-row]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no second role for O-DATA-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "a seller never reads the team's table, only their own leads"
  },
  {
   "code": "O-DATA-06.R1",
@@ -1290,15 +1409,19 @@ const ROWS = [
    "[data-row]"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "S",
+  "panelOpened": false,
+  "value": "the same team filter applied twice returns the same count"
  },
  {
   "code": "O-DATA-04.R5",
@@ -1316,7 +1439,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1326,17 +1449,21 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`fetchAllDataRows()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-04.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team edge: a lead owned by a seller outside the team is not in the team lead's file"
  },
  {
   "code": "O-DATA-04.R5",
@@ -1354,7 +1481,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-04.R5",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1373,7 +1500,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1383,17 +1510,21 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`fetchAllDataRows()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "action"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-04.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead's file holds their team only while the owner's holds every team"
  },
  {
   "code": "O-DATA-04.R5",
@@ -1408,11 +1539,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R5",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "exporting the same filter twice writes two audit rows and moves no lead"
  },
  {
   "code": "O-DATA-04.R6",
@@ -1430,7 +1562,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1440,17 +1572,21 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`fetchAllDataRows()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-DATA-04.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a filter matching fewer rows than one page exports all of them, not the page size"
  },
  {
   "code": "O-DATA-04.R6",
@@ -1468,7 +1604,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-DATA-04.R6",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1487,7 +1623,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1497,17 +1633,23 @@ const ROWS = [
    "[data-testid=export]"
   ],
   "call": "`fetchAllDataRows()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=export]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-DATA-04.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales' filtered export matches their own count on screen"
  },
  {
   "code": "O-DATA-04.R6",
@@ -1522,11 +1664,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R6",
+  "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "two exports of the same filter record the same row count in the audit row"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

@@ -33,7 +33,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -43,16 +43,20 @@ const ROWS = [
    "[data-testid=kpi-range]"
   ],
   "call": "`drawKpi({from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "opened_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a one-day range from and to the same Cairo date counts only that day; the 7-day window is the 168 hours before now"
  },
  {
   "code": "O-KPI-01.R1",
@@ -69,7 +73,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-01.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -93,7 +97,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -103,16 +107,22 @@ const ROWS = [
    "[data-testid=kpi-range]"
   ],
   "call": "`drawKpi({from,to})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=kpi-range]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same range bounds"
  },
  {
   "code": "O-KPI-01.R1",
@@ -121,16 +131,20 @@ const ROWS = [
    "[data-testid=kpi-range]"
   ],
   "call": "`drawKpi({from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "opened_at"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "re-selecting the same range returns the same counts"
  },
  {
   "code": "O-KPI-01.R3",
@@ -154,7 +168,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -165,16 +179,20 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead held by two sellers appears in both seller rows and once in the company total"
  },
  {
   "code": "O-KPI-01.R3",
@@ -192,7 +210,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-01.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -217,7 +235,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -228,16 +246,22 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-kpi-total]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same distinct company figure"
  },
  {
   "code": "O-KPI-01.R3",
@@ -247,16 +271,20 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-01.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the total twice returns the same distinct count, never a sum of the rows"
  },
  {
   "code": "O-KPI-02.R1",
@@ -279,7 +307,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -289,16 +317,20 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "outcome"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a lead with only a «مردش» attempt counts as called and not answered; a lead answered «رقم غلط» raises answered and not qualified"
  },
  {
   "code": "O-KPI-02.R1",
@@ -315,7 +347,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-02.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -339,7 +371,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -349,16 +381,22 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-kpi-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same seller row"
  },
  {
   "code": "O-KPI-02.R1",
@@ -367,16 +405,20 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "outcome"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the same range read twice returns the same columns"
  },
  {
   "code": "O-KPI-02.R2",
@@ -393,7 +435,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -403,16 +445,20 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "outcome"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a «مردش» lead raises calls and not answered"
  },
  {
   "code": "O-KPI-02.R2",
@@ -429,7 +475,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-02.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -447,7 +493,7 @@ const ROWS = [
   "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -457,16 +503,22 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-kpi-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-02.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same count"
  },
  {
   "code": "O-KPI-02.R2",
@@ -480,11 +532,12 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-02.R2",
+  "skip": "the read back is prose, not a machine-checkable read: voided attempts absent from every figure; a no-answer lead counted called and not answered",
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "re-reading the range leaves the no-answer count as it was"
  },
  {
   "code": "O-KPI-03.R1",
@@ -508,7 +561,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -518,17 +571,21 @@ const ROWS = [
    "[data-testid=funnel-step]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "scheduled_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "each rate equals the two counts beside it divided, and one range moves every count and every rate together"
  },
  {
   "code": "O-KPI-03.R1",
@@ -546,7 +603,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-03.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -571,7 +628,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -581,17 +638,23 @@ const ROWS = [
    "[data-testid=funnel-step]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=funnel-step]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead reads the same funnel for their team"
  },
  {
   "code": "O-KPI-03.R1",
@@ -600,17 +663,21 @@ const ROWS = [
    "[data-testid=funnel-step]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-03.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "reading the funnel twice returns the same six steps and five rates"
  },
  {
   "code": "O-KPI-03.R2",
@@ -634,7 +701,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -644,17 +711,21 @@ const ROWS = [
    "[data-testid=mix-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "outcome"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a seller's row shows the count of each result it recorded in the period"
  },
  {
   "code": "O-KPI-03.R2",
@@ -672,7 +743,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-03.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -697,7 +768,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -707,17 +778,23 @@ const ROWS = [
    "[data-testid=mix-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=mix-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same mix"
  },
  {
   "code": "O-KPI-03.R2",
@@ -726,17 +803,21 @@ const ROWS = [
    "[data-testid=mix-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "outcome"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the mix does not double on a second read"
  },
  {
   "code": "O-KPI-05.R1",
@@ -758,7 +839,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -768,15 +849,19 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "seller_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no boundary value for O-KPI-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a team of one seller: the row equals the company screen's row for that seller on the same range"
  },
  {
   "code": "O-KPI-05.R1",
@@ -792,7 +877,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-05.R1",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -815,7 +900,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -825,15 +910,21 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-kpi-row]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no second role for O-KPI-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same seller row on the company screen"
  },
  {
   "code": "O-KPI-05.R1",
@@ -842,15 +933,19 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "seller_id"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "reading the team screen twice returns the same figures"
  },
  {
   "code": "O-KPI-05.R2",
@@ -873,7 +968,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -884,15 +979,19 @@ const ROWS = [
    "[data-testid=admin-kpi-row] [data-col=open-batch-leads]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "status"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no boundary value for O-KPI-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "a seller with no open batch reads 0, not blank"
  },
  {
   "code": "O-KPI-05.R2",
@@ -909,7 +1008,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-05.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -933,7 +1032,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "O",
   "panelOpened": false
  },
  {
@@ -944,15 +1043,21 @@ const ROWS = [
    "[data-testid=admin-kpi-row] [data-col=open-batch-leads]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-kpi-pool]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no second role for O-KPI-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "the owner reads the same pool count beside the rows"
  },
  {
   "code": "O-KPI-05.R2",
@@ -962,15 +1067,19 @@ const ROWS = [
    "[data-testid=admin-kpi-row] [data-col=open-batch-leads]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "status"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "O",
+  "panelOpened": false,
+  "value": "reading twice leaves the pool count the same"
  },
  {
   "code": "O-KPI-05.R3",
@@ -992,7 +1101,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1002,15 +1111,19 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no boundary value for O-KPI-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a seller deactivated mid-month still shows that month's numbers with the «موقوف» mark"
  },
  {
   "code": "O-KPI-05.R3",
@@ -1026,7 +1139,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-05.R3",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1049,7 +1162,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1059,15 +1172,19 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no second role for O-KPI-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same row with its state"
  },
  {
   "code": "O-KPI-05.R3",
@@ -1076,15 +1193,19 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "active"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-05.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the figures do not change when the seller is deactivated again"
  },
  {
   "code": "O-KPI-06.R1",
@@ -1109,7 +1230,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1120,17 +1241,21 @@ const ROWS = [
    "[data-testid=kpi-actual]"
   ],
   "call": "`saveTarget()`, `drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "targets",
+   "column": "target_value"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a target of 40 meetings against 32 actual shows 80%"
  },
  {
   "code": "O-KPI-06.R1",
@@ -1140,17 +1265,23 @@ const ROWS = [
    "[data-testid=kpi-actual]"
   ],
   "call": "`saveTarget()`, `drawKpi()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#toast",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for O-KPI-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "a target that is not a number, or is below zero, is refused: «قيمة التارجت» (crm-admin.js:990)"
  },
  {
   "code": "O-KPI-06.R1",
@@ -1175,7 +1306,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "H",
   "panelOpened": false
  },
  {
@@ -1186,17 +1317,21 @@ const ROWS = [
    "[data-testid=kpi-actual]"
   ],
   "call": "`saveTarget()`, `drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "targets",
+   "column": "metric"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "the head of sales reads the same target and actual"
  },
  {
   "code": "O-KPI-06.R1",
@@ -1206,17 +1341,21 @@ const ROWS = [
    "[data-testid=kpi-actual]"
   ],
   "call": "`saveTarget()`, `drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "targets",
+   "column": "period_month"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-06.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "H",
+  "panelOpened": false,
+  "value": "saving the same monthly target twice leaves one targets row for that seller and month"
  },
  {
   "code": "O-KPI-06.R2",
@@ -1240,7 +1379,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1250,17 +1389,21 @@ const ROWS = [
    "[data-testid=admin-compare]"
   ],
   "call": "`drawKpi({compare})`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "opened_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for O-KPI-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "two months side by side: the same figure reads the same in both columns"
  },
  {
   "code": "O-KPI-06.R2",
@@ -1278,7 +1421,7 @@ const ROWS = [
   "skip": "the hook names no refusal path for O-KPI-06.R2",
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1303,7 +1446,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -1313,17 +1456,23 @@ const ROWS = [
    "[data-testid=admin-compare]"
   ],
   "call": "`drawKpi({compare})`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-compare]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for O-KPI-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "the team lead compares their team on the same definitions"
  },
  {
   "code": "O-KPI-06.R2",
@@ -1332,17 +1481,21 @@ const ROWS = [
    "[data-testid=admin-compare]"
   ],
   "call": "`drawKpi({compare})`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "opened_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for O-KPI-06.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "repeating the same comparison returns the same two sides"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

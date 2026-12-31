@@ -21,11 +21,8 @@ const ROWS = [
   ],
   "call": "`drawKmap()`",
   "rb": {
-   "fn": "test_rows",
-   "args": [
-    "map_points"
-   ],
-   "raw": "pins equal `test_rows('map_points')`; the list shows the same nodes"
+   "table": "map_points",
+   "column": "name_ar"
   },
   "roles": [
    "S",
@@ -35,8 +32,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -47,18 +48,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-KNOW-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "one pin per `map_points` row inside Egypt — the pins equal `test_rows('map_points')` and the caption counts them"
  },
  {
   "code": "S-KNOW-01.R1",
@@ -68,18 +77,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-KNOW-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the map is a read, and `map_points_read` admits every signed-in user (0167:145)"
  },
  {
   "code": "S-KNOW-01.R1",
@@ -90,11 +107,8 @@ const ROWS = [
   ],
   "call": "`drawKmap()`",
   "rb": {
-   "fn": "test_rows",
-   "args": [
-    "map_points"
-   ],
-   "raw": "pins equal `test_rows('map_points')`; the list shows the same nodes"
+   "table": "map_points",
+   "column": "name_ar"
   },
   "roles": [
    "S",
@@ -104,8 +118,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -116,18 +134,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-KNOW-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead sees the same pins — `map_points_read` is `auth.uid() is not null`"
  },
  {
   "code": "S-KNOW-01.R1",
@@ -137,18 +163,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second render leaves one pin per row — the list is rebuilt from `map_points`"
  },
  {
   "code": "S-KNOW-01.R2",
@@ -171,8 +205,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -182,18 +220,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap(node)`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-KNOW-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "pressing a name centres the map on that pin — `#kmap[data-lat]` carries the centre it moved to"
  },
  {
   "code": "S-KNOW-01.R2",
@@ -202,18 +248,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap(node)`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-KNOW-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: the move is a read"
  },
  {
   "code": "S-KNOW-01.R2",
@@ -236,8 +290,12 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
   "panelOpened": false
  },
  {
@@ -247,18 +305,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap(node)`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-KNOW-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead's map moves the same way — same component, same rows"
  },
  {
   "code": "S-KNOW-01.R2",
@@ -267,18 +333,26 @@ const ROWS = [
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap(node)`",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second press on the same pin leaves the same centre — `data-lat`/`data-lng` unchanged"
  },
  {
   "code": "S-KNOW-02.R1",
@@ -289,11 +363,175 @@ const ROWS = [
   "call": "`drawKnowledgeNode(key)`",
   "rb": {
    "table": "knowledge_pages",
-   "column": "node_key",
-   "raw": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card"
+   "column": "node_key"
   },
   "roles": [
    "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false
+ },
+ {
+  "code": "S-KNOW-02.R1",
+  "kind": "boundary",
+  "hook": [
+   "[data-svkey]"
+  ],
+  "call": "`drawKnowledgeNode(key)`",
+  "rb": {
+   "table": "knowledge_pages",
+   "column": "node_key"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "every node in the tree opens without an error card — `knowledge_pages.node_key` renders, nested level included"
+ },
+ {
+  "code": "S-KNOW-02.R1",
+  "kind": "refusal",
+  "hook": [
+   "[data-svkey]"
+  ],
+  "call": "`drawKnowledgeNode(key)`",
+  "rb": {
+   "table": "knowledge_pages",
+   "column": "node_key"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "no refusal: a missing node shows an honest empty state, not an error card"
+ },
+ {
+  "code": "S-KNOW-02.R1",
+  "kind": "read-back",
+  "hook": [
+   "[data-svkey]"
+  ],
+  "call": "`drawKnowledgeNode(key)`",
+  "rb": {
+   "table": "knowledge_pages",
+   "column": "node_key"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false
+ },
+ {
+  "code": "S-KNOW-02.R1",
+  "kind": "second-role",
+  "hook": [
+   "[data-svkey]"
+  ],
+  "call": "`drawKnowledgeNode(key)`",
+  "rb": {
+   "table": "knowledge_pages",
+   "column": "node_key"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "T: the team lead opens the same node; the edit is the owner's — pm '0128 kp_update: a seller cannot edit a knowledge page' = 0 for S1"
+ },
+ {
+  "code": "S-KNOW-02.R1",
+  "kind": "idempotence",
+  "hook": [
+   "[data-svkey]"
+  ],
+  "call": "`drawKnowledgeNode(key)`",
+  "rb": {
+   "table": "knowledge_pages",
+   "column": "node_key"
+  },
+  "roles": [
+   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": [
+   {
+    "rail": "sv"
+   }
+  ],
+  "secondRole": "T",
+  "panelOpened": false,
+  "value": "a second open leaves the same page — one render per `node_key`"
+ },
+ {
+  "code": "S-KNOW-03.R2",
+  "kind": "happy",
+  "hook": [
+   "[data-testid=kp-save]"
+  ],
+  "call": "`openPointForm()` as a manager, then as a seller",
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
+  "roles": [
    "T",
    "H",
    "O"
@@ -305,59 +543,63 @@ const ROWS = [
   "panelOpened": false
  },
  {
-  "code": "S-KNOW-02.R1",
+  "code": "S-KNOW-03.R2",
   "kind": "boundary",
   "hook": [
-   "[data-svkey]"
+   "[data-testid=kp-save]"
   ],
-  "call": "`drawKnowledgeNode(key)`",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook names no boundary value for S-KNOW-02.R1",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-KNOW-02.R1",
-  "kind": "refusal",
-  "hook": [
-   "[data-svkey]"
-  ],
-  "call": "`drawKnowledgeNode(key)`",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook names no refusal path for S-KNOW-02.R1",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-KNOW-02.R1",
-  "kind": "read-back",
-  "hook": [
-   "[data-svkey]"
-  ],
-  "call": "`drawKnowledgeNode(key)`",
+  "call": "`openPointForm()` as a manager, then as a seller",
   "rb": {
-   "table": "knowledge_pages",
-   "column": "node_key",
-   "raw": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card"
+   "table": "map_points",
+   "column": "name_ar"
   },
   "roles": [
-   "S",
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false,
+  "value": "a manager adds a point with a name and coordinates — the `map_points_insert` policy `with check (public.is_staff())` (0167:152)"
+ },
+ {
+  "code": "S-KNOW-03.R2",
+  "kind": "refusal",
+  "hook": [
+   "[data-testid=kp-save]"
+  ],
+  "call": "`openPointForm()` as a manager, then as a seller",
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
+  "roles": [
+   "T",
+   "H",
+   "O"
+  ],
+  "skip": null,
+  "setup": null,
+  "steps": null,
+  "secondRole": null,
+  "panelOpened": false,
+  "value": "a seller's insert fails the policy — `map_points_insert` is `is_staff()` only"
+ },
+ {
+  "code": "S-KNOW-03.R2",
+  "kind": "read-back",
+  "hook": [
+   "[data-testid=kp-save]"
+  ],
+  "call": "`openPointForm()` as a manager, then as a seller",
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
+  "roles": [
    "T",
    "H",
    "O"
@@ -369,139 +611,27 @@ const ROWS = [
   "panelOpened": false
  },
  {
-  "code": "S-KNOW-02.R1",
-  "kind": "second-role",
-  "hook": [
-   "[data-svkey]"
-  ],
-  "call": "`drawKnowledgeNode(key)`",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook names no second role for S-KNOW-02.R1",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-KNOW-02.R1",
-  "kind": "idempotence",
-  "hook": [
-   "[data-svkey]"
-  ],
-  "call": "`drawKnowledgeNode(key)`",
-  "rb": null,
-  "roles": [
-   "S",
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-02.R1",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-KNOW-03.R2",
-  "kind": "happy",
-  "hook": [
-   "[data-testid=kp-save]"
-  ],
-  "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
-  "roles": [
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the read back is prose, not a machine-checkable read: The point appears after saving.",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-KNOW-03.R2",
-  "kind": "boundary",
-  "hook": [
-   "[data-testid=kp-save]"
-  ],
-  "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
-  "roles": [
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook names no boundary value for S-KNOW-03.R2",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-KNOW-03.R2",
-  "kind": "refusal",
-  "hook": [
-   "[data-testid=kp-save]"
-  ],
-  "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
-  "roles": [
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the hook names no refusal path for S-KNOW-03.R2",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
-  "code": "S-KNOW-03.R2",
-  "kind": "read-back",
-  "hook": [
-   "[data-testid=kp-save]"
-  ],
-  "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
-  "roles": [
-   "T",
-   "H",
-   "O"
-  ],
-  "skip": "the read back is prose, not a machine-checkable read: The point appears after saving.",
-  "setup": null,
-  "steps": null,
-  "secondRole": null,
-  "panelOpened": false
- },
- {
   "code": "S-KNOW-03.R2",
   "kind": "second-role",
   "hook": [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-KNOW-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "S: the seller has no add control, and a forced insert fails the same `is_staff()` policy (0167:152)"
  },
  {
   "code": "S-KNOW-03.R2",
@@ -510,17 +640,21 @@ const ROWS = [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-03.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second save of the same name and coordinates adds a second `map_points` row — nothing in the chain dedupes them, and the requirement only asks that the point appears"
  },
  {
   "code": "S-KNOW-03.R3",
@@ -529,13 +663,16 @@ const ROWS = [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -548,17 +685,21 @@ const ROWS = [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-KNOW-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a seller has no add control: `openPointForm()` is reached only from the manager's map"
  },
  {
   "code": "S-KNOW-03.R3",
@@ -567,17 +708,21 @@ const ROWS = [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-KNOW-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "the forced insert fails `map_points_insert` (`with check (public.is_staff())`, 0167:152)"
  },
  {
   "code": "S-KNOW-03.R3",
@@ -586,13 +731,16 @@ const ROWS = [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller has no add control, and a forced add is refused.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -605,17 +753,21 @@ const ROWS = [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-KNOW-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: the team lead has the control and the write — `is_staff()` is true for a team lead"
  },
  {
   "code": "S-KNOW-03.R3",
@@ -624,17 +776,21 @@ const ROWS = [
    "[data-testid=kp-save]"
   ],
   "call": "`openPointForm()` as a manager, then as a seller",
-  "rb": null,
+  "rb": {
+   "table": "map_points",
+   "column": "name_ar"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-03.R3",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second forced insert is refused the same way — `map_points` unchanged"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

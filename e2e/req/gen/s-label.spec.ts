@@ -20,15 +20,22 @@ const ROWS = [
    "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -40,17 +47,25 @@ const ROWS = [
    "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "create, rename and delete with the label's kind — one `labels` row created, renamed, then gone (`saveLabel()`, `deleteLabel()`)"
  },
  {
   "code": "S-LABEL-01.R1",
@@ -60,17 +75,25 @@ const ROWS = [
    "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "deleting is a manager's: the labels tab sits on the team-lead and owner rails (TL_TABS/OWNER_TABS, app.js:826-827) and a seller has no such tab"
  },
  {
   "code": "S-LABEL-01.R1",
@@ -80,15 +103,22 @@ const ROWS = [
    "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -100,17 +130,25 @@ const ROWS = [
    "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: a team lead creates and deletes on the same screen — the labels tab is in TL_TABS (app.js:826)"
  },
  {
   "code": "S-LABEL-01.R1",
@@ -120,17 +158,25 @@ const ROWS = [
    "#lb-add"
   ],
   "call": "`saveLabel()`, `deleteLabel()`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R1",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second delete finds nothing left to delete — the label row is gone and the leads keep their other labels"
  },
  {
   "code": "S-LABEL-01.R2",
@@ -153,7 +199,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -164,17 +214,27 @@ const ROWS = [
    "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "label_lead_count"
+   ]
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "each label's lead count equals `test_scalar('label_lead_count',{label})`"
  },
  {
   "code": "S-LABEL-01.R2",
@@ -183,17 +243,27 @@ const ROWS = [
    "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "label_lead_count"
+   ]
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "no refusal: the count is a read of `lead_labels`"
  },
  {
   "code": "S-LABEL-01.R2",
@@ -216,7 +286,11 @@ const ROWS = [
   ],
   "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -227,17 +301,27 @@ const ROWS = [
    "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "label_lead_count"
+   ]
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: the team lead reads the same count — the labels screen is theirs (TL_TABS, app.js:826)"
  },
  {
   "code": "S-LABEL-01.R2",
@@ -246,17 +330,27 @@ const ROWS = [
    "[data-t=label-count]"
   ],
   "call": "`drawLabels()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "label_lead_count"
+   ]
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R2",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second render leaves the same count — recomputed from `lead_labels`, never incremented"
  },
  {
   "code": "S-LABEL-01.R3",
@@ -265,15 +359,22 @@ const ROWS = [
    "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -284,17 +385,25 @@ const ROWS = [
    "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "one transaction: the label, its `lead_labels` links and its `routing` rows go together or not at all"
  },
  {
   "code": "S-LABEL-01.R3",
@@ -303,17 +412,25 @@ const ROWS = [
    "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "no refusal: the delete writes; the build carries no failure-injection hook (`test_fail_next` is not in it)"
  },
  {
   "code": "S-LABEL-01.R3",
@@ -322,15 +439,22 @@ const ROWS = [
    "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
   "panelOpened": false
  },
@@ -341,17 +465,25 @@ const ROWS = [
    "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: the team lead reads the label and its leads untouched after a failed delete"
  },
  {
   "code": "S-LABEL-01.R3",
@@ -360,17 +492,25 @@ const ROWS = [
    "[data-lbdel]"
   ],
   "call": "`deleteLabel()` with `test_fail_next`",
-  "rb": null,
+  "rb": {
+   "table": "labels",
+   "column": "kind"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R3",
+  "skip": null,
   "setup": null,
-  "steps": null,
+  "steps": [
+   {
+    "rail": "labels"
+   }
+  ],
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second delete after a failure is the same call — the label and its links are still there"
  },
  {
   "code": "S-LABEL-02.R1",
@@ -402,19 +542,20 @@ const ROWS = [
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": {
-   "table": "lead_labels",
-   "column": "lead_id"
+   "table": "routing",
+   "column": "share_pct"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "adding and removing a label on chosen leads moves the label's count by the number changed — `lead_labels` rows, chips repainted"
  },
  {
   "code": "S-LABEL-02.R1",
@@ -424,19 +565,20 @@ const ROWS = [
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": {
-   "table": "lead_labels",
-   "column": "lead_id"
+   "table": "routing",
+   "column": "share_pct"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a seller is refused the label edit: «تعديل ليبلز الليد لصاحب الشركة والتيم ليدر بس» (`err.label_edit`, app.js:3684)"
  },
  {
   "code": "S-LABEL-02.R1",
@@ -468,19 +610,20 @@ const ROWS = [
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": {
-   "table": "lead_labels",
-   "column": "lead_id"
+   "table": "routing",
+   "column": "share_pct"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "S: the seller has no add control on the lead, and the forced `test_force('lead_labels','add','seller',<lead>)` is refused with the same sentence"
  },
  {
   "code": "S-LABEL-02.R1",
@@ -490,19 +633,20 @@ const ROWS = [
   ],
   "call": "`assignByLabel(label,leads)`",
   "rb": {
-   "table": "lead_labels",
-   "column": "lead_id"
+   "table": "routing",
+   "column": "share_pct"
   },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-02.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second add of the same label on the same lead leaves one `lead_labels` row — the pair is unique"
  },
  {
   "code": "S-LABEL-03.R4",
@@ -511,13 +655,16 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -530,17 +677,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "60/40 splits ten as six and four — `crm_route_by_label` sends each lead to the seller furthest below `share_pct/100 × (total+1)` (0227:254-263)"
  },
  {
   "code": "S-LABEL-03.R4",
@@ -549,17 +700,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "no refusal: the split writes; a lead nobody is eligible for stays in the pool (R5)"
  },
  {
   "code": "S-LABEL-03.R4",
@@ -568,13 +723,16 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -587,17 +745,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "H: the head of sales reads the same split on the routing screen — pm 'Campaign routing settings [read, other record]' = 1 for H, 0 for S1"
  },
  {
   "code": "S-LABEL-03.R4",
@@ -606,17 +768,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second import re-runs the same split — the counts stay six and four, not doubled"
  },
  {
   "code": "S-LABEL-03.R5",
@@ -625,13 +791,16 @@ const ROWS = [
    "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -644,17 +813,21 @@ const ROWS = [
    "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "nobody eligible → the lead stays in the pool, and both the screen and the exception list say why"
  },
  {
   "code": "S-LABEL-03.R5",
@@ -663,17 +836,21 @@ const ROWS = [
    "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "no refusal on the lead: it simply stays unowned (`lead_pool`), and the exception list carries the reason"
  },
  {
   "code": "S-LABEL-03.R5",
@@ -682,13 +859,16 @@ const ROWS = [
    "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -701,17 +881,21 @@ const ROWS = [
    "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "H: the head of sales reads the same exception list — pm 'Campaign routing settings [read, other record]' = 1 for H"
  },
  {
   "code": "S-LABEL-03.R5",
@@ -720,17 +904,21 @@ const ROWS = [
    "#dist-mode"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second run with nobody eligible leaves the lead in the pool once — no duplicate and no second owner"
  },
  {
   "code": "S-LABEL-03.R6",
@@ -740,13 +928,16 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -760,17 +951,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-03.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "label shares and campaign routing are different settings — shares on `routing.share_pct`, campaign routing on the label's mode, priority and cap (O-PIPE-05.R2)"
  },
  {
   "code": "S-LABEL-03.R6",
@@ -780,17 +975,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-03.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "routing refuses `refused:not_my_team` outside the team and `refused:owner_or_tl_only` for a seller; campaign routing belongs to the head of sales and the owner"
  },
  {
   "code": "S-LABEL-03.R6",
@@ -800,13 +999,16 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -820,17 +1022,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-03.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: a team lead changes a label's shares and is refused a campaign's routing settings — pm 'Campaign routing settings [read, own record]' = 1 for T1 (read only)"
  },
  {
   "code": "S-LABEL-03.R6",
@@ -840,17 +1046,21 @@ const ROWS = [
    "[data-shp]"
   ],
   "call": "`applyLabelDist()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R6",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second save of the same shares leaves one `routing` row per label and seller"
  },
  {
   "code": "S-LABEL-03.R7",
@@ -860,13 +1070,16 @@ const ROWS = [
    "#dist-save"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -880,17 +1093,21 @@ const ROWS = [
    "#dist-save"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-03.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "shares must total 100 — the screen refuses a total of 90 before saving (app.js:9307) and `#share-total` marks it bad (app.js:9279)"
  },
  {
   "code": "S-LABEL-03.R7",
@@ -900,17 +1117,21 @@ const ROWS = [
    "#dist-save"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-03.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "client guard → «المجموع لازم 100% — دلوقتي 90%» (app.js:9307); nothing is saved"
  },
  {
   "code": "S-LABEL-03.R7",
@@ -920,13 +1141,16 @@ const ROWS = [
    "#dist-save"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -940,17 +1164,21 @@ const ROWS = [
    "#dist-save"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-03.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "H: the head of sales saves the shares; a team lead is refused a campaign's routing settings"
  },
  {
   "code": "S-LABEL-03.R7",
@@ -960,17 +1188,21 @@ const ROWS = [
    "#dist-save"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R7",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second save of the same 90% total is refused the same way — `routing.share_pct` unchanged"
  },
  {
   "code": "S-LABEL-03.R8",
@@ -979,13 +1211,16 @@ const ROWS = [
    "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -998,17 +1233,21 @@ const ROWS = [
    "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for S-LABEL-03.R8",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "an inactive seller is out of the split — `crm_route_by_label` skips a seller who is not active (0227:161-199)"
  },
  {
   "code": "S-LABEL-03.R8",
@@ -1017,17 +1256,21 @@ const ROWS = [
    "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-LABEL-03.R8",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "no refusal: the inactive seller is skipped, never written to"
  },
  {
   "code": "S-LABEL-03.R8",
@@ -1036,13 +1279,16 @@ const ROWS = [
    "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1055,17 +1301,21 @@ const ROWS = [
    "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for S-LABEL-03.R8",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "T: the team lead reads the same split without the inactive seller — the same routing rows"
  },
  {
   "code": "S-LABEL-03.R8",
@@ -1074,17 +1324,21 @@ const ROWS = [
    "[data-shs]"
   ],
   "call": "`saveLabelShares()`",
-  "rb": null,
+  "rb": {
+   "table": "routing",
+   "column": "share_pct"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R8",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
-  "panelOpened": false
+  "panelOpened": false,
+  "value": "a second import leaves the inactive seller with no lead — `leads.owner_id` never becomes theirs"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

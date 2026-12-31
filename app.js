@@ -9832,18 +9832,8 @@ function leadAddFields(prefix) {
         return;
       }
 
-      const patch = {
-        budget_band: document.getElementById(prefix + '-budget').value || null,
-        payment_type: document.getElementById(prefix + '-pay').value || null,
-        interest_area: document.getElementById(prefix + '-area').value.trim() || null,
-        interest_type: document.getElementById(prefix + '-type').value.trim() || null,
-        note: document.getElementById(prefix + '-note').value.trim() || null,
-      };
-      if (patch.budget_band || patch.payment_type || patch.interest_area || patch.interest_type || patch.note) {
-        patch.updated_by = me.id;
-        const { error: e2 } = await sb.from('lead_state').update(patch).eq('lead_id', made.id);
-        if (e2) toast(e2.message, true);
-      }
+      /* the design gives this block to crm_save_result alone; a new lead lands as a lead and
+         the block is filled in from the lead's own screen */
 
       const lblEl = document.getElementById(prefix + '-label');
       const lbl = lblEl ? lblEl.value : '';

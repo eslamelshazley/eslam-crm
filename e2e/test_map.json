@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-31T11:28:35.982Z",
+  "generated_at": "2026-12-31T11:43:48.171Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 220,
-    "partial": 131,
+    "covered": 241,
+    "partial": 110,
     "none": 0,
     "not_testable": 8,
-    "blocked": 123,
+    "blocked": 102,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2388,
-    "cases_mapped": 2383,
-    "cases_runnable": 410,
+    "cases_total": 2416,
+    "cases_mapped": 2411,
+    "cases_runnable": 438,
     "cases_skipped_at_collection": 1973,
     "orphan_cases": 0,
     "harness_cases": 5,
@@ -28,15 +28,15 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 65
+        "requirements": 58
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 51
+        "requirements": 38
       },
       {
         "reason": "named query not in the hook layer",
-        "requirements": 5
+        "requirements": 4
       },
       {
         "reason": "unrendered",
@@ -844,6 +844,13 @@
           "source": "written"
         },
         {
+          "file": "req/wc-a-auth.spec.ts",
+          "name": "A-AUTH-06.R1-a · each role gets its own rail: seven tabs for a seller, sixteen for the owner, and the named extras for the two middle roles",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
           "file": "tests/09-hos.spec.ts",
           "name": "A-AUTH-06.R1 · شاشته: كل البيانات، ومن غير شاشات المالك",
           "kind": null,
@@ -1259,9 +1266,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1304,6 +1311,20 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #lead-search",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-01.R1-a · the header search waits for a second character",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-01.R1-b · a result names the lead and its number",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1314,9 +1335,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1359,6 +1380,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-01.R2-a · picking a result opens that lead and marks its tab",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1369,9 +1397,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1414,6 +1442,20 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-02.R3-a · a valid phone and email save and read back on the profile",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-02.R3-b · the popup opens on what the server holds, and the name is read-only",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1424,9 +1466,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1469,6 +1511,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-02.R4",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-02.R4-a · a phone already on another account is refused and nothing changes",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1873,9 +1922,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1918,6 +1967,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-06.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-06.R1-a · the install row is offered only when the browser can prompt",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1928,9 +1984,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -1973,6 +2029,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-07.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-07.R2-a · a stored build that differs reloads the page once",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -1983,9 +2046,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -2028,6 +2091,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-07.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-07.R3-a · a new worker taking over an open tab reloads it once",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2128,9 +2198,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -2173,6 +2243,20 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-09.R2-a · a typed draft is kept per user and per screen",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-09.R2-b · the draft comes back when the form is drawn again",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2183,9 +2267,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -2228,6 +2312,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-09.R3-a · signing out drops the drafts",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2238,9 +2329,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -2283,6 +2374,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R4",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-09.R4-a · a draft whose lead is not visible goes at the next load",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2293,9 +2391,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -2338,6 +2436,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-09.R5",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-09.R5-a · a draft older than thirty days is dropped",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2348,9 +2453,9 @@
       "area": "A-SHELL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/a-shell.spec.ts",
@@ -2393,6 +2498,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-10.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/h1-access-and-shell.spec.ts",
+          "name": "A-SHELL-10.R1-a · a row shows the Cairo time, not the browser time",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -2597,6 +2709,13 @@
         {
           "file": "req/wc-a-ui.spec.ts",
           "name": "A-UI-03.R2-a · جديد shows three boxes and فولو adds الاهتمام و CIL والمتابعة in their places",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/wc-a-ui.spec.ts",
+          "name": "A-UI-03.R2-b · the meeting result renames المتابعة to الميتنج and brings the meeting box up in its place",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -4423,9 +4542,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "named query not in the hook layer",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4468,6 +4587,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-08.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-08.R2 · the label picker shows only when the list carries a label",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -4478,9 +4604,9 @@
       "area": "S-PIPE",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-pipe.spec.ts",
@@ -4523,6 +4649,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-PIPE-08.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-pipeline.spec.ts",
+          "name": "S-PIPE-08.R3 · the picker narrows the list to one label, and «كل الليبلز» brings every row back",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9677,9 +9810,9 @@
       "area": "S-LEAD",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-lead.spec.ts",
@@ -9722,6 +9855,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-LEAD-19.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/wa-lead.spec.ts",
+          "name": "S-LEAD-19.R1 · a boss labels a lead from the data table and the chips repaint without a reload",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -9960,6 +10100,13 @@
         {
           "file": "req/wc-s-deal.spec.ts",
           "name": "S-DEAL-01.R1-a · a held-meeting lead records exactly one sale and a second one is refused",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/wc-s-deal.spec.ts",
+          "name": "S-DEAL-01.R1-b · the sales table cannot be written straight from a client, only through its function",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -10504,9 +10651,9 @@
       "area": "S-CAL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-cal.spec.ts",
@@ -10549,6 +10696,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-CAL-02.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-CAL-02.R1-a · switching to the week and back keeps the day and its events",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -10917,9 +11071,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -10962,6 +11116,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=notif-mark-all]",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-02.R1-a · mark all read empties the unread count, the badge and every row",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -11302,9 +11463,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -11347,6 +11508,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=push-msg]",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-04.R2-a · a browser that has blocked notifications says so instead of failing silently",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -12142,9 +12310,9 @@
       "area": "S-REQ",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-req.spec.ts",
@@ -12187,6 +12355,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=req-list]",
           "source": "generated"
+        },
+        {
+          "file": "req/h4-resale-and-team.spec.ts",
+          "name": "S-REQ-01.R1-a · the three lists each carry their own count and their own rows",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -12648,6 +12823,13 @@
           "kind": null,
           "skip": null,
           "source": "written"
+        },
+        {
+          "file": "req/wc-s-bcast.spec.ts",
+          "name": "S-BCAST-01.R4-b · a head of sales reaches the company, not a team",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -12954,9 +13136,9 @@
       "area": "S-TOOLS",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-tools.spec.ts",
@@ -12999,6 +13181,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=roi-year-rate]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-TOOLS-01.R4-a · the sheet comes back as it was left, per user, on the device",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13339,9 +13528,9 @@
       "area": "S-LABEL",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-label.spec.ts",
@@ -13384,6 +13573,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=lbl-count]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-LABEL-01.R2-a · each label row carries the number of leads on it",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -34082,6 +34278,96 @@
       "skip": null
     },
     {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-01.R1-a · the header search waits for a second character",
+      "requirement": "A-SHELL-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-01.R1-b · a result names the lead and its number",
+      "requirement": "A-SHELL-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-01.R2-a · picking a result opens that lead and marks its tab",
+      "requirement": "A-SHELL-01.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-06.R1-a · the install row is offered only when the browser can prompt",
+      "requirement": "A-SHELL-06.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-07.R2-a · a stored build that differs reloads the page once",
+      "requirement": "A-SHELL-07.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-09.R2-a · a typed draft is kept per user and per screen",
+      "requirement": "A-SHELL-09.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-09.R2-b · the draft comes back when the form is drawn again",
+      "requirement": "A-SHELL-09.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-09.R3-a · signing out drops the drafts",
+      "requirement": "A-SHELL-09.R3",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-09.R4-a · a draft whose lead is not visible goes at the next load",
+      "requirement": "A-SHELL-09.R4",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-09.R5-a · a draft older than thirty days is dropped",
+      "requirement": "A-SHELL-09.R5",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-10.R1-a · a row shows the Cairo time, not the browser time",
+      "requirement": "A-SHELL-10.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-02.R3-a · a valid phone and email save and read back on the profile",
+      "requirement": "A-SHELL-02.R3",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-02.R3-b · the popup opens on what the server holds, and the name is read-only",
+      "requirement": "A-SHELL-02.R3",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-02.R4-a · a phone already on another account is refused and nothing changes",
+      "requirement": "A-SHELL-02.R4",
+      "skip": null
+    },
+    {
+      "file": "req/h1-access-and-shell.spec.ts",
+      "name": "A-SHELL-07.R3-a · a new worker taking over an open tab reloads it once",
+      "requirement": "A-SHELL-07.R3",
+      "skip": null
+    },
+    {
       "file": "req/h2-working-the-pipeline.spec.ts",
       "name": "S-PIPE-02.R1-a · an open batch shows its lead count and the close button",
       "requirement": "S-PIPE-02.R1",
@@ -34169,6 +34455,42 @@
       "file": "req/h2-working-the-pipeline.spec.ts",
       "name": "S-PIPE-01.R4-e · the seller keeps the batch on screen after a refused pull",
       "requirement": "S-PIPE-01.R4",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-02.R1-a · mark all read empties the unread count, the badge and every row",
+      "requirement": "S-NOTIF-02.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-04.R2-a · a browser that has blocked notifications says so instead of failing silently",
+      "requirement": "S-NOTIF-04.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-CAL-02.R1-a · switching to the week and back keeps the day and its events",
+      "requirement": "S-CAL-02.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h4-resale-and-team.spec.ts",
+      "name": "S-REQ-01.R1-a · the three lists each carry their own count and their own rows",
+      "requirement": "S-REQ-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-LABEL-01.R2-a · each label row carries the number of leads on it",
+      "requirement": "S-LABEL-01.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-TOOLS-01.R4-a · the sheet comes back as it was left, per user, on the device",
+      "requirement": "S-TOOLS-01.R4",
       "skip": null
     },
     {
@@ -34982,6 +35304,12 @@
       "skip": null
     },
     {
+      "file": "req/wa-lead.spec.ts",
+      "name": "S-LEAD-19.R1 · a boss labels a lead from the data table and the chips repaint without a reload",
+      "requirement": "S-LEAD-19.R1",
+      "skip": null
+    },
+    {
       "file": "req/wa-pipeline.spec.ts",
       "name": "S-PIPE-05.R2 · the CIL chip sits unmarked before the CIL is sent and marked after",
       "requirement": "S-PIPE-05.R2",
@@ -35084,6 +35412,24 @@
       "skip": null
     },
     {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-08.R2 · the label picker shows only when the list carries a label",
+      "requirement": "S-PIPE-08.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wa-pipeline.spec.ts",
+      "name": "S-PIPE-08.R3 · the picker narrows the list to one label, and «كل الليبلز» brings every row back",
+      "requirement": "S-PIPE-08.R3",
+      "skip": null
+    },
+    {
+      "file": "req/wc-a-auth.spec.ts",
+      "name": "A-AUTH-06.R1-a · each role gets its own rail: seven tabs for a seller, sixteen for the owner, and the named extras for the two middle roles",
+      "requirement": "A-AUTH-06.R1",
+      "skip": null
+    },
+    {
       "file": "req/wc-a-auth.spec.ts",
       "name": "A-AUTH-04.R2-a · signing out empties both screens and a reload cannot repaint them",
       "requirement": "A-AUTH-04.R2",
@@ -35122,6 +35468,12 @@
     {
       "file": "req/wc-a-ui.spec.ts",
       "name": "A-UI-03.R2-a · جديد shows three boxes and فولو adds الاهتمام و CIL والمتابعة in their places",
+      "requirement": "A-UI-03.R2",
+      "skip": null
+    },
+    {
+      "file": "req/wc-a-ui.spec.ts",
+      "name": "A-UI-03.R2-b · the meeting result renames المتابعة to الميتنج and brings the meeting box up in its place",
       "requirement": "A-UI-03.R2",
       "skip": null
     },
@@ -35181,6 +35533,12 @@
     },
     {
       "file": "req/wc-s-bcast.spec.ts",
+      "name": "S-BCAST-01.R4-b · a head of sales reaches the company, not a team",
+      "requirement": "S-BCAST-01.R4",
+      "skip": null
+    },
+    {
+      "file": "req/wc-s-bcast.spec.ts",
       "name": "S-BCAST-01.R2-a · one recipient row per person, and the recipient sees it once",
       "requirement": "S-BCAST-01.R2",
       "skip": null
@@ -35200,6 +35558,12 @@
     {
       "file": "req/wc-s-deal.spec.ts",
       "name": "S-DEAL-01.R1-a · a held-meeting lead records exactly one sale and a second one is refused",
+      "requirement": "S-DEAL-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/wc-s-deal.spec.ts",
+      "name": "S-DEAL-01.R1-b · the sales table cannot be written straight from a client, only through its function",
       "requirement": "S-DEAL-01.R1",
       "skip": null
     },

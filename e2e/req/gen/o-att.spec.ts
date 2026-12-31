@@ -680,7 +680,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -693,20 +693,24 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "check_in_m"
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the hook names no boundary value for S-ATT-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "one row per person per day: `attendance` is keyed on `profile_id` and `work_day` and the punch upserts it (0132:105-110), with the distance in metres from the nearest active `office_points` row kept in `check_in_m`/`check_out_m` (0132:80-88)"
  },
  {
   "code": "S-ATT-01.R1",
@@ -715,20 +719,24 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "check_out_at"
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the hook names no refusal path for S-ATT-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a second check-in is refused `already_in` and a second check-out `already_out` (0132:38-46), so the day keeps its one row"
  },
  {
   "code": "S-ATT-01.R1",
@@ -750,7 +758,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -763,20 +771,24 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch('in')` then `('out')`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "check_in_at"
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the hook names no second role for S-ATT-01.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a team lead punches on their own row — the function keys every write on `auth.uid()` (0132:66), so their punch writes their `attendance` row and never the seller's"
  },
  {
   "code": "S-ATT-01.R1",
@@ -798,7 +810,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -811,16 +823,22 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#punch",
+    "expect": "text",
+    "value": "تسجيل حضور"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: nothing written each time; the message names the reason, including that the location could not be read",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -833,20 +851,24 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "check_in_at"
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the hook names no boundary value for S-ATT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "three refusals, each a `reason` in the answer: `already_in`, `already_out` (0132:38-46) and `no_location` when the coordinates are null (0132:75); nothing is written because each returns before the insert"
  },
  {
   "code": "S-ATT-01.R2",
@@ -855,20 +877,24 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "check_in_at"
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the hook names no refusal path for S-ATT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "`no_location` (0132:75) is the screen's «مقدرتش أجيب موقعك» (app.js:9011). The requirement quotes the longer «مقدرتش أجيب موقعك، جرّب تاني» and the build's toast stops at «موقعك» — reported as a wording defect, not asserted here"
  },
  {
   "code": "S-ATT-01.R2",
@@ -877,16 +903,22 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#punch",
+    "expect": "text",
+    "value": "تسجيل حضور"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: nothing written each time; the message names the reason, including that the location could not be read",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -899,20 +931,24 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "check_in_at"
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the hook names no second role for S-ATT-01.R2",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a team lead's punch is refused on the same three paths for their own row — `auth.uid()` (0132:66)"
  },
  {
   "code": "S-ATT-01.R2",
@@ -921,16 +957,22 @@ const ROWS = [
    "#punch"
   ],
   "call": "`crm_attendance_punch`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "#punch",
+    "expect": "text",
+    "value": "تسجيل حضور"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: nothing written each time; the message names the reason, including that the location could not be read",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

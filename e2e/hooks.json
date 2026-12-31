@@ -10650,7 +10650,28 @@
   "call": "`crm_attendance_punch('in')` then `('out')`",
   "readback": "`attendance.check_in_at`, `check_out_at`, distance for the day",
   "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "read_strength": "none"
+  "read_strength": "none",
+  "boundary": {
+   "value": "one row per person per day: `attendance` is keyed on `profile_id` and `work_day` and the punch upserts it (0132:105-110), with the distance in metres from the nearest active `office_points` row kept in `check_in_m`/`check_out_m` (0132:80-88)",
+   "rb": {
+    "table": "attendance",
+    "column": "check_in_m"
+   }
+  },
+  "refusal": {
+   "value": "a second check-in is refused `already_in` and a second check-out `already_out` (0132:38-46), so the day keeps its one row",
+   "rb": {
+    "table": "attendance",
+    "column": "check_out_at"
+   }
+  },
+  "second_role": {
+   "value": "a team lead punches on their own row — the function keys every write on `auth.uid()` (0132:66), so their punch writes their `attendance` row and never the seller's",
+   "rb": {
+    "table": "attendance",
+    "column": "check_in_at"
+   }
+  }
  },
  {
   "area": "O-ATT",
@@ -10660,7 +10681,33 @@
   "call": "`crm_attendance_punch`",
   "readback": "nothing written each time; the message names the reason, including that the location could not be read",
   "unrendered": "the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "read_strength": "none"
+  "read_strength": "none",
+  "boundary": {
+   "value": "three refusals, each a `reason` in the answer: `already_in`, `already_out` (0132:38-46) and `no_location` when the coordinates are null (0132:75); nothing is written because each returns before the insert",
+   "rb": {
+    "table": "attendance",
+    "column": "check_in_at"
+   }
+  },
+  "refusal": {
+   "value": "`no_location` (0132:75) is the screen's «مقدرتش أجيب موقعك» (app.js:9011). The requirement quotes the longer «مقدرتش أجيب موقعك، جرّب تاني» and the build's toast stops at «موقعك» — reported as a wording defect, not asserted here",
+   "rb": {
+    "table": "attendance",
+    "column": "check_in_at"
+   }
+  },
+  "second_role": {
+   "value": "a team lead's punch is refused on the same three paths for their own row — `auth.uid()` (0132:66)",
+   "rb": {
+    "table": "attendance",
+    "column": "check_in_at"
+   }
+  },
+  "dom": {
+   "selector": "#punch",
+   "expect": "text",
+   "value": "تسجيل حضور"
+  }
  },
  {
   "area": "A-AUTH",
@@ -13345,7 +13392,8 @@
   "rb": {
    "table": "attempts",
    "column": "channel"
-  }
+  },
+  "readback_why": "the row asserts an absence — pressing «اتصال» or «واتساب» writes no `attempts` row and leaves `leads.attempt_count` alone — and a table read back would pass on the row an earlier save wrote; checkable with a `test_rows('attempts')` count taken before and after the press, which the hook layer has no form for"
  },
  {
   "area": "S-LEAD",

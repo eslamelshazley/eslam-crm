@@ -24,7 +24,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: dist_buckets",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -38,7 +39,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -52,7 +54,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -66,7 +69,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: dist_buckets",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -80,7 +84,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-01.R1",
@@ -94,7 +99,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -113,7 +119,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -128,7 +135,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -143,7 +151,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -162,7 +171,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -177,7 +187,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R1",
@@ -192,7 +203,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -206,7 +218,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -220,7 +233,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -234,7 +248,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -248,7 +263,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: owner null, `status_code` new, `callback_at` null, open `batch_leads` row closed, previous seller notified, `meetings` kept, `resale_interests` kept",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -262,7 +278,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-02.R2",
@@ -276,7 +293,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -290,7 +308,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -304,7 +323,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-DIST-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -318,7 +338,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-DIST-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -332,7 +353,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the read back is prose, not a machine-checkable read: only sellers in the team appear as targets; `test_force` on another team refused",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -346,7 +368,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-DIST-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-04.R1",
@@ -360,7 +383,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -376,7 +400,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: seller_load",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -392,7 +417,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -408,7 +434,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -424,7 +451,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: seller_load",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -440,7 +468,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-05.R1",
@@ -456,7 +485,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -470,7 +500,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -484,7 +515,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -498,7 +530,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -512,7 +545,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A move reassigns the leads and adds one pull to each.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -526,7 +560,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R4",
@@ -540,7 +575,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -554,7 +590,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -568,7 +605,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -582,7 +620,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -596,7 +635,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's move outside their team is refused.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -610,7 +650,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R5",
@@ -624,7 +665,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -641,7 +683,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -658,7 +701,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -675,7 +719,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -692,7 +737,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: The move shows its count first and records the reason.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -709,7 +755,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R6",
@@ -726,7 +773,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -743,7 +791,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -760,7 +809,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DIST-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -777,7 +827,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DIST-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -794,7 +845,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: No lead ends with two owners.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -811,7 +863,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DIST-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-03.R7",
@@ -828,7 +881,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DIST-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -844,7 +898,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -860,7 +915,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -876,7 +932,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -892,7 +949,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -908,7 +966,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R2",
@@ -924,7 +983,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -940,7 +1000,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -956,7 +1017,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -972,7 +1034,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -988,7 +1051,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1004,7 +1068,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R3",
@@ -1020,7 +1085,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1036,7 +1102,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1052,7 +1119,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1068,7 +1136,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1084,7 +1153,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1100,7 +1170,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DIST-06.R4",
@@ -1116,7 +1187,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=dist-cap]",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

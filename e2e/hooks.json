@@ -37,7 +37,12 @@
   "code": "A-AUTH-03.R1",
   "hook": "`[data-testid=avatar-menu]`, `[data-testid=menu-logout]`",
   "call": "`signOut()`",
-  "readback": "session null from `auth.getSession`"
+  "readback": "session null from `auth.getSession`",
+  "steps": [
+   {
+    "click": "[data-testid=avatar-menu]"
+   }
+  ]
  },
  {
   "area": "A-AUTH",
@@ -249,7 +254,12 @@
   "code": "A-UI-01.R1",
   "hook": "`[data-testid=lead-panel]`",
   "call": "`drawPanel(i)`",
-  "readback": "`test_scalar('panel_field_dupes')` returns an empty array"
+  "readback": "`test_scalar('panel_field_dupes')` returns an empty array",
+  "steps": [
+   {
+    "click": "[data-testid=lead-row]"
+   }
+  ]
  },
  {
   "area": "A-UI",

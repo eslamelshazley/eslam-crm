@@ -27,7 +27,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: requests_by_bucket",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-01.R1",
@@ -44,7 +45,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-REQ-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-01.R1",
@@ -61,7 +63,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-REQ-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-01.R1",
@@ -78,7 +81,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: requests_by_bucket",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-01.R1",
@@ -95,7 +99,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-REQ-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-01.R1",
@@ -112,7 +117,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -129,7 +135,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -146,7 +153,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-REQ-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -163,7 +171,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-REQ-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -180,7 +189,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -197,7 +207,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-REQ-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R2",
@@ -214,7 +225,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -231,7 +243,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -248,7 +261,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-REQ-02.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -265,7 +279,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-REQ-02.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -282,7 +297,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -299,7 +315,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-REQ-02.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R3",
@@ -316,7 +333,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -333,7 +351,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -350,7 +369,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-REQ-02.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -367,7 +387,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-REQ-02.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -384,7 +405,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -401,7 +423,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-REQ-02.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R4",
@@ -418,7 +441,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -439,7 +463,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -456,7 +481,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-REQ-02.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -473,7 +499,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-REQ-02.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -494,7 +521,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -511,7 +539,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-REQ-02.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-02.R5",
@@ -528,7 +557,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -549,7 +579,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -566,7 +597,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-REQ-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -583,7 +615,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-REQ-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -604,7 +637,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -621,7 +655,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-REQ-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R2",
@@ -638,7 +673,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -660,7 +696,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -677,7 +714,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-REQ-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -694,7 +732,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-REQ-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -716,7 +755,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -733,7 +773,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-REQ-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-REQ-03.R3",
@@ -750,7 +791,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

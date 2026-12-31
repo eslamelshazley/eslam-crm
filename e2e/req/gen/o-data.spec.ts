@@ -26,7 +26,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: data_query",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -42,7 +43,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -58,7 +60,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -74,7 +77,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: data_query",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -90,7 +94,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R1",
@@ -106,7 +111,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -121,7 +127,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -136,7 +143,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -151,7 +159,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -166,7 +175,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the result equals the intersection of the two filters, not the last one",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -181,7 +191,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-01.R2",
@@ -196,7 +207,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -215,7 +227,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -230,7 +243,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -245,7 +259,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -264,7 +279,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -279,7 +295,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R1",
@@ -294,7 +311,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -309,7 +327,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -324,7 +343,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -339,7 +359,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -354,7 +375,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: no filter set; the count equals the unfiltered total",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -369,7 +391,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-02.R2",
@@ -384,7 +407,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -400,7 +424,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: data_page",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -416,7 +441,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -432,7 +458,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -448,7 +475,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: data_page",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -464,7 +492,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R1",
@@ -480,7 +509,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -495,7 +525,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -510,7 +541,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -525,7 +557,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -540,7 +573,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `localStorage['cols:<uid>']` and the restored columns after reload",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -555,7 +589,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-03.R2",
@@ -570,7 +605,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -585,7 +621,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -600,7 +637,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -615,7 +653,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -630,7 +669,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: file named `crm-leads-YYYY-MM-DD.csv`, starts with the UTF-8 BOM, Arabic header row",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -645,7 +685,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R1",
@@ -660,7 +701,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -675,7 +717,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -690,7 +733,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -705,7 +749,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -720,7 +765,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the cell is neutralised for `=`, `+`, `-`, `@` and a leading tab; plain numbers untouched",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -735,7 +781,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R2",
@@ -750,7 +797,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -769,7 +817,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -784,7 +833,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-04.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -799,7 +849,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -818,7 +869,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -833,7 +885,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-04.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R3",
@@ -848,7 +901,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -863,7 +917,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; the row repaints",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -878,7 +933,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -893,7 +949,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -908,7 +965,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `lead_labels` row added; the row repaints",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -923,7 +981,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-05.R1",
@@ -938,7 +997,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -952,7 +1012,8 @@ const ROWS = [
    "T"
   ],
   "skip": "named query not in the hook layer: team_leads_data",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -966,7 +1027,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no boundary value for O-DATA-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -980,7 +1042,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no refusal path for O-DATA-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -994,7 +1057,8 @@ const ROWS = [
    "T"
   ],
   "skip": "named query not in the hook layer: team_leads_data",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -1008,7 +1072,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook names no second role for O-DATA-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-06.R1",
@@ -1022,7 +1087,8 @@ const ROWS = [
    "T"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-06.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1038,7 +1104,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1054,7 +1121,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-04.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1070,7 +1138,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1086,7 +1155,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead's export holds their team's rows only.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1102,7 +1172,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-04.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R5",
@@ -1118,7 +1189,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1134,7 +1206,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1150,7 +1223,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-DATA-04.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1166,7 +1240,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-DATA-04.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1182,7 +1257,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A filtered export matches the count on screen.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1198,7 +1274,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-DATA-04.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-DATA-04.R6",
@@ -1214,7 +1291,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-DATA-04.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

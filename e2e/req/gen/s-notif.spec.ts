@@ -34,7 +34,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -52,7 +53,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -70,7 +72,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -94,7 +97,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -112,7 +116,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R1",
@@ -130,7 +135,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -151,7 +157,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -168,7 +175,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -185,7 +193,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -206,7 +215,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -223,7 +233,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-01.R2",
@@ -240,7 +251,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -261,7 +273,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -278,7 +291,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -295,7 +309,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -316,7 +331,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -333,7 +349,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-02.R1",
@@ -350,7 +367,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -367,7 +385,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: notif_events",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -384,7 +403,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -401,7 +421,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -418,7 +439,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: notif_events",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -435,7 +457,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R1",
@@ -452,7 +475,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -473,7 +497,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -490,7 +515,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -507,7 +533,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -528,7 +555,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -545,7 +573,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R2",
@@ -562,7 +591,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -579,7 +609,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: notif_meta",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -596,7 +627,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -613,7 +645,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -630,7 +663,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: notif_meta",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -647,7 +681,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R3",
@@ -664,7 +699,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -684,7 +720,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -704,7 +741,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -724,7 +762,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -744,7 +783,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -764,7 +804,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R1",
@@ -784,7 +825,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -801,7 +843,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -818,7 +861,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -835,7 +879,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -852,7 +897,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -869,7 +915,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-04.R2",
@@ -886,7 +933,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -903,7 +951,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -920,7 +969,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -937,7 +987,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -954,7 +1005,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -971,7 +1023,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R1",
@@ -988,7 +1041,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1005,7 +1059,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1022,7 +1077,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1039,7 +1095,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1056,7 +1113,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1073,7 +1131,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R6",
@@ -1090,7 +1149,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1111,7 +1171,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1128,7 +1189,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1145,7 +1207,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1166,7 +1229,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1183,7 +1247,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-03.R7",
@@ -1200,7 +1265,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1217,7 +1283,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1234,7 +1301,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1251,7 +1319,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1268,7 +1337,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1285,7 +1355,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R3",
@@ -1302,7 +1373,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1319,7 +1391,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1336,7 +1409,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-NOTIF-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1353,7 +1427,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-NOTIF-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1370,7 +1445,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1387,7 +1463,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-NOTIF-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-NOTIF-05.R4",
@@ -1404,7 +1481,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

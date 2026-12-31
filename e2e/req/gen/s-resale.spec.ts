@@ -26,7 +26,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R1",
@@ -42,7 +43,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R1",
@@ -58,7 +60,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R1",
@@ -74,7 +77,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R1",
@@ -90,7 +94,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R1",
@@ -106,7 +111,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-row]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R2",
@@ -122,7 +128,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R2",
@@ -138,7 +145,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R2",
@@ -154,7 +162,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R2",
@@ -170,7 +179,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R2",
@@ -186,7 +196,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-01.R2",
@@ -202,7 +213,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-filter]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R2",
@@ -218,7 +230,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R2",
@@ -234,7 +247,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R2",
@@ -250,7 +264,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R2",
@@ -266,7 +281,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R2",
@@ -282,7 +298,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R2",
@@ -298,7 +315,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-photo]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R3",
@@ -315,7 +333,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R3",
@@ -332,7 +351,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R3",
@@ -349,7 +369,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R3",
@@ -366,7 +387,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R3",
@@ -383,7 +405,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R3",
@@ -400,7 +423,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-03.R1",
@@ -417,7 +441,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-03.R1",
@@ -434,7 +459,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-RESALE-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-03.R1",
@@ -451,7 +477,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-RESALE-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-03.R1",
@@ -468,7 +495,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `resale_interests` row linking that lead to the unit",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-03.R1",
@@ -485,7 +513,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-RESALE-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-03.R1",
@@ -502,7 +531,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-RESALE-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-04.R1",
@@ -519,7 +549,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=req-decide]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-04.R1",
@@ -536,7 +567,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=req-decide]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-04.R1",
@@ -553,7 +585,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=req-decide]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-04.R1",
@@ -570,7 +603,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=req-decide]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-04.R1",
@@ -587,7 +621,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=req-decide]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-04.R1",
@@ -604,7 +639,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=req-decide]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-05.R1",
@@ -620,7 +656,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-status]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-05.R1",
@@ -636,7 +673,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-status]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-05.R1",
@@ -652,7 +690,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-status]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-05.R1",
@@ -668,7 +707,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-status]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-05.R1",
@@ -684,7 +724,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-status]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-05.R1",
@@ -700,7 +741,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-status]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-06.R1",
@@ -716,7 +758,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-06.R1",
@@ -732,7 +775,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-06.R1",
@@ -748,7 +792,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-06.R1",
@@ -764,7 +809,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-06.R1",
@@ -780,7 +826,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-06.R1",
@@ -796,7 +843,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-remaining]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R4",
@@ -813,7 +861,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R4",
@@ -830,7 +879,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R4",
@@ -847,7 +897,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R4",
@@ -864,7 +915,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R4",
@@ -881,7 +933,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R4",
@@ -898,7 +951,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R5",
@@ -915,7 +969,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R5",
@@ -932,7 +987,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R5",
@@ -949,7 +1005,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R5",
@@ -966,7 +1023,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R5",
@@ -983,7 +1041,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-RESALE-02.R5",
@@ -1000,7 +1059,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=unit-save]",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

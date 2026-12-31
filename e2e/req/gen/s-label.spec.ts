@@ -27,7 +27,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R1",
@@ -44,7 +45,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R1",
@@ -61,7 +63,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R1",
@@ -78,7 +81,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: `labels` row created, renamed, then gone",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R1",
@@ -95,7 +99,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R1",
@@ -112,7 +117,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -128,7 +134,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: label_lead_count",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -144,7 +151,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -160,7 +168,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -176,7 +185,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: label_lead_count",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -192,7 +202,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R2",
@@ -208,7 +219,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -224,7 +236,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -240,7 +253,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -256,7 +270,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -272,7 +287,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: on failure the label, its `lead_labels` links and its `routing` rows all survive",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -288,7 +304,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-01.R3",
@@ -304,7 +321,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-01.R3",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -323,7 +341,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -342,7 +361,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -361,7 +381,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -380,7 +401,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -399,7 +421,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-02.R1",
@@ -418,7 +441,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -434,7 +458,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -450,7 +475,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -466,7 +492,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -482,7 +509,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: 60/40 splits ten as six and four.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -498,7 +526,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R4",
@@ -514,7 +543,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -530,7 +560,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -546,7 +577,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -562,7 +594,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -578,7 +611,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: With nobody eligible the lead stays in the pool, and both the screen and the exception list say why.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -594,7 +628,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R5",
@@ -610,7 +645,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R5",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -627,7 +663,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -644,7 +681,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -661,7 +699,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -678,7 +717,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: A team lead changes a label's shares and is refused a campaign's routing settings.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -695,7 +735,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R6",
@@ -712,7 +753,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R6",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -729,7 +771,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -746,7 +789,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -763,7 +807,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -780,7 +825,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: Shares summing to 90% are refused and nothing is saved.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -797,7 +843,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R7",
@@ -814,7 +861,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R7",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -830,7 +878,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -846,7 +895,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for S-LABEL-03.R8",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -862,7 +912,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for S-LABEL-03.R8",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -878,7 +929,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: An inactive seller receives no lead from the split.",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -894,7 +946,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for S-LABEL-03.R8",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-LABEL-03.R8",
@@ -910,7 +963,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for S-LABEL-03.R8",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

@@ -25,7 +25,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: last_punch",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -40,7 +41,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-ATT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -55,7 +57,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-ATT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -70,7 +73,8 @@ const ROWS = [
    "O"
   ],
   "skip": "named query not in the hook layer: last_punch",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -85,7 +89,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-ATT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R2",
@@ -100,7 +105,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -119,7 +125,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -138,7 +145,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-ATT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -157,7 +165,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-ATT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -176,7 +185,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -195,7 +205,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-ATT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R1",
@@ -214,7 +225,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -228,7 +240,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -242,7 +255,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-ATT-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -256,7 +270,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-ATT-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -270,7 +285,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: refused with the distance; no `attendance` row",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -284,7 +300,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-ATT-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-02.R2",
@@ -298,7 +315,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-02.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -316,7 +334,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -330,7 +349,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-ATT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -344,7 +364,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-ATT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -362,7 +383,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -376,7 +398,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-ATT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-03.R1",
@@ -390,7 +413,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -406,7 +430,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -422,7 +447,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -438,7 +464,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -454,7 +481,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -470,7 +498,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R1",
@@ -486,7 +515,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -502,7 +532,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -518,7 +549,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -534,7 +566,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -550,7 +583,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -566,7 +600,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "S-ATT-01.R2",
@@ -582,7 +617,8 @@ const ROWS = [
    "H"
   ],
   "skip": "unrendered: the punch control is one button (#punch) whose label flips between حضور and انصراف, and it renders only for a staff login: the accounts the suite is issued do not paint it, so the binding is verified by code path and the case stays unverified until a staff login renders it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -597,7 +633,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: .att-table tbody tr",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -612,7 +649,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: .att-table tbody tr",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -627,7 +665,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: .att-table tbody tr",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -642,7 +681,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: .att-table tbody tr",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -657,7 +697,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: .att-table tbody tr",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R3",
@@ -672,7 +713,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: .att-table tbody tr",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -691,7 +733,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -706,7 +749,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-ATT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -721,7 +765,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-ATT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -740,7 +785,8 @@ const ROWS = [
    "O"
   ],
   "skip": null,
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -755,7 +801,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-ATT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-ATT-01.R4",
@@ -770,7 +817,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-ATT-01.R4",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

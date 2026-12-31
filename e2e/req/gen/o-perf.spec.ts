@@ -27,7 +27,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -44,7 +45,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -61,7 +63,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -78,7 +81,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -95,7 +99,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R1",
@@ -112,7 +117,8 @@ const ROWS = [
    "O"
   ],
   "skip": "hook not in the build: [data-testid=perf-mark]",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -130,7 +136,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -148,7 +155,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PERF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -166,7 +174,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PERF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -184,7 +193,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: every list pages; no fixed ceiling; the last page is reachable",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -202,7 +212,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PERF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-01.R2",
@@ -220,7 +231,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-01.R2",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -237,7 +249,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -254,7 +267,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PERF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -271,7 +285,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PERF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -288,7 +303,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the lead has one owner; one of the two batches does not hold it",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -305,7 +321,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PERF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-02.R1",
@@ -322,7 +339,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-02.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -339,7 +357,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -356,7 +375,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PERF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -373,7 +393,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PERF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -390,7 +411,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: the save is refused and the newer value stands in `lead_state`",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -407,7 +429,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PERF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-03.R1",
@@ -424,7 +447,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-03.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -441,7 +465,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -458,7 +483,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no boundary value for O-PERF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -475,7 +501,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no refusal path for O-PERF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -492,7 +519,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the read back is prose, not a machine-checkable read: typed work kept in the draft, nothing half written, a plain message; a failed close leaves the batch open",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -509,7 +537,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook names no second role for O-PERF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  },
  {
   "code": "O-PERF-04.R1",
@@ -526,7 +555,8 @@ const ROWS = [
    "O"
   ],
   "skip": "the hook does not say what a second identical action should leave behind for O-PERF-04.R1",
-  "setup": null
+  "setup": null,
+  "steps": null
  }
 ] as any[];
 const SLOW = new Set<string>([]);

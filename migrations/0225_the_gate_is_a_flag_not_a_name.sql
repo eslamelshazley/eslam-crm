@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0225_the_gate_is_a_flag_not_a_name.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: moves the test-hook gate off a mutable display name and onto a flag
 -- only the owner can set, and narrows what a user may change on their own profile row.
 --

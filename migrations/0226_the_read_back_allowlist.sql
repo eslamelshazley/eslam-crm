@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0226_the_read_back_allowlist.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: lets the suite read back the tables it already names, and bounds what it can
 -- see in each of them. test_rows is security definer and bypasses RLS, so its allowlist is the
 -- whole gate: a table absent from test._tbl is unreadable, and a table present is readable in

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 0227_the_named_queries.sql
--- Status: new, not applied
+-- Status: applied on live, 2026-12-31.
 -- What it does: gives test_scalar the named queries the suite calls and it did not have. Each
 -- is one branch of the same function, in the same shape as the seventeen already there.
 --

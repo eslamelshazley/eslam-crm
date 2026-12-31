@@ -2983,10 +2983,12 @@ function drawList(hostEl, opts) {
     const val = box.value.trim();
     const wasNote = lead.future_note || null;
     b.disabled = true;
-    const { error } = await sb.from('leads').update({ future_note: val || null }).eq('id', lead.id);
+    /* crm_set_future_note owns the column: no attempt, no state row, and it returns what it
+       actually stored after trimming, which is what the screen shows */
+    const { data: fnRes, error } = await sb.rpc('crm_set_future_note', { p_lead_id: lead.id, p_note: val || null });
     b.disabled = false;
     if (error) { lead.future_note = wasNote; return toast(error.message, true); }
-    lead.future_note = val || null;
+    lead.future_note = (fnRes && fnRes.future_note) || null;
     box.dataset.painted = box.value;
     clearUnsaved(lead.id, 'note');
     draftClear(noteDraftKey(lead.id));
@@ -3312,8 +3314,8 @@ async function saveLead(i, btn) {
   const stName = (statuses.find((x) => x.code === patch.status_code) || {}).name_ar || patch.status_code;
   /* 0593: نوت واحد — الاهتمام المستقبلي بيكتب في نفس النوت اللي التاب بيقراه */
   if (patch.status_code === 'future_potential') {
-    const { error: ef } = await sb.from('leads').update({ future_note: patch.note }).eq('id', lead.id);
-    if (ef) warn.push('نوت الاهتمام المستقبلي'); else lead.future_note = patch.note;
+    const { data: fnRes, error: ef } = await sb.rpc('crm_set_future_note', { p_lead_id: lead.id, p_note: patch.note || null });
+    if (ef) warn.push('نوت الاهتمام المستقبلي'); else lead.future_note = (fnRes && fnRes.future_note) || null;
   }
   const wantDnc = $('dnc-' + i).checked || statusBlocks(patch.status_code);
   if (wantDnc && !lead.is_dnc) {
@@ -5378,10 +5380,10 @@ function wireLongTerm(root, rows, reload) {
     if (!l || !box) return;
     const val = box.value.trim();
     b.disabled = true;
-    const { error } = await sb.from('leads').update({ future_note: val || null }).eq('id', l.id);
+    const { data: fnRes, error } = await sb.rpc('crm_set_future_note', { p_lead_id: l.id, p_note: val || null });
     b.disabled = false;
     if (error) return toast(error.message, true);
-    l.future_note = val || null;
+    l.future_note = (fnRes && fnRes.future_note) || null;
     draftClear(noteDraftKey(l.id));
     toast('النوت اتحفظ');
   }));

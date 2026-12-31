@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures';
 import { REQUIREMENTS, resolveCode } from '../requirements';
 import { hasSeller, NO_SELLER, login, openRail } from '../helpers';
-import { rows } from '../hooks';
+import { rows, raw } from '../hooks';
 
 /* H4 — Resale and team coordination. Five cases per requirement, named with its code plus
    a suffix (‑a … ‑e). A case still marked fixme reads as not written, never as a pass. */
@@ -52,5 +52,33 @@ test.describe('H4 · the requests screen', () => {
       expect(Number((answeredHead.match(/\((\d+)\)/) || [])[1]), 'اللي اترد عليها زي القاعدة').toBe(answered);
     }
     await expect(page.locator('#screen-requests [data-list=waiting]'), 'اللي مستني ردك عليه أزرار قرار').toBeVisible();
+  });
+});
+
+test.describe('H4 · deciding a request', () => {
+  test('S-REQ-02.R2-a · a second decision is refused and the first one stands', async ({ page }) => {
+    test.skip(!hasSeller(), NO_SELLER);
+    await login(page, 'seller');
+    await openRail(page, 'requests');
+    await expect(page.locator('#screen-requests')).toBeVisible({ timeout: 20_000 });
+    const pending = await rows(page, 'contact_requests', { status: 'pending' } as any);
+    test.skip(!(pending || []).length, 'مفيش طلب مستني قرار');
+    const id = String((pending as any[])[0].id);
+    const first = (pending as any[])[0].status;
+    /* decide through the screen, the way a user does */
+    const ok = page.locator('[data-rq-ok="' + id + '"]');
+    test.skip(!(await ok.count()), 'الطلب مش في قايمة «مستنية ردك» للحساب ده');
+    await ok.click();
+    await page.waitForTimeout(2000);
+    const after = (await rows(page, 'contact_requests', {} as any)).find((r: any) => String(r.id) === id) || {};
+    expect(after.status, 'القرار الأول اتسجل').toBe('approved');
+    const decidedBy = after.decided_by;
+    /* the second one goes to the same function, which is where the rule lives */
+    const second = await raw(page, 'crm_decide_request', { p_request_id: id, p_approve: false });
+    expect(second.status, 'الرفض جاي من الدالة مش من الشاشة').toBeGreaterThanOrEqual(400);
+    const kept = (await rows(page, 'contact_requests', {} as any)).find((r: any) => String(r.id) === id) || {};
+    expect(kept.status, 'القرار الأول فضل زي ما هو').toBe('approved');
+    expect(kept.decided_by, 'وصاحبه فضل زي ما هو').toBe(decidedBy);
+    expect(first, 'كان معلق قبل ما نقرر').toBe('pending');
   });
 });

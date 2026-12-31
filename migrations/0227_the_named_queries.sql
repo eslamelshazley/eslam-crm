@@ -38,6 +38,13 @@
 --   freelancers_count          rows in freelancers
 --   audit_count                rows in audit_log for one action value (all of them with none)
 --
+-- Third batch, the lead row and the pool keys:
+--   open_lead            the caller's current lead as one row: id, owner, owner_count,
+--                        previous_owner, pull_count, pool_flag, pool_entered_at, pool_clock_at,
+--                        callback_at, source_seller_id, batch_id, status_code, attempts, labels
+--   seller_open_batches  {open_batches} for the caller
+--   seller_pool_days     {pool_days, company_days}: the caller's own period and the company's
+--
 -- "The caller's current lead", decided once and implemented once in test._current_lead: the
 -- lead the caller most recently worked, which is the newest lead_events row whose actor is the
 -- caller, falling back to the newest lead they own when they have no events. Not simply the
@@ -636,6 +643,65 @@ begin
     else
       select to_jsonb(count(*)) into v_out from public.audit_log a where a.action = v_action;
     end if;
+
+
+  /* ---- 0227 third batch: the lead row and the pool keys ---------------------- */
+
+  /* the caller's current lead as one row, the fields the S-PIPE-21/22 read-backs assert.
+     owner_count is there so a row can assert "no lead has two owners" instead of assuming it;
+     it answers 1 when the lead has an owner and 0 when it is in the pool. previous_owner is
+     the seller before the current one, read from the lead's own owner history. batch_id is the
+     current owner's open batch at the moment of the read, null when they have none.
+     pool_entered_at and pool_clock_at are separate columns and stay separate here: the first
+     is when the lead entered the pool, the second is the clock the release job reads, which an
+     attempt restarts. */
+  elsif p_key = 'open_lead' then
+    v_cur_lead := coalesce(v_lead, test._current_lead(v_uid));
+    select jsonb_build_object(
+             'id', l.id,
+             'owner_id', l.owner_id,
+             'owner_count', case when l.owner_id is null then 0 else 1 end,
+             'previous_owner', (select nullif(e.old_value, '')::uuid
+                                  from public.lead_events e
+                                 where e.lead_id = l.id and e.field = 'owner_id'
+                                 order by e.at desc, e.id desc limit 1),
+             'pull_count', l.pull_count,
+             'pool_flag', l.pool_flag,
+             'pool_entered_at', l.pool_entered_at,
+             'pool_clock_at', l.pool_clock_at,
+             'callback_at', (select s.callback_at from public.lead_state s where s.lead_id = l.id),
+             'source_seller_id', l.source_seller_id,
+             'batch_id', (select b.id from public.batches b
+                           where b.seller_id = l.owner_id and b.status = 'open'
+                           order by b.opened_at desc limit 1),
+             'status_code', (select s.status_code from public.lead_state s where s.lead_id = l.id),
+             'attempts', (select count(*) from public.attempts a
+                           where a.lead_id = l.id and a.voided_at is null),
+             'labels', (select coalesce(jsonb_agg(ll.label_id order by ll.label_id), '[]'::jsonb)
+                          from public.lead_labels ll where ll.lead_id = l.id))
+      into v_out
+      from public.leads l
+     where l.id = v_cur_lead;
+    /* a caller with no lead of their own answers null rather than raising: the screen shows no
+       lead, and a key that raised would fail the run instead of testing that */
+    if v_out is null then
+      v_out := 'null'::jsonb;
+    end if;
+
+  /* how many batches the caller has open - a seller has one at a time, and the case asserts it */
+  elsif p_key = 'seller_open_batches' then
+    select jsonb_build_object('open_batches',
+             (select count(*) from public.batches b
+               where b.seller_id = coalesce(v_seller, v_uid) and b.status = 'open'))
+      into v_out;
+
+  /* the caller's own pool period beside the company default, because a case asserts the rest
+     of the team keeps the company value (S-PIPE-22.R1, O-DIST-06.R1) */
+  elsif p_key = 'seller_pool_days' then
+    select jsonb_build_object(
+             'pool_days', (select p.pool_days from public.profiles p where p.id = coalesce(v_seller, v_uid)),
+             'company_days', (select s.pool_days from public.settings s where s.id = 1))
+      into v_out;
 
   else
     raise exception 'unknown scalar %', p_key;

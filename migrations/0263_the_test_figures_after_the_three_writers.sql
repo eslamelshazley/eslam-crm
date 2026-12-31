@@ -45,11 +45,14 @@
 --   requirement to make the two agree.
 --
 -- One caveat that belongs with the number, not in a footnote
---   Two of the rows this covered figure now counts - O-DIST-03.R5 and O-DIST-04.R1, in
---   e2e/req/p23-team-lead.spec.ts, and O-DIST-05.R2 in e2e/req/p17-distribution.spec.ts - skip
---   inside the body until E2E_TL_USERNAME and E2E_TL_PASSWORD are set. The team-lead account exists in the vault as «CRM QA team lead
---   (qateamlead)». On a bare machine those two are covered on paper and would not run. The
---   other 227 covered requirements do not depend on an environment key.
+--   Five of the rows this covered figure counts skip inside the body until E2E_TL_USERNAME and
+--   E2E_TL_PASSWORD are set: O-DIST-03.R5, O-DIST-04.R1, O-DIST-06.R2, O-DATA-06.R1 and
+--   O-DATA-04.R5, all five in e2e/req/p23-team-lead.spec.ts. The team-lead account exists in the
+--   vault as «CRM QA team lead (qateamlead)». On a bare machine those five are covered on paper
+--   and would not run; the other 215 covered requirements do not depend on an environment key.
+--   Corrected after applying: this header first said two rows and named an O-DIST-05.R2 in
+--   p17-distribution.spec.ts that does not exist. The correction is a comment only - the applied
+--   statements are unchanged, and p17 declares the same NO_TL constant but never uses it.
 --
 -- A second thing the page now says twice, deliberately
 --   The card "tested" reads 12 (0231's 31 December run record) while line 8 reads 13 (the

@@ -9,9 +9,9 @@
 --
 --     requirements_covered   220  of 352   (was 106, then 112 from 0262)
 --     cases_written          2,388         (was 2,244)
---     cases_runnable         408           (was 238)
+--     cases_runnable         410           (was 238)
 --     cases_executed         18            restored: 0262 had overwritten this row with 12
---     test_covering_reqs     408 / 2,388   (was 238 / 2,244)
+--     test_covering_reqs     410 / 2,388   (was 238 / 2,244)
 --   And two new lines in traceability_links_public:
 --     Req covered by test and actually run        13 / 352
 --     Cases run, recorded in the verified register 14 / 2,388
@@ -19,7 +19,7 @@
 -- Where each number comes from, so nobody has to guess later
 --   covered 220: `node e2e/scripts/coverage.mjs` on the merged tree printed
 --   "351 requirements · covered 220 · blocked 123 · not-testable 8 · none 0 · no-hook 0" and
---   "2388 case rows · 2383 name a surviving requirement (408 runnable)". Nothing here is a
+--   "2388 case rows · 2383 name a surviving requirement (410 runnable)". Nothing here is a
 --   writer's own static read; it is the tree's generator, run once on everything merged.
 --   That 220 is lower than the 229 an earlier count produced, and the difference is honest: the
 --   coverage detector was fixed in the same merge (unskip-cases b9ae43e). Nine requirements had
@@ -77,7 +77,7 @@ update public.traceability_figures
  where key = 'cases_written';
 
 update public.traceability_figures
-   set value = 408, updated_at = now()
+   set value = 410, updated_at = now()
  where key = 'cases_runnable';
 
 -- 0262 reused this key for "entries in the verified register". That is a different measure and
@@ -103,9 +103,9 @@ on conflict (key) do update
 -- 2. the link line that counts the cases ---------------------------------------
 
 update public.traceability_links
-   set covered = 408,
+   set covered = 410,
        total   = 2388,
-       note    = '408 case rows are collected and runnable against this build, of 2,388',
+       note    = '410 case rows are collected and runnable against this build, of 2,388',
        sort_order = 10,
        updated_at = now()
  where key = 'test_covering_reqs';

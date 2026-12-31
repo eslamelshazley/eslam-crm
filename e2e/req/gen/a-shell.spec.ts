@@ -16,132 +16,150 @@ const ROWS = [
   "code": "A-SHELL-01.R1",
   "kind": "happy",
   "hook": [
-   "#lead-search"
+   "#q",
+   "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
-  "rb": null,
-  "skip": "hook not in the build: #lead-search",
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ],
+   "raw": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "boundary",
   "hook": [
-   "#lead-search"
+   "#q",
+   "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #lead-search",
+  "skip": "the hook names no boundary value for A-SHELL-01.R1",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "refusal",
   "hook": [
-   "#lead-search"
+   "#q",
+   "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #lead-search",
+  "skip": "the hook names no refusal path for A-SHELL-01.R1",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "read-back",
   "hook": [
-   "#lead-search"
+   "#q",
+   "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
-  "rb": null,
-  "skip": "hook not in the build: #lead-search",
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ],
+   "raw": "`test_rows('leads',{name_or_phone_ilike})` count equals `#lead-search-count li` count"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "second-role",
   "hook": [
-   "#lead-search"
+   "#q",
+   "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #lead-search",
+  "skip": "the hook names no second role for A-SHELL-01.R1",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R1",
   "kind": "idempotence",
   "hook": [
-   "#lead-search"
+   "#q",
+   "#q-res"
   ],
   "call": "`runSearch()` at 2 characters",
   "rb": null,
-  "skip": "hook not in the build: #lead-search",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-01.R1",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "happy",
   "hook": [
-   "#lead-search-count li[data-lead-id]"
+   "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "boundary",
   "hook": [
-   "#lead-search-count li[data-lead-id]"
+   "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
+  "skip": "the hook names no boundary value for A-SHELL-01.R2",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "refusal",
   "hook": [
-   "#lead-search-count li[data-lead-id]"
+   "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
+  "skip": "the hook names no refusal path for A-SHELL-01.R2",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "read-back",
   "hook": [
-   "#lead-search-count li[data-lead-id]"
+   "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
+  "skip": "the read back is prose, not a machine-checkable read: `data-screen` equals the owning tab; `#det-<i>` not hidden",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "second-role",
   "hook": [
-   "#lead-search-count li[data-lead-id]"
+   "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
+  "skip": "the hook names no second role for A-SHELL-01.R2",
   "setup": null
  },
  {
   "code": "A-SHELL-01.R2",
   "kind": "idempotence",
   "hook": [
-   "#lead-search-count li[data-lead-id]"
+   "#q-res .q-item[data-lead]"
   ],
   "call": "`openFromSearch(id)`",
   "rb": null,
-  "skip": "hook not in the build: #lead-search-count li[data-lead-id]",
+  "skip": "the hook does not say what a second identical action should leave behind for A-SHELL-01.R2",
   "setup": null
  },
  {

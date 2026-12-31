@@ -1,11 +1,11 @@
 {
-  "reqs_total": 351,
-  "reqs_in_json": 351,
-  "covered": 256,
-  "partial": 95,
+  "reqs_total": 354,
+  "reqs_in_json": 354,
+  "covered": 272,
+  "partial": 82,
   "none": 0,
-  "not_testable": 8,
-  "blocked": 87,
+  "not_testable": 18,
+  "blocked": 64,
   "no_hook": 0,
   "reqs_only_in_suite": 1,
   "suite_only_ids": [
@@ -15,12 +15,12 @@
     "S-NOTIF-05.R2"
   ],
   "reqs_only_in_json": 0,
-  "cases_total": 2438,
-  "cases_mapped": 2432,
-  "cases_runnable": 459,
-  "cases_skipped_at_collection": 1973,
+  "cases_total": 2454,
+  "cases_mapped": 2453,
+  "cases_runnable": 492,
+  "cases_skipped_at_collection": 1961,
   "orphan_cases": 0,
-  "harness_cases": 5,
+  "harness_cases": 0,
   "cases_for_unknown_requirement": 1,
   "cases_naming_a_retired_id": 1,
   "cases_naming_no_requirement": 0,
@@ -28,11 +28,11 @@
   "blocked_by_reason": [
     {
       "reason": "hook not in the build",
-      "requirements": 44
+      "requirements": 32
     },
     {
       "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 38
+      "requirements": 27
     },
     {
       "reason": "named query not in the hook layer",
@@ -44,7 +44,7 @@
     }
   ],
   "requirements_with_no_test": [],
-  "requirements_verified": 11,
-  "cases_verified": 12,
+  "requirements_verified": 12,
+  "cases_verified": 13,
   "cases_verified_failed": 2
 }

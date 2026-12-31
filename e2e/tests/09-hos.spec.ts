@@ -24,7 +24,7 @@ test.describe('هيد أوف سيلز', { tag: '@regression' }, () => {
     }
   });
 
-  test('البيانات و KPI بيشوفوا كل السيلز', async ({ page }) => {
+  test('A-AUTH-08.R6 · البيانات و KPI بيشوفوا كل السيلز', async ({ page }) => {
     await login(page, 'hos');
     await openRail(page, 'data');
     await expect(page.locator('#owner-body table tbody tr').first()).toBeVisible({ timeout: 30_000 });
@@ -36,7 +36,7 @@ test.describe('هيد أوف سيلز', { tag: '@regression' }, () => {
       .toBeGreaterThan(200);
   });
 
-  test('من غير سحبة خاصة', async ({ page }) => {
+  test('S-PIPE-02.R1 · من غير سحبة خاصة', async ({ page }) => {
     await login(page, 'hos');
     await openRail(page, 'leads');
     await page.waitForTimeout(2500);

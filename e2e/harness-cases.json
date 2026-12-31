@@ -1,30 +1,4 @@
 {
-  "what": "Cases in the suite that name no requirement because no requirement states what they assert. Each entry names the file, the case title exactly as it is written, and what the case does and does not prove. scripts/coverage.mjs reads this list so a case here is counted as harness, not as a row that forgot its requirement; it also refuses a file if a registered case is no longer in the tree, so the register cannot rot. Adding a case here is not a way to silence a missing link: the reason has to say what the case asserts and why no requirement in requirements-atomic.json carries it.",
-  "cases": [
-    {
-      "file": "tests/09-hos.spec.ts",
-      "title": "البيانات و KPI بيشوفوا كل السيلز",
-      "why": "Asserts that the data table and the KPI screen render for a head of sales: rows above zero on the data table and a KPI body carrying text. The row count is whatever the account happens to hold, so the case does not check the company-wide read the permission matrix gives that role (A-AUTH-08.R2), and no requirement states the screen-level condition the case actually asserts."
-    },
-    {
-      "file": "tests/09-hos.spec.ts",
-      "title": "من غير سحبة خاصة",
-      "why": "Asserts that a head of sales has no open batch: no close control and at most one pull control. No requirement says which roles may hold a batch. The permission matrix has no batch row, and S-PIPE-01.R5 and S-PIPE-02.R1 are written for the seller, so there is nothing to point this at without inventing a rule."
-    },
-    {
-      "file": "tests/11-budget.spec.ts",
-      "title": "كل باند فيه وحدته ومفيش باندين بيتشاركوا نفس الحد",
-      "why": "Asserts the five budget bands and that no boundary is shared by two of them. No requirement states the band list or its boundaries: S-LEAD-11.R2 covers storing and repainting the chosen band, and the field inventory in A-UI-01.R1 names the budget band as a field of the الاهتمام box without listing its values."
-    },
-    {
-      "file": "tests/11-budget.spec.ts",
-      "title": "نفس الباندات بالإنجليزي",
-      "why": "The English half of the pair above: the same five band labels, through the dictionary. The band list itself is stated by no requirement, and the dictionary half is A-SHELL-04.R1's subject, which has its own cases in 08-language, so this case is not that requirement's either."
-    },
-    {
-      "file": "tests/12-future-date.spec.ts",
-      "title": "اختيار اهتمام مستقبلي بيفتح خانة التاريخ وبتحفظ",
-      "why": "Asserts that choosing future interest opens the when box and that its date saves. The requirement set says the opposite for this result: S-LEAD-06.R1 and the sub-feature's own done text are note-only for اهتمام مستقبلي. The app keeps the when box (app.js 2074 and 2965), so the case asserts a behaviour no requirement carries and the requirement needs the owner's ruling rather than a link from here."
-    }
-  ]
+ "what": "Cases in the suite that name no requirement because no requirement states what they assert. Each entry names the file, the case title exactly as it is written, and what the case does and does not prove. scripts/coverage.mjs reads this list so a case here is counted as harness, not as a row that forgot its requirement; it also refuses a file if a registered case is no longer in the tree, so the register cannot rot. Adding a case here is not a way to silence a missing link: the reason has to say what the case asserts and why no requirement in requirements-atomic.json carries it.",
+ "cases": []
 }

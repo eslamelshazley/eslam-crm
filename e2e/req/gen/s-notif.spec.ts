@@ -174,198 +174,214 @@ const ROWS = [
   "code": "S-NOTIF-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=notif-mark-all]"
+   "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-mark-all]",
+  "rb": {
+   "table": "notifications",
+   "column": "read_at",
+   "raw": "every `notifications.read_at` set; badge gone"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-NOTIF-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=notif-mark-all]"
+   "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-mark-all]",
+  "skip": "the hook names no boundary value for S-NOTIF-02.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=notif-mark-all]"
+   "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-mark-all]",
+  "skip": "the hook names no refusal path for S-NOTIF-02.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=notif-mark-all]"
+   "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-mark-all]",
+  "rb": {
+   "table": "notifications",
+   "column": "read_at",
+   "raw": "every `notifications.read_at` set; badge gone"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-NOTIF-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=notif-mark-all]"
+   "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-mark-all]",
+  "skip": "the hook names no second role for S-NOTIF-02.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=notif-mark-all]"
+   "[data-act=mark-all-read]"
   ],
   "call": "`markAllNotifsRead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-mark-all]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-02.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "named query not in the hook layer: notif_events",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no boundary value for S-NOTIF-03.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no refusal path for S-NOTIF-03.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "named query not in the hook layer: notif_events",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no second role for S-NOTIF-03.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=notif-row]"
   ],
   "call": "`drawNotifSettings()` per role",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "rb": {
+   "table": "notification_settings",
+   "column": "push",
+   "raw": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no boundary value for S-NOTIF-03.R2",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no refusal path for S-NOTIF-03.R2",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "rb": {
+   "table": "notification_settings",
+   "column": "push",
+   "raw": "`notification_settings.push` written; the switch reverts when `test_fail_next` fails the write"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no second role for S-NOTIF-03.R2",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`saveNotifSetting(event,on)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R2",
   "setup": null
  },
  {
@@ -438,462 +454,462 @@ const ROWS = [
   "code": "S-NOTIF-04.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=push-enable]"
+   "#push-on"
   ],
   "call": "`enablePush()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-enable]",
+  "skip": "the read back is prose, not a machine-checkable read: `push_subscriptions` row with endpoint, p256dh and auth for the user",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=push-enable]"
+   "#push-on"
   ],
   "call": "`enablePush()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-enable]",
+  "skip": "the hook names no boundary value for S-NOTIF-04.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=push-enable]"
+   "#push-on"
   ],
   "call": "`enablePush()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-enable]",
+  "skip": "the hook names no refusal path for S-NOTIF-04.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=push-enable]"
+   "#push-on"
   ],
   "call": "`enablePush()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-enable]",
+  "skip": "the read back is prose, not a machine-checkable read: `push_subscriptions` row with endpoint, p256dh and auth for the user",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=push-enable]"
+   "#push-on"
   ],
   "call": "`enablePush()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-enable]",
+  "skip": "the hook names no second role for S-NOTIF-04.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=push-enable]"
+   "#push-on"
   ],
   "call": "`enablePush()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-enable]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=push-msg]"
+   "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-msg]",
+  "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=push-msg]"
+   "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-msg]",
+  "skip": "the hook names no boundary value for S-NOTIF-04.R2",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=push-msg]"
+   "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-msg]",
+  "skip": "the hook names no refusal path for S-NOTIF-04.R2",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=push-msg]"
+   "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-msg]",
+  "skip": "the read back is prose, not a machine-checkable read: unsupported, denied and not-configured each show their own message and no silent failure",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=push-msg]"
+   "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-msg]",
+  "skip": "the hook names no second role for S-NOTIF-04.R2",
   "setup": null
  },
  {
   "code": "S-NOTIF-04.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=push-msg]"
+   "[data-t=push-state]"
   ],
   "call": "`enablePush()` under three conditions",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=push-msg]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-04.R2",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` at the event time",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` at the event time",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no boundary value for S-NOTIF-05.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` at the event time",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no refusal path for S-NOTIF-05.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` at the event time",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the read back is prose, not a machine-checkable read: the popup showReminderPopup() builds, with snooze and dismiss; it fires once near the time and does not chase a time that has passed",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` at the event time",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no second role for S-NOTIF-05.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` at the event time",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R1",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R6",
   "kind": "happy",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R6",
   "kind": "boundary",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no boundary value for S-NOTIF-03.R6",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R6",
   "kind": "refusal",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no refusal path for S-NOTIF-03.R6",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R6",
   "kind": "read-back",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the read back is prose, not a machine-checkable read: A head of sales who turns meeting_soon off still has it off after signing in on another device.",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R6",
   "kind": "second-role",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no second role for S-NOTIF-03.R6",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R6",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-nev]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R6",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R7",
   "kind": "happy",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the read back is prose, not a machine-checkable read: A new seller starts with the role default rather than another user's choice.",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R7",
   "kind": "boundary",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no boundary value for S-NOTIF-03.R7",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R7",
   "kind": "refusal",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no refusal path for S-NOTIF-03.R7",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R7",
   "kind": "read-back",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the read back is prose, not a machine-checkable read: A new seller starts with the role default rather than another user's choice.",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R7",
   "kind": "second-role",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook names no second role for S-NOTIF-03.R7",
   "setup": null
  },
  {
   "code": "S-NOTIF-03.R7",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=notif-switch]"
+   "[data-testid=set-notif-default]"
   ],
   "call": "`boot()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=notif-switch]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R7",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no boundary value for S-NOTIF-05.R3",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no refusal path for S-NOTIF-05.R3",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the read back is prose, not a machine-checkable read: the same popup: a window that passed while the tab was closed produces nothing on reopen, which is the stated behaviour and not a gap",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no second role for S-NOTIF-05.R3",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R3",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no boundary value for S-NOTIF-05.R4",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no refusal path for S-NOTIF-05.R4",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the read back is prose, not a machine-checkable read: the same popup; a snoozed reminder is the one case where a past time does fire, because he asked to be reminded again; the snooze and reminded marks live in localStorage",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook names no second role for S-NOTIF-05.R4",
   "setup": null
  },
  {
   "code": "S-NOTIF-05.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=reminder-pop]"
+   "#reminder"
   ],
   "call": "`startReminders()` before and after the window",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=reminder-pop]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-05.R4",
   "setup": null
  }
 ] as any[];

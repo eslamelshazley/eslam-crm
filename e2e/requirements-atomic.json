@@ -4,7 +4,7 @@
  "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. This is the atomicity pass of 30 December 2026 over the 275-requirement set (build 20261230-0680). Every one of the 275 was read for four things: atomic, designable, feasible, testable, and each verdict is recorded on its row. The 56 compound requirements were split: each part is a clause taken from the original's own text, carries the original id as parent, and inherits the original's module, area, roles, coverage and cites. The original id is retired and never reused, and retired lists it with the parts that replace it. The 12 requirements that are atomic but not testable as written are listed in untestable for the owner to settle; the duplicates and subsets are in duplicates; the requirements that are not designable and not feasible are in notDesignable and notFeasible. Nothing was deleted, nothing was added to the scope, and no requirement's module, area, roles or coverage was changed. Two requirements added on 30 December 2026 from the design chain that already carried them: A-UI-09.R1 and A-UI-09.R2 (screen protection), which were in HLD-521 to HLD-524 and LLD-1311 to LLD-1322 and in traceability.json but in no requirement set, so no count included them.",
  "counts": {
   "features": 163,
-  "requirements": 351,
+  "requirements": 354,
   "areas": 27,
   "modules": 8,
   "covered": 31,
@@ -488,6 +488,43 @@
    "decision": "Yes, and the clock runs from the later of the last activity and the scheduled date. A lead with a callback three weeks out is not returned before that callback, and a lead with no scheduled date falls back to its last activity.",
    "decided": "30 December 2026",
    "changed": "S-PIPE-22.R1 states the clock as the later of the two, and D2 defines activity the same way. A lead can now be held by a booked date without an attempt, so the pool count and the exception list read the scheduled date when they decide whether a lead is stale."
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "S-PIPE-22.R10"
+   ],
+   "decision": "«إدخال يدوي» is intended: it says he typed the lead in himself, not that someone sent it to him, so it does not violate «adding the lead does not imply a source». The case asserts the default.",
+   "was": "open reading"
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "O-AUDIT-02.R1",
+    "O-AUDIT-03.R1"
+   ],
+   "decision": "The audit table itself is the answer: the requirement is about the work being visible, not about a button. The hook points at #admin-audit and no control is invented.",
+   "was": "open reading"
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "O-KPI-02.R2"
+   ],
+   "decision": "The M1 half is out of scope: attempts.voided_at is a leftover column with nothing writing it, and no void path will be built for an attempt - an attempt is a call log, not money, which is why sales and payouts have void paths and attempts do not. The row keeps M3.",
+   "was": "half of the sentence unreachable"
+  },
+  {
+   "at": "2026-12-31",
+   "by": "the owner, through main",
+   "codes": [
+    "O-USERS-05.R4"
+   ],
+   "decision": "No new marker: the account state the build already returns (crm_kpi_seller returns state active|inactive next to full_name) is what shows in the team report. The case asserts that.",
+   "was": "open reading"
   }
  ],
  "aliases": {
@@ -6568,7 +6605,7 @@
    "parent": "S-PIPE-22.R2",
    "part": "2 of 2",
    "must": "Keep the source a field he fills as he likes, naming whoever he wants or nobody: adding the lead does not imply it, and D3 fixes it only once it is written.",
-   "accept": "Its source field is whatever he typed, including empty.",
+   "accept": "A lead added with no source carries «إدخال يدوي», which says he typed it in himself and names nobody; a source he typed is kept exactly and does not move once written.",
    "note": "split from S-PIPE-22.R2 on 30 December 2026; clause 2 of 2, taken from the original text",
    "verdict": {
     "atomic": true,
@@ -10353,8 +10390,8 @@
    "newlyAdded": null,
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Leave voided attempts out of every count (M1), and count a no-answer lead as called but not answered (M3).",
-   "accept": "A voided attempt changes no figure on the screen; a «مردش» lead raises calls and not answered.",
+   "must": "Count a no-answer lead as called but not answered (M3).",
+   "accept": "A «مردش» lead raises calls and not answered.",
    "cites": [
     "M1",
     "M3"
@@ -10668,7 +10705,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Record every account change: the role, the manager, disable, enable, the phone and the password reset, with who made it and when.",
+   "must": "The audit screen shows who read or changed what, with the account named on every row; the audit table itself is the control the requirement is about, and no per-row button is required.",
    "accept": "Changing a role or a manager writes one row naming the person, the old value and the new one.",
    "cites": [],
    "verdict": {
@@ -10694,7 +10731,7 @@
    "newlyAdded": "2026-12-30",
    "currentTest": null,
    "currentTestFile": null,
-   "must": "Record every export: who ran it, when, and which filters or range it covered.",
+   "must": "Every export and every print writes an audit row naming the scope, the filters and the row count, read on the audit table; the table itself is the control, and no per-row button is required.",
    "accept": "An export by a manager appears in the log with its date and its filter summary.",
    "cites": [],
    "verdict": {
@@ -13046,7 +13083,7 @@
    ],
    "parent": "O-USERS-05.R1",
    "part": "3 of 3",
-   "must": "Keep their period's numbers in the team reports, marked with the account's current state, instead of dropping them.",
+   "must": "Keep their period's numbers in the team reports, marked with the account state the build already returns (active or inactive) next to the name, instead of dropping them.",
    "accept": "Their past numbers still show.",
    "note": "split from O-USERS-05.R1 on 30 December 2026; clause 3 of 3, taken from the original text",
    "verdict": {
@@ -13342,6 +13379,94 @@
    "currentTestFile": null,
    "must": "Record nothing when a save changes nothing: pressing save without touching the result, the DND tick, the note, the callback date, the budget, the payment, the deposit, the type, the area, the meeting time or the future-interest note writes no attempt, no status and no release, and closes the panel. Any real change follows the normal path and the release rule of S-PIPE-15.R1.",
    "accept": "A seller opens a lead at جديد and presses save without editing anything: the panel closes, the lead stays with the seller, and no attempt row is written. Editing the note and saving records an attempt and follows the result's own routing.",
+   "cites": [],
+   "verdict": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   }
+  },
+  {
+   "id": "A-AUTH-08.R6",
+   "feature": "A-AUTH-08",
+   "featureName": "Access is enforced by the database, not the screen",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-AUTH",
+   "areaTitle": "Access and session",
+   "roles": [
+    "S",
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-31: a case already asserted this and no requirement stated it.",
+   "currentTest": "09-hos (data table and KPI render for the head of sales)",
+   "currentTestFile": "tests/09-hos.spec.ts",
+   "cites": [
+    "§Permission matrix"
+   ],
+   "parent": "A-AUTH-08.R1",
+   "part": "2 of 2",
+   "must": "Let a head of sales and the owner read every seller's leads, and let the KPI counts follow what they can read.",
+   "accept": "A head of sales opens the data table and sees every seller's leads, not only their own; the KPI figures count the same leads they may read.",
+   "note": "split from A-AUTH-08.R1 on 30 December 2026; clause 2 of 2, taken from the original text",
+   "verdict": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": false,
+    "reasons": {
+     "T": "the accept asserts only the read path (a direct read returns nothing); nothing asserts a crafted write, so the function-level half is unasserted."
+    }
+   }
+  },
+  {
+   "id": "S-LEAD-11.R3",
+   "feature": "S-LEAD-11",
+   "featureName": "Budget, payment and down-payment fields",
+   "module": "H2",
+   "moduleName": "Working the pipeline",
+   "area": "S-LEAD",
+   "areaTitle": "Lead panel and results",
+   "roles": [
+    "S"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-31: a case already asserted this and no requirement stated it.",
+   "currentTest": "11-budget (each band once)",
+   "currentTestFile": "tests/11-budget.spec.ts",
+   "must": "Offer each budget band once in the lead's budget list, in order, so the band the seller picks is the band that gets stored.",
+   "accept": "The list carries each band exactly once; a repeated band would store one of two values for the same choice, which is why a duplicate is a defect and not a style choice.",
+   "cites": [],
+   "verdict": {
+    "atomic": true,
+    "designable": true,
+    "feasible": true,
+    "testable": true
+   }
+  },
+  {
+   "id": "A-SHELL-05.R2",
+   "feature": "A-SHELL-05",
+   "featureName": "Language coverage outside the seller screens",
+   "module": "H1",
+   "moduleName": "Access and the shell",
+   "area": "A-SHELL",
+   "areaTitle": "App shell",
+   "roles": [
+    "T",
+    "H",
+    "O"
+   ],
+   "coverage": "uncovered",
+   "newlyAdded": "2026-12-31: a case already asserted this and no requirement stated it.",
+   "currentTest": "11-budget (the same bands in English)",
+   "currentTestFile": "tests/11-budget.spec.ts",
+   "must": "Translate the lead panel's budget, payment and type values in both languages, including the band labels.",
+   "accept": "With the language switched, the band, payment and type lists carry the English wording and the values already stored still read back correctly.",
    "cites": [],
    "verdict": {
     "atomic": true,

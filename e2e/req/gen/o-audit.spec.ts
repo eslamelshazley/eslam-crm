@@ -94,132 +94,150 @@ const ROWS = [
   "code": "O-AUDIT-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=admin-audit-account]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-account]",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=admin-audit-account]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-account]",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": "the hook names no boundary value for O-AUDIT-02.R1",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=admin-audit-account]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-account]",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": "the hook names no refusal path for O-AUDIT-02.R1",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=admin-audit-account]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-account]",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=admin-audit-account]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-account]",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": "the hook names no second role for O-AUDIT-02.R1",
   "setup": null
  },
  {
   "code": "O-AUDIT-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=admin-audit-account]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-account]",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-02.R1",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=admin-audit-export]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-export]",
+  "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=admin-audit-export]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-export]",
+  "skip": "the hook names no boundary value for O-AUDIT-03.R1",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=admin-audit-export]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-export]",
+  "skip": "the hook names no refusal path for O-AUDIT-03.R1",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=admin-audit-export]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-export]",
+  "skip": "the read back is prose, not a machine-checkable read: one log row with who, when and the filter set or range used",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=admin-audit-export]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-export]",
+  "skip": "the hook names no second role for O-AUDIT-03.R1",
   "setup": null
  },
  {
   "code": "O-AUDIT-03.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=admin-audit-export]"
+   "[data-testid=admin-audit]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=admin-audit-export]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-03.R1",
   "setup": null
  },
  {

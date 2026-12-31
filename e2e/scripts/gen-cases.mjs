@@ -109,6 +109,13 @@ for (const m of build.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)) IDS.add(m
 for (const m of build.matchAll(/data-testid="([^"<>${}]+)"/g)) TESTIDS.add(m[1]);
 for (const m of build.matchAll(/data-testid='([^'<>${}]+)'/g)) TESTIDS.add(m[1]);
 for (const m of build.matchAll(/data-testid=([A-Za-z0-9_-]+)/g)) TESTIDS.add(m[1]);
+/* a testid the build sets from script: el.setAttribute('data-testid', 'punch-in'). The literal
+   never appears next to data-testid=, so without this the control is reported as absent and a
+   hook that names it is called stale when it is the checker that cannot see it. */
+for (const m of build.matchAll(/setAttribute\(\s*['"]data-testid['"]\s*,\s*['"]([^'"]+)['"]/g)) TESTIDS.add(m[1]);
+/* and the data-t marker the build puts on a block it identifies by meaning rather than by id */
+const DATAT = new Set();
+for (const m of build.matchAll(/data-t="([^"<>${}]+)"/g)) DATAT.add(m[1]);
 
 /* the hook layer's scalar branches, so a read back that names a query the database does
    not have is caught here rather than at 3am in a red run */
@@ -164,6 +171,7 @@ function presentPart(sel) {
   let m;
   if ((m = sel.match(/^#([A-Za-z0-9_-]+)$/))) return IDS.has(m[1]);
   if ((m = sel.match(/^\[data-testid=["']?([A-Za-z0-9_-]+)["']?\]$/))) return TESTIDS.has(m[1]);
+  if ((m = sel.match(/^\[data-t=["']?([A-Za-z0-9_-]+)["']?\]$/))) return DATAT.has(m[1]);
   if ((m = sel.match(/^\[id\^=["']([^"']+)["']\]$/))) {
     for (const id of IDS) if (id.startsWith(m[1])) return true;
     /* an id the build writes from a template: id="save-${i}". The literal never appears in

@@ -16,72 +16,84 @@ const ROWS = [
   "code": "S-KNOW-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=kmap-pin]",
+   "#kmap",
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=kmap-pin]",
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "map_points"
+   ],
+   "raw": "pins equal `test_rows('map_points')`; the list shows the same nodes"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-KNOW-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=kmap-pin]",
+   "#kmap",
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kmap-pin]",
+  "skip": "the hook names no boundary value for S-KNOW-01.R1",
   "setup": null
  },
  {
   "code": "S-KNOW-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=kmap-pin]",
+   "#kmap",
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kmap-pin]",
+  "skip": "the hook names no refusal path for S-KNOW-01.R1",
   "setup": null
  },
  {
   "code": "S-KNOW-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=kmap-pin]",
+   "#kmap",
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=kmap-pin]",
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "map_points"
+   ],
+   "raw": "pins equal `test_rows('map_points')`; the list shows the same nodes"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-KNOW-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=kmap-pin]",
+   "#kmap",
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kmap-pin]",
+  "skip": "the hook names no second role for S-KNOW-01.R1",
   "setup": null
  },
  {
   "code": "S-KNOW-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=kmap-pin]",
+   "#kmap",
    "[data-testid=kmap-item]"
   ],
   "call": "`drawKmap()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kmap-pin]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-01.R1",
   "setup": null
  },
  {
@@ -154,66 +166,74 @@ const ROWS = [
   "code": "S-KNOW-02.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=kn-node]"
+   "[data-svkey]"
   ],
   "call": "`drawKnowledgeNode(key)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=kn-node]",
+  "rb": {
+   "table": "knowledge_pages",
+   "column": "node_key",
+   "raw": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-KNOW-02.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=kn-node]"
+   "[data-svkey]"
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kn-node]",
+  "skip": "the hook names no boundary value for S-KNOW-02.R1",
   "setup": null
  },
  {
   "code": "S-KNOW-02.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=kn-node]"
+   "[data-svkey]"
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kn-node]",
+  "skip": "the hook names no refusal path for S-KNOW-02.R1",
   "setup": null
  },
  {
   "code": "S-KNOW-02.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=kn-node]"
+   "[data-svkey]"
   ],
   "call": "`drawKnowledgeNode(key)`",
-  "rb": null,
-  "skip": "hook not in the build: [data-testid=kn-node]",
+  "rb": {
+   "table": "knowledge_pages",
+   "column": "node_key",
+   "raw": "the page for `knowledge_pages.node_key` renders; nested level opens without an error card"
+  },
+  "skip": null,
   "setup": null
  },
  {
   "code": "S-KNOW-02.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=kn-node]"
+   "[data-svkey]"
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kn-node]",
+  "skip": "the hook names no second role for S-KNOW-02.R1",
   "setup": null
  },
  {
   "code": "S-KNOW-02.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=kn-node]"
+   "[data-svkey]"
   ],
   "call": "`drawKnowledgeNode(key)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=kn-node]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-KNOW-02.R1",
   "setup": null
  },
  {

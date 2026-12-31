@@ -16,264 +16,264 @@ const ROWS = [
   "code": "S-REQ-01.R1",
   "kind": "happy",
   "hook": [
-   "[data-testid=req-list]"
+   "#screen-requests"
   ],
   "call": "`drawRequests()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-list]",
+  "skip": "named query not in the hook layer: requests_by_bucket",
   "setup": null
  },
  {
   "code": "S-REQ-01.R1",
   "kind": "boundary",
   "hook": [
-   "[data-testid=req-list]"
+   "#screen-requests"
   ],
   "call": "`drawRequests()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-list]",
+  "skip": "the hook names no boundary value for S-REQ-01.R1",
   "setup": null
  },
  {
   "code": "S-REQ-01.R1",
   "kind": "refusal",
   "hook": [
-   "[data-testid=req-list]"
+   "#screen-requests"
   ],
   "call": "`drawRequests()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-list]",
+  "skip": "the hook names no refusal path for S-REQ-01.R1",
   "setup": null
  },
  {
   "code": "S-REQ-01.R1",
   "kind": "read-back",
   "hook": [
-   "[data-testid=req-list]"
+   "#screen-requests"
   ],
   "call": "`drawRequests()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-list]",
+  "skip": "named query not in the hook layer: requests_by_bucket",
   "setup": null
  },
  {
   "code": "S-REQ-01.R1",
   "kind": "second-role",
   "hook": [
-   "[data-testid=req-list]"
+   "#screen-requests"
   ],
   "call": "`drawRequests()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-list]",
+  "skip": "the hook names no second role for S-REQ-01.R1",
   "setup": null
  },
  {
   "code": "S-REQ-01.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=req-list]"
+   "#screen-requests"
   ],
   "call": "`drawRequests()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-list]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-01.R1",
   "setup": null
  },
  {
   "code": "S-REQ-02.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
   "setup": null
  },
  {
   "code": "S-REQ-02.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no boundary value for S-REQ-02.R2",
   "setup": null
  },
  {
   "code": "S-REQ-02.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no refusal path for S-REQ-02.R2",
   "setup": null
  },
  {
   "code": "S-REQ-02.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: status unchanged; `decided_by` still the first decider",
   "setup": null
  },
  {
   "code": "S-REQ-02.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no second role for S-REQ-02.R2",
   "setup": null
  },
  {
   "code": "S-REQ-02.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,...)`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R2",
   "setup": null
  },
  {
   "code": "S-REQ-02.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
   "setup": null
  },
  {
   "code": "S-REQ-02.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no boundary value for S-REQ-02.R3",
   "setup": null
  },
  {
   "code": "S-REQ-02.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no refusal path for S-REQ-02.R3",
   "setup": null
  },
  {
   "code": "S-REQ-02.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: A decided request carries who decided it and when, and its buttons are gone.",
   "setup": null
  },
  {
   "code": "S-REQ-02.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no second role for S-REQ-02.R3",
   "setup": null
  },
  {
   "code": "S-REQ-02.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R3",
   "setup": null
  },
  {
   "code": "S-REQ-02.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
   "setup": null
  },
  {
   "code": "S-REQ-02.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no boundary value for S-REQ-02.R4",
   "setup": null
  },
  {
   "code": "S-REQ-02.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no refusal path for S-REQ-02.R4",
   "setup": null
  },
  {
   "code": "S-REQ-02.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: The lister and any manager see the pending request and can decide it; a seller who is neither cannot.",
   "setup": null
  },
  {
   "code": "S-REQ-02.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no second role for S-REQ-02.R4",
   "setup": null
  },
  {
   "code": "S-REQ-02.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=req-approve]"
+   "[data-rq-ok]"
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R4",
   "setup": null
  },
  {
@@ -346,144 +346,132 @@ const ROWS = [
   "code": "S-REQ-03.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the read back is prose, not a machine-checkable read: The badge equals the pending requests.",
   "setup": null
  },
  {
   "code": "S-REQ-03.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook names no boundary value for S-REQ-03.R2",
   "setup": null
  },
  {
   "code": "S-REQ-03.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook names no refusal path for S-REQ-03.R2",
   "setup": null
  },
  {
   "code": "S-REQ-03.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the read back is prose, not a machine-checkable read: The badge equals the pending requests.",
   "setup": null
  },
  {
   "code": "S-REQ-03.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook names no second role for S-REQ-03.R2",
   "setup": null
  },
  {
   "code": "S-REQ-03.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   ".rail button[data-stab=\"requests\"] .rail-badge"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R2",
   "setup": null
  },
  {
   "code": "S-REQ-03.R3",
   "kind": "happy",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the read back is prose, not a machine-checkable read: The popup does not repeat after dismissal.",
   "setup": null
  },
  {
   "code": "S-REQ-03.R3",
   "kind": "boundary",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook names no boundary value for S-REQ-03.R3",
   "setup": null
  },
  {
   "code": "S-REQ-03.R3",
   "kind": "refusal",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook names no refusal path for S-REQ-03.R3",
   "setup": null
  },
  {
   "code": "S-REQ-03.R3",
   "kind": "read-back",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the read back is prose, not a machine-checkable read: The popup does not repeat after dismissal.",
   "setup": null
  },
  {
   "code": "S-REQ-03.R3",
   "kind": "second-role",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook names no second role for S-REQ-03.R3",
   "setup": null
  },
  {
   "code": "S-REQ-03.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=req-badge]",
-   "[data-testid=req-popup]"
+   "#rq-pop"
   ],
   "call": "`maybeShowReqPopup()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-badge], [data-testid=req-popup]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-03.R3",
   "setup": null
  }
 ] as any[];

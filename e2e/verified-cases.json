@@ -99,6 +99,13 @@
    "requirement": "S-PIPE-22.R6",
    "ran_at": "2026-12-31",
    "result": "passed"
+  },
+  {
+   "file": "req/p20-source-field.spec.ts",
+   "name": "S-PIPE-22.R10 · the source is whatever he typed, and it does not move once written",
+   "requirement": "S-PIPE-22.R10",
+   "ran_at": "2026-12-31",
+   "result": "passed"
   }
  ]
 }

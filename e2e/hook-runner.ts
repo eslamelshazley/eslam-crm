@@ -39,7 +39,7 @@ export type HookRow = {
   /* at most six declarative steps to reach a control: {rail}, {sub}, {click}, {type:{sel,text}},
      {press}, {wait}. Not a scripting language - if a row needs a branch, it needs a
      hand-written case, and the generated one should skip rather than pretend. */
-  steps?: Array<{ rail?: string; sub?: string; click?: string; type?: { sel: string; text: string }; press?: string; wait?: number; reload?: boolean }>;
+  steps?: Array<{ rail?: string; sub?: string; click?: string; type?: { sel: string; text: string }; press?: string; wait?: number; reload?: boolean; ls?: { set: string; value: string } }>;
   /* the second session a two-role row needs: S, T, H or O */
   secondRole?: string;
   /* the harness already opened the panel for this row (its hook names a panel token), so the
@@ -92,6 +92,14 @@ async function replaySteps(page: Page, steps: NonNullable<HookRow['steps']>): Pr
         continue;
       }
       if (st.press) { await page.keyboard.press(String(st.press)); await page.waitForTimeout(400); continue; }
+      /* a device value the case has to write before it reads: a draft stamped 31 days old is
+         localStorage, not a row, and no fixture can put it there */
+      if (st.ls && (st.ls as any).set) {
+        const ls = st.ls as any;
+        await page.evaluate(({ k, v }) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } }, { k: String(ls.set), v: String(ls.value == null ? '' : ls.value) });
+        await page.waitForTimeout(200);
+        continue;
+      }
       if (st.reload) {
         await page.reload();
         await page.waitForFunction(() => (window as any).__crmBooted === true, null, { timeout: 30_000 }).catch(() => {});

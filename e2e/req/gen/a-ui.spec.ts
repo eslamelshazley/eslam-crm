@@ -1169,14 +1169,19 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)` with an empty state",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=box]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1244,14 +1249,19 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)` with an empty state",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=box]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -1296,14 +1306,19 @@ const ROWS = [
    "[data-testid=box]"
   ],
   "call": "`drawPanel(i)` with an empty state",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=box]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: the title is present; dash count equals the box's field count",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",

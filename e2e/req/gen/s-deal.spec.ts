@@ -654,11 +654,14 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "closing_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -739,11 +742,14 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "closing_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -795,11 +801,14 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "closing_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -820,11 +829,14 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "source_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -905,11 +917,14 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "source_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -959,11 +974,14 @@ const ROWS = [
    "[data-act=correct]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "source_seller_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The source seller cannot be changed from the tab.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -984,11 +1002,14 @@ const ROWS = [
    "[data-sale-split]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "split_pct_closing"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1071,11 +1092,14 @@ const ROWS = [
    "[data-sale-split]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "split_pct_closing"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1127,11 +1151,14 @@ const ROWS = [
    "[data-sale-split]"
   ],
   "call": "`saveSale()`",
-  "rb": null,
+  "rb": {
+   "table": "sales",
+   "column": "split_pct_closing"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
+  "skip": null,
   "setup": null,
   "steps": [
    {

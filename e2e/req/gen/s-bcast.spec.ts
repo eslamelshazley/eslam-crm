@@ -387,14 +387,17 @@ const ROWS = [
    "[data-testid=bcast-badge]"
   ],
   "call": "`markBcastBadge()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -447,14 +450,17 @@ const ROWS = [
    "[data-testid=bcast-badge]"
   ],
   "call": "`markBcastBadge()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-BCAST-03.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -465,7 +471,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller's badge counts only their own unread broadcasts, never another user's"
  },
  {
   "code": "S-BCAST-03.R1",
@@ -474,14 +481,17 @@ const ROWS = [
    "[data-testid=bcast-badge]"
   ],
   "call": "`markBcastBadge()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -534,14 +544,17 @@ const ROWS = [
    "[data-testid=bcast-badge]"
   ],
   "call": "`markBcastBadge()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "read_at"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: badge equals the unread count for this user",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -562,13 +575,16 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcasts",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -662,13 +678,16 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcasts",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -728,13 +747,16 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcasts",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: «اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -758,13 +780,16 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -860,13 +885,16 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -926,13 +954,16 @@ const ROWS = [
    "[data-testid=bcast-people]"
   ],
   "call": "`sendBroadcast()`",
-  "rb": null,
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The recipient list holds exactly the sender's scope.",
+  "skip": null,
   "setup": null,
   "steps": [
    {

@@ -170,12 +170,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "reason"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -248,12 +251,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "reason"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -298,12 +304,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "reason"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A blocked number shows in the list with its reason, its author and its time.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -320,12 +329,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "phone_e164"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -398,12 +410,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "phone_e164"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",
@@ -448,12 +463,15 @@ const ROWS = [
    "[data-cilift]"
   ],
   "call": "`liftBlock(phone)`",
-  "rb": null,
+  "rb": {
+   "table": "suppression",
+   "column": "phone_e164"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "O",

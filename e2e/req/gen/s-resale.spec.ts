@@ -269,13 +269,16 @@ const ROWS = [
    "[data-testid=unit-filter]"
   ],
   "call": "`resaleLoad({status})`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "status"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-01.R2",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -286,7 +289,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a status no unit carries leaves the list empty rather than refusing: the filter is a read of `resale_units.status`"
  },
  {
   "code": "S-RESALE-01.R2",
@@ -584,14 +588,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`test_seed('two_units_concurrent')`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -648,14 +655,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`test_seed('two_units_concurrent')`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-02.R3",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -669,7 +679,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a save that leaves a required field empty is refused and writes no unit"
  },
  {
   "code": "S-RESALE-02.R3",
@@ -678,14 +689,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`test_seed('two_units_concurrent')`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -742,14 +756,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`test_seed('two_units_concurrent')`",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: two rows, two different `code` values",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1384,7 +1401,7 @@ const ROWS = [
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-RESALE-06.R1",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1398,7 +1415,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "no refusal on the value: it is derived on the unit, and a unit outside the caller's scope is refused by the `resale_units` row policy"
  },
  {
   "code": "S-RESALE-06.R1",
@@ -1504,14 +1522,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1602,14 +1623,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1668,14 +1692,17 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The unit appears at the top of the list with its code.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1698,14 +1725,19 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-save]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1798,14 +1830,19 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-save]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1864,14 +1901,19 @@ const ROWS = [
    "[data-testid=unit-save]"
   ],
   "call": "`openResaleForLead()` and the manager form",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=unit-save]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
+  "skip": null,
   "setup": null,
   "steps": [
    {

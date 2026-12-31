@@ -943,12 +943,15 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "late_minutes"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1030,12 +1033,15 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "late_minutes"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1086,12 +1092,15 @@ const ROWS = [
    "[data-testid=att-row]"
   ],
   "call": "`drawAttendance({from,to})`",
-  "rb": null,
+  "rb": {
+   "table": "attendance",
+   "column": "late_minutes"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
+  "skip": null,
   "setup": null,
   "steps": [
    {

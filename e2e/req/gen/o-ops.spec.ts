@@ -391,11 +391,14 @@ const ROWS = [
    "[data-testid=ops-buckets]"
   ],
   "call": "`test_scalar('bucket_export')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: both buckets exported on the same schedule as the dump",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -484,11 +487,14 @@ const ROWS = [
    "[data-testid=ops-buckets]"
   ],
   "call": "`test_scalar('bucket_export')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: both buckets exported on the same schedule as the dump",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -544,11 +550,14 @@ const ROWS = [
    "[data-testid=ops-buckets]"
   ],
   "call": "`test_scalar('bucket_export')`",
-  "rb": null,
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: both buckets exported on the same schedule as the dump",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -955,11 +964,14 @@ const ROWS = [
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "work_start"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1045,11 +1057,14 @@ const ROWS = [
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "work_start"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -1103,11 +1118,14 @@ const ROWS = [
    "[data-testid=set-office]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "work_start"
+  },
   "roles": [
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
+  "skip": null,
   "setup": null,
   "steps": [
    {

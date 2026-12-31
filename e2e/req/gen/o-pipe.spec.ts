@@ -200,13 +200,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: follow_late",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -290,13 +293,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: follow_late",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -348,13 +354,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminFollow()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "named query not in the hook layer: follow_late",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -374,13 +383,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminMeet()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "scheduled_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: time, seller, held state, saved result and the late flag for an unheld past meeting",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -464,13 +476,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminMeet()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "scheduled_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: time, seller, held state, saved result and the late flag for an unheld past meeting",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -522,13 +537,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminMeet()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "scheduled_at"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: time, seller, held state, saved result and the late flag for an unheld past meeting",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -548,13 +566,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminDone()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "held"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: held meetings in scope, newest first, with seller and details",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -638,13 +659,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminDone()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "held"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: held meetings in scope, newest first, with seller and details",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -696,13 +720,16 @@ const ROWS = [
    "[data-testid=mp-lead-row]"
   ],
   "call": "`drawLeadsAdminDone()`",
-  "rb": null,
+  "rb": {
+   "table": "meetings",
+   "column": "held"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: held meetings in scope, newest first, with seller and details",
+  "skip": null,
   "setup": null,
   "steps": [
    {

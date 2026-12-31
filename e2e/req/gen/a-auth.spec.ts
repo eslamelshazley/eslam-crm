@@ -2769,17 +2769,22 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -2792,21 +2797,27 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-08.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the seller's direct read returns their own leads and none of the other seller's"
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2815,21 +2826,27 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-08.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a direct read by id of another seller's lead returns nothing"
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2838,17 +2855,22 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -2861,21 +2883,27 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-08.R4",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead's direct read returns their team's leads and no other team's"
  },
  {
   "code": "A-AUTH-08.R4",
@@ -2884,21 +2912,27 @@ const ROWS = [
    "[data-testid=lead-row]"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ]
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a second identical direct read returns the same rows and no more"
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2907,17 +2941,20 @@ const ROWS = [
    "#save-"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -2930,21 +2967,25 @@ const ROWS = [
    "#save-"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no boundary value for A-AUTH-08.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the same forced call on a lead inside the seller's scope writes; the one outside it does not"
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2953,21 +2994,25 @@ const ROWS = [
    "#save-"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for A-AUTH-08.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller forcing a state-changing function outside their role is refused by the function and leaves lead_state untouched"
  },
  {
   "code": "A-AUTH-08.R5",
@@ -2976,17 +3021,20 @@ const ROWS = [
    "#save-"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -2999,21 +3047,25 @@ const ROWS = [
    "#save-"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no second role for A-AUTH-08.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "the team lead forcing the same function on a lead outside their team is refused too"
  },
  {
   "code": "A-AUTH-08.R5",
@@ -3022,21 +3074,25 @@ const ROWS = [
    "#save-"
   ],
   "call": "policy on `leads`; then `crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
+  "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "forcing the same refused call twice leaves the same state as forcing it once"
  }
 ] as any[];
 const SLOW = new Set<string>([]);

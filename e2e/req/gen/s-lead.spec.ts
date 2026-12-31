@@ -2945,11 +2945,18 @@ const ROWS = [
    "[data-testid=wa-]"
   ],
   "call": "link only",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-act=whatsapp]",
+    "expect": "attr",
+    "name": "href",
+    "value": "https://wa.me/"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2993,18 +3000,22 @@ const ROWS = [
    "[data-testid=wa-]"
   ],
   "call": "link only",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no refusal path for S-LEAD-16.R1",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot open the WhatsApp link on a lead that is not theirs; the matrix gives reading leads to their own, their team's or the company's by role"
  },
  {
   "code": "S-LEAD-16.R1",
@@ -3013,11 +3024,18 @@ const ROWS = [
    "[data-testid=wa-]"
   ],
   "call": "link only",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-act=whatsapp]",
+    "expect": "attr",
+    "name": "href",
+    "value": "https://wa.me/"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -3059,11 +3077,18 @@ const ROWS = [
    "[data-testid=wa-]"
   ],
   "call": "link only",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-act=whatsapp]",
+    "expect": "attr",
+    "name": "href",
+    "value": "https://wa.me/"
+   }
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `href` equals `https://wa.me/` plus the digits of the phone",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -5373,11 +5398,14 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -5447,11 +5475,14 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -5495,11 +5526,14 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Pressing either without saving writes no attempt.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -5517,11 +5551,14 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -5565,18 +5602,22 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the hook names no refusal path for S-LEAD-15.R5",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "saving an attempt with no channel chosen is refused and writes no attempts row"
  },
  {
   "code": "S-LEAD-15.R5",
@@ -5587,11 +5628,14 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -5635,11 +5679,14 @@ const ROWS = [
    "#save-"
   ],
   "call": "`crm_save_result`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",

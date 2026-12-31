@@ -29,7 +29,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "S",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -52,7 +52,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "S",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -76,7 +76,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "S",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -100,7 +100,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "S",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -123,7 +123,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "S",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -147,7 +147,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "S",
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1473,7 +1473,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1496,7 +1496,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1520,7 +1520,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1544,7 +1544,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1567,12 +1567,12 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
   "finding": null,
-  "value": "T: the manager who set the DND reads the same `leads.is_dnc` — pm 'DND and the blocked-number list [read, other record]' = 1 for T1"
+  "value": "T: the team lead who set the DND reads the same `leads.is_dnc` — pm 'DND and the blocked-number list [read, other record]' = 1 for T1"
  },
  {
   "code": "S-PIPE-05.R4",
@@ -1591,7 +1591,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": null,
+  "secondRole": "T",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -1889,11 +1889,14 @@ const ROWS = [
    "[data-testid=toast-undo]"
   ],
   "call": "`void_attempt`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1957,11 +1960,14 @@ const ROWS = [
    "[data-testid=toast-undo]"
   ],
   "call": "`void_attempt`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -2001,11 +2007,14 @@ const ROWS = [
    "[data-testid=toast-undo]"
   ],
   "call": "`void_attempt`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
+  },
   "roles": [
    "S"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -3425,14 +3434,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()` on an existing phone",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `leads` count unchanged; `#ac-err` text «موجود بالفعل»",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -3520,14 +3532,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()` on an existing phone",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `leads` count unchanged; `#ac-err` text «موجود بالفعل»",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -3584,14 +3599,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()` on an existing phone",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: `leads` count unchanged; `#ac-err` text «موجود بالفعل»",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -5023,7 +5041,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5050,7 +5068,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5078,7 +5096,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5106,7 +5124,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5133,7 +5151,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -5161,7 +5179,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -6367,14 +6385,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The lead appears in the list at once.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6462,14 +6483,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The lead appears in the list at once.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6526,14 +6550,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The lead appears in the list at once.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6555,14 +6582,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A result set in the same action lands the lead in the right tab with the clock running.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6617,14 +6647,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-14.R5",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6635,7 +6668,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot add a client straight into another seller's tab; the matrix gives adding only to the seller's own pool"
  },
  {
   "code": "S-PIPE-14.R5",
@@ -6646,14 +6680,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A result set in the same action lands the lead in the right tab with the clock running.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6708,14 +6745,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A result set in the same action lands the lead in the right tab with the clock running.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6737,14 +6777,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "source_text"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Its source shows what the user typed, and an empty source is accepted.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6799,14 +6842,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "source_text"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-14.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6817,7 +6863,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot choose a source the form does not carry; source_text keeps what the list offered"
  },
  {
   "code": "S-PIPE-14.R6",
@@ -6828,14 +6875,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "source_text"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Its source shows what the user typed, and an empty source is accepted.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -6890,14 +6940,17 @@ const ROWS = [
    "#dlg-add-lead"
   ],
   "call": "`addClient()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "source_text"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: Its source shows what the user typed, and an empty source is accepted.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -7877,14 +7930,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "batch_size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -7966,14 +8022,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "batch_size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8024,14 +8083,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "settings",
+   "column": "batch_size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: After the size is set to 8 the next pull opens 8 for every seller.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8051,14 +8113,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8109,14 +8174,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-16.R6",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8127,7 +8195,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller cannot change the batch size, so no seller can resize an open batch; the matrix gives company settings to the owner alone"
  },
  {
   "code": "S-PIPE-16.R6",
@@ -8136,14 +8205,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8194,14 +8266,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A batch opened before the change still shows its own size.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8221,14 +8296,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8279,14 +8357,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the hook names no refusal path for S-PIPE-16.R7",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8297,7 +8378,8 @@ const ROWS = [
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
-  "finding": null
+  "finding": null,
+  "value": "a seller's change writes no audit_log row, because the matrix gives company settings to the owner alone"
  },
  {
   "code": "S-PIPE-16.R7",
@@ -8306,14 +8388,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -8364,14 +8449,17 @@ const ROWS = [
    "[data-testid=set-batch-size]"
   ],
   "call": "`saveSettings()`",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The change appears in the settings log with its author and its time.",
+  "skip": null,
   "setup": null,
   "steps": [
    {
@@ -9281,7 +9369,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -9308,7 +9396,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -9336,7 +9424,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -9364,7 +9452,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -9391,7 +9479,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -9419,7 +9507,7 @@ const ROWS = [
     "rail": "dist"
    }
   ],
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -10216,7 +10304,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -10242,7 +10330,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -10269,7 +10357,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -10296,7 +10384,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -10322,7 +10410,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,
@@ -10349,7 +10437,7 @@ const ROWS = [
   "skip": null,
   "setup": null,
   "steps": null,
-  "secondRole": "T",
+  "secondRole": "H",
   "panelOpened": false,
   "primaryRole": null,
   "seed": null,

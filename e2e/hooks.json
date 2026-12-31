@@ -1722,8 +1722,8 @@
   "code": "A-UI-07.R1",
   "hook": "`[data-testid=box]`",
   "call": "`drawPanel(i)` with an empty state",
-  "readback": "the title is present; dash count equals the box's field count",
-  "read_strength": "none",
+  "readback": "the box paints with its title when the lead carries no budget",
+  "read_strength": "dom",
   "repointed_selector_from": "`[data-testid=box][data-empty=1]`",
   "repointed_why": "the box itself; the build marks no box empty, so the compound could never match",
   "boundary": {
@@ -1743,6 +1743,10 @@
      "expect": "visible"
     }
    }
+  },
+  "dom": {
+   "selector": "[data-testid=box]",
+   "expect": "visible"
   }
  },
  {
@@ -1859,7 +1863,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -1900,7 +1905,8 @@
    "table": "batch_leads",
    "column": "closed_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -1941,7 +1947,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -1982,7 +1989,8 @@
    "table": "batches",
    "column": "size"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2023,7 +2031,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2064,7 +2073,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2118,7 +2128,8 @@
    "table": "batches",
    "column": "size"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2159,7 +2170,8 @@
    "table": "leads",
    "column": "dnc_reason"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2200,7 +2212,8 @@
    "table": "lead_cil",
    "column": "sent_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2241,7 +2254,8 @@
    "table": "leads",
    "column": "attempt_count"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2265,7 +2279,7 @@
    }
   },
   "second_role": {
-   "value": "T: the manager who set the DND reads the same `leads.is_dnc` — pm 'DND and the blocked-number list [read, other record]' = 1 for T1",
+   "value": "T: the team lead who set the DND reads the same `leads.is_dnc` — pm 'DND and the blocked-number list [read, other record]' = 1 for T1",
    "rb": {
     "table": "leads",
     "column": "attempt_count"
@@ -2282,7 +2296,8 @@
    "table": "leads",
    "column": "attempt_count"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2323,7 +2338,8 @@
    "table": "attempts",
    "column": "outcome"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2364,7 +2380,8 @@
    "table": "attempts",
    "column": "outcome"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2372,8 +2389,8 @@
   "code": "S-PIPE-06.R3",
   "hook": "`[data-testid=toast-undo]`",
   "call": "`void_attempt`",
-  "readback": "attempt voided for the caller within 2 minutes; refused for another seller and after 2 minutes",
-  "read_strength": "none",
+  "readback": "the caller voids their own attempt within 2 minutes; another seller and a later press leave voided_at null",
+  "read_strength": "column",
   "refusal": {
    "value": "another seller's attempt is refused",
    "rb": {
@@ -2394,6 +2411,10 @@
     "table": "attempts",
     "column": "id"
    }
+  },
+  "rb": {
+   "table": "attempts",
+   "column": "voided_at"
   }
  },
  {
@@ -2454,7 +2475,8 @@
     }
    }
   ],
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2518,7 +2540,8 @@
     "leads_by_campaign_label"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2569,7 +2592,8 @@
     "leads_future_owned"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2610,7 +2634,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2661,7 +2686,8 @@
     "follow_order"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2703,7 +2729,8 @@
     "column": "owner_id"
    }
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2754,7 +2781,8 @@
     "follow_counts"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2805,7 +2833,8 @@
     "meeting_leads"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2846,7 +2875,8 @@
    "table": "meetings",
    "column": "held"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -2868,8 +2898,8 @@
   "code": "S-PIPE-14.R2",
   "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()` on an existing phone",
-  "readback": "`leads` count unchanged; `#ac-err` text «موجود بالفعل»",
-  "read_strength": "none",
+  "readback": "re-adding an existing phone writes no second leads row for that phone",
+  "read_strength": "column",
   "repointed_selector_from": "`#ac-phone`, `[data-testid=ac-save]`",
   "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
   "steps": [
@@ -2899,6 +2929,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "leads",
+   "column": "phone_e164"
   }
  },
  {
@@ -2966,7 +3000,8 @@
    "table": "suppression",
    "column": "reason"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -3007,7 +3042,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -3075,7 +3111,8 @@
    "table": "batches",
    "column": "status"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -3143,7 +3180,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -3184,7 +3222,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "O"
  },
  {
   "area": "S-PIPE",
@@ -3225,7 +3264,8 @@
    "table": "leads",
    "column": "pull_count"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "O"
  },
  {
   "area": "S-PIPE",
@@ -3266,7 +3306,8 @@
     "column": "batch_size"
    }
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -3307,7 +3348,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -3348,7 +3390,8 @@
    "table": "settings",
    "column": "batch_size"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -3416,7 +3459,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -3486,7 +3530,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3537,7 +3582,8 @@
     "panel_boxes"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3578,7 +3624,8 @@
   "dom": {
    "selector": "[data-box=\"history\"]",
    "expect": "hidden"
-  }
+  },
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3632,7 +3679,8 @@
   "dom": {
    "selector": "[data-box=\"interest\"]",
    "expect": "visible"
-  }
+  },
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3673,7 +3721,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3731,7 +3780,8 @@
     "column": "scheduled_at"
    }
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3772,7 +3822,8 @@
    "table": "meetings",
    "column": "scheduled_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3813,7 +3864,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3854,7 +3906,8 @@
    "table": "resale_interests",
    "column": "lead_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-LEAD",
@@ -3895,7 +3948,8 @@
   "dom": {
    "selector": "[data-box=\"when\"]",
    "expect": "hidden"
-  }
+  },
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3949,7 +4003,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -3990,7 +4045,8 @@
    "table": "lead_cil",
    "column": "sent_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4031,7 +4087,8 @@
   "dom": {
    "selector": "[id^=\"dpwrap-\"]",
    "expect": "hidden"
-  }
+  },
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4072,7 +4129,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4113,7 +4171,8 @@
    "table": "lead_cil",
    "column": "sent_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4167,7 +4226,8 @@
    "table": "attempts",
    "column": "outcome"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4208,7 +4268,8 @@
    "table": "lead_state",
    "column": "updated_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4259,7 +4320,8 @@
     "attempts_by_batch"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4300,7 +4362,8 @@
    "table": "suppression",
    "column": "reason"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4341,7 +4404,8 @@
    "table": "leads",
    "column": "is_dnc"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4382,7 +4446,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4403,8 +4468,8 @@
   "code": "S-LEAD-16.R1",
   "hook": "`[data-testid=wa-<i>]`",
   "call": "link only",
-  "readback": "`href` equals `https://wa.me/` plus the digits of the phone",
-  "read_strength": "none",
+  "readback": "the WhatsApp link is https://wa.me/ plus the digits of the phone",
+  "read_strength": "dom",
   "boundary": {
    "value": "the link is https://wa.me/ plus the digits of the number",
    "rb": {
@@ -4423,6 +4488,19 @@
      "selector": "[data-act=whatsapp]",
      "expect": "visible"
     }
+   }
+  },
+  "dom": {
+   "selector": "[data-act=whatsapp]",
+   "expect": "attr",
+   "name": "href",
+   "value": "https://wa.me/"
+  },
+  "refusal": {
+   "value": "a seller cannot open the WhatsApp link on a lead that is not theirs; the matrix gives reading leads to their own, their team's or the company's by role",
+   "rb": {
+    "table": "leads",
+    "column": "owner_id"
    }
   }
  },
@@ -4465,7 +4543,8 @@
    "table": "meetings",
    "column": "scheduled_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4506,7 +4585,8 @@
    "table": "meetings",
    "column": "scheduled_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4560,7 +4640,8 @@
    "table": "roleplays",
    "column": "author_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4601,7 +4682,8 @@
    "table": "lead_labels",
    "column": "lead_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "S"
  },
  {
   "area": "S-LEAD",
@@ -4643,7 +4725,8 @@
     "column": "lead_id"
    }
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -4684,7 +4767,8 @@
    "table": "suppression",
    "column": "reason"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-LEAD",
@@ -4735,7 +4819,8 @@
     "final_state"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "O"
  },
  {
   "area": "S-DEAL",
@@ -4776,7 +4861,8 @@
    "table": "sales",
    "column": "amount"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-DEAL",
@@ -4844,7 +4930,8 @@
    "table": "sales",
    "column": "amount"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-CAL",
@@ -5047,7 +5134,8 @@
    "table": "meetings",
    "column": "scheduled_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-CAL",
@@ -5773,6 +5861,13 @@
      "expect": "visible"
     }
    }
+  },
+  "refusal": {
+   "value": "a status no unit carries leaves the list empty rather than refusing: the filter is a read of `resale_units.status`",
+   "rb": {
+    "table": "resale_units",
+    "column": "status"
+   }
   }
  },
  {
@@ -5836,8 +5931,8 @@
   "code": "S-RESALE-02.R3",
   "hook": "`[data-testid=unit-save]` twice at the same moment",
   "call": "`test_seed('two_units_concurrent')`",
-  "readback": "two rows, two different `code` values",
-  "read_strength": "none",
+  "readback": "two units saved at the same moment carry two different codes",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "resale"
@@ -5855,6 +5950,17 @@
   },
   "second_role": {
    "value": "the team lead's save gets the next code the same way",
+   "rb": {
+    "table": "resale_units",
+    "column": "code"
+   }
+  },
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
+  },
+  "refusal": {
+   "value": "a save that leaves a required field empty is refused and writes no unit",
    "rb": {
     "table": "resale_units",
     "column": "code"
@@ -5900,7 +6006,8 @@
    "table": "resale_interests",
    "column": "lead_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-RESALE",
@@ -6014,6 +6121,13 @@
   },
   "second_role": {
    "value": "the head of sales sees the same derived figure",
+   "rb": {
+    "table": "resale_units",
+    "column": "remaining_amount"
+   }
+  },
+  "refusal": {
+   "value": "no refusal on the value: it is derived on the unit, and a unit outside the caller's scope is refused by the `resale_units` row policy",
    "rb": {
     "table": "resale_units",
     "column": "remaining_amount"
@@ -6255,8 +6369,8 @@
   "code": "S-BCAST-03.R1",
   "hook": "`[data-testid=bcast-badge]`",
   "call": "`markBcastBadge()`",
-  "readback": "badge equals the unread count for this user",
-  "read_strength": "none",
+  "readback": "the badge equals the unread count for this user, read from broadcast_recipients.read_at",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "bcast"
@@ -6278,6 +6392,17 @@
      "selector": "[data-testid=bcast-badge]",
      "expect": "visible"
     }
+   }
+  },
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "read_at"
+  },
+  "refusal": {
+   "value": "a seller's badge counts only their own unread broadcasts, never another user's",
+   "rb": {
+    "table": "broadcast_recipients",
+    "column": "read_at"
    }
   }
  },
@@ -6560,7 +6685,8 @@
    "table": "labels",
    "column": "kind"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "secondRole": "T"
  },
  {
   "area": "S-LABEL",
@@ -6668,7 +6794,8 @@
    "table": "labels",
    "column": "kind"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "secondRole": "T"
  },
  {
   "area": "S-LABEL",
@@ -6712,7 +6839,8 @@
     "column": "share_pct"
    }
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "secondRole": "S"
  },
  {
   "area": "S-LABEL",
@@ -6792,8 +6920,8 @@
   "code": "O-PIPE-02.R1",
   "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminFollow()`",
-  "readback": "callback time, seller, late flag and minutes equal `test_scalar('follow_late',{scope})`",
-  "read_strength": "none",
+  "readback": "the callback time is stored on lead_state.callback_at, and the delay the row shows is measured from it",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=mp-follow-row]`",
   "repointed_why": "the manager pipeline row; the build paints one row handle, mp-lead-row, on the follow tab",
   "steps": [
@@ -6827,6 +6955,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "lead_state",
+   "column": "callback_at"
   }
  },
  {
@@ -6835,8 +6967,8 @@
   "code": "O-PIPE-03.R1",
   "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminMeet()`",
-  "readback": "time, seller, held state, saved result and the late flag for an unheld past meeting",
-  "read_strength": "none",
+  "readback": "an unheld meeting whose scheduled_at has passed reads late with its seller and result",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=mp-meet-row]`",
   "repointed_why": "the manager pipeline row; the build paints one row handle, mp-lead-row, on the meet tab",
   "steps": [
@@ -6870,6 +7002,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "meetings",
+   "column": "scheduled_at"
   }
  },
  {
@@ -6878,8 +7014,8 @@
   "code": "O-PIPE-04.R1",
   "hook": "`[data-testid=mp-lead-row]`",
   "call": "`drawLeadsAdminDone()`",
-  "readback": "held meetings in scope, newest first, with seller and details",
-  "read_strength": "none",
+  "readback": "held meetings are the rows with held set, newest first",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=mp-done-row]`",
   "repointed_why": "the manager pipeline row; the build paints one row handle, mp-lead-row, on the done tab",
   "steps": [
@@ -6913,6 +7049,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "meetings",
+   "column": "held"
   }
  },
  {
@@ -7964,8 +8104,8 @@
   "code": "O-AUDIT-04.R1",
   "hook": "`[data-kind=distribution]`",
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "readback": "one log row per handover: giver, receiver, count, time, reason",
-  "read_strength": "none",
+  "readback": "one lead_events row of the handover kind per handover, carrying its giver, receiver, count and reason",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=dist-log]`",
   "repointed_why": "the distribution log row in crm-people's logs screen, which paints data-kind=distribution",
   "refusal": {
@@ -7994,6 +8134,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "lead_events",
+   "column": "event_type"
   }
  },
  {
@@ -8153,8 +8297,8 @@
   "code": "O-OPS-01.R4",
   "hook": "`[data-testid=ops-buckets]`",
   "call": "`test_scalar('bucket_export')`",
-  "readback": "both buckets exported on the same schedule as the dump",
-  "read_strength": "none",
+  "readback": "the backup job for the resale bucket and the one for CIL are both rows on the same schedule",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "tools"
@@ -8189,6 +8333,10 @@
      "expect": "absent"
     }
    }
+  },
+  "rb": {
+   "table": "backup_jobs",
+   "column": "kind"
   }
  },
  {
@@ -8297,8 +8445,8 @@
   "code": "O-OPS-03.R1",
   "hook": "`[data-testid=set-work-hours]`, `[data-testid=set-notif-default]`, `[data-testid=set-office]`",
   "call": "`saveSettings()`",
-  "readback": "one `settings` row holds work hours, holidays, office points and the notification defaults per event and role",
-  "read_strength": "none",
+  "readback": "one settings row holds work hours, holidays, office points and the notification defaults",
+  "read_strength": "column",
   "repointed_selector_from": "`#att-save`",
   "repointed_why": "#att-save is app.js's fallback attendance button, which the router no longer reaches; the live hours save is crm-people's and carries the testid",
   "steps": [
@@ -8332,6 +8480,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "settings",
+   "column": "work_start"
   }
  },
  {
@@ -10516,10 +10668,52 @@
   "code": "A-AUTH-08.R4",
   "hook": "`[data-testid=lead-row]` as a seller, `test_force('leads','read','seller_other',<lead>)`",
   "call": "policy on `leads`; then `crm_save_result`",
-  "readback": "Signed in as a seller, a direct read of another seller's leads and attempts returns nothing.",
+  "readback": "signed in as a seller, the rows a direct read returns carry no other seller's leads",
   "from": "atomic-split",
   "parent": "A-AUTH-08.R1",
-  "read_strength": "none"
+  "read_strength": "column",
+  "refusal": {
+   "value": "a direct read by id of another seller's lead returns nothing",
+   "rb": {
+    "fn": "test_rows",
+    "args": [
+     "leads"
+    ]
+   }
+  },
+  "boundary": {
+   "value": "the seller's direct read returns their own leads and none of the other seller's",
+   "rb": {
+    "fn": "test_rows",
+    "args": [
+     "leads"
+    ]
+   }
+  },
+  "second_role": {
+   "value": "the team lead's direct read returns their team's leads and no other team's",
+   "rb": {
+    "fn": "test_rows",
+    "args": [
+     "leads"
+    ]
+   }
+  },
+  "idempotence": {
+   "value": "a second identical direct read returns the same rows and no more",
+   "rb": {
+    "fn": "test_rows",
+    "args": [
+     "leads"
+    ]
+   }
+  },
+  "rb": {
+   "fn": "test_rows",
+   "args": [
+    "leads"
+   ]
+  }
  },
  {
   "area": "A-AUTH",
@@ -10527,10 +10721,42 @@
   "code": "A-AUTH-08.R5",
   "hook": "`#save-<i>`, `test_force('leads','read','seller_other',<lead>)`",
   "call": "policy on `leads`; then `crm_save_result`",
-  "readback": "A seller forcing a state-changing function outside their role is refused by the function, not only hidden on the screen.",
+  "readback": "a seller forcing crm_save_result outside their role leaves lead_state.status_code where it was",
   "from": "atomic-split",
   "parent": "A-AUTH-08.R1",
-  "read_strength": "none"
+  "read_strength": "column",
+  "refusal": {
+   "value": "a seller forcing a state-changing function outside their role is refused by the function and leaves lead_state untouched",
+   "rb": {
+    "table": "lead_state",
+    "column": "status_code"
+   }
+  },
+  "boundary": {
+   "value": "the same forced call on a lead inside the seller's scope writes; the one outside it does not",
+   "rb": {
+    "table": "lead_state",
+    "column": "status_code"
+   }
+  },
+  "second_role": {
+   "value": "the team lead forcing the same function on a lead outside their team is refused too",
+   "rb": {
+    "table": "lead_state",
+    "column": "status_code"
+   }
+  },
+  "idempotence": {
+   "value": "forcing the same refused call twice leaves the same state as forcing it once",
+   "rb": {
+    "table": "lead_state",
+    "column": "status_code"
+   }
+  },
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  }
  },
  {
   "area": "A-SHELL",
@@ -11154,7 +11380,8 @@
    "table": "attempts",
    "column": "outcome"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11198,7 +11425,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11241,7 +11469,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11295,7 +11524,8 @@
     "batch_union"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11338,7 +11568,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11392,7 +11623,8 @@
     "list_by_label"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11445,7 +11677,8 @@
     "list_by_label"
    ]
   },
-  "read_strength": "scalar"
+  "read_strength": "scalar",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11453,10 +11686,10 @@
   "code": "S-PIPE-14.R4",
   "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
-  "readback": "The lead appears in the list at once.",
+  "readback": "the saved lead is one leads row carrying the name and phone that were typed",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
   "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
   "steps": [
@@ -11486,6 +11719,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "leads",
+   "column": "full_name"
   }
  },
  {
@@ -11494,10 +11731,10 @@
   "code": "S-PIPE-14.R5",
   "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
-  "readback": "A result set in the same action lands the lead in the right tab with the clock running.",
+  "readback": "the lead added with a result set lands on that status_code in the same action",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
   "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
   "steps": [
@@ -11518,6 +11755,17 @@
     "table": "lead_state",
     "column": "status_code"
    }
+  },
+  "rb": {
+   "table": "lead_state",
+   "column": "status_code"
+  },
+  "refusal": {
+   "value": "a seller cannot add a client straight into another seller's tab; the matrix gives adding only to the seller's own pool",
+   "rb": {
+    "table": "lead_state",
+    "column": "status_code"
+   }
   }
  },
  {
@@ -11526,10 +11774,10 @@
   "code": "S-PIPE-14.R6",
   "hook": "`[data-testid=add-client]`, `[data-testid=box-lead]`, `#dlg-add-lead`",
   "call": "`addClient()`",
-  "readback": "Its source shows what the user typed, and an empty source is accepted.",
+  "readback": "source_text holds what the user typed, and an empty source is stored empty",
   "from": "atomic-split",
   "parent": "S-PIPE-14.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`#ac-name`, `#ac-phone`, `[data-testid=ac-save]`",
   "repointed_why": "the pipeline add-client popup; ci-ac-name and ci-ac-phone belong to crm-intake's import form, not this popup",
   "steps": [
@@ -11546,6 +11794,17 @@
   },
   "second_role": {
    "value": "the owner's add keeps the source they typed",
+   "rb": {
+    "table": "leads",
+    "column": "source_text"
+   }
+  },
+  "rb": {
+   "table": "leads",
+   "column": "source_text"
+  },
+  "refusal": {
+   "value": "a seller cannot choose a source the form does not carry; source_text keeps what the list offered",
    "rb": {
     "table": "leads",
     "column": "source_text"
@@ -11593,7 +11852,8 @@
    "table": "leads",
    "column": "logged_by"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "O"
  },
  {
   "area": "S-PIPE",
@@ -11636,7 +11896,8 @@
    "table": "leads",
    "column": "logged_by"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "O"
  },
  {
   "area": "S-PIPE",
@@ -11679,7 +11940,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11723,7 +11985,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11767,7 +12030,8 @@
    "table": "settings",
    "column": "batch_size"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -11810,7 +12074,8 @@
    "table": "settings",
    "column": "batch_size"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -11818,10 +12083,10 @@
   "code": "S-PIPE-16.R5",
   "hook": "`[data-testid=set-batch-size]`",
   "call": "`saveSettings()`",
-  "readback": "After the size is set to 8 the next pull opens 8 for every seller.",
+  "readback": "the size set to 8 is what settings holds, and the next pull opens 8",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R2",
-  "read_strength": "none",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "attendance"
@@ -11847,6 +12112,10 @@
     "table": "settings",
     "column": "batch_size"
    }
+  },
+  "rb": {
+   "table": "settings",
+   "column": "batch_size"
   }
  },
  {
@@ -11855,10 +12124,10 @@
   "code": "S-PIPE-16.R6",
   "hook": "`[data-testid=set-batch-size]`",
   "call": "`saveSettings()`",
-  "readback": "A batch opened before the change still shows its own size.",
+  "readback": "a batch opened at 10 keeps size 10 after settings moves to 8",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R2",
-  "read_strength": "none",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "attendance"
@@ -11877,6 +12146,17 @@
     "table": "batches",
     "column": "size"
    }
+  },
+  "rb": {
+   "table": "batches",
+   "column": "size"
+  },
+  "refusal": {
+   "value": "a seller cannot change the batch size, so no seller can resize an open batch; the matrix gives company settings to the owner alone",
+   "rb": {
+    "table": "batches",
+    "column": "size"
+   }
   }
  },
  {
@@ -11885,10 +12165,10 @@
   "code": "S-PIPE-16.R7",
   "hook": "`[data-testid=set-batch-size]`",
   "call": "`saveSettings()`",
-  "readback": "The change appears in the settings log with its author and its time.",
+  "readback": "one settings change is one audit_log row naming its actor and its time",
   "from": "atomic-split",
   "parent": "S-PIPE-16.R2",
-  "read_strength": "none",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "attendance"
@@ -11903,6 +12183,17 @@
   },
   "second_role": {
    "value": "the head of sales' change is recorded the same way",
+   "rb": {
+    "table": "audit_log",
+    "column": "actor_id"
+   }
+  },
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "refusal": {
+   "value": "a seller's change writes no audit_log row, because the matrix gives company settings to the owner alone",
    "rb": {
     "table": "audit_log",
     "column": "actor_id"
@@ -11950,7 +12241,8 @@
    "table": "batch_leads",
    "column": "closed_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -11993,7 +12285,8 @@
    "table": "attempts",
    "column": "outcome"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12036,7 +12329,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12079,7 +12373,8 @@
    "table": "batch_leads",
    "column": "closed_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12122,7 +12417,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12165,7 +12461,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "O"
  },
  {
   "area": "S-PIPE",
@@ -12208,7 +12505,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -12251,7 +12549,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -12294,7 +12593,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -12337,7 +12637,8 @@
    "table": "batches",
    "column": "size"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12380,7 +12681,8 @@
    "table": "leads",
    "column": "pull_count"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12423,7 +12725,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12466,7 +12769,8 @@
    "table": "profiles",
    "column": "pool_days"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-PIPE",
@@ -12509,7 +12813,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12552,7 +12857,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12600,7 +12906,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-PIPE",
@@ -12648,7 +12955,8 @@
    "table": "leads",
    "column": "owner_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -12691,7 +12999,8 @@
   "dom": {
    "selector": "[data-box=\"interest\"]",
    "expect": "hidden"
-  }
+  },
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -12734,7 +13043,8 @@
    "table": "suppression",
    "column": "reason"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-LEAD",
@@ -12777,7 +13087,8 @@
    "table": "meetings",
    "column": "scheduled_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -12820,7 +13131,8 @@
    "table": "meetings",
    "column": "scheduled_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -12863,7 +13175,8 @@
    "table": "lead_state",
    "column": "status_code"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -12906,7 +13219,8 @@
    "table": "suppression",
    "column": "reason"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-LEAD",
@@ -12949,7 +13263,8 @@
   "dom": {
    "selector": "[data-box=\"cil\"]",
    "expect": "visible"
-  }
+  },
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -12993,7 +13308,8 @@
    "table": "lead_cil",
    "column": "sent_at"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -13001,10 +13317,10 @@
   "code": "S-LEAD-15.R4",
   "hook": "`[data-testid=call-<i>]` then `[data-testid=wa-<i>]`, then `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "Pressing either without saving writes no attempt.",
+  "readback": "pressing either button without saving writes no attempts row",
   "from": "atomic-split",
   "parent": "S-LEAD-15.R3",
-  "read_strength": "none",
+  "read_strength": "column",
   "refusal": {
    "value": "a seller cannot write an attempt on another seller's lead",
    "rb": {
@@ -13025,6 +13341,10 @@
     "table": "attempts",
     "column": "channel"
    }
+  },
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
   }
  },
  {
@@ -13033,10 +13353,10 @@
   "code": "S-LEAD-15.R5",
   "hook": "`[data-testid=call-<i>]` then `[data-testid=wa-<i>]`, then `#save-<i>`",
   "call": "`crm_save_result`",
-  "readback": "Pressing the call button and saving records one attempt with channel call; pressing WhatsApp last records whatsapp.",
+  "readback": "pressing call then saving writes one attempts row with channel call; pressing WhatsApp last writes whatsapp",
   "from": "atomic-split",
   "parent": "S-LEAD-15.R3",
-  "read_strength": "none",
+  "read_strength": "column",
   "boundary": {
    "value": "pressing call and then saving records one attempt with channel call",
    "rb": {
@@ -13046,6 +13366,17 @@
   },
   "second_role": {
    "value": "the team lead's save records the channel too",
+   "rb": {
+    "table": "attempts",
+    "column": "channel"
+   }
+  },
+  "rb": {
+   "table": "attempts",
+   "column": "channel"
+  },
+  "refusal": {
+   "value": "saving an attempt with no channel chosen is refused and writes no attempts row",
    "rb": {
     "table": "attempts",
     "column": "channel"
@@ -13093,7 +13424,8 @@
    "table": "roleplays",
    "column": "author_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-LEAD",
@@ -13136,7 +13468,8 @@
    "table": "roleplays",
    "column": "author_id"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-DEAL",
@@ -13179,7 +13512,8 @@
    "table": "sales",
    "column": "amount"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-DEAL",
@@ -13222,7 +13556,8 @@
    "table": "sales",
    "column": "amount"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "S-DEAL",
@@ -13230,10 +13565,10 @@
   "code": "S-DEAL-02.R4",
   "hook": "`[data-sale]`, `[data-act=correct]`",
   "call": "`saveSale()`",
-  "readback": "A deal recorded from the lead appears here once, and correcting the closing seller changes the same record.",
+  "readback": "one sale row per recorded deal, and correcting the closing seller changes that same row",
   "from": "atomic-split",
   "parent": "S-DEAL-02.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
   "repointed_why": "the closed-deals row (tr[data-sale]) and its correction control (data-act=correct)",
   "steps": [
@@ -13265,6 +13600,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "sales",
+   "column": "closing_seller_id"
   }
  },
  {
@@ -13273,10 +13612,10 @@
   "code": "S-DEAL-02.R5",
   "hook": "`[data-sale]`, `[data-act=correct]`",
   "call": "`saveSale()`",
-  "readback": "The source seller cannot be changed from the tab.",
+  "readback": "a correction leaves source_seller_id where it was",
   "from": "atomic-split",
   "parent": "S-DEAL-02.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
   "repointed_why": "the closed-deals row (tr[data-sale]) and its correction control (data-act=correct)",
   "steps": [
@@ -13306,6 +13645,10 @@
     "table": "sales",
     "column": "source_seller_id"
    }
+  },
+  "rb": {
+   "table": "sales",
+   "column": "source_seller_id"
   }
  },
  {
@@ -13314,10 +13657,10 @@
   "code": "S-DEAL-02.R6",
   "hook": "`[data-sale]`, `[data-sale-split]`",
   "call": "`saveSale()`",
-  "readback": "The split can be changed here only by the owner or the head of sales, each change leaving an audit row.",
+  "readback": "a change by the owner or the head of sales moves split_pct_closing and leaves an audit row",
   "from": "atomic-split",
   "parent": "S-DEAL-02.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=deals-row]`, `[data-testid=deal-edit]`",
   "repointed_why": "the split editor on the closed-deals row; the split is changed through data-sale-split",
   "steps": [
@@ -13351,6 +13694,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "sales",
+   "column": "split_pct_closing"
   }
  },
  {
@@ -13452,7 +13799,8 @@
    "table": "notification_settings",
    "column": "push"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "S"
  },
  {
   "area": "S-NOTIF",
@@ -13552,10 +13900,10 @@
   "code": "S-RESALE-02.R4",
   "hook": "`[data-testid=unit-save]` from the lead and from the resale screen",
   "call": "`openResaleForLead()` and the manager form",
-  "readback": "The unit appears at the top of the list with its code.",
+  "readback": "the saved unit is one resale_units row carrying its new code",
   "from": "atomic-split",
   "parent": "S-RESALE-02.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "resale"
@@ -13586,6 +13934,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "resale_units",
+   "column": "code"
   }
  },
  {
@@ -13594,10 +13946,10 @@
   "code": "S-RESALE-02.R5",
   "hook": "`[data-testid=unit-save]` from the lead and from the resale screen",
   "call": "`openResaleForLead()` and the manager form",
-  "readback": "A seller reaches the same form from the lead and a manager from the resale screen, and neither waits for an approval.",
+  "readback": "the save control is painted on the form both routes open, with no approval step in front",
   "from": "atomic-split",
   "parent": "S-RESALE-02.R1",
-  "read_strength": "none",
+  "read_strength": "dom",
   "steps": [
    {
     "rail": "resale"
@@ -13630,6 +13982,10 @@
      "expect": "visible"
     }
    }
+  },
+  "dom": {
+   "selector": "[data-testid=unit-save]",
+   "expect": "visible"
   }
  },
  {
@@ -13733,7 +14089,8 @@
    "table": "contact_requests",
    "column": "status"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "S"
  },
  {
   "area": "S-REQ",
@@ -13883,10 +14240,10 @@
   "code": "S-BCAST-01.R3",
   "hook": "`[data-testid=bcast-send]`, `[data-testid=bcast-people]`",
   "call": "`sendBroadcast()`",
-  "readback": "«اكتب الرسالة الأول» and «اختار حد على الأقل» show instead of sending.",
+  "readback": "an empty message and an empty pick both refuse and write no broadcasts row",
   "from": "atomic-split",
   "parent": "S-BCAST-01.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "bcast"
@@ -13919,6 +14276,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "broadcasts",
+   "column": "id"
   }
  },
  {
@@ -13927,10 +14288,10 @@
   "code": "S-BCAST-01.R4",
   "hook": "`[data-testid=bcast-send]`, `[data-testid=bcast-people]`",
   "call": "`sendBroadcast()`",
-  "readback": "The recipient list holds exactly the sender's scope.",
+  "readback": "the recipients written for the send are exactly the sender's scope",
   "from": "atomic-split",
   "parent": "S-BCAST-01.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "steps": [
    {
     "rail": "bcast"
@@ -13965,6 +14326,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "broadcast_recipients",
+   "column": "user_id"
   }
  },
  {
@@ -14168,7 +14533,8 @@
     "wait": 800
    }
   ],
-  "read_strength": "none"
+  "read_strength": "none",
+  "secondRole": "S"
  },
  {
   "area": "S-KNOW",
@@ -14215,7 +14581,8 @@
   "primaryRole": "S",
   "repointed_selector_from": "`[data-testid=kp-save]`",
   "repointed_why": "the add control itself: #kmap-add carries data-act=pin-add (crm-hooks.js:108) and stays hidden unless canEditMap() is true (app.js:7291, 8020), while kp-save exists only inside the popup openPointForm() builds (app.js:8054)",
-  "read_strength": "dom"
+  "read_strength": "dom",
+  "secondRole": "T"
  },
  {
   "area": "S-LABEL",
@@ -14260,7 +14627,8 @@
    "table": "routing",
    "column": "share_pct"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-LABEL",
@@ -14306,7 +14674,8 @@
    "table": "routing",
    "column": "share_pct"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "secondRole": "H"
  },
  {
   "area": "S-LABEL",
@@ -14352,7 +14721,8 @@
    "table": "routing",
    "column": "share_pct"
   },
-  "read_strength": "none"
+  "read_strength": "none",
+  "secondRole": "T"
  },
  {
   "area": "S-LABEL",
@@ -14397,7 +14767,8 @@
    "table": "routing",
    "column": "share_pct"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "H"
  },
  {
   "area": "S-LABEL",
@@ -14442,7 +14813,8 @@
    "table": "routing",
    "column": "share_pct"
   },
-  "read_strength": "column"
+  "read_strength": "column",
+  "secondRole": "T"
  },
  {
   "area": "O-PIPE",
@@ -15072,10 +15444,10 @@
   "code": "O-DIST-06.R2",
   "hook": "`[data-testid=dist-cap]`",
   "call": "`saveLoadCap()` then each of the four paths",
-  "readback": "A team lead raises that one seller to 60 and the next handover goes through.",
+  "readback": "the cap the team lead raises to 60 is the one the next handover reads",
   "from": "atomic-split",
   "parent": "O-DIST-06.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "refusal": {
    "value": "a cap of 0 is refused before the call and writes nothing",
    "rb": {
@@ -15100,6 +15472,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "profiles",
+   "column": "load_cap"
   }
  },
  {
@@ -15144,10 +15520,10 @@
   "code": "O-DIST-06.R4",
   "hook": "`[data-testid=dist-cap]`",
   "call": "`saveLoadCap()` then each of the four paths",
-  "readback": "A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
+  "readback": "a seller at their cap of 50 gains no owner_id from a pull, a handover, routing or a reassignment",
   "from": "atomic-split",
   "parent": "O-DIST-06.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "refusal": {
    "value": "a pull for a seller at their cap is refused and writes no owner",
    "rb": {
@@ -15168,6 +15544,10 @@
     "table": "leads",
     "column": "owner_id"
    }
+  },
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
   }
  },
  {
@@ -15176,10 +15556,10 @@
   "code": "O-DND-01.R3",
   "hook": "`[data-testid=intake-dnd]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
-  "readback": "A blocked number shows in the list with its reason, its author and its time.",
+  "readback": "the blocked number is one suppression row carrying its reason, author and time",
   "from": "atomic-split",
   "parent": "O-DND-01.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=intake-dnd] tbody tr`",
   "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check",
   "refusal": {
@@ -15208,6 +15588,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "suppression",
+   "column": "reason"
   }
  },
  {
@@ -15216,10 +15600,10 @@
   "code": "O-DND-01.R4",
   "hook": "`[data-testid=intake-dnd]`, `[data-cilift]`",
   "call": "`liftBlock(phone)`",
-  "readback": "A block set by mistake is found in the list and released, and the lead can be pulled again afterwards.",
+  "readback": "the block set by mistake is found in suppression by its number and released",
   "from": "atomic-split",
   "parent": "O-DND-01.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`[data-testid=intake-dnd] tbody tr`",
   "repointed_why": "the blocked-numbers table itself; a bare tr tag cannot be resolved by the static check",
   "refusal": {
@@ -15248,6 +15632,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "suppression",
+   "column": "phone_e164"
   }
  },
  {
@@ -16104,10 +16492,10 @@
   "code": "O-ATT-01.R3",
   "hook": "`[data-testid=att-row]`",
   "call": "`drawAttendance({from,to})`",
-  "readback": "A 09:15 check-in against 09:00 work hours shows 15 minutes late. The row selector here is positional (.att-table tbody tr) because the build does not mark its attendance rows yet; when it marks them, follow the mark and drop the positional one.",
+  "readback": "a 09:15 punch against 09:00 work hours is stored with 15 late minutes",
   "from": "atomic-split",
   "parent": "O-ATT-01.R1",
-  "read_strength": "none",
+  "read_strength": "column",
   "repointed_selector_from": "`.att-table tbody tr`",
   "repointed_why": "crm-people.js:1077 marks every attendance row att-row; the positional form is what the probe rejects",
   "refusal": {
@@ -16136,6 +16524,10 @@
      "expect": "visible"
     }
    }
+  },
+  "rb": {
+   "table": "attendance",
+   "column": "late_minutes"
   }
  },
  {

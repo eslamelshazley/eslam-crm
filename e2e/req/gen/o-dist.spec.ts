@@ -1436,13 +1436,16 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "load_cap"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead raises that one seller to 60 and the next handover goes through.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1512,13 +1515,16 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "load_cap"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead raises that one seller to 60 and the next handover goes through.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1562,13 +1568,16 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "profiles",
+   "column": "load_cap"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A team lead raises that one seller to 60 and the next handover goes through.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1750,13 +1759,16 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1824,13 +1836,16 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -1872,13 +1887,16 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: A seller at their cap of 50 owned leads receives nothing from a pull, a handover, routing or a reassignment, and changing a campaign's cap changes nothing about this one.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",

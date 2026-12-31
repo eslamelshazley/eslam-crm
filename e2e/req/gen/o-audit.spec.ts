@@ -557,13 +557,16 @@ const ROWS = [
    "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "event_type"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -635,13 +638,16 @@ const ROWS = [
    "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "event_type"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -685,13 +691,16 @@ const ROWS = [
    "[data-kind=distribution]"
   ],
   "call": "`crm_route_leads`, `crm_return_to_pool`",
-  "rb": null,
+  "rb": {
+   "table": "lead_events",
+   "column": "event_type"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: one log row per handover: giver, receiver, count, time, reason",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",

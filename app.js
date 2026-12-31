@@ -5255,6 +5255,13 @@ function ltTags(l) {
 
 function ltControls(l, i) {
   const when = l.state.callback_at ? new Date(l.state.callback_at).toISOString().slice(0, 10) : '';
+  /* the design gives these two controls to the head of sales and the owner; a team lead
+     reads the same row without them, and a forced write is the server's to refuse */
+  const canEdit = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
+  if (!canEdit) {
+    return `<div class="ltctl"><div><span class="tag">${esc(tr('الحالة'))}: ${esc(TT('اهتمام مستقبلي'))}</span></div>`
+      + (when ? `<div><span class="tag">${esc(TT('مهتم في') + ' ' + when)}</span></div>` : '') + '</div>';
+  }
   return `<div class="ltctl">
     <div>
       <label for="lt-st-${i}">الحالة</label>
@@ -5283,7 +5290,19 @@ function wireLongTerm(root, rows, reload) {
     sel.addEventListener('change', async () => {
       const l = rows[Number(sel.dataset.ltStatus)];
       const code = sel.value;
-      const { error } = await sb.from('lead_state').update({ status_code: code, updated_by: me.id }).eq('lead_id', l.id);
+      /* 4.8: the status goes through crm_save_result, the design's writer for it; the rest of
+         the row's fields travel with it so the save is one call and not a bare status poke */
+      const { error } = await sb.rpc('crm_save_result', {
+        p_lead_id: l.id,
+        p_status: code,
+        p_callback_at: (l.state && l.state.callback_at) || null,
+        p_note: (l.state && l.state.note) || null,
+        p_dnc: statusBlocks(code),
+        p_dnc_reason: (statuses.find((x) => x.code === code) || {}).name_ar || code,
+        p_batch_id: null,
+        p_channel: 'call',
+        p_expected_updated_at: (l.state && l.state.updated_at) || null,
+      });
       if (error) return toast(error.message, true);
       toast(code === 'future_potential' ? 'فضل اهتمام مستقبلي' : 'خرج من الاهتمام المستقبلي');
       reload();
@@ -5315,10 +5334,18 @@ function wireLongTerm(root, rows, reload) {
     inp.addEventListener('change', async () => {
       const l = rows[Number(inp.dataset.ltDate)];
       const v = inp.value;
-      const { error } = await sb.from('lead_state').update({
-        callback_at: v ? new Date(v + 'T09:00:00').toISOString() : null,
-        updated_by: me.id,
-      }).eq('lead_id', l.id);
+      /* the date is written by the same function, with the row's status kept as it is */
+      const { error } = await sb.rpc('crm_save_result', {
+        p_lead_id: l.id,
+        p_status: (l.state && l.state.status_code) || 'future_potential',
+        p_callback_at: v ? new Date(v + 'T09:00:00').toISOString() : null,
+        p_note: (l.state && l.state.note) || null,
+        p_dnc: statusBlocks((l.state && l.state.status_code) || 'future_potential'),
+        p_dnc_reason: (statuses.find((x) => x.code === ((l.state && l.state.status_code) || 'future_potential')) || {}).name_ar || 'future_potential',
+        p_batch_id: null,
+        p_channel: 'call',
+        p_expected_updated_at: (l.state && l.state.updated_at) || null,
+      });
       if (error) return toast(error.message, true);
       toast(v ? 'اتحفظ تاريخ المتابعة' : 'اتشال التاريخ');
     });

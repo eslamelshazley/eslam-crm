@@ -426,66 +426,66 @@ const ROWS = [
   "code": "O-PIPE-05.R4",
   "kind": "happy",
   "hook": [
-   "[data-testid=camp-report]"
+   "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-report]",
+  "skip": "named query not in the hook layer: campaign_report",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R4",
   "kind": "boundary",
   "hook": [
-   "[data-testid=camp-report]"
+   "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-report]",
+  "skip": "the hook names no boundary value for O-PIPE-05.R4",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R4",
   "kind": "refusal",
   "hook": [
-   "[data-testid=camp-report]"
+   "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-report]",
+  "skip": "the hook names no refusal path for O-PIPE-05.R4",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R4",
   "kind": "read-back",
   "hook": [
-   "[data-testid=camp-report]"
+   "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-report]",
+  "skip": "named query not in the hook layer: campaign_report",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R4",
   "kind": "second-role",
   "hook": [
-   "[data-testid=camp-report]"
+   "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-report]",
+  "skip": "the hook names no second role for O-PIPE-05.R4",
   "setup": null
  },
  {
   "code": "O-PIPE-05.R4",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=camp-report]"
+   "#camp-report"
   ],
   "call": "`drawLeadsAdminCampaign()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=camp-report]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-05.R4",
   "setup": null
  },
  {
@@ -748,7 +748,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead reads the same list as the head of sales, limited to their scope.",
   "setup": null
  },
  {
@@ -759,7 +759,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook names no boundary value for O-PIPE-06.R2",
   "setup": null
  },
  {
@@ -770,7 +770,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook names no refusal path for O-PIPE-06.R2",
   "setup": null
  },
  {
@@ -781,7 +781,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: A team lead reads the same list as the head of sales, limited to their scope.",
   "setup": null
  },
  {
@@ -792,7 +792,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook names no second role for O-PIPE-06.R2",
   "setup": null
  },
  {
@@ -803,7 +803,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R2",
   "setup": null
  },
  {
@@ -814,7 +814,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note.",
   "setup": null
  },
  {
@@ -825,7 +825,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook names no boundary value for O-PIPE-06.R3",
   "setup": null
  },
  {
@@ -836,7 +836,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook names no refusal path for O-PIPE-06.R3",
   "setup": null
  },
  {
@@ -847,7 +847,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the read back is prose, not a machine-checkable read: The head of sales and the owner edit a future-interest lead and the seller sees it; a team lead is refused when they try to change the status, the date or the note.",
   "setup": null
  },
  {
@@ -858,7 +858,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook names no second role for O-PIPE-06.R3",
   "setup": null
  },
  {
@@ -869,7 +869,7 @@ const ROWS = [
   ],
   "call": "`saveFutureLead()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=mp-future-edit]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-06.R3",
   "setup": null
  },
  {

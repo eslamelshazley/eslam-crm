@@ -18,8 +18,6 @@
  "[data-testid=toast-undo]": "#undo-toast",
  "[data-testid=empty-state]": ".empty-card",
  "[data-testid=add-client]": "[data-leadadd]",
- "#ac-name": "#la-name",
- "#ac-phone": "#la-phone",
  "[data-testid=tab-campaign]": "[data-leadtab=\"campaign\"]",
  "[data-testid=tab-future]": "[data-leadtab=\"longterm\"]",
  "[data-testid=tab-meet]": "[data-leadtab=\"meet\"]",

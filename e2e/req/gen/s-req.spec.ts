@@ -284,7 +284,7 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: The number appears only after a yes.",
   "setup": null
  },
  {
@@ -295,7 +295,7 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no boundary value for S-REQ-02.R5",
   "setup": null
  },
  {
@@ -306,7 +306,7 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no refusal path for S-REQ-02.R5",
   "setup": null
  },
  {
@@ -317,7 +317,7 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the read back is prose, not a machine-checkable read: The number appears only after a yes.",
   "setup": null
  },
  {
@@ -328,7 +328,7 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook names no second role for S-REQ-02.R5",
   "setup": null
  },
  {
@@ -339,7 +339,7 @@ const ROWS = [
   ],
   "call": "`decideRequest(id,'approved')`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=req-approve]",
+  "skip": "the hook does not say what a second identical action should leave behind for S-REQ-02.R5",
   "setup": null
  },
  {

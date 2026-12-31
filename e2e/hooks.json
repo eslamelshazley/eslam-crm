@@ -1670,7 +1670,7 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-05.R4",
-  "hook": "`[data-testid=camp-report]`",
+  "hook": "`#camp-report`",
   "call": "`drawLeadsAdminCampaign()`",
   "readback": "leads, handed out, left, attempts, answers, interested and meetings equal `test_scalar('campaign_report',{list})`"
  },
@@ -1767,7 +1767,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-01.R3",
-  "hook": "`[data-testid=kpi-total]`, `[data-testid=admin-kpi-row]`",
+  "hook": "`[data-testid=admin-kpi-total]`, `[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
   "readback": "company total equals `test_scalar('distinct_leads',{company})`; seller rows are separate and are not summed into it"
  },
@@ -1839,7 +1839,7 @@
   "area": "O-KPI",
   "areaTitle": "Numbers and targets",
   "code": "O-KPI-06.R2",
-  "hook": "`[data-testid=kpi-compare]`",
+  "hook": "`[data-testid=admin-compare]`",
   "call": "`drawKpi({compare})`",
   "readback": "both sides equal the same definitions and range, read from `test_scalar` twice"
  },

@@ -524,7 +524,10 @@ export async function runHookCase(page: Page, row: HookRow): Promise<void> {
   if (rb.fn) {
     const a = (rb.args || []).map((x: string) => x.trim());
     if (rb.fn === 'test_scalar') {
-      const res = await raw(page, 'test_scalar', { p_key: a[0], p_args: {} });
+      /* the oracle is called with the arguments the row names, not an empty object: an
+         unfiltered answer against a filtered screen reads exactly like a product defect */
+      const args = (rb.cmp && rb.cmp.args) || {};
+      const res = await raw(page, 'test_scalar', { p_key: a[0], p_args: args });
       expect(res.status, 'test_scalar(' + a[0] + ') answers for ' + row.code).toBeLessThan(300);
       expect(res.body, 'test_scalar(' + a[0] + ') returns something for ' + row.code).not.toBeNull();
       await assertAgainstScreen(page, row, rb, res.body);

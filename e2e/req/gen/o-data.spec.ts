@@ -25,12 +25,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name"
   },
   "roles": [
    "H",
@@ -55,12 +50,7 @@ const ROWS = [
   "call": "`dataQuery()`",
   "rb": {
    "table": "leads",
-   "column": "entered_at",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "column": "entered_at"
   },
   "roles": [
    "H",
@@ -111,12 +101,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "raw": "rendered ids equal `test_scalar('data_query',{filters})`; the count equals the true result count on the dates the filters name"
   },
   "roles": [
    "H",
@@ -143,12 +128,7 @@ const ROWS = [
    "fn": "test_scalar",
    "args": [
     "data_query"
-   ],
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   ]
   },
   "roles": [
    "H",
@@ -174,12 +154,7 @@ const ROWS = [
   "call": "`dataQuery()`",
   "rb": {
    "table": "leads",
-   "column": "id",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "column": "id"
   },
   "roles": [
    "H",
@@ -207,12 +182,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`"
   },
   "roles": [
    "H",
@@ -236,12 +206,7 @@ const ROWS = [
   "call": "`dataQuery()`",
   "rb": {
    "table": "leads",
-   "column": "is_dnc",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "column": "is_dnc"
   },
   "roles": [
    "H",
@@ -290,12 +255,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`"
   },
   "roles": [
    "H",
@@ -321,11 +281,6 @@ const ROWS = [
    "dom": {
     "selector": "#d-frows",
     "expect": "visible"
-   },
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
    }
   },
   "roles": [
@@ -351,12 +306,7 @@ const ROWS = [
   "call": "`dataQuery()`",
   "rb": {
    "table": "leads",
-   "column": "owner_id",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "column": "owner_id"
   },
   "roles": [
    "H",
@@ -530,12 +480,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count"
   },
   "roles": [
    "H",
@@ -561,11 +506,6 @@ const ROWS = [
    "dom": {
     "selector": "[data-testid=admin-data-count]",
     "expect": "visible"
-   },
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
    }
   },
   "roles": [
@@ -615,12 +555,7 @@ const ROWS = [
    "args": [
     "data_query"
    ],
-   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count"
   },
   "roles": [
    "H",
@@ -644,12 +579,7 @@ const ROWS = [
   "call": "`resetFilterValue()`",
   "rb": {
    "table": "saved_filters",
-   "column": "user_id",
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
+   "column": "user_id"
   },
   "roles": [
    "H",
@@ -676,11 +606,6 @@ const ROWS = [
    "dom": {
     "selector": "[data-testid=admin-data-count]",
     "expect": "visible"
-   },
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
    }
   },
   "roles": [

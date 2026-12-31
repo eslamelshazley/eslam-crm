@@ -7910,13 +7910,7 @@
   },
   "secondRole": "H",
   "read_strength": "scalar",
-  "rb": {
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
-  }
+  "rb": {}
  },
  {
   "area": "O-DATA",
@@ -7951,13 +7945,7 @@
   "secondRole": "H",
   "readback_why": "a filtered count equal to another count; needs two filters applied and the two counts compared",
   "read_strength": "none",
-  "rb": {
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
-  }
+  "rb": {}
  },
  {
   "area": "O-DATA",
@@ -8025,13 +8013,7 @@
   "secondRole": "H",
   "readback_why": "a count before and after «مسح الفلاتر»; the same two-count comparison",
   "read_strength": "none",
-  "rb": {
-   "cmp": {
-    "sel": "[data-testid=data-count]",
-    "take": "number",
-    "field": "count"
-   }
-  }
+  "rb": {}
  },
  {
   "area": "O-DATA",

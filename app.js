@@ -3013,6 +3013,24 @@ async function ensureMeeting(i, lead) {
   if (lead.meeting) return lead.meeting;
   const el = $('f-mtg-' + i);
   const v = el ? el.value : '';
+  /* S-LEAD-05.R3: one meeting per lead. The row can exist on the server without being in
+     this panel, so it is read first and updated; only a lead with no meeting gets an insert,
+     which is what the unique on lead_id is there to enforce. */
+  const { data: found } = await sb.from('meetings')
+    .select('id, lead_id, scheduled_at, held, result').eq('lead_id', lead.id).maybeSingle();
+  if (found) {
+    if (v) {
+      const isoNew = new Date(v).toISOString();
+      if (new Date(found.scheduled_at).getTime() !== new Date(isoNew).getTime()) {
+        const { data: upd, error: ue } = await sb.from('meetings')
+          .update({ scheduled_at: isoNew }).eq('id', found.id)
+          .select('id, lead_id, scheduled_at, held, result').single();
+        if (!ue && upd) { lead.meeting = upd; return upd; }
+      }
+    }
+    lead.meeting = found;
+    return found;
+  }
   if (!v) { toast('حدد معاد الميتنج الأول', true, 'err.meeting_required'); return null; }
   const iso = new Date(v).toISOString();
   const { data, error } = await sb.from('meetings').insert({
@@ -3299,11 +3317,13 @@ async function saveLead(i, btn) {
   }
   const wantDnc = $('dnc-' + i).checked || statusBlocks(patch.status_code);
   if (wantDnc && !lead.is_dnc) {
-    const { error: ed } = await sb.from('leads').update({ is_dnc: true, dnc_reason: stName }).eq('id', lead.id);
+    /* the DND flag and its reason belong to crm_set_dnc (0107:26); a direct update is
+       refused by the leads policy, so it would change nothing and still look saved */
+    const { error: ed } = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: true, p_reason: stName });
     if (ed) warn.push('حظر الليد (DND)');
     else { lead.is_dnc = true; lead.dnc_reason = stName; }
   } else if (!wantDnc && lead.is_dnc) {
-    const { error: ed } = await sb.from('leads').update({ is_dnc: false, dnc_reason: null }).eq('id', lead.id);
+    const { error: ed } = await sb.rpc('crm_set_dnc', { p_lead_id: lead.id, p_dnc: false, p_reason: null });
     if (ed) warn.push('شيل الحظر (DND)');
     else { lead.is_dnc = false; lead.dnc_reason = null; }
     /* 0600: مسح الرقم من قائمة الحظر بقى من حق صاحب الشركة بس. الطريق الصح هو

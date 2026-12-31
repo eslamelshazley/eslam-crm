@@ -35,7 +35,7 @@ begin
    where n.nspname = 'test' and p.proname = 'test_reset_oracle_rows';
   if d is null then raise exception 'test.test_reset_oracle_rows is not there'; end if;
   d := replace(d, 'delete from public.ops_faults      where kind = ''QA oracle fault'';',
-                  'delete from public.ops_faults      where message = ''a fault the oracle can read'';');
+                  'delete from public.ops_faults      where kind = ''job'' and message = ''a fault the oracle can read'';');
   execute d;
 end $$;
 

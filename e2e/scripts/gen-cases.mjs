@@ -52,10 +52,11 @@ const KIND_GAP = {
   idempotence: 'the hook does not say what a second identical action should leave behind for ',
 };
 
-/* A row that carries the value for one of those four kinds is not a gap any more: the value
-   it names is the case's own read back, and the role it names is the account that reads it.
-   A row that carries a finding instead is decided, not undone: it keeps its skip, in its own
-   words, so a reader can tell a decision from a row nobody has reached yet. */
+/* Where a row keeps the value a kind needs: the boundary the requirement names, the refusal path,
+   the second role that reads it, and what a second identical action leaves behind. A row that
+   carries one has answered the gap the generator cannot invent, so that kind is generated like
+   any other case, against the read back the row names for it. A row that carries none keeps the
+   recorded gap above. */
 const KIND_FIELD = {
   boundary: 'boundary',
   refusal: 'refusal',
@@ -89,6 +90,15 @@ if (!Array.isArray(hooks) || !hooks.length) die('hooks.json holds no rows');
 for (const [i, r] of hooks.entries()) {
   for (const k of ['code', 'area', 'hook', 'call', 'readback']) {
     if (typeof r[k] !== 'string' || !r[k].trim()) die('hooks.json row ' + i + ' has no ' + k);
+  }
+  /* A value given for a generated kind is an object carrying the value in words, and the read back
+     that proves it. A row that says nothing, or says it in a shape nothing can read, is a table
+     fault: it would close a case that asserts nothing. */
+  for (const field of Object.values(KIND_FIELD)) {
+    const v = r[field];
+    if (v === undefined) continue;
+    if (!v || typeof v !== 'object' || Array.isArray(v)) die('hooks.json ' + r.code + ' carries ' + field + ', which is not an object');
+    if (typeof v.value !== 'string' || !v.value.trim()) die('hooks.json ' + r.code + ' carries ' + field + ' with no value in words');
   }
 }
 
@@ -245,59 +255,31 @@ function deriveRb(row) {
   return { rb: null, why: 'the read back is prose, not a machine-checkable read: ' + text };
 }
 
-/* ---------- the four kinds a row can close itself ---------- */
-
-/* A read back a kind names has to be one the runner can execute and the build, the database or
-   the device can satisfy. A value written down without one is still a gap: a case that asserts
-   nothing is worse than a case that says it cannot assert yet. */
-function rbProblem(rb) {
-  if (!rb || typeof rb !== 'object') return 'names no read back';
-  if (rb.dom) {
-    const d = rb.dom;
-    /* a device value: the runner reads localStorage instead of the screen */
-    if (d.ls) {
-      if (d.expect === 'present') return null;
-      if (d.expect === 'absent') return null;
-      return d.value === undefined ? 'names a localStorage read with no value' : null;
-    }
-    const sel = String(d.selector || '');
-    if (!sel) return 'names no selector';
-    if (!present(sel)) return 'names ' + sel + ', which the build does not carry';
-    const how = d.expect;
-    if (!['visible', 'hidden', 'text', 'attr', 'count', 'absent'].includes(how)) return 'names no expectation';
-    if (how === 'attr' && !d.name) return 'names an attribute check with no attribute';
-    if (['attr', 'count', 'text'].includes(how) && d.value === undefined) return 'names ' + how + ' with no value';
-    return null;
+/* The read back a row names for one generated kind. It has to be checkable the same way a row's own
+   read back is: a real table and column, a named query the hook layer carries, a selector the build
+   paints, or a device value the case reads. A value with nothing behind it is a sentence, and a
+   sentence is still a gap. */
+function kindRb(spec) {
+  const rb = spec && spec.rb;
+  if (!rb) return { rb: null, why: 'the row names no read back for this kind' };
+  if (rb.dom && rb.dom.selector) {
+    if (!present(String(rb.dom.selector))) return { rb: null, why: 'the read back selector is not in the build: ' + rb.dom.selector };
+    return { rb: { dom: rb.dom }, why: null };
   }
-  if (rb.fn === 'test_scalar') {
-    const key = (rb.args || [])[0];
-    return SCALARS.has(key) ? null : 'names test_scalar(' + key + '), which the hook layer does not have';
+  if (rb.dom && rb.dom.ls) return { rb: { dom: rb.dom }, why: null };
+  if (rb.fn === 'test_scalar' && Array.isArray(rb.args)) {
+    if (!SCALARS.has(rb.args[0])) return { rb: null, why: 'named query not in the hook layer: ' + rb.args[0] };
+    return { rb, why: null };
   }
-  if (rb.fn === 'test_rows') {
-    const tbl = (rb.args || [])[0];
-    return TABLES.has(tbl) ? null : 'names test_rows(' + tbl + '), which the database does not have';
+  if (rb.fn === 'test_rows' && Array.isArray(rb.args)) {
+    if (!TABLES.has(rb.args[0])) return { rb: null, why: 'named query not in the hook layer: test_rows(' + rb.args[0] + ')' };
+    return { rb, why: null };
   }
   if (rb.table && rb.column) {
-    return TABLES.has(rb.table) ? null : 'names ' + rb.table + ', which the database does not have';
+    if (!TABLES.has(rb.table)) return { rb: null, why: 'named table not in the database: ' + rb.table };
+    return { rb, why: null };
   }
-  return 'names nothing the runner can execute';
-}
-
-/* the value, the read back that proves it, the role that reads it, or the finding that says why
-   this kind cannot be proved yet */
-function kindGap(row, kind) {
-  const field = row[KIND_FIELD[kind]];
-  if (!field || typeof field !== 'object') return { why: KIND_GAP[kind] + row.code };
-  const finding = typeof field.finding === 'string' ? field.finding.trim() : '';
-  const value = typeof field.value === 'string' ? field.value.trim() : '';
-  if (!value) {
-    if (finding.length > 20) return { why: 'recorded as a finding, not a gap to fill: ' + finding + ' (' + row.code + ')' };
-    return { why: KIND_GAP[kind] + row.code };
-  }
-  if (value.length < 8) return { why: 'the ' + kind + ' value is not written down for ' + row.code };
-  const bad = rbProblem(field.rb);
-  if (bad) return { why: 'the ' + kind + ' read back ' + bad + ' for ' + row.code };
-  return { rb: field.rb, value, note: finding || null, roles: field.role ? [String(field.role)] : null };
+  return { rb: null, why: 'the read back names no table, no query and no selector: ' + JSON.stringify(rb) };
 }
 
 /* ---------- build the rows ---------- */
@@ -318,22 +300,17 @@ for (const row of hooks) {
   const { rb, why: rbWhy } = deriveRb(row);
 
   for (const kind of KINDS) {
+    /* the value this row gives the kind, when it gives one, and the read back that proves it */
+    const spec = row[KIND_FIELD[kind]];
+    const kindRead = spec ? kindRb(spec) : null;
     let skip = null;
-    /* a closed kind brings its own read back and, when it names one, its own role */
-    let kindRb = null;
-    let kindRoles = null;
-    let kindValue = null;
-    let kindNote = null;
     /* a row the hook table marks unrendered: the binding is right, but the control does not
        paint for the accounts the suite is issued, so the case is recorded rather than passed */
     if (row.unrendered) skip = 'unrendered: ' + row.unrendered;
     else if (!sels.length) skip = 'the hook names no selector for ' + row.code;
     else if (missing.length) skip = 'hook not in the build: ' + missing.join(', ');
-    else if (!RUNNABLE_KINDS.has(kind)) {
-      const gap = kindGap(row, kind);
-      if (gap.why) skip = gap.why;
-      else { kindRb = gap.rb; kindRoles = gap.roles; kindValue = gap.value; kindNote = gap.note; }
-    }
+    else if (!RUNNABLE_KINDS.has(kind) && !spec) skip = KIND_GAP[kind] + row.code;
+    else if (!RUNNABLE_KINDS.has(kind)) skip = kindRead.why;
     else if (!rb) skip = rbWhy || ('the read back is prose, not a machine-checkable read: ' + row.readback);
 
     const entry = {
@@ -341,8 +318,8 @@ for (const row of hooks) {
       kind,
       hook: sels,
       call: row.call,
-      rb: skip ? (row.rb && row.rb.table ? row.rb : null) : (kindRb || rb),
-      roles: kindRoles || ROLES.get(row.code) || [],
+      rb: skip ? (row.rb && row.rb.table ? row.rb : null) : ((kindRead && kindRead.rb) || rb),
+      roles: ROLES.get(row.code) || [],
       skip,
       setup: row.setup || null,
       /* the last mile to a control: a short click-and-type sequence the case replays before
@@ -352,13 +329,10 @@ for (const row of hooks) {
          panel for this row */
       secondRole: row.secondRole || null,
       panelOpened: row.panelOpened === true,
-      /* the role the primary case reads: a row whose hook is a seller-screen handle says S
-         rather than leaving it to whichever account the deploy happens to have */
-      primaryRole: row.primaryRole || null,
     };
-    /* the value the row named, and the caveat it carries, so a reader sees what it proves */
-    if (kindValue) entry.value = kindValue;
-    if (kindNote) entry.note = kindNote;
+    /* the value travels with the case, so a reader sees which boundary, refusal, role or repeat
+       action it is about instead of a case that only shares the row's hook */
+    if (spec) entry.value = spec.value;
     if (!byArea.has(row.area)) byArea.set(row.area, { title: row.areaTitle, rows: [] });
     byArea.get(row.area).rows.push(entry);
     tally.rows++;

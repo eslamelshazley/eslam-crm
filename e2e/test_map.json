@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-31T11:48:43.759Z",
+  "generated_at": "2026-12-31T11:48:51.443Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 235,
-    "partial": 116,
+    "covered": 236,
+    "partial": 115,
     "none": 0,
     "not_testable": 18,
-    "blocked": 98,
+    "blocked": 97,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
@@ -17,8 +17,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2411,
     "cases_mapped": 2406,
-    "cases_runnable": 433,
-    "cases_skipped_at_collection": 1973,
+    "cases_runnable": 435,
+    "cases_skipped_at_collection": 1971,
     "orphan_cases": 0,
     "harness_cases": 5,
     "cases_for_unknown_requirement": 0,
@@ -32,7 +32,7 @@
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
-        "requirements": 28
+        "requirements": 27
       },
       {
         "reason": "named query not in the hook layer",
@@ -15830,15 +15830,15 @@
       "area": "O-AUDIT",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "the read back is prose, not a machine-checkable read",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/o-audit.spec.ts",
-          "name": "O-AUDIT-02.R1 · happy · recorded gap",
+          "name": "O-AUDIT-02.R1 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15857,9 +15857,9 @@
         },
         {
           "file": "req/gen/o-audit.spec.ts",
-          "name": "O-AUDIT-02.R1 · read-back · recorded gap",
+          "name": "O-AUDIT-02.R1 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -23294,9 +23294,9 @@
     },
     {
       "file": "req/gen/o-audit.spec.ts",
-      "name": "O-AUDIT-02.R1 · happy · recorded gap",
+      "name": "O-AUDIT-02.R1 · happy",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new"
+      "skip": null
     },
     {
       "file": "req/gen/o-audit.spec.ts",
@@ -23312,9 +23312,9 @@
     },
     {
       "file": "req/gen/o-audit.spec.ts",
-      "name": "O-AUDIT-02.R1 · read-back · recorded gap",
+      "name": "O-AUDIT-02.R1 · read-back",
       "requirement": "O-AUDIT-02.R1",
-      "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new"
+      "skip": null
     },
     {
       "file": "req/gen/o-audit.spec.ts",

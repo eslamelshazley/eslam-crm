@@ -1809,7 +1809,11 @@
   "code": "O-AUDIT-02.R1",
   "hook": "`[data-testid=admin-audit]`",
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "readback": "one log row each with who, when, old and new"
+  "readback": "one log row each with who, when, old and new",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  }
  },
  {
   "area": "O-AUDIT",

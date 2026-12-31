@@ -97,8 +97,11 @@ const ROWS = [
    "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -108,7 +111,10 @@ const ROWS = [
    "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook names no boundary value for O-AUDIT-02.R1",
   "setup": null
  },
@@ -119,7 +125,10 @@ const ROWS = [
    "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook names no refusal path for O-AUDIT-02.R1",
   "setup": null
  },
@@ -130,8 +139,11 @@ const ROWS = [
    "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
-  "skip": "the read back is prose, not a machine-checkable read: one log row each with who, when, old and new",
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
+  "skip": null,
   "setup": null
  },
  {
@@ -141,7 +153,10 @@ const ROWS = [
    "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook names no second role for O-AUDIT-02.R1",
   "setup": null
  },
@@ -152,7 +167,10 @@ const ROWS = [
    "[data-testid=admin-audit]"
   ],
   "call": "`invokeAdmin()` role, manager, disable, enable, phone, reset",
-  "rb": null,
+  "rb": {
+   "table": "audit_log",
+   "column": "actor_id"
+  },
   "skip": "the hook does not say what a second identical action should leave behind for O-AUDIT-02.R1",
   "setup": null
  },

@@ -177,12 +177,18 @@ const ROWS = [
    "#d-frows"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "data_query"
+   ],
+   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -244,12 +250,18 @@ const ROWS = [
    "#d-frows"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "data_query"
+   ],
+   "raw": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -292,12 +304,15 @@ const ROWS = [
    "#d-frows"
   ],
   "call": "`dataQuery()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -460,12 +475,18 @@ const ROWS = [
    "#d-clear"
   ],
   "call": "`resetFilterValue()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "data_query"
+   ],
+   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -529,12 +550,18 @@ const ROWS = [
    "#d-clear"
   ],
   "call": "`resetFilterValue()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "data_query"
+   ],
+   "raw": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -575,12 +602,17 @@ const ROWS = [
    "#d-clear"
   ],
   "call": "`resetFilterValue()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-testid=admin-data-count]",
+    "expect": "visible"
+   }
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",

@@ -1573,8 +1573,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null
  },
  {
@@ -1599,8 +1599,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "once per event at the event time — `startReminders()` polls every 45s (`checkMeetings`, app.js:11463) and the reminded marks hold it"
  },
@@ -1626,8 +1626,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "no refusal: the popup is a client read of the due list"
  },
@@ -1653,8 +1653,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null
  },
  {
@@ -1679,8 +1679,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "T: the team lead's own reminders fire on their own device — the marks are per device"
  },
@@ -1706,8 +1706,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "a second tick does not fire the same event again — the reminded mark holds it"
  },
@@ -2261,8 +2261,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null
  },
  {
@@ -2287,8 +2287,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "the snooze and the reminded marks live in `localStorage` on the device"
  },
@@ -2314,8 +2314,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "no refusal: a snoozed reminder is the one past time that does fire, because it was asked for"
  },
@@ -2341,8 +2341,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null
  },
  {
@@ -2367,8 +2367,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "T: the team lead's marks are their own — the same `localStorage` on their device"
  },
@@ -2394,8 +2394,8 @@ const ROWS = [
   "steps": null,
   "secondRole": "T",
   "panelOpened": false,
-  "primaryRole": null,
-  "seed": null,
+  "primaryRole": "S",
+  "seed": "test_seed_notif_window",
   "finding": null,
   "value": "a second reload leaves the same marks — one entry per event"
  }

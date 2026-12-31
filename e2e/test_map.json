@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:27:43.166Z",
+  "generated_at": "2026-12-31T14:28:18.836Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
@@ -26,8 +26,8 @@
     "reqs_only_in_json": 0,
     "cases_total": 2505,
     "cases_mapped": 2505,
-    "cases_runnable": 2085,
-    "cases_skipped_at_collection": 420,
+    "cases_runnable": 2106,
+    "cases_skipped_at_collection": 399,
     "orphan_cases": 0,
     "harness_cases": 0,
     "cases_for_unknown_requirement": 0,
@@ -13317,9 +13317,9 @@
       "cases": [
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R3 · happy · recorded gap",
+          "name": "S-TOOLS-01.R3 · happy",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13338,9 +13338,9 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R3 · read-back · recorded gap",
+          "name": "S-TOOLS-01.R3 · read-back",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13352,9 +13352,9 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R3 · idempotence · recorded gap",
+          "name": "S-TOOLS-01.R3 · idempotence",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13379,9 +13379,9 @@
       "cases": [
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R4 · happy · recorded gap",
+          "name": "S-TOOLS-01.R4 · happy",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13400,9 +13400,9 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R4 · read-back · recorded gap",
+          "name": "S-TOOLS-01.R4 · read-back",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -13414,9 +13414,9 @@
         },
         {
           "file": "req/gen/s-tools.spec.ts",
-          "name": "S-TOOLS-01.R4 · idempotence · recorded gap",
+          "name": "S-TOOLS-01.R4 · idempotence",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15397,9 +15397,9 @@
       "cases": [
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-01.R3 · happy · recorded gap",
+          "name": "O-OVER-01.R3 · happy",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15418,9 +15418,9 @@
         },
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-01.R3 · read-back · recorded gap",
+          "name": "O-OVER-01.R3 · read-back",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15432,9 +15432,9 @@
         },
         {
           "file": "req/gen/o-over.spec.ts",
-          "name": "O-OVER-01.R3 · idempotence · recorded gap",
+          "name": "O-OVER-01.R3 · idempotence",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15748,9 +15748,9 @@
       "cases": [
         {
           "file": "req/gen/o-kpi.spec.ts",
-          "name": "O-KPI-02.R2 · happy · recorded gap",
+          "name": "O-KPI-02.R2 · happy",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15769,9 +15769,9 @@
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
-          "name": "O-KPI-02.R2 · read-back · recorded gap",
+          "name": "O-KPI-02.R2 · read-back",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -15783,9 +15783,9 @@
         },
         {
           "file": "req/gen/o-kpi.spec.ts",
-          "name": "O-KPI-02.R2 · idempotence · recorded gap",
+          "name": "O-KPI-02.R2 · idempotence",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17690,9 +17690,9 @@
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-01.R2 · happy · recorded gap",
+          "name": "O-DATA-01.R2 · happy",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17711,9 +17711,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-01.R2 · read-back · recorded gap",
+          "name": "O-DATA-01.R2 · read-back",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17725,9 +17725,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-01.R2 · idempotence · recorded gap",
+          "name": "O-DATA-01.R2 · idempotence",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17807,9 +17807,9 @@
       "cases": [
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-02.R2 · happy · recorded gap",
+          "name": "O-DATA-02.R2 · happy",
           "kind": "happy",
-          "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17828,9 +17828,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-02.R2 · read-back · recorded gap",
+          "name": "O-DATA-02.R2 · read-back",
           "kind": "read-back",
-          "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -17842,9 +17842,9 @@
         },
         {
           "file": "req/gen/o-data.spec.ts",
-          "name": "O-DATA-02.R2 · idempotence · recorded gap",
+          "name": "O-DATA-02.R2 · idempotence",
           "kind": "idempotence",
-          "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19715,9 +19715,9 @@
       "cases": [
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R3 · happy · recorded gap",
+          "name": "O-DIST-06.R3 · happy",
           "kind": "happy",
-          "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count.",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19736,9 +19736,9 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R3 · read-back · recorded gap",
+          "name": "O-DIST-06.R3 · read-back",
           "kind": "read-back",
-          "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count.",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -19750,9 +19750,9 @@
         },
         {
           "file": "req/gen/o-dist.spec.ts",
-          "name": "O-DIST-06.R3 · idempotence · recorded gap",
+          "name": "O-DIST-06.R3 · idempotence",
           "kind": "idempotence",
-          "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count.",
+          "skip": null,
           "source": "generated"
         },
         {
@@ -24270,9 +24270,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-01.R2 · happy · recorded gap",
+      "name": "O-DATA-01.R2 · happy",
       "requirement": "O-DATA-01.R2",
-      "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24288,9 +24288,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-01.R2 · read-back · recorded gap",
+      "name": "O-DATA-01.R2 · read-back",
       "requirement": "O-DATA-01.R2",
-      "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24300,9 +24300,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-01.R2 · idempotence · recorded gap",
+      "name": "O-DATA-01.R2 · idempotence",
       "requirement": "O-DATA-01.R2",
-      "skip": "recorded as a finding, not a gap to fill: a filtered count equal to another count; needs two filters applied and the two counts compared"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24342,9 +24342,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-02.R2 · happy · recorded gap",
+      "name": "O-DATA-02.R2 · happy",
       "requirement": "O-DATA-02.R2",
-      "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24360,9 +24360,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-02.R2 · read-back · recorded gap",
+      "name": "O-DATA-02.R2 · read-back",
       "requirement": "O-DATA-02.R2",
-      "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -24372,9 +24372,9 @@
     },
     {
       "file": "req/gen/o-data.spec.ts",
-      "name": "O-DATA-02.R2 · idempotence · recorded gap",
+      "name": "O-DATA-02.R2 · idempotence",
       "requirement": "O-DATA-02.R2",
-      "skip": "recorded as a finding, not a gap to fill: a count before and after «مسح الفلاتر»; the same two-count comparison"
+      "skip": null
     },
     {
       "file": "req/gen/o-data.spec.ts",
@@ -25062,9 +25062,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R3 · happy · recorded gap",
+      "name": "O-DIST-06.R3 · happy",
       "requirement": "O-DIST-06.R3",
-      "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count."
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25080,9 +25080,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R3 · read-back · recorded gap",
+      "name": "O-DIST-06.R3 · read-back",
       "requirement": "O-DIST-06.R3",
-      "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count."
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -25092,9 +25092,9 @@
     },
     {
       "file": "req/gen/o-dist.spec.ts",
-      "name": "O-DIST-06.R3 · idempotence · recorded gap",
+      "name": "O-DIST-06.R3 · idempotence",
       "requirement": "O-DIST-06.R3",
-      "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count."
+      "skip": null
     },
     {
       "file": "req/gen/o-dist.spec.ts",
@@ -26178,9 +26178,9 @@
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
-      "name": "O-KPI-02.R2 · happy · recorded gap",
+      "name": "O-KPI-02.R2 · happy",
       "requirement": "O-KPI-02.R2",
-      "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
+      "skip": null
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26196,9 +26196,9 @@
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
-      "name": "O-KPI-02.R2 · read-back · recorded gap",
+      "name": "O-KPI-02.R2 · read-back",
       "requirement": "O-KPI-02.R2",
-      "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
+      "skip": null
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26208,9 +26208,9 @@
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
-      "name": "O-KPI-02.R2 · idempotence · recorded gap",
+      "name": "O-KPI-02.R2 · idempotence",
       "requirement": "O-KPI-02.R2",
-      "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}"
+      "skip": null
     },
     {
       "file": "req/gen/o-kpi.spec.ts",
@@ -26934,9 +26934,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-01.R3 · happy · recorded gap",
+      "name": "O-OVER-01.R3 · happy",
       "requirement": "O-OVER-01.R3",
-      "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26952,9 +26952,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-01.R3 · read-back · recorded gap",
+      "name": "O-OVER-01.R3 · read-back",
       "requirement": "O-OVER-01.R3",
-      "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -26964,9 +26964,9 @@
     },
     {
       "file": "req/gen/o-over.spec.ts",
-      "name": "O-OVER-01.R3 · idempotence · recorded gap",
+      "name": "O-OVER-01.R3 · idempotence",
       "requirement": "O-OVER-01.R3",
-      "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells"
+      "skip": null
     },
     {
       "file": "req/gen/o-over.spec.ts",
@@ -34566,9 +34566,9 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R3 · happy · recorded gap",
+      "name": "S-TOOLS-01.R3 · happy",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34584,9 +34584,9 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R3 · read-back · recorded gap",
+      "name": "S-TOOLS-01.R3 · read-back",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34596,15 +34596,15 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R3 · idempotence · recorded gap",
+      "name": "S-TOOLS-01.R3 · idempotence",
       "requirement": "S-TOOLS-01.R3",
-      "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R4 · happy · recorded gap",
+      "name": "S-TOOLS-01.R4 · happy",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34620,9 +34620,9 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R4 · read-back · recorded gap",
+      "name": "S-TOOLS-01.R4 · read-back",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+      "skip": null
     },
     {
       "file": "req/gen/s-tools.spec.ts",
@@ -34632,9 +34632,9 @@
     },
     {
       "file": "req/gen/s-tools.spec.ts",
-      "name": "S-TOOLS-01.R4 · idempotence · recorded gap",
+      "name": "S-TOOLS-01.R4 · idempotence",
       "requirement": "S-TOOLS-01.R4",
-      "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+      "skip": null
     },
     {
       "file": "req/h1-access-and-shell.spec.ts",

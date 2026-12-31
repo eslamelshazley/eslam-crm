@@ -1468,13 +1468,19 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "seller_load"
+   ],
+   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1534,13 +1540,19 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "seller_load"
+   ],
+   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,
@@ -1578,13 +1590,19 @@ const ROWS = [
    "[data-testid=dist-cap]"
   ],
   "call": "`saveLoadCap()` then each of the four paths",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "seller_load"
+   ],
+   "raw": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "the read back is prose, not a machine-checkable read: The cap figure equals the seller's owned-lead count.",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": null,

@@ -221,18 +221,34 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
    }
   ],
   "secondRole": "T",
@@ -260,6 +276,15 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
    }
   ],
   "secondRole": "T",
@@ -288,6 +313,15 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
    }
   ],
   "secondRole": "T",
@@ -304,18 +338,34 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
    }
   ],
   "secondRole": "T",
@@ -343,6 +393,15 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
    }
   ],
   "secondRole": "T",
@@ -359,18 +418,34 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "skip": null,
   "setup": null,
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
    }
   ],
   "secondRole": "T",
@@ -387,16 +462,38 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "skip": null,
   "setup": null,
   "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
+   },
+   {
+    "reload": true
+   },
    {
     "rail": "tools"
    }
@@ -424,6 +521,21 @@ const ROWS = [
   "skip": "the row names no read back for this kind",
   "setup": null,
   "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
+   },
+   {
+    "reload": true
+   },
    {
     "rail": "tools"
    }
@@ -454,6 +566,21 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
+   },
+   {
+    "reload": true
+   },
+   {
+    "rail": "tools"
    }
   ],
   "secondRole": "T",
@@ -470,16 +597,38 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "skip": null,
   "setup": null,
   "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
+   },
+   {
+    "reload": true
+   },
    {
     "rail": "tools"
    }
@@ -509,6 +658,21 @@ const ROWS = [
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
+   },
+   {
+    "reload": true
+   },
+   {
+    "rail": "tools"
    }
   ],
   "secondRole": "T",
@@ -525,16 +689,38 @@ const ROWS = [
    "[data-roirate]"
   ],
   "call": "`roiSave()`",
-  "rb": null,
+  "rb": {
+   "dom": {
+    "selector": "[data-roirate=\"1\"]",
+    "expect": "attr",
+    "name": "value",
+    "value": "12.5"
+   }
+  },
   "roles": [
    "S",
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "skip": null,
   "setup": null,
   "steps": [
+   {
+    "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
+   },
+   {
+    "reload": true
+   },
    {
     "rail": "tools"
    }

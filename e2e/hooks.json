@@ -5409,7 +5409,13 @@
    "table": "lead_state",
    "column": "callback_at"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "dom": {
+   "selector": "#reminder",
+   "expect": "visible"
+  },
+  "seed": "test_seed_notif_window",
+  "primaryRole": "S"
  },
  {
   "area": "S-NOTIF",
@@ -6481,7 +6487,7 @@
   "code": "O-OVER-01.R3",
   "hook": "`[data-testid=ov-rollup]`",
   "call": "`drawOverview()`",
-  "readback": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum",
+  "readback": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum: equal `test_scalar('distinct_leads')` company, by_seller and by_team",
   "boundary": {
    "value": "a lead held by sellers in two teams counts once in the company roll-up and once in each team row",
    "rb": {
@@ -6675,7 +6681,7 @@
   "code": "O-KPI-02.R2",
   "hook": "`[data-testid=admin-kpi-row]`",
   "call": "`drawKpi()`",
-  "readback": "voided attempts absent from every figure; a no-answer lead counted called and not answered",
+  "readback": "voided attempts absent from every figure; a no-answer lead counted called and not answered: equal `test_scalar('kpi_seller')`",
   "boundary": {
    "value": "a «مردش» lead raises calls and not answered",
    "rb": {
@@ -7668,7 +7674,7 @@
   "code": "O-DATA-01.R2",
   "hook": "`#d-frows` twice",
   "call": "`dataQuery()`",
-  "readback": "the result equals the intersection of the two filters, not the last one",
+  "readback": "the result equals the intersection of the two filters, not the last one: rendered ids equal `test_scalar('data_query',{filters})`",
   "boundary": {
    "value": "two filters at once, seller plus DND: the result is their intersection, not the last one applied",
    "rb": {
@@ -7731,7 +7737,7 @@
   "code": "O-DATA-02.R2",
   "hook": "`#d-clear`",
   "call": "`resetFilterValue()`",
-  "readback": "no filter set; the count equals the unfiltered total",
+  "readback": "no filter set; the count equals the unfiltered total: equal `test_scalar('data_query')` count",
   "boundary": {
    "value": "clearing with every filter set returns the unfiltered total: the boundary is no filter at all",
    "rb": {
@@ -11937,7 +11943,8 @@
    "table": "lead_state",
    "column": "callback_at"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "readback_why": "the hook is the thing that must not appear: the runner asserts every hook selector is on screen (hook-runner.ts:415) before the absent read back (:457), so a popup that must not show cannot be asserted by a generated case; it needs a hand-written case, or a rule that an absent read back on a hook selector replaces that assertion (the fixture exists: test_seed_overdue_callback, migrations/0289:523)"
  },
  {
   "area": "S-NOTIF",
@@ -11982,7 +11989,14 @@
    "table": "lead_state",
    "column": "callback_at"
   },
-  "secondRole": "T"
+  "secondRole": "T",
+  "dom": {
+   "ls": "crm_reminded",
+   "expect": "present",
+   "selector": "#reminder"
+  },
+  "seed": "test_seed_notif_window",
+  "primaryRole": "S"
  },
  {
   "area": "S-RESALE",
@@ -12291,10 +12305,25 @@
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
    }
   ],
   "secondRole": "T",
-  "readback_why": "the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+  "readback_why": "the sheet is kept in localStorage['crm_roi:<uid>'] and the key carries the account id, so no fixed key, table or scalar reads it; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "dom": {
+   "selector": "[data-roirate=\"1\"]",
+   "expect": "attr",
+   "name": "value",
+   "value": "12.5"
+  }
  },
  {
   "area": "S-TOOLS",
@@ -12322,10 +12351,31 @@
   "steps": [
    {
     "rail": "tools"
+   },
+   {
+    "type": {
+     "sel": "[data-roirate=\"1\"]",
+     "text": "12.5"
+    }
+   },
+   {
+    "press": "Tab"
+   },
+   {
+    "reload": true
+   },
+   {
+    "rail": "tools"
    }
   ],
   "secondRole": "T",
-  "readback_why": "a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet"
+  "readback_why": "a reload is the assertion and the sheet it restores is localStorage['crm_roi:<uid>'], whose key carries the account id; checkable with an ls form that takes a key prefix, or a scalar that answers with the caller's stored sheet",
+  "dom": {
+   "selector": "[data-roirate=\"1\"]",
+   "expect": "attr",
+   "name": "value",
+   "value": "12.5"
+  }
  },
  {
   "area": "S-KNOW",
@@ -12428,7 +12478,14 @@
   "rb": {
    "table": "map_points",
    "column": "name_ar"
-  }
+  },
+  "dom": {
+   "selector": "#kmap-add",
+   "expect": "hidden"
+  },
+  "primaryRole": "S",
+  "repointed_selector_from": "`[data-testid=kp-save]`",
+  "repointed_why": "the add control itself: #kmap-add carries data-act=pin-add (crm-hooks.js:108) and stays hidden unless canEditMap() is true (app.js:7291, 8020), while kp-save exists only inside the popup openPointForm() builds (app.js:8054)"
  },
  {
   "area": "S-LABEL",
@@ -13249,7 +13306,7 @@
   "code": "O-DIST-06.R3",
   "hook": "`[data-testid=dist-cap]`",
   "call": "`saveLoadCap()` then each of the four paths",
-  "readback": "The cap figure equals the seller's owned-lead count.",
+  "readback": "The cap figure equals the seller's owned-lead count: equal `test_scalar('seller_load',{seller})` owned",
   "from": "atomic-split",
   "parent": "O-DIST-06.R1"
  },

@@ -481,12 +481,18 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "voided attempts absent from every figure; a no-answer lead counted called and not answered: equal `test_scalar('kpi_seller')`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -548,12 +554,18 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "kpi_seller"
+   ],
+   "raw": "voided attempts absent from every figure; a no-answer lead counted called and not answered: equal `test_scalar('kpi_seller')`"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",
@@ -596,12 +608,15 @@ const ROWS = [
    "[data-testid=admin-kpi-row]"
   ],
   "call": "`drawKpi()`",
-  "rb": null,
+  "rb": {
+   "table": "attempts",
+   "column": "outcome"
+  },
   "roles": [
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: two figures in one KPI row for a seeded no-answer attempt; kpi_seller needs p_args.seller and the runner passes {}",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "H",

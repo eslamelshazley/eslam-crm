@@ -845,7 +845,7 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null
  },
@@ -870,7 +870,7 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "a seller has no add control: `openPointForm()` is reached only from the manager's map"
@@ -896,7 +896,7 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "the forced insert fails `map_points_insert` (`with check (public.is_staff())`, 0167:152)"
@@ -922,7 +922,7 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null
  },
@@ -947,7 +947,7 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "T: the team lead has the control and the write — `is_staff()` is true for a team lead"
@@ -973,7 +973,7 @@ const ROWS = [
   "steps": null,
   "secondRole": null,
   "panelOpened": false,
-  "primaryRole": null,
+  "primaryRole": "S",
   "seed": null,
   "finding": null,
   "value": "a second forced insert is refused the same way — `map_points` unchanged"

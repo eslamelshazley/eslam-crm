@@ -307,13 +307,19 @@ const ROWS = [
    "[data-testid=ov-rollup]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "distinct_leads"
+   ],
+   "raw": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum: equal `test_scalar('distinct_leads')` company, by_seller and by_team"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -377,13 +383,19 @@ const ROWS = [
    "[data-testid=ov-rollup]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "distinct_leads"
+   ],
+   "raw": "company figure is distinct leads (M6), team and seller rows are their own column, never a sum: equal `test_scalar('distinct_leads')` company, by_seller and by_team"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",
@@ -427,13 +439,16 @@ const ROWS = [
    "[data-testid=ov-rollup]"
   ],
   "call": "`drawOverview()`",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "id"
+  },
   "roles": [
    "T",
    "H",
    "O"
   ],
-  "skip": "recorded as a finding, not a gap to fill: distinctness of the company figure against the team rows; a comparison across cells",
+  "skip": null,
   "setup": null,
   "steps": null,
   "secondRole": "T",

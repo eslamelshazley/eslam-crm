@@ -2318,7 +2318,10 @@
      the older way: a sub-tab on the pipeline strip and its own screen in the
      pane, which is how crm-freelancers.js and crm-export.js mount.
      ========================================================================== */
-  var MOUNTED_BY_SHELL = false;
+  /* M-INTAKE-01: the distribution screen hosts this module now, so the shell always
+     mounts it. Left false, the fallback would inject the tab back into the pipeline
+     strip - the tab the merge removes. */
+  var MOUNTED_BY_SHELL = true;
 
   function paneEl() { return document.querySelector('.pane .panel'); }
   function tabStrip() { return document.querySelector('.leads-nav .sub-tabs'); }
@@ -2432,8 +2435,8 @@
       if (tries >= 40) { clearInterval(t); if (!MOUNTED_BY_SHELL) boot(); }
     }, 250);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  /* M-INTAKE-01: no registration with the shell and no fallback tab - drawDist calls
+     CRM_INTAKE.renderInto directly. */
 
   window.CRM_INTAKE = {
     version: '20261230-01',

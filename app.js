@@ -10864,6 +10864,16 @@ async function drawDist(body) {
   if (tsel) tsel.addEventListener('change', (e) => { distState.target = e.target.value; });
 
   await sellerLabelsCard(body, chosen, names);
+
+  /* M-INTAKE-01: الاستقبال والتوزيع is not a sub-tab of its own any more; its body lives
+     here, under the distribution screen, which is the same work. The module exposes
+     renderInto, so nothing of it is duplicated. */
+  if (window.CRM_INTAKE && typeof window.CRM_INTAKE.renderInto === 'function' && !body.querySelector('[data-merged=intake]')) {
+    const box = document.createElement('div');
+    box.setAttribute('data-merged', 'intake');
+    body.appendChild(box);
+    try { await window.CRM_INTAKE.renderInto(box); } catch (e) {}
+  }
 }
 
 async function drawUsers(body) {

@@ -3422,10 +3422,14 @@ async function markNoAnswer(i, cb) {
   }
 
   let released = false;
+  /* a failed call is not the same as a refusal: the first leaves the lead held with nobody
+     told, the second is the server's answer. Both are tracked, neither loses the attempt. */
+  let routingFailed = false;
   try {
-    const { data: rr } = await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: 'no_answer' });
-    released = rr === true;
-  } catch (_) {}
+    const { data: rr, error: rerr } = await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: 'no_answer' });
+    if (rerr) routingFailed = true;
+    else released = rr === true;
+  } catch (_) { routingFailed = true; }
 
   if (!released) {
     const { error: e1 } = await sb.from('lead_state').update({
@@ -3433,6 +3437,9 @@ async function markNoAnswer(i, cb) {
     }).eq('lead_id', lead.id);
     if (e1) { toast(e1.message, true); if (box) box.disabled = false; return; }
   }
+  /* the attempt stands and is not lost; what did not happen is the release, and the lead is
+     still held by someone who did not reach the client, so the person is told plainly */
+  if (routingFailed) toast('المحاولة اتسجلت، بس الليد مرجعش للبول. رجّعه بنفسك أو كلّم التيم ليدر.', true);
 
   lead.attempt_count = (lead.attempt_count || 0) + 1;
   lead.state = { ...(lead.state || {}), status_code: 'no_answer' };

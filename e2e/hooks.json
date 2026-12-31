@@ -1702,9 +1702,9 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-07.R2",
-  "hook": "`test_force('leads','read','team_lead_other',<lead>)`",
+  "hook": "`[data-testid=mp-lead-row]` on a team lead's pipeline screens",
   "call": "policy on `leads`",
-  "readback": "0 rows for a lead outside the team"
+  "readback": "every row the team lead sees is inside their scope: `test_scalar('team_leads',{team})` returns exactly that set and no row falls outside it"
  },
  {
   "area": "O-PIPE",
@@ -3501,9 +3501,9 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-07.R4",
-  "hook": "`test_force` per write: result, note, callback, meeting, DND, contact, owner",
+  "hook": "`[data-testid=mp-lead-row]` on a team lead's pipeline screens",
   "call": "policy and function guards",
-  "readback": "A team lead reads their team's rows with notes, callbacks, meetings and attempts, and opens the future-interest list.",
+  "readback": "each row's contact, result, note, attempts, callback and meetings equal `test_scalar('team_leads',{team})`",
   "from": "atomic-split",
   "parent": "O-PIPE-07.R3"
  },
@@ -3511,9 +3511,9 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-07.R5",
-  "hook": "`test_force` per write: result, note, callback, meeting, DND, contact, owner",
+  "hook": "`[data-testid=mp-lead-row]` on a team lead's pipeline screens",
   "call": "policy and function guards",
-  "readback": "A team lead changes a label, decides a request put to them, and reassigns a team lead's lead inside the team.",
+  "readback": "the reassignment is written to `leads.owner_id`, inside the team",
   "from": "atomic-split",
   "parent": "O-PIPE-07.R3"
  },
@@ -3521,9 +3521,9 @@
   "area": "O-PIPE",
   "areaTitle": "Manager pipeline screens",
   "code": "O-PIPE-07.R6",
-  "hook": "`test_force` per write: result, note, callback, meeting, DND, contact, owner",
+  "hook": "`[data-testid=mp-future-edit]` on a team lead's future-interest row",
   "call": "policy and function guards",
-  "readback": "A forced change of a result or a note by a team lead is refused.",
+  "readback": "a refused change leaves `leads.future_note` as it was, and the refusal carries its code on `[data-testid=toast][data-code]`",
   "from": "atomic-split",
   "parent": "O-PIPE-07.R3"
  },

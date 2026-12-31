@@ -797,73 +797,97 @@ const ROWS = [
  {
   "code": "O-PIPE-07.R2",
   "kind": "happy",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy on `leads`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "every row the team lead sees is inside their scope: `test_scalar('team_leads',{team})` returns exactly that set and no row falls outside it"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R2",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R2",
   "kind": "boundary",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy on `leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R2",
+  "skip": "the hook names no boundary value for O-PIPE-07.R2",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R2",
   "kind": "refusal",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy on `leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R2",
+  "skip": "the hook names no refusal path for O-PIPE-07.R2",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R2",
   "kind": "read-back",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy on `leads`",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "every row the team lead sees is inside their scope: `test_scalar('team_leads',{team})` returns exactly that set and no row falls outside it"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R2",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R2",
   "kind": "second-role",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy on `leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R2",
+  "skip": "the hook names no second role for O-PIPE-07.R2",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R2",
   "kind": "idempotence",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy on `leads`",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R2",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R2",
   "setup": null
  },
  {
@@ -1295,217 +1319,281 @@ const ROWS = [
  {
   "code": "O-PIPE-07.R4",
   "kind": "happy",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "each row's contact, result, note, attempts, callback and meetings equal `test_scalar('team_leads',{team})`"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R4",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R4",
   "kind": "boundary",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R4",
+  "skip": "the hook names no boundary value for O-PIPE-07.R4",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R4",
   "kind": "refusal",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R4",
+  "skip": "the hook names no refusal path for O-PIPE-07.R4",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R4",
   "kind": "read-back",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "fn": "test_scalar",
+   "args": [
+    "team_leads"
+   ],
+   "raw": "each row's contact, result, note, attempts, callback and meetings equal `test_scalar('team_leads',{team})`"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R4",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R4",
   "kind": "second-role",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R4",
+  "skip": "the hook names no second role for O-PIPE-07.R4",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R4",
   "kind": "idempotence",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R4",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R4",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R5",
   "kind": "happy",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "the reassignment is written to `leads.owner_id`, inside the team"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R5",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R5",
   "kind": "boundary",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R5",
+  "skip": "the hook names no boundary value for O-PIPE-07.R5",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R5",
   "kind": "refusal",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R5",
+  "skip": "the hook names no refusal path for O-PIPE-07.R5",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R5",
   "kind": "read-back",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "owner_id",
+   "raw": "the reassignment is written to `leads.owner_id`, inside the team"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R5",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R5",
   "kind": "second-role",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R5",
+  "skip": "the hook names no second role for O-PIPE-07.R5",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R5",
   "kind": "idempotence",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-lead-row]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R5",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R5",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R6",
   "kind": "happy",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-future-edit]"
+  ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "future_note",
+   "raw": "a refused change leaves `leads.future_note` as it was, and the refusal carries its code on `[data-testid=toast][data-code]`"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R6",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R6",
   "kind": "boundary",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-future-edit]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R6",
+  "skip": "the hook names no boundary value for O-PIPE-07.R6",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R6",
   "kind": "refusal",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-future-edit]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R6",
+  "skip": "the hook names no refusal path for O-PIPE-07.R6",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R6",
   "kind": "read-back",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-future-edit]"
+  ],
   "call": "policy and function guards",
-  "rb": null,
+  "rb": {
+   "table": "leads",
+   "column": "future_note",
+   "raw": "a refused change leaves `leads.future_note` as it was, and the refusal carries its code on `[data-testid=toast][data-code]`"
+  },
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R6",
+  "skip": null,
   "setup": null
  },
  {
   "code": "O-PIPE-07.R6",
   "kind": "second-role",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-future-edit]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R6",
+  "skip": "the hook names no second role for O-PIPE-07.R6",
   "setup": null
  },
  {
   "code": "O-PIPE-07.R6",
   "kind": "idempotence",
-  "hook": [],
+  "hook": [
+   "[data-testid=mp-future-edit]"
+  ],
   "call": "policy and function guards",
   "rb": null,
   "roles": [
    "T"
   ],
-  "skip": "the hook names no selector for O-PIPE-07.R6",
+  "skip": "the hook does not say what a second identical action should leave behind for O-PIPE-07.R6",
   "setup": null
  }
 ] as any[];

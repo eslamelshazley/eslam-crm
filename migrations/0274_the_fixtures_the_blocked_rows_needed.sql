@@ -1,8 +1,8 @@
 -- ============================================================================
--- 0272_the_fixtures_the_blocked_rows_needed.sql
--- Status: not applied to live by this branch. Highest number in this tree before it is 0269;
---   0270 and 0271 are the deploy agent's and are in flight, so 0272 is the next free number of the
---   two chains, the same rule 0267's header sets out.
+-- 0274_the_fixtures_the_blocked_rows_needed.sql
+-- Status: not applied to live. Written by the runner as 0272; renumbered to 0274 here because
+--   the team-lead policy patch 0272 landed first (one line in can_view_lead, the older claim) and
+--   0273 is the figures file for this build. 0274 is the next free number after both.
 -- What it does: four test-only fixtures, one for each group of rows that could not be written
 --   because the stack had no way to put the world in the state the requirement describes.
 --

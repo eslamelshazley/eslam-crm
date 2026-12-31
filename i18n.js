@@ -1,6 +1,12 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "المتصفح منع نافذة الطباعة": "The browser blocked the print window",
+    "مش عارف أسجل التصدير": "Could not log the export",
+    "مش عارف أطبع": "Could not print",
+    "المعدلات اتحفظت": "The rates were saved",
+    "الوحدة وقعت": "The unit failed",
+    "لازم أعمدة sale_rate_* تتضاف الأول": "The sale_rate_* columns must be added first",
     "ليبل مخفي": "Hidden label",
     "آخر تحديث": "Last update",
     "آخر نتيجة": "Last result",

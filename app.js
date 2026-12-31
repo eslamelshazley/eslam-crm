@@ -5864,36 +5864,80 @@ function campParseLines(text) {
 
 async function campSellersFor(labelId) {
   const people = leadScopePeople().filter((p) => p.active !== false);
-  const { data: rt } = await sb.from('routing')
-    .select('label_id, seller_id, priority, daily_cap, active')
+  /* O-PIPE-05.R2: the mode is the campaign's own setting on its routing rows (0121 adds the
+     column); a database without it reads as round robin, which is what this screen did before
+     the mode existed. The shares are the rows' share_pct. */
+  let rt = [];
+  const wide = await sb.from('routing')
+    .select('label_id, seller_id, priority, daily_cap, active, share_pct, mode')
     .eq('label_id', labelId).eq('active', true).order('priority');
+  if (wide.error) {
+    const narrow = await sb.from('routing')
+      .select('label_id, seller_id, priority, daily_cap, active, share_pct')
+      .eq('label_id', labelId).eq('active', true).order('priority');
+    rt = narrow.data || [];
+  } else rt = wide.data || [];
   const meta = new Map();
-  (rt || []).forEach((r, i) => meta.set(r.seller_id, { i, cap: Number(r.daily_cap) || 0 }));
-  const onlyRouted = (rt || []).length > 0;
-  return people
+  rt.forEach((r, i) => meta.set(r.seller_id, { i, cap: Number(r.daily_cap) || 0, share: Number(r.share_pct) || 0 }));
+  const onlyRouted = rt.length > 0;
+  const mode = (rt[0] && rt[0].mode) || 'round_robin';
+  const sellers = people
     .filter((p) => !onlyRouted || meta.has(p.id))
     .map((p) => {
       const m = meta.get(p.id) || {};
-      return { id: p.id, name: p.full_name || p.username || '', rank: m.i == null ? 999 : m.i, cap: m.cap || 0 };
+      return {
+        id: p.id, name: p.full_name || p.username || '',
+        rank: m.i == null ? 999 : m.i, cap: m.cap || 0, share: m.share || 0,
+      };
     })
     .sort((a, b) => a.rank - b.rank);
+  return { sellers, mode };
 }
 
 async function campAutoRoute(labelId, leadIds) {
-  const sellers = await campSellersFor(labelId);
+  const cfg = await campSellersFor(labelId);
+  const sellers = cfg.sellers || [];
+  const mode = cfg.mode || 'round_robin';
   const queue = (leadIds || []).slice();
   if (!queue.length) return { routed: 0, left: 0, why: 'empty' };
   if (!sellers.length) return { routed: 0, left: queue.length, why: 'nosellers' };
   const { data: owned } = await sb.from('leads').select('owner_id').in('owner_id', sellers.map((s) => s.id));
   const load = new Map();
   (owned || []).forEach((l) => load.set(l.owner_id, (load.get(l.owner_id) || 0) + 1));
+  const roomOf = (s) => Math.max(0, (s.cap || 999999) - (load.get(s.id) || 0));
+  /* O-PIPE-05.R2 / O-PIPE-05.R6: the mode decides who gets the next lead - one fixed seller,
+     the priority order, or the shares the rows carry - and no mode ever hands a lead to a
+     seller already at their cap. What does not fit stays in the queue for the pool. */
+  const plan = [];
+  if (mode === 'fixed') {
+    const s = sellers[0];
+    if (s) plan.push([s, Math.min(queue.length, roomOf(s))]);
+  } else if (mode === 'shares') {
+    const total = sellers.reduce((a, s) => a + (s.share || 0), 0);
+    if (total > 0) {
+      sellers.forEach((s) => {
+        const want = Math.floor((queue.length * (s.share || 0)) / total);
+        plan.push([s, Math.min(want, roomOf(s))]);
+      });
+      /* the remainder goes to the biggest share that still has room */
+      let left = queue.length - plan.reduce((a, x) => a + x[1], 0);
+      sellers.slice().sort((a, b) => (b.share || 0) - (a.share || 0)).forEach((s) => {
+        if (left <= 0) return;
+        const already = plan.filter((x) => x[0] === s).reduce((a, x) => a + x[1], 0);
+        const take = Math.min(left, Math.max(0, roomOf(s) - already));
+        if (take > 0) { plan.push([s, take]); left -= take; }
+      });
+    }
+  } else {
+    sellers.forEach((s) => {
+      const take = Math.min(queue.length, roomOf(s));
+      if (take > 0) plan.push([s, take]);
+    });
+  }
   let routed = 0;
-  for (const s of sellers) {
-    if (!queue.length) break;
-    const cap = s.cap || 999999;
-    const room = Math.max(0, cap - (load.get(s.id) || 0));
-    if (!room) continue;
-    const take = queue.splice(0, room);
+  for (const [s, n] of plan) {
+    if (!queue.length || n <= 0) continue;
+    const take = queue.splice(0, Math.min(n, queue.length));
     const { error } = await sb.rpc('crm_route_leads', { p_leads: take, p_to: s.id });
     if (error) { queue.unshift(...take); break; }
     routed += take.length;
@@ -5934,6 +5978,14 @@ async function drawLeadsAdminCampaign(body) {
   const inScope = allLeads.filter((l) => !l.owner_id || ids.includes(l.owner_id));
   const chosenLabel = campState.label && campIds.includes(campState.label) ? campState.label : '';
   const shown = chosenLabel ? inScope.filter((l) => campOf.get(l.id) === chosenLabel) : inScope;
+  /* O-PIPE-05.R2 / O-PIPE-05.R7: the mode is the campaign's own control, painted for the head
+     of sales and the owner only. A team lead sees no control, and a forced write is the
+     routing trigger's to refuse. */
+  const canCampMode = !!(me && (me.role_code === 'owner' || me.role_code === 'head_of_sales'));
+  let campMode = 'round_robin';
+  if (chosenLabel) {
+    try { const cc = await campSellersFor(chosenLabel); campMode = cc.mode || 'round_robin'; } catch (_) { /* the select still paints */ }
+  }
 
   const stByLead = new Map();
   for (const part of chunkIds(shown.map((l) => l.id), 100)) {
@@ -5973,6 +6025,14 @@ async function drawLeadsAdminCampaign(body) {
         <label for="camp-seller">السيلز</label>
         <select id="camp-seller"><option value="">اختار سيلز…</option>${sellerOpts}</select>
       </div>
+      ${canCampMode && chosenLabel ? `<div>
+        <label for="camp-mode">طريقة التوزيع</label>
+        <select id="camp-mode" data-f="route-mode" data-testid="camp-mode">
+          <option value="round_robin"${campMode === 'round_robin' ? ' selected' : ''}>بالدور حسب الأولوية</option>
+          <option value="fixed"${campMode === 'fixed' ? ' selected' : ''}>سيلز واحد</option>
+          <option value="shares"${campMode === 'shares' ? ' selected' : ''}>بالنسب</option>
+        </select>
+      </div>` : ''}
     </div>
     <div class="actions">
       <button class="primary small" type="button" id="camp-route-sel" data-act="distribute">وزّع المختار</button>
@@ -6028,6 +6088,23 @@ async function drawLeadsAdminCampaign(body) {
 
   const sel0 = $('camp-label');
   if (sel0) sel0.addEventListener('change', (e) => { campState.label = e.target.value; campState.sel = new Set(); renderOwnerBody(); });
+  /* O-PIPE-05.R2: the mode is one setting for the campaign, so it is written to every routing
+     row that campaign owns, and the rows are what campAutoRoute reads it back from */
+  const modeSel = $('camp-mode');
+  if (modeSel) modeSel.addEventListener('change', async (e) => {
+    const lid = $('camp-label') ? $('camp-label').value : '';
+    if (!lid) return;
+    const want = e.target.value;
+    const { error } = await sb.from('routing').update({ mode: want }).eq('label_id', lid);
+    if (error) {
+      e.target.value = campMode;
+      toast(/split|not_yours|policy|permission/i.test(error.message || '')
+        ? 'تغيير طريقة التوزيع للهيد أوف سيلز أو المالك بس' : error.message, true);
+      return;
+    }
+    campMode = want;
+    toast('طريقة التوزيع اتغيرت');
+  });
   const distBtn = $('camp-dist');
   if (distBtn) distBtn.addEventListener('click', () => {
     const lid = $('camp-label').value;
@@ -8878,7 +8955,7 @@ async function drawAttendance(body) {
       ${day ? '<div class="actions"><button class="ghost" id="att-clearday">مسح اليوم</button></div>' : ''}
       <div id="att-out">${attTable}</div>
     </div>
-    <div class="card">
+    <div class="card" data-testid="set-office">
       <h2>مواقع الحضور</h2>
       <p class="muted">أي نقطة مفعّلة هنا الحضور بيتقبل جواها. تقدر تضيف أكتر من نقطة، وكل واحدة ليها نصف قطرها. صاحب الشركة والتيم ليدر يقدروا يضيفوا ويعدّلوا ويحذفوا.</p>
       ${officeState.err ? `<p class="msg err">${esc(/does not exist|Could not find the table/i.test(officeState.err.message || '') ? 'لازم ملف 32_office_points.sql يتشغل مرة واحدة في Supabase.' : officeState.err.message)}</p>` : ''}

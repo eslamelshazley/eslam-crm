@@ -9806,6 +9806,20 @@ async function drawLabels(body, refresh) {
   };
 
   body.innerHTML = `
+    <div class="card" data-testid="lbl-assign">
+      <h2>${T('حط ليبل على ليدز')}</h2>
+      <p class="muted">${T('اختار الليبل، دوّر على الليدز، علّم اللي عايزه، وبعدها ضيف أو شيل. شيبس الليد بتتحدث من الكتابة نفسها.')}</p>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <div><label for="lba-label">${T('الليبل')}</label>
+          <select id="lba-label">${ownerState.labels.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select></div>
+        <div><label for="lba-q">${T('دوّر')}</label>
+          <input id="lba-q" type="text" placeholder="${T('اسم أو 01...')}" autocomplete="off"></div>
+        <button class="ghost small" type="button" id="lba-find">${T('هات الليدز')}</button>
+        <button class="primary small" type="button" data-act="label-apply" data-testid="lbl-assign-apply">${T('ضيف الليبل')}</button>
+        <button class="ghost small" type="button" data-act="label-remove">${T('شيل الليبل')}</button>
+      </div>
+      <ul class="plain" id="lba-hits"></ul>
+    </div>
     <div class="card" id="screen-labels">
       <button class="card-toggle" type="button" id="lbl-toggle">
         <h2>${T('إدارة الليبلز')}</h2><i class="arw2">${open ? '▲' : '▼'}</i>
@@ -9847,6 +9861,57 @@ async function drawLabels(body, refresh) {
     $('lbl-toggle').querySelector('.arw2').textContent = nowOpen ? '▲' : '▼';
     try { localStorage.setItem('crm_lblopen', nowOpen ? '1' : '0'); } catch (e) {}
   });
+
+  /* S-LABEL-02.R1: a label is added to chosen leads and removed from them here. One insert or
+     one delete over the ticked ids, and the row's chips repaint from the write, not from a
+     reload. The two buttons carry the data-act the rule names. */
+  const lbaHits = $('lba-hits');
+  const lbaSel = new Set();
+  const paintHits = (rows) => {
+    if (!lbaHits) return;
+    lbaHits.innerHTML = rows.length
+      ? rows.map((l) => `<li class="item"><label class="chk"><input type="checkbox" data-lba-pick="${esc(l.id)}"${lbaSel.has(l.id) ? ' checked' : ''}> <b>${esc(l.full_name || 'بدون اسم')}</b> · ${esc(l.phone_e164 || '')}</label></li>`).join('')
+      : `<li class="item">${T('مفيش نتايج')}</li>`;
+    lbaHits.querySelectorAll('[data-lba-pick]').forEach((cb) => cb.addEventListener('change', () => {
+      if (cb.checked) lbaSel.add(cb.dataset.lbaPick); else lbaSel.delete(cb.dataset.lbaPick);
+    }));
+  };
+  const findHits = async () => {
+    const qEl = $('lba-q');
+    const term = String((qEl && qEl.value) || '').trim().replace(/[%,()]/g, '');
+    let qq = sb.from('leads').select('id, full_name, phone_e164')
+      .order('entered_at', { ascending: false }).limit(10);
+    if (term) qq = qq.or('full_name.ilike.%' + term + '%,phone_e164.ilike.%' + term + '%');
+    const { data, error } = await qq;
+    if (error) { toast(error.message, true); return; }
+    paintHits(data || []);
+  };
+  const lbaFind = $('lba-find');
+  if (lbaFind) lbaFind.addEventListener('click', findHits);
+  const applyLabel = async (add) => {
+    const labelEl = $('lba-label');
+    const labelId = labelEl ? labelEl.value : '';
+    if (!labelId) { toast(T('اختار الليبل'), true); return; }
+    if (!lbaSel.size) { toast(T('علّم ليد واحد على الأقل'), true); return; }
+    const ids = Array.from(lbaSel);
+    if (add) {
+      const { error } = await sb.from('lead_labels')
+        .insert(ids.map((id) => ({ lead_id: id, label_id: labelId, added_by: me.id })));
+      if (error && !/duplicate/i.test(error.message || '')) { toast(error.message, true); return; }
+    } else {
+      const { error } = await sb.from('lead_labels').delete().eq('label_id', labelId).in('lead_id', ids);
+      if (error) { toast(error.message, true); return; }
+    }
+    try { await paintRowLblsMany(ids); } catch (_) { /* the chips repaint on the next paint */ }
+    toast(add ? T('الليبل اتضاف') : T('الليبل اتشال'));
+    lbaSel.clear();
+    findHits();
+  };
+  const applyBtn = body.querySelector('[data-act="label-apply"]');
+  if (applyBtn) applyBtn.addEventListener('click', () => applyLabel(true));
+  const removeBtn = body.querySelector('[data-act="label-remove"]');
+  if (removeBtn) removeBtn.addEventListener('click', () => applyLabel(false));
+  if (lbaHits) findHits();
 
   const list = $('lbl-list');
   const repaint = () => { list.innerHTML = ownerState.labels.map(rowHtml).join('') || `<li class="item">${T('مفيش ليبلز')}</li>`; };

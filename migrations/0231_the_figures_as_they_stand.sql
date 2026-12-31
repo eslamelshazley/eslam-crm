@@ -1,10 +1,32 @@
 -- ============================================================================
--- 0226_the_figures_as_they_stand.sql
+-- 0231_the_figures_as_they_stand.sql
 --
--- Status: applied on live, 2026-12-31 11:29 EET. The SQL below this header is
---   what ran; the header is the record of it.
+-- Status: applied on live as 0226 on 2026-12-31 11:29 EET (md5 of the applied bytes
+--   297e92947f6bcf6c421454e3f316f8e9). Renumbered to 0231 on the same day, and the SQL
+--   below this header is unchanged from what ran; only this head and the ledger step at
+--   the end are new.
 --
--- What it does
+-- Why the renumber
+--   Two files were numbered 0226: this one and 0226_meeting_soon_and_reminder_due_have_a_writer.sql.
+--   tools/apply-migration.sh gates on the number alone, so with this file's md5 in the
+--   ledger under 0226 the meeting_soon file would have been REFUSED - two files claiming
+--   one applied number. 0226 belongs to the meeting_soon file now.
+--
+--   Renumbering is not enough on its own: the ledger would still hold 0226 for these bytes
+--   and go on blocking it. So the last block below frees the number, and only if the row it
+--   finds is this file's applied bytes - it deletes the 0226 row whose md5 is the one above
+--   and whose filename is the old name, then says how many rows it freed. The applier then
+--   records 0231 with these bytes after the file runs, so the ledger ends with one row per
+--   number and none of them stale.
+--
+--   Applying this file again is a no-op in the data: every write below is an upsert on the
+--   primary key. It writes the numbers as they stood at 11:20 on 31 December 2026, which is
+--   what the owner was shown; 0232 carries the three that have moved since.
+--
+--   Order matters: apply this before 0232. Its upserts put the 11:20 numbers back, so running
+--   it after 0232 would undo 0232's three corrections and leave the page stale again.
+--
+-- What it does (as it did when it ran)
 --   1. Seeds public.traceability_figures.requirements_covered (106). 0198 seeded
 --      seven keys and never this one, so a chain rebuilt from these files has no
 --      row for it and public.traceability_links_public returns seven of its eight
@@ -128,3 +150,29 @@ on conflict (key) do update
 --      where key in ('cases_executed', 'cases_passed', 'cases_failed');
 --   The other numbers have no earlier state worth restoring.
 -- ============================================================================
+
+-- ============================================================================
+-- Free 0226 for the meeting_soon file, and only if this file is what holds it.
+-- ============================================================================
+do $ledger$
+declare
+  v_freed int := 0;
+begin
+  if to_regclass('public.migration_ledger') is null then
+    raise notice 'no migration_ledger table here; nothing to free';
+    return;
+  end if;
+
+  delete from public.migration_ledger
+   where number = '0226'
+     and md5 = '297e92947f6bcf6c421454e3f316f8e9'
+     and filename = '0226_the_figures_as_they_stand.sql';
+  get diagnostics v_freed = row_count;
+
+  if v_freed = 1 then
+    raise notice 'ledger: freed number 0226 (it held this file''s applied bytes); 0226_meeting_soon_and_reminder_due_have_a_writer.sql can be applied now';
+  elsif v_freed = 0 then
+    raise notice 'ledger: nothing freed - 0226 does not hold this file''s md5 297e92947f6bcf6c421454e3f316f8e9. Check who holds it before applying the meeting_soon file';
+  end if;
+end
+$ledger$;

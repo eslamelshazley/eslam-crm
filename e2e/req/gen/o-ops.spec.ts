@@ -490,66 +490,66 @@ const ROWS = [
   "code": "O-OPS-04.R2",
   "kind": "happy",
   "hook": [
-   "[data-testid=data-export]"
+   "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-export]",
+  "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null
  },
  {
   "code": "O-OPS-04.R2",
   "kind": "boundary",
   "hook": [
-   "[data-testid=data-export]"
+   "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-export]",
+  "skip": "the hook names no boundary value for O-OPS-04.R2",
   "setup": null
  },
  {
   "code": "O-OPS-04.R2",
   "kind": "refusal",
   "hook": [
-   "[data-testid=data-export]"
+   "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-export]",
+  "skip": "the hook names no refusal path for O-OPS-04.R2",
   "setup": null
  },
  {
   "code": "O-OPS-04.R2",
   "kind": "read-back",
   "hook": [
-   "[data-testid=data-export]"
+   "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-export]",
+  "skip": "the read back is prose, not a machine-checkable read: the file holds only the rows the role may see; the export log records the scope",
   "setup": null
  },
  {
   "code": "O-OPS-04.R2",
   "kind": "second-role",
   "hook": [
-   "[data-testid=data-export]"
+   "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-export]",
+  "skip": "the hook names no second role for O-OPS-04.R2",
   "setup": null
  },
  {
   "code": "O-OPS-04.R2",
   "kind": "idempotence",
   "hook": [
-   "[data-testid=data-export]"
+   "[data-testid=export]"
   ],
   "call": "`exportCsv()`",
   "rb": null,
-  "skip": "hook not in the build: [data-testid=data-export]",
+  "skip": "the hook does not say what a second identical action should leave behind for O-OPS-04.R2",
   "setup": null
  },
  {

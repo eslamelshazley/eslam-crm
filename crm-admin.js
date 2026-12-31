@@ -1036,13 +1036,9 @@
      fixes, so the calculator is a sub-tab of the numbers screen rather than a
      place of its own. The arithmetic stays the tools tab's: this screen only
      hosts it, so there is one calculator and not a second set of figures. */
-  function kpiSubTabs(sub) {
-    if (S.role !== 'head_of_sales') return '';
-    return '<div class="sub-tabs" data-t="kpi-sub">' +
-      [['numbers', 'الأرقام'], ['calc', 'حاسبة']].map(function (x) {
-        return '<button type="button" class="sub-tab' + (sub === x[0] ? ' on' : '') + '" data-kpi-sub="' + x[0] + '" data-testid="admin-kpi-sub-' + x[0] + '">' + T(x[1]) + '</button>';
-      }).join('') + '</div>';
-  }
+  /* M-CALC-01: حاسبة moved into أدوات -> ROI, so the KPI screen has one view and no
+     sub-tab strip at all. */
+  function kpiSubTabs(sub) { return ''; }
 
   function wireKpiSubTabs(host) {
     host.querySelectorAll('[data-kpi-sub]').forEach(function (btn) {
@@ -1077,7 +1073,6 @@
 
   async function drawKpi(host) {
     var b = rangeBounds(S.range.key, S.range.from, S.range.to);
-    if (S.role === 'head_of_sales' && S.kpiSub === 'calc') { paintCalc(host); return; }
     host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
     var F = await figure('kpi', b);
     var t = F.total, rows = F.rows || [];
@@ -1879,6 +1874,9 @@
       });
     } catch (e) { window.__crmAdminRegErr = String(e && e.message || e); }
   }
+
+  /* M-CALC-01: the ROI screen in أدوات renders this now. */
+  window.CRM_ADMIN_CALC = paintCalc;
 
   window.CRM_ADMIN = {
     version: '20261230-01',

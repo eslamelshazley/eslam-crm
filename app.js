@@ -7879,6 +7879,14 @@ function drawRoi(body) {
     roiState.rows[i].rate = Number(inp.value) || 0;
     roiSave(); recalc();
   }));
+
+  /* M-CALC-01: the KPI calculator lives here now, next to the ROI screen it belongs with. */
+  if (window.CRM_ADMIN_CALC && !body.querySelector('[data-merged=calc]')) {
+    const cbox = document.createElement('div');
+    cbox.setAttribute('data-merged', 'calc');
+    body.appendChild(cbox);
+    try { window.CRM_ADMIN_CALC(cbox); } catch (e) {}
+  }
 }
 
 /* LLD-787: the list under the map selects an area or a project and moves the map to it,

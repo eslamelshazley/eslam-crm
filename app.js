@@ -4840,7 +4840,7 @@ function buildCsv(rows) {
 
 /* O-AUDIT-03.R1: one audit row per export and per print, naming the scope, the filters and
    the row count. Both paths go through it, so the two cannot disagree about the scope. */
-async function logExport(rows, via) {
+async function logExport(rows, via, file) {
   const au = await sb.rpc('crm_audit_write', {
     p_kind: 'export',
     p_target_table: 'leads',
@@ -4852,6 +4852,9 @@ async function logExport(rows, via) {
       rows: rows.length,
       scope: (me && me.role_code) || '',
       via: via || 'export',
+      /* D-LOG-04: the file name is known here, so it is stored - the log's file column
+         was blank because this writer never carried it. */
+      file: file || '',
       filters: { seller: dataState.seller, status: dataState.status, project: dataState.project, budget: dataState.budget, pay: dataState.pay, dnd: dataState.dnd, touched: dataState.touched, q: dataState.q, from: dataState.from, to: dataState.to, lbls: dataState.lbls || [], team: dataState.teamIds || null },
     },
   });
@@ -4924,14 +4927,14 @@ async function exportCsv(btn) {
     } catch (_) { /* the column stands if the attempts cannot be read */ }
     /* O-AUDIT-03.R1: one audit row per export, written before the file, naming the scope,
        the filters and the row count. */
+    const csv = buildCsv(rows);
+    const name = 'crm-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
     try {
-      await logExport(rows, 'export');
+      await logExport(rows, 'export', name);
     } catch (e) {
       toast((e && e.message) || 'مش عارف أسجل التصدير', true);
       return;
     }
-    const csv = buildCsv(rows);
-    const name = 'crm-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
     if (typeof window.__csvHook === 'function') {
       window.__csvHook(csv, name);
     } else {

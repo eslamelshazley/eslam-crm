@@ -9135,12 +9135,18 @@ async function drawOverview(body) {
     .is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %')
     .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso);
   const pool = poolQ;
-  const [attempts, qualified, meetings, recentOld] = await Promise.all([
+  const [attempts, qualRows, meetings, recentOld] = await Promise.all([
     sb.from('attempts').select('id', { count: 'exact', head: true }).is('voided_at', null).gte('attempted_at', week),
-    sb.from('lead_state').select('lead_id', { count: 'exact', head: true }).eq('status_code', 'qualified'),
+    /* the qualified tile counts the leads a seller actually qualified in the week:
+       a distinct lead whose attempt result is one of the three qualified results.
+       It used to count leads whose current status is 'qualified', a status no flow
+       ever sets, so the tile was a permanent 0 while the KPI screen said 32. */
+    sb.from('attempts').select('lead_id').is('voided_at', null).gte('attempted_at', week)
+      .in('outcome', ['interested', 'meeting_set', 'future_potential']).limit(20000),
     sb.from('meetings').select('id', { count: 'exact', head: true }).gte('scheduled_at', week),
     sb.from('leads').select('id, full_name, phone_e164, project, entered_at').is('owner_id', null).order('entered_at', { ascending: false }).limit(5),
   ]);
+  const qualified = { count: new Set((qualRows.data || []).map((r) => r.lead_id)).size };
   let recent = await sb.from('leads').select('id, full_name, phone_e164, project, entered_at')
     .is('owner_id', null).not('full_name', 'ilike', 'QA %')
     .or('pool_clock_at.is.null,pool_clock_at.lt.' + nowIso)
@@ -9151,7 +9157,7 @@ async function drawOverview(body) {
     <div class="kpi">
       <div><b data-testid="pool-count">${pool.count ?? 0}</b><span>ليد في البول</span></div>
       <div><b>${attempts.count ?? 0}</b><span>محاولة آخر 7 أيام</span></div>
-      <div><b>${qualified.count ?? 0}</b><span>متأهل</span></div>
+      <div><b>${qualified.count ?? 0}</b><span>متأهل (آخر 7 أيام)</span></div>
       <div><b>${meetings.count ?? 0}</b><span>ميتنج آخر 7 أيام</span></div>
     </div>
     <div class="card" data-t="newest-leads" style="margin-top:14px">

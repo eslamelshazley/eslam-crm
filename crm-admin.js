@@ -439,9 +439,16 @@
     var teamFilter = isCompany() ? null : (S.teamIds || []);
     function leadQ(q) { return teamFilter ? q.in('owner_id', teamFilter) : q; }
 
-    /* O-OVER-01.R1: the pool figure here is the one the KPI screen shows, so the
-       two screens cannot disagree: an unassigned lead, not the pool_flag copy. */
-    var poolCount = await countOf('leads', function (q) { return leadQ(q).is('owner_id', null); });
+    /* D-POOL-01: "the pool" means one thing on every screen - the leads a seller can
+       actually pull: unowned, not DND, not a QA test lead, and not inside a cooling
+       window, which is the same rule pull_batch applies. The landing screen showed 73
+       and this screen showed 89 for the same word; 89 is "unassigned", and it belongs
+       on the distribution screen, which already shows it. */
+    var poolNow = new Date().toISOString();
+    var poolCount = await countOf('leads', function (q) {
+      q = leadQ(q).is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %');
+      return q.or('pool_clock_at.is.null,pool_clock_at.lt.' + poolNow);
+    });
     var callsWeek = await countOf('attempts', function (q) {
       q = q.gte('attempted_at', b.from).lt('attempted_at', b.to).is('voided_at', null);
       return teamFilter ? q.in('seller_id', teamFilter) : q;
@@ -797,7 +804,13 @@
       };
     })).sort(function (x, y) { return y.leads - x.leads; });
     var poolCount = 0;
-    try { poolCount = (await countOf('leads', function (q) { return q.is('owner_id', null); })) || 0; } catch (e) {}
+    var poolNow2 = new Date().toISOString();
+    try {
+      poolCount = (await countOf('leads', function (q) {
+        q = q.is('owner_id', null).eq('is_dnc', false).not('full_name', 'ilike', 'QA %');
+        return q.or('pool_clock_at.is.null,pool_clock_at.lt.' + poolNow2);
+      })) || 0;
+    } catch (e) {}
 
     var allLeads = {}, allAns = {}, allQual = {}, allFu = {};
     Object.keys(pulledBySeller).forEach(function (sid) {

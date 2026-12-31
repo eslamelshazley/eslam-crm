@@ -45,7 +45,7 @@
   var PAGE = 1000;
   var DAY = 86400000;
   var ROW_CAP = 20000;          /* per read; a read that hits it says so */
-  var INTERESTED = ['interested', 'meeting_set', 'has_resale'];
+  var INTERESTED = ['interested', 'meeting_set', 'future_potential'];
   /* The campaign report's set, and only its set: crm_campaign_report (0119:2487)
      counts `outcome in ('interested','meeting_set','future_potential')`. A resale
      is a different outcome from a future-potential lead, so the two sets are not

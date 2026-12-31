@@ -28,11 +28,13 @@ promise; it does not pretend the purchase happened.
 | --- | --- | --- | --- | --- |
 | The plan's daily database backup | daily, by the platform | 7 days on Pro | Supabase dashboard | none — it is the plan's |
 | The scheduled dump | weekly | 4 weeks | the app's own export: أدوات ← النسخ الاحتياطي, which writes one JSON file with every table, its row count and a checksum, and records the run in `backup_jobs` | `crm-export.js`, `O-OPS-01.R3` |
-| The two photo buckets (`resale`, `cil`) | the same run as the dump | the same | the same export, which now carries the bucket objects beside the tables | `crm-export.js`, `O-OPS-01.R4` |
+| The two photo buckets (`resale`, `cil`) | the same run as the dump | the same | `tools/export-buckets.mjs`, which writes every object to disk at its own path beside a manifest with each object's SHA-256 | `tools/export-buckets.mjs`, `O-OPS-01.R4` |
 | Sign-in accounts (`auth.users`) | not exported | — | not available through the API; the platform's own backup carries them | named on the export screen |
 
-A dump is one file. The bucket export is inside the same file, so one download is one
-restorable point in time for the rows and the photos together (`O-OPS-01.R4`).
+A dump is one file and the bucket export is one directory with one manifest, made in the same
+sitting, so the two together are one restorable point in time for the rows and the photos
+(`O-OPS-01.R4`). The photos are not inside the JSON: a unit photo is a few megabytes and base64
+doubles it, so they are written as files by the script and named by the manifest.
 
 ## 3. Who restores, and how long it takes
 
@@ -46,8 +48,10 @@ restorable point in time for the rows and the photos together (`O-OPS-01.R4`).
 
 1. Create the restore project and put the dump's tables back, in the order the migrations
    ran: the schema first (`migrations/0081_live_baseline.sql` upward), then the data.
-2. Restore the two buckets from the same file: `resale` and `cil`, with their object paths
-   unchanged, because every photo path stored on a row is the object's path.
+2. Restore the two buckets from the export directory: `resale` and `cil`, with their object
+   paths unchanged, because every photo path stored on a row is the object's path.
+   `tools/restore-buckets.mjs` does it and verifies each object's SHA-256 against the manifest
+   after the upload, so "the photos came back" is a count and not an impression.
 3. Re-apply the policies, the roles and the permissions, then read the relationships back:
    a lead to its owner, a sale to its lead, a unit to its photos.
 4. Reset by hand any custom role password the backup does not carry.

@@ -7351,7 +7351,10 @@ const BACKUP_TABLES = ['profiles','settings','office_points','attendance','profi
   'freelancers','freelancer_payouts','sales','sale_split_history'];
 
 function backupCoverNote() {
-  return 'مش داخل التصدير: auth.users (مش متاح من الـ API) وملفات التخزين (الباكِتس مش صفوف).';
+  /* LLD-1307 / O-OPS-01.R4: the two photo buckets are exported by tools/export-buckets.mjs
+     in the same weekly run as this dump, because their bytes cannot ride in this JSON.
+     The note says so instead of claiming the photos are nowhere. */
+  return 'مش داخل التصدير: auth.users (مش متاح من الـ API). صور الوحدات و CIL بتتصدّر بأمر tools/export-buckets.mjs في نفس وقت النسخة.';
 }
 
 async function drawBackup(holder) {

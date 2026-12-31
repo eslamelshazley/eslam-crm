@@ -3297,46 +3297,37 @@ async function saveLead(i, btn) {
 async function markNoAnswer(i, cb) {
   const lead = sellerState.leads[i];
   if (!lead) return;
-  /* 0614: الترتيب مهم — بنسجّل المحاولة الأول وبعدين بنرجّع الليد البول.
-     لو عكسنا، الإرجاع بيشيل الليد من نطاق البياع (RLS) فالمحاولة تترفض 403
-     وتضيع، والتراجع مايظهرش. */
   const box = cb || null;
   if (box) box.disabled = true;
   const prevState = { code: (lead.state || {}).status_code || 'new', callback_at: (lead.state || {}).callback_at || null };
 
-  const { data: madeAttempt, error: e2 } = await sb.from('attempts').insert({
-    lead_id: lead.id,
-    seller_id: me.id,
-    batch_id: sellerState.batch ? sellerState.batch.id : null,
-    channel: 'call',
-    outcome: 'no_answer',
-    note: null,
-  }).select('id').single();
-  if (e2) {
-    toast('اتسجل إنه مردش، بس المحاولة مااتسجلتش في تاريخ المكالمات. جرّب تاني.', true);
-    if (box) box.disabled = false;
+  /* LLD-747 / LLD-908: one call writes the attempt, releases the lead and sets its cooling,
+     and the app writes none of the three itself any more. A refusal is the server's answer,
+     so the tick goes back and the dictionary says why: err.second_no_answer when the lead
+     already carries a no-answer in this batch (S-PIPE-06.R2), err.attempt_cap at the rolling
+     cap (S-PIPE-18.R3). Nothing is swallowed and no second write is attempted. */
+  let made = null;
+  try {
+    const { data, error } = await sb.rpc('crm_mark_no_answer', {
+      p_lead_id: lead.id,
+      p_batch_id: sellerState.batch ? sellerState.batch.id : null,
+    });
+    if (error) {
+      if (box) { box.checked = false; box.disabled = false; }
+      toast(error.message || 'مش عارف أسجل مردش', true);
+      return;
+    }
+    made = data || null;
+  } catch (e) {
+    if (box) { box.checked = false; box.disabled = false; }
+    toast((e && e.message) || 'مش عارف أسجل مردش', true);
     return;
   }
-
-  let released = false;
-  /* a failed call is not the same as a refusal: the first leaves the lead held with nobody
-     told, the second is the server's answer. Both are tracked, neither loses the attempt. */
-  let routingFailed = false;
-  try {
-    const { data: rr, error: rerr } = await sb.rpc('crm_lead_result_routing', { p_lead_id: lead.id, p_new_status: 'no_answer' });
-    if (rerr) routingFailed = true;
-    else released = rr === true;
-  } catch (_) { routingFailed = true; }
-
-  if (!released) {
-    const { error: e1 } = await sb.from('lead_state').update({
-      status_code: 'no_answer', updated_by: me.id,
-    }).eq('lead_id', lead.id);
-    if (e1) { toast(e1.message, true); if (box) box.disabled = false; return; }
+  if (!made || made.ok !== true) {
+    if (box) { box.checked = false; box.disabled = false; }
+    toast('مش عارف أسجل مردش', true);
+    return;
   }
-  /* the attempt stands and is not lost; what did not happen is the release, and the lead is
-     still held by someone who did not reach the client, so the person is told plainly */
-  if (routingFailed) toast('المحاولة اتسجلت، بس الليد مرجعش للبول. رجّعه بنفسك أو كلّم التيم ليدر.', true);
 
   lead.attempt_count = (lead.attempt_count || 0) + 1;
   lead.state = { ...(lead.state || {}), status_code: 'no_answer' };
@@ -3344,7 +3335,7 @@ async function markNoAnswer(i, cb) {
   paintNoAnswerRow(i);
   /* 0603: لمسة واحدة على «مردش» بقت ليها تراجع */
   const prev = prevState;
-  const attemptId = madeAttempt && madeAttempt.id;
+  const attemptId = made.attempt_id;
   toastUndo('اتسجل: مردش', 'تراجع', async () => {
     try {
       /* 0606: الرجوع بقى معاملة واحدة على السيرفر — بتلغي المحاولة وترجّع
@@ -11614,25 +11605,69 @@ const NOTIF_CAT = [
 const NOTIF_ROLE_LABEL = { seller: 'سيلز', team_lead: 'تيم ليدر', head_of_sales: 'هيد أوف سيلز', owner: 'المالك' };
 const NOTIF_PRIO_LABEL = { high: 'عالية', normal: 'متوسطة', low: 'منخفضة' };
 function notifWhoText(ev) {
-  return notifRolesFor(ev).map((r) => NOTIF_ROLE_LABEL[r] || r).join(' · ');
+  /* LLD-953: the recipient tag comes from the event's own row when the catalogue has one, so
+     it says who the table gives the event to and not who the app's constant used to say. */
+  const row = (notifState.events || []).find((x) => x.event === ev);
+  const roles = (row && Array.isArray(row.audiences) && row.audiences.length) ? row.audiences : notifRolesFor(ev);
+  return roles.map((r) => NOTIF_ROLE_LABEL[r] || r).join(' · ');
 }
-const notifState = { items: [], push: {}, defaults: null, loaded: false, pop: null };
+const notifState = { items: [], push: {}, defaults: null, events: null, loaded: false, pop: null };
+
+/* LLD-950: each role's switch list is a filter over notification_events, and the owner's list
+   is the manager set plus the owner events, so the owner never sees fewer events than the head
+   of sales (S-NOTIF-03.R1). The table is the catalogue. The constant above stays as the
+   fallback for a database where the catalogue has no rows yet (migration 0217 not applied),
+   and for the one-line explanation under each title, which the table has no column for. */
+async function loadNotifEvents() {
+  try {
+    const { data, error } = await sb.from('notification_events')
+      .select('event, title_ar, audiences, priority, needs_action, active')
+      .eq('active', true);
+    notifState.events = (!error && Array.isArray(data) && data.length) ? data : null;
+  } catch (_) { notifState.events = null; }
+}
+
+function notifEventCodes() {
+  const evs = notifState.events;
+  return (evs && evs.length) ? evs.map((r) => r.event) : NOTIF_CAT.map((e) => e.ev);
+}
+
+function notifSees(audiences, role) {
+  const a = Array.isArray(audiences) ? audiences : [];
+  if (role === 'owner') return a.indexOf('owner') >= 0 || a.indexOf('head_of_sales') >= 0;
+  return a.indexOf(role) >= 0;
+}
 
 function notifRole() { return (me && me.role_code) || 'seller'; }
-function notifCat() { const r = notifRole(); return NOTIF_CAT.filter((e) => notifRolesFor(e.ev).indexOf(r) >= 0); }
+function notifCat() {
+  const role = notifRole();
+  const evs = notifState.events;
+  if (!evs || !evs.length) return NOTIF_CAT.filter((e) => notifRolesFor(e.ev).indexOf(role) >= 0);
+  const known = new Map(NOTIF_CAT.map((e) => [e.ev, e]));
+  return evs.filter((r) => notifSees(r.audiences, role)).map((r) => {
+    const k = known.get(r.event) || {};
+    return {
+      ev: r.event,
+      title: r.title_ar || k.title || r.event,
+      sub: k.sub || '',
+      prio: r.priority || 'normal',
+      action: !!r.needs_action,
+    };
+  });
+}
 function notifDefaults(role) {
   const on = (role === 'owner' || role === 'head_of_sales')
     ? ['request_waiting', 'broadcast', 'batch_open']
     : ['lead_new', 'meeting_soon', 'request_waiting', 'broadcast'];
   const o = {};
-  NOTIF_CAT.forEach((e) => { o[e.ev] = on.indexOf(e.ev) >= 0; });
+  notifEventCodes().forEach((ev) => { o[ev] = on.indexOf(ev) >= 0; });
   /* 0647: المالك بيحدد الافتراضي لكل دور، وبيتحفظ في settings.notif_defaults.
      لو العمود لسه مش موجود (أو القراية فشلت) بنرجع للجدول اللي في الكود. */
   const st = notifState.defaults;
   if (st && typeof st === 'object') {
-    NOTIF_CAT.forEach((e) => {
-      const row = st[e.ev];
-      if (row && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, role)) o[e.ev] = !!row[role];
+    notifEventCodes().forEach((ev) => {
+      const row = st[ev];
+      if (row && typeof row === 'object' && Object.prototype.hasOwnProperty.call(row, role)) o[ev] = !!row[role];
     });
   }
   return o;
@@ -11921,6 +11956,7 @@ async function drawNotifSettings(which, bodyEl) {
   if (!body) return;
   await loadNotifSettings();
   const isOwner = me && me.role_code === 'owner';
+  await loadNotifEvents();
   if (isOwner) await loadNotifDefaults();
   const defs = isOwner ? notifDefaults('__none__') : null;
   const ROLES = [['seller', 'سيلز'], ['team_lead', 'تيم ليدر'], ['head_of_sales', 'هيد'], ['owner', 'المالك']];

@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-31T11:43:48.171Z",
+  "generated_at": "2026-12-31T11:44:32.554Z",
   "note": "harness = a case registered in harness-cases.json that names no requirement because none states what it asserts; covered = at least one case names the requirement and can run; partial = cases name it but every one is skipped at collection, with the reason recorded; none = no case names it. not-testable = deliberately outside this suite, reason in not-testable.json; no-hook = hooks.json has no row, so nothing can be generated. Read from the case files, not from FEATURES.md.",
   "generator": "scripts/coverage.mjs",
   "counts": {
     "reqs_total": 351,
     "reqs_in_json": 351,
-    "covered": 241,
-    "partial": 110,
+    "covered": 249,
+    "partial": 102,
     "none": 0,
     "not_testable": 8,
-    "blocked": 102,
+    "blocked": 94,
     "no_hook": 0,
     "reqs_only_in_suite": 0,
     "suite_only_ids": [],
     "retired_ids_still_named": [],
     "reqs_only_in_json": 0,
-    "cases_total": 2416,
-    "cases_mapped": 2411,
-    "cases_runnable": 438,
+    "cases_total": 2430,
+    "cases_mapped": 2425,
+    "cases_runnable": 452,
     "cases_skipped_at_collection": 1973,
     "orphan_cases": 0,
     "harness_cases": 5,
@@ -28,7 +28,7 @@
     "blocked_by_reason": [
       {
         "reason": "hook not in the build",
-        "requirements": 58
+        "requirements": 51
       },
       {
         "reason": "the read back is prose, not a machine-checkable read",
@@ -36,7 +36,7 @@
       },
       {
         "reason": "named query not in the hook layer",
-        "requirements": 4
+        "requirements": 3
       },
       {
         "reason": "unrendered",
@@ -10760,6 +10760,13 @@
           "source": "generated"
         },
         {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-CAL-03.R1-a · a press on an event opens its lead and marks the tab that owns it",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
           "file": "req/p8-calendar-notifs.spec.ts",
           "name": "S-CAL-03.R1-a · a calendar event opens the lead behind it and marks its own tab",
           "kind": null,
@@ -10944,6 +10951,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-CAL-06.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-CAL-06.R1-a · an event with saved details carries them, an empty one carries nothing",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -10999,6 +11013,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R1",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-01.R1-a · the list is newest first and the badge equals the unread count",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         },
         {
           "file": "req/p8-calendar-notifs.spec.ts",
@@ -11061,6 +11082,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-01.R2",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-01.R2-a · a request notification opens the requests screen",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -11133,9 +11161,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -11178,6 +11206,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=notif-switch]",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-03.R1-a · a seller sees the eight seller events, once each",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -11188,9 +11223,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -11233,6 +11268,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=notif-switch]",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-03.R2-a · a switch saves at once and is still set after the screen is redrawn",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -11243,9 +11285,9 @@
       "area": "S-NOTIF",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "named query not in the hook layer",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-notif.spec.ts",
@@ -11288,6 +11330,13 @@
           "kind": "idempotence",
           "skip": "the hook does not say what a second identical action should leave behind for S-NOTIF-03.R3",
           "source": "generated"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-03.R3-a · every event names who receives it, its priority and whether it needs work",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -11512,6 +11561,20 @@
         {
           "file": "req/h3-calendar-and-notifications.spec.ts",
           "name": "S-NOTIF-04.R2-a · a browser that has blocked notifications says so instead of failing silently",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-04.R2-b · a browser without push support says so",
+          "kind": null,
+          "skip": null,
+          "source": "written"
+        },
+        {
+          "file": "req/h3-calendar-and-notifications.spec.ts",
+          "name": "S-NOTIF-04.R2-c · a server with no push key says the phone side is not set up yet",
           "kind": null,
           "skip": null,
           "source": "written"
@@ -12537,9 +12600,9 @@
       "area": "S-REQ",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-req.spec.ts",
@@ -12582,6 +12645,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=req-approve]",
           "source": "generated"
+        },
+        {
+          "file": "req/h4-resale-and-team.spec.ts",
+          "name": "S-REQ-02.R2-a · a second decision is refused and the first one stands",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13026,9 +13096,9 @@
       "area": "S-TOOLS",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-tools.spec.ts",
@@ -13071,6 +13141,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=roi-calc]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-TOOLS-01.R1-a · three years, ten percent and ten million give the formula\\'s own answer",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13081,9 +13158,9 @@
       "area": "S-TOOLS",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-tools.spec.ts",
@@ -13126,6 +13203,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=roi-year-rate]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-TOOLS-01.R3-a · a single year\\'s rate can be changed and the totals follow it",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13198,9 +13282,9 @@
       "area": "S-KNOW",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-know.spec.ts",
@@ -13243,6 +13327,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=kmap-pin]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-KNOW-01.R1-a · the map pins and the list under it count the same areas and projects",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -13308,9 +13399,9 @@
       "area": "S-KNOW",
       "inJson": true,
       "inSuite": true,
-      "status": "partial",
-      "state": "blocked",
-      "reason": "hook not in the build",
+      "status": "covered",
+      "state": "covered",
+      "reason": null,
       "cases": [
         {
           "file": "req/gen/s-know.spec.ts",
@@ -13353,6 +13444,13 @@
           "kind": "idempotence",
           "skip": "hook not in the build: [data-testid=kn-node]",
           "source": "generated"
+        },
+        {
+          "file": "req/h5-labels-knowledge-tools.spec.ts",
+          "name": "S-KNOW-02.R1-a · every node opens a list or an honest empty state, never an error card",
+          "kind": null,
+          "skip": null,
+          "source": "written"
         }
       ]
     },
@@ -34476,9 +34574,69 @@
       "skip": null
     },
     {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-03.R1-a · a seller sees the eight seller events, once each",
+      "requirement": "S-NOTIF-03.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-03.R2-a · a switch saves at once and is still set after the screen is redrawn",
+      "requirement": "S-NOTIF-03.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-03.R3-a · every event names who receives it, its priority and whether it needs work",
+      "requirement": "S-NOTIF-03.R3",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-01.R1-a · the list is newest first and the badge equals the unread count",
+      "requirement": "S-NOTIF-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-01.R2-a · a request notification opens the requests screen",
+      "requirement": "S-NOTIF-01.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-04.R2-b · a browser without push support says so",
+      "requirement": "S-NOTIF-04.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-NOTIF-04.R2-c · a server with no push key says the phone side is not set up yet",
+      "requirement": "S-NOTIF-04.R2",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-CAL-03.R1-a · a press on an event opens its lead and marks the tab that owns it",
+      "requirement": "S-CAL-03.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h3-calendar-and-notifications.spec.ts",
+      "name": "S-CAL-06.R1-a · an event with saved details carries them, an empty one carries nothing",
+      "requirement": "S-CAL-06.R1",
+      "skip": null
+    },
+    {
       "file": "req/h4-resale-and-team.spec.ts",
       "name": "S-REQ-01.R1-a · the three lists each carry their own count and their own rows",
       "requirement": "S-REQ-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h4-resale-and-team.spec.ts",
+      "name": "S-REQ-02.R2-a · a second decision is refused and the first one stands",
+      "requirement": "S-REQ-02.R2",
       "skip": null
     },
     {
@@ -34491,6 +34649,30 @@
       "file": "req/h5-labels-knowledge-tools.spec.ts",
       "name": "S-TOOLS-01.R4-a · the sheet comes back as it was left, per user, on the device",
       "requirement": "S-TOOLS-01.R4",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-TOOLS-01.R1-a · three years, ten percent and ten million give the formula\\'s own answer",
+      "requirement": "S-TOOLS-01.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-TOOLS-01.R3-a · a single year\\'s rate can be changed and the totals follow it",
+      "requirement": "S-TOOLS-01.R3",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-KNOW-02.R1-a · every node opens a list or an honest empty state, never an error card",
+      "requirement": "S-KNOW-02.R1",
+      "skip": null
+    },
+    {
+      "file": "req/h5-labels-knowledge-tools.spec.ts",
+      "name": "S-KNOW-01.R1-a · the map pins and the list under it count the same areas and projects",
+      "requirement": "S-KNOW-01.R1",
       "skip": null
     },
     {

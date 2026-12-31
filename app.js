@@ -7508,7 +7508,8 @@ async function drawBackup(holder) {
           ${perTable.length ? `<ul class="plain">${perTable.map((r) => `<li class="item">${esc(r.table)} — ${r.rows} صف${r.known ? '' : ' (مش معروف)'}</li>`).join('')}</ul>` : ''}
           ${problems.length ? `<ul class="plain">${problems.slice(0, 12).map((p) => `<li class="item muted">${esc(p)}</li>`).join('')}</ul>` : ''}
           ${notes.length ? `<details><summary class="muted">${notes.length} جدول مش في الملف</summary><ul class="plain">${notes.map((p) => `<li class="item muted">${esc(p)}</li>`).join('')}</ul></details>` : ''}
-          <p class="muted">الإجمالي اللي هيرجع: ${total} صف في ${perTable.length} جدول. مفيش أي كتابة حصلت.</p>`;
+          <p class="muted">الإجمالي اللي هيرجع: ${total} صف في ${perTable.length} جدول. مفيش أي كتابة حصلت.</p>
+          <p class="muted">الصور (الباكِتس resale و cil) مش في الملف ده: بتترجع من مجلد التصدير بأمر tools/restore-buckets.mjs، اللي بيتحقق من بصمة كل صورة بعد ما يرفعها.</p>`;
       }
       const { error } = await sb.from('backup_jobs').insert({
         created_by: me.id, kind: 'restore_test',

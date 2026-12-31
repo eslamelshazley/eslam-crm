@@ -37,6 +37,13 @@ export const hasSeller = (): boolean => Boolean(SELLER.user && SELLER.pass);
 export const hasOwner = (): boolean => Boolean(OWNER.user && OWNER.pass);
 export const hasSeed = (): boolean => Boolean(SEED.user && SEED.pass);
 export const SEED_EMAIL = process.env.E2E_SEED_EMAIL || '';
+/* the team lead: four requirements sign in as one. Migration 0279's fixture makes a
+   team lead for the seeded cells; this slot is for the cases that must BE one. */
+export const TL = {
+  user: process.env.E2E_TL_USERNAME || '',
+  pass: process.env.E2E_TL_PASSWORD || '',
+};
+export const hasTL = (): boolean => Boolean(TL.user && TL.pass);
 export const OWNER2 = {
   user: process.env.E2E_QAOWNER_USERNAME || '',
   pass: process.env.E2E_QAOWNER_PASSWORD || '',

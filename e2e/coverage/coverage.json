@@ -1,42 +1,38 @@
 {
   "reqs_total": 354,
   "reqs_in_json": 354,
-  "covered": 272,
-  "partial": 82,
+  "covered": 283,
+  "partial": 71,
   "none": 0,
-  "not_testable": 18,
-  "blocked": 64,
+  "not_testable": 8,
+  "blocked": 63,
   "no_hook": 0,
-  "reqs_only_in_suite": 1,
-  "suite_only_ids": [
-    "S-NOTIF-05.R2"
-  ],
-  "retired_ids_still_named": [
-    "S-NOTIF-05.R2"
-  ],
+  "reqs_only_in_suite": 0,
+  "suite_only_ids": [],
+  "retired_ids_still_named": [],
   "reqs_only_in_json": 0,
   "cases_total": 2454,
-  "cases_mapped": 2453,
-  "cases_runnable": 492,
-  "cases_skipped_at_collection": 1961,
+  "cases_mapped": 2454,
+  "cases_runnable": 514,
+  "cases_skipped_at_collection": 1940,
   "orphan_cases": 0,
   "harness_cases": 0,
-  "cases_for_unknown_requirement": 1,
-  "cases_naming_a_retired_id": 1,
+  "cases_for_unknown_requirement": 0,
+  "cases_naming_a_retired_id": 0,
   "cases_naming_no_requirement": 0,
   "dynamic_titles": 0,
   "blocked_by_reason": [
     {
       "reason": "hook not in the build",
-      "requirements": 32
+      "requirements": 29
     },
     {
       "reason": "the read back is prose, not a machine-checkable read",
-      "requirements": 27
+      "requirements": 28
     },
     {
       "reason": "named query not in the hook layer",
-      "requirements": 3
+      "requirements": 4
     },
     {
       "reason": "unrendered",

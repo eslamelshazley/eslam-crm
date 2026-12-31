@@ -322,7 +322,7 @@ test.describe('H3 · due reminders', () => {
     await cleanup(page, String(made.lead_id));
   });
 
-  test('S-NOTIF-05.R2-a · a meeting more than fifteen minutes away does not pop yet', async ({ page }) => {
+  test('S-NOTIF-05.R3-b · a meeting more than fifteen minutes away does not pop yet', async ({ page }) => {
     test.skip(!hasSeller(), NO_SELLER);
     await login(page, 'seller');
     const made = await seedReminder(page, 90);

@@ -76,9 +76,26 @@ async function openPipeline(page: Page) {
   await expect(page.locator('.leads-nav .sub-tabs')).toBeVisible({ timeout: 20000 });
 }
 
+/* The module's marker, and it is two facts rather than one: window.CRM_FREE proves
+   crm-freelancers.js loaded, [data-crmfree="freelancers"] proves it mounted its tab
+   (crm-freelancers.js:748 sets that attribute). The module re-injects on every repaint, so the
+   wait is the reliable form and a timeout is the only honest "not here".
+   Two things this probe must get right, both learned by opening the live app:
+   - the tab is injected for the owner and the head of sales only. A seller session never shows it,
+     so probing with the seller account returns false forever and every case skips. The wide
+     session is the one to probe with.
+   - there is no #crmfree-data-strip to look for: that strip exists in the owner shell only, and a
+     head of sales gets the tab inside the pipeline strip instead. One marker, two shells. */
 async function moduleHere(page: Page) {
   await openPipeline(page);
-  return (await page.locator('[data-sub="closed"]').count()) > 0;
+  const loaded = await page.evaluate(() => !!(window as any).CRM_FREE);
+  if (!loaded) return false;
+  try {
+    await page.waitForSelector('[data-crmfree="freelancers"]', { timeout: 15000 });
+  } catch {
+    return false;
+  }
+  return true;
 }
 
 async function openClosed(page: Page) {
@@ -182,7 +199,7 @@ test.describe('O-FREE: الفريلانسرز', () => {
   /* also asserts O-FREE-02.R4 (the freelancer is locked once a sale is recorded); credited to R2,
      the recording and the read-only field, which is what the case opens with. */
   test('O-FREE-02.R2 — الفريلانسر بيتسجل على الليد، بيبان في بيانات الليد للقراءة بس، ومتقفل بعد البيعة', async () => {
-    test.skip(!(await moduleHere(sellerPage)), 'the freelancer module is not in this build yet');
+    test.skip(!(await moduleHere(widePage)), 'the freelancer module is not in this build yet');
     const f = await seed(sellerPage, { p_with_sale: false });
     const fl = (await rows(widePage, 'freelancers', 'select=*')).find((x) => x.id === f.freelancer_id);
     expect(fl, 'the seeded freelancer exists').toBeTruthy();

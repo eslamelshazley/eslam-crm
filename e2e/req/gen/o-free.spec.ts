@@ -82,7 +82,7 @@ const ROWS = [
   "code": "O-FREE-06.R1",
   "kind": "happy",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
@@ -94,7 +94,7 @@ const ROWS = [
   "code": "O-FREE-06.R1",
   "kind": "boundary",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
@@ -106,7 +106,7 @@ const ROWS = [
   "code": "O-FREE-06.R1",
   "kind": "refusal",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
@@ -118,7 +118,7 @@ const ROWS = [
   "code": "O-FREE-06.R1",
   "kind": "read-back",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
@@ -130,7 +130,7 @@ const ROWS = [
   "code": "O-FREE-06.R1",
   "kind": "second-role",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
@@ -142,7 +142,7 @@ const ROWS = [
   "code": "O-FREE-06.R1",
   "kind": "idempotence",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=login-user]"
   ],
   "call": "`saveFreelancer()`; sign-in attempt",
@@ -244,7 +244,7 @@ const ROWS = [
   "code": "O-FREE-01.R3",
   "kind": "happy",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
@@ -256,7 +256,7 @@ const ROWS = [
   "code": "O-FREE-01.R3",
   "kind": "boundary",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
@@ -268,7 +268,7 @@ const ROWS = [
   "code": "O-FREE-01.R3",
   "kind": "refusal",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
@@ -280,7 +280,7 @@ const ROWS = [
   "code": "O-FREE-01.R3",
   "kind": "read-back",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
@@ -292,7 +292,7 @@ const ROWS = [
   "code": "O-FREE-01.R3",
   "kind": "second-role",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",
@@ -304,7 +304,7 @@ const ROWS = [
   "code": "O-FREE-01.R3",
   "kind": "idempotence",
   "hook": [
-   "[data-act=save-freelancer]",
+   "[data-testid=free-save]",
    "[data-testid=free-term]"
   ],
   "call": "`saveFreelancer()`",

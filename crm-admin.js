@@ -381,7 +381,10 @@
     var todayStart = ymdStart(cairoYmd(new Date()));
     var sellerList = await sellers();
     var teamFilter = isCompany() ? null : (S.teamIds || []);
-    function leadQ(q) { return teamFilter ? q.in('owner_id', teamFilter) : q; }
+    /* the team's figures count work, not fixtures: is_test is the generated «QA %» column,
+       so a QA lead drops out of the pool figure, the owned figure and the newest five, and a
+       team lead's numbers stop moving when the suite runs */
+    function leadQ(q) { q = q.eq('is_test', false); return teamFilter ? q.in('owner_id', teamFilter) : q; }
 
     /* O-OVER-01.R1: the pool figure here is the one the KPI screen shows, so the
        two screens cannot disagree: an unassigned lead, not the pool_flag copy. */

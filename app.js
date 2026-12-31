@@ -4705,6 +4705,12 @@ function dataQuery(rng) {
 
   let q = sb.from('leads').select(cols, { count: 'exact' });
 
+  /* the owner's number: a QA fixture is not work. is_test is the generated column that is true
+     only for a lead named «QA %», so no real lead can match it, and the count on the screen
+     stops moving every time the suite runs. The export reads this query too, so the file and
+     the number agree. */
+  q = q.eq('is_test', false);
+
   if (st.seller === 'none') q = q.is('owner_id', null);
   else if (st.seller !== 'all') q = q.eq('owner_id', st.seller);
   /* LLD-1223: a team lead's table is their team. drawData sets this per render; the

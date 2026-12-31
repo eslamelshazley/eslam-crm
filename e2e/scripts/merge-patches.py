@@ -56,6 +56,10 @@ def main(pairs):
                 was = ob.get(f)
                 if v == was:
                     continue
+                if v in EMPTY and tgt.get(f) not in EMPTY:
+                    # a patch that blanks a field is a deletion, not a fix: keep the tree value */
+                    report.append((k, 'patch blanks ' + f + ', tree kept', 0, 0, 0))
+                    continue
                 if tgt.get(f) == was or (f not in tgt and was in EMPTY):
                     tgt[f] = v
                     if f in ob:

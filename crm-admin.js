@@ -1042,6 +1042,11 @@
 
   function kpiSellerTable(rows, total) {
     if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
+    var COLS = [['name', 'البائع'], ['state', 'الحالة'], ['calls', 'مكالمات'], ['batches', 'الباتشات'],
+      ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
+      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'],
+      ['mix', 'مزيج النتائج']];
+
     /* D-DUP-02: the company row lives here, at the top of the table whose columns it
        totals, instead of in a separate card that repeated the same eight measures. */
     /* D-LAYOUT-03: every cell carries its column name, so a phone can show the row as a
@@ -1067,10 +1072,6 @@
     /* O-KPI-02 / O-KPI-05: every cell carries the [data-col] key the items read,
        so a column can be followed from one screen to the other and a figure
        read off the row rather than out of the page. */
-    var COLS = [['name', 'البائع'], ['state', 'الحالة'], ['calls', 'مكالمات'], ['batches', 'الباتشات'],
-      ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
-      ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'],
-      ['mix', 'مزيج النتائج']];
     return '<div class="dtable-wrap"><table class="dtable kpi-stack"><thead><tr>' +
       COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       totRow +

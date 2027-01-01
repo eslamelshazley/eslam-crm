@@ -1577,17 +1577,18 @@
       b.className = 'sub-tab';
       b.setAttribute('data-crmadmin', 'open');
       b.setAttribute('data-testid', 'admin-open');
-      b.textContent = T('إدارة');
+      /* D-KPI-01: one name for one screen - the strip button and the heading both say KPI. */
+      b.textContent = 'KPI';
       strip.appendChild(b);
     } else {
-      strip.querySelector('[data-crmadmin="open"]').textContent = T('إدارة');
+      strip.querySelector('[data-crmadmin="open"]').textContent = 'KPI';
     }
   }
 
   function screenHtml() {
     /* D-KPI-01: the heading is the KPI screen's name, not the word "Management" the
        tools strip uses for the same module. */
-    return '<div class="card"><div class="dbar"><h2>' + (lang() === 'en' ? 'KPI' : 'إدارة') + '</h2>' +
+    return '<div class="card"><div class="dbar"><h2>KPI</h2>' +
       '<button type="button" class="ghost small" data-act="close" data-testid="admin-close">' + T('رجوع') + '</button></div>' +
       '<div class="sub-tabs" data-testid="admin-tabs">' + TABS.map(function (t) {
         return '<button type="button" class="sub-tab' + (S.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" data-testid="admin-tab-' + t[0] + '">' + esc(T(t[1])) + '</button>';

@@ -2106,9 +2106,13 @@
         var p = k.slice(0, 10);
         (PARTIAL.pre[p] = PARTIAL.pre[p] || []).push(k);
       }
-      if (k.length >= 1 && k.length <= 40) {
+      if (k.length >= 4 && k.length <= 40) {
         var f = k.slice(-8);
         (PARTIAL.suf[f] = PARTIAL.suf[f] || []).push(k);
+      } else if (k.length >= 1) {
+        /* a one- to three-letter label ("م", "غرف") cannot key an 8-char index;
+           they are few, so they are checked one by one */
+        (PARTIAL.short = PARTIAL.short || []).push(k);
       }
     });
     Object.keys(PARTIAL.pre).forEach(function (p) {
@@ -2137,12 +2141,18 @@
         k = suf[i];
         if (t.length > k.length && t.slice(-k.length) === k) {
           var head = t.slice(0, t.length - k.length);
-          /* a short label after a number ("100 م", "3 غرف") needs a strictly
-             numeric head, so a one-letter key cannot rewrite a sentence */
-          var strict = /^[\d\s.,]+$/.test(head);
-          var loose = k.length >= 4 && /^[\d\s.,:\/()\-]+$/.test(head);
-          if (strict || loose) return { key: k, en: MAP[k], at: t.length - k.length };
+          if (/^[\d\s.,:\/()\-]+$/.test(head)) return { key: k, en: MAP[k], at: t.length - k.length };
         }
+      }
+    }
+    var shorts = idx.short || [];
+    for (i = 0; i < shorts.length; i++) {
+      k = shorts[i];
+      if (t.length > k.length && t.slice(-k.length) === k) {
+        var h2 = t.slice(0, t.length - k.length);
+        /* a short label after a number ("100 م", "3 غرف") needs a strictly
+           numeric head, so a one-letter key cannot rewrite a sentence */
+        if (/^[\d\s.,]+$/.test(h2)) return { key: k, en: MAP[k], at: t.length - k.length };
       }
     }
     return null;

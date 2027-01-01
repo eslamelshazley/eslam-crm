@@ -1280,7 +1280,8 @@
     var tries = 0;
     var timer = setInterval(function () {
       tries++;
-      if (register() || tries > 60) clearInterval(timer);
+      /* D-BOOT-01: keep asking until the shell takes the module. */
+      if (register()) clearInterval(timer);
     }, 250);
   }
 

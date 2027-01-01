@@ -2481,7 +2481,11 @@
     var t = setInterval(function () {
       tries++;
       if (registerWithShell()) { clearInterval(t); return; }
-      if (tries >= 40) { clearInterval(t); if (!MOUNTED_BY_SHELL) boot(); }
+      /* D-BOOT-01: this used to give up after ten seconds. app.js is a module and on a
+         slow phone it can land later than that, and a module that stopped asking never
+         registered - the screen that needs it then sat on its placeholder for ever. It
+         keeps asking; the fallback still runs once, at the old ten seconds. */
+      if (tries === 40 && !MOUNTED_BY_SHELL) boot();
     }, 250);
   }
   /* M-INTAKE-01: no registration with the shell and no fallback tab - drawDist calls

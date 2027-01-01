@@ -445,7 +445,7 @@
     var t = setInterval(function () {
       tries++;
       if (registerWithShell()) { clearInterval(t); return; }
-      if (tries >= 40) clearInterval(t);
+      /* D-BOOT-01: no give-up - a slow shell must not leave this module unregistered. */
     }, 250);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

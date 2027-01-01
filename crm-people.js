@@ -1419,7 +1419,8 @@
     if (registerInTools()) return;
     if (window.CRM_PEOPLE_REGISTER_IN_TOOLS !== true) return;
     tries++;
-    if (tries < 60) setTimeout(tryRegister, 250);
+    /* D-BOOT-01: keep asking; the shell can land after fifteen seconds on a phone. */
+    setTimeout(tryRegister, 250);
   }
 
   function boot() {

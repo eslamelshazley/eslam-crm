@@ -2446,9 +2446,35 @@
     setTimeout(function () { pendingAll = false; applyAll(); }, 60);
   }
 
+  /* 2027-01-01: a placeholder, a title and an aria-label are attributes, not text
+     nodes, so they stayed Arabic in English mode. They are translated here and put
+     back from the stored original. */
+  var ATTRS = ["placeholder", "title", "aria-label"];
+  function translateAttrs(root) {
+    if (!root || !root.querySelectorAll) return;
+    var list = root.querySelectorAll("[placeholder],[title],[aria-label]");
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (!el.__i18nOrig) el.__i18nOrig = {};
+      for (var j = 0; j < ATTRS.length; j++) {
+        var a = ATTRS[j];
+        var v = el.getAttribute(a);
+        if (v == null) continue;
+        if (lang === "en") {
+          if (el.__i18nOrig[a] == null) el.__i18nOrig[a] = v;
+          var en = lookup(v);
+          if (en && en !== v) el.setAttribute(a, en);
+        } else if (el.__i18nOrig[a] != null) {
+          el.setAttribute(a, el.__i18nOrig[a]);
+        }
+      }
+    }
+  }
+
   function applyAll() {
     applying = true;
     walk(document.body, lang === "en" ? translateTextNode : restoreTextNode);
+    translateAttrs(document.body);
     applying = false;
   }
 
@@ -2489,7 +2515,7 @@
           for (var i = 0; i < m.addedNodes.length; i++) {
             var node = m.addedNodes[i];
             if (node.nodeType === 3) { if (lang === "en") translateTextNode(node); }
-            else walk(node, lang === "en" ? translateTextNode : restoreTextNode);
+            else { walk(node, lang === "en" ? translateTextNode : restoreTextNode); translateAttrs(node); }
           }
         }
       });

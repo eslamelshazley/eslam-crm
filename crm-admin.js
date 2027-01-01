@@ -1566,13 +1566,23 @@
       if (!keep) el.style.display = 'none';
     });
     S.open = true;
+    var stripBox = document.getElementById('crmfree-data-strip');
+    if (stripBox) {
+      stripBox.querySelectorAll('.sub-tab').forEach(function (b) { b.classList.remove('on'); });
+      var kb = stripBox.querySelector('[data-crmadmin="open"]');
+      if (kb) kb.classList.add('on');
+    }
     await openTab(S.tab);
   }
   function close() {
     var host = document.getElementById('crmadmin-screen');
     var pane = paneEl();
+    var ci = document.getElementById('ci-screen');
+    if (ci) ci.remove();
     if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
     if (host) host.remove();
+    var kb = document.querySelector('#crmfree-data-strip [data-crmadmin="open"]');
+    if (kb) kb.classList.remove('on');
     S.open = false;
   }
 

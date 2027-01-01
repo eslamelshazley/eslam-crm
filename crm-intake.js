@@ -67,7 +67,10 @@
     labels: [],
     sellers: [],
     statuses: [],
-    busy: false
+    busy: false,
+    /* the data strip is the only door to the blocked numbers, so when the screen is
+       opened from there it paints without its own copy of the nav */
+    stripOnly: false
   };
   var HOST = null;          /* the container the shell hands us */
   var V = {                 /* per-section state, kept across repaints */
@@ -265,9 +268,13 @@
     tabs.push(['resale', 'ريسيل']);
     tabs.push(['req', 'الريكوستات']);
     tabs.push(['bcast', 'برودكاست']);
-    return '<div class="card ci-nav"><div class="sub-tabs">' + tabs.map(function (t) {
-      return '<button type="button" class="sub-tab' + (S.view === t[0] ? ' on' : '') + '" data-ciview="' + t[0] + '">' + esc(T(t[1])) + '</button>';
-    }).join('') + '</div></div>' +
+    var nav = '';
+    if (!S.stripOnly) {
+      nav = '<div class="card ci-nav"><div class="sub-tabs">' + tabs.map(function (t) {
+        return '<button type="button" class="sub-tab' + (S.view === t[0] ? ' on' : '') + '" data-ciview="' + t[0] + '">' + esc(T(t[1])) + '</button>';
+      }).join('') + '</div></div>';
+    }
+    return nav +
       '<div id="ci-body"><div class="card"><p class="muted">' + T('لحظة…') + '</p></div></div>';
   }
 
@@ -294,6 +301,7 @@
   async function open(view) {
     await loadMe();
     if (!S.me) { toast(T('محتاج تسجيل دخول'), true); return; }
+    S.stripOnly = false;
     if (view) S.view = view;
     var allowed = { import: boss(), dist: manager(), dnd: boss(), resale: true, req: true, bcast: true };
     if (!allowed[S.view]) S.view = 'resale';
@@ -2382,13 +2390,52 @@
 
   /* LLD-719 / O-DND-01.R3: the data sub-tab strip carries the blocked numbers.
      crm-freelancers.js puts the button in the strip it builds; this file owns the
-     screen, so it answers the press by painting into the same pane. */
+     screen, so it answers the press by painting into the same pane.
+
+     O-DND-01.R4: it used to paint into the whole pane, which deleted the data strip
+     along with the screen - one press of "blocked numbers" and the other data tabs
+     were gone. It now keeps the same shape as the freelancers and export screens:
+     a host of its own, the strip left standing, the rest of the pane hidden. */
+  function openFromDataStrip() {
+    var pane = document.querySelector('.pane .panel');
+    if (!pane) return;
+    var host = pane.querySelector(':scope > #ci-screen');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'ci-screen';
+      pane.appendChild(host);
+    }
+    Array.prototype.forEach.call(pane.children, function (el) {
+      var keep = el === host || el.id === 'crmfree-data-strip' || el.id === 'crmadmin-strip' || el.classList.contains('leads-nav');
+      if (!keep) el.style.display = 'none';
+    });
+    markStripDnd();
+    S.stripOnly = true;
+    renderInto(host, 'dnd');
+  }
+
+  function markStripDnd() {
+    var strip = document.querySelector('#crmfree-data-strip .sub-tabs');
+    if (!strip) return;
+    strip.querySelectorAll('.sub-tab').forEach(function (b) { b.classList.remove('on'); });
+    var d = strip.querySelector('[data-sub="dnd"]');
+    if (d) d.classList.add('on');
+  }
+
+  /* picking any other data tab takes this screen with it, so it is not left behind
+     for the next screen's close to restore */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#crmfree-data-strip .sub-tab, [data-crmadmin="open"]') : null;
+    if (!b || b.getAttribute('data-sub') === 'dnd') return;
+    var host = document.getElementById('ci-screen');
+    if (host) host.remove();
+  }, true);
+
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('[data-sub="dnd"]') : null;
     if (!b) return;
     e.preventDefault();
-    var pane = document.querySelector('.pane .panel');
-    if (pane) renderInto(pane, 'dnd');
+    openFromDataStrip();
   }, true);
 
   function boot() {

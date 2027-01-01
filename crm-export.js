@@ -402,6 +402,8 @@
       if (!keep) el.style.display = 'none';
     });
     S.open = true;
+    var box = document.getElementById('crmfree-data-strip');
+    if (box) box.querySelectorAll('.sub-tab').forEach(function (b) { b.classList.remove('on'); });
     document.querySelectorAll('[data-crmexport]').forEach(function (x) { x.classList.add('on'); });
     host.innerHTML = screenHtml();
     host.querySelector('[data-act="run"]').addEventListener('click', function () { runExport(host); });
@@ -412,6 +414,8 @@
   function close() {
     var host = document.getElementById('crmexport-screen');
     var pane = paneEl();
+    var ci = document.getElementById('ci-screen');
+    if (ci) ci.remove();
     if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
     if (host) host.remove();
     S.open = false;

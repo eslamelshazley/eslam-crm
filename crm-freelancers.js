@@ -752,6 +752,10 @@
   }
 
   function markTab(view) {
+    /* one tab is the current one: the strip is shared with the blocked numbers and
+       the export screen, so clearing first keeps a stale "on" from sitting beside it */
+    var box = document.getElementById('crmfree-data-strip');
+    if (box) box.querySelectorAll('.sub-tab').forEach(function (b) { b.classList.remove('on'); });
     document.querySelectorAll('[data-crmfree]').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-crmfree') === view);
     });
@@ -859,6 +863,8 @@
   function close() {
     var host = document.getElementById('crmfree-screen');
     var pane = paneEl();
+    var ci = document.getElementById('ci-screen');
+    if (ci) ci.remove();
     if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
     if (host) host.remove();
     S.view = null;

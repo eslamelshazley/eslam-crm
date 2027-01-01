@@ -261,21 +261,11 @@
 
   /* ---------------------------------------------------------------- mount */
   function screenHtml() {
-    var tabs = [];
-    if (boss()) tabs.push(['import', 'استيراد']);
-    if (manager()) tabs.push(['dist', 'التوزيع']);
-    if (boss()) tabs.push(['dnd', 'الحظر']);
-    tabs.push(['resale', 'ريسيل']);
-    tabs.push(['req', 'الريكوستات']);
-    tabs.push(['bcast', 'برودكاست']);
-    var nav = '';
-    if (!S.stripOnly) {
-      nav = '<div class="card ci-nav"><div class="sub-tabs">' + tabs.map(function (t) {
-        return '<button type="button" class="sub-tab' + (S.view === t[0] ? ' on' : '') + '" data-ciview="' + t[0] + '">' + esc(T(t[1])) + '</button>';
-      }).join('') + '</div></div>';
-    }
-    return nav +
-      '<div id="ci-body"><div class="card"><p class="muted">' + T('لحظة…') + '</p></div></div>';
+    /* D-DOOR-01: this screen used to open with its own six-item nav - استيراد، التوزيع،
+       الحظر، ريسيل، الريكوستات، برودكاست - and five of those six are rail doors already.
+       One screen, one door: the nav is gone, the rail opens each screen, and الحظر keeps
+       its door in the البيانات strip (Blocked numbers). What is left here is the body. */
+    return '<div id="ci-body"><div class="card"><p class="muted">' + T('لحظة…') + '</p></div></div>';
   }
 
   async function render() {

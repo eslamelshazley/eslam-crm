@@ -1,5 +1,5 @@
 {
- "build": "20261231-2573",
+ "build": "20261231-2574",
  "generated": "2026-12-30",
  "what": "CRM feature requirements, one object per requirement, keyed to the sub-feature it belongs to and to the high-level feature that holds that sub-feature. Rewritten on 30 December 2026 as one consolidation pass over the 275-requirement set built earlier the same day (build 20261230-0609): every rule now has one home, the duplicated rules were merged and their codes kept as aliases, and the cross-cutting rules and every metric are defined once in definitions. That pass added no scope. Two areas were added after it on 30 December 2026 with the owner's approval: A-UI, how the lead panel's boxes are laid out, 8 sub-features and 8 requirements, with the box inventory held once in D8; and O-FREE, freelancers who bring leads, 6 sub-features and 6 requirements, with the freelancer rule held once in D9. All 14 are marked newly added and uncovered. The owner decided all 5 questions he raised (Q1, Q2, Q3, Q4, Q5) on 30 December 2026; each decision, its date and what changed because of it are in decisions, and no question is open.",
  "counts": {

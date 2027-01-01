@@ -2222,14 +2222,14 @@ function drawList(hostEl, opts) {
           <p class="muted" id="pastdeals-out-${i}" hidden></p>
         </div>` : ''}
       </div>
-      <fieldset class="pbox" data-testid="box" id="pbox-lead_info-${i}" data-box="lead_info">
+      ${(me && me.role_code === 'seller') ? '' : `<fieldset class="pbox" data-testid="box" id="pbox-lead_info-${i}" data-box="lead_info">
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('بيانات الليد'))}</legend>
         <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
           <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
           ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}" data-act="label-add" data-testid="lbl-add">+ ليبل</button>` : ''}
         </div>
         <div class="ldata" id="ldata-${i}"></div>
-      </fieldset>
+      </fieldset>`}
       <div class="actions">
         <a class="btn" href="tel:${esc(l.phone_e164 || '')}" id="call-${i}" data-act="call" data-testid="call-${i}"><button class="primary small" style="margin:0" type="button">اتصال</button></a>
         <a class="btn" href="https://wa.me/${(l.phone_e164 || '').replace(/[^\d]/g, '')}" data-act="whatsapp" data-testid="wa-${i}" target="_blank" rel="noopener"><button class="ghost small" style="margin:0" type="button">واتساب</button></a>

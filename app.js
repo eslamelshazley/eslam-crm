@@ -5632,7 +5632,7 @@ async function drawLeadsAdminBatch(body) {
       <td class="num" data-t="batch-size">${b.size || 0}</td>
       <td class="num" data-t="batch-worked">${b.worked || 0}</td>
       <td class="num" data-t="batch-left">${b.left || 0}</td>
-      <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">متأخرة · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
+      <td data-t="batch-state"><span class="chip mini${isOpen ? ' ok' : ''}">${isOpen ? 'مفتوحة' : 'مقفولة'}</span>${tooOld ? `<span class="chip mini dnc" data-chip="late">${esc(tr('متأخرة'))} · ${esc(cdWords(Math.max(1, Math.round(hoursOpen / 24)), 'day'))}</span>` : ''}</td>
       <td>${b.opened_at ? esc(fmtDate(b.opened_at)) : '—'}</td>
       <td>${b.closed_at ? esc(fmtDate(b.closed_at)) : '—'}</td>
     </tr>`;
@@ -7886,7 +7886,10 @@ function drawRoi(body) {
    which is S-KNOW-01.R2: a press on a name centres the map on that pin and opens it. */
 function pinList(map, pins, legend) {
   const checkpoints = pins.filter((p) => p.kind === 'checkpoint').length;
-  legend.innerHTML = `<p class="muted">${MAP_AREAS.length} منطقة و${MAP_PROJECTS.length + checkpoints} مشروع ونقطة. دوس على أي دبوس أو أي اسم تحت.</p>`
+  /* M-EN-MAP-01: the sentence carries two numbers, so it is one translated template
+     with the numbers filled in - the text-node dictionary cannot split it. */
+  let mLeft = 2;
+  legend.innerHTML = '<p class="muted">' + esc(tr('%d منطقة و%d مشروع ونقطة. دوس على أي دبوس أو أي اسم تحت.').replace(/%d/g, () => String(mLeft-- === 2 ? MAP_AREAS.length : (MAP_PROJECTS.length + checkpoints)))) + '</p>'
     + `<div class="kmap-list">${pins.map((p, i) => `<button type="button" class="chip mini${p.kind === 'area' ? '' : ' ok'}" data-kgo="${i}">${esc(p.ar)}</button>`).join('')}</div>`;
   legend.querySelectorAll('[data-kgo]').forEach((b) => b.addEventListener('click', () => {
     const p = pins[Number(b.dataset.kgo)];

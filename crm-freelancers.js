@@ -896,6 +896,8 @@
       var keep = el === host || el.classList.contains('leads-nav') || el.id === 'crmfree-data-strip';
       if (!keep) el.style.display = 'none';
     });
+    /* another data tab may have hidden this host on its way in */
+    host.style.display = '';
     /* the only view this module owns; 'closed' belongs to crm-deals-resale.js */
     if (view !== 'freelancers') view = 'freelancers';
     S.view = view;

@@ -1566,6 +1566,7 @@
       var keep = el === host || el.id === 'crmadmin-strip' || el.classList.contains('leads-nav');
       if (!keep) el.style.display = 'none';
     });
+    host.style.display = '';
     S.open = true;
     var stripBox = document.getElementById('crmfree-data-strip');
     if (stripBox) {

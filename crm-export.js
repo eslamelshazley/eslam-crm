@@ -402,6 +402,7 @@
       var keep = el === host || el.id === 'crmfree-data-strip' || el.classList.contains('leads-nav');
       if (!keep) el.style.display = 'none';
     });
+    host.style.display = '';
     S.open = true;
     var box = document.getElementById('crmfree-data-strip');
     if (box) box.querySelectorAll('.sub-tab').forEach(function (b) { b.classList.remove('on'); });

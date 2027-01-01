@@ -2409,6 +2409,7 @@
       var keep = el === host || el.id === 'crmfree-data-strip' || el.id === 'crmadmin-strip' || el.classList.contains('leads-nav');
       if (!keep) el.style.display = 'none';
     });
+    host.style.display = '';
     markStripDnd();
     S.stripOnly = true;
     renderInto(host, 'dnd');

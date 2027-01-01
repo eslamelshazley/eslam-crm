@@ -1,6 +1,7 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "شغل السيلز": "Seller workload",
     "(مش معروف)": "(unknown)",
     "· صاحب الليد:": "· Lead owner:",
     "» اترجع": "» restored",

@@ -8422,6 +8422,14 @@ async function renderOwner() {
 async function renderOwnerBody(opts) {
   let body = $('owner-body');
   if (!body) return;
+  /* D-ADMIN-02: the admin overlay hides the pane's own children while it is open.
+     Drawing any other tab has to remove the leftover overlay and put them back, or the
+     screen renders into a hidden body and reads as an empty pane until a reload. */
+  const hostPane = body.parentElement;
+  if (hostPane) {
+    hostPane.querySelectorAll(':scope > #crmadmin-screen').forEach((el) => el.remove());
+    hostPane.querySelectorAll(':scope > *').forEach((el) => { el.style.display = ''; });
+  }
   /* LLD X2: on a manager's rail the pipeline is painted straight into the body, so the
      declared id goes on a plain wrapper that holds exactly what the screen paints. Nothing
      else is added to it: no class, no style, no other attribute, so the cards inside keep

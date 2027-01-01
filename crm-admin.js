@@ -1585,7 +1585,9 @@
   }
 
   function screenHtml() {
-    return '<div class="card"><div class="dbar"><h2>' + T('إدارة') + '</h2>' +
+    /* D-KPI-01: the heading is the KPI screen's name, not the word "Management" the
+       tools strip uses for the same module. */
+    return '<div class="card"><div class="dbar"><h2>' + (lang() === 'en' ? 'KPI' : 'إدارة') + '</h2>' +
       '<button type="button" class="ghost small" data-act="close" data-testid="admin-close">' + T('رجوع') + '</button></div>' +
       '<div class="sub-tabs" data-testid="admin-tabs">' + TABS.map(function (t) {
         return '<button type="button" class="sub-tab' + (S.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" data-testid="admin-tab-' + t[0] + '">' + esc(T(t[1])) + '</button>';
@@ -1619,12 +1621,17 @@
     await loadMe();
     if (!allowed()) { toast(T('الشاشة دي للمالك والهيد أوف سيلز والتيم ليد'), true); return; }
     await sellers();
-    var host = document.getElementById('crmadmin-screen');
+    /* D-ADMIN-01: the host is looked up inside the pane and remembered on S.hostEl.
+       It used to be looked up across the whole document and never stored, so after a
+       KPI visit openTab painted into the stale host inside #owner-body and the overlay
+       the user was looking at stayed empty. */
+    var host = pane.querySelector(':scope > #crmadmin-screen');
     if (!host) {
       host = document.createElement('div');
       host.id = 'crmadmin-screen';
       pane.appendChild(host);
     }
+    S.hostEl = host;
     Array.prototype.forEach.call(pane.children, function (el) {
       var keep = el === host || el.id === 'crmadmin-strip' || el.classList.contains('leads-nav');
       if (!keep) el.style.display = 'none';

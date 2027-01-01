@@ -1398,8 +1398,9 @@
     body.innerHTML =
       '<div id="screen-dist">' +
       '<div class="card">' +
-        '<h2>' + T('شغل السيلز قبل ما توزّع') + '</h2>' +
-        '<p class="muted">' + T('تلات أرقام منفصلة لكل سيلز: ليدز معاه، باتشات مفتوحة، ومتابعات متأخرة. السقف بيتحدد لكل سيلز لوحده — الافتراضي ') + d.capDefault + '.</p>' +
+        /* D-DIST-01: this is the workload card's title, not an empty state. */
+        '<h2>' + T('شغل السيلز') + '</h2>' +
+        '<p class="muted">' + T('تلات أرقام منفصلة لكل سيلز: ليدز معاه، باتشات مفتوحة، ومتابعات متأخرة. السقف بيتحدد لكل سيلز لوحده — الافتراضي') + ' ' + d.capDefault + '.</p>' +
         (S.sellers.length ? '<div class="dtable-wrap"><table class="dtable" data-testid="intake-workload"><thead><tr>' +
           '<th>' + T('السيلز') + '</th><th>' + T('ليدز معاه') + '</th><th>' + T('باتشات مفتوحة') + '</th>' +
           '<th>' + T('متابعات متأخرة') + '</th><th>' + T('السقف') + '</th><th></th>' +

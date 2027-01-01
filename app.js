@@ -8436,6 +8436,10 @@ async function renderOwnerBody(opts) {
      ("KPI | Freelancers") above the screen. */
   if (ownerState.tab !== 'data') {
     document.querySelectorAll('#crmadmin-strip, #crmfree-data-strip').forEach((el) => el.remove());
+    /* D-DATA-07: a data screen is a child of the pane, not of the body the tab paints,
+       so it outlived the tab that opened it and sat on top of the next one. Leaving
+       البيانات takes it with it, and coming back lands on the data table. */
+    document.querySelectorAll('#crmfree-screen, #crmexport-screen, #crmadmin-screen, #ci-screen').forEach((el) => el.remove());
   }
   /* LLD X2: on a manager's rail the pipeline is painted straight into the body, so the
      declared id goes on a plain wrapper that holds exactly what the screen paints. Nothing

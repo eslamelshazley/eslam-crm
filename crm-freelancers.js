@@ -818,8 +818,11 @@
     '#crmfree-screen .row{display:flex;gap:12px;flex-wrap:wrap}' +
     '#crmfree-screen .row>div{flex:1 1 220px;min-width:180px}' +
     '#crmfree-screen .chk{display:flex;gap:8px;align-items:center;margin:8px 0}' +
-    '#app .leads-nav .sub-tabs.crmfree-strip{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}' +
-    '#app .leads-nav .sub-tabs.crmfree-strip::-webkit-scrollbar{display:none}';
+    /* D-LAYOUT-02: this strip used to be a sideways scroller with the bar hidden, so at
+       390px two of its buttons showed and the rest were off screen with nothing to say
+       so. It wraps now, and every button is visible. */
+    '#app .leads-nav .sub-tabs.crmfree-strip{flex-wrap:wrap;overflow-x:visible}' +
+    '#app .leads-nav .sub-tabs.crmfree-strip .sub-tab{padding:7px 11px;font-size:12px}';
 
   function ensureStyle() {
     if (document.getElementById('crmfree-style')) return;

@@ -1044,19 +1044,26 @@
     if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
     /* D-DUP-02: the company row lives here, at the top of the table whose columns it
        totals, instead of in a separate card that repeated the same eight measures. */
+    /* D-LAYOUT-03: every cell carries its column name, so a phone can show the row as a
+       list of label/value pairs instead of a 13-column table cut off at the right edge. */
+    var lab = {};
+    COLS.forEach(function (c) { lab[c[0]] = c[1]; });
+    var cell = function (col, value, extra) {
+      return '<td data-col="' + col + '" data-label="' + esc(T(lab[col])) + '"' + (extra || '') + '>' + value + '</td>';
+    };
     var totRow = total ? ('<tr data-testid="admin-kpi-total" data-t="company-total">' +
-      '<td data-col="name">' + esc((isCompany() ? T('الشركة') : T('الفريق')) + ' · ' + T('مختلفة مش مجموع')) + '</td>' +
-      '<td data-col="state">—</td><td dir="ltr" data-col="calls">—</td>' +
-      '<td dir="ltr" data-col="batches">' + num(total.batches) + '</td>' +
-      '<td dir="ltr" data-col="open-batch-leads">—</td>' +
-      '<td dir="ltr" data-col="leads">' + num(total.leads) + '</td>' +
-      '<td dir="ltr" data-col="answered">' + num(total.answered) + '</td>' +
-      '<td dir="ltr" data-col="qualified">' + num(total.qualified) + '</td>' +
-      '<td dir="ltr" data-col="fu">' + num(total.fu) + '</td>' +
-      '<td dir="ltr" data-col="meetings">' + num(total.meetings) + '</td>' +
-      '<td dir="ltr" data-col="held">' + num(total.held) + '</td>' +
-      '<td dir="ltr" data-col="sales">' + num(total.sales) + '</td>' +
-      '<td data-col="mix">—</td></tr>') : '';
+      cell('name', esc((isCompany() ? T('الشركة') : T('الفريق')) + ' · ' + T('مختلفة مش مجموع'))) +
+      cell('state', '—') + cell('calls', '—', ' dir="ltr"') +
+      cell('batches', num(total.batches), ' dir="ltr"') +
+      cell('open-batch-leads', '—', ' dir="ltr"') +
+      cell('leads', num(total.leads), ' dir="ltr"') +
+      cell('answered', num(total.answered), ' dir="ltr"') +
+      cell('qualified', num(total.qualified), ' dir="ltr"') +
+      cell('fu', num(total.fu), ' dir="ltr"') +
+      cell('meetings', num(total.meetings), ' dir="ltr"') +
+      cell('held', num(total.held), ' dir="ltr"') +
+      cell('sales', num(total.sales), ' dir="ltr"') +
+      cell('mix', '—') + '</tr>') : '';
     /* O-KPI-02 / O-KPI-05: every cell carries the [data-col] key the items read,
        so a column can be followed from one screen to the other and a figure
        read off the row rather than out of the page. */
@@ -1064,24 +1071,24 @@
       ['open-batch-leads', 'باتشات مفتوحة'], ['leads', 'ليدز مختلفة'], ['answered', 'اتجاوب عليهم'],
       ['qualified', 'متأهل'], ['fu', 'متابعات'], ['meetings', 'ميتنجز'], ['held', 'ميتنجز حصلت'], ['sales', 'بيعة'],
       ['mix', 'مزيج النتائج']];
-    return '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
+    return '<div class="dtable-wrap"><table class="dtable kpi-stack"><thead><tr>' +
       COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       totRow +
       rows.map(function (r) {
         return '<tr data-testid="admin-kpi-row">' +
-          '<td data-col="name" data-testid="tl-kpi-row">' + esc(r.name) + '</td>' +
-          '<td data-col="state" data-t="seller-state">' + (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))) + '</td>' +
-          '<td dir="ltr" data-col="calls">' + num(r.calls || 0) + '</td>' +
-          '<td dir="ltr" data-col="batches">' + num(r.batches) + '</td>' +
-          '<td dir="ltr" data-col="open-batch-leads" data-t="open-batch-leads" data-testid="tl-open-batch">' + num(r.openBatches || 0) + '</td>' +
-          '<td dir="ltr" data-col="leads">' + num(r.leads) + '</td>' +
-          '<td dir="ltr" data-col="answered">' + num(r.answered) + '</td>' +
-          '<td dir="ltr" data-col="qualified">' + num(r.qualified) + '</td>' +
-          '<td dir="ltr" data-col="fu">' + num(r.fu) + '</td>' +
-          '<td dir="ltr" data-col="meetings">' + num(r.meetings) + '</td>' +
-          '<td dir="ltr" data-col="held">' + num(r.held) + '</td>' +
-          '<td dir="ltr" data-col="sales">' + num(r.sales) + '</td>' +
-          '<td data-col="mix" data-t="mix">' + mixText(r.mix) + '</td>' +
+          cell('name', esc(r.name), ' data-testid="tl-kpi-row"') +
+          cell('state', (r.stopped ? esc(T('موقوف')) : esc(T('شغال'))), ' data-t="seller-state"') +
+          cell('calls', num(r.calls || 0), ' dir="ltr"') +
+          cell('batches', num(r.batches), ' dir="ltr"') +
+          cell('open-batch-leads', num(r.openBatches || 0), ' dir="ltr" data-t="open-batch-leads" data-testid="tl-open-batch"') +
+          cell('leads', num(r.leads), ' dir="ltr"') +
+          cell('answered', num(r.answered), ' dir="ltr"') +
+          cell('qualified', num(r.qualified), ' dir="ltr"') +
+          cell('fu', num(r.fu), ' dir="ltr"') +
+          cell('meetings', num(r.meetings), ' dir="ltr"') +
+          cell('held', num(r.held), ' dir="ltr"') +
+          cell('sales', num(r.sales), ' dir="ltr"') +
+          cell('mix', mixText(r.mix), ' data-t="mix"') +
         '</tr>';
       }).join('') + '</tbody></table></div>';
   }

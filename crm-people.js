@@ -62,8 +62,6 @@
     me: null, role: null, ready: false, host: null, tab: 'users',
     users: null, usersErr: null, hist: null, histErr: null,
     att: { range: '7', day: '', seller: 'all', rows: null, err: null, points: null, perr: null, hours: null, herr: null, edit: '' },
-    log: { kind: 'account', actor: '', from: '', to: '', rows: null, err: null, loading: false },
-    slog: { from: '', to: '', rows: null, err: null, loading: false },
     open: {}
   };
 
@@ -369,11 +367,11 @@
      not claim a tab of its own: it exposes one mount per surface and the shell
      renders the one that belongs to the screen it is drawing.                */
   /* LLD-1260: the design names these surfaces #screen-users, #screen-attendance
-     and #screen-logs. The module's own wrapper stays #crmppl-screen, and the
+     . The module's own wrapper stays #crmppl-screen, and the
      design id sits on the inner node that carries the surface, so a case that
      reads `#screen-users [data-act="new"]` finds the button. */
   function designId(which) {
-    return which === 'users' ? 'screen-users' : (which === 'att' ? 'screen-attendance' : 'screen-logs');
+    return which === 'att' ? 'screen-attendance' : 'screen-users';
   }
   function shellHost(host) {
     ensureStyle();
@@ -385,11 +383,11 @@
     if (!host) return Promise.resolve();
     S.tab = which || 'users';
     shellHost(host);
-    if (kind) S.log.kind = kind;
     return loadMe().then(function () {
-      if (S.tab === 'users') return drawUsers();
+      /* D-DUP-07: the logs surface is gone - the KPI screen's Audit tab is the one
+         home for the logs, so this module draws users and attendance only. */
       if (S.tab === 'att') return drawAttendance();
-      return drawLogs();
+      return drawUsers();
     }).catch(function (e) {
       var w = document.getElementById('crmppl-screen');
       if (w) w.innerHTML = '<div class="card">' + msgErr((e && e.message) || T('مش عارف أفتح الشاشة')) + '</div>';
@@ -1400,27 +1398,8 @@
     });
   }
 
-  /* ---------- the logs ----------------------------------------------------- */
-  /* D-DUP-06: one home for the logs. They live in the KPI screen's Audit tab (lead,
-     accounts, export, distribution and settings). This screen used to draw a second
-     copy of four of them; it now says where they are and opens that tab. */
-  async function drawLogs() {
-    var b = bodyEl();
-    if (!b) return;
-    b.innerHTML = '<div class="card" id="screen-audit">' +
-      '<div class="ppl-bar"><h2>' + T('السجلات') + '</h2></div>' +
-      '<p class="muted">' + T('السجلات كلها في تاب التدقيق جوه شاشة KPI.') + '</p>' +
-      '<div class="actions"><button class="primary small" type="button" data-act="logs-open">' + T('افتح السجلات') + '</button></div>' +
-      '</div>';
-    var go = b.querySelector('[data-act="logs-open"]');
-    if (go) go.addEventListener('click', function () {
-      if (window.CRM_ADMIN && typeof window.CRM_ADMIN.open === 'function') window.CRM_ADMIN.open('audit');
-    });
-  }
-
   function renderUsers(host) { return mount(host, 'users'); }
   function renderAttendance(host) { return mount(host, 'att'); }
-  function renderLogs(host, kind) { return mount(host, 'logs', kind); }
 
   function registerInTools() {
     if (window.CRM_PEOPLE_REGISTER_IN_TOOLS !== true) return false;
@@ -1460,9 +1439,8 @@
     mount: mount,
     renderUsers: renderUsers,
     renderAttendance: renderAttendance,
-    renderLogs: renderLogs,
     refresh: function () {
-      S.ready = false; S.users = null; S.att.rows = null; S.log.rows = null;
+      S.ready = false; S.users = null; S.att.rows = null;
       return loadMe(true).then(function () { remount(); });
     }
   };

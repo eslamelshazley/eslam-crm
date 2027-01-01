@@ -316,6 +316,19 @@ table.att td:nth-child(3),table.att td:nth-child(4),table.att td:nth-child(5){wh
 .dsort{max-width:220px; font-size:14px; padding:8px 10px}
 .dwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--hair); border-radius:12px}
 .dtable{width:100%; border-collapse:collapse; font-size:13px; min-width:840px}
+/* D-LAYOUT-03: on a phone the KPI seller table is a list, one seller per block, every
+   figure on its own labelled line, so nothing is cut off at the right edge. */
+@media (max-width:560px){
+  .dtable.kpi-stack{min-width:0; width:100%}
+  .dtable.kpi-stack thead{display:none}
+  .dtable.kpi-stack tbody,.dtable.kpi-stack tr,.dtable.kpi-stack td{display:block; width:auto}
+  .dtable.kpi-stack tr{border:1px solid var(--hair); border-radius:12px; margin:0 0 10px; padding:8px 10px}
+  .dtable.kpi-stack tr[data-testid="admin-kpi-total"]{background:#fbfaf9}
+  .dtable.kpi-stack td{border:0; padding:3px 0; display:flex; justify-content:space-between; gap:12px; text-align:end}
+  .dtable.kpi-stack td::before{content:attr(data-label); color:var(--ink2); font-size:12px; font-weight:600; text-align:start}
+  .dtable.kpi-stack td[data-col="name"]{font-weight:700; border-bottom:1px solid var(--hair); margin-bottom:6px; padding-bottom:6px}
+  .dtable.kpi-stack td[data-col="name"]::before{content:""}
+}
 .dtable th{background:#fbfaf9; color:var(--ink2); font-weight:600; text-align:start; padding:10px; border-bottom:1px solid var(--hair); white-space:nowrap; font-size:12px}
 .dtable th[data-sort]{cursor:pointer; user-select:none}
 .dtable td{padding:10px; border-bottom:1px solid var(--hair); vertical-align:top}
@@ -683,6 +696,14 @@ button.danger:active{background:#9e2f24}
 .leads-nav{padding:8px 10px; margin-bottom:10px}
 .leads-nav .sub-tabs{margin:0; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; gap:6px; padding-bottom:2px}
 .leads-nav .sub-tabs::-webkit-scrollbar{display:none}
+/* D-LAYOUT-02: the data screen's strip used to be a sideways scroller with the bar
+   hidden, so at 390px two of five buttons showed and the rest were invisible. It
+   wraps instead: every item is on screen, nothing needs a hidden scroll. */
+#crmfree-data-strip .sub-tabs,#crmadmin-strip .sub-tabs,#crmlog-strip .sub-tabs{flex-wrap:wrap; overflow-x:visible}
+@media (max-width:560px){
+  #crmfree-data-strip .sub-tabs,#crmadmin-strip .sub-tabs,#crmlog-strip .sub-tabs{gap:6px}
+  #crmfree-data-strip .sub-tab,#crmadmin-strip .sub-tab,#crmlog-strip .sub-tab{padding:7px 11px; font-size:12px}
+}
 .leads-nav .sub-tab{flex:0 0 auto; white-space:nowrap}
 
 /* phone: الريل زي الديسكتوب بالظبط، بس بيسكرول لوحده عشان كل التابات توصلها */

@@ -1561,15 +1561,22 @@
     if (!hostEl) return;
     var pane = paneEl();
     if (!pane) return;
+    /* D-STRIP-02: the data screen already has a strip of its own (the free module's
+       data sub-tabs). A second strip made the KPI button sit alone on a second row at
+       phone width, so the button joins that strip when it is there. */
+    var shared = document.querySelector('#crmfree-data-strip .sub-tabs');
     var box = document.getElementById('crmadmin-strip');
-    if (!box || !document.body.contains(box) || box.parentNode !== pane) {
+    if (shared) {
+      if (box) box.remove();
+      box = null;
+    } else if (!box || !document.body.contains(box) || box.parentNode !== pane) {
       box = document.createElement('div');
       box.id = 'crmadmin-strip';
       box.className = 'card leads-nav';
       box.innerHTML = '<div class="sub-tabs crmadmin-strip"></div>';
       pane.insertBefore(box, pane.firstChild);
     }
-    var strip = box.querySelector('.sub-tabs');
+    var strip = shared || (box && box.querySelector('.sub-tabs'));
     if (!strip) return;
     if (!strip.querySelector('[data-crmadmin="open"]')) {
       var b = document.createElement('button');

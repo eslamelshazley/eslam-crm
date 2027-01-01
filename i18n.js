@@ -1,6 +1,8 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "متأخرة": "Overdue",
+    "%d منطقة و%d مشروع ونقطة. دوس على أي دبوس أو أي اسم تحت.": "%d areas, %d projects and pins. Tap a pin or a name below.",
     "(السيلز على الليبل وصلوا السقف، مستنيين في البول)": "(the sellers on this label are at their cap, waiting in the pool)",
     "اتحفظ وضع توزيع الكامبين": "The campaign's distribution mode was saved",
     "اتسلّموا": "Handed out",

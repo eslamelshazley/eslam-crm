@@ -1,6 +1,93 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "آخر الديلز المسجلة": "Latest deals logged",
+    "آخر تعديل": "Last edited",
+    "أنا": "Me",
+    "اتأكد": "Confirm",
+    "اتوافق عليه": "Approved",
+    "اكتب رقم عميل صح": "Write a valid customer number",
+    "اكتب سبب الرفض الأول": "Write the rejection reason first",
+    "اكتب عنوان الصفحة": "Write the page title",
+    "البرودكاست لسه مش متاح على السيرفر": "Broadcasts are not on the server yet",
+    "البيعات بنص حر، ريكوستات الوحدات، البرودكاست، وصفحات المعرفة — كلها في مكان واحد.": "Free-text deals, unit requests, broadcasts and knowledge pages - all in one place.",
+    "البيعات والتواصل": "Sales and contact",
+    "التواصل": "Contact",
+    "الجدول لسه مش متاح على السيرفر": "The table is not on the server yet",
+    "الحذف لسه مش متاح على السيرفر": "Deleting is not on the server yet",
+    "الديل اتسجل": "The deal was logged",
+    "الديل اتشال": "The deal was removed",
+    "الرد": "Answer",
+    "الرد على الريكوست لسه مش متاح على السيرفر": "Answering a request is not on the server yet",
+    "الريكوست ده اترد عليه خلاص": "This request has already been answered",
+    "الطلب": "Request",
+    "العنوان": "Title",
+    "القراءة": "Reading",
+    "اللي اتبعت": "Sent",
+    "اللي طالب": "Requested by",
+    "اللي عدّل": "Edited by",
+    "اللي وصلك": "Reached you",
+    "المفتاح": "Key",
+    "بائع": "Seller",
+    "بحث في الصفحات": "Search the pages",
+    "برودكاست": "Broadcast",
+    "برودكاست جديد": "New broadcast",
+    "بيبعت…": "Sending…",
+    "بيعة بنص حر": "Free-text deal",
+    "تاريخ الإقفال": "Closing date",
+    "تسجيل الديل لسه مش متاح على السيرفر": "Logging a deal is not on the server yet",
+    "تسجيل ديل بنص حر لصاحب الشركة أو الهيد أوف سيلز أو التيم ليدر.": "Logging a free-text deal is for the owner, the head of sales or the team lead.",
+    "حجم النص": "Text size",
+    "ديل حصل بره الـ CRM أو على ليد مش مسجل. بيتحفظ على رقم العميل، وبيظهر على كارت الليد كتاريخ للعميل.": "A deal made outside the CRM, or on a lead that is not recorded. It is saved against the customer number and shows on the lead card as customer history.",
+    "رسالة لكل الفريق أو لناس معينة، وكل واحد ليه سطر قراءة لوحده.": "A message to the whole team or to specific people, with a read line for each of them.",
+    "رقم العميل": "Customer number",
+    "ريكوستات الوحدات والبرودكاست — في مكان واحد، بنفس قواعد الشل.": "Unit requests and broadcasts - in one place, with the same shell rules.",
+    "سبب الرفض": "Rejection reason",
+    "شاشة الريكوستات في وحدة الاستقبال والتوزيع.": "The requests screen in the intake and distribution module.",
+    "صاحب الشركة": "Owner",
+    "صفحات المعرفة": "Knowledge pages",
+    "صفحة جديدة": "New page",
+    "طلب رقم صاحب وحدة ريسيل. اللي حاطط الوحدة أو أي مدير يقدر يرد، والرد بيتسجل باسمه ووقته، ومينفعش يتغير بعد كده.": "A request for a resale unit owner's number. Whoever listed the unit or any manager can answer; the answer is recorded with their name and time and cannot change after that.",
+    "عرض": "View",
+    "فتحوها": "Opened it",
+    "لسه مقراش": "Not read yet",
+    "محتاج ملف": "Needs a file",
+    "محدش وصله، والرسالة اتشالت": "Nobody received it, and the message was removed",
+    "مرة": "time",
+    "مفيش برودكاست لسه.": "No broadcasts yet.",
+    "مفيش برودكاست وصلك.": "No broadcast has reached you.",
+    "مفيش حد في النطاق بتاعك": "Nobody in your scope",
+    "مفيش ديلز مسجلة لسه.": "No deals logged yet.",
+    "مفيش صفحات معرفة لسه.": "No knowledge pages yet.",
+    "مفيش طلبات ليك.": "No requests for you.",
+    "مفيش محتوى في الصفحة دي.": "This page has no content.",
+    "ملاحظة (اختياري)": "Note (optional)",
+    "ملفات": "Files",
+    "نفس الصفحات اللي جوه شجرة المعرفة، هنا كلها في مكان واحد. الصفحة بتتفتح على العقدة بتاعتها في الخريطة.": "The same pages as inside the knowledge tree, all in one place. A page opens on its node in the map.",
+    "هيتشال من التاريخ نهائي.": "It will be removed from history for good.",
+    "إنشاء": "Created",
+    "اسم المكتب": "Office name",
+    "الإعداد": "Setting",
+    "اللي غيّر": "Changed by",
+    "حجم السحبة": "Batch size",
+    "سجل الإعدادات لصاحب الشركة أو الهيد أوف سيلز": "The settings log is for the owner or the head of sales",
+    "سجل التغييرات لسه مش متظبط على السيرفر (ملف 110).": "The change log is not set up on the server yet (migration 110).",
+    "مفيش تغييرات في الفترة دي.": "No changes in this period.",
+    "موقع الحضور": "Attendance location",
+    "أي صف مش مسموح لصاحب الشركة يقراه بصلاحيات قاعدة البيانات": "Any row the owner is not allowed to read under the database rules",
+    "إجمالي الصفوف": "Total rows",
+    "التصدير اتوقف لأن مفيش لوج اتسجل. جرب تانى، و لو كررت قوللى.": "The export stopped because no log was recorded. Try again, and tell me if it repeats.",
+    "التصدير لصاحب الشركة بس": "Export is for the owner only",
+    "الصفحات": "Pages",
+    "بصمة الملف": "File fingerprint",
+    "بيتصدّر": "Exporting",
+    "بيقرأ الجداول": "Reading the tables",
+    "تصدير البيانات": "Export data",
+    "حسابات الدخول في auth.users: الإيميل والباسورد والجلسات": "Sign-in accounts in auth.users: email, password and sessions",
+    "مش في الملف": "Not in the file",
+    "مش مقروء": "Unreadable",
+    "مش موجود": "Missing",
+    "ملفات التخزين: صور CIL وصور الوحدات في Supabase Storage": "Storage files: CIL images and unit images in Supabase Storage",
     "وحدة": "Unit",
     "ابعث": "Send",
     "اتبعت تذكير لصاحب الوحدة": "A reminder was sent to the unit owner",
@@ -2019,7 +2106,7 @@
         var p = k.slice(0, 10);
         (PARTIAL.pre[p] = PARTIAL.pre[p] || []).push(k);
       }
-      if (k.length >= 4 && k.length <= 40) {
+      if (k.length >= 1 && k.length <= 40) {
         var f = k.slice(-8);
         (PARTIAL.suf[f] = PARTIAL.suf[f] || []).push(k);
       }
@@ -2050,7 +2137,11 @@
         k = suf[i];
         if (t.length > k.length && t.slice(-k.length) === k) {
           var head = t.slice(0, t.length - k.length);
-          if (/^[\d\s.,:\/()\-]+$/.test(head)) return { key: k, en: MAP[k], at: t.length - k.length };
+          /* a short label after a number ("100 م", "3 غرف") needs a strictly
+             numeric head, so a one-letter key cannot rewrite a sentence */
+          var strict = /^[\d\s.,]+$/.test(head);
+          var loose = k.length >= 4 && /^[\d\s.,:\/()\-]+$/.test(head);
+          if (strict || loose) return { key: k, en: MAP[k], at: t.length - k.length };
         }
       }
     }

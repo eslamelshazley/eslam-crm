@@ -2235,12 +2235,12 @@ function drawList(hostEl, opts) {
           <p class="muted" id="pastdeals-out-${i}" hidden></p>
         </div>` : ''}
       </div>
+      <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
+        <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
+        ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}" data-act="label-add" data-testid="lbl-add">+ ليبل</button>` : ''}
+      </div>
       ${(me && me.role_code === 'seller') ? '' : `<fieldset class="pbox" data-testid="box" id="pbox-lead_info-${i}" data-box="lead_info">
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('بيانات الليد'))}</legend>
-        <div class="lbldetail${canLabelLeads() ? '' : ' ro'}" data-lblrow="${i}">
-          <div class="lblchips">${lblChipsHtml(l, canLabelLeads(), i)}</div>
-          ${(canLabelLeads() && !ro) ? `<button class="ghost small lbladd" type="button" data-lbladd="${i}" data-act="label-add" data-testid="lbl-add">+ ليبل</button>` : ''}
-        </div>
         <div class="ldata" id="ldata-${i}"></div>
       </fieldset>`}
       <div class="actions">

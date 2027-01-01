@@ -935,9 +935,12 @@
         var host = document.getElementById('crmfree-screen');
         var pane = paneEl();
         if (!pane || !pane.contains(host)) { S.view = null; }
-        else markTab(S.view);
+        /* only while this screen is the one on show: another data tab can be open over
+           it, and re-marking ours then put two tabs on at once */
+        else if (getComputedStyle(host).display !== 'none') markTab(S.view);
       }
       injectTabs();
+      if (window.CRM_STRIP_MARK) window.CRM_STRIP_MARK();
     });
   }
 
@@ -947,7 +950,8 @@
       var k = b.getAttribute('data-crmfree');
       b.textContent = T('الفريلانسرز');
     });
-    if (S.view && document.getElementById('crmfree-screen')) open(S.view);
+    var fh = document.getElementById('crmfree-screen');
+    if (S.view && fh && getComputedStyle(fh).display !== 'none') open(S.view);
   }
 
   function boot() {

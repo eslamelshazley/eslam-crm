@@ -324,8 +324,9 @@ table.att td:nth-child(3),table.att td:nth-child(4),table.att td:nth-child(5){wh
   .dtable.kpi-stack tbody,.dtable.kpi-stack tr,.dtable.kpi-stack td{display:block; width:auto}
   .dtable.kpi-stack tr{border:1px solid var(--hair); border-radius:12px; margin:0 0 10px; padding:8px 10px}
   .dtable.kpi-stack tr[data-testid="admin-kpi-total"]{background:#fbfaf9}
-  .dtable.kpi-stack td{border:0; padding:3px 0; display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:10px; text-align:end; white-space:normal; overflow-wrap:anywhere}
-  .dtable.kpi-stack td::before{content:attr(data-label); color:var(--ink2); font-size:12px; font-weight:600; text-align:start; white-space:normal}
+  /* a later rule sets nowrap on .dtable td, so the stacked cells say it themselves */
+  .dtable.kpi-stack td{border:0; padding:3px 0; display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:10px; text-align:end; white-space:normal !important; overflow-wrap:anywhere}
+  .dtable.kpi-stack td::before{content:attr(data-label); color:var(--ink2); font-size:12px; font-weight:600; text-align:start; white-space:normal !important}
   .dtable.kpi-stack td[data-col="name"]{font-weight:700; border-bottom:1px solid var(--hair); margin-bottom:6px; padding-bottom:6px}
   .dtable.kpi-stack td[data-col="name"]::before{content:""}
 }

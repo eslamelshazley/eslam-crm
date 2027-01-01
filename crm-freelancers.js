@@ -770,6 +770,28 @@
   }
   window.CRM_STRIP_MARK = markVisible;
 
+  /* closing a screen puts back what was there when it opened. The screen underneath
+     can be gone by then - the blocked numbers remove themselves the moment another
+     tab is picked - so when nothing but the strip is left, the data table is what is
+     underneath and it comes back. */
+  function restorePane(pane, prev) {
+    if (!pane) return;
+    var left = [];
+    Array.prototype.forEach.call(pane.children, function (el) {
+      var on = (!prev || prev.indexOf(el) >= 0);
+      el.style.display = on ? '' : 'none';
+      if (on) left.push(el);
+    });
+    var onlyStrip = left.every(function (el) {
+      return el.id === 'crmfree-data-strip' || el.id === 'crmadmin-strip' || el.classList.contains('leads-nav');
+    });
+    if (onlyStrip) {
+      var ob = document.getElementById('owner-body');
+      if (ob) ob.style.display = '';
+    }
+  }
+  window.CRM_PANE_RESTORE = restorePane;
+
   function markTab(view) {
     /* one tab is the current one: the strip is shared with the blocked numbers and
        the export screen, so clearing first keeps a stale "on" from sitting beside it */
@@ -885,9 +907,8 @@
     var pane = paneEl();
     var ci = document.getElementById('ci-screen');
     if (ci) ci.remove();
-    if (pane) Array.prototype.forEach.call(pane.children, function (el) {
-      el.style.display = (!S.prev || S.prev.indexOf(el) >= 0) ? '' : 'none';
-    });
+    if (window.CRM_PANE_RESTORE) window.CRM_PANE_RESTORE(pane, S.prev);
+    else if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
     if (host) host.remove();
     if (window.CRM_STRIP_MARK) window.CRM_STRIP_MARK();
     S.view = null;

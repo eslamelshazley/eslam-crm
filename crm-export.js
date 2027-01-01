@@ -417,9 +417,8 @@
     var pane = paneEl();
     var ci = document.getElementById('ci-screen');
     if (ci) ci.remove();
-    if (pane) Array.prototype.forEach.call(pane.children, function (el) {
-      el.style.display = (!S.prev || S.prev.indexOf(el) >= 0) ? '' : 'none';
-    });
+    if (window.CRM_PANE_RESTORE) window.CRM_PANE_RESTORE(pane, S.prev);
+    else if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
     if (host) host.remove();
     S.open = false;
     if (window.CRM_STRIP_MARK) window.CRM_STRIP_MARK();

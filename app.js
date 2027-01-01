@@ -193,6 +193,19 @@ async function loadStatuses() {
   return statuses;
 }
 
+/* D-PICK-01: one entry per status code, whatever the table holds - the picker offered
+   "New" twice. Used by every result picker so they all show the same list. */
+function pickableStatuses(cur) {
+  const seen = new Set();
+  return (statuses || []).filter((x) => {
+    if (!x || !x.code) return false;
+    if (!(x.active !== false || x.code === cur)) return false;
+    if (seen.has(x.code)) return false;
+    seen.add(x.code);
+    return true;
+  });
+}
+
 let bootTries = 0;
 
 function checkBuild() {
@@ -2238,7 +2251,7 @@ function drawList(hostEl, opts) {
       <fieldset class="pbox" data-testid="box" id="pbox-result-${i}" data-box="result" ${ro ? 'hidden' : ''}>
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('النتيجة'))}</legend>
         <select id="f-status-${i}" data-f="result">
-          ${statuses.filter((x) => pickable(x, code || 'new')).map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(statusName(x))}</option>`).join('')}
+          ${pickableStatuses(code || 'new').map((x) => `<option value="${x.code}" ${x.code === (code || 'new') ? 'selected' : ''}>${esc(statusName(x))}</option>`).join('')}
           ${(l.meeting && l.meeting.held) ? `<option value="__sale" data-testid="deal-option">${esc(tr(PANEL_TITLES.sale))}</option>` : ''}
         </select>
         <label class="dnc-toggle" for="dnc-${i}"><input type="checkbox" id="dnc-${i}" data-testid="dnc-${i}" data-f="is_dnc" ${l.is_dnc ? 'checked' : ''}> ${esc(tr('DND — مش يتكلم تانى'))}</label>
@@ -3865,7 +3878,7 @@ function drawLead() {
 
       <label for="f-status">النتيجة</label>
       <select id="f-status">
-        ${statuses.map((x) => `<option value="${x.code}" ${x.code === (s.status_code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
+        ${pickableStatuses(s.status_code || 'new').map((x) => `<option value="${x.code}" ${x.code === (s.status_code || 'new') ? 'selected' : ''}>${esc(x.name_ar)}</option>`).join('')}
       </select>
 
       <div class="fld rl-add-wrap" id="rlwrap" ${s.status_code === 'has_resale' ? '' : 'hidden'}>

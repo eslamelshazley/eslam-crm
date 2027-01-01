@@ -2381,7 +2381,7 @@ function drawList(hostEl, opts) {
       </div>
 
 
-      <fieldset class="pbox" data-testid="box" id="pbox-audit-${i}" data-box="audit">
+      ${(me && me.role_code === 'seller') ? '' : `<fieldset class="pbox" data-testid="box" id="pbox-audit-${i}" data-box="audit">
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('سجل التغييرات'))}</legend>
         <div class="row">
           <div><label for="au-person-${i}">${esc(tr('مين'))}</label>
@@ -2390,7 +2390,7 @@ function drawList(hostEl, opts) {
           <div><label for="au-to-${i}">${esc(tr('إلى'))}</label><input id="au-to-${i}" type="date" data-testid="lead-audit-to"></div>
         </div>
         <ul class="plain audit-list" id="lead-audit-${i}" data-t="trail" data-testid="lead-audit"></ul>
-      </fieldset>
+      </fieldset>`}
       <fieldset class="pbox" data-testid="box" id="pbox-history-${i}" data-box="history">
         <legend class="pbox-t" data-testid="box-title" data-box-title>${esc(tr('تاريخ المكالمات'))}<span class="cnt">· ${(l.attempts || []).length}</span></legend>
         <button class="hist-toggle" type="button" data-hist="${i}">${esc(tr('اعرض المكالمات'))}</button>

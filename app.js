@@ -1453,11 +1453,15 @@ async function loadSellerTabInner(tab, opts) {
         .order('added_at').order('lead_id');
       const ids = (links || []).map((l) => l.lead_id);
       /* 0636: عدد السحبة نفسه — قبل ما الليدز اللي اتحركت للمتابعة/الميتنج يتشالوا من التاب */
-      sellerState.batchLinks = ids.length;
+      sellerState.batchLinks = 0;
       ids.forEach((id) => inBatch.add(id));
       if (ids.length) {
         const { data: ls } = await sb.from('leads')
           .select('id, full_name, phone_e164, project, attempt_count, is_dnc, dnc_reason, owner_id, closed_at, closed_by, updated_at, entered_at').in('id', ids);
+        /* D-BATCH-02: the card counts the leads the seller can actually read, not the
+           links. A link whose lead is not theirs is not a lead that moved on - counting
+           links reported "9 moved on" when two had. */
+        sellerState.batchLinks = (ls || []).length;
         const order = new Map(ids.map((id, i) => [id, i]));
         rows = (ls || []).slice().sort((x, y) => order.get(x.id) - order.get(y.id));
       }
@@ -1822,6 +1826,11 @@ function refusalOf(error) {
     } else {
       const mc = /(?:code|refused)[=:]([a-z_]+)/i.exec(detail);
       if (mc) code = mc[1];
+      /* D-BATCH-04: close_batch sends 'open=7; leads=Name · Name' - plain text, not JSON.
+         The names were read out of JSON only, so the refusal listed nothing. */
+      const ml = /leads=([^;]*)/i.exec(detail);
+      if (ml && ml[1].trim()) names = ml[1].split('·').map((x) => x.trim()).filter(Boolean);
+      if (!code && /open=\d+/i.test(detail)) code = 'close_open_leads';
     }
   }
   if (!code) {

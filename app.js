@@ -8430,6 +8430,13 @@ async function renderOwnerBody(opts) {
     hostPane.querySelectorAll(':scope > #crmadmin-screen').forEach((el) => el.remove());
     hostPane.querySelectorAll(':scope > *').forEach((el) => { el.style.display = ''; });
   }
+  /* D-STRIP-01: the modules inject their own strips into the pane - the admin strip
+     carries the KPI button, the free strip carries the data sub-tabs. They belong to
+     البيانات only; on any other tab they stayed behind and read as a stray strip
+     ("KPI | Freelancers") above the screen. */
+  if (ownerState.tab !== 'data') {
+    document.querySelectorAll('#crmadmin-strip, #crmfree-data-strip').forEach((el) => el.remove());
+  }
   /* LLD X2: on a manager's rail the pipeline is painted straight into the body, so the
      declared id goes on a plain wrapper that holds exactly what the screen paints. Nothing
      else is added to it: no class, no style, no other attribute, so the cards inside keep

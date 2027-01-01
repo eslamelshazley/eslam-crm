@@ -306,7 +306,13 @@ table.att td:nth-child(3),table.att td:nth-child(4),table.att td:nth-child(5){wh
   html[dir="rtl"] .tgutter{box-shadow:-6px 0 6px -6px rgba(37,31,33,.18)}
 }
 
-.dbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.dbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; min-width:0}
+/* D-LAYOUT-01: a card header is a row of a title and its controls. At phone width the
+   controls overflowed the card and sat on the line under it (the notifications screen's
+   mark-all-read button did). The header wraps, the title takes the room that is left and
+   the controls keep their size. */
+.dbar>h2,.dbar>h1{flex:1 1 auto; min-width:0; margin:0}
+.dbar>button,.dbar>.tag,.dbar>.chip,.dbar>.muted{flex:0 0 auto; max-width:100%}
 .dsort{max-width:220px; font-size:14px; padding:8px 10px}
 .dwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--hair); border-radius:12px}
 .dtable{width:100%; border-collapse:collapse; font-size:13px; min-width:840px}

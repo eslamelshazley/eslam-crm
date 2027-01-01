@@ -1383,29 +1383,17 @@
       var s0 = (st.data || [])[0] || {};
       var label = { batch_size: 'حجم الباتش', max_attempts: 'أقصى محاولات', attempts_window_days: 'نافذة المحاولات (أيام)',
         lock_hours: 'قفل الليد (ساعات)', first_attempt_hours: 'أول محاولة (ساعات)', final_status_hours: 'الحالة النهائية (ساعات)',
-        unlock_percent: 'نسبة الفتح', retention_months: 'الاحتفاظ (شهور)', work_start: 'بداية العمل', work_end: 'نهاية العمل',
+        /* D-DUP-04: retention_months is not listed here - the Retention card below owns
+           that figure, and printing it in two cards on one screen is the same number twice. */
+        unlock_percent: 'نسبة الفتح', work_start: 'بداية العمل', work_end: 'نهاية العمل',
         office_label: 'المكتب', office_radius_m: 'نطاق المكتب (م)', sale_rate_closing: 'نسبة البيع' };
       setRows = Object.keys(label).filter(function (k) { return k in s0; }).map(function (k) { return [label[k], String(s0[k])]; });
     } catch (e) { setRows = []; }
     html += card('الإعدادات', tableHtml(['إعداد', 'القيمة'], setRows, 'admin-ops-settings'));
 
-    var jobs = [];
-    var jobsRefused = false;
-    try {
-      var jr = await sb.from('backup_jobs').select('id, created_at, kind, total_rows, checksum, file_name, file_bytes, status').order('created_at', { ascending: false }).limit(10);
-      /* D-BACKUP-01: the backups belong to the owner. A head of sales read this card as
-         "no data", which is the screen saying the backups do not exist rather than that
-         this role cannot see them. */
-      if (jr.error) jobsRefused = true;
-      else if (S.role !== 'owner') jobsRefused = true;
-      jobs = (jr.data || []).map(function (j) {
-        return [dt(j.created_at), j.kind, num(j.total_rows), num(j.file_bytes), String(j.checksum || '').slice(0, 12), j.file_name || '', j.status || ''];
-      });
-    } catch (e) { jobsRefused = true; }
-    html += jobsRefused
-      ? card('النسخ الاحتياطي', '<p class="muted" data-testid="admin-ops-backup-denied">' + T('النسخ الاحتياطي متاح للمالك بس — دورك مش بيشوفها.') + '</p>')
-      : card('النسخ الاحتياطي', tableHtml(['الوقت', 'نوع', 'الصفوف', 'الحجم', 'البصمة', 'ملف', 'الحالة'], jobs, 'admin-ops-backup'));
-
+    /* D-DUP-05: the backups card is gone from here. أدوات -> النسخ الاحتياطي is the
+       backup screen (it takes a backup, tests a file and restores), and this card was a
+       read-only second copy of the same jobs. */
     var faultRows = [];
     try {
       var fr = await figure('faults');

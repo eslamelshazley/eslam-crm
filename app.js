@@ -843,7 +843,7 @@ const LEAD_KEYS = ['batch', 'longterm', 'follow', 'meet', 'done', 'campaign', 'c
 /* M-CLOSED-01: مقفولة merged into أدوات -> البيعات والريسيل. That screen already draws
    the closed deals with their commissions, so the merge is the tab going, not a second
    copy of the table. */
-const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['dist', 'التوزيع']];
+const LEAD_SUBS = [['batch', 'الباتش'], ['campaign', 'كامبين ليدز'], ['longterm', 'اهتمام مستقبلي'], ['follow', 'الفولو اب'], ['meet', 'الميتنج'], ['done', 'ميتنج تم'], ['closed', 'البيعات المقفولة'], ['dist', 'التوزيع']];
 /* 0685: S-PIPE — the rules name the sub-tabs [data-sub="batch|campaign|future|follow|meeting|held"].
    The app's own keys stay as they are; each tab carries both. */
 const SUB_ALIAS = { batch: 'batch', campaign: 'campaign', longterm: 'future', follow: 'follow', meet: 'meeting', done: 'held', closed: 'closed' };
@@ -1362,7 +1362,22 @@ async function loadSellerTabInner(tab, opts) {
   sellerState.shownKey = sKey;
   if (sellerState.tab === 'cal') { await drawCalendar('seller', sRestored); return; }
   if (sellerState.tab === 'longterm') { await drawLongTermSeller(); return; }
-  if (sellerState.tab === 'closed') { await drawClosedDeals(sRestored); return; }
+  if (sellerState.tab === 'closed') {
+    /* D-CLOSED-01: the closed deals are a pipeline tab now, where he looks for them,
+       and the copy under أدوات is gone. The module owns the list - it carries the
+       Update button and the whole-team line - so the tab hands it the host. */
+    if (!(sRestored && $('seller').querySelector('#deals-resale-mount'))) {
+      $('seller').innerHTML = shell('closed', '<div id="deals-resale-mount"></div>', 'seller');
+      bindRail((k) => loadSellerTab(k));
+    }
+    const closedHost = $('seller').querySelector('#deals-resale-mount');
+    if (closedHost && window.CRM_DEALS_RESALE && typeof window.CRM_DEALS_RESALE.render === 'function') {
+      window.CRM_DEALS_RESALE.render(closedHost);
+      return;
+    }
+    await drawClosedDeals(sRestored);
+    return;
+  }
   if (sellerState.tab === 'resale') { await drawResale('seller'); return; }
   /* LLD-1223/1225: a team lead gets the data screen on their own rail, painted inside
      the shell like the other seller-side tabs so the rail stays reachable. */
@@ -7659,7 +7674,11 @@ function modulesFor(scope) {
     return true;
   });
 }
-function moduleTools() { return modulesFor().filter((m) => !m.rail); }
+function moduleTools() {
+  /* D-CLOSED-01: البيعات والريسيل was the closed-deals door; it is a pipeline tab now,
+     so the module keeps its render and loses its place in أدوات. One door. */
+  return modulesFor().filter((m) => !m.rail && m.key !== 'deals-resale');
+}
 function moduleRail() { return modulesFor().filter((m) => m.rail); }
 
 function drawTools(which, body) {

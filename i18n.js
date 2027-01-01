@@ -660,6 +660,7 @@
     "النسخ الاحتياطي": "Backup",
     "إدارة": "Management",
     "البيعات والريسيل": "Sales and resale",
+    "البيعات المقفولة": "Done sales",
     "معدلات العمولة": "Commission rates",
     "كلها نسبة من سعر البيعة: البائع اللي قفل، التيم ليدر، والفريلانسر. السيلز بيشوفها ومش بيعدّلها.": "All of them are a share of the sale price: the seller who closed, the team lead, and the freelancer. Sellers see them and cannot edit them.",
     "نسبة الفريلانسر (%)": "Freelancer share (%)",

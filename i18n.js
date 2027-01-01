@@ -896,7 +896,6 @@
     "البيعة اتلغت والليد اتفتح": "Sale voided and the lead reopened",
     "روح لصفحة الليدز": "Go to the leads page",
     "محمد عبد الله": "Mohamed Abdallah",
-    "حملة ديسمبر — بالم هيلز": "December campaign — Palm Hills",
     "01000000001, محمد, بالم هيلز": "01000000001, Mohamed, Palm Hills",
     "اكتب هنا الشرح، الأسعار، ملاحظات المطور...": "Write the description, prices and developer notes here...",
     "اكتوبر": "October",

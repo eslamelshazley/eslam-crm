@@ -2187,11 +2187,13 @@ function drawList(hostEl, opts) {
           const lastCall = calls.length ? calls[calls.length - 1] : null;
           const lastResult = (s && s.updated_at) || null;
           const lastUpdate = l.updated_at || null;
-          const fmt = (v) => (v ? crmDT(v) : '—');
+          /* D-TIMES-01: three chips sat on one spot and printed over each other, and an
+             empty one printed a dash in front of a full one. Last update is gone from the
+             row; each remaining time is its own chip and an empty one prints nothing. */
+          const fmt = (v) => (v ? crmDT(v) : '');
           return `<span class="lrow-times" data-testid="row-times">`
-            + `<i data-t="last-call" title="${esc(tr('آخر مكالمة'))}">${esc(fmt(lastCall))}</i>`
-            + `<i data-t="last-result" title="${esc(tr('آخر نتيجة'))}">${esc(fmt(lastResult))}</i>`
-            + `<i data-t="last-update" title="${esc(tr('آخر تحديث'))}">${esc(fmt(lastUpdate))}</i>`
+            + (lastCall ? `<i data-t="last-call" title="${esc(tr('آخر مكالمة'))}">${esc(fmt(lastCall))}</i>` : '')
+            + (lastResult ? `<i data-t="last-result" title="${esc(tr('آخر نتيجة'))}">${esc(fmt(lastResult))}</i>` : '')
             + `</span>`;
         })()}
         ${l.is_dnc ? `<span class="chip mini dnc" data-testid="row-chip-dnd" data-chip="dnd">DND · ${esc(l.dnc_reason || '')}</span>` : `<span class="chip mini stchip${code === 'future_potential' ? ' future' : ''}" data-chip="result" data-testid="row-chip-result"${answered ? '' : ' hidden'}>${esc(answered ? st.name_ar : '')}</span>`}

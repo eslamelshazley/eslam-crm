@@ -2915,3 +2915,8 @@ html[data-theme="dark"] .offlinenotice{background:#2A2312;border-color:#4A3D17;c
 @media (max-width:430px){
   .rail .lbl{font-size:8px; letter-spacing:-0.1px; line-height:1.1; overflow-wrap:anywhere}
 }
+
+/* D-TIMES-01: the row's times are separate chips in a row - they used to print on top of
+   each other - and none of them is struck through. */
+.lrow-times{display:inline-flex; flex-wrap:wrap; gap:8px; align-items:baseline}
+.lrow-times i{font-style:normal; text-decoration:none; white-space:nowrap}

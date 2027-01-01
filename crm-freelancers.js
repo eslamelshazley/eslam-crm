@@ -751,6 +751,25 @@
     }
   }
 
+  /* one strip, several screens behind it: whatever is on screen is the tab that is on.
+     Each screen restores only what was visible when it opened, so a screen closing does
+     not put the data table back on top of the screen the user came from. */
+  function markVisible() {
+    var box = document.getElementById('crmfree-data-strip');
+    var pane = paneEl();
+    if (!box || !pane) return;
+    var shown = function (id) {
+      var el = document.getElementById(id);
+      return !!(el && pane.contains(el) && getComputedStyle(el).display !== 'none');
+    };
+    var on = shown('crmadmin-screen') ? '[data-crmadmin="open"]'
+      : shown('crmexport-screen') ? '[data-crmexport]'
+        : shown('crmfree-screen') ? '[data-crmfree]'
+          : shown('ci-screen') ? '[data-sub="dnd"]' : null;
+    box.querySelectorAll('.sub-tab').forEach(function (b) { b.classList.toggle('on', !!on && b.matches(on)); });
+  }
+  window.CRM_STRIP_MARK = markVisible;
+
   function markTab(view) {
     /* one tab is the current one: the strip is shared with the blocked numbers and
        the export screen, so clearing first keeps a stale "on" from sitting beside it */
@@ -849,6 +868,7 @@
       host.className = 'crmfree-screen';
       pane.appendChild(host);
     }
+    S.prev = Array.prototype.filter.call(pane.children, function (el) { return getComputedStyle(el).display !== 'none'; });
     Array.prototype.forEach.call(pane.children, function (el) {
       var keep = el === host || el.classList.contains('leads-nav') || el.id === 'crmfree-data-strip';
       if (!keep) el.style.display = 'none';
@@ -865,8 +885,11 @@
     var pane = paneEl();
     var ci = document.getElementById('ci-screen');
     if (ci) ci.remove();
-    if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
+    if (pane) Array.prototype.forEach.call(pane.children, function (el) {
+      el.style.display = (!S.prev || S.prev.indexOf(el) >= 0) ? '' : 'none';
+    });
     if (host) host.remove();
+    if (window.CRM_STRIP_MARK) window.CRM_STRIP_MARK();
     S.view = null;
     var strip = tabStrip();
     if (strip) strip.querySelectorAll('[data-crmfree]').forEach(function (b) { b.classList.remove('on'); });

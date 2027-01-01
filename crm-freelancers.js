@@ -774,10 +774,11 @@
      can be gone by then - the blocked numbers remove themselves the moment another
      tab is picked - so when nothing but the strip is left, the data table is what is
      underneath and it comes back. */
-  function restorePane(pane, prev) {
+  function restorePane(pane, prev, host) {
     if (!pane) return;
     var left = [];
     Array.prototype.forEach.call(pane.children, function (el) {
+      if (el === host) return;          /* this one is on its way out */
       var on = (!prev || prev.indexOf(el) >= 0);
       el.style.display = on ? '' : 'none';
       if (on) left.push(el);
@@ -907,7 +908,7 @@
     var pane = paneEl();
     var ci = document.getElementById('ci-screen');
     if (ci) ci.remove();
-    if (window.CRM_PANE_RESTORE) window.CRM_PANE_RESTORE(pane, S.prev);
+    if (window.CRM_PANE_RESTORE) window.CRM_PANE_RESTORE(pane, S.prev, host);
     else if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
     if (host) host.remove();
     if (window.CRM_STRIP_MARK) window.CRM_STRIP_MARK();

@@ -417,7 +417,7 @@
     var pane = paneEl();
     var ci = document.getElementById('ci-screen');
     if (ci) ci.remove();
-    if (window.CRM_PANE_RESTORE) window.CRM_PANE_RESTORE(pane, S.prev);
+    if (window.CRM_PANE_RESTORE) window.CRM_PANE_RESTORE(pane, S.prev, host);
     else if (pane) Array.prototype.forEach.call(pane.children, function (el) { el.style.display = ''; });
     if (host) host.remove();
     S.open = false;

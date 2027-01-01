@@ -1993,6 +1993,10 @@
 
   function lookup(text) {
     if (!text) return null;
+    /* 2027-01-01: the screens call T('...') with a trailing space where a number
+       follows, so the exact key missed and the sentence stayed Arabic. */
+    text = String(text).replace(/^\s+/, '').replace(/\s+$/, '');
+    if (!text) return null;
     if (Object.prototype.hasOwnProperty.call(MAP, text)) return MAP[text];
     for (var i = 0; i < PATTERNS.length; i++) {
       var m = text.match(PATTERNS[i][0]);

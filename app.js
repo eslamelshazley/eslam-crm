@@ -4050,7 +4050,10 @@ async function closeBatch() {
       : (ref.message || 'مش عارف أقفل السحبة');
     toast(text, true, open ? 'err.close_open_leads' : (ref.code ? 'err.' + ref.code : undefined));
     if (open) showBlockingLeads(ref.names, text);
-    if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'fault');
+    /* D-NOISE-01: a close refused because leads are still open is the seller being told
+       to work them - not a fault. It was reported as one, so every refusal rang a
+       notification with "refused:close_open_leads" in it. Info, like the pull refusal. */
+    if (window.CRM_OPS) window.CRM_OPS.fault('close', error.message, { screen: 'pipeline', batch: sellerState.batch.id, code: (error.code || '') }, 'info');
     return;
   }
   toast('السحبة اتقفلت');

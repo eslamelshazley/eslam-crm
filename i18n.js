@@ -1427,7 +1427,7 @@
     "اتحفظت الأولويات": "Priorities saved",
     "اختار ليبل": "Pick a label",
     "مفيش سيلز": "No sellers",
-    "إدارة الليبلز": "Manage labels",
+    "إدارة الليبلز": "Labels",
     "اتحفظ الليبل": "Label saved",
     "اتمسح الليبل": "Label deleted",
     "اتحفظ التوزيع": "Distribution saved",

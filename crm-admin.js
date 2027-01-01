@@ -1620,7 +1620,9 @@
   window.CRM_ADMIN = {
     version: '20261230-01',
     mount: mountInto,
-    open: open, close: close,
+    /* D-DUP-06: open('audit') lands on a named tab, so another screen can send the
+       reader to the one home of the logs instead of drawing a copy of them. */
+    open: function (k) { if (k) S.tab = k; return open(); }, close: close,
     tab: function (k) { return openTab(k); },
     /* one reader, exported: a second screen compares or totals without writing its own arithmetic (LLD-573) */
     kpi: function (b) { return figure('kpi', b); },

@@ -1401,198 +1401,23 @@
   }
 
   /* ---------- the logs ----------------------------------------------------- */
-  var KINDS = [
-    { key: 'account', label: 'سجل الحسابات', audience: 'owner' },
-    { key: 'export', label: 'سجل التصدير', audience: 'wide' },
-    { key: 'distribution', label: 'سجل التوزيع', audience: 'staff' },
-    { key: 'settings', label: 'سجل الإعدادات', audience: 'wide' }
-  ];
-
-  function kindsFor() {
-    return KINDS.filter(function (k) {
-      if (k.audience === 'owner') return isOwner();
-      if (k.audience === 'wide') return isWide();
-      return isStaff();
-    });
-  }
-
+  /* D-DUP-06: one home for the logs. They live in the KPI screen's Audit tab (lead,
+     accounts, export, distribution and settings). This screen used to draw a second
+     copy of four of them; it now says where they are and opens that tab. */
   async function drawLogs() {
     var b = bodyEl();
     if (!b) return;
-    var kinds = kindsFor();
-    if (!kinds.length) {
-      b.innerHTML = '<div class="card">' + msgErr(T('السجلات دي للمالك والهيد أوف سيلز والتيم ليدر')) + '</div>';
-      return;
-    }
-    var ok = kinds.some(function (k) { return k.key === S.log.kind; });
-    if (!ok) S.log.kind = kinds[0].key;
-    if (!S.users) await loadUsers(true);
-    b = bodyEl();
-    if (!b) return;
-    b.innerHTML =
-      '<div class="card" id="screen-audit">' +
-        '<div class="ppl-bar"><h2>' + T('السجلات') + '</h2></div>' +
-        '<div class="ppl-kinds">' + kinds.map(function (k) {
-          return '<button type="button" class="sub-tab' + (k.key === S.log.kind ? ' on' : '') + '" data-kind="' + k.key + '">' + esc(T(k.label)) + '</button>';
-        }).join('') + '</div>' +
-        '<div class="row">' +
-          '<div><label for="ppl-l-actor">' + T('اللي عملها') + '</label>' +
-            '<select id="ppl-l-actor"><option value="">' + T('الكل') + '</option>' +
-              (S.users || []).map(function (u) {
-                return '<option value="' + esc(u.id) + '"' + (S.log.actor === u.id ? ' selected' : '') + '>' + esc(userLabel(u)) + '</option>';
-              }).join('') +
-            '</select></div>' +
-          '<div><label for="ppl-l-from">' + T('من') + '</label><input id="ppl-l-from" type="date" value="' + esc(S.log.from) + '"></div>' +
-          '<div><label for="ppl-l-to">' + T('إلى') + '</label><input id="ppl-l-to" type="date" value="' + esc(S.log.to) + '"></div>' +
-        '</div>' +
-        '<div class="actions">' +
-          '<button class="primary small" type="button" data-act="log-apply">' + T('تطبيق') + '</button>' +
-          (S.log.kind === 'settings' && window.CRM_SETTINGS_LOG && window.CRM_SETTINGS_LOG.open
-            ? '<button class="ghost small" type="button" data-act="log-open">' + T('افتتح سجل الإعدادات') + '</button>' : '') +
-        '</div>' +
-        '<div id="ppl-l-out"><p class="muted">' + T('بيجيب السجل') + '…</p></div>' +
+    b.innerHTML = '<div class="card" id="screen-audit">' +
+      '<div class="ppl-bar"><h2>' + T('السجلات') + '</h2></div>' +
+      '<p class="muted">' + T('السجلات كلها في تاب التدقيق جوه شاشة KPI.') + '</p>' +
+      '<div class="actions"><button class="primary small" type="button" data-act="logs-open">' + T('افتح السجلات') + '</button></div>' +
       '</div>';
-    wireLogs();
-    await loadLog();
-    paintLog();
-  }
-
-  function wireLogs() {
-    var b = bodyEl();
-    if (!b) return;
-    b.querySelectorAll('[data-kind]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        S.log.kind = btn.dataset.kind;
-        S.log.rows = null;
-        drawLogs();
-      });
+    var go = b.querySelector('[data-act="logs-open"]');
+    if (go) go.addEventListener('click', function () {
+      if (window.CRM_ADMIN && typeof window.CRM_ADMIN.open === 'function') window.CRM_ADMIN.open('audit');
     });
-    var ap = b.querySelector('[data-act="log-apply"]');
-    if (ap) ap.addEventListener('click', function () {
-      S.log.actor = val('ppl-l-actor');
-      S.log.from = val('ppl-l-from');
-      S.log.to = val('ppl-l-to');
-      S.log.rows = null;
-      drawLogs();
-    });
-    var op = b.querySelector('[data-act="log-open"]');
-    if (op) op.addEventListener('click', function () { window.CRM_SETTINGS_LOG.open(); });
   }
 
-  async function loadLog() {
-    var L = S.log;
-    if (L.kind === 'settings') {
-      var args = { p_limit: 300 };
-      if (L.from) args.p_from = L.from;
-      if (L.to) args.p_to = L.to;
-      var r = await sb.rpc('crm_settings_log', args);
-      L.err = r.error || null;
-      L.rows = (r.data && r.data.rows) || [];
-      return;
-    }
-    var q = sb.from('audit_log')
-      .select('id, at, actor_id, action, entity, entity_id, detail')
-      .eq('action', L.kind)
-      .order('at', { ascending: false })
-      .limit(300);
-    if (L.actor) q = q.eq('actor_id', L.actor);
-    if (L.from) q = q.gte('at', new Date(L.from + 'T00:00:00').toISOString());
-    if (L.to) q = q.lte('at', new Date(L.to + 'T23:59:59.999').toISOString());
-    var res = await q;
-    L.err = res.error || null;
-    L.rows = res.data || [];
-  }
-
-  function metaText(meta) {
-    if (!meta || typeof meta !== 'object') return '';
-    var parts = [];
-    Object.keys(meta).forEach(function (k) {
-      var v = meta[k];
-      if (v === null || v === undefined || v === '' || typeof v === 'object') return;
-      parts.push(k + ': ' + String(v));
-    });
-    return parts.slice(0, 4).join(' · ');
-  }
-
-  function paintLog() {
-    var out = document.getElementById('ppl-l-out');
-    if (!out) return;
-    var L = S.log;
-    if (L.err) { out.innerHTML = msgErr(errText(L.err)); return; }
-    var rows = L.rows || [];
-    var byId = byIdMap();
-    var kind = L.kind;
-
-    if (!rows.length) {
-      var why = kind === 'distribution'
-        ? T('مفيش تحويلات مسجلة. التحويل بيتسجل في السجل من الشاشة اللي بتعمل التحويل، ولسه مفيش حاجة بتكتبه.')
-        : (kind === 'account' && !isOwner() ? T('سجل الحسابات لصاحب الشركة.') : T('مفيش صفوف'));
-      out.innerHTML = '<p class="muted" data-t="empty">' + esc(why) + '</p>';
-      return;
-    }
-
-    var head, body;
-    if (kind === 'settings') {
-      head = '<th>' + T('التاريخ') + '</th><th>' + T('اللي عملها') + '</th><th>' + T('الجدول') + '</th><th>' + T('الحقل') + '</th><th>' + T('قبل') + '</th><th>' + T('بعد') + '</th>';
-      body = rows.map(function (x) {
-        return '<tr data-kind="settings" data-row="' + esc(x.id) + '">' +
-          '<td' + LTR() + '>' + esc(whenText(x.at)) + '</td>' +
-          '<td>' + esc(x.actor_name || '—') + '</td>' +
-          '<td>' + esc(x.entity || '—') + '</td>' +
-          '<td>' + esc(x.field || '—') + '</td>' +
-          '<td' + LTR() + '>' + esc(x.old_value === null ? '—' : x.old_value) + '</td>' +
-          '<td' + LTR() + '>' + esc(x.new_value === null ? '—' : x.new_value) + '</td>' +
-        '</tr>';
-      }).join('');
-    } else if (kind === 'distribution') {
-      head = '<th>' + T('التاريخ') + '</th><th>' + T('من') + '</th><th>' + T('إلى') + '</th><th>' + T('العدد') + '</th><th>' + T('السبب') + '</th>';
-      body = rows.map(function (x) {
-        var m = (x.detail && x.detail.meta) || {};
-        return '<tr data-kind="distribution" data-row="' + esc(x.id) + '">' +
-          '<td' + LTR() + '>' + esc(whenText(x.at)) + '</td>' +
-          '<td>' + esc(byId.get(x.actor_id) ? userLabel(byId.get(x.actor_id)) : (x.actor_id || '—')) + '</td>' +
-          '<td>' + esc(m.to_seller_name || (m.to_seller && byId.get(m.to_seller) ? userLabel(byId.get(m.to_seller)) : '') || '—') + '</td>' +
-          '<td>' + esc(m.count === undefined ? '—' : m.count) + '</td>' +
-          '<td>' + esc(m.reason || '—') + '</td>' +
-        '</tr>';
-      }).join('');
-    } else if (kind === 'export') {
-      head = '<th>' + T('التاريخ') + '</th><th>' + T('اللي عملها') + '</th><th>' + T('التفاصيل') + '</th>';
-      body = rows.map(function (x) {
-        var m = (x.detail && x.detail.meta) || {};
-        return '<tr data-kind="export" data-row="' + esc(x.id) + '">' +
-          '<td' + LTR() + '>' + esc(whenText(x.at)) + '</td>' +
-          '<td>' + esc(byId.get(x.actor_id) ? userLabel(byId.get(x.actor_id)) : (x.actor_id || '—')) + '</td>' +
-          '<td>' + esc(metaText(m) || (x.detail && x.detail.field) || '—') + '</td>' +
-        '</tr>';
-      }).join('');
-    } else {
-      head = '<th>' + T('التاريخ') + '</th><th>' + T('اللي عملها') + '</th><th>' + T('الجدول') + '</th><th>' + T('الحقل') + '</th><th>' + T('قبل') + '</th><th>' + T('بعد') + '</th>';
-      body = rows.map(function (x) {
-        var d = x.detail || {};
-        return '<tr data-kind="account" data-row="' + esc(x.id) + '">' +
-          '<td' + LTR() + '>' + esc(whenText(x.at)) + '</td>' +
-          '<td>' + esc(byId.get(x.actor_id) ? userLabel(byId.get(x.actor_id)) : (x.actor_id || '—')) + '</td>' +
-          '<td>' + esc(x.entity || '—') + '</td>' +
-          '<td>' + esc(d.field || '—') + '</td>' +
-          '<td' + LTR() + '>' + esc(d.old_value === null || d.old_value === undefined ? '—' : d.old_value) + '</td>' +
-          '<td' + LTR() + '>' + esc(d.new_value === null || d.new_value === undefined ? '—' : d.new_value) + '</td>' +
-        '</tr>';
-      }).join('');
-    }
-
-    out.innerHTML = '<div class="dtable-wrap"><table class="dtable"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
-  }
-
-  /* ---------- the public surface -------------------------------------------
-     The shell owns the tabs (LLD 5.1). Three mounts, one per home:
-       CRM_PEOPLE.renderUsers(host)        -> the users tab      (#screen-users)
-       CRM_PEOPLE.renderAttendance(host)   -> the attendance tab (#screen-attendance)
-       CRM_PEOPLE.renderLogs(host, kind)   -> a data sub-tab     (#screen-audit)
-     CRM_PEOPLE.mount(host, which, kind) is the same thing by name.
-     Set window.CRM_PEOPLE_REGISTER_IN_TOOLS = true before this file loads only
-     if the owner wants the three surfaces gathered under أدوات as well; the
-     design does not ask for that, so it is off.                              */
   function renderUsers(host) { return mount(host, 'users'); }
   function renderAttendance(host) { return mount(host, 'att'); }
   function renderLogs(host, kind) { return mount(host, 'logs', kind); }

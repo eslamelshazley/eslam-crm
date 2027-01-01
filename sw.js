@@ -9,7 +9,6 @@ const SHELL = [
   './i18n.js',
   './app.js',
   './crm-freelancers.js',
-  './crm-settings-log.js',
   './crm-export.js',
   './crm-admin.js',
   './crm-intake.js',

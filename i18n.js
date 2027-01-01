@@ -1,6 +1,8 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "السجلات كلها في تاب التدقيق جوه شاشة KPI.": "All the logs are in the Audit tab of the KPI screen.",
+    "افتح السجلات": "Open the logs",
     "شغل السيلز": "Seller workload",
     "(مش معروف)": "(unknown)",
     "· صاحب الليد:": "· Lead owner:",

@@ -1,6 +1,7 @@
 /* Arabic <-> English toggle. Text-node dictionary so app.js needs no changes. */
 (function () {
   var MAP = {
+    "وحدة": "Unit",
     "ابعث": "Send",
     "اتبعت تذكير لصاحب الوحدة": "A reminder was sent to the unit owner",
     "اتقرر": "Decided",
@@ -2000,6 +2001,58 @@
     return null;
   }
 
+  /* 2027-01-01: a sentence followed by a number ("...the default 50.") is one
+     text node, so the exact lookup misses it and an English screen keeps an
+     Arabic sentence. The partial pass translates a long known sentence at the
+     start of the node, or a short known label at the end when only a number
+     comes before it ("3 غرف"). */
+  var PARTIAL = null;
+  function partialIndex() {
+    if (PARTIAL) return PARTIAL;
+    PARTIAL = { pre: {}, suf: {} };
+    Object.keys(MAP).forEach(function (k) {
+      if (k.length >= 15) {
+        var p = k.slice(0, 10);
+        (PARTIAL.pre[p] = PARTIAL.pre[p] || []).push(k);
+      }
+      if (k.length >= 4 && k.length <= 40) {
+        var f = k.slice(-8);
+        (PARTIAL.suf[f] = PARTIAL.suf[f] || []).push(k);
+      }
+    });
+    Object.keys(PARTIAL.pre).forEach(function (p) {
+      PARTIAL.pre[p].sort(function (a, b) { return b.length - a.length; });
+    });
+    Object.keys(PARTIAL.suf).forEach(function (f) {
+      PARTIAL.suf[f].sort(function (a, b) { return b.length - a.length; });
+    });
+    return PARTIAL;
+  }
+  function partialTranslate(t) {
+    if (t.length < 15) {
+      /* too short to be a sentence; only the label-at-the-end case can apply */
+    }
+    var idx = partialIndex(), i, k;
+    var pre = idx.pre[t.slice(0, 10)];
+    if (pre) {
+      for (i = 0; i < pre.length; i++) {
+        k = pre[i];
+        if (t.indexOf(k) === 0) return { key: k, en: MAP[k], at: 0 };
+      }
+    }
+    var suf = idx.suf[t.slice(-8)];
+    if (suf) {
+      for (i = 0; i < suf.length; i++) {
+        k = suf[i];
+        if (t.length > k.length && t.slice(-k.length) === k) {
+          var head = t.slice(0, t.length - k.length);
+          if (/^[\d\s.,:\/()\-]+$/.test(head)) return { key: k, en: MAP[k], at: t.length - k.length };
+        }
+      }
+    }
+    return null;
+  }
+
   function translateTextNode(node) {
     if (orig.has(node)) return;
     var raw = node.nodeValue;
@@ -2007,10 +2060,18 @@
     var t = raw.trim();
     if (!t) return;
     var en = lookup(t);
-    if (en === null) return;
+    var at = 0;
+    var keyLen = t.length;
+    if (en === null) {
+      var part = partialTranslate(t);
+      if (!part) return;
+      en = part.en;
+      at = part.at;
+      keyLen = part.key.length;
+    }
     var lead = raw.slice(0, raw.indexOf(t));
-    var tail = raw.slice(raw.indexOf(t) + t.length);
-    var next = lead + en + tail;
+    var tail = raw.slice(raw.indexOf(t) + at + keyLen);
+    var next = lead + raw.slice(raw.indexOf(t), raw.indexOf(t) + at) + en + tail;
     if (next === raw) return;
     orig.set(node, raw);
     node.nodeValue = next;

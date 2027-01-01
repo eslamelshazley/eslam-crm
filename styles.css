@@ -842,6 +842,14 @@ html[data-theme="dark"] .toast.err{background:#3A1C20;color:#FFD9DC;border-color
 html[data-theme="dark"] .sub-tab{background:#0D1826;color:#C6D2E4;border-color:#1C2B44}
 html[data-theme="dark"] .sub-tab.on{background:#4F86F7;color:#fff;border-color:#4F86F7}
 html[data-theme="dark"] .rail button.on{background:#4F86F7;color:#fff;border-color:#4F86F7}
+/* D-DARK-01: the stacked KPI rows kept the light card background the table uses in the
+   light theme, so in dark mode pale labels sat on near-white. Same for the table heads,
+   the attendance heads and the lead detail card. */
+html[data-theme="dark"] .dtable.kpi-stack tr,
+html[data-theme="dark"] .dtable.kpi-stack tr[data-testid="admin-kpi-total"]{background:#0D1826}
+html[data-theme="dark"] .dtable th,
+html[data-theme="dark"] .att-table th{background:#12203A;color:#C6D2E4}
+html[data-theme="dark"] .ldetail{background:#0D1826;color:#E9EEF7}
 html[data-theme="dark"] .msg.err,
 html[data-theme="dark"] .msg.ok{background:#0D1826}
 html[data-theme="dark"] .msg.err{color:#FF8A92;border-color:#4A262B}
@@ -2900,3 +2908,10 @@ button.brand:focus-visible{outline:2px solid #C08A1E;outline-offset:3px;border-r
   background:#FFF7E0;border:1px solid #E9B949;color:#6B4E00;font-size:13px;line-height:1.5}
 .offlinenotice .txt{min-width:0;flex:1}
 html[data-theme="dark"] .offlinenotice{background:#2A2312;border-color:#4A3D17;color:#F5D98A}
+
+/* D-RAIL-01: at phone width the rail is 54px and "Notifications" and "Knowledge" lost
+   their last letter. The label shrinks and, if a word is still too long, breaks inside
+   it rather than being clipped. */
+@media (max-width:430px){
+  .rail .lbl{font-size:8px; letter-spacing:-0.1px; line-height:1.1; overflow-wrap:anywhere}
+}

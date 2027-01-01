@@ -484,7 +484,7 @@
       '<input id="ppl-n-name" data-f="full_name" placeholder="أحمد محمد">' +
       '<div class="row">' +
         '<div><label for="ppl-n-user">' + T('اسم المستخدم') + '</label><input id="ppl-n-user" data-f="username" placeholder="ahmed" autocapitalize="none" autocomplete="off"></div>' +
-        '<div><label for="ppl-n-pass">' + T('الباسورد') + '</label><input id="ppl-n-pass" data-f="password" type="text" placeholder="6 حروف على الأقل" autocomplete="new-password"></div>' +
+        '<div><label for="ppl-n-pass">' + T('الباسورد') + '</label><input id="ppl-n-pass" data-f="password" type="password" placeholder="6 حروف على الأقل" autocomplete="new-password"></div>' +
       '</div>' +
       '<div class="row">' +
         '<div><label for="ppl-n-email">' + T('الإيميل') + '</label><input id="ppl-n-email" data-f="email" type="email" inputmode="email" autocapitalize="none"></div>' +
@@ -594,7 +594,7 @@
        phone field is optional so the password-only case still works. */
     return '<div class="uedit" id="ppl-pass-' + esc(u.id) + '" hidden>' +
       '<label for="ppl-w-' + esc(u.id) + '">' + T('باسورد جديد') + '</label>' +
-      '<input id="ppl-w-' + esc(u.id) + '" data-f="password" data-testid="user-pass" type="text" placeholder="6 حروف على الأقل" autocomplete="new-password">' +
+      '<input id="ppl-w-' + esc(u.id) + '" data-f="password" data-testid="user-pass" type="password" placeholder="6 حروف على الأقل" autocomplete="new-password">' +
       '<label for="ppl-rp-' + esc(u.id) + '">' + T('موبايل جديد (اختياري)') + '</label>' +
       '<input id="ppl-rp-' + esc(u.id) + '" data-f="phone" data-testid="user-phone" type="tel" inputmode="tel" value="" autocapitalize="none" placeholder="' + esc(T('سيبه فاضي لو مش عايز تغيّره')) + '">' +
       '<div class="actions">' +

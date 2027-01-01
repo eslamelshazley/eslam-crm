@@ -1477,41 +1477,13 @@
      and operations and nothing repeats. */
   var TABS = [['kpi', 'أرقام'], ['audit', 'التدقيق'], ['ops', 'التشغيل']];
 
+  /* D-KPI-02: KPI is a rail door. The copy of it in the البيانات strip is gone, so one
+     screen has one door; anything a repaint leaves behind is removed here. */
   function addBtn() {
-    if (!allowed()) return;
-    var hostEl = document.getElementById('data-table');
-    if (!hostEl) return;
-    var pane = paneEl();
-    if (!pane) return;
-    /* D-STRIP-02: the data screen already has a strip of its own (the free module's
-       data sub-tabs). A second strip made the KPI button sit alone on a second row at
-       phone width, so the button joins that strip when it is there. */
-    var shared = document.querySelector('#crmfree-data-strip .sub-tabs');
+    var b = document.querySelector('#crmfree-data-strip [data-crmadmin="open"], #crmadmin-strip [data-crmadmin="open"]');
+    if (b) b.remove();
     var box = document.getElementById('crmadmin-strip');
-    if (shared) {
-      if (box) box.remove();
-      box = null;
-    } else if (!box || !document.body.contains(box) || box.parentNode !== pane) {
-      box = document.createElement('div');
-      box.id = 'crmadmin-strip';
-      box.className = 'card leads-nav';
-      box.innerHTML = '<div class="sub-tabs crmadmin-strip"></div>';
-      pane.insertBefore(box, pane.firstChild);
-    }
-    var strip = shared || (box && box.querySelector('.sub-tabs'));
-    if (!strip) return;
-    if (!strip.querySelector('[data-crmadmin="open"]')) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sub-tab';
-      b.setAttribute('data-crmadmin', 'open');
-      b.setAttribute('data-testid', 'admin-open');
-      /* D-KPI-01: one name for one screen - the strip button and the heading both say KPI. */
-      b.textContent = 'KPI';
-      strip.appendChild(b);
-    } else {
-      strip.querySelector('[data-crmadmin="open"]').textContent = 'KPI';
-    }
+    if (box) box.remove();
   }
 
   function screenHtml() {

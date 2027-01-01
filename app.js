@@ -10887,7 +10887,7 @@ async function drawUsers(body) {
       <input id="u-name" placeholder="أحمد محمد">
       <div class="row">
         <div><label for="u-user">اسم المستخدم</label><input id="u-user" placeholder="ahmed" autocapitalize="none"></div>
-        <div><label for="u-pass">الباسورد</label><input id="u-pass" type="text" placeholder="6 حروف على الأقل"></div>
+        <div><label for="u-pass">الباسورد</label><input id="u-pass" type="password" autocomplete="new-password" placeholder="6 حروف على الأقل"></div>
       </div>
       <div class="row">
         <div><label for="u-email">الإيميل</label><input id="u-email" type="email" inputmode="email" placeholder="ahmed@company.com" autocapitalize="none"></div>

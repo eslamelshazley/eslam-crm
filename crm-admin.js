@@ -32,7 +32,7 @@
 
   var PAGE = 1000, HARD_CAP = 40000;
   var S = {
-    me: null, role: null, ready: false, open: false, tab: 'over', hostEl: null,
+    me: null, role: null, ready: false, open: false, tab: 'kpi', hostEl: null,
     sellers: [], teamIds: null, busy: false,
     range: { key: '7', from: null, to: null },
     /* O-KPI-06.R2: the comparison's two sides. assumption: each side defaults to a Cairo calendar month because the rule names no default. */
@@ -581,94 +581,6 @@
     };
   };
 
-  async function drawOverview(host) {
-    host.innerHTML = '<p class="muted">' + T('بيقرأ') + '…</p>';
-    var F = await figure('overview');
-    var html = '';
-    html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-      tile('البول', num(F.pool), 'admin-over-pool', '', 'pool') +
-      tile('مكالمات الأسبوع', num(F.calls), 'admin-over-calls', '', 'week-calls') +
-      tile('متأهلين الأسبوع', num(F.qualified), 'admin-over-qualified', '', 'qualified') +
-      tile('ميتنجز الأسبوع', num(F.meetings), 'admin-over-meetings', '', 'week-meetings') +
-      tile('باتشات مفتوحة', num(F.openBatches), 'admin-over-open-batches', '', 'open-batches') +
-      tile('ليدز متوزعة', num(F.owned), 'admin-over-owned', '', 'owned') + '</div>';
-
-    html += card('أحدث 5 ليدز', '<div data-t="newest-leads">' + tableHtml(['الاسم', 'التليفون', 'المصدر', 'دخل امتى'], (F.newest || []).map(function (l) {
-      return [l.full_name, l.phone_e164, l.project || (l.pool_flag ? T('البول') : '—'), dt(l.entered_at)];
-    }), 'admin-over-newest') + '</div>' + '<div class="actions" style="margin-top:8px"><button type="button" class="primary small" data-act="to-data" data-testid="admin-over-to-data">' + T('افتح في الجدول') + '</button></div>');
-
-    html += card('بالبائع', tableHtml(['البائع', 'مكالمات الأسبوع', 'ليدز مختلفة', 'اتجاوب عليهم'], F.rollup || [], 'admin-over-rollup'));
-    if (F.teams && F.teams.length) {
-      /* O-KPI-01.R3 / LLD-636: the company figure is not the sum of the team
-         rows, so it is shown beside them and labelled as distinct. */
-      var teamRows = [[T('الشركة') + ' · ' + T('مختلفة مش مجموع'), F.owned, F.calls]].concat(F.teams);
-      html += card('بالتيم', tableHtml(['البالتيم', 'ليدز', 'مكالمات الأسبوع'], teamRows, 'admin-over-teams'), ' data-t="team-rollup"');
-    }
-
-    html += card('انتظار البول', '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      tile('ليد في البول', num(F.poolWait.count), 'admin-over-pool-count') +
-      tile('أقدم ليد في البول', F.poolWait.oldest ? F.poolWait.oldest + ' ' + T('عمره بالأيام') : '0', 'admin-over-pool-oldest', '', 'pool-age') +
-      tile('محدش سحبهم', num(F.poolWait.neverPulled), 'admin-over-never-pulled', '', 'never-pulled') +
-      tile('محدش كلمهم', num(F.poolWait.neverCalled), 'admin-over-never-called', '', 'never-called') + '</div>');
-
-    /* LLD-1173 / LLD-724: the five cases the design names, each a [data-case] with
-       its own count, the rows it has, and its own empty state. Three of the five
-       carry rows (late follow-ups, sellers with no calls today, leads never
-       pulled); the two that need a per-row read this screen does not make are
-       counts, and they say so instead of showing an empty list. */
-    var exc = F.exceptions || {};
-    var caseBlock = function (key, title, count, body) {
-      return '<div data-case="' + key + '" style="margin:0 0 10px">' +
-        '<p class="muted" style="margin:0 0 6px">' + esc(T(title)) + ': ' + num(count) + '</p>' +
-        (body || '<p class="muted">' + T('مفيش') + '</p>') + '</div>';
-    };
-    html += card('الاستثناءات',
-      caseBlock('late', 'متابعات متأخرة', (exc.late || []).length,
-        (exc.late || []).length ? tableHtml(['الليد', 'البائع', 'الوقت'], exc.late.slice(0, 15), 'admin-exceptions-late') : '') +
-      caseBlock('silent', 'بائعين من غير مكالمات النهاردة', (exc.silent || []).length,
-        (exc.silent || []).length ? '<ul class="xlist">' + exc.silent.slice(0, 20).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
-      caseBlock('never-pulled', 'ليدز محدش سحبهم', (F.poolWait || {}).neverPulled || 0,
-        (exc.neverPulledRows || []).length ? tableHtml(['الليد', 'دخل البول'], exc.neverPulledRows, 'admin-exceptions-never-pulled') : '') +
-      caseBlock('past-meetings', 'ميتنجز فاتت من غير تسجيل', exc.pastMeetings || 0,
-        (exc.pastMeetingRows || []).length ? tableHtml(['الليد', 'البائع', 'الميعاد'], exc.pastMeetingRows, 'admin-exceptions-past-meetings') : '') +
-      caseBlock('long-open', 'باتشات مفتوحة أطول من ' + (exc.lockHours || 0) + 'h', exc.longOpen || 0,
-        (exc.longOpenRows || []).length ? tableHtml(['الباتش', 'البائع', 'الحجم', 'اتفتحت'], exc.longOpenRows, 'admin-exceptions-long-open') : ''),
-      ' data-testid="admin-exceptions"');
-
-    host.innerHTML = html;
-    /* O-OVER-01 and O-OVER-03: the handles the hooks already name, put on the elements that
-       already render those things. Attributes only - nothing here moves, restyles or removes
-       anything, and every element below is one this screen painted a line earlier.
-         ov-figure    the six figures across the top, one handle each, in screen order
-         ov-recent    the newest-five card
-         ov-rollup    the per-seller rollup card
-         ov-pool-age  the pool-wait card (waiting time, never pulled, never called)
-         exc-row      every exception row, inside the exceptions card */
-    ['pool', 'week-calls', 'qualified', 'week-meetings', 'open-batches', 'owned'].forEach(function (k) {
-      var el = host.querySelector('.card[data-t="' + k + '"]');
-      if (el) el.setAttribute('data-testid', 'ov-figure');
-    });
-    var recentEl = host.querySelector('[data-t="newest-leads"]');
-    if (recentEl) recentEl.setAttribute('data-testid', 'ov-recent');
-    var rollupEl = host.querySelector('[data-testid="admin-over-rollup"]');
-    if (rollupEl && rollupEl.closest('.card')) rollupEl.closest('.card').setAttribute('data-testid', 'ov-rollup');
-    var poolCountEl = host.querySelector('[data-testid="admin-over-pool-count"]');
-    if (poolCountEl && poolCountEl.closest('.card')) poolCountEl.closest('.card').setAttribute('data-testid', 'ov-pool-age');
-    var excEl = host.querySelector('[data-testid="admin-exceptions"]');
-    if (excEl) Array.prototype.forEach.call(excEl.querySelectorAll('tbody tr'), function (tr) {
-      tr.setAttribute('data-testid', 'exc-row');
-    });
-    var toData = host.querySelector('[data-act="to-data"]');
-    /* M-TABLE-01: the table lives on البيانات now, so this button goes there instead of
-       opening a second copy of it inside the admin screen. */
-    if (toData) toData.addEventListener('click', function () {
-      close();
-      var railBtn = document.querySelector('.rail button[data-stab="data"]');
-      if (railBtn) railBtn.click();
-    });
-  }
-
-  /* ---- O-KPI: numbers --------------------------------------------------- */
   function rangeBar(idPrefix) {
     var r = S.range;
     var opt = function (k, l) {
@@ -1085,18 +997,12 @@
     var html = '<div data-testid="admin-kpi" id="screen-kpi">' + kpiSubTabs('numbers') + rangeBar('admin-kpi') +
       '<p class="muted" data-testid="admin-kpi-window">' + esc(b.label) + ' · ' + T('من محاولات الشهر') + '</p>' +
       (S.kpiLocal ? '<p class="muted" data-t="kpi-source">' + T('الأرقام دي محسوبة في الشاشة، مش من دوال crm_kpi_* لسه') + '</p>' : '');
-    /* LLD-1176: the company cell is labelled distinct, because it is not the sum
-       of the seller rows — one lead held by two sellers is one here and two
-       there (O-KPI-01.R3). A team lead's total is the team's, so the cell says so
-       rather than calling it the company (O-KPI-05.R1). */
-    html += card('الإجمالي', tableHtml(['', 'الباتشات', 'ليدز مختلفة', 'اتجاوب عليهم', 'متأهل', 'متابعات', 'ميتنجز', 'ميتنجز حصلت', 'بيعة'], [[
-      (isCompany() ? T('الشركة') : T('الفريق')) + ' · ' + T('مختلفة مش مجموع'), t.batches, t.leads, t.answered, t.qualified, t.fu, t.meetings, t.held, t.sales
-    ]], 'admin-kpi-total'), ' data-t="company-total"');
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
       '<div class="card" style="min-width:150px" data-t="pool" data-testid="tl-pool"><p class="muted" style="margin:0">' + T('البول') + '</p>' +
       '<div style="font-size:26px;font-weight:700" dir="ltr" data-testid="admin-kpi-pool">' + num(F.pool || 0) + '</div></div></div>';
-    html += card('البائع', kpiSellerTable(rows), ' data-t="seller-rows"');
-    html += card('المرحلة', tableHtml(['المرحلة', 'العدد', 'النسبة'], F.funnel || [], 'admin-funnel'), ' data-t="funnel"');
+    html += card('البائع', kpiSellerTable(rows, t), ' data-t="seller-rows"');
+    /* D-DUP-03: the funnel card repeated the same six figures as percentages of the
+       row above it, so it is gone; the counts stay in the totals row. */
     html += card('مزيج النتائج', tableHtml(['الحالة', 'العدد'], F.mix || [], 'admin-mix'));
     html += card('الأهداف', '<div data-slot="targets"><p class="muted">' + T('بيقرأ') + '…</p></div>', ' data-testid="admin-targets"');
     /* 0701: the card carries no title of its own — compareCard paints «مقارنة» once, in the row
@@ -1134,8 +1040,23 @@
       .map(function (k) { return esc(T(k)) + ' ' + num(mix[k]); }).join(' · ');
   }
 
-  function kpiSellerTable(rows) {
+  function kpiSellerTable(rows, total) {
     if (!rows.length) return '<p class="muted">' + T('مفيش بيانات') + '</p>';
+    /* D-DUP-02: the company row lives here, at the top of the table whose columns it
+       totals, instead of in a separate card that repeated the same eight measures. */
+    var totRow = total ? ('<tr data-testid="admin-kpi-total" data-t="company-total">' +
+      '<td data-col="name">' + esc((isCompany() ? T('الشركة') : T('الفريق')) + ' · ' + T('مختلفة مش مجموع')) + '</td>' +
+      '<td data-col="state">—</td><td dir="ltr" data-col="calls">—</td>' +
+      '<td dir="ltr" data-col="batches">' + num(total.batches) + '</td>' +
+      '<td dir="ltr" data-col="open-batch-leads">—</td>' +
+      '<td dir="ltr" data-col="leads">' + num(total.leads) + '</td>' +
+      '<td dir="ltr" data-col="answered">' + num(total.answered) + '</td>' +
+      '<td dir="ltr" data-col="qualified">' + num(total.qualified) + '</td>' +
+      '<td dir="ltr" data-col="fu">' + num(total.fu) + '</td>' +
+      '<td dir="ltr" data-col="meetings">' + num(total.meetings) + '</td>' +
+      '<td dir="ltr" data-col="held">' + num(total.held) + '</td>' +
+      '<td dir="ltr" data-col="sales">' + num(total.sales) + '</td>' +
+      '<td data-col="mix">—</td></tr>') : '';
     /* O-KPI-02 / O-KPI-05: every cell carries the [data-col] key the items read,
        so a column can be followed from one screen to the other and a figure
        read off the row rather than out of the page. */
@@ -1145,6 +1066,7 @@
       ['mix', 'مزيج النتائج']];
     return '<div class="dtable-wrap"><table class="dtable"><thead><tr>' +
       COLS.map(function (c) { return '<th data-col="' + c[0] + '">' + esc(T(c[1])) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      totRow +
       rows.map(function (r) {
         return '<tr data-testid="admin-kpi-row">' +
           '<td data-col="name" data-testid="tl-kpi-row">' + esc(r.name) + '</td>' +
@@ -1553,7 +1475,11 @@
   }
   /* M-TABLE-01: الجدول merged into the البيانات screen, so the admin strip carries no
      second copy of the lead table. */
-  var TABS = [['over', 'نظرة عامة'], ['kpi', 'أرقام'], ['audit', 'التدقيق'], ['ops', 'التشغيل']];
+  /* D-DUP-01: the overview sub-tab is gone. It was a second door to the same
+     overview that أدوات -> التقارير -> نظرة عامة already draws (same tiles, same pool
+     rule, plus team numbers and pool age), so the KPI screen keeps numbers, audit
+     and operations and nothing repeats. */
+  var TABS = [['kpi', 'أرقام'], ['audit', 'التدقيق'], ['ops', 'التشغيل']];
 
   function addBtn() {
     if (!allowed()) return;
@@ -1613,8 +1539,7 @@
     });
     var body = host.querySelector('[data-slot="body"]');
     try {
-      if (key === 'over') await drawOverview(body);
-      else if (key === 'kpi') await drawKpi(body);
+      if (key === 'kpi') await drawKpi(body);
       else if (key === 'audit') await drawAudit(body);
       else await drawOps(body);
     } catch (e) {

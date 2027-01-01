@@ -1127,8 +1127,11 @@
   function mixText(mix) {
     var keys = Object.keys(mix || {});
     if (!keys.length) return '—';
+    /* M-KPI-MIX-01: the mix used to print the raw result names, so a translated
+       screen still showed Arabic here - each name is translated before it is
+       joined into the one line. */
     return keys.sort(function (a, b) { return mix[b] - mix[a]; }).slice(0, 2)
-      .map(function (k) { return esc(k) + ' ' + num(mix[k]); }).join(' · ');
+      .map(function (k) { return esc(T(k)) + ' ' + num(mix[k]); }).join(' · ');
   }
 
   function kpiSellerTable(rows) {
